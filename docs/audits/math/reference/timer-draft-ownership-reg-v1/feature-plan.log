@@ -1,0 +1,11 @@
+{
+    "Module":  ":feature:shottimer:impl",
+    "Kind":  "unit",
+    "Task":  ":feature:shottimer:impl:testDebugUnitTest",
+    "Arguments":  [
+                      ":feature:shottimer:impl:testDebugUnitTest",
+                      "--tests",
+                      "ShotTimerDraftOwnershipTest",
+                      "-q"
+                  ]
+}

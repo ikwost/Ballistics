@@ -1,0 +1,20 @@
+{
+    "class":  "com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest.floatOverflowYardsStillShowFiniteScientific",
+    "startUtc":  "2026-10-13T17:28:21.5597024Z",
+    "endUtc":  "2026-10-13T17:28:21.8812062Z",
+    "nativeExit":  5,
+    "xml":  [
+                {
+                    "archive":  null,
+                    "failures":  0,
+                    "suiteTimestampUtc":  "2026-10-13T17:28:07.6700000Z",
+                    "errors":  0,
+                    "mtimeUtc":  "2026-10-13T17:28:18.9601411Z",
+                    "tests":  5,
+                    "sha256":  "BF87501F38B803D54AC613014F4EB0E8B5A89FA4766053924DE869815C2335BE",
+                    "suite":  "com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest",
+                    "fresh":  false
+                }
+            ],
+    "module":  ":app"
+}

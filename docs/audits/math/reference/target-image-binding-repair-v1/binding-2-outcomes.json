@@ -1,0 +1,134 @@
+{
+  "xml": "app/build/test-results/testDebugUnitTest/TEST-com.eli.ballisticspec.ui.target.TargetImageBindingReadinessTest.xml",
+  "sha256": "A180E00B8438E7A8999A5780FC641D827A96305FF0B615A675CE1551AD84F904",
+  "suite": {
+    "name": "com.eli.ballisticspec.ui.target.TargetImageBindingReadinessTest",
+    "tests": "29",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-10-14T14:27:12.450Z",
+    "hostname": "ELIYAHUOST",
+    "time": "21.962"
+  },
+  "invocationStart": "2026-10-14T14:26:27.235209+00:00",
+  "suiteTimestampStrictlyAfterStart": true,
+  "cases": [
+    {
+      "name": "bufferedGalleryReplacementIsObsolete",
+      "outcome": "PASS"
+    },
+    {
+      "name": "bufferedPermissionClearIsObsolete",
+      "outcome": "PASS"
+    },
+    {
+      "name": "bufferedScannerReplacementIsObsolete",
+      "outcome": "PASS"
+    },
+    {
+      "name": "bufferedGallerySelectsAndStartsOneFreshCopy",
+      "outcome": "PASS"
+    },
+    {
+      "name": "sdkFailureAfterRecreationNotifiesOnceRequestedPolicy",
+      "outcome": "PASS"
+    },
+    {
+      "name": "workerPublicSetUriWaitsForMainAndNeverWritesSavedStateOnWorkerRequestedPolicy",
+      "outcome": "PASS"
+    },
+    {
+      "name": "rootThenScreenAcrossRecreationSupersedesOldRawResult",
+      "outcome": "PASS"
+    },
+    {
+      "name": "sdkSuccessBeforeNewRegistrationUsesOnlyNewReadyBindingRequestedPolicy",
+      "outcome": "PASS"
+    },
+    {
+      "name": "bufferedScannerClearIsObsolete",
+      "outcome": "PASS"
+    },
+    {
+      "name": "sdkClearBeforeRecreationRevokesPendingSuccess",
+      "outcome": "PASS"
+    },
+    {
+      "name": "rootBufferedRequestSurvivesScreenDisposeDuringNewBindingRequestedPolicy",
+      "outcome": "PASS"
+    },
+    {
+      "name": "screenDisposeCannotRevokeRootPendingRequest",
+      "outcome": "PASS"
+    },
+    {
+      "name": "bufferedCancelledGalleryDrainsWithoutEffectsControl",
+      "outcome": "PASS"
+    },
+    {
+      "name": "sdkSuccessAfterRecreationUsesOnlyNewReadyBindingRequestedPolicy",
+      "outcome": "PASS"
+    },
+    {
+      "name": "bufferedScannerClipSelectsResetsNotifiesAndCopiesOnce",
+      "outcome": "PASS"
+    },
+    {
+      "name": "sdkFailureBeforeNewRegistrationNotifiesOnceRequestedPolicy",
+      "outcome": "PASS"
+    },
+    {
+      "name": "enteredQualifiedNonCancellableBoundaryCannotLatePromoteAfterRecreation",
+      "outcome": "PASS"
+    },
+    {
+      "name": "bufferedPermissionReplacementIsObsolete",
+      "outcome": "PASS"
+    },
+    {
+      "name": "sdkNewAcquisitionBeforeRecreationRevokesPendingSuccess",
+      "outcome": "PASS"
+    },
+    {
+      "name": "bufferedGalleryClearIsObsolete",
+      "outcome": "PASS"
+    },
+    {
+      "name": "screenDisposeReentryRevokesScreenSdkWork",
+      "outcome": "PASS"
+    },
+    {
+      "name": "bufferedPermissionGrantCreatesOneFileAndLaunchesNewCamera",
+      "outcome": "PASS"
+    },
+    {
+      "name": "sdkReplacementBeforeRecreationRevokesPendingSuccess",
+      "outcome": "PASS"
+    },
+    {
+      "name": "bufferedFallbackSelectsAndStartsOneFreshCopy",
+      "outcome": "PASS"
+    },
+    {
+      "name": "mainPublicSetUriPublishesSavedStateBeforeReturn",
+      "outcome": "PASS"
+    },
+    {
+      "name": "bufferedPermissionDenialNotifiesOnceWithoutFile",
+      "outcome": "PASS"
+    },
+    {
+      "name": "bufferedScannerDataSelectsResetsNotifiesAndCopiesOnce",
+      "outcome": "PASS"
+    },
+    {
+      "name": "enteredCooperativeOuterCopyCancelsOnRecreationWithoutLatePromotion",
+      "outcome": "PASS"
+    },
+    {
+      "name": "screenThenRootAcrossRecreationSupersedesOldRawResult",
+      "outcome": "PASS"
+    }
+  ]
+}

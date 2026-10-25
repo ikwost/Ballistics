@@ -1,0 +1,3 @@
+Docs: 3016; references: 2432; explicit resources: 224; referenced test files: 18; modules: 22; roles: 7
+FAIL: docs/audits/math/reference/index.md : Missing reference: educational-copy-v1/index.md
+Documentation checks failed: 1

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.usecase.SelectActiveProfileUseCaseTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-13T11:27:42.125Z" hostname="ELIYAHUOST" time="0.144">
+  <properties/>
+  <testcase name="invoke delegates setting active profile to repository, synchronizes user settings, and updates active calibration" classname="com.eli.ballisticspec.domain.usecase.SelectActiveProfileUseCaseTest" time="0.14"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

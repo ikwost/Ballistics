@@ -1,0 +1,17 @@
+{
+  "status": "Suite XML completed but first captured runner/native helper exit PENDING; not completed helper gate",
+  "XML": {
+    "name": "com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest",
+    "tests": "12",
+    "skipped": "0",
+    "failures": "10",
+    "errors": "0",
+    "timestamp": "2026-10-09T09:58:49.528Z",
+    "hostname": "ELIYAHUOST",
+    "time": "12.947"
+  },
+  "sha256": "863CDB52A70E5328025BC9B9DD66D6C619CF16180892B9A42B90B4A55F0C60BA",
+  "attribution": "3 converted canonical nonfinite genuine emission failures;7 raw-property fixture failures (EditableText includes visual suffix; InputText actualraw);2 typedletter controls PASS",
+  "thread_diagnostics": "PID41460 idle GradleDaemon awaitExpiration;PID65400 idleKotlin compiler/RMI daemon (first-worker filename historical misidentification); no active testworker remains observed. Nested captured output pipe hang is inference, not proven.",
+  "production_fixtures": "Unchanged while first invocation remains running; no second invocation or process termination."
+}

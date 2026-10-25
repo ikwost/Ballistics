@@ -1,0 +1,7 @@
+{
+    "endUtc":  "2026-10-14T15:27:47.2992460Z",
+    "startUtc":  "2026-10-14T15:27:41.9048522Z",
+    "command":  "run_test.ps1 -Module :core:data -Class OfflineFirstShotTimerDraftOrderingTest -q",
+    "nativeExit":  1,
+    "capture":  "Derived UTF8 PS-rendered streams, not native process bytes"
+}

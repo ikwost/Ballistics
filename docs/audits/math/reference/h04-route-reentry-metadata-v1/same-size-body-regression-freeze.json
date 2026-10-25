@@ -1,0 +1,12 @@
+{
+  "utc": "2026-10-15T16:53:01.990012+00:00",
+  "source": "docs/audits/math/reference/h04-route-reentry-metadata-v1/same-size-body-regression.ps1.snapshot",
+  "sourceSha256": "172F927897853685811D4ABFE890D7FF5237CD7AEA22631C82D5D15ADAC53C7B",
+  "fixedOriginalPrefixBytes": 544,
+  "fixedOriginalTotalBytes": 4596,
+  "mutatedByteOffset": 544,
+  "originalByte": 45,
+  "mutatedByte": 61,
+  "mutatedCurrentSha256": "ED785BEFCDBDBA334C83DB599A01F197FDEF45C0119B1AD556A2FC3475B79EF6",
+  "expected": "FAIL reconstruction; no partial qualification; entire prefix, original container, snapshot and frozen test copies unchanged"
+}

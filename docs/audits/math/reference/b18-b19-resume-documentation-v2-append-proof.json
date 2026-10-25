@@ -1,0 +1,53 @@
+{
+  "proofs": [
+    {
+      "path": "docs/audits/math/report.md",
+      "old_sha256": "7F9184CDD73B6DA92592D7781ECB41AF4E4F28B545A194DFCED2643A3825C91A",
+      "new_sha256": "4F0CAC8DD8DAEDC2660953F7BD5542E137F67E18170561E0199FACFBA28EF631",
+      "old_bytes": 263850,
+      "added_bytes": 4036,
+      "exact_old_prefix": true
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "old_sha256": "AA8A1730B5F487D20A556620554AB498D5307E50DEC87B97E0223A22F533E919",
+      "new_sha256": "81E2394193B3797C7D1927893292DDBBE8C7C7C149E24157EA7802EC2DB9A50A",
+      "old_bytes": 127553,
+      "added_bytes": 2172,
+      "exact_old_prefix": true
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "old_sha256": "99CA0A58AB2A497B0D92D3C22C9607E49E9BCB65A741BB561D43F138E96C8DE9",
+      "new_sha256": "0BFAA17C1EDD3999979E8D4EECC9951AEF02EA09DE81FA315BD861762888873D",
+      "old_bytes": 87999,
+      "added_bytes": 1297,
+      "exact_old_prefix": true
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "old_sha256": "2C4928A7F880D770E2C47E94A439858748889A868EA559CDF580397499C64AEB",
+      "new_sha256": "07229D0EDD7C62194977DEF3502F9DE5CC57371A7EBA915E0C425877B49E398B",
+      "old_bytes": 41314,
+      "added_bytes": 1417,
+      "exact_old_prefix": true
+    },
+    {
+      "path": "docs/features/sniper-mode.md",
+      "old_sha256": "D2F18D9A7E5432ED6A5F36AAAE0EA9D8EEC7D20B87C2A263F676F981A4E16D43",
+      "new_sha256": "35B31829A772522BCD356AB1CBA8E13ACFE0553821190341DF9D2F1E7101A2BE",
+      "old_bytes": 29677,
+      "added_bytes": 1070,
+      "exact_old_prefix": true
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "old_sha256": "7E2C920A79246830D2E904147CE3271140EAA3F4D07EE392068CFB342C880079",
+      "new_sha256": "9FF6870FAA14321C42E12F89989FB0E362B93B931E6CED433365F6276FBA2D91",
+      "old_bytes": 59836,
+      "added_bytes": 1260,
+      "exact_old_prefix": true
+    }
+  ],
+  "qualification": "HIGH requested only precise plain JUnit feature-route and string-normalization complexity wording in appended report; all old prefixes/source/test pins preserved; prior EB8D3780 packet retained historically."
+}

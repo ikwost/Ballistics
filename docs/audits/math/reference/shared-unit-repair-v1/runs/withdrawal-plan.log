@@ -1,0 +1,11 @@
+{
+    "Module":  ":app",
+    "Kind":  "unit",
+    "Task":  ":app:testDebugUnitTest",
+    "Arguments":  [
+                      ":app:testDebugUnitTest",
+                      "--tests",
+                      "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+                      "-q"
+                  ]
+}

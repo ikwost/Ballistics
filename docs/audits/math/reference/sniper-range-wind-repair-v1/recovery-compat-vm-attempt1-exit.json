@@ -1,0 +1,10 @@
+{
+    "class":  "com.eli.ballisticspec.feature.sniper.ui.SniperViewModelTest",
+    "startUtc":  "2026-10-13T22:55:56.7984728Z",
+    "endUtc":  "2026-10-13T22:55:57.4813061Z",
+    "nativeExit":  5,
+    "xml":  [
+
+            ],
+    "module":  ":feature:sniper:impl"
+}

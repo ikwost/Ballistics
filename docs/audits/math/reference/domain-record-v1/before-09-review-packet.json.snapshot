@@ -1,0 +1,194 @@
+{
+  "counts": {
+    "EXCLUDED": 97,
+    "MAPPED": 33,
+    "REVIEW": 313
+  },
+  "gates": {
+    "agent_tools": 0,
+    "python_suite": 0,
+    "verify_docs": 0,
+    "verify_okf": 0
+  },
+  "inventory_ids": 103,
+  "limitations": [
+    "Scientific correctness not implied; W23 subset HUD/ViewModel reviews remain REVIEW",
+    "No current binary asset approved; resource physical-data/presentation handoffs remain pending",
+    "Prepared pair archived before packet creation; final live pair regenerated after all artifacts exist",
+    "Optimistic one-writer prior hash checks are not atomic CAS; final hash race unsupported"
+  ],
+  "pins": [
+    {
+      "bytes": 94,
+      "path": "docs/audits/math/reference/approved-mapping-v1/agent-tools.log",
+      "sha256": "d0fcb915a4b745ddce931613a1586639d314af2b593405bbd577600044972c1e"
+    },
+    {
+      "bytes": 1125404,
+      "path": "docs/audits/math/reference/approved-mapping-v1/baseline.json",
+      "sha256": "6c2827351c03a74d201ef8effb4a33180d646e30b4650d8c06a4d49f4ce8a841"
+    },
+    {
+      "bytes": 18516,
+      "path": "docs/audits/math/reference/approved-mapping-v1/before-0-build_source_scan.py.snapshot",
+      "sha256": "b53bff721130f098e7b1b04ac3e40eeaacd632368bd950c6f8fdcc322dacfa9c"
+    },
+    {
+      "bytes": 20501,
+      "path": "docs/audits/math/reference/approved-mapping-v1/before-1-test_math_source_scan.py.snapshot",
+      "sha256": "464434023392d46520933c34c70f620b7c2f385f5bad0d7da54423b7c00710b2"
+    },
+    {
+      "bytes": 14235,
+      "path": "docs/audits/math/reference/approved-mapping-v1/before-2-agent-workflows.md.snapshot",
+      "sha256": "cde1215f5d38b5390c21c6eaf9981978b36342c4286755aa6a8aa204d79548af"
+    },
+    {
+      "bytes": 411900,
+      "path": "docs/audits/math/reference/approved-mapping-v1/before-3-source-scan-routing.json.snapshot",
+      "sha256": "34368b1d7d79e5feddf7e32188ea696024eb902ab4df904a67551a9810663362"
+    },
+    {
+      "bytes": 156937,
+      "path": "docs/audits/math/reference/approved-mapping-v1/before-4-source-scan-current.md.snapshot",
+      "sha256": "ad24a159a4650971ee1ba4e1ba43c2f8267e6fcdb65be0715abcf7b71c4ae64f"
+    },
+    {
+      "bytes": 1715051,
+      "path": "docs/audits/math/reference/approved-mapping-v1/before-5-source-scan-current.manifest.json.snapshot",
+      "sha256": "701319f81c85033f400a224c312c00189eef26dfdd4e876c1853d2f405a3e7bb"
+    },
+    {
+      "bytes": 549460,
+      "path": "docs/audits/math/reference/approved-mapping-v1/before-status.txt",
+      "sha256": "ee38a41ff8a9fa284d4197918791a61c53068ee5ddd76b3b91256dc65f2e8929"
+    },
+    {
+      "bytes": 5374377,
+      "path": "docs/audits/math/reference/approved-mapping-v1/before.diff",
+      "sha256": "12a1fcc2faf6b2b7746dae240724a7c11002d6830b25f3a5c2c33987a952aa76"
+    },
+    {
+      "bytes": 66687,
+      "path": "docs/audits/math/reference/approved-mapping-v1/execution.diff",
+      "sha256": "b52d1d2d62599f5e97e82c52d2fbcca6c5620bc64eb37d6ab5b2f1c9cfd4f7b3"
+    },
+    {
+      "bytes": 99,
+      "path": "docs/audits/math/reference/approved-mapping-v1/gates.json",
+      "sha256": "b61fb836d2e77d1957c08a327de5835a93fc085c838198c595ca87db68f2423d"
+    },
+    {
+      "bytes": 34594,
+      "path": "docs/audits/math/reference/approved-mapping-v1/parent-transcribed-whole-file-attestation.json",
+      "sha256": "f78d19c8f2313de0b1d812120ea659cb23bd2da316625875c0845a95277d3efd"
+    },
+    {
+      "bytes": 1734651,
+      "path": "docs/audits/math/reference/approved-mapping-v1/prepared-source-scan-current.manifest.json.snapshot",
+      "sha256": "59852bd1bedb0d7af17b5d9b15293f15611ef4c8745080c6a243fd4a904dd039"
+    },
+    {
+      "bytes": 157010,
+      "path": "docs/audits/math/reference/approved-mapping-v1/prepared-source-scan-current.md.snapshot",
+      "sha256": "0ed44561b21eaf38d695d96ec7adeab7493ae3d20848e0a869ed0991c5a83c61"
+    },
+    {
+      "bytes": 3174,
+      "path": "docs/audits/math/reference/approved-mapping-v1/preservation.json",
+      "sha256": "e576075b8fa799b32f3271c70e80aece9cf52dfe482e4cece3c18c814ca5f185"
+    },
+    {
+      "bytes": 5967,
+      "path": "docs/audits/math/reference/approved-mapping-v1/python-suite.log",
+      "sha256": "62fc77c7c86bd04b68309dd11aecb484453015ce0c67c4dc03e9e7bd223d3796"
+    },
+    {
+      "bytes": 22910,
+      "path": "docs/audits/math/reference/approved-mapping-v1/reviewed-build_source_scan.py.snapshot",
+      "sha256": "bdace1a10773356fcf0397f92b3ef3424958af3ea536b9faef916f45b83f2d6e"
+    },
+    {
+      "bytes": 27371,
+      "path": "docs/audits/math/reference/approved-mapping-v1/reviewed-test_math_source_scan.py.snapshot",
+      "sha256": "e4a57a850215929ed994288f853314de8a7ab961f1174121fd69bdd524a60640"
+    },
+    {
+      "bytes": 271,
+      "path": "docs/audits/math/reference/approved-mapping-v1/verify-docs.log",
+      "sha256": "cb5a8e660e8608f15ce67ba20170be3086063393e8f019e20887720bb291f9a5"
+    },
+    {
+      "bytes": 38,
+      "path": "docs/audits/math/reference/approved-mapping-v1/verify-okf.log",
+      "sha256": "9f33232e7246fb704de3d5500de193f6b224aa0f2a97fd4e45e4932f5e0f07ed"
+    }
+  ],
+  "preservation": {
+    "application_test_config_unchanged": 914,
+    "approved_routes": [
+      "core/data/src/main/java/com/eli/ballisticspec/data/ble/AndroidBlePeripheralDataSource.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/dao/SectorDao.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/dao/ShotTimerDao.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/dao/TargetDao.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/entity/SectorEntities.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/entity/ShotTimerEntities.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/entity/TargetAnalysisEntity.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/mapper/ShootingProfileMapper.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/repository/DefaultActiveSessionRepository.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstSectorRepository.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerRepository.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstTargetRepository.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/scanner/AndroidDocumentScannerEngine.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/sensor/AndroidDeviceSensorDataSource.kt",
+      "core/data/src/main/java/com/eli/ballisticspec/data/weather/OpenMeteoWeatherDataSource.kt",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticFormatter.kt",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticTrajectoryModels.kt",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticsModels.kt",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/HitFactorModels.kt",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/PointF.kt",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/ProfileInput.kt",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/SectorModels.kt",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/ShootingProfile.kt",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/ShotTimerModels.kt",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/TargetContour.kt",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt"
+    ],
+    "existing_exclusions_unchanged": 9,
+    "math_history_unchanged": 6270,
+    "other_routes_unchanged": 410,
+    "production_source_records_unchanged": 443
+  },
+  "provenance": "Sole writer execution; parent-transcribed HIGH mapping handoff, not scientific approval",
+  "reviewed_artifacts": [
+    {
+      "archive": "docs/audits/math/reference/approved-mapping-v1/reviewed-build_source_scan.py.snapshot",
+      "path": "docs/audits/math/build_source_scan.py",
+      "sha256": "bdace1a10773356fcf0397f92b3ef3424958af3ea536b9faef916f45b83f2d6e"
+    },
+    {
+      "archive": "docs/audits/math/reference/approved-mapping-v1/reviewed-test_math_source_scan.py.snapshot",
+      "path": "scripts/agent/test_math_source_scan.py",
+      "sha256": "e4a57a850215929ed994288f853314de8a7ab961f1174121fd69bdd524a60640"
+    },
+    {
+      "archive": "docs/audits/math/reference/approved-mapping-v1/prepared-source-scan-current.md.snapshot",
+      "path": "docs/audits/math/source-scan-current.md",
+      "sha256": "0ed44561b21eaf38d695d96ec7adeab7493ae3d20848e0a869ed0991c5a83c61"
+    },
+    {
+      "archive": "docs/audits/math/reference/approved-mapping-v1/prepared-source-scan-current.manifest.json.snapshot",
+      "path": "docs/audits/math/source-scan-current.manifest.json",
+      "sha256": "59852bd1bedb0d7af17b5d9b15293f15611ef4c8745080c6a243fd4a904dd039"
+    }
+  ],
+  "scope": "33 exact HIGH whole-file model/data source mapping approvals; future-only binary cosmetic exclusion policy",
+  "sources": 443
+}

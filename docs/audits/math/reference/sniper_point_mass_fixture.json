@@ -1,0 +1,169 @@
+{
+  "source": "JBM BRL G1 Cd/NASA drag/Sierra conventional BC/ideal moist mixture/Magnus approximation",
+  "jbm_g1_sha256": "0e40f44240abc62427065d5bf2db67fe4522a093e8a9a6c839f2acc930074635",
+  "python": "3.14.7",
+  "scipy": "1.18.0",
+  "numpy": "2.5.3",
+  "solver": "DOP853 event crossing and Brent dry SIMPLE zero",
+  "coordinate_frame": "right-handed ground-fixed local: x forward/north, y up, z right/east; level look, latitude 0 degrees, azimuth 0 degrees",
+  "sign_convention": "drop_m is signed terminal y relative to line of sight (negative below); positive lateral_m is right/east; wind_xyz_mps is air velocity in this frame",
+  "velocity_convention": "drag Cd Mach argument and reported physical mach use projectile air-relative speed; speed_mps and energy_j use terminal ground-relative three-axis speed; ground_speed_sound_ratio is diagnostic only",
+  "force_convention": "gravity is (0,-9.80665,0) m/s^2 and Coriolis acceleration is -2 Omega cross ground-relative projectile velocity",
+  "zero_conditions": {
+    "distance_m": 100.0,
+    "sight_height_m": 0.0381,
+    "density_kg_m3": 1.225,
+    "sound_mps": 340.29,
+    "wind_xyz_mps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "omega_xyz_rad_s": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "projectile": {
+    "drag_model": "G1",
+    "bc_lb_per_in2": 0.5,
+    "mass_kg": 0.010886216879999999,
+    "muzzle_speed_mps": 800.0
+  },
+  "atmosphere_model": "ideal dry/vapor density with Rd=287.058, Rv=461.495 J/(kg K); Magnus-Tetens 6.1078*10^(7.5*T/(T+237.3)) hPa; sound=20.047*sqrt(K)*sqrt(1+0.3192*vapor_hPa/pressure_hPa), not CIPM metrology",
+  "normal": {
+    "rtol": 1e-10,
+    "atol": 1e-11,
+    "max_step_s": 0.005
+  },
+  "strict": {
+    "rtol": 1e-12,
+    "atol": 1e-13,
+    "max_step_s": 0.0025,
+    "max_abs_difference": {
+      "drop_m": 1.7939941088229716e-08,
+      "speed_mps": 8.05998297437327e-07,
+      "air_relative_speed_mps": 8.090353276202222e-07,
+      "time_s": 2.2348125572335675e-09,
+      "mach": 2.3742492416545247e-09,
+      "energy_j": 3.0412621754294378e-06
+    }
+  },
+  "application_tolerances": {
+    "drop_m": {
+      "absolute": 0.002,
+      "relative": 2e-05
+    },
+    "speed_mps": {
+      "absolute": 0.02,
+      "relative": 2e-05
+    },
+    "time_s": {
+      "absolute": 2e-05,
+      "relative": 1e-05
+    },
+    "mach": {
+      "absolute": 0.0001,
+      "relative": 2e-05
+    },
+    "energy_j": {
+      "absolute": 0.15,
+      "relative": 4e-05
+    }
+  },
+  "bore_rad": 0.001187618552176355,
+  "zero_residual_m": -7.901213862869516e-13,
+  "cases": [
+    {
+      "name": "humid_800m",
+      "range_m": 800.0,
+      "pressure_hpa": 1013.25,
+      "temperature_c": 30.0,
+      "humidity_percent": 100.0,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "omega_xyz_rad_s": [
+        7.2921159e-05,
+        0.0,
+        0.0
+      ],
+      "rho_kg_m3": 1.145937573344911,
+      "sound_mps": 351.36719552854714,
+      "drop_m": -6.821087724011825,
+      "lateral_m": 0.0003831429665029655,
+      "vx_mps": 421.19558854315426,
+      "vy_mps": -9.82377496264335,
+      "vz_mps": 0.0008348272564116617,
+      "speed_mps": 421.3101356049101,
+      "air_relative_speed_mps": 421.3101356049101,
+      "time_s": 1.3899317347014086,
+      "mach": 1.199059391333191,
+      "ground_speed_sound_ratio": 1.199059391333191,
+      "energy_j": 966.1638882099977
+    },
+    {
+      "name": "clock9_crosswind_1000m",
+      "range_m": 1000.0,
+      "pressure_hpa": 1013.25,
+      "temperature_c": 15.0,
+      "humidity_percent": 50.0,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "omega_xyz_rad_s": [
+        7.2921159e-05,
+        0.0,
+        0.0
+      ],
+      "rho_kg_m3": 1.2210819742834165,
+      "sound_mps": 340.7541614011652,
+      "drop_m": -13.273100036161557,
+      "lateral_m": 21.14030646996929,
+      "vx_mps": 345.9355126450291,
+      "vy_mps": -13.343322389934034,
+      "vz_mps": 17.028986413601597,
+      "speed_mps": 346.61132344407827,
+      "air_relative_speed_mps": 346.4356655352323,
+      "time_s": 1.9546429513568506,
+      "mach": 1.0166733228163818,
+      "ground_speed_sound_ratio": 1.0171888202885877,
+      "energy_j": 653.931834041915
+    },
+    {
+      "name": "clock3_crosswind_1000m",
+      "range_m": 1000.0,
+      "pressure_hpa": 1013.25,
+      "temperature_c": 15.0,
+      "humidity_percent": 50.0,
+      "wind_xyz_mps": [
+        0.0,
+        0.0,
+        -30.0
+      ],
+      "omega_xyz_rad_s": [
+        7.2921159e-05,
+        0.0,
+        0.0
+      ],
+      "rho_kg_m3": 1.2210819742834165,
+      "sound_mps": 340.7541614011652,
+      "drop_m": -13.27679940444717,
+      "lateral_m": -21.138220072512134,
+      "vx_mps": 345.9354244027472,
+      "vy_mps": -13.348199476245025,
+      "vz_mps": -17.025834692364853,
+      "speed_mps": 346.61126832943296,
+      "air_relative_speed_mps": 346.43588331954913,
+      "time_s": 1.9546430381188424,
+      "mach": 1.0166739619408343,
+      "ground_speed_sound_ratio": 1.0171886585454557,
+      "energy_j": 653.9316260786097
+    }
+  ]
+}

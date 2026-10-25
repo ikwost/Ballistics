@@ -1,0 +1,30 @@
+{
+  "status": "W07 projection PREPARATION ONLY; nohelper/Canvasedit/testexecution;missinghelpernotRED",
+  "policy": "Allliteralaxes/angles/tolerancesfrozenbeforeoutputs; localpivotpolicy fromhighincluded;newtestsourcepreparednotcompiled",
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/w07-ellipse-projection-predeclared-policy.json",
+      "sha256": "6E3EA67A6C0C8554F892FAA1DBDFC3D1FD7A38C8A5BA9B578873C55550E74F9D"
+    },
+    {
+      "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/components/WezEllipseGeometryTest.kt",
+      "sha256": "716A74BAB2B5537AC385A7C438C1DC15911DB251549B3CE0D8C0E00BC7FFF8C9"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-ellipse-projection-pretest.kt.snapshot",
+      "sha256": "716A74BAB2B5537AC385A7C438C1DC15911DB251549B3CE0D8C0E00BC7FFF8C9"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-resumption-review-packet.json",
+      "sha256": "9140E5BAE40DA273028C8C6F8AF008D9EFF4A38C0F0ABB6E748F664D991E9C0B"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+      "sha256": "5C616C53B2497A597BA5566B65C5E1C45F622EAD10015603FC0813DB275A403F"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/WezEllipseRenderingTest.kt",
+      "sha256": "D6FC0F2B5F896C5B24FF6A5F12B8FE1DE5D025DF19C232402334415FF32D1F84"
+    }
+  ]
+}

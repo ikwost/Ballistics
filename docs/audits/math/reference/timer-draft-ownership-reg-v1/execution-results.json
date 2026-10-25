@@ -1,0 +1,217 @@
+{
+  "utc": "2026-10-14T15:32:07.107242+00:00",
+  "attempts": [
+    {
+      "attempt": "feature-attempt1",
+      "run": {
+        "endUtc": "2026-10-14T15:21:49.4045474Z",
+        "startUtc": "2026-10-14T15:21:49.2020171Z",
+        "command": "run_test.ps1 -Module :feature:shottimer:impl -Class ShotTimerDraftOwnershipTest -q",
+        "nativeExit": 5,
+        "capture": "Derived UTF8 PowerShell-rendered streams; not native process byte stream or complete Gradle stdout"
+      },
+      "preRun": "feature-attempt1/pre-run.json",
+      "sourceArchive": "feature-attempt1/sources-oracles.zip",
+      "classification": "NOT_EXECUTED_PRE_GRADLE_ACCESS_DENIED",
+      "xml": null,
+      "xmlMetadata": null,
+      "suite": null,
+      "sourceDeclarationsEqualXml": null
+    },
+    {
+      "attempt": "feature-attempt2",
+      "run": {
+        "endUtc": "2026-10-14T15:22:28.8730021Z",
+        "startUtc": "2026-10-14T15:22:17.3289610Z",
+        "command": "run_test.ps1 -Module :feature:shottimer:impl -Class ShotTimerDraftOwnershipTest -q",
+        "nativeExit": 1,
+        "capture": "Derived UTF8 PowerShell-rendered streams; not native process byte stream or complete Gradle stdout"
+      },
+      "preRun": "feature-attempt2/pre-run.json",
+      "sourceArchive": "feature-attempt2/sources-oracles.zip",
+      "classification": "NOT_EXECUTED_COMPILER_KOIN_GRAPH",
+      "xml": null,
+      "xmlMetadata": null,
+      "suite": null,
+      "sourceDeclarationsEqualXml": null
+    },
+    {
+      "attempt": "feature-attempt3",
+      "run": {
+        "endUtc": "2026-10-14T15:24:29.3308092Z",
+        "startUtc": "2026-10-14T15:24:01.8230628Z",
+        "command": "run_test.ps1 -Module :feature:shottimer:impl -Class ShotTimerDraftOwnershipTest -q",
+        "nativeExit": 1,
+        "capture": "Derived UTF8 PowerShell-rendered streams; not native process byte stream or complete Gradle stdout"
+      },
+      "preRun": "feature-attempt3/pre-run.json",
+      "sourceArchive": "feature-attempt3/sources-oracles.zip",
+      "classification": "EXECUTED_FRESH_XML",
+      "xml": "feature-attempt3/tests.xml",
+      "xmlMetadata": "feature-attempt3/xml-metadata.json",
+      "suite": {
+        "name": "com.eli.ballisticspec.shottimer.service.ShotTimerDraftOwnershipTest",
+        "tests": "16",
+        "skipped": "0",
+        "failures": "8",
+        "errors": "0",
+        "timestamp": "2026-10-14T15:24:07.655Z",
+        "hostname": "ELIYAHUOST",
+        "time": "21.416"
+      },
+      "sourceDeclarationsEqualXml": true
+    },
+    {
+      "attempt": "feature-attempt4",
+      "run": {
+        "endUtc": "2026-10-14T15:26:42.7504809Z",
+        "startUtc": "2026-10-14T15:26:34.2255607Z",
+        "command": "run_test.ps1 -Module :feature:shottimer:impl -Class ShotTimerDraftOwnershipTest -q",
+        "nativeExit": 1,
+        "capture": "Derived UTF8 PowerShell-rendered streams; not native process bytes or complete Gradle stdout"
+      },
+      "preRun": "feature-attempt4/pre-run.json",
+      "sourceArchive": "feature-attempt4/sources-oracles.zip",
+      "classification": "EXECUTED_FRESH_XML",
+      "xml": "feature-attempt4/tests.xml",
+      "xmlMetadata": "feature-attempt4/xml-metadata.json",
+      "suite": {
+        "name": "com.eli.ballisticspec.shottimer.service.ShotTimerDraftOwnershipTest",
+        "tests": "16",
+        "skipped": "0",
+        "failures": "8",
+        "errors": "0",
+        "timestamp": "2026-10-14T15:26:36.874Z",
+        "hostname": "ELIYAHUOST",
+        "time": "5.609"
+      },
+      "sourceDeclarationsEqualXml": true
+    },
+    {
+      "attempt": "feature-attempt5",
+      "run": {
+        "endUtc": "2026-10-14T15:30:51.6794883Z",
+        "startUtc": "2026-10-14T15:30:42.7547378Z",
+        "command": "run_test.ps1 -Module :feature:shottimer:impl -Class ShotTimerDraftOwnershipTest -q",
+        "nativeExit": 1,
+        "capture": "Derived UTF8 PowerShell-rendered streams; not native process bytes or complete Gradle stdout"
+      },
+      "preRun": "feature-attempt5/pre-run.json",
+      "sourceArchive": "feature-attempt5/sources-oracles.zip",
+      "classification": "EXECUTED_FRESH_XML",
+      "xml": "feature-attempt5/tests.xml",
+      "xmlMetadata": "feature-attempt5/xml-metadata.json",
+      "suite": {
+        "name": "com.eli.ballisticspec.shottimer.service.ShotTimerDraftOwnershipTest",
+        "tests": "16",
+        "skipped": "0",
+        "failures": "8",
+        "errors": "0",
+        "timestamp": "2026-10-14T15:30:45.930Z",
+        "hostname": "ELIYAHUOST",
+        "time": "5.512"
+      },
+      "sourceDeclarationsEqualXml": true
+    },
+    {
+      "attempt": "repository-attempt1",
+      "run": {
+        "endUtc": "2026-10-14T15:27:03.2673536Z",
+        "startUtc": "2026-10-14T15:27:03.0754153Z",
+        "command": "run_test.ps1 -Module :core:data -Class OfflineFirstShotTimerDraftOrderingTest -q",
+        "nativeExit": 5,
+        "capture": "Derived UTF8 PS-rendered streams, not native process bytes"
+      },
+      "preRun": "repository-attempt1/pre-run.json",
+      "sourceArchive": "repository-attempt1/sources-oracles.zip",
+      "classification": "NOT_EXECUTED_PRE_GRADLE_ACCESS_DENIED",
+      "xml": null,
+      "xmlMetadata": null,
+      "suite": null,
+      "sourceDeclarationsEqualXml": null
+    },
+    {
+      "attempt": "repository-attempt2",
+      "run": {
+        "endUtc": "2026-10-14T15:27:47.2992460Z",
+        "startUtc": "2026-10-14T15:27:41.9048522Z",
+        "command": "run_test.ps1 -Module :core:data -Class OfflineFirstShotTimerDraftOrderingTest -q",
+        "nativeExit": 1,
+        "capture": "Derived UTF8 PS-rendered streams, not native process bytes"
+      },
+      "preRun": "repository-attempt2/pre-run.json",
+      "sourceArchive": "repository-attempt2/sources-oracles.zip",
+      "classification": "EXECUTED_FRESH_XML",
+      "xml": "repository-attempt2/tests.xml",
+      "xmlMetadata": "repository-attempt2/xml-metadata.json",
+      "suite": {
+        "name": "com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingTest",
+        "tests": "7",
+        "skipped": "0",
+        "failures": "4",
+        "errors": "0",
+        "timestamp": "2026-10-14T15:27:46.937Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.192"
+      },
+      "sourceDeclarationsEqualXml": true
+    },
+    {
+      "attempt": "room-attempt1",
+      "run": {
+        "endUtc": "2026-10-14T15:27:03.3724353Z",
+        "startUtc": "2026-10-14T15:27:03.3077940Z",
+        "command": "run_test.ps1 -Module :core:data -Class OfflineFirstShotTimerDraftRoomTest -q",
+        "nativeExit": 5,
+        "capture": "Derived UTF8 PS-rendered streams, not native process bytes"
+      },
+      "preRun": "room-attempt1/pre-run.json",
+      "sourceArchive": "room-attempt1/sources-oracles.zip",
+      "classification": "NOT_EXECUTED_PRE_GRADLE_ACCESS_DENIED",
+      "xml": null,
+      "xmlMetadata": null,
+      "suite": null,
+      "sourceDeclarationsEqualXml": null
+    },
+    {
+      "attempt": "room-attempt2",
+      "run": {
+        "endUtc": "2026-10-14T15:28:24.9928893Z",
+        "startUtc": "2026-10-14T15:28:18.2390093Z",
+        "command": "run_test.ps1 -Module :core:data -Class OfflineFirstShotTimerDraftRoomTest -q",
+        "nativeExit": 0,
+        "capture": "Derived UTF8 PS-rendered streams, not native process bytes"
+      },
+      "preRun": "room-attempt2/pre-run.json",
+      "sourceArchive": "room-attempt2/sources-oracles.zip",
+      "classification": "EXECUTED_FRESH_XML",
+      "xml": "room-attempt2/tests.xml",
+      "xmlMetadata": "room-attempt2/xml-metadata.json",
+      "suite": {
+        "name": "com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftRoomTest",
+        "tests": "3",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-14T15:28:20.656Z",
+        "hostname": "ELIYAHUOST",
+        "time": "4.154"
+      },
+      "sourceDeclarationsEqualXml": true
+    }
+  ],
+  "finalSuites": [
+    "feature-attempt5/xml-metadata.json",
+    "repository-attempt2/xml-metadata.json",
+    "room-attempt2/xml-metadata.json"
+  ],
+  "selectedFinalMethods": 26,
+  "genuinePolicyFailureRecords": 12,
+  "passingControls": 14,
+  "executedSuites": 5,
+  "preGradleDenied": 3,
+  "compilerBlocked": 1,
+  "noDiBypass": true,
+  "initialFeatureQualification": "feature-attempt3:5 ownership assertions+3 fixture scheduler timeouts+8PASS; timeout cases never reclassified as runtime RED",
+  "rawCaptures": "UTF8 log/bin pairs are derived PS rendered all-streams summaries/excerpts, not native process byte streams or full Gradle stdout."
+}

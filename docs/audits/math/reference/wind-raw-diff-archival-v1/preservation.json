@@ -1,0 +1,105 @@
+{
+  "baseline_count": 917,
+  "unchanged": 909,
+  "explicit_task_changes": [
+    {
+      "before": {
+        "path": "docs/agent-workflows.md",
+        "bytes": 21952,
+        "sha256": "235A92B88BDA3709F6EE27C58321EFC20E80A419355EE5A766E3D0EC365A3997"
+      },
+      "after": {
+        "path": "docs/agent-workflows.md",
+        "bytes": 22777,
+        "sha256": "17D7C64217ABE6D7A7D0BBFA91C8D6FD399FDAE43679DF3A74A7F7EC641B1A63"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/audits/math/reference/index.md",
+        "bytes": 6297,
+        "sha256": "4C4B20064FAFE14C99DEC142ED96A250DBA97648B48D2FE3B0F7464FA6F63A45"
+      },
+      "after": {
+        "path": "docs/audits/math/reference/index.md",
+        "bytes": 6408,
+        "sha256": "8840F7199933A64BB0837F483AAF1440E460C188419D34F7A14D43CEC3EA57D4"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/audits/math/reference/s2-wind-execution-v1/attempt2-baseline-worktree.diff.txt",
+        "bytes": 5736699,
+        "sha256": "8692E27CEFCA8E5F540E54112A3564B70445B30C0DB4B4A336162C6E9266C86F"
+      },
+      "after": {
+        "path": "docs/audits/math/reference/s2-wind-execution-v1/attempt2-baseline-worktree.diff.txt",
+        "bytes": 728,
+        "sha256": "89E7CB175B527FE9C3F932044A71DB1D3ADCE06FDCBDFB143B12367847D485A5"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/audits/math/reference/s2-wind-execution-v1/baseline-worktree.diff.txt",
+        "bytes": 5736699,
+        "sha256": "8692E27CEFCA8E5F540E54112A3564B70445B30C0DB4B4A336162C6E9266C86F"
+      },
+      "after": {
+        "path": "docs/audits/math/reference/s2-wind-execution-v1/baseline-worktree.diff.txt",
+        "bytes": 710,
+        "sha256": "33AD81E27ED1694BE3C864FBF2D71D3E9498A8B53AC42DFCFE64F5F07D97ECD9"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/agent/common.ps1",
+        "bytes": 83658,
+        "sha256": "E5C2342EA220041A259880AC28F7C7670F2812A515BF1530ECB9E70332CDE6FF"
+      },
+      "after": {
+        "path": "scripts/agent/common.ps1",
+        "bytes": 89948,
+        "sha256": "B27E350030AFA1588CFE91D55D0C3D409D34416A35C1180C30448A60E6B61D3D"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/agent/documentation.psd1",
+        "bytes": 5617,
+        "sha256": "26868198CC2EB1737B5C47039108F0630237AFA6915F74C7AE1E297C9C728ED3"
+      },
+      "after": {
+        "path": "scripts/agent/documentation.psd1",
+        "bytes": 5814,
+        "sha256": "A3112645EB5A25F35136B4F4A6AFD1751093BD167A34A2B6EC364DA3D7C88235"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/agent/test_agent_tools.ps1",
+        "bytes": 93999,
+        "sha256": "706F29BE3AECAF5D33B68F8538456ECB4F01AF697B9957B4A04AE4907BB70BAD"
+      },
+      "after": {
+        "path": "scripts/agent/test_agent_tools.ps1",
+        "bytes": 94155,
+        "sha256": "D87EA18548D068E1E7795462017ADF871BA8403FC2DDC5A905378067EF75DCBC"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/agent/verify_docs.ps1",
+        "bytes": 7876,
+        "sha256": "1B921BAFF8574124258683EC39193F1030E3D2D037572799C3C62C3C1F8963B6"
+      },
+      "after": {
+        "path": "scripts/agent/verify_docs.ps1",
+        "bytes": 8026,
+        "sha256": "1984A45682743CAB847411E00BC27823EEC9FD19FC93A4DCC50AEE48CD4A0448"
+      }
+    }
+  ],
+  "unexpected_changes": [],
+  "final_source_archive_verified": true,
+  "scope": "All hashes are final-publication observations; frozen internal archive evidence retains exact source versions."
+}

@@ -1,0 +1,18 @@
+{
+  "provenance": "Direct parent /root task messages relaying actual user async policy answers during this assignment; original UI reply bytes unavailable here.",
+  "countdown": {
+    "user_choice": "Elapsed time with preserved pause fractions (recommended)",
+    "accepted": true,
+    "meaning": "Elapsed running time includes background/delayed wake time. Preserve paused remaining milliseconds; display ceiling seconds. Capture monotonic deadline at the action time.",
+    "current_assignment": "Characterize existing nominal ticks first; production is READ-ONLY pending native baseline and a separate bounded implementation grant.",
+    "stage_time_limit_wiring": "OUTSIDE accepted countdown policy scope",
+    "w18_stopwatch": "UNCHANGED"
+  },
+  "future_partial_save": {
+    "user_choice": "Report failure and allow safe retry (recommended)",
+    "accepted": true,
+    "meaning": "Use existing stores, report failure and permit safe retry; not rollback.",
+    "scope": "Future APP02/U07 assignment; NOT current countdown work"
+  },
+  "historical_packets": "Earlier frozen unanswered statuses remain historical and unchanged."
+}

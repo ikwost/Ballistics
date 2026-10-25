@@ -1,0 +1,459 @@
+{
+    "packetSha256":  "C310EAC79AB53C213D97197B72562ACC6B92826F7826A537DEE49A69D02AD060",
+    "artifactRecords":  72,
+    "sources":  [
+                    {
+                        "path":  "app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageLaunchOccurrenceTest.kt",
+                        "expected":  "12D071C8447FFDF4A46568FAA98C528FC1E6E9127DCF80764BC1C43A88A10A96",
+                        "actual":  "12D071C8447FFDF4A46568FAA98C528FC1E6E9127DCF80764BC1C43A88A10A96",
+                        "exact":  true
+                    },
+                    {
+                        "path":  "app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageLifecycleFixture.kt",
+                        "expected":  "1EE9E6C70280A1BCCD07928D944E0687E38CBA34AE5FEF14541F3B3168F388F5",
+                        "actual":  "1EE9E6C70280A1BCCD07928D944E0687E38CBA34AE5FEF14541F3B3168F388F5",
+                        "exact":  true
+                    },
+                    {
+                        "path":  "app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageRegistrationRestorationTest.kt",
+                        "expected":  "72C4989865BBD8358B2219164F0DC8A544A2C7638E0AD6E4C9248BC612F521B3",
+                        "actual":  "72C4989865BBD8358B2219164F0DC8A544A2C7638E0AD6E4C9248BC612F521B3",
+                        "exact":  true
+                    }
+                ],
+    "artifacts":  [
+                      {
+                          "path":  "baseline.diff",
+                          "expected":  "3A131FE275FF3E0E6480083A51B192870B6234AE88BFA2BFC121FE5D4F37B844",
+                          "actual":  "3A131FE275FF3E0E6480083A51B192870B6234AE88BFA2BFC121FE5D4F37B844",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "baseline-status.txt",
+                          "expected":  "F0D75EB8AEAE6CF43EE17679C53A6C70F8EA568B16F7F28BBB3E4929AF02670D",
+                          "actual":  "F0D75EB8AEAE6CF43EE17679C53A6C70F8EA568B16F7F28BBB3E4929AF02670D",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "completion.json",
+                          "expected":  "09496F2DE36710DD42F4BD1305DC1B026AC82C2BA3B33B78D383088F7CF0D2C9",
+                          "actual":  "09496F2DE36710DD42F4BD1305DC1B026AC82C2BA3B33B78D383088F7CF0D2C9",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "execution-report.md",
+                          "expected":  "9CE297E463E11B4ADE1861AB81D4766B17ED9683555CF8410DF7B9A5DEF86037",
+                          "actual":  "9CE297E463E11B4ADE1861AB81D4766B17ED9683555CF8410DF7B9A5DEF86037",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "fixture-attempt-3.kt",
+                          "expected":  "95F28DE5148C5100109DBBBD1584553A5E4F9E397CF261E15546F834B91A79A2",
+                          "actual":  "95F28DE5148C5100109DBBBD1584553A5E4F9E397CF261E15546F834B91A79A2",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "fixture-saved-write-observation.kt",
+                          "expected":  "1EE9E6C70280A1BCCD07928D944E0687E38CBA34AE5FEF14541F3B3168F388F5",
+                          "actual":  "1EE9E6C70280A1BCCD07928D944E0687E38CBA34AE5FEF14541F3B3168F388F5",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "gate-capture-setup-failure.txt",
+                          "expected":  "6C22A371162DDF890892EBA6C62642CAAE1E3B70C0BDA357F48866E4C71C30F3",
+                          "actual":  "6C22A371162DDF890892EBA6C62642CAAE1E3B70C0BDA357F48866E4C71C30F3",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "index.md",
+                          "expected":  "CFAE57D6E4696D68A5B5FE4751BCEDCE8C08118A7CAE494C98F3088E834CFFFA",
+                          "actual":  "CFAE57D6E4696D68A5B5FE4751BCEDCE8C08118A7CAE494C98F3088E834CFFFA",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "occurrence-attempt-1.xml",
+                          "expected":  "112C5A73249C907FAE76E5A4E0EF8F30FCF3848F4283AE750419F38C3391F03A",
+                          "actual":  "112C5A73249C907FAE76E5A4E0EF8F30FCF3848F4283AE750419F38C3391F03A",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "occurrence-attempt-1-exit.txt",
+                          "expected":  "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9",
+                          "actual":  "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "occurrence-attempt-1-runner.txt",
+                          "expected":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "actual":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "occurrence-attempt-1-start.txt",
+                          "expected":  "A865FC8FAAFB125C268666E8ED41FAB85A9B4A1BAD7FAB6A5A521A53BE7C9FC4",
+                          "actual":  "A865FC8FAAFB125C268666E8ED41FAB85A9B4A1BAD7FAB6A5A521A53BE7C9FC4",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "occurrence-observed.xml",
+                          "expected":  "E624A0EF85672026290D6A199B76C24A1FC0F892FE9729B2ED23DEEFA053EEDE",
+                          "actual":  "E624A0EF85672026290D6A199B76C24A1FC0F892FE9729B2ED23DEEFA053EEDE",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "occurrence-observed-exit.txt",
+                          "expected":  "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9",
+                          "actual":  "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "occurrence-observed-runner.txt",
+                          "expected":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "actual":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "occurrence-observed-start.txt",
+                          "expected":  "FD8C01B52894106D7DD4B0B0B998F00EF5D54A05E06D692731B1B8E9974276A4",
+                          "actual":  "FD8C01B52894106D7DD4B0B0B998F00EF5D54A05E06D692731B1B8E9974276A4",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "occurrence-observed-stderr.txt",
+                          "expected":  "77802D4AC1A4CEA450B55386F763C318FCD1F0E3D9A8263A48BCC6D83B33FDC0",
+                          "actual":  "77802D4AC1A4CEA450B55386F763C318FCD1F0E3D9A8263A48BCC6D83B33FDC0",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "occurrence-observed-stdout.txt",
+                          "expected":  "A2AACC03DB264FB89D9D3757DE2FC98E1F9016234FF3EB94C53CA4A5C7C90A5E",
+                          "actual":  "A2AACC03DB264FB89D9D3757DE2FC98E1F9016234FF3EB94C53CA4A5C7C90A5E",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "occurrence-plan.json",
+                          "expected":  "91BBFFC6B683F0FBF87A6A66A1C28B51B7BCE7A6E45750434D68360B24AD26E0",
+                          "actual":  "91BBFFC6B683F0FBF87A6A66A1C28B51B7BCE7A6E45750434D68360B24AD26E0",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "occurrence-runtime-stderr.txt",
+                          "expected":  "77802D4AC1A4CEA450B55386F763C318FCD1F0E3D9A8263A48BCC6D83B33FDC0",
+                          "actual":  "77802D4AC1A4CEA450B55386F763C318FCD1F0E3D9A8263A48BCC6D83B33FDC0",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "occurrence-runtime-stdout.txt",
+                          "expected":  "F8E58CF71E09355362A95F6E5BDBCE192C68B2D44C2171F8EB3A1005710937D2",
+                          "actual":  "F8E58CF71E09355362A95F6E5BDBCE192C68B2D44C2171F8EB3A1005710937D2",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "oracles.json",
+                          "expected":  "BA429EED24D2E4FF2EA07211EE3F5A9B2C2648E85EC090C48002F34648C85537",
+                          "actual":  "BA429EED24D2E4FF2EA07211EE3F5A9B2C2648E85EC090C48002F34648C85537",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "owned.diff",
+                          "expected":  "59F3A33EEDB2B30D01E207AC35B73D106D1948935187086F489BB6AFFB1595FB",
+                          "actual":  "59F3A33EEDB2B30D01E207AC35B73D106D1948935187086F489BB6AFFB1595FB",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "preservation-after.json",
+                          "expected":  "99166C7CC8BDC18BF2690A1892BA45778BB6A5F2B4B573CB1809EE216CC4AC38",
+                          "actual":  "99166C7CC8BDC18BF2690A1892BA45778BB6A5F2B4B573CB1809EE216CC4AC38",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "preservation-before.json",
+                          "expected":  "DEA9375246EB1AC3D83BEC7C1501285F41487C629B190848CD1C97739BD82C20",
+                          "actual":  "DEA9375246EB1AC3D83BEC7C1501285F41487C629B190848CD1C97739BD82C20",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-attempt-1-exit.txt",
+                          "expected":  "EF2D127DE37B942BAAD06145E54B0C619A1F22327B2EBBCFBEC78F5564AFE39D",
+                          "actual":  "EF2D127DE37B942BAAD06145E54B0C619A1F22327B2EBBCFBEC78F5564AFE39D",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-attempt-1-runner.txt",
+                          "expected":  "93C3C447003CE1C61EF2D4E256152AEFD195B8472A757B80ED4085C69C996307",
+                          "actual":  "93C3C447003CE1C61EF2D4E256152AEFD195B8472A757B80ED4085C69C996307",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-attempt-1-start.txt",
+                          "expected":  "2201C0E428E9CD30DE0417B0992850C23F0329641203CB12959A65CB9F7FBCA9",
+                          "actual":  "2201C0E428E9CD30DE0417B0992850C23F0329641203CB12959A65CB9F7FBCA9",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-attempt-2-exit.txt",
+                          "expected":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B",
+                          "actual":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-attempt-2-runner.txt",
+                          "expected":  "3627E2F98BFE3C70AA90DD8AF237526CC7E1346343CA1EEBEDA2A0932C022984",
+                          "actual":  "3627E2F98BFE3C70AA90DD8AF237526CC7E1346343CA1EEBEDA2A0932C022984",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-attempt-2-start.txt",
+                          "expected":  "C1782F0E74C779CC09411936DB97C246135E7D907888BA99CB2EC555952E93BB",
+                          "actual":  "C1782F0E74C779CC09411936DB97C246135E7D907888BA99CB2EC555952E93BB",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-attempt-3.xml",
+                          "expected":  "C9508155A1F608E466F99C91892E5E1AA8C2B6100D0951922542E5368D4C317B",
+                          "actual":  "C9508155A1F608E466F99C91892E5E1AA8C2B6100D0951922542E5368D4C317B",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-attempt-3-exit.txt",
+                          "expected":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B",
+                          "actual":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-attempt-3-runner.txt",
+                          "expected":  "7CE89B5CB9255E64B63D4CC1F159F7A1D43A73BA41FF72AA0C26C22E7AFF2925",
+                          "actual":  "7CE89B5CB9255E64B63D4CC1F159F7A1D43A73BA41FF72AA0C26C22E7AFF2925",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-attempt-3-start.txt",
+                          "expected":  "2A4534B6376E957D0D2BA345C6063A378FFAE253FE2583C8682533AB95607A1C",
+                          "actual":  "2A4534B6376E957D0D2BA345C6063A378FFAE253FE2583C8682533AB95607A1C",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-observed.xml",
+                          "expected":  "72FC2EB8F5D2EB42879B1F0C710AC3D6BF387CECFB092A9600D0F89C66974C82",
+                          "actual":  "72FC2EB8F5D2EB42879B1F0C710AC3D6BF387CECFB092A9600D0F89C66974C82",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-observed-exit.txt",
+                          "expected":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B",
+                          "actual":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-observed-runner.txt",
+                          "expected":  "A760BB585AF3ACA3C06C94ADEE6F0C05AFB63313BF9226406E5540956104F6A5",
+                          "actual":  "A760BB585AF3ACA3C06C94ADEE6F0C05AFB63313BF9226406E5540956104F6A5",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-observed-start.txt",
+                          "expected":  "F34A8214E3D2FE8B135A102F10CB1618A5FF5F1F5A17119C93252B0957A7AA60",
+                          "actual":  "F34A8214E3D2FE8B135A102F10CB1618A5FF5F1F5A17119C93252B0957A7AA60",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-observed-stderr.txt",
+                          "expected":  "207D1EC1BABD9B22FDB4A0FDC0C4CC08CCF7452364DBA87C48BB7AA378AEB8AC",
+                          "actual":  "207D1EC1BABD9B22FDB4A0FDC0C4CC08CCF7452364DBA87C48BB7AA378AEB8AC",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-observed-stdout.txt",
+                          "expected":  "803E5A044BFEAD94871ACC4B8191A5551A95CFDD323C64696906C890F7618BD0",
+                          "actual":  "803E5A044BFEAD94871ACC4B8191A5551A95CFDD323C64696906C890F7618BD0",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-plan.json",
+                          "expected":  "8A0F6E25CD515113301AF7B3EEB9E8F9F5EDE98B7297756B4FE37373472687E3",
+                          "actual":  "8A0F6E25CD515113301AF7B3EEB9E8F9F5EDE98B7297756B4FE37373472687E3",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-runtime-stderr.txt",
+                          "expected":  "F8FDC5716CAB9C3CE6F581C87EC2D8316DD3782075ECE62FEF0BA99E432001F5",
+                          "actual":  "F8FDC5716CAB9C3CE6F581C87EC2D8316DD3782075ECE62FEF0BA99E432001F5",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "registration-runtime-stdout.txt",
+                          "expected":  "71F1082DF181011B740C3B03EACE48576DA52B2922E26C6F310C7272C3DD3461",
+                          "actual":  "71F1082DF181011B740C3B03EACE48576DA52B2922E26C6F310C7272C3DD3461",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "tested-versions-attempt-1.json",
+                          "expected":  "B80892D45EB06E554B3819599C74206B740C7BA917FC48C101A09556D5751DE2",
+                          "actual":  "B80892D45EB06E554B3819599C74206B740C7BA917FC48C101A09556D5751DE2",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "tested-versions-attempt-1.zip",
+                          "expected":  "3F24D436C59E09A8F462CE36C640910EF3B91FCEDAEAE400763E025660E784C1",
+                          "actual":  "3F24D436C59E09A8F462CE36C640910EF3B91FCEDAEAE400763E025660E784C1",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "tested-versions-final.json",
+                          "expected":  "5C27D8ED08E4BBC808F1D801D77AD9E883053D0EE6D8C200285DD926CDB87F6C",
+                          "actual":  "5C27D8ED08E4BBC808F1D801D77AD9E883053D0EE6D8C200285DD926CDB87F6C",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "tested-versions-final.zip",
+                          "expected":  "ACE437964D6EF5845261D9D97D46667459009CB81318C4883C0AF2B343243BBB",
+                          "actual":  "ACE437964D6EF5845261D9D97D46667459009CB81318C4883C0AF2B343243BBB",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "tested-versions-observed.json",
+                          "expected":  "E8028B0E424BBDDD4B97D95ADD50790A4CF132ED8A130B39A80BFF34AB54F599",
+                          "actual":  "E8028B0E424BBDDD4B97D95ADD50790A4CF132ED8A130B39A80BFF34AB54F599",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "tested-versions-observed.zip",
+                          "expected":  "F927DD86531AFDDEEBF50ED5B981774FC111C010D88E4CE28A61E76BAA973E42",
+                          "actual":  "F927DD86531AFDDEEBF50ED5B981774FC111C010D88E4CE28A61E76BAA973E42",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-docs.txt",
+                          "expected":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "actual":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-docs-allstreams.txt",
+                          "expected":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "actual":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-docs-allstreams-exit.txt",
+                          "expected":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "actual":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-docs-allstreams-start.txt",
+                          "expected":  "F7D549E938B3205D008F47A7F41AB3308CDDD5354E5EFB820BFBCA546498D9E2",
+                          "actual":  "F7D549E938B3205D008F47A7F41AB3308CDDD5354E5EFB820BFBCA546498D9E2",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-docs-allstreams-stderr.bin",
+                          "expected":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "actual":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-docs-allstreams-stdout.bin",
+                          "expected":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "actual":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-docs-capture.bin",
+                          "expected":  "429802CD7621CD9AE6D5D381804B799E7C7CA17C771F29D22D546CDE8BBC2BA3",
+                          "actual":  "429802CD7621CD9AE6D5D381804B799E7C7CA17C771F29D22D546CDE8BBC2BA3",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-docs-capture.txt",
+                          "expected":  "429802CD7621CD9AE6D5D381804B799E7C7CA17C771F29D22D546CDE8BBC2BA3",
+                          "actual":  "429802CD7621CD9AE6D5D381804B799E7C7CA17C771F29D22D546CDE8BBC2BA3",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-docs-capture-exit.txt",
+                          "expected":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B",
+                          "actual":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-docs-capture-start.txt",
+                          "expected":  "F05E338EBE1B07EBCD946257572F2F8618F7F85CDEF270CB7EC3943139D62B68",
+                          "actual":  "F05E338EBE1B07EBCD946257572F2F8618F7F85CDEF270CB7EC3943139D62B68",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-docs-exit.txt",
+                          "expected":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B",
+                          "actual":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-okf.txt",
+                          "expected":  "2A0A3D792CB7B0E01AC8870F2CBEF9B96B7D68DE99AC97CEF1F837CD9B28DDE3",
+                          "actual":  "2A0A3D792CB7B0E01AC8870F2CBEF9B96B7D68DE99AC97CEF1F837CD9B28DDE3",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-okf-allstreams.txt",
+                          "expected":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "actual":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-okf-allstreams-exit.txt",
+                          "expected":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "actual":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-okf-allstreams-start.txt",
+                          "expected":  "21841C8538A47B5F22100529AE89CBDEAB6A870CF19D327C4B11648093D3E339",
+                          "actual":  "21841C8538A47B5F22100529AE89CBDEAB6A870CF19D327C4B11648093D3E339",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-okf-allstreams-stderr.bin",
+                          "expected":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "actual":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-okf-allstreams-stdout.bin",
+                          "expected":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "actual":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-okf-capture.bin",
+                          "expected":  "2A0A3D792CB7B0E01AC8870F2CBEF9B96B7D68DE99AC97CEF1F837CD9B28DDE3",
+                          "actual":  "2A0A3D792CB7B0E01AC8870F2CBEF9B96B7D68DE99AC97CEF1F837CD9B28DDE3",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-okf-capture.txt",
+                          "expected":  "2A0A3D792CB7B0E01AC8870F2CBEF9B96B7D68DE99AC97CEF1F837CD9B28DDE3",
+                          "actual":  "2A0A3D792CB7B0E01AC8870F2CBEF9B96B7D68DE99AC97CEF1F837CD9B28DDE3",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-okf-capture-exit.txt",
+                          "expected":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B",
+                          "actual":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-okf-capture-start.txt",
+                          "expected":  "DF28C68CB98B5227D7424FA26F841D8ACDB73AE119696768D6E27F778B631A2A",
+                          "actual":  "DF28C68CB98B5227D7424FA26F841D8ACDB73AE119696768D6E27F778B631A2A",
+                          "exact":  true
+                      },
+                      {
+                          "path":  "verify-okf-exit.txt",
+                          "expected":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B",
+                          "actual":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B",
+                          "exact":  true
+                      }
+                  ],
+    "allExact":  true
+}

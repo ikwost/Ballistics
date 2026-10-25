@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" tests="59" skipped="0" failures="0" errors="0" timestamp="2026-10-14T05:10:34.660Z" hostname="ELIYAHUOST" time="43.777">
+  <properties/>
+  <testcase name="target_zero_yards_preset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="13.509"/>
+  <testcase name="favorites_target_dismissExplanation" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="1.214"/>
+  <testcase name="actualTableLocalUnitControlReopensZeroAndAdd" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="1.818"/>
+  <testcase name="favoritesTargetFractionalDraftUsesFirstPreset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.287"/>
+  <testcase name="targetZeroFractionalDraftUsesFirstPreset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.25"/>
+  <testcase name="actualSettingsDistanceControlEmitsGranularActionInHybridSystem" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.488"/>
+  <testcase name="target_target_meters_custom" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="10.667"/>
+  <testcase name="table_add_yards_custom" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.617"/>
+  <testcase name="favoritesExplicitMetersWithImperialOverallSystem" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.568"/>
+  <testcase name="table_zero_meters_education" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.464"/>
+  <testcase name="target_target_meters_preset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.238"/>
+  <testcase name="table_add_yards_preset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.237"/>
+  <testcase name="target_target_meters_education" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.409"/>
+  <testcase name="target_zero_meters_education" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.416"/>
+  <testcase name="table_add_dismissExplanation" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.275"/>
+  <testcase name="favorites_zero_cancel" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.341"/>
+  <testcase name="favoritesExplicitYardsWithMetricOverallSystem" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.502"/>
+  <testcase name="favorites_target_meters_education" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.365"/>
+  <testcase name="table_zero_yards_custom" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.5"/>
+  <testcase name="target_target_dismissExplanation" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.278"/>
+  <testcase name="favorites_target_yards_custom" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.523"/>
+  <testcase name="tableAddAlwaysUsesDeclaredInitial100Preset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.193"/>
+  <testcase name="target_target_cancel" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.29"/>
+  <testcase name="favorites_zero_yards_education" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.316"/>
+  <testcase name="favorites_zero_meters_education" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.309"/>
+  <testcase name="table_zero_yards_education" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.293"/>
+  <testcase name="table_zero_yards_preset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.215"/>
+  <testcase name="favorites_target_yards_preset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.198"/>
+  <testcase name="favorites_zero_meters_custom" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.391"/>
+  <testcase name="target_zero_meters_custom" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.361"/>
+  <testcase name="table_zero_dismissExplanation" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.211"/>
+  <testcase name="table_zero_meters_custom" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.331"/>
+  <testcase name="target_zero_cancel" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.218"/>
+  <testcase name="table_add_cancel" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.291"/>
+  <testcase name="favorites_zero_yards_custom" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.306"/>
+  <testcase name="target_zero_dismissExplanation" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.2"/>
+  <testcase name="favorites_zero_meters_preset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.182"/>
+  <testcase name="target_zero_meters_preset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.146"/>
+  <testcase name="favorites_target_yards_education" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.247"/>
+  <testcase name="favorites_zero_dismissExplanation" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.231"/>
+  <testcase name="table_zero_meters_preset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.168"/>
+  <testcase name="favorites_zero_yards_preset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.146"/>
+  <testcase name="table_add_meters_education" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.238"/>
+  <testcase name="target_target_yards_custom" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.305"/>
+  <testcase name="table_add_yards_education" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.215"/>
+  <testcase name="favorites_target_cancel" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.182"/>
+  <testcase name="targetTargetFractionalDraftUsesFirstPreset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.135"/>
+  <testcase name="target_target_yards_preset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.141"/>
+  <testcase name="favorites_target_meters_custom" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.294"/>
+  <testcase name="table_add_meters_custom" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.298"/>
+  <testcase name="target_target_yards_education" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.226"/>
+  <testcase name="favorites_target_meters_preset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.145"/>
+  <testcase name="target_zero_yards_education" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.232"/>
+  <testcase name="table_add_meters_preset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.125"/>
+  <testcase name="actualTargetUnitControlReopensBothExplanations" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.616"/>
+  <testcase name="tableZeroFractionalDraftUsesFirstPreset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.153"/>
+  <testcase name="table_zero_cancel" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.222"/>
+  <testcase name="favoritesZeroFractionalDraftUsesFirstPreset" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.155"/>
+  <testcase name="target_zero_yards_custom" classname="com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest" time="0.285"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,60 @@
+Native log fixture valid -> 
+Native log fixture wrong-archive -> Native log resolution: Archive hash mismatch
+Native log fixture wrong-raw -> Native log resolution: Raw artifact hash mismatch
+Native log fixture wrong-live -> Native log resolution: Live view pin mismatch
+Native log fixture wrong-source -> Native log resolution: Invalid artifact size or pin
+Native log fixture wrong-manifest -> Native log resolution: Resolution manifest hash mismatch
+Native log fixture altered-lineends -> Native log resolution: Live view is not exact strict reconstruction
+Native log fixture malformed-utf16 -> Native log resolution: Exception calling "GetString" with "3" argument(s): "Unable to translate bytes [00][D8] at index 0 from specified code page to Unicode."
+Native log fixture missing-entry -> Native log resolution: Unexpected archive inventory count
+Native log fixture duplicate-entry -> Native log resolution: Duplicate archive entry
+Native log fixture extra-entry -> Native log resolution: Unexpected archive inventory count
+Native log fixture traversal-entry -> Native log resolution: Unsafe archive entry
+Native log fixture duplicate-alias -> Native log resolution: Duplicate or invalid view alias
+Native log fixture path-escape -> Native log resolution: View logical path or encoding mismatch
+Native log fixture entry-case -> Native log resolution: Archive entry case differs from exact inventory
+Native log fixture wrong-unconverted -> Native log resolution: Unconverted original artifact changed
+Native log fixture archive-path-escape -> Native log resolution: Unsafe resolution path: ../outside.zip
+Native log fixture manifest-path-escape -> Native log resolution: Unsafe resolution path: ../outside-resolution.json
+Metadata fixture valid -> 
+Metadata fixture wrong-manifest-pin -> Native metadata view: Metadata manifest hash mismatch; Native log resolution: Unconverted original artifact changed
+Metadata fixture wrong-parent-pin -> Native metadata view: Metadata view is not bound to exactly one registered parent; Native log resolution: Unconverted original artifact changed
+Metadata fixture wrong-source-pin -> Native metadata view: Archive or source-manifest binding mismatch; Native log resolution: Unconverted original artifact changed
+Metadata fixture wrong-archive-pin -> Native metadata view: Archive or source-manifest binding mismatch; Native log resolution: Unconverted original artifact changed
+Metadata fixture wrong-raw-pin -> Native metadata view: Metadata raw report record mismatch; Native log resolution: Unconverted original artifact changed
+Metadata fixture wrong-raw-size -> Native metadata view: Metadata raw report record mismatch; Native log resolution: Unconverted original artifact changed
+Metadata fixture wrong-prefix-pin -> Native metadata view: Metadata prefix or live pin mismatch; Native log resolution: Unconverted original artifact changed
+Metadata fixture wrong-live-pin -> Native metadata view: Metadata prefix or live pin mismatch; Native log resolution: Unconverted original artifact changed
+Metadata fixture wrong-prefix-size -> Native metadata view: Metadata prefix or live pin mismatch; Native log resolution: Unconverted original artifact changed
+Metadata fixture wrong-live-size -> Native metadata view: Metadata prefix or live pin mismatch; Native log resolution: Unconverted original artifact changed
+Metadata fixture changed-prefix -> Native metadata view: Metadata prefix or live pin mismatch; Native log resolution: Unconverted original artifact changed
+Metadata fixture changed-body-repin -> Native metadata view: Metadata view is not byte-exact prefix plus archived body; Native log resolution: Unconverted original artifact changed
+Metadata fixture changed-crlf-repin -> Native metadata view: Metadata view is not byte-exact prefix plus archived body; Native log resolution: Unconverted original artifact changed
+Metadata fixture changed-trailing-repin -> Native metadata view: Metadata view is not byte-exact prefix plus archived body; Native log resolution: Unconverted original artifact changed
+Metadata fixture changed-unicode-repin -> Native metadata view: Metadata view is not byte-exact prefix plus archived body; Native log resolution: Unconverted original artifact changed
+Metadata fixture truncated-final-repin -> Native metadata view: Metadata view is not byte-exact prefix plus archived body; Native log resolution: Unconverted original artifact changed
+Metadata fixture prefix-bom -> Native metadata view: Metadata prefix or live UTF-8/BOM/hygiene failure; Native log resolution: Unconverted original artifact changed
+Metadata fixture prefix-malformed -> Native metadata view: Metadata prefix or live UTF-8/BOM/hygiene failure; Native log resolution: Unconverted original artifact changed
+Metadata fixture live-bom -> Native metadata view: Metadata prefix or live UTF-8/BOM/hygiene failure; Native log resolution: Unconverted original artifact changed
+Metadata fixture live-malformed -> Native metadata view: Metadata prefix or live UTF-8/BOM/hygiene failure; Native log resolution: Unconverted original artifact changed
+Metadata fixture wrong-entry -> Native metadata view: Invalid metadata report alias or prefix path; Native log resolution: Unconverted original artifact changed
+Metadata fixture source-entry -> Native metadata view: Invalid metadata report alias or prefix path; Native log resolution: Unconverted original artifact changed
+Metadata fixture entry-case -> Native metadata view: Invalid metadata report alias or prefix path; Native log resolution: Unconverted original artifact changed
+Metadata fixture live-case -> Native metadata view: Invalid metadata report alias or prefix path; Native log resolution: Unconverted original artifact changed
+Metadata fixture cross-packet -> Native metadata view: Invalid metadata report alias or prefix path; Native log resolution: Unconverted original artifact changed
+Metadata fixture duplicate-views -> Native metadata view: Unsupported metadata-view contract or count; Native log resolution: Unconverted original artifact changed
+Metadata fixture zero-views -> Native metadata view: Unsupported metadata-view contract or count; Native log resolution: Unconverted original artifact changed
+Metadata fixture unsupported-transform -> Native metadata view: Unsupported metadata-view contract or count; Native log resolution: Unconverted original artifact changed
+Metadata fixture manifest-traversal -> Native metadata view: Unsafe resolution path: ../metadata.json; Native log resolution: Unconverted original artifact changed
+Metadata fixture prefix-traversal -> Native metadata view: Unsafe resolution path: ../prefix.txt; Native log resolution: Unconverted original artifact changed
+Metadata fixture live-traversal -> Native metadata view: Invalid metadata report alias or prefix path; Native log resolution: Unconverted original artifact changed
+Metadata fixture unbound-parent -> Native metadata view: Metadata view is not bound to exactly one registered parent; Native log resolution: Resolution manifest hash mismatch
+Metadata fixture archive-body -> Native metadata view: Metadata archived body pin mismatch; Native log resolution: Raw artifact hash mismatch
+Metadata fixture archive-case -> Native metadata view: Metadata archive report entry missing or duplicated; Native log resolution: Archive entry case differs from exact inventory
+Metadata fixture archive-extra -> Native log resolution: Unexpected archive inventory count
+Metadata fixture archive-source -> Native log resolution: Invalid artifact size or pin
+Metadata fixture changed-other -> Native log resolution: Unconverted original artifact changed
+Metadata fixture manifest-bom -> Native metadata view: Metadata manifest encoding or hygiene failure; Native log resolution: Unconverted original artifact changed
+Metadata fixture manifest-malformed -> Native metadata view: Metadata manifest encoding or hygiene failure; Native log resolution: Unconverted original artifact changed
+Metadata fixture parent-changed -> Native metadata view: Parent manifest hash mismatch; Native log resolution: Resolution manifest hash mismatch
+PASS: 194 helper regression assertions; fake device commands, isolated Git repos, no commits.

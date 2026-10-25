@@ -1,0 +1,45 @@
+W03_COMPILER_HARNESS executed=:feature:sniper:api:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:feature:shottimer:api:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:feature:hitfactor:api:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:core:domain:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:core:ui:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:core:data:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:feature:hitfactor:impl:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:feature:ballistics:impl:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:feature:settings:impl:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:feature:favorites:impl:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:feature:shottimer:impl:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:feature:target:impl:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:feature:sniper:impl:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:app:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:app:compileDebugUnitTestKotlin incremental=false
+gradlew.bat : e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/app/src/test/java/com/eli/ballisticspec/ui/
+sniper/SniperMillingDisplayTest.kt:59:13 Operator '==' cannot be applied to 'Int?' and 'Float'.
+At C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\scripts\agent\run_test.ps1:20 char:17
++         $output=& $launch.Executable @arguments 2>&1
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (e: file:///C:/U...?' and 'Float'.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperM
+illingDisplayTest.kt:59:23 Unresolved reference 'getOrNull' on receiver of type 'SemanticsConfiguration'.
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugUnitTestKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: EQUALITY_NOT_APPLICABLE
+       Kotlin compiler error
+         Operator '==' cannot be applied to 'Int?' and 'Float'.
+         Location: C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/app/src/test/java/com/eli/ballisticspec/ui/sniper
+/SniperMillingDisplayTest.kt line 59
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 7s
+FAIL: TargetMillingBoundaryTest (unit)

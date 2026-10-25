@@ -1,0 +1,67 @@
+{
+  "correctness": "BOUNDED SOURCE PASS for current application tick-count semantics only",
+  "elapsed_time_accuracy": "UNVERIFIED",
+  "existing_test": {
+    "execution": "NOT_RUN",
+    "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModelTest.kt",
+    "source_sha256": "fd7dc798ae86b531d9239b7fb7aab1d35b28ab80a50f3cc765a2d126d7c8a463"
+  },
+  "full_lossless_initial_audit": "AUTHORITATIVE TRANSPORT PART6/8 — FULL NEW W24 INITIAL HIGH AUDIT (registration before routes).\nID:W24. Title:Independent HUD stage countdown and seconds-to-mm:ss presentation. Initial reviewer:Fresh Sol6.1 HIGH. Status:Full initial source audit COMPLETE; documentation registration pending MEDIUM recorder.\nPurpose:HUD start/pause/reset countdown and final15-tick urgency, distinct from W18 moving-target monotonic stopwatch and match Stage.timeLimitSeconds storage.\nSources:exact canonical rows4/25/3 from parts1/4, each pinned SHA initially/end equal. Row4 SniperViewModel symbols stageTimerJob,onAction ToggleStageTimer,onAction ResetStageTimer; literal audit anchors [\"val startSec = _uiState.value.stageTimerSecondsRemaining ?: 90\",\"while (remaining > 0) {\",\"delay(1000)\",\"remaining--\",\"_uiState.update { it.copy(stageTimerSecondsRemaining = remaining) }\"]. Row25 StickyTacticalHudHeader symbols StickyTacticalHudHeader; anchors [\"val remainingSec = stageTimerSecondsRemaining ?: 90\",\"val mins = remainingSec / 60\",\"val secs = remainingSec % 60\",\"val isUrgent = remainingSec <= 15 && isStageTimerRunning\"]. Row3 SniperUiState symbols stageTimerSecondsRemaining,isStageTimerRunning,ToggleStageTimer,ResetStageTimer. Canonical audit may expand source paths/hashes from these explicit row references; this is exact reviewed attribution.\nFormula:Start N=stored Int secondsRemaining or90. Running branch launches private remaining=N; while remaining>0: suspend delay1000ms, decrement remaining by1, publish Int; completion sets running=false. Pause cancels job and preserves published integer. Reset cancels job and publishes90,false. Display remaining/default90: minutes=Int division by60, seconds=Int remainder modulo60, zero-padded two-place fields. Urgent iff remaining<=15 AND running.\nInputs/outputs/units:Actions are unitless; stored/display countdown is nominal integer seconds/ticks. delay argument1000 is milliseconds. Display minutes and seconds; urgency is boolean. No monotonic elapsed timestamp used in this algorithm.\nCaller boundaries:SniperHudScreen routes countdown/action props to StickyTacticalHudHeader. UiState owns nullable remaining/default and running flag; header invokes ToggleStageTimer/ResetStageTimer. Stage target chips use separate stage IDs. MatchManagement Stage.timeLimitSeconds does not supply this countdown; no repository persistence or handoff. W18 elapsedRealtime-based stopwatch uses separate Job,state,generation,carry and timing math.\nBounds/guards:App-reachable default/reset90 and decrement until0 imply0..90 stored values and at most90 ticks per normal uninterrupted launch. Null displays/starts90. Starting at0 briefly publishes running then immediately stops without negative tick. Pause/reset cancels prior job. Direct arbitrary public header props are not proven guarded, so bounded claim only covers current application callers.\nAssumptions/dependencies:viewModelScope lifecycle and serialized UI/Main action/continuation behavior; coroutine cancellation at delay suspension; StateFlow update arithmetic. No real-time delivery guarantee, elapsed-time correction, background timing guarantee or persistence. This is tick-count semantics only.\nCorrectness status:BOUNDED SOURCE PASS for count decrement/nonnegative completion,pause/reset state,and0..90 mm:ss representation. No application test/runtime/native execution. Default-locale display is read-only; no editable parse round-trip claimed.\nSeparate science/time accuracy status:Elapsed wall-time/monotonic-second accuracy UNVERIFIED; scheduling drift accumulates because next delay starts after previous resumption/publication,no epoch/deadline correction. Pause discards unpublished partial delay; resume waits a fresh1000ms. Background/lifecycle/pause-fraction/countdown product policy OPEN. No independent field timer calibration or universal accuracy claim.\nSeparate performance status:SOURCE O(1) work/storage per tick and O(N) ticks,N<=90 current callers; header list rendering depends separately on stage count. Allocation,jitter,lifecycle,frame behavior and hardware measurements NOT_RUN.\nExisting tests:feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModelTest.kt symbol `ToggleStageTimer starts timer and ResetStageTimer resets countdown`. Inspected source:initial false,start true/90,pause false,reset false/90. No virtual-time advancement after start,tick completion/drift/partial pause/header assertions. Execution NOT_RUN.\nFocused regression shape:Virtual scheduler checks first tick at1000ms,90->0 termination,pause at fractional second and resume policy,reset cancellation/no late writes,start at0. Header0/15/60/90 rendering and urgent gating. Monotonic deadline design would require explicit product decision and separate runtime jitter measurement; no repair requested now.\n",
+  "id": "W24",
+  "performance": "O(1) work/storage per tick; O(N) ticks N<=90 current callers; measurements NOT_RUN",
+  "provenance": "Parent-authorized MEDIUM sole-writer recording of completed fresh Sol6.1 HIGH /root/sniper_source_reconciliation, received directly as eight retained transport messages. Exact original/normalized roles, reasons, decisions, flags and deltas are transcribed losslessly. Frozen cohort supplies only mechanically expanded paths and base anchors. APPROVE is whole-file source routing only; scientific/runtime/release accuracy is not approved. Recorder mechanical checks are not a fresh source audit.",
+  "registration": "Initial HIGH audit recorded before new W24 inventory registration and route mutation",
+  "sources": [
+    {
+      "anchors": [
+        "val startSec = _uiState.value.stageTimerSecondsRemaining ?: 90",
+        "while (remaining > 0) {",
+        "delay(1000)",
+        "remaining--",
+        "_uiState.update { it.copy(stageTimerSecondsRemaining = remaining) }"
+      ],
+      "end_sha256": "15870ee6b9e31dea73088cf18da8c29205d2a0e019cb5ed128467afff3891a2d",
+      "initial_sha256": "15870ee6b9e31dea73088cf18da8c29205d2a0e019cb5ed128467afff3891a2d",
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+      "source_index": 4,
+      "source_sha256": "15870ee6b9e31dea73088cf18da8c29205d2a0e019cb5ed128467afff3891a2d",
+      "symbols": [
+        "stageTimerJob",
+        "onAction ToggleStageTimer",
+        "onAction ResetStageTimer"
+      ]
+    },
+    {
+      "anchors": [
+        "val remainingSec = stageTimerSecondsRemaining ?: 90",
+        "val mins = remainingSec / 60",
+        "val secs = remainingSec % 60",
+        "val isUrgent = remainingSec <= 15 && isStageTimerRunning"
+      ],
+      "end_sha256": "b229917e396b04ca2c2c795532e1fc051d1fef64c9f23bb21912998b943a1353",
+      "initial_sha256": "b229917e396b04ca2c2c795532e1fc051d1fef64c9f23bb21912998b943a1353",
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/StickyTacticalHudHeader.kt",
+      "source_index": 25,
+      "source_sha256": "b229917e396b04ca2c2c795532e1fc051d1fef64c9f23bb21912998b943a1353",
+      "symbols": [
+        "StickyTacticalHudHeader"
+      ]
+    },
+    {
+      "anchors": [],
+      "end_sha256": "7584e90773a2d4600efc147e3483f098f435520270e36fbc890bec0c981a8744",
+      "initial_sha256": "7584e90773a2d4600efc147e3483f098f435520270e36fbc890bec0c981a8744",
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperUiState.kt",
+      "source_index": 3,
+      "source_sha256": "7584e90773a2d4600efc147e3483f098f435520270e36fbc890bec0c981a8744",
+      "symbols": [
+        "stageTimerSecondsRemaining",
+        "isStageTimerRunning",
+        "ToggleStageTimer",
+        "ResetStageTimer"
+      ]
+    }
+  ],
+  "title": "Independent HUD stage countdown and seconds-to-mm:ss presentation",
+  "transport_reference": "docs/audits/math/reference/sniper-source-record-v1/transport-part6.snapshot"
+}

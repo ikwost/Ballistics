@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-10-17T16:18:50.544547+00:00",
+  "command_argv": [
+    "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\scripts\\agent\\run_test.ps1",
+    "-Module",
+    ":core:domain",
+    "-Class",
+    "SniperWindAcceptanceTest",
+    "-q"
+  ],
+  "cwd": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec",
+  "live_temp_paths": [
+    "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec-s2-wind-53kkh_q0-stdout.live",
+    "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec-s2-wind-clfaezy2-stderr.live"
+  ],
+  "xml_before": null,
+  "all_prelaunch_pins_match": true
+}

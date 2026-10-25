@@ -1,0 +1,48 @@
+{
+  "class": "ProfileDraftStabilityCoherenceTest",
+  "module": ":feature:favorites:impl",
+  "command": "& ./scripts/agent/run_test.ps1 -Class ProfileDraftStabilityCoherenceTest -Module :feature:favorites:impl -q",
+  "native_exit": 0,
+  "started_utc": "2026-10-13T11:25:16.6466620Z",
+  "ended_utc": "2026-10-13T11:25:26.7631237Z",
+  "init_script": false,
+  "di_bypass": false,
+  "tests": 7,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "timestamp": "2026-10-13T11:25:23.892Z",
+  "xml_source": "feature\\favorites\\impl\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.ui.favorites.ProfileDraftStabilityCoherenceTest.xml",
+  "xml_sha256": "9bf342737f08ae507439e87dce46b750185746d1babd12aaecf65f20198ecef2",
+  "xml_snapshot": "stability-green-2.xml.snapshot",
+  "testcases": [
+    {
+      "name": "newProfileDraftIsCoherentControl",
+      "outcome": "PASS"
+    },
+    {
+      "name": "savedGeometryMatchesRestoredDisplayedGeometry",
+      "outcome": "PASS"
+    },
+    {
+      "name": "restoredCombinedGeometryUsesBothDisplayedOperands",
+      "outcome": "PASS"
+    },
+    {
+      "name": "subsequentEditAndRevertRecalculateAndRecoverStoredDirtyBaseline",
+      "outcome": "PASS"
+    },
+    {
+      "name": "unchangedExistingProfileIsCoherentControl",
+      "outcome": "PASS"
+    },
+    {
+      "name": "restoredLengthUsesDisplayedLengthDenominator",
+      "outcome": "PASS"
+    },
+    {
+      "name": "restoredTwistUsesDisplayedTwentyInsteadOfStoredTen",
+      "outcome": "PASS"
+    }
+  ]
+}

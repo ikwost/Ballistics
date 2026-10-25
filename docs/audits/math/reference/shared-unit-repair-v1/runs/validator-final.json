@@ -1,0 +1,14 @@
+{
+    "class":  "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+    "label":  "validator-final",
+    "plan":  false,
+    "startUtc":  "2026-10-14T05:11:55.0582221Z",
+    "endUtc":  "2026-10-14T05:12:14.9897003Z",
+    "nativeExit":  0,
+    "tests":  "23",
+    "failures":  "0",
+    "errors":  "0",
+    "suiteTimestamp":  "2026-10-14T05:11:58.447Z",
+    "xmlWriteUtc":  "2026-10-14T05:12:14.7945442Z",
+    "fresh":  true
+}

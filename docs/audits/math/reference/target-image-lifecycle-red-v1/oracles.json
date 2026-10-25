@@ -1,0 +1,10 @@
+{
+  "frozenBeforeExecution": true,
+  "configuration": "Actual ActivityController.recreate; distinct activity/registry, changingConfigurations true, identical retained Activity ViewModelStore and Target VM, restored registration key/code, exactly one raw registry delivery, no relaunch.",
+  "validRestoredResult": "Gallery/fallback/scanner original pending result selects once and starts one cache copy; granted permission creates and launches camera once; denied permission notifies once without a file.",
+  "obsolete": "Clear/replacement and ordinary screen exit invalidate obsolete work, preserving full UI/transient/calibration and effect counts.",
+  "sameContract": "A and B launched before results share code/key. A-then-B and B-then-A deliveries are complementary probes; payload contains no origin identifier. Arbitrary association remains PROTOCOL_AMBIGUITY_OPEN, never a fabricated callback ID.",
+  "camera": "Registration/delivery control only. Old remember-only temporary URI recovery is POLICY_OPEN, not introduced compatibility loss.",
+  "threads": "Supported acquisition/result/file/message/publication entries Main; worker TaskCompletionSource completion uses real SDK default Main listeners. Public worker VM action is diagnostic, not newly classified compatibility loss.",
+  "historical": "Historical production remains SOURCE_ONLY; no archived production execution. Current unapproved partial candidate only."
+}

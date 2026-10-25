@@ -1,0 +1,215 @@
+{
+  "captured_utc": "2026-10-16T08:46:26.955667+00:00",
+  "head": "3550f35125667b7a87838c52bb5f1c2a674834af",
+  "raw_index": {
+    "bytes": 112704,
+    "sha256": "250A6A2A60D5B9754AD9FBCC6C3E1E8966124ED9CC01A6E4CF2F3ACBC4F63EE4"
+  },
+  "records": [
+    {
+      "path": "docs/audits/math/reference/index.md",
+      "bytes": 5232,
+      "sha256": "C3CA0BC51CB44C236CB7DA1E116BBCC20F7746F4E8B3C49D92E4CAB8B00A2110"
+    },
+    {
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+      "bytes": 7521,
+      "sha256": "223EF15CD92D82C182F5A53200E778FBE5B1F0BD46A058F7D96C814531573039"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-scientific-acceptance-v1/review-manifest.json",
+      "bytes": 11269,
+      "sha256": "6832337A0C354016762F60771BC9142798DE6B029798270C549D7E9C3FF5B8E5"
+    },
+    {
+      "path": "feature/shottimer/api/build.gradle.kts",
+      "bytes": 736,
+      "sha256": "8FF8487CBAD837FD0B15D04D647BEE6CF6627C085851D4221E5B98E39C10CDE1"
+    },
+    {
+      "path": "feature/shottimer/api/src/main/java/com/eli/ballisticspec/feature/shottimer/api/ShotTimerRoute.kt",
+      "bytes": 186,
+      "sha256": "4BD3B17A58D3733E2EA7D2EAB5894457A47B9E1904AB27B15E62FC14C3CBE37F"
+    },
+    {
+      "path": "feature/shottimer/impl/build.gradle.kts",
+      "bytes": 2077,
+      "sha256": "54E4F0C2042D7FD912E6B3FC48FB5E3868DFCE7D2B2AFDB5B50339FFCEB758E3"
+    },
+    {
+      "path": "feature/shottimer/impl/build/test-results/testDebugUnitTest/TEST-com.eli.ballisticspec.shottimer.service.ShotTimerServiceInputBoundaryTest.xml",
+      "bytes": 4865,
+      "sha256": "C602ABF8978E801A185A254CE70219CE33B7C96BAE475BD39DBDE8425C2224EF"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/AudioCaptureManager.kt",
+      "bytes": 9887,
+      "sha256": "2DE5735AEF7075996D1E511B1D64C7875018F4E0337E57FF94FFBB174BADACB2"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayer.kt",
+      "bytes": 10011,
+      "sha256": "FF6C292840FB731C2088A615870511CBC7A9C3481BF9B44BE43E5C67EC4A1D1F"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt",
+      "bytes": 19102,
+      "sha256": "AE96311D6329471BAD673A4A4226A78AB229291B2CF784CB4479C51A2CEEF4C0"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/di/ShotTimerFeatureModule.kt",
+      "bytes": 949,
+      "sha256": "460CB70406A6B8CDAAFEF040F892E62802F781F830CCEC8FA54131E539EB4E82"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerController.kt",
+      "bytes": 1119,
+      "sha256": "9FA7DE37C0475B7CA8FF7BC7962CBD94FDF9B0E736238038F9F0AB302650CDBA"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerService.kt",
+      "bytes": 23382,
+      "sha256": "0BCC0096663B9059090DB13CBFD954B723E540EC6F4BB9C6C2ECB1CBAC419C70"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerScreen.kt",
+      "bytes": 23843,
+      "sha256": "8187F1184409F96D04624348759AA70D1C1779317CA5169ABB56DCAE2F5379C3"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerUseCases.kt",
+      "bytes": 1728,
+      "sha256": "6D2B76C46D49BDED80DB69364454681ED37747C93BE7C88635F95BBE0081BEBD"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerViewModel.kt",
+      "bytes": 16350,
+      "sha256": "A39A1ED34A04ED0B3418E5668CABCBB812A05289904248FE478B7B45A1D4305C"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/DelayModeDialog.kt",
+      "bytes": 2942,
+      "sha256": "358C3F1E97827241DCE53683B0CE882D123076D6366AF6F14D138CD7F0A0BEC1"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/DrillPresetsDialog.kt",
+      "bytes": 2686,
+      "sha256": "F9C626BFBE8660851683CC9CE7399D8AEF4135B805624DDB838D6A05C8AD4BCD"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/LockoutDialog.kt",
+      "bytes": 2171,
+      "sha256": "BBF49B2DD66F974E615A9011AD763FA4678FEB7ED64729B57921A66A01DBB236"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/OperatingModeDialog.kt",
+      "bytes": 2585,
+      "sha256": "7B7873CDC9A7BD1BF08CE983E265CC5ED04FAC7C2ECA6AB7531DD5F9D2AEB99C"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ParTimeDialog.kt",
+      "bytes": 4923,
+      "sha256": "0FAC595F112CC01B14741959B329E15E57F79205BD9469575FEC9FBD8427C6DC"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ProfileSelectionDialog.kt",
+      "bytes": 20917,
+      "sha256": "21148E640EFFB0A2A7ADBAF9ED8DEF45C82D2C936BEB9680C3A7D271324459A6"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/RangeEnvDialog.kt",
+      "bytes": 2704,
+      "sha256": "2CE01F413CE554652B980C74396171AF6FE6FDBE592F80B42E731CC5C8C893EE"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/SaveSessionDialog.kt",
+      "bytes": 3258,
+      "sha256": "A50AE45C4152EC1A117BE1DC4EE12792717E802094A37AC94F9F6CAD0F520AA1"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/SensitivityDialog.kt",
+      "bytes": 6690,
+      "sha256": "64044A464F995A1F38C113BE73D003485FF3E0DA7F66D846AF8C427D1922D200"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotSplitTable.kt",
+      "bytes": 17983,
+      "sha256": "C4C60CB27EF169F268C8EFCD3D1EBE2477BB38CD605BAB4B837EE5B60B444516"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerControlsBar.kt",
+      "bytes": 5396,
+      "sha256": "32A2A6A23AF20653307A25EB39A942F5180C1C0F3F6105E4892BA4A6B432B9ED"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerDialogs.kt",
+      "bytes": 4216,
+      "sha256": "576B98798B1AC6ABF3BE22B47C0CD9C28970D6F6D298F1618DDD67176CF3690E"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerLiveDisplay.kt",
+      "bytes": 11426,
+      "sha256": "3FCB9B8596DB56675A2A1C8EA585B43EA2925689003760F31E6D960D67345704"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerRifleCard.kt",
+      "bytes": 5294,
+      "sha256": "0FF3B982DC44F7DACA0A932A79975BCF2B01EA1E196599881D7B08B7A03CBCFC"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerSetupBar.kt",
+      "bytes": 5702,
+      "sha256": "C22AC0F9685BAB30907B71EB89F1C9C0C4A61153E591040BB10D9B973943B1E5"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryScreen.kt",
+      "bytes": 25409,
+      "sha256": "4856D6AEAD75E3B5159D425132051DAE18E87FB02BE8B6E533F713E8E23678C5"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryViewModel.kt",
+      "bytes": 2305,
+      "sha256": "71517C41255CF976C0445852F10FAEF4F3C34D6F6A7F866476003C1E3AFC8600"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/state/ShotTimerConfigManager.kt",
+      "bytes": 4311,
+      "sha256": "B8A3C6716C26A131A0E31A624AE13AA200B48AE0D0AEDCE114F51878267B51D0"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/state/ShotTimerServiceCoordinator.kt",
+      "bytes": 4005,
+      "sha256": "25F641C622E9A53FF1C8416B10DDF026C04D79888300B899CBA96EF306DF00A9"
+    },
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/ShotDetectorTest.kt",
+      "bytes": 33533,
+      "sha256": "7DD533EE7C7DC9428BA5CCE61014EB359729B7DE71EC734342DDA293D0267040"
+    },
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/ui/ShotTimerViewModelTest.kt",
+      "bytes": 18700,
+      "sha256": "97F6896867FF053161B0801F874CF5D19B8CBE47F08B3D5D3B8EEE26BAFA5035"
+    },
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryViewModelTest.kt",
+      "bytes": 5466,
+      "sha256": "7BAD63C336343FCA519924AA419272F45E09D3ADDEBFBCC46CC5853C1D8F4BD2"
+    },
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/ui/state/ShotTimerConfigManagerTest.kt",
+      "bytes": 7523,
+      "sha256": "431AB846515EB6F436305075915527CD6B720DC34C41F3223EC06C532216499C"
+    },
+    {
+      "path": "scripts/agent/common.ps1",
+      "bytes": 78093,
+      "sha256": "DD50D99639FD4152C14140ED6B49EE1DFFB6719A0F7957F07FD7B857372EBD4D"
+    },
+    {
+      "path": "scripts/agent/run_test.ps1",
+      "bytes": 1167,
+      "sha256": "60082B91CA38F1BDF6CE35D75304E3F88B9755D5C8267673DB664B9B7E14EDD1"
+    }
+  ]
+}

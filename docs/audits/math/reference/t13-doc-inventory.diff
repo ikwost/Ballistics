@@ -1,0 +1,13 @@
+--- docs/audits/math/inventory.md before
++++ docs/audits/math/inventory.md appended
+@@ -339,3 +339,10 @@
+ Existing T05 now attaches the explicit image-aware `PlaceCalibrationPointUseCase.invoke(calibration, point, imageAspectRatio)` and actual `TargetAnalysisViewModel.handleCanvasTap` CALIBRATE_SCALE caller. Units are normalized Float points plus dimensionless positive finite width/height aspect, promoted Double image-relative squared distance and selected reference-point identity. The retained two-argument overload keeps its original normalized Euclidean behavior and ABI. Independent source symbols and caller proof are in the [T05 source packet](reference/t05-final-source-review-packet.json).
+ 
+ Actual VM 27/2 RED becomes unchanged 27 PASS; four legacy core methods plus seven new overload references pass 11. The 22 existing VM methods and all prior inventory bytes remain unchanged; tentative frozen 21 count is historical and qualified. No new case ID: current 102/original 99 and O05/W21/W22 history remain. Two-pin arithmetic is constant source cost; timing/allocation/device/field calibration NOT_RUN. Wider T05 surrogate/separation behavior and final source reconciliation remain open.
++
++
++## T13 current reflected EXIF attachment, 2026-10-11
++
++Existing T13 attaches the repaired BitmapFactory orientation spans in `core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt:applyDocumentScan` (all SDKs) and `feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasBitmapDecoder.kt:decodeTargetImageSafely` (legacy SDK 26-27 and newer fallback). EXIF orientation is unitless; existing manual/base rotation is degrees; bitmap dimensions/coordinates remain pixels. Horizontal reflection precedes clockwise EXIF/manual rotation. Exact symbols and outside-span proofs are in the [source packet](reference/t13-final-source-review-packet.json).
++
++Actual SDK 27 decoder 10/5 and SDK 34 warp 10/5 RED become unchanged 10+10 PASS, with existing sampling 6 and warp 9 compatibility PASS. Source-inspected orientation arithmetic is constant; actual image processing scales with input/output work. Normal-path nine-sample timings are observational, not reflected-path/runtime-allocation/device certification. No new case ID: current 102, original 99 and O05/W21/W22 dated history remain unchanged. The initial nonmirrored PASS/mirror UNVERIFIED row is retained. Physical codec/provider/camera parity, modern/fallback integration and wider crop/ownership/final-source checks remain open.

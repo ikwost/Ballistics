@@ -1,0 +1,46 @@
+package com.eli.ballisticspec.core.model
+
+/**
+ * Data holder encapsulating all input parameters for creating or updating a Target Analysis Profile.
+ */
+data class ProfileInput(
+    val id: String? = null,
+    val title: String,
+    val distanceYards: Float,
+    val caliberName: String,
+    val unitSymbol: String,
+    val turretIncrementName: String,
+    val rifleName: String,
+    val bulletGrain: String,
+    val velocityFps: String,
+    val gunTypeName: String = "AR15",
+    val riserHeightInches: Float = 0.0f,
+    val zeroDistanceYards: Float = 100.0f,
+    val ballisticCoefficient: Float = 0.243f,
+    val distanceUnitName: String = DistanceUnit.YARDS.name,
+    val velocityUnitName: String = VelocityUnit.FEET_PER_SECOND.name,
+    val notes: String = "",
+    val imageUri: String? = null,
+    val zeroRelativeHumidityPercent: Float = 50.0f,
+    val zeroPowderTempCelsius: Float = 15.0f,
+    val zeroLookAngleDegrees: Float = 0.0f,
+    val zeroAzimuthDegrees: Float = 0.0f,
+    val zeroLatitudeDegrees: Float = 0.0f,
+    val zeroCrosswindMps: Float = 0.0f,
+    val zeroOffsetElevationMeters: Float = 0.0f,
+    val zeroOffsetWindageMeters: Float = 0.0f,
+    val zeroingLevelName: String = "SIMPLE",
+    val zeroTemperatureCelsius: Float = 15.0f,
+    val zeroPressureHpa: Float = 1013.25f,
+    val mvTempTable: List<MvTempNode> = emptyList(),
+    val isMvTempTableEnabled: Boolean = false,
+    val twistDirectionName: String = "RIGHT_HAND",
+    val barrelTwistInches: Float = 10.0f,
+    val bulletLengthInches: Float = 1.25f,
+    val zeroHeightInches: Float = 0.0f,
+    val zeroHeightDirectionName: String = "UP",
+    val zeroOffsetInches: Float = 0.0f,
+    val zeroOffsetDirectionName: String = "RIGHT",
+    val ssfElevation: Float = 1.0f,
+    val ssfWindage: Float = 1.0f
+)

@@ -1,0 +1,1 @@
+& ./scripts/agent/run_test.ps1 -Class TargetImageBindingReadinessTest -Module :app -q

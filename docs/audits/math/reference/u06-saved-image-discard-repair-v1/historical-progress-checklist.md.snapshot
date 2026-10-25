@@ -1,0 +1,37 @@
+---
+type: Audit Progress
+title: Nondevice continuation progress
+description: Tracks authorized software and scientific followups with physical work deferred.
+tags: [audit, continuation]
+sources:
+  - resource: ../../../../agent-workflows.md
+status: draft
+---
+
+# Nondevice continuation progress
+
+User authorized all remaining software, scientific and application followups. Root schedules bounded HIGH planning/review and MEDIUM execution with one writer. Physical/device work is DEFERRED separately until the end; no ADB, emulator, installation, dependency change or ARTEMIS execution is authorized by this leaf.
+
+- [x] Capture fresh HEAD, full status and tracked staged/unstaged binary diffs alongside this checklist. Git diff warns about preexisting line endings; no normalization was performed. Baseline status includes the newly created own baseline-head file because capture followed directory creation.
+- [x] Read current chart and cached Compose tooling API; freeze W15_LABEL_CACHE_REG_V1 observation and software policy before native execution.
+- [x] Execute named W15 cache reproduction and controls: native7/6PASS/1policyFAIL; first native7/7NOT_REACHED and sandbox exit5 retained. HIGH observer retrospectively approved with causal unique-current-label qualification; same-label controls do not count redraws.
+- [x] HIGH retrospectively approved actual observation and causal draw qualification; software policy RED retained. Production repair requires separate root assignment.
+- [ ] Root continues the remaining software/science queue from the final case matrix and retained source leads; this checklist does not declare that queue complete.
+- [ ] Parent-owned chronological docs, matrix, route and final source-pair refresh after authorized changes. Existing frozen packets and current pair are preserved; prior scan freshness is no longer claimed after new writes.
+- [ ] Physical/device verification: DEFERRED, separately reported at the end.
+
+
+## Root-attributed HIGH continuation queue
+
+Parent root relayed the completed HIGH queue from /root/plan_final_reconciliation. Order is: (1) W15/U19 cache; (2) B18/B19 handedness with actual profile/raw controls; (3) B10 apex existing16+2 NO_REPRODUCTION, no numerical change without a new frontier; (4) Sniper modal/nonfinite and DI/cancellation O02/O03/A05/W24; (5) U06 deletion, U07 APP02 partial writes, H04 APP16 lifetime; (6) W04 WEZ and B16/W13/W23 scientific planning; (7) B13 temperature and U19/U24 education claims; (8) coverage-v2 consolidation and current source pair last. Preserve STOPPED3 A04/W11/W20 and withdrawn A06/U24. This W15 assignment authorizes regression only; other queue entries require separately bounded execution. All physical work remains DEFERRED.
+
+
+## W15 cache repair execution checkpoint
+
+Root explicitly authorized the minimal application repair after the frozen regression. [Repair packet](../w15-label-cache-repair-v1/execution-report.md) records six remember keys plus LOS declaration move only, final cache/context10 PASS (every adjacent result-map identity checked) and unchanged epoch5 PASS, native0/0; earlier cache10 GREEN remains separately archived. First native10/8PASS/2fixture-qualificationFAIL remains archived; test-only locale qualification was pinned before GREEN. Baseline39 artifacts remain exact and old changed external-at-freeze chart/test/progress records resolve through new byte-exact historical aliases. Fresh HIGH whole-chart W15/U19 review is PENDING; no current matrix, routing or source-pair update/approval is claimed. Batch docs verification remains parent-owned. Physical/device work stays DEFERRED.
+
+## U06 saved image discard regression checkpoint
+
+[U06 regression packet](../u06-saved-image-discard-reg-v1/execution-report.md): named native ProfileAsyncPublicationTest19/16existingPASS/3newFAIL, exit1. Replacement, removal and reopen each submit saved baseline X for cleanup while the saved record stays X and no profile write occurs. The boundary proves an unauthorized cleanup request only; real file deletion and device behavior remain unverified. Source/fixture unchanged; HIGH/root repair review is pending. Earlier launcher PATH failure was NOT_REACHED and retained separately.
+
+Root-relayed queue checkpoint: W15/U19 cache repair is fresh-HIGH approved with cache10+epoch5 PASS and native0/0; B18/B19 profile transport is already repaired (archived domain99 PASS with separately qualified current VM source); bounded B10 apex frontier remains NO_REPRODUCTION with archived16/4/2 PASS. Separate followups remain queued for WEZ/wind references, modal/incline inputs, DI roots, cancellation and duration. Pending user policy answers cover W24 elapsed-clock semantics and APP02 failure/retry versus compensation/recovery. Root owns chronological docs/matrix/routing/source-pair consolidation; physical work remains DEFERRED.

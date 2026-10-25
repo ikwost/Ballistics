@@ -1,0 +1,19 @@
+{
+  "status": "Read-only current external resource provenance; not oldW06 protected/sourcepins, no ownership claim or copies/restoration",
+  "sources": [
+    {
+      "path": "core/common/src/main/res/values/strings.xml",
+      "sha256_current": "1E40E75BD959E3A89269C7DD91041144227D2BE3CB1127F8FF2DFDD1FCE49897",
+      "mtime_utc_epoch": 1791437440.9569602,
+      "length": 57082
+    },
+    {
+      "path": "core/common/src/main/res/values-ja/strings.xml",
+      "sha256_current": "31CA57CAFDD03DE6FBCEBD3CC1F22859299E05B020BB3D680A0B9D49595D2951",
+      "mtime_utc_epoch": 1791438025.1965766,
+      "length": 62708
+    }
+  ],
+  "official_escape_reference": "https://developer.android.com/guide/topics/resources/string-resource",
+  "diagnostic": "Android documents escaped leading questionmark/backslash-questionmark and at/backslash-at; unresolved attributes/missingstring observed. No repair authorized."
+}

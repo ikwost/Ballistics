@@ -1,0 +1,210 @@
+{
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/w13-append-documentation.py",
+      "sha256": "387D795E5ECC5C179B072824E9D4C40BDD0DE90B62BF6F19369AF494BA54BF1D"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-audit-remediation.md.diff",
+      "sha256": "FB8DB4EE43979986062846535A28AC19CB019A6EFB5FDBC8504767B09104654A"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-before-audit-remediation.md.snapshot",
+      "sha256": "08DCCB0D5289FA22DD3E2387C9437FD98B54991B1DAD1DB4B8CB3D6D95A861EC"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-before-evidence.md.snapshot",
+      "sha256": "49D0E3415FEBCDD68E7C58386F1D51B579EBCF81C59221D18889F1FD3D374CCB"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-before-implementation-status.md.snapshot",
+      "sha256": "775346036BC793EB05AB36F919363F3B227C3CE1BB11D891C9D52DC7FD33B133"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-before-inventory.md.snapshot",
+      "sha256": "FFC2FF1AD0077317AE77E2962E61F22E73DED844369FB88F49C56211D8AE2401"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-before-report.md.snapshot",
+      "sha256": "CEAD0B1DF1A49A251ABB2500038C881C254535DEBA7275AC7E9A7A884F677CAD"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-before-sniper-mode.md.snapshot",
+      "sha256": "6ABB75AF620BC0510BB32A91B515E05E53C2EA959B0C1B03B85829570081B22A"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-diff-check-exit.json",
+      "sha256": "0849DB4A0B7391D48C2CB70EE4CC4B56672A052B36510FC8199E65323B9B4F4E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-diff-check.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-evidence.md.diff",
+      "sha256": "20FBAE4E3CD9CB8EBF3223FFDC2406D8F4CDDB83A37CDFFA7C9976B5833786B9"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-final-audit-remediation.md.diff",
+      "sha256": "5F3207C3DE6F8202253938B68A188D928C7F29D258BEF6A403799E1C986C3A8A"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-final-evidence.md.diff",
+      "sha256": "8D3F7CCB6EE380CF1835109E725271113D9682BC33BD3058447368F405A835E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-final-implementation-status.md.diff",
+      "sha256": "1E498DFE2082F5B08E2D0549585733A86BDCB2D662DA1F9F7BDC369B38709C28"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-final-inventory.md.diff",
+      "sha256": "CBBCFA8823D09F50297030F712797E2FE95CFD0059A8401758F6EC246354D8EF"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-final-report.md.diff",
+      "sha256": "D5AA2C6401A1FC5D9C84FC21980383CADA13CD35853F887C22999CA989DF6E15"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-final-sniper-mode.md.diff",
+      "sha256": "08C1D2B85C0694EA41AAF7ED0B19413089E14E6F406CD1D966F1A3D5160B38B9"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-final-verify-exit.json",
+      "sha256": "7F44E67B6B8BFDCF66A9FE653BA37E08523CFF3D21288D931ECE730F6EE6729B"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-final-verify-output.txt",
+      "sha256": "38475971167554E2D192DB25DE1A97256BFE071BE32A8DA6509990598B0AF682"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-implementation-status.md.diff",
+      "sha256": "72F2392EFF83FF3089AA2728DBE17A299A552A88C4E36CB9DB207AAB924EC49E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-inventory.md.diff",
+      "sha256": "C6D5D858636457BFC2B07036C95F38680D442432514B43B7E713A1166E92D9AE"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-report.md.diff",
+      "sha256": "AE4698013D4C28D60D195CA8778A6036DD026A9049D2F435487FE7013FE7DADE"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-reviewed-audit-remediation.md.diff",
+      "sha256": "096551806068461A32B9C470107F0ADB74C3B2E4D76217CFC2CDFEE9C0FD0339"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-reviewed-evidence.md.diff",
+      "sha256": "65FB174DDBE7CAFAB4E1D4B8A0835D27C3668BE37AE75D1105B4C02188F88466"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-reviewed-implementation-status.md.diff",
+      "sha256": "F3DB0040B7A7682D2DFEC34199DC8A7F7D529EF714924123634A2D3573715F87"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-reviewed-inventory.md.diff",
+      "sha256": "2773BCB5DBB6056AB79BB33759FDA98373C5C3B6C0BDF2E4B0F463FB7749A488"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-reviewed-report.md.diff",
+      "sha256": "162723A3F38D358B3014ECB5954A56E724613FC71AF48AEF06EC018CE87267AC"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-reviewed-sniper-mode.md.diff",
+      "sha256": "DADE47181F94F9B2F613E4E8E979B1E293C0A2309CA9A7A54FCA36F82F9428C6"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-sniper-mode.md.diff",
+      "sha256": "2A00852B69FF8121A4EED39FB95740F02E34F7667F6F09DCF84433B4FAAE94F9"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-spaced-audit-remediation.md.diff",
+      "sha256": "2164D5DBCE3114F0D773C3D8E194A1EC270B93E517D8981028CE38CD9627D046"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-spaced-evidence.md.diff",
+      "sha256": "65FB174DDBE7CAFAB4E1D4B8A0835D27C3668BE37AE75D1105B4C02188F88466"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-spaced-implementation-status.md.diff",
+      "sha256": "5704A7675B1B7CE924B66D876B6BC97EEDC3EFC8F01F6BC487A43026FD62A88E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-spaced-inventory.md.diff",
+      "sha256": "2773BCB5DBB6056AB79BB33759FDA98373C5C3B6C0BDF2E4B0F463FB7749A488"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-spaced-report.md.diff",
+      "sha256": "162723A3F38D358B3014ECB5954A56E724613FC71AF48AEF06EC018CE87267AC"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-spaced-sniper-mode.md.diff",
+      "sha256": "5BB2500FECA67A3B9731260555FF89655BA4891E35F78FA6CC957BB41C6244D9"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-verify-exit.json",
+      "sha256": "7F44E67B6B8BFDCF66A9FE653BA37E08523CFF3D21288D931ECE730F6EE6729B"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-doc-verify-output.txt",
+      "sha256": "2417D69E9DE2C994B654A7538434CA85594E6437A1DD6504047ED2B3DE471C1E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-documentation-append-proof.json",
+      "sha256": "A5BCF144F20CCDA6AB9FF353E64BB196FA7A33F0BC25DB6964F1C088E9377C7A"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-documentation-final-append-proof.json",
+      "sha256": "6B1205DEA565C9FD0A12F926A410B80C4B74315D4E7E99215ED6D8735F5516B7"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-documentation-reviewed-append-proof.json",
+      "sha256": "B2808DDB9C810CEA198144FE6084E5C2ADAA5CC698C556C864B7B6FEA92DF144"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-documentation-spaced-append-proof.json",
+      "sha256": "32F8CC321B3DE9D8884359382A7F8A9E318B9A82FEE008E055A360ED54DF9AAD"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-documentation-verified-results.json",
+      "sha256": "36F66C1E6860AA9EA0A5A24470AD00CFD3B156296A02DF129375621DB9095D3E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-final-source-results.json",
+      "sha256": "0731D7325529B17B0AEA85A29B96F92E7C10446C0B12998597E2772BA51C1032"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-final-source-review-packet.json",
+      "sha256": "96E6C3688A39E4F8484B1DF5194C51F6E2090F7811F8BA6A243A05CC31DA7F16"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-freeze-documentation.py",
+      "sha256": "CB2FC4A6A36948C460527A32B5DF2F7301B937A4E45B241628E0DB1AB23A6D66"
+    },
+    {
+      "path": "docs/audits/math/report.md",
+      "sha256": "816E44BDD7E22589AA220CBC05A2438E6DE87B80300DF98716C70D4BD85E4F92"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "sha256": "38A7D3F2DFC02CBA3362D9843756F68D687B37C21933E5B37159E9FA9D838CA7"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "sha256": "AA1608B4C6579534BA4AE7A5B9C8C35B95410E7B8FDAA3C85A8F6A7572939668"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "sha256": "6F2A6AA86E6BEFC35B0BB621CEB1A39920DD355600BBBEF1B90A19DB5F5227AA"
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "sha256": "156827288CCBE4379BC6C2852653B4A2DB1B895DE05BB8AE147AF2E34D4EF2BC"
+    },
+    {
+      "path": "docs/features/sniper-mode.md",
+      "sha256": "943567273C7D3091066759E10B349BF4DFF4C2EFC084514DE400825B89236B55"
+    }
+  ],
+  "source_review_sha256": "96E6C3688A39E4F8484B1DF5194C51F6E2090F7811F8BA6A243A05CC31DA7F16",
+  "qualification": "W13 documentation final HIGH review; current source/test and all historical references verified unchanged. Current authoritative append proof is w13-documentation-reviewed-append-proof.json; earlier formatting/diff artifacts are superseded history."
+}

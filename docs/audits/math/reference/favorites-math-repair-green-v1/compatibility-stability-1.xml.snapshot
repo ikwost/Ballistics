@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.StabilityCalculatorTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-13T11:27:46.733Z" hostname="ELIYAHUOST" time="0.017">
+  <properties/>
+  <testcase name="slowTwist_isUnstable" classname="com.eli.ballisticspec.domain.util.StabilityCalculatorTest" time="0.008"/>
+  <testcase name="zeroOrNegativeInputs_returnsZero" classname="com.eli.ballisticspec.domain.util.StabilityCalculatorTest" time="0.0"/>
+  <testcase name="standard65Creedmoor_isOptimal" classname="com.eli.ballisticspec.domain.util.StabilityCalculatorTest" time="0.001"/>
+  <testcase name="marginalTwist_isMarginal" classname="com.eli.ballisticspec.domain.util.StabilityCalculatorTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

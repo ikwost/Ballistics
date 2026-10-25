@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.usecase.ResetUserSettingsUseCaseTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-19T04:51:39.839Z" hostname="ELIYAHUOST" time="0.134">
+  <properties/>
+  <testcase name="invoke_calls_resetToDefaults_on_repository_and_syncs_units" classname="com.eli.ballisticspec.domain.usecase.ResetUserSettingsUseCaseTest" time="0.131"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

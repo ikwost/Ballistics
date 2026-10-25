@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.WezMomentsReferenceTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-08T05:54:59.888Z" hostname="ELIYAHUOST" time="0.024">
+  <properties/>
+  <testcase name="repeatedPointHasNoManufacturedOval" classname="com.eli.ballisticspec.domain.util.WezMomentsReferenceTest" time="0.003"/>
+  <testcase name="repeatedHugeFiniteFloatDoesNotOverflowCenteredMoments" classname="com.eli.ballisticspec.domain.util.WezMomentsReferenceTest" time="0.0"/>
+  <testcase name="rankOneHasExactlyZeroMinorAxis" classname="com.eli.ballisticspec.domain.util.WezMomentsReferenceTest" time="0.0"/>
+  <testcase name="translatedRotatedCovariancePreservesMeansAndAxes" classname="com.eli.ballisticspec.domain.util.WezMomentsReferenceTest" time="0.0"/>
+  <testcase name="literalDiagonalPopulationCovariance" classname="com.eli.ballisticspec.domain.util.WezMomentsReferenceTest" time="0.0"/>
+  <testcase name="literalRotatedPopulationCovariance" classname="com.eli.ballisticspec.domain.util.WezMomentsReferenceTest" time="0.0"/>
+  <testcase name="singletonHasZeroAxes" classname="com.eli.ballisticspec.domain.util.WezMomentsReferenceTest" time="0.0"/>
+  <testcase name="representableLargeTranslationKeepsPopulationVariance" classname="com.eli.ballisticspec.domain.util.WezMomentsReferenceTest" time="0.001"/>
+  <testcase name="nonfiniteMomentInputRejects" classname="com.eli.ballisticspec.domain.util.WezMomentsReferenceTest" time="0.015"/>
+  <testcase name="emptyFinalizationRejects" classname="com.eli.ballisticspec.domain.util.WezMomentsReferenceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

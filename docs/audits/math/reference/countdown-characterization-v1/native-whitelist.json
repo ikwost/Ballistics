@@ -1,0 +1,16 @@
+{
+  "vm": {
+    "module": ":feature:sniper:impl",
+    "module_path": "feature/sniper/impl",
+    "expected_tests": 8,
+    "class": "com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownCharacterizationTest",
+    "source": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperStageCountdownCharacterizationTest.kt"
+  },
+  "header": {
+    "module": ":app",
+    "module_path": "app",
+    "expected_tests": 8,
+    "class": "com.eli.ballisticspec.ui.sniper.SniperStageCountdownHeaderCharacterizationTest",
+    "source": "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperStageCountdownHeaderCharacterizationTest.kt"
+  }
+}

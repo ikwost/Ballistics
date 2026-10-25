@@ -1,0 +1,13 @@
+--- docs/audits/math/inventory.md before
++++ docs/audits/math/inventory.md after
+@@ -360,3 +360,10 @@
+ Existing T03 attaches `feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetTouchPreviewLoupeDrawer.kt:drawTouchPreviewIndicator`, consumed by the separate unscaled loupe Canvas in `TargetCanvasOverlay`. Units are already-local Canvas touch px, bitmap px, dimensionless aspect-fit/zoom magnification and lens px. The active affine draw maps touched source position to the fixed lens center, retaining padding rather than clamping/stretching a smaller source region. No new independent helper or inventory ID is introduced.
+ 
+ Actual native 19/16 first-channel RED becomes 19 PASS plus unchanged coordinate 4 PASS. Sixteen rendering cases cover one capability; three controls already pass. Bitmap ownership/background/clip/reticle/title/caller and pointer-local semantics are preserved. Constant affine arithmetic and absence of new bitmap-copy calls are source findings, not runtime allocation/performance certification. Direct drawer evidence does not cover physical-device/full Overlay lifecycle; broader hit-radius/annotation policies remain open. Current 102/original 99 and dated O05/W21/W22 history are unchanged; T15 and final source reconciliation remain pending.
++
++
++## T15 current physical-grid attachment, 2026-10-11
++
++Existing T15 attaches `feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetGridDrawer.kt:drawPhysicalTargetGrid`, still consumed by TargetCanvasOverlay. Normalized references project to local Canvas pixels; distance divided by the selected-unit reference length gives one cm/inch period. Valid bitmap/calibration and finite positive projected spacing are required; spacing times zoom below 10 screen pixels hides the grid, with exact equality visible. No new helper, API or inventory ID is introduced.
++
++Actual desktop native 15/11 first-assertion RED becomes unchanged 15 PASS; coordinate 4/metrics 8 compatibility bring total 27. Eleven rendering cases cover one capability; four controls already pass and later probes are GREEN-only. Source/fixture inverses and 90 source-freeze pins are exact. Constant setup retains O(width/spacing + height/spacing) drawing; 400 x 400 at zoom 5 can issue 804 draw calls versus old-floor 164. Timing/allocation, DI, device/full Overlay lifecycle and physical accuracy remain NOT_RUN. Current 102/original 99 and dated O05/W21/W22 history remain. Wider T15 caliber-floor/unused-radius and calibration policies and final source reconciliation remain open.

@@ -1,0 +1,506 @@
+[
+    {
+        "sha256":  "C5A100F2CD006468B0513419F9A32833917D5FDE40303E33FE89BF9764983D8F",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/execution-results.json"
+    },
+    {
+        "sha256":  "121D0CE9515BFDFC521CDD2E3DB62FA82DF9B82C86423BDE83749E0DAA759542",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/feature-baseline-exit.json"
+    },
+    {
+        "sha256":  "D626258DAC73E74CC06BD82AA25FF0769BADDAD0165CFC4C16CFB1853F5D58FF",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/feature-baseline.log"
+    },
+    {
+        "sha256":  "F99F421C5C1B5BB8C3F0B06EBD714C467527A8F6FB0EE0DED75FAEC529D6E6CB",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/feature-baseline.tests.xml"
+    },
+    {
+        "sha256":  "FF80F16C49974DDDB39C9040988D7219F3ECA914956FD490CA5818CC2D78C8D1",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/finalize.py"
+    },
+    {
+        "sha256":  "D2DBE804AC19D3AC97DDCE24F8AC9672FD77F27BD6B1F5CBE6343566F4D736A5",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/freeze.py"
+    },
+    {
+        "sha256":  "281E1C1EA4DA92896C3128985A06483AC46E1E8B550C304DBD7980A39C093383",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/index.md"
+    },
+    {
+        "sha256":  "262171030519BAE7A8D87F349ECA5AA4B00529B38DE7D6B71D57E04D9F023D44",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/ordering-baseline-exit.json"
+    },
+    {
+        "sha256":  "27D68014D9CAAEDD0B6757D970F5E2BB3087FA9A02EF3F7B3630AC58D1C727AA",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/ordering-baseline.log"
+    },
+    {
+        "sha256":  "4DCC12C6EF2ED6185076B8D2201D6265DAA8FBC6CE25A7BF8B7BEB99473E189A",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/ordering-baseline.tests.xml"
+    },
+    {
+        "sha256":  "64DB589AA1073D2C35BAE6D5A8246AA0B80A434E69334633B1C9F4B59E20F557",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/preservation.json"
+    },
+    {
+        "sha256":  "F47CF69DF8A1834B3C338F2C0165542A55FC953C60964096C2EF0179B604150D",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/protocol-manifest.json"
+    },
+    {
+        "sha256":  "E4E676953D6E33913101D74B4E3F3154E57BC901BA193D684A4F0EB1E3702617",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/protocol-review.json"
+    },
+    {
+        "sha256":  "4BFB281E8082DF6B4CDDF99090CA82AA2B035E2543280C3A2A86565FC4B64371",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/protocol.md"
+    },
+    {
+        "sha256":  "48BC3F9420F2410E7A2A8368478F2D661F81F8452B1C46E5C1EBED6B6F851A38",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/regression-report.md"
+    },
+    {
+        "sha256":  "CBE25334E7C63167864ADFF00D25440D1CA1E5043AEBA511A97A13BC0B5BA108",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/room-baseline-exit.json"
+    },
+    {
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/room-baseline.log"
+    },
+    {
+        "sha256":  "F7B744394E3AA58DB54B3982909E946554D1B24158973B58F28CF3F108A74AE6",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/room-baseline.tests.xml"
+    },
+    {
+        "sha256":  "3366D243D62830647B6428300C21CEEF45D0E800947F59BA9BB73C5325BCB52F",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/summarize.py"
+    },
+    {
+        "sha256":  "D2DBE804AC19D3AC97DDCE24F8AC9672FD77F27BD6B1F5CBE6343566F4D736A5",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-protocol/freeze.py"
+    },
+    {
+        "sha256":  "281E1C1EA4DA92896C3128985A06483AC46E1E8B550C304DBD7980A39C093383",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-protocol/index.md.snapshot"
+    },
+    {
+        "sha256":  "E4E676953D6E33913101D74B4E3F3154E57BC901BA193D684A4F0EB1E3702617",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-protocol/protocol-review.json"
+    },
+    {
+        "sha256":  "4BFB281E8082DF6B4CDDF99090CA82AA2B035E2543280C3A2A86565FC4B64371",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-protocol/protocol.md.snapshot"
+    },
+    {
+        "sha256":  "9B0D6628439934DD1DED806321C0A2081DED6C3B57784451D9E327782FB5F738",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-protocol/regression-report.md.snapshot"
+    },
+    {
+        "sha256":  "3366D243D62830647B6428300C21CEEF45D0E800947F59BA9BB73C5325BCB52F",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-protocol/summarize.py"
+    },
+    {
+        "sha256":  "D036E54134A4EB9D0571274206E17202F83E936E054D7F6DAD8C8E30AA2B25EA",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/data/src/main/java/com/eli/ballisticspec/data/dao/ShotTimerDao.kt"
+    },
+    {
+        "sha256":  "E0A78283BA63A33BE5C39360656F81BA55E3515981D239334120BFED27997DD1",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/data/src/main/java/com/eli/ballisticspec/data/entity/ShotTimerEntities.kt"
+    },
+    {
+        "sha256":  "33278D69BC3E34F4D702D1A7A2AC37FFE340D41BB75CC94314835A6292741B86",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerRepository.kt"
+    },
+    {
+        "sha256":  "B660F1AC4877E0E72E3F4CD6B9059287B2FC501E3C42C16029A035E03E246FEE",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerDraftOrderingWaitAwareV2Test.kt"
+    },
+    {
+        "sha256":  "F713C886BF54874D45581CAC95873D8AF460752348473CDE9A69C3D0AC82DB01",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerDraftRoomTest.kt"
+    },
+    {
+        "sha256":  "386DD4BBE60508AA0201EE5F18A198978824D52665ABAD90F192173494059171",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/data/src/test/java/com/eli/ballisticspec/data/repository/PrimitiveShotTimerDaoWaitAwareFixture.kt"
+    },
+    {
+        "sha256":  "4A6F4004ED26C9952E60F712901C2DF1FDDF05312E891BD7390479C59FC6C490",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ApplyUnitSystemPresetUseCase.kt"
+    },
+    {
+        "sha256":  "0ADACD7E05FDEB0CCF1167994C465A8E32A395AF19EC097C8EF130F8EF026480",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateBallisticTrajectoryUseCase.kt"
+    },
+    {
+        "sha256":  "D4B697CDF69C9938CC75643F822531582817142F09FB7D3A4545DD67B5D870A4",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateRiserSightHeightUseCase.kt"
+    },
+    {
+        "sha256":  "C2D90F247026280EEBAA233EB38826B7AA0B2F821445C78F799733C6FD3CE108",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateShotGroupUseCase.kt"
+    },
+    {
+        "sha256":  "1C4ACADCC7B316E6F35922046AE3EB487B2235689A8F59B5555ADE6564D36DDC",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt"
+    },
+    {
+        "sha256":  "041CDCFD18FE74D45ADA25EDADEEA6FC6F08FD36FD422F83BEAC0063FFF94968",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateWezDistanceCurveUseCase.kt"
+    },
+    {
+        "sha256":  "D4612BB5F881F8AA239A5278D312EA62F150E3EC066A70B29F4914104A09AC2F",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetDistanceUnitUseCase.kt"
+    },
+    {
+        "sha256":  "493A3F98527B3F8D5A128F9D48FAD6FF54EC8A8A4C9AA88A9B7F73F26BD32828",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetGunTypeUseCase.kt"
+    },
+    {
+        "sha256":  "5A0AB1A8F8B5F9F2104420DAD1DFEF6665E4FDE3474637467E2F496E39DA2F4F",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetMeasurementUnitUseCase.kt"
+    },
+    {
+        "sha256":  "C69D3A91B756EC9E696EE9E228D409D702B5C5B4FCF43C1A3252C234E88CCF2E",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetTurretIncrementUseCase.kt"
+    },
+    {
+        "sha256":  "8F80BA278BA1EBA352AAD9F485DFDDB999C9B54936628A65234B3DC01F69F44F",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetVelocityUnitUseCase.kt"
+    },
+    {
+        "sha256":  "8C954C549D0A84FB4B2D625A5E1FC518A96971C9EC8E6265FB556C261C1B507C",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CleanUpTempImageUseCase.kt"
+    },
+    {
+        "sha256":  "5B4429677CED6ADA87E5B69150E14BE08B0CD4A4D161E7FC96E66B32DD29E380",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CropTargetDocumentUseCase.kt"
+    },
+    {
+        "sha256":  "B4FCF3ACD49AD1E437A9605E53691BEF72756FEE7601993783119521E800A70D",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/DeleteFavoriteProfileUseCase.kt"
+    },
+    {
+        "sha256":  "2604B1DA33E08178CE3B3AE86F7FA5CC744F9FE07680CB1370B4E14FC0D7181E",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/FetchOnlineAtmosphericDataUseCase.kt"
+    },
+    {
+        "sha256":  "8CD5BE26086FA0D54B7CBE603ED1F16D3DE65C785FABB30B661CA34B2FD00198",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/FormatShotTimerReportUseCase.kt"
+    },
+    {
+        "sha256":  "9935D7F83B3BCB46B3CD6DBEB5D1D87FF135F80AE1DEA5D3A4D51B48F41F58CA",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/GetFavoritesUseCase.kt"
+    },
+    {
+        "sha256":  "D277A2BC2D8AB95D8581403E687526F6D711EDA27D58116F78E1795C5CAA238A",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/GetProfileByIdUseCase.kt"
+    },
+    {
+        "sha256":  "2BDE321CDB8418B5D15A49572DB4A9267F33992ED36B9D9505D58DF60F89FFBC",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/GetReticleDefinitionsUseCase.kt"
+    },
+    {
+        "sha256":  "D0C57885E172A84D2A96E36830F1BBD59B396A6000604B142ACE60E91218E426",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/GetShootingProfilesUseCase.kt"
+    },
+    {
+        "sha256":  "329C3E488B799223F31BE42A505595E8A608AAF71AFD328400AAF02E260978A5",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/HitFactorUseCases.kt"
+    },
+    {
+        "sha256":  "31A70B61E390FA8CDC92BD4801DFCBA24F97332E1ADB6CF81A8D4252884D8504",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ImportTargetImageUseCase.kt"
+    },
+    {
+        "sha256":  "5EBB909142FFA98A796D9E24EA78352C73CBE99025FC5E1BEE3A10EF77DD2FB4",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ObserveActiveCalibrationUseCase.kt"
+    },
+    {
+        "sha256":  "E3630FC96E82C67035B8A83C90580FAF9B10382BE42A2FA99A90712B40F732CB",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ObserveActiveProfileUseCase.kt"
+    },
+    {
+        "sha256":  "98AEAF6844F0E56D29CCE2E714FC80A67408F1B90872DD6830F3E3AA5ED9820A",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ObserveUserSettingsUseCase.kt"
+    },
+    {
+        "sha256":  "D1D806368975BA3A03861CA9CC2B3147919E49A8E5ED1DB8AEB8CFE72766DA06",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/PlaceCalibrationPointUseCase.kt"
+    },
+    {
+        "sha256":  "F374E5FAE1F84A40A8BA7FCECE46A5BC152C07CAEC577395CBA4AEEA1A8683B2",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/PrepareProfileDraftUseCase.kt"
+    },
+    {
+        "sha256":  "CC7D9E405563208E3E24B67AD1F063D7CFAB6D0B11695FB5A97C0DD63695B392",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResetActiveCalibrationUseCase.kt"
+    },
+    {
+        "sha256":  "FE001344EDC538393D2AA6CFA8215EE640A869016C897F37799A8A8AE5E6A244",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResetUserSettingsUseCase.kt"
+    },
+    {
+        "sha256":  "CB01164334918E01C5B5A432BBC4C0CB2D1B2A90C92A2B4F967D4A7ADCD5D37D",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResolveBallisticTrajectoryParamsUseCase.kt"
+    },
+    {
+        "sha256":  "4ADDD9F761A11DF95DE46E5C3A8F56876AA5373949F8393AF0C1B040637D9F66",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/RotateTargetImageUseCase.kt"
+    },
+    {
+        "sha256":  "1EF720FDB779114B1776B17A6E39A9C3EBEBEFC0C76FD73D9C230AFBF4E9A69F",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCase.kt"
+    },
+    {
+        "sha256":  "B2F517BC39E9F07CC8FA1035B0DAE9A4FBA3936F513C702C921E335FA3499760",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SaveTargetSessionUseCase.kt"
+    },
+    {
+        "sha256":  "01429016B66C4632CD506C06B1624BED204B194B64EE0D1FAE2061CA4CF017CC",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt"
+    },
+    {
+        "sha256":  "A046BCDF738FDF4D622D596CB788661DB505887EF8730B4370B4C62559EC169B",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ShotTimerUseCases.kt"
+    },
+    {
+        "sha256":  "04C7CE0D18C0DD38C0061D0584835306811FAD63EB8A43B34E2E664473427E95",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SimulateWezHitProbabilityUseCase.kt"
+    },
+    {
+        "sha256":  "80155988A04A47144A148CABAB20DBB071AFC47E59696ACD6550B23947F7D29F",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/TargetImpactOperationsUseCases.kt"
+    },
+    {
+        "sha256":  "18537F03FD76917309F200F7CFEE3F4F9A6B390E255FC71F276EE3282D5B1C01",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateActiveCalibrationUseCase.kt"
+    },
+    {
+        "sha256":  "94C1E40BDAC084B159B9650023B2EB9C849216EA95FE0A01B9A3EB121EA5ACF1",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt"
+    },
+    {
+        "sha256":  "64FEC31EF3FFADFAEC43BEE9E251F0653876ABCA56C7E04A4F046CDB9289BDD7",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUserSettingsUseCase.kt"
+    },
+    {
+        "sha256":  "27F058D1132F1B19FF3F045A97E034F01107F60A908C9AF696FEDD2AE9C80E22",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ValidateAnalysisModeTransitionUseCase.kt"
+    },
+    {
+        "sha256":  "165E23A2B8CEFC95EC5A7232CE602F4671DDF83D4CFAB55C53AD5AAA2ED83823",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ValidateTrajectoryTruingUseCase.kt"
+    },
+    {
+        "sha256":  "82229ECB020DCDE4DAE83EEFC7D617D37A05B34E66F7D70526F5B069CF3D9565",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/calibration/CalculateSightScaleFactorUseCase.kt"
+    },
+    {
+        "sha256":  "728A1A56918A199F17FA7E1F3C1E91E9DEF86C80E3A152F404DC3BEB86456E01",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCase.kt"
+    },
+    {
+        "sha256":  "0974C7D106C2B4C59CBD600BE2A66D06AAC483CC4AB769D70C07A2AF823C6B1B",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt"
+    },
+    {
+        "sha256":  "715231F99658DD05E7ED02941D34D4EA389301103069E92530E42E0AA46F8E55",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticError.kt"
+    },
+    {
+        "sha256":  "579406D2EA1E32E5B141CB5C5CDAAB35AEE2FD841F18E5B1849A72529A1A370F",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticFormatter.kt"
+    },
+    {
+        "sha256":  "D68780F539E00BF9163ED0484D6D5DA5E03B4B1DD9EF0D575CD9EF356C9470CA",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticsModels.kt"
+    },
+    {
+        "sha256":  "8B61ABB2FEBEAB8777C2FC6E8F7E46204CD1CA25498610C25AA71379A239D7A9",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticTrajectoryModels.kt"
+    },
+    {
+        "sha256":  "9EBC75A2DBAE34D420C848316B6F550BA36DE1184B309A3A8386B4114F024A54",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/DataError.kt"
+    },
+    {
+        "sha256":  "EBF43528EAA785DB3E93C0485753357A96AFB844B9042AB15D393F410FCCB224",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/HitFactorModels.kt"
+    },
+    {
+        "sha256":  "D48FAD0D138FFACFE46685BA4526653009A2B9C43E4D32BD1858A351849B5FBD",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/PointF.kt"
+    },
+    {
+        "sha256":  "2DA8CEC4661E5050E93FA6E8FC015FF927E76E6357B655845466CF35F16F1DE4",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/ProfileInput.kt"
+    },
+    {
+        "sha256":  "676BD0715D5B7102E04C94722075A11A35996AF349B22615DEB90AF1D5A5A8D8",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/ProfileSaveError.kt"
+    },
+    {
+        "sha256":  "A5952159D5665C1E68F030231039238425AFBB16F1CAA19395503249C02941F6",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/ProfileValidationError.kt"
+    },
+    {
+        "sha256":  "5997434D963CD7B395EA2981ED1DB59FBF3A5EBC5590D889FC0CA4046286A763",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/Result.kt"
+    },
+    {
+        "sha256":  "1C99193C60FB5282AE5439C575FE1EAAE04C9B24C5F24CB775A146F57FC5EA64",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/SectorModels.kt"
+    },
+    {
+        "sha256":  "C0A1166F31B80D959097C7371FC3DBBC97C18E31170BA71D945B5A563CB121C4",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/ShootingProfile.kt"
+    },
+    {
+        "sha256":  "95021724B711B52F2F110113A4844A43701CC412DFA89CEC129A28F87C1EA340",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/ShotTimerModels.kt"
+    },
+    {
+        "sha256":  "A8B1C4F909114E9EF79BB04ABC64089B9AC0BDC274215AAD76A40DF69FE46909",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt"
+    },
+    {
+        "sha256":  "C5A9F7AEBFDDCAE8D7C948224F978DB0049BC989A1076AC7E2DFA705D9F18A53",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/TargetContour.kt"
+    },
+    {
+        "sha256":  "5ACE44D32E53B0DE163B5FB5CF43248DED264847AEC2D44E5597591C297DE305",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/TargetDotStyles.kt"
+    },
+    {
+        "sha256":  "E98D42C1AD84F86F8AE141EA591603E74703DD151631A5F31F4454E225ECAE30",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt"
+    },
+    {
+        "sha256":  "99241DEBFD7C77297BB55F72BCCF3D4762AA388596DAE87725C0D73FD8439151",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt"
+    },
+    {
+        "sha256":  "E18B1850033E14FA1051349C59BEF92444A22872F953851784A6F969676123BF",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt"
+    },
+    {
+        "sha256":  "2DE5735AEF7075996D1E511B1D64C7875018F4E0337E57FF94FFBB174BADACB2",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/AudioCaptureManager.kt"
+    },
+    {
+        "sha256":  "FF6C292840FB731C2088A615870511CBC7A9C3481BF9B44BE43E5C67EC4A1D1F",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayer.kt"
+    },
+    {
+        "sha256":  "AE96311D6329471BAD673A4A4226A78AB229291B2CF784CB4479C51A2CEEF4C0",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt"
+    },
+    {
+        "sha256":  "460CB70406A6B8CDAAFEF040F892E62802F781F830CCEC8FA54131E539EB4E82",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/di/ShotTimerFeatureModule.kt"
+    },
+    {
+        "sha256":  "9FA7DE37C0475B7CA8FF7BC7962CBD94FDF9B0E736238038F9F0AB302650CDBA",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerController.kt"
+    },
+    {
+        "sha256":  "F463F0D1340CF1FA42BB09550B0AD7243459A9B51252085AB92F48CEC625D2B3",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerService.kt"
+    },
+    {
+        "sha256":  "8187F1184409F96D04624348759AA70D1C1779317CA5169ABB56DCAE2F5379C3",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerScreen.kt"
+    },
+    {
+        "sha256":  "6D2B76C46D49BDED80DB69364454681ED37747C93BE7C88635F95BBE0081BEBD",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerUseCases.kt"
+    },
+    {
+        "sha256":  "74344EAAC32D91773DA2B8D0A5DB501FCDAEBB9CC3A21FB5312254BD64486011",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerViewModel.kt"
+    },
+    {
+        "sha256":  "358C3F1E97827241DCE53683B0CE882D123076D6366AF6F14D138CD7F0A0BEC1",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/DelayModeDialog.kt"
+    },
+    {
+        "sha256":  "F9C626BFBE8660851683CC9CE7399D8AEF4135B805624DDB838D6A05C8AD4BCD",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/DrillPresetsDialog.kt"
+    },
+    {
+        "sha256":  "BBF49B2DD66F974E615A9011AD763FA4678FEB7ED64729B57921A66A01DBB236",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/LockoutDialog.kt"
+    },
+    {
+        "sha256":  "7B7873CDC9A7BD1BF08CE983E265CC5ED04FAC7C2ECA6AB7531DD5F9D2AEB99C",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/OperatingModeDialog.kt"
+    },
+    {
+        "sha256":  "0FAC595F112CC01B14741959B329E15E57F79205BD9469575FEC9FBD8427C6DC",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ParTimeDialog.kt"
+    },
+    {
+        "sha256":  "21148E640EFFB0A2A7ADBAF9ED8DEF45C82D2C936BEB9680C3A7D271324459A6",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ProfileSelectionDialog.kt"
+    },
+    {
+        "sha256":  "2CE01F413CE554652B980C74396171AF6FE6FDBE592F80B42E731CC5C8C893EE",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/RangeEnvDialog.kt"
+    },
+    {
+        "sha256":  "A50AE45C4152EC1A117BE1DC4EE12792717E802094A37AC94F9F6CAD0F520AA1",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/SaveSessionDialog.kt"
+    },
+    {
+        "sha256":  "64044A464F995A1F38C113BE73D003485FF3E0DA7F66D846AF8C427D1922D200",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/SensitivityDialog.kt"
+    },
+    {
+        "sha256":  "C4C60CB27EF169F268C8EFCD3D1EBE2477BB38CD605BAB4B837EE5B60B444516",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotSplitTable.kt"
+    },
+    {
+        "sha256":  "32A2A6A23AF20653307A25EB39A942F5180C1C0F3F6105E4892BA4A6B432B9ED",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerControlsBar.kt"
+    },
+    {
+        "sha256":  "576B98798B1AC6ABF3BE22B47C0CD9C28970D6F6D298F1618DDD67176CF3690E",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerDialogs.kt"
+    },
+    {
+        "sha256":  "3FCB9B8596DB56675A2A1C8EA585B43EA2925689003760F31E6D960D67345704",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerLiveDisplay.kt"
+    },
+    {
+        "sha256":  "0FF3B982DC44F7DACA0A932A79975BCF2B01EA1E196599881D7B08B7A03CBCFC",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerRifleCard.kt"
+    },
+    {
+        "sha256":  "C22AC0F9685BAB30907B71EB89F1C9C0C4A61153E591040BB10D9B973943B1E5",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerSetupBar.kt"
+    },
+    {
+        "sha256":  "4856D6AEAD75E3B5159D425132051DAE18E87FB02BE8B6E533F713E8E23678C5",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryScreen.kt"
+    },
+    {
+        "sha256":  "71517C41255CF976C0445852F10FAEF4F3C34D6F6A7F866476003C1E3AFC8600",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryViewModel.kt"
+    },
+    {
+        "sha256":  "B8A3C6716C26A131A0E31A624AE13AA200B48AE0D0AEDCE114F51878267B51D0",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/state/ShotTimerConfigManager.kt"
+    },
+    {
+        "sha256":  "7B44C6571C89221259480D19B3A8C8C022DDBDA0CC5BF1934DF3CDDBF06FC596",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/state/ShotTimerServiceCoordinator.kt"
+    },
+    {
+        "sha256":  "0C04258663418E589A9AF4E8413A4BC965BD7B8A3C34DA69A88CB484F9521F03",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/service/ShotTimerDraftOwnershipWaitAwareV2Fixture.kt"
+    },
+    {
+        "sha256":  "11BC243498B62D58AF371B4BB4FF9DE30802BC5B69D4024D1B72E16654A40D4D",
+        "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/service/ShotTimerDraftOwnershipWaitAwareV2Test.kt"
+    }
+]

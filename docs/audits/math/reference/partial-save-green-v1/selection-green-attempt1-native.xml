@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.favorites.ProfileSelectionFailurePolicyTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-18T20:20:40.470Z" hostname="ELIYAHUOST" time="5.201">
+  <properties/>
+  <testcase name="profileResultFailure_reportsFailureAndDoesNotPublishApplied" classname="com.eli.ballisticspec.ui.favorites.ProfileSelectionFailurePolicyTest" time="3.043"/>
+  <testcase name="deletedRow_settingsFailure_exposesReachableContinueRetry" classname="com.eli.ballisticspec.ui.favorites.ProfileSelectionFailurePolicyTest" time="1.389"/>
+  <testcase name="route_settingsFailure_doesNotInvokeProfileAppliedCallback" classname="com.eli.ballisticspec.ui.favorites.ProfileSelectionFailurePolicyTest" time="0.121"/>
+  <testcase name="route_success_invokesProfileAppliedOnceAfterStoresComplete" classname="com.eli.ballisticspec.ui.favorites.ProfileSelectionFailurePolicyTest" time="0.115"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

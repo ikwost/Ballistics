@@ -1,0 +1,102 @@
+[
+  {
+    "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModel.kt",
+    "sha256": "BDCFEFC29BE3B1BAD106ED013393AFE12CC87A813555A264934F788817BA42C0"
+  },
+  {
+    "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetDomainStateHolder.kt",
+    "sha256": "F543C1D019D08EF388E73D9382C7BB9DE454A3765AC182A98B63FF0BDA76904E"
+  },
+  {
+    "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetImageOperationOwnership.kt",
+    "sha256": "0D5033E42D1B51C5786A82F69CEB686A05B212A52DA31914DBB3214A4A908DCB"
+  },
+  {
+    "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetImageLaunchers.kt",
+    "sha256": "5388B35BB27E9439A57ECE9B3A2E8908EDB0A4CF7B808686B75F764930754661"
+  },
+  {
+    "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageBindingFixture.kt",
+    "sha256": "14CB6B8500E01B144DD74FF04250746CF9C2A4559285AEEAFCDB649D2BB26036"
+  },
+  {
+    "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageBindingReadinessTest.kt",
+    "sha256": "FD8A76BB2E918A36D9C0125F66B281E8B9C9938AD84592105A78B53A9F2BC542"
+  },
+  {
+    "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageCallerSupersessionTest.kt",
+    "sha256": "E97F4162ECF2473B0D0DE29F1D9E769BCDB3FECFF62101D0A46E5F9E7F60EA8F"
+  },
+  {
+    "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageLaunchersFixture.kt",
+    "sha256": "2A0D54E59A75BDA784D852492600C3A4033C9F5E653EE93DA58F76D8C5D61435"
+  },
+  {
+    "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageLaunchersSupersessionTest.kt",
+    "sha256": "B64E07F0C3EFB450FE6C937E2CABBB73C121BDF94B1E37224CEFC323F3A3184E"
+  },
+  {
+    "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageLaunchOccurrenceTest.kt",
+    "sha256": "12D071C8447FFDF4A46568FAA98C528FC1E6E9127DCF80764BC1C43A88A10A96"
+  },
+  {
+    "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageLifecycleFixture.kt",
+    "sha256": "1EE9E6C70280A1BCCD07928D944E0687E38CBA34AE5FEF14541F3B3168F388F5"
+  },
+  {
+    "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageRegistrationRestorationTest.kt",
+    "sha256": "72C4989865BBD8358B2219164F0DC8A544A2C7638E0AD6E4C9248BC612F521B3"
+  },
+  {
+    "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModelTest.kt",
+    "sha256": "61191470AE4EBBE4BCC27DCEACAA12248EB402738E3B329A969EC83577CA8273"
+  },
+  {
+    "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/TargetAsyncPublicationFixture.kt",
+    "sha256": "5B2DF61E0AAE0FCEE4F0BB9ECA9D39C216D7A4EDA77612D9BE920876E6BDD1E6"
+  },
+  {
+    "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/TargetCropCompletionSupersessionTest.kt",
+    "sha256": "CB2727B80B23D9ECC8741209BFC1B6FA6C77E46505A535518BC67179671A2BEF"
+  },
+  {
+    "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/TargetDomainStateHolderTest.kt",
+    "sha256": "F56A63290DCBBE4EA38F673CF14CFC60770B545BF14504424B7AE203555DEDF8"
+  },
+  {
+    "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/TargetImportCompletionSupersessionTest.kt",
+    "sha256": "7737DD0C2493EDD3C1BDA8FABBCBF303830D6EF4F55ED67A086962D10ED17784"
+  },
+  {
+    "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/TargetScannerManagerTest.kt",
+    "sha256": "2F117912116EAB7781D64B2A8BCE055ECF832D67AC11A20416BCF7C787231537"
+  },
+  {
+    "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/util/TargetImageCoordinateUtilTest.kt",
+    "sha256": "C6DF975BBF435ABE7C8E09543AFE855470076645A4D7DD6C7276A4A38191D892"
+  },
+  {
+    "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/util/TargetZoomMetricsTest.kt",
+    "sha256": "6496D780460C3B3D5F69B381505BA70DF5CF0F47BBF82F8E8D89D4723928F6E6"
+  },
+  {
+    "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasBitmapDecoderTest.kt",
+    "sha256": "2F83A69815E66E19333011BEB78939FBA118BCF174C914AD82DACD14F153B7A4"
+  },
+  {
+    "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasExifOrientationTest.kt",
+    "sha256": "F3CB6AA0DE2C2968F961314030BFDD2A9CA0D6327D04F0F4124762A63FF715F9"
+  },
+  {
+    "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasPanClampTest.kt",
+    "sha256": "5DAED05AA1BC6AA8491B7B46911C4FDD87EEE1AF4714ACBAC4AB9F4435B82DDA"
+  },
+  {
+    "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/CropTargetDocumentUseCaseTest.kt",
+    "sha256": "3BFA7091B608555AE4F21CFD8E12109CB5FD9B1FDD49753D255D69D342BC5125"
+  },
+  {
+    "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/SaveTargetSessionUseCaseTest.kt",
+    "sha256": "B096F5CEAA18495FD6BF8680C0B121613504B0CB6190522CC7A3EB6B022E7E73"
+  }
+]

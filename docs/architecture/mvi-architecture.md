@@ -25,13 +25,49 @@ API/implementation pairs. [settings.gradle.kts](../../settings.gradle.kts)
 lists the current modules. Repository interfaces belong to `core/domain`,
 implementations to `core/data`; feature API modules expose contracts. Avoid direct
 feature-implementation dependencies. Kotlin package names do not define Gradle
-boundaries; some implementation modules already depend on `core/data`. The
+boundaries. All seven production feature implementations depend on domain
+interfaces rather than `core:data`. Target and Favorites acquire images through
+`ImageAcquisitionRepository`; its Android adapter delegates the existing helper
+policy. Sensor, weather and BLE interfaces retain lazy singleton data bindings.
+Ballistics, Target and Favorites retain explicit test-only data dependencies for
+real implementation fixtures. The
 [module decision](ADR-002-multi-module.md) records this current limit.
+
+ViewModels expose state in three ways: `combine`/`stateIn` with
+`WhileSubscribed`, `MutableStateFlow` with `asStateFlow`, and one explicit backing
+field. Two ViewModels use an event `SharedFlow`; app-wide messages use the
+state-based `UiMessageManager`/`AppSnackbarManager`. The executable
+[module boundary gate](../../scripts/agent/verify_module_boundaries.ps1) rejects
+production data imports and fully qualified references, then resolves debug and
+release compile/runtime graphs for all seven features. Its
+[Gradle check](../../scripts/agent/module_boundaries.init.gradle) fails when data
+appears on any production classpath or disappears from the three real-data host
+test fixtures. Source-only mode explicitly leaves graph verification NOT_RUN.
+[Negative fixtures](../../scripts/agent/test_module_boundaries.ps1) check forbidden
+imports and fully qualified references while allowing test-only data imports.
 
 The app assembles feature Koin modules in `AppModule.kt`. The shared result type
 is `core.model.Result<D,E>` with contract-specific errors; `AppResult`/`AppError`
 are not these repository APIs. A DI creation test does not verify all dependency
-edges or imports. Global unit changes coordinate multiple repositories
+edges or imports. `AppModuleRuntimeGraphTest` separately checks actual repository
+factory/singleton lifetimes, named dispatchers, BLE ApplicationScope identity,
+11 ViewModel roots and absence of sensor/BLE/network activation during simple
+repository resolution. Guarded Android services in the latter test are host
+fixtures, not hardware integration. Global unit changes coordinate multiple repositories
 sequentially; see [settings](../features/settings-prefs.md),
 [unit ownership](unit-system.md), and APP-01/APP-02 in the
 [requirements register](implementation-status.md).
+
+
+## Final nondevice integration checkpoint, 2026-10-19
+
+The [cancellation packet](../audits/math/reference/cooperative-cancellation-green-v1/report.md)
+records162 bounded software PASS for captured-context cooperative checks within
+active solver work. Publication guards and cancellation of a Job alone are not
+substituted for actual-work assertions. Synchronous APIs retain no-op checkers.
+The [elapsed countdown](../audits/math/reference/countdown-elapsed-v1/report.md)
+uses a bounded state holder and action-time monotonic deadline, with56 PASS.
+The [partial-save packet](../audits/math/reference/partial-save-green-v1/report.md)
+retains explicit failed-result/retry handling and source-version qualifications;
+its protection suite is not full GREEN. Process-local retry ownership does not
+establish durable recovery, atomicity, global concurrent ownership or complete DI.

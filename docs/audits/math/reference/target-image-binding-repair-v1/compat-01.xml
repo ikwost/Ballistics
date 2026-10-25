@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" tests="27" skipped="0" failures="0" errors="0" timestamp="2026-10-14T14:29:34.499Z" hostname="ELIYAHUOST" time="3.168">
+  <properties/>
+  <testcase name="T05 exact binary image-space tie keeps P1 preference" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="1.976"/>
+  <testcase name="initial state starts as Loading then transitions to Success" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.049"/>
+  <testcase name="SetImageAspectRatio action updates aspect ratio in UI state" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.029"/>
+  <testcase name="editing calibration after settings unit change uses visible units" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.033"/>
+  <testcase name="ApproveScanner executes cropTargetDocument and sets new target image URI" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.051"/>
+  <testcase name="T05 normalized initial taps place P1 then P2" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.032"/>
+  <testcase name="SaveSession action saves current target session and emits confirmation message" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.023"/>
+  <testcase name="ActiveProfile emission updates domain calibration units and profiles synchronously" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.026"/>
+  <testcase name="AddGroup creates second group and activates it" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.019"/>
+  <testcase name="SelectDistanceUnit updates distance unit across calibration and user settings" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.028"/>
+  <testcase name="SetMode with MARK_IMPACTS without calibrated scale emits warning message and keeps CALIBRATE_SCALE" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.022"/>
+  <testcase name="SelectTurretIncrement updates turret increment across calibration and user settings" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.019"/>
+  <testcase name="CanvasTap in CALIBRATE_SCALE mode sets P1 then P2" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.019"/>
+  <testcase name="ApproveScanner failure keeps original image and clears processing" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.021"/>
+  <testcase name="ToggleStatsCard updates showStatsCard toggle" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.018"/>
+  <testcase name="SetMode with valid calibrated scale transitions to SET_AIM_POINT successfully" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.023"/>
+  <testcase name="T05 landscape chooses nearest image-space P2" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.018"/>
+  <testcase name="AddImpact adds bullet impact to active group and triggers calculation" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.021"/>
+  <testcase name="UpdateSightHeight calculates riser height via use case" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.021"/>
+  <testcase name="T05 portrait chooses nearest image-space P1" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.018"/>
+  <testcase name="T05 square image keeps nearest normalized pin" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.018"/>
+  <testcase name="UserSettings update in Settings screen updates target screen calibration units when active profile is present" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.02"/>
+  <testcase name="SelectUnit updates unit across calibration and user settings" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.019"/>
+  <testcase name="ResetCalibration clears reference points and impacts" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.022"/>
+  <testcase name="SetReferenceP1 and SetReferenceP2 update calibration state" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.025"/>
+  <testcase name="UserSettings update in Settings screen updates target screen calibration units" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.029"/>
+  <testcase name="SetAimPoint action synchronizes aim point with ActiveSessionRepository" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.017"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

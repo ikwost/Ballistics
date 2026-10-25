@@ -1,0 +1,70 @@
+{
+    "files":  [
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/navigation/HitFactorLifetimeBoundaryFixture.kt",
+                      "bytes":  15421,
+                      "sha256":  "C66857B4D60D73F1428B4442475A09D47428D4E804DD03415C3E9287B1891F7B"
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/navigation/HitFactorLifetimeBoundaryTest.kt",
+                      "bytes":  2910,
+                      "sha256":  "BCD48464C1C1365F5D710480836DF340A15DEECA36AFAA867D4EC37AC31CC615"
+                  },
+                  {
+                      "path":  "app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt",
+                      "bytes":  17629,
+                      "sha256":  "6069B09EC3E29477BBD9AB6437AC7481EC5CC99AC4F028092B8044F24277FCC0"
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageLaunchersFixture.kt",
+                      "bytes":  17115,
+                      "sha256":  "2A0D54E59A75BDA784D852492600C3A4033C9F5E653EE93DA58F76D8C5D61435"
+                  },
+                  {
+                      "path":  "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
+                      "bytes":  14031,
+                      "sha256":  "A1B503AA8D1261A610371DD323A190CF8DC0E744F2C032783D2F5B2FA4587734"
+                  },
+                  {
+                      "path":  "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorViewModel.kt",
+                      "bytes":  8227,
+                      "sha256":  "6061795FE5D234434E06E143507842EE6F6F80DB34464F17F8170367B9AFA226"
+                  },
+                  {
+                      "path":  "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorUseCases.kt",
+                      "bytes":  358,
+                      "sha256":  "EF36D47A87D900D1EA80B2B9B342AC3C56FD6939372E43A9CCC7EAF4389F8CA1"
+                  },
+                  {
+                      "path":  "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/di/HitFactorFeatureModule.kt",
+                      "bytes":  414,
+                      "sha256":  "9B991372CE5325250A86D5300AA7C255869C222A16859753827B8C80A5D369C2"
+                  },
+                  {
+                      "path":  "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryScreen.kt",
+                      "bytes":  25409,
+                      "sha256":  "4856D6AEAD75E3B5159D425132051DAE18E87FB02BE8B6E533F713E8E23678C5"
+                  },
+                  {
+                      "path":  "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryViewModel.kt",
+                      "bytes":  2305,
+                      "sha256":  "71517C41255CF976C0445852F10FAEF4F3C34D6F6A7F866476003C1E3AFC8600"
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/HitFactorUseCases.kt",
+                      "bytes":  2502,
+                      "sha256":  "329C3E488B799223F31BE42A505595E8A608AAF71AFD328400AAF02E260978A5"
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/HitFactorModels.kt",
+                      "bytes":  2711,
+                      "sha256":  "EBF43528EAA785DB3E93C0485753357A96AFB844B9042AB15D393F410FCCB224"
+                  },
+                  {
+                      "path":  "app/build.gradle.kts",
+                      "bytes":  4221,
+                      "sha256":  "3671FF56F58ECA0FA0DA76FF32FC9AEF45AE0606B2BC8C4D1E2B515EEA5B6ACF"
+                  }
+              ],
+    "zipSha256":  "8CA58145BD1C55ABD559E0DBB01506AEC067A44CBC55B37F7820BF896635C8E0"
+}

@@ -1,0 +1,9 @@
+{
+    "prepared_python":  ".venv-docs/Scripts/python.exe",
+    "scope":  "documentation structure/profile/index freshness; no numerical execution",
+    "started":  "2026-10-12T14:59:52.3092781Z",
+    "gate":  "docs",
+    "completed":  "2026-10-12T15:00:15.4908167Z",
+    "native_exit":  0,
+    "status":  "PASS"
+}

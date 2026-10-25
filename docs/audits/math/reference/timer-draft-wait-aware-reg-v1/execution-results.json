@@ -1,0 +1,217 @@
+{
+  "runs": [
+    {
+      "run": {
+        "endUtc": "2026-10-14T19:53:11.1579832Z",
+        "startUtc": "2026-10-14T19:52:44.0454924Z",
+        "command": "& ./scripts/agent/run_test.ps1 -Class ShotTimerDraftOwnershipWaitAwareTest -q",
+        "nativeExit": 1,
+        "capture": "PowerShell rendered harness summary/excerpts, not complete Gradle stdout/stderr"
+      },
+      "xml": "feature-baseline.tests.xml",
+      "xmlSha256": "e198161c3cf6e762131e002f70492d2a11efb6b29d6a708de352902e002bb15e",
+      "freshTimestampAfterStart": true,
+      "suite": {
+        "name": "com.eli.ballisticspec.shottimer.service.ShotTimerDraftOwnershipWaitAwareTest",
+        "tests": "12",
+        "skipped": "0",
+        "failures": "10",
+        "errors": "0",
+        "timestamp": "2026-10-14T19:53:05.231Z",
+        "hostname": "ELIYAHUOST",
+        "time": "5.616"
+      },
+      "cases": [
+        {
+          "name": "resetRejectsLateServiceWrite",
+          "failure": {
+            "message": "java.lang.AssertionError",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "replacementBRejectsLateServiceA",
+          "failure": {
+            "message": "java.lang.AssertionError: expected:<[ShotRecord(id=d89babc5-a270-4135-b94d-5d73a6b11912, sessionId=1d8da9b7-36bb-49c0-9195-ee1ad9d2c847, shotNumber=1, splitTimeMillis=702, absoluteTimeMillis=702, peakRms=1.0, isLate=false, deltaToParMillis=-98), ShotRecord(id=bb2ca982-14e8-4ff2-8af4-09d4973db046, sessionId=1d8da9b7-36bb-49c0-9195-ee1ad9d2c847, shotNumber=2, splitTimeMillis=400, absoluteTimeMillis=1102, peakRms=1.0, isLate=true, deltaToParMillis=302)]> but was:<[ShotRecord(id=dd6368bd-7662-4cf0-887e-3ad6cd170377, sessionId=1ebebc4d-7f87-4247-89f3-af84ad0299ba, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198), ShotRecord(id=c09d5b7a-a4e6-4a16-9005-e8e0469dc5f9, sessionId=1ebebc4d-7f87-4247-89f3-af84ad0299ba, shotNumber=2, splitTimeMillis=300, absoluteTimeMillis=902, peakRms=1.0, isLate=true, deltaToParMillis=102)]>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "actualViewModelStopHasOneWriterWithMatchingParentIds",
+          "failure": {
+            "message": "java.lang.AssertionError: VM Stop must use one persistence writer expected:<1> but was:<2>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "resetDuringRecordingRejectsStopWrite",
+          "failure": {
+            "message": "java.lang.AssertionError",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "oldSuccessfulSaveCompletionKeepsNewRecordingOwner",
+          "failure": {
+            "message": "java.lang.AssertionError",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "resetRejectsLateActualViewModelStopWrite",
+          "failure": {
+            "message": "java.lang.AssertionError",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "idleRecreationRestoresExactValidSnapshot",
+          "failure": null
+        },
+        {
+          "name": "replacementBRejectsLateActualViewModelStopA",
+          "failure": {
+            "message": "java.lang.AssertionError: expected:<[ShotRecord(id=f110a90f-a5a7-4e7f-a47d-31dffd2752a1, sessionId=6a3ea110-c03f-42e7-b473-6437b23ed28a, shotNumber=1, splitTimeMillis=702, absoluteTimeMillis=702, peakRms=1.0, isLate=false, deltaToParMillis=-98), ShotRecord(id=581673f2-1ab9-4d23-8896-587155c17d6c, sessionId=6a3ea110-c03f-42e7-b473-6437b23ed28a, shotNumber=2, splitTimeMillis=400, absoluteTimeMillis=1102, peakRms=1.0, isLate=true, deltaToParMillis=302)]> but was:<[ShotRecord(id=ded6275a-6186-4351-b898-d36a852c6746, sessionId=a1fa60a0-3b6c-49b8-bf3a-dac51163b2a7, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198), ShotRecord(id=93d6a240-2080-4606-9f9f-7e371f468555, sessionId=a1fa60a0-3b6c-49b8-bf3a-dac51163b2a7, shotNumber=2, splitTimeMillis=300, absoluteTimeMillis=902, peakRms=1.0, isLate=true, deltaToParMillis=102)]>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "stoppedSnapshotIsImmutableAndRestartPreservesValidDraft",
+          "failure": null
+        },
+        {
+          "name": "releasedAIsNotPublishedWhileClearIsHeld",
+          "failure": {
+            "message": "java.lang.AssertionError: expected null, but was:<ShotTimerSession(id=d00da2a0-d4c2-42c2-80c2-cec94f716263, title=Free Practice (2 shots), timestampEpochMillis=1792007590765, totalTimeMillis=902, shotCount=2, firstShotMillis=602, averageSplitMillis=300, bestSplitMillis=300, worstSplitMillis=300, parTimeMillis=800, sensitivityThreshold=0.8, echoLockoutMs=100, rangeEnvironment=OUTDOOR_FAST, operatingMode=LIVE_FIRE, drillPreset=FREE_PRACTICE, fkProfileId=null, profileName=null, fkTargetAnalysisId=null, isDraft=true, notes=, shots=[ShotRecord(id=724eb4ee-ebc1-42a9-b732-ffafc34810d1, sessionId=d00da2a0-d4c2-42c2-80c2-cec94f716263, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198), ShotRecord(id=739885a9-7936-4d6a-a2bd-82cd624a704e, sessionId=d00da2a0-d4c2-42c2-80c2-cec94f716263, shotNumber=2, splitTimeMillis=300, absoluteTimeMillis=902, peakRms=1.0, isLate=true, deltaToParMillis=102)])>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "successfulSaveUsesMatchingImmutableParentAndShotIds",
+          "failure": {
+            "message": "java.lang.AssertionError: Save parent must match retained shot FKs",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "recreatedViewModelResetRejectsPreviousOwnerWrite",
+          "failure": {
+            "message": "java.lang.AssertionError",
+            "type": "java.lang.AssertionError"
+          }
+        }
+      ]
+    },
+    {
+      "run": {
+        "endUtc": "2026-10-14T19:54:00.8021361Z",
+        "startUtc": "2026-10-14T19:53:55.7515025Z",
+        "command": "& ./scripts/agent/run_test.ps1 -Class OfflineFirstShotTimerDraftOrderingWaitAwareTest -q",
+        "nativeExit": 1,
+        "capture": "PowerShell rendered harness summary/excerpts, not complete Gradle stdout/stderr"
+      },
+      "xml": "ordering-baseline.tests.xml",
+      "xmlSha256": "104d10e15f9065d82bfa2679bc12c1ee7acb6bad9184ceac1aa50f15d540797a",
+      "freshTimestampAfterStart": true,
+      "suite": {
+        "name": "com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareTest",
+        "tests": "7",
+        "skipped": "0",
+        "failures": "7",
+        "errors": "0",
+        "timestamp": "2026-10-14T19:54:00.450Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.168"
+      },
+      "cases": [
+        {
+          "name": "enteredAClearSettlesNull",
+          "failure": {
+            "message": "java.lang.AssertionError: expected:<[]> but was:<[A]>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "noncooperativeEnteredAClearSettlesNull",
+          "failure": {
+            "message": "java.lang.AssertionError: expected:<[]> but was:<[A]>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "noncooperativeEnteredABReplacementSettlesBOnly",
+          "failure": {
+            "message": "java.lang.AssertionError: expected:<[B]> but was:<[B, A]>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "resetClearIsNotSkippedWhenNewerReplacementFails",
+          "failure": {
+            "message": "java.lang.AssertionError: Reset still removes invalid A when B fails",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "delayedOldClearCannotDeleteLaterSuccessfulB",
+          "failure": {
+            "message": "java.lang.AssertionError: expected:<[B]> but was:<[]>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "preIoClearCompletesImmediatelyAndRejectsEarlierSubmission",
+          "failure": {
+            "message": "java.lang.AssertionError",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "enteredABReplacementSettlesBOnly",
+          "failure": {
+            "message": "java.lang.AssertionError: expected:<[B]> but was:<[B, A]>",
+            "type": "java.lang.AssertionError"
+          }
+        }
+      ]
+    },
+    {
+      "run": {
+        "endUtc": "2026-10-14T19:55:26.9787561Z",
+        "startUtc": "2026-10-14T19:55:18.8393511Z",
+        "command": "& ./scripts/agent/run_test.ps1 -Class OfflineFirstShotTimerDraftRoomTest -q",
+        "nativeExit": 0,
+        "capture": "PowerShell rendered harness summary/excerpts, not complete Gradle stdout/stderr"
+      },
+      "xml": "room-baseline.tests.xml",
+      "xmlSha256": "65086c53895df0bb34b8a35b1c89f3aac6a48b4a8fce84730a26878ac4ff4a6f",
+      "freshTimestampAfterStart": true,
+      "suite": {
+        "name": "com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftRoomTest",
+        "tests": "3",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-14T19:55:20.877Z",
+        "hostname": "ELIYAHUOST",
+        "time": "5.943"
+      },
+      "cases": [
+        {
+          "name": "matchingSessionIdsRoundTripAndClearPreservesSavedRows",
+          "failure": null
+        },
+        {
+          "name": "mismatchedParentAndShotSessionIdsCannotBeReportedAsSaved",
+          "failure": null
+        },
+        {
+          "name": "replacementFailureAfterClearDoesNotSilentlyCertifyAtomicity",
+          "failure": null
+        }
+      ]
+    }
+  ],
+  "initialAccessDenied": "feature-baseline-exit.json",
+  "preservationPass": true
+}

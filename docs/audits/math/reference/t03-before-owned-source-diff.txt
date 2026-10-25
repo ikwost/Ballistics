@@ -1,0 +1,88 @@
+diff --git a/feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasOverlay.kt b/feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasOverlay.kt
+index 87177b3..e102f90 100644
+--- a/feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasOverlay.kt
++++ b/feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasOverlay.kt
+@@ -28,6 +28,9 @@ import androidx.compose.ui.input.pointer.pointerInput
+ import androidx.compose.ui.layout.onSizeChanged
+ import androidx.compose.ui.platform.LocalDensity
+ import androidx.compose.ui.platform.LocalHapticFeedback
++import androidx.compose.ui.platform.testTag
++import androidx.compose.ui.semantics.SemanticsPropertyKey
++import androidx.compose.ui.semantics.semantics
+ import androidx.compose.ui.text.rememberTextMeasurer
+ import androidx.compose.ui.unit.toSize
+ import com.eli.ballisticspec.core.model.AnalysisMode
+@@ -41,6 +44,12 @@ import kotlinx.collections.immutable.ImmutableList
+ import kotlinx.coroutines.delay
+ import kotlin.math.hypot
+ 
++internal val TargetCanvasZoomKey = SemanticsPropertyKey<Float>("TargetCanvasZoom")
++internal val TargetCanvasPanXKey = SemanticsPropertyKey<Float>("TargetCanvasPanX")
++internal val TargetCanvasPanYKey = SemanticsPropertyKey<Float>("TargetCanvasPanY")
++internal val TargetCanvasWidthKey = SemanticsPropertyKey<Float>("TargetCanvasWidth")
++internal val TargetCanvasHeightKey = SemanticsPropertyKey<Float>("TargetCanvasHeight")
++
+ @Immutable
+ data class TargetCanvasState(
+     val mode: AnalysisMode = AnalysisMode.CALIBRATE_SCALE,
+@@ -104,6 +113,11 @@ fun TargetCanvasOverlay(
+     var canvasSize by remember { mutableStateOf(Size.Zero) }
+     var activeTouchPos by remember { mutableStateOf<Offset?>(null) }
+ 
++    fun updateCanvasZoom(newZoom: Float) {
++        zoomScale = newZoom
++        panOffset = clampTargetCanvasPan(panOffset, canvasSize, newZoom)
++    }
++
+     LaunchedEffect(state.targetImageUri, scannerState.isScannerMode) {
+         zoomScale = 1.0f
+         panOffset = Offset.Zero
+@@ -255,6 +269,14 @@ fun TargetCanvasOverlay(
+     Box(
+         modifier = modifier
+             .fillMaxSize()
++            .testTag("target-canvas-transform-state")
++            .semantics {
++                this[TargetCanvasZoomKey] = zoomScale
++                this[TargetCanvasPanXKey] = panOffset.x
++                this[TargetCanvasPanYKey] = panOffset.y
++                this[TargetCanvasWidthKey] = canvasSize.width
++                this[TargetCanvasHeightKey] = canvasSize.height
++            }
+             .clipToBounds(),
+         contentAlignment = Alignment.Center
+     ) {
+@@ -293,7 +315,10 @@ fun TargetCanvasOverlay(
+                         Canvas(
+                             modifier = Modifier
+                                 .fillMaxSize()
+-                                .onSizeChanged { canvasSize = it.toSize() }
++                                .onSizeChanged {
++                                    canvasSize = it.toSize()
++                                    panOffset = clampTargetCanvasPan(panOffset, canvasSize, zoomScale)
++                                }
+                                 .graphicsLayer {
+                                     scaleX = zoomScale
+                                     scaleY = zoomScale
+@@ -313,8 +338,8 @@ fun TargetCanvasOverlay(
+                                         getScannerQuad = { currentScannerQuad },
+                                         getZoomScale = { currentZoomScale },
+                                         getPanOffset = { currentPanOffset },
+-                                        onZoomChange = { zoomScale = it },
+-                                        onPanChange = { panOffset = it },
++                                        onZoomChange = { updateCanvasZoom(it) },
++                                        onPanChange = { panOffset = clampTargetCanvasPan(it, canvasSize, zoomScale) },
+                                         onActiveTouchPosChange = { activeTouchPos = it },
+                                         onTap = {
+                                             if (state.styling.hapticFeedbackEnabled) {
+@@ -458,8 +483,8 @@ fun TargetCanvasOverlay(
+                                 targetBitmap = targetBitmap,
+                                 zoomScale = zoomScale,
+                                 panOffset = panOffset,
+-                                onZoomIn = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
+-                                onZoomOut = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
++                                onZoomIn = { updateCanvasZoom((zoomScale + 0.5f).coerceAtMost(5.0f)) },
++                                onZoomOut = { updateCanvasZoom((zoomScale - 0.5f).coerceAtLeast(1.0f)) },
+                                 onRotatePhoto = { callbacks.onRotatePhoto(canvasSize.width, canvasSize.height) },
+                                 onStartScannerEdit = { callbacks.onStartScannerEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
+                                 onResetZoom = {

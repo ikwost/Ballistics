@@ -1,0 +1,20 @@
+{
+  "utc": "2026-10-15T02:10:53.386274+00:00",
+  "originalProtocolRecord": {
+    "path": "docs/audits/math/reference/timer-draft-ownership-repair-v1/repair-report.md",
+    "sha256": "3487bb5d9b0aea89a81700ba80addaf6b3ecb1c6fe9335981ed14066f71d9bc3"
+  },
+  "originalSnapshot": "repair-report-pre-run.snapshot",
+  "originalSha256": "3487bb5d9b0aea89a81700ba80addaf6b3ecb1c6fe9335981ed14066f71d9bc3",
+  "qualification": "Original protocol report pin resolves only to archived pre-run snapshot; current report is a separately derived execution account, not unchanged frozen bytes.",
+  "discoveryIndexQualification": {
+    "originalProtocolRecord": {
+      "path": "docs/audits/math/reference/timer-draft-ownership-repair-v1/index.md",
+      "sha256": "37ab155344a8518ac5e79b309f917d82eb8b0b09a733eb4417ced1e9023a5735"
+    },
+    "originalSnapshot": "frozen-protocol/index.md.snapshot",
+    "originalSha256": "37ab155344a8518ac5e79b309f917d82eb8b0b09a733eb4417ced1e9023a5735",
+    "currentSha256": "70abb8c73a464749d811548a96bf247e07d9db38edad496d2be4475dc5524958",
+    "qualification": "Current scoped discovery index is generated from the full docs bundle after derived report metadata changed; original pin resolves only to frozen snapshot."
+  }
+}

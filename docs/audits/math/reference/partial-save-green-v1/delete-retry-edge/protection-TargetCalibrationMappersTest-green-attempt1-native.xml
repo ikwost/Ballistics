@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.mapper.TargetCalibrationMappersTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-19T04:58:02.382Z" hostname="ELIYAHUOST" time="0.048">
+  <properties/>
+  <testcase name="ShootingProfile applyToCalibration correctly sets parameters and preserves reference points" classname="com.eli.ballisticspec.domain.mapper.TargetCalibrationMappersTest" time="0.021"/>
+  <testcase name="UserSettings applyToCalibration updates units and turret increment when hasActiveProfile is false" classname="com.eli.ballisticspec.domain.mapper.TargetCalibrationMappersTest" time="0.023"/>
+  <testcase name="UserSettings applyToCalibration updates units but preserves turret increment when hasActiveProfile is true" classname="com.eli.ballisticspec.domain.mapper.TargetCalibrationMappersTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

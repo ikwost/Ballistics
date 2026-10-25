@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "transform": "exact raw ZIP payloads + fixed ASCII pointers",
+  "provenance": "Root-relayed fresh HIGH approval; short pointers supersede escaped-view handoff wording",
+  "sourceContainer": {
+    "path": "docs/audits/math/reference/s2-wind-execution-v1/review-manifest.json",
+    "bytes": 9868,
+    "sha256": "B865F7CF1B813905294565B312ED9A08974D43C306D92D346308DAEAE764D429"
+  },
+  "sourceSidecar": {
+    "path": "docs/audits/math/reference/s2-wind-execution-v1/review-manifest.sha256",
+    "bytes": 87,
+    "sha256": "3BD9946828B64A7B99CFAC9BA888DFA9655E7F89870D1D30A7EABC13AEB30525"
+  },
+  "archive": {
+    "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/raw-diffs.zip",
+    "bytes": 2581682,
+    "sha256": "8199D16A421EDC6AAE123E730DC3A227BF50B32118A5375F2A1ACFB7A7DCC406"
+  },
+  "views": [
+    {
+      "raw": {
+        "path": "docs/audits/math/reference/s2-wind-execution-v1/attempt2-baseline-worktree.diff.txt",
+        "bytes": 5736699,
+        "sha256": "8692E27CEFCA8E5F540E54112A3564B70445B30C0DB4B4A336162C6E9266C86F"
+      },
+      "entry": "docs/audits/math/reference/s2-wind-execution-v1/attempt2-baseline-worktree.diff.txt",
+      "view": {
+        "path": "docs/audits/math/reference/s2-wind-execution-v1/attempt2-baseline-worktree.diff.txt",
+        "bytes": 728,
+        "sha256": "89E7CB175B527FE9C3F932044A71DB1D3ADCE06FDCBDFB143B12367847D485A5"
+      }
+    },
+    {
+      "raw": {
+        "path": "docs/audits/math/reference/s2-wind-execution-v1/baseline-worktree.diff.txt",
+        "bytes": 5736699,
+        "sha256": "8692E27CEFCA8E5F540E54112A3564B70445B30C0DB4B4A336162C6E9266C86F"
+      },
+      "entry": "docs/audits/math/reference/s2-wind-execution-v1/baseline-worktree.diff.txt",
+      "view": {
+        "path": "docs/audits/math/reference/s2-wind-execution-v1/baseline-worktree.diff.txt",
+        "bytes": 710,
+        "sha256": "33AD81E27ED1694BE3C864FBF2D71D3E9498A8B53AC42DFCFE64F5F07D97ECD9"
+      }
+    }
+  ]
+}

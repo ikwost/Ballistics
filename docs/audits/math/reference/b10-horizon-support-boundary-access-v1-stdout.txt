@@ -1,0 +1,1 @@
+PASS: BallisticTrajectoryTableHorizonBoundaryTest (unit, :core:domain)

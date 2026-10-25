@@ -1,0 +1,7 @@
+{
+    "utc":  "2026-10-15T05:58:53.2298934Z",
+    "class":  "AppModuleKoinTest",
+    "module":  ":app",
+    "command":  "\u0026 ./scripts/agent/run_test.ps1 -Class AppModuleKoinTest -Module :app -q",
+    "initScript":  null
+}

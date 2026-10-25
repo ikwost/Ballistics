@@ -33,3 +33,67 @@ Canvas image/domain positions are physical coordinates and do not mirror for RTL
 Distinguish image coordinates, displayed pixels, and dp; see
 [Target Analysis](../features/target-analysis.md). Automation tap offsets do not
 define product spacing or hit-test rules.
+
+## Converted canonical finite boundary
+
+`BallisticUnitTextField` checks that the supplied conversion result is finite
+before updating `lastEmittedCanonical` or calling `onCanonicalValueChange`. A
+rejected conversion leaves the raw edit for display validation, and a later valid
+edit recovers. Finite zero/negative values remain supported; no domain range rule
+is introduced. Evidence, test counts and limits are in the
+[U23 checkpoint](../audits/math/report.md#u23-converted-canonical-finite-boundary-checkpoint-2026-10-09);
+cursor/IME/device lifecycle behavior and the APP-05 migration remain open.
+
+## Components, tokens and strings
+
+`core/designsystem` holds the theme (`Theme`, `Color`, `Type`, `Shape`, `Spacing`,
+`BallisticMotion`, dynamic color support) and `BallisticSpec*` base components.
+`core/ui` holds composite components: pickers, wheel picker, bottom sheets,
+trajectory chart and data grid. Feature code still uses many raw `dp` and some
+`Color(0x…)` literals; `SniperHudTheme` is a deliberate feature palette.
+User-visible literals remain in `DensityAltitudeDialog` and the
+`BallisticTableExporter` PDF labels (APP-19). No screenshot-test tooling is
+configured.
+
+
+## Shared education unit contract discovery, 2026-10-13
+
+The [completed shared source registration](../audits/math/report.md#shared-whole-file-registration-and-u24-discovery-2026-10-13) records U24 after its [full initial HIGH audit](../audits/math/reference/shared-source-record-v1/u24-initial-high-audit.json). ParameterExplanation callbacks receive an active Any? item without range-unit context. TARGET_DISTANCE uses a yard-based MOA inch coefficient and metre-based MRAD centimetre coefficient on the same narrowed input; numeric preset 100 therefore yields incorrect metre MOA or yard MRAD education. ZERO_DISTANCE can label metre 100 as `100 yd Zero`. These confirmed source output failures leave solver/input state separate; static trajectory/catalogue accuracy remains unverified. This chronologically supersedes earlier educational exclusion while preserving history. No repair/withdrawal/unit-aware design is implemented.
+
+[W15 chart cache and U23 shared editor leads](../audits/math/reference/shared-source-record-v1/open-source-leads.json) remain source leads: label cache storage across distinct result labels has no explicit cap, while prop-only replacement can retain remembered draft/validation in the generic editor. Runtime heap impact and changed production validator acceptance are unverified; existing inspection-epoch and transformed-finite boundary repairs remain intact. Tests/runtime/IME/device/allocation NOT_RUN in this registration.
+
+
+## Resource presentation audit limits, 2026-10-13
+
+The [completed bounded initial resource audit](../audits/math/report.md#resource-source-registration-and-bounded-presentation-audit-2026-10-13) retains an [independent98-row proof](../audits/math/reference/resource-source-record-v1/physical-resource-review-table.json). All75 strings remain U19 AUDITED_OPEN; structural760-key/token parity does not establish physical wording or translation correctness. [99 Serbian sentinel keys](../audits/math/reference/resource-source-record-v1/serbian-sentinel-findings.json) confirm meaningful unit/text loss with exact caller evidence, without claiming all99 live. Unsupported MV-Temp control badge, quarter-MOA .25inch wording and sub-mm calibration accuracy promise remain pending repair; Slovak ammo-label lead is dormant, with no demonstrated live mass conversion defect. U24 executable mixed-unit education remains separately open. Thirteen text and ten individually viewed icon exclusions are bounded nonmath/cosmetic reviews, not scientific approval. Generator physical text REVIEW is unchanged; no application/resource/tool/schema repair or runtime verification accompanies this registration.
+
+
+## Final nondevice integration checkpoint, 2026-10-19
+
+The [educational copy execution review](../audits/math/reference/educational-copy-v1/integration/final-execution-review.md)
+records194 PASS across PhysicalCopy6, ResourcePresentationSemantic7,
+StringParity4, DistanceWithdrawal118 and DistanceCaller59. All75 discovered
+locale XML files have761 keys with structural parity. Exactly two owned copy
+bodies changed and one localized format key was added per file; only eight
+supported CALIBER callbacks changed in Kotlin. Gun presets describe baseline
+caliber/turret/riser values; caliber education describes marker preset diameter
+and display limits, with no drag/calibration-scale claim. Unsupported callbacks
+remain null; withdrawn mixed-unit distance callbacks remain withdrawn.
+
+Structural/executable-formula exclusions are exact path/hash reviews, not
+translation fluency or physical wording approval. Remaining numeric labels,
+four-pixel marker floor, native-language semantics, RTL/device rendering and
+scientific calibration remain qualified. The retained Chart and Buzzer
+whole-file rows keep their original reused-context provenance and limitations;
+wrapping them for scanner schema does not create a fresh review.
+
+## Pending numeric drafts, 2026-10-19
+
+The [numeric editor recovery](../numeric-editor-recovery.md) distinguishes the last
+observed canonical prop from the last value emitted by typing. Recomposition with
+unchanged old props no longer overwrites a pending draft, while a latest-value
+acknowledgment preserves its trailing decimal. Changed external values, explicit
+reset keys and units still reconcile. The String API, finite-conversion rejection
+and validation/emission policy remain unchanged. No arbitrary callback-version or
+device cursor guarantee follows. New controlled composition7 plus existing
+boundary12, screen9 and ViewModel34 tests pass; matched device retesting is pending.

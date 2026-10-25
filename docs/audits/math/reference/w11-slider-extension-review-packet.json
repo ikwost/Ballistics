@@ -1,0 +1,33 @@
+{
+  "status": "HIGHpretestnarrowextensionpending; sourceunchanged",
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/w11-slider-pretest-SniperMillingDisplayTest.kt.snapshot",
+      "sha256": "75992D49BDC36C97328B32EB1AF0ADB730CDE22F2F2570427C07A618FCF68054"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-freeze-slider-extension.py",
+      "sha256": "F5528051E5715A1622C85DAE22D177E6E0DBF70E99CC8A3BEA04633F5FA57BEE"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-slider-extension-policy.json",
+      "sha256": "95073E272AA0CBDF14B1C00624D2BD1991D3FA30E3D9B3923022D99A6391CE96"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-slider-extension-red.init.gradle",
+      "sha256": "DE9433F7D812AB4EFF941D4925EA416BA76D5DBB42F298F83059BA38C7B40E45"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-display-red-native.xml",
+      "sha256": "3DE79EE90E5EE89590FE092C516E1F0F08F60833C55AF4687F642F03AC05868E"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-fixed-viewport-review-packet.json",
+      "sha256": "5EC950C45C7F00E530BCDD8B966E33BBF7CAEB153EB7BC0F24A13E8D094EB85B"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperMillingDisplayTest.kt",
+      "sha256": "75992D49BDC36C97328B32EB1AF0ADB730CDE22F2F2570427C07A618FCF68054"
+    }
+  ]
+}

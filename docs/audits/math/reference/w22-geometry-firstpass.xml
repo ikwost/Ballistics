@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.feature.sniper.ui.components.WezEllipseGeometryTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-08T14:22:42.311Z" hostname="ELIYAHUOST" time="0.02">
+  <properties/>
+  <testcase name="rankOneIsDiameterAndRankZeroIsOmitted" classname="com.eli.ballisticspec.feature.sniper.ui.components.WezEllipseGeometryTest" time="0.002"/>
+  <testcase name="tinyPositiveAxesRemainEligible" classname="com.eli.ballisticspec.feature.sniper.ui.components.WezEllipseGeometryTest" time="0.0"/>
+  <testcase name="unrepresentableCenterAndFullSizeAreSuppressed" classname="com.eli.ballisticspec.feature.sniper.ui.components.WezEllipseGeometryTest" time="0.0"/>
+  <testcase name="rotatedControlBoxAndRankOneEndpointsMustBeRepresentable" classname="com.eli.ballisticspec.feature.sniper.ui.components.WezEllipseGeometryTest" time="0.0"/>
+  <testcase name="actualPackedCentroidUsesBothSignedCoordinates" classname="com.eli.ballisticspec.feature.sniper.ui.components.WezEllipseGeometryTest" time="0.0"/>
+  <testcase name="eachFiniteAngleHasUndirectedCanonicalOrientation" classname="com.eli.ballisticspec.feature.sniper.ui.components.WezEllipseGeometryTest" time="0.012"/>
+  <testcase name="invalidAxesAnglesAndScalesSuppressOnlyTheirProjection" classname="com.eli.ballisticspec.feature.sniper.ui.components.WezEllipseGeometryTest" time="0.0"/>
+  <testcase name="malformedPackedHasNoCentroid" classname="com.eli.ballisticspec.feature.sniper.ui.components.WezEllipseGeometryTest" time="0.0"/>
+  <testcase name="extremeFiniteCenterRetainsFiniteLocalFrameData" classname="com.eli.ballisticspec.feature.sniper.ui.components.WezEllipseGeometryTest" time="0.0"/>
+  <testcase name="literalPresentationAxesProjectYUpAndMajorEndpoint" classname="com.eli.ballisticspec.feature.sniper.ui.components.WezEllipseGeometryTest" time="0.0"/>
+  <testcase name="separatePackedReplacementHasNewCentroid" classname="com.eli.ballisticspec.feature.sniper.ui.components.WezEllipseGeometryTest" time="0.0"/>
+  <testcase name="independentlyInvalidEllipseDoesNotHideOtherProjection" classname="com.eli.ballisticspec.feature.sniper.ui.components.WezEllipseGeometryTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

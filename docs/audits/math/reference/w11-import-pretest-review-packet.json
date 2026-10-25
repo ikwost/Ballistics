@@ -1,0 +1,35 @@
+{
+  "status": "HIGHimportcorrectionpending; no nativeRED/sourcechange",
+  "prior": "B4419DA8BFA61D8B12F01EFF39FE1733A5B1B3633C299EC353241EE9F9906FEB",
+  "result": "Authorized firstcompilerattempt failed missing extensionimport SemanticsConfiguration.getOrNull; consequent equality error; no testexecution/XML/nativeRED. ActualcompilerdoFirst incremental=false records separate; DI NOT_RUN. Correction exactinverse importonly, noassertion/tolerance/selectorchanges.",
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/w11-import-pretest-SniperMillingDisplayTest.kt.snapshot",
+      "sha256": "62B22AA64FA672EDE01AA81A03D0D0B4F8026A8D0D1BD1BEF2ED69D0C2EEB95A"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-freeze-pretest-import.py",
+      "sha256": "AAC0264CAC47CE65DD91D398FC0BC1338F4301C3A1E2C2DBCC532BC974952FB3"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-dialog-red-import.init.gradle",
+      "sha256": "80BB33E07904BE3FB8E5FA1120E216A69E4FBAD3FCB5C8F4AB0AAEAA5E078644"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-dialog-red-approved-helper-output.txt",
+      "sha256": "B490F2C1576185AE77D6839B64BE98116EBCA95997E8D17DAE16010E8900B831"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-corrected-pretest-review-packet.json",
+      "sha256": "B4419DA8BFA61D8B12F01EFF39FE1733A5B1B3633C299EC353241EE9F9906FEB"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperMillingDisplayTest.kt",
+      "sha256": "62B22AA64FA672EDE01AA81A03D0D0B4F8026A8D0D1BD1BEF2ED69D0C2EEB95A"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/TargetMillingBoundaryTest.kt",
+      "sha256": "C1A3AA0B40B3EFF5A9F6AAB8FC5DE355F7A86CB8E653E8DC658FB93B82F0E83A"
+    }
+  ]
+}

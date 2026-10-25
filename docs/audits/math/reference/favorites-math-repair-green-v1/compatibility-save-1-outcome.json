@@ -1,0 +1,76 @@
+{
+  "class": "SaveFavoriteProfileUseCaseTest",
+  "module": ":core:domain",
+  "command": "& ./scripts/agent/run_test.ps1 -Class SaveFavoriteProfileUseCaseTest -Module :core:domain -q",
+  "native_exit": 0,
+  "started_utc": "2026-10-13T11:27:37.5699020Z",
+  "ended_utc": "2026-10-13T11:27:40.0433918Z",
+  "init_script": false,
+  "di_bypass": false,
+  "tests": 14,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "timestamp": "2026-10-13T11:27:39.691Z",
+  "xml_source": "core\\domain\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.domain.usecase.SaveFavoriteProfileUseCaseTest.xml",
+  "xml_sha256": "4bd76b85ea5aa4ea1d606c13bef4cff235604b2d30b78e4e64f798d3bbd75480",
+  "xml_snapshot": "compatibility-save-1.xml.snapshot",
+  "testcases": [
+    {
+      "name": "saveProfile_fails_on_empty_title",
+      "outcome": "PASS"
+    },
+    {
+      "name": "rawDistancesRejectOutwardValuesBeforeRoundedDisplayAndEndpointsRemainValid",
+      "outcome": "PASS"
+    },
+    {
+      "name": "saveProfile_fails_on_invalid_bullet_grain",
+      "outcome": "PASS"
+    },
+    {
+      "name": "saveProfile_fails_on_duplicate_title_case_insensitive",
+      "outcome": "PASS"
+    },
+    {
+      "name": "saveProfile_fails_on_out_of_range_velocity",
+      "outcome": "PASS"
+    },
+    {
+      "name": "saveProfile_fails_on_notes_too_long",
+      "outcome": "PASS"
+    },
+    {
+      "name": "saveProfile_fails_on_invalid_ballistic_coefficient",
+      "outcome": "PASS"
+    },
+    {
+      "name": "saveProfile_succeeds_for_valid_input",
+      "outcome": "PASS"
+    },
+    {
+      "name": "advancedNonfiniteValuesRejectBeforeWritesAndCorrectedRequestRecovers",
+      "outcome": "PASS"
+    },
+    {
+      "name": "saveProfile_succeeds_for_metric_velocity_under_100mps",
+      "outcome": "PASS"
+    },
+    {
+      "name": "saveProfile_fails_on_metric_velocity_out_of_bounds",
+      "outcome": "PASS"
+    },
+    {
+      "name": "b13InvalidNodesRejectBothFlagsBeforeWritesAndRecover",
+      "outcome": "PASS"
+    },
+    {
+      "name": "editingPreservesExactMetadataAbsentFromInputWhileNewProfilesUseDefaults",
+      "outcome": "PASS"
+    },
+    {
+      "name": "advancedSupportedBoundariesAndRequiredPositiveFieldsAreEnforced",
+      "outcome": "PASS"
+    }
+  ]
+}

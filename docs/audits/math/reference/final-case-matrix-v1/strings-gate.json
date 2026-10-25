@@ -1,0 +1,9 @@
+{
+    "command":  "\u0026 ./scripts/agent/verify_strings.ps1",
+    "startedUtc":  "2026-10-15T17:42:53.4843738Z",
+    "endedUtc":  "2026-10-15T17:43:38.9216825Z",
+    "exitCode":  0,
+    "terminatingException":  false,
+    "streams":  "All PowerShell streams merged in order; formatted exception if thrown",
+    "log":  "strings-gate.combined.log"
+}

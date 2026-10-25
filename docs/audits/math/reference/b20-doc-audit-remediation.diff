@@ -1,0 +1,12 @@
+--- docs/audits/math/reference/b20-doc-before-audit-remediation.md.snapshot
++++ docs/audit-remediation.md
+@@ -152,3 +152,9 @@
+ The [W02 checkpoint](audits/math/report.md#w02-tall-target-representability-checkpoint-2026-10-08---bounded-pass) has high source/test PASS at C7A539FEDA75A8E3410771482AA9C01584141E346A75451C9F1969E66DCD0F08. Actual 17 / 10 RED with seven already-PASS controls becomes unchanged 17 / 17 GREEN; existing full Vector class 4 / 4 passes. Retained 17 XML was restored with its original timestamp, not a fresh repeat execution. The spaced method -Plan rejection was before Gradle. Only finite/principal-branch/derived-value guards changed; exact formulas, public types and positive subnormal support remain.
+ 
+ W02 still has no production caller/Koin wiring. Source O(1) is not timing or physical calibration evidence. Current inventory 102 and all initial/history counts remain intact; dedicated test existence is corrected only in current prose. W07/W22 documentation B934A4 has final high PASS while frozen pending metadata is preserved. W08, W21, final current-source reconciliation and field/hardware checks remain open. This new documentation batch awaits high review; the entire audit is not complete.
++
++## B20 dormant scalar normalization, 2026-10-08
++
++The [B20 checkpoint](audits/math/report.md#b20-dormant-scalar-drag-checkpoint-2026-10-08---bounded-pass) has high public-scalar source/test PASS at 557DC10A81F056AEBD71F5C6DA63D8AC4AC49B909C5AFD737CB951DC62CC69E2. Actual fixed 19 / 16 RED -> 19 / 19 GREEN and unchanged solver 17 / 17 / point-mass 3 / 3 pass with immediately archived XML. Only scalar normalization/finite/zero/final-representability handling changed; outside-body source bytes match. Original DEAD/LATENT audit status remains historical, not rewritten as explicit initial FAIL.
++
++No live caller or private zeroing completion is claimed. Existing O(log table) lookup plus O(1) scalar has no measured runtime/allocation evidence; public/API/schema/resources/build remain compatible. W02 docs 63F8 have final high PASS with frozen history retained. Current 102 and initial matrices are intact; W08/W21/current-source reconciliation, private zeroing capability and field evidence remain open. This B20 documentation awaits high review; no emulator or commits.

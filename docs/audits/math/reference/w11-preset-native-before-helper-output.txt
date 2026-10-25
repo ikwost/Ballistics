@@ -1,0 +1,1 @@
+PASS: SniperMillingDisplayTest.hudExistingPresetPublishesFiveHundredEightMetersAndDismisses (unit, :app)

@@ -1,0 +1,7 @@
+{
+    "utc":  "2026-10-15T05:58:28.9274625Z",
+    "class":  "MainActivityViewModelTest",
+    "module":  ":app",
+    "command":  "\u0026 ./scripts/agent/run_test.ps1 -Class MainActivityViewModelTest -Module :app -q",
+    "initScript":  null
+}

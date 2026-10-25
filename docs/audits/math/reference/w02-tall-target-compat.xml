@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.VectorBallisticsEngineTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-08T19:02:23.028Z" hostname="ELIYAHUOST" time="0.043">
+  <properties/>
+  <testcase name="computeMoistAtmosphere accurately computes CIP moist air density and humid sound speed" classname="com.eli.ballisticspec.domain.util.VectorBallisticsEngineTest" time="0.005"/>
+  <testcase name="solveBoreVector with Level 2 Complex Zeroing adjusts azimuth for zero crosswind" classname="com.eli.ballisticspec.domain.util.VectorBallisticsEngineTest" time="0.031"/>
+  <testcase name="solveBoreVector with Level 1 Simple Zeroing produces positive elevation and zero azimuth" classname="com.eli.ballisticspec.domain.util.VectorBallisticsEngineTest" time="0.002"/>
+  <testcase name="CalculateSightScaleFactorUseCase verifies tall target test invariance" classname="com.eli.ballisticspec.domain.util.VectorBallisticsEngineTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

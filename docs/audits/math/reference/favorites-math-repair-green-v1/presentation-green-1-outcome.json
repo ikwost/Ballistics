@@ -1,0 +1,36 @@
+{
+  "class": "BallisticAmmunitionTemperaturePresentationTest",
+  "module": ":app",
+  "command": "& ./scripts/agent/run_test.ps1 -Class BallisticAmmunitionTemperaturePresentationTest -Module :app -q",
+  "native_exit": 0,
+  "started_utc": "2026-10-13T11:26:23.5590441Z",
+  "ended_utc": "2026-10-13T11:26:32.1223479Z",
+  "init_script": false,
+  "di_bypass": false,
+  "tests": 4,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "timestamp": "2026-10-13T11:26:26.362Z",
+  "xml_source": "app\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.ui.favorites.BallisticAmmunitionTemperaturePresentationTest.xml",
+  "xml_sha256": "3a424a2a6561db540869e4bc16b86bab7c477cfa9796f11ee7564eb527bf66aa",
+  "xml_snapshot": "presentation-green-1.xml.snapshot",
+  "testcases": [
+    {
+      "name": "enabledTableKeepsManualMetricVelocityEditableWithoutControlledBadge",
+      "outcome": "PASS"
+    },
+    {
+      "name": "disabledTableKeepsManualVelocityEditableControl",
+      "outcome": "PASS"
+    },
+    {
+      "name": "enabledTableKeepsManualFpsVelocityEditableWithoutControlledBadge",
+      "outcome": "PASS"
+    },
+    {
+      "name": "enabledTableRetainsToggleAddAndRemoveCallbacks",
+      "outcome": "PASS"
+    }
+  ]
+}

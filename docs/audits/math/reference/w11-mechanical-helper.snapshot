@@ -1,0 +1,26 @@
+
+internal fun calculateTargetMillingRange(
+    customHeightCmText: String,
+    isCustom: Boolean,
+    presetHeightCm: Float,
+    measuredSubtension: Float,
+    isMilUnit: Boolean
+): Float {
+    val effectiveHeightCm = if (isCustom) {
+        customHeightCmText.toFloatOrNull() ?: 76.2f
+    } else {
+        presetHeightCm
+    }
+
+    // Mil-Relation formula: Range (m) = (Height in cm * 10) / MIL
+    // MOA formula: Range (m) = (Height in cm * 34.3775) / MOA
+    return if (measuredSubtension > 0.05f) {
+        if (isMilUnit) {
+            (effectiveHeightCm * 10f) / measuredSubtension
+        } else {
+            (effectiveHeightCm * 34.3775f) / measuredSubtension
+        }
+    } else {
+        0.0f
+    }
+}

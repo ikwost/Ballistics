@@ -1,0 +1,1587 @@
+{
+  "frozen_cohort": {
+    "modules": [
+      "feature/shottimer/api",
+      "feature/shottimer/impl",
+      "feature/hitfactor/api",
+      "feature/hitfactor/impl"
+    ],
+    "path": "docs/audits/math/reference/current-scan-review-cohorts.json",
+    "sha256": "e4d6edd0138ddca10c78fe23ef95223f6e6395ec9de1e7cbd160aa09ce9712e2"
+  },
+  "full_lossless_final_accounting": "TIMER_SCORING_HIGH_HANDOFF_V1 FINAL accounting/protections/provenance/release. Completes packet; no further receipt wait required.\nCompleted original HIGH scope exactly40 entire production Kotlin files: shottimer/api1+impl28 and hitfactor/api1+impl10.40 APPROVE routing records, whole_file_branches_reviewed=true;37 mathematical(18 implementation,19 caller),3 cosmetic(0,20,23);0newcases;13 registered IDs A01..A08,H01..H04,U19. Initial and end40 source hashes equal exact frozen SHA entries. Unique paths, SHA64 validity, ALL retained+added literal anchors occurrence and registeredIDs mechanically PASS in original review.40 base paths/hashes/anchors plus every row’s explicit review fields/additions are now conversation-visible. All removed/replaced arrays empty. Rows3/6 and A06 FINAL lead/classification supersede earlier unsupported immediate-skip claim.\nA08 protected closed packet a1c21a64b2fe71ea7259ee204b627f52b03273e4a55b9b5e3997c5d8facd247e: original84+stable30 historical PASS; exact current parser precheck preserved. Earlier pending-doc chronology not overridden; no fresh numerical/device recertification. A04 STOPPED3 inactive prototype; full ShotDetectorTest NOT_RUN/prohibited; no fourth hypothesis. A06 source clock/delay/target/inactivity policy unchanged. W18 moving-target stopwatch distinct from acoustic A clock and parallel W24 independent90s tick countdown. W11 IME STOPPED3 and W20 inverse-native STOPPED3: no retry.\nNecessary auxiliary boundaries originally read: core/model ShotTimerModels.kt,HitFactorModels.kt; core/domain usecase ShotTimerUseCases.kt,FormatShotTimerReportUseCase.kt,HitFactorUseCases.kt and repository ShotTimerRepository.kt; core/data entity ShotTimerEntities.kt,dao ShotTimerDao.kt,repository OfflineFirstShotTimerRepository.kt; core/ui SavedStateSerializer.kt; app ui/navigation AppScreenNavigation.kt relevant boundaries. This is40-file attestation only, not entire-file auxiliary attestation. Shared formulas mapped once; independent report/format/rounding/tactical branches kept distinct. No new primary-rules/science certification.\nOriginal diagnostic chronology: guessed auxiliary ShotTimerRepositoryImpl.kt absent, then rg resolved actual OfflineFirstShotTimerRepository.kt and it was read; missing guessed file is not defect. All-row validation command exceeded Windows command length and failed BEFORE process creation (Windows206), so it ran no code/gate/test/mutation. A SHORT metadata index/IDs/added-anchors command then completed all40 mechanical checks PASS. Final source-arithmetic cross-check withdrew unsupported A06 immediate-skip overflow claim using modular subtraction; no execution/code change. No mutation/approval/account failure.\nTransport provenance: functions.store lost on this follow-up (load reviewRows/caseReviews/leads undefined). ALL reviewed literals recovered only from retained visible conversation context; exact frozen bases mechanically reread only from pinned JSON with same SHA. One transport metadata inspection selected the modules object and returned broad truncated frozen-JSON output; bounded four index batches then supplied exact bases. No application source reread/re-audit or filesystem payload writes.\nReview status COMPLETED. Files touched none. Tests attempted0. All runtime/hardware/gates NOT_RUN by assignment; existing named tests/oldPASS historical only, not recertified. Mapping and ordinary algebraic coherence are not science/hardware PASS. H01 threshold/sign corroboration remains existing OPEN limitation; A06 immediate-skip NOT_DEFECT_MODULAR_SUBTRACTION. Release transport ownership now; parent owns remaining recording/completion.",
+  "provenance": "Parent-authorized MEDIUM sole-writer transcription of completed fresh HIGH /root/timer_scoring_source_reconciliation, directly received TIMER_SCORING_HIGH_HANDOFF_V1 as16 retained literal parts. Auditor disclosed lost functions.store on follow-up; reviewer recovered all reviewed literals from retained conversation and mechanically reread frozen bases only. Explicit row3,row6/A06 FINAL corrections retained. No fresh audit/decision inferred; mapping approval is source routing only, never science/runtime/release approval.",
+  "retained_completion": {
+    "added_anchors": 37,
+    "anchors": 244,
+    "authority": "transport-part16.snapshot",
+    "base_anchors": 207,
+    "caller": 19,
+    "cosmetic": 3,
+    "distinct_ids": 13,
+    "end_hash_matches": 40,
+    "files": 40,
+    "implementation": 18,
+    "initial_hash_matches": 40,
+    "math": 37,
+    "new_cases": [],
+    "removed_anchors": 0,
+    "replaced_anchors": 0,
+    "unique": 40
+  },
+  "rows": [
+    {
+      "anchors": [
+        "data object ShotTimerRoute",
+        "data object ShotTimerHistoryRoute"
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "4bd3b17a58d3733e2ea7d2eab5894457a47b9e1904ab27b15e62fc14c3cbe37f",
+        "frozen_sha256": "4bd3b17a58d3733e2ea7d2eab5894457a47b9e1904ab27b15e62fc14c3cbe37f",
+        "initial_sha256": "4bd3b17a58d3733e2ea7d2eab5894457a47b9e1904ab27b15e62fc14c3cbe37f",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [],
+      "index": 0,
+      "path": "feature/shottimer/api/src/main/java/com/eli/ballisticspec/feature/shottimer/api/ShotTimerRoute.kt",
+      "reason": "Serializable payload-free timer/history destinations; all defaults and branches contain no numerical or physical calculation.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "4bd3b17a58d3733e2ea7d2eab5894457a47b9e1904ab27b15e62fc14c3cbe37f",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 2,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "class AudioCaptureManager(",
+        "fun startCapture(scope: CoroutineScope) {",
+        "fun stopCapture() {",
+        "fun release() {",
+        "val continuousFrameNano = anchorNanoTime + (totalFramesRead * 1_000_000_000L / sampleRate)",
+        "chunkBuffer[i] = shortBuffer[i] / 32768.0f"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "2de5735aef7075996d1e511b1d64c7875018f4e0337e57ff94ffbb174badacb2",
+        "frozen_sha256": "2de5735aef7075996d1e511b1d64c7875018f4e0337e57ff94ffbb174badacb2",
+        "initial_sha256": "2de5735aef7075996d1e511b1d64c7875018f4e0337e57ff94ffbb174badacb2",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A01",
+        "A02",
+        "A04"
+      ],
+      "index": 1,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/AudioCaptureManager.kt",
+      "reason": "PCM_FLOAT and signed PCM16/32768 ingestion, format/source/rate probing, bounded burst buffers, BOOTTIME hardware-frame extrapolation and continuous fallback anchors feed processChunk. Stop/release and error paths reviewed; frame epoch/startup bias, discontinuities and device deadlines remain unverified.",
+      "reviewer_role": "implementation+platform integration",
+      "role": "implementation",
+      "source_sha256": "2de5735aef7075996d1e511b1d64c7875018f4e0337e57ff94ffbb174badacb2",
+      "transport": {
+        "anchors_add": [
+          "val continuousFrameNano = anchorNanoTime + (totalFramesRead * 1_000_000_000L / sampleRate)",
+          "chunkBuffer[i] = shortBuffer[i] / 32768.0f"
+        ],
+        "original_anchor_count": 4,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "class BuzzerPlayer(private val context: Context) {",
+        "private fun checkAlarmVolume() {",
+        "private fun generateDualTone(freq1: Double, freq2: Double, durationMs: Int, attackSec: Double, decaySec: Double, amplitude: Double): ShortArray {",
+        "private fun generateSingleTone(freq: Double, durationMs: Int, attackSec: Double, decaySec: Double, amplitude: Double): ShortArray {",
+        "suspend fun playStartBuzzer(durationMs: Int = 200) = withContext(Dispatchers.Default) {",
+        "suspend fun playParBuzzer(durationMs: Int = 150) = withContext(Dispatchers.Default) {",
+        "suspend fun playCompletionBuzzer() = withContext(Dispatchers.Default) {",
+        "private suspend fun playToneGeneratorFallback(durationMs: Int) {",
+        "private fun triggerHapticBurst(durationMs: Long) {",
+        "val numSamples = (durationMs * sampleRate) / 1000"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "ff6c292840fb731c2088a615870511cbc7a9c3481bf9b44be43e5c67ec4a1d1f",
+        "frozen_sha256": "ff6c292840fb731c2088a615870511cbc7a9c3481bf9b44be43e5c67ec4a1d1f",
+        "initial_sha256": "ff6c292840fb731c2088a615870511cbc7a9c3481bf9b44be43e5c67ec4a1d1f",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A05"
+      ],
+      "index": 2,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayer.kt",
+      "reason": "Independent single/dual sinusoid generators, cosine attack/decay, Int sample-count arithmetic and signed16 clipping; cached 80/150/200ms buffers, fallback and haptics. Preset arithmetic coherent; custom duration/rate overflow and cancellation caught as Exception remain source limits, no latency/audibility PASS.",
+      "reviewer_role": "implementation+platform integration",
+      "role": "implementation",
+      "source_sha256": "ff6c292840fb731c2088a615870511cbc7a9c3481bf9b44be43e5c67ec4a1d1f",
+      "transport": {
+        "anchors_add": [
+          "val numSamples = (durationMs * sampleRate) / 1000"
+        ],
+        "original_anchor_count": 9,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data class ShotDetectionEvent(",
+        "enum class DetectorState {",
+        "class ShotDetector {",
+        "fun pauseDetectionUntil(nanoTime: Long) {",
+        "fun armDetection(minNanoTime: Long) {",
+        "fun processChunk(samples: FloatArray, count: Int, chunkNanoTime: Long, sampleRate: Int) {",
+        "private fun emitConfirmedShot(shotNanoTime: Long, peakMagnitude: Float, lockoutTotalSamples: Long) {",
+        "fun reset() {",
+        "val lockoutTotalSamples = (echoLockoutMs.toLong() * sampleRate) / 1000L",
+        "if (value.isFinite()) field = value"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "ae96311d6329471bad673a4a4226a78ab229291b2cf784cb4479c51a2ceef4c0",
+        "frozen_sha256": "ae96311d6329471bad673a4a4226a78ab229291b2cf784cb4479c51a2ceef4c0",
+        "initial_sha256": "ae96311d6329471bad673a4a4226a78ab229291b2cf784cb4479c51a2ceef4c0",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A02",
+        "A03",
+        "A04",
+        "A08"
+      ],
+      "index": 3,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt",
+      "reason": "Whole active DSP: nonfinite-chunk rejection/reset, RMS/DC blocker, EMA energy/CFAR/TKEO, live/dry candidate/evaluation/clipping branches, timestamps, decay and Long lockout/half-window, reset/arm/blanking and direct setters. Active crossing-chunk/dry-boundary defects persist; A04 repair remains STOPPED3 with prototype inactive. Sample-rate tuning/classification/continuity and hardware accuracy unverified.",
+      "reviewer_role": "implementation+input boundary",
+      "role": "implementation",
+      "source_sha256": "ae96311d6329471bad673a4a4226a78ab229291b2cf784cb4479c51a2ceef4c0",
+      "transport": {
+        "anchors_add": [
+          "val lockoutTotalSamples = (echoLockoutMs.toLong() * sampleRate) / 1000L",
+          "if (value.isFinite()) field = value"
+        ],
+        "original_anchor_count": 8,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "val shotTimerFeatureModule = module {"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "460cb70406a6b8cdaafef040f892e62802f781f830ccec8fa54131e539eb4e82",
+        "frozen_sha256": "460cb70406a6b8cdaafef040f892e62802f781f830ccec8fa54131e539eb4e82",
+        "initial_sha256": "460cb70406a6b8cdaafef040f892e62802f781f830ccec8fa54131e539eb4e82",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A06",
+        "A07",
+        "A08"
+      ],
+      "index": 4,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/di/ShotTimerFeatureModule.kt",
+      "reason": "Koin bundle binds timer and history ViewModels to shared split/report/draft use cases. Registration and default dependency paths contain no independent formula; DI creation is NOT_RUN.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "460cb70406a6b8cdaafef040f892e62802f781f830ccec8fa54131e539eb4e82",
+      "transport": {
+        "anchors_add": [
+          "val shotTimerFeatureModule = module {"
+        ],
+        "original_anchor_count": 0,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun startTimerStage(",
+        "fun stopTimerStage()",
+        "fun resetTimerStage()",
+        "fun startSensitivityMonitoring(sensitivity: Float)",
+        "fun stopSensitivityMonitoring()"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "9fa7de37c0475b7ca8ff7bc7962cbd94fdf9b0e736238038f9f0ab302650cdba",
+        "frozen_sha256": "9fa7de37c0475b7ca8ff7bc7962cbd94fdf9b0e736238038f9f0ab302650cdba",
+        "initial_sha256": "9fa7de37c0475b7ca8ff7bc7962cbd94fdf9b0e736238038f9f0ab302650cdba",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A02",
+        "A06",
+        "A08"
+      ],
+      "index": 5,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerController.kt",
+      "reason": "Pure controller StateFlow/Flow and start/stop/reset/monitor payload contract preserves delay/par milliseconds, sensitivity and lockout, drill/target count and defaults; calculation ownership remains service/detector.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "9fa7de37c0475b7ca8ff7bc7962cbd94fdf9b0e736238038f9f0ab302650cdba",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 5,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "class ShotTimerService : Service(), KoinComponent {",
+        "fun startSensitivityMonitoring(sensitivity: Float) {",
+        "fun stopSensitivityMonitoring() {",
+        "inner class LocalBinder : Binder(), ShotTimerController {",
+        "override fun startTimerStage(",
+        "override fun stopTimerStage() {",
+        "override fun resetTimerStage() {",
+        "override fun startSensitivityMonitoring(sensitivity: Float) {",
+        "override fun stopSensitivityMonitoring() {",
+        "fun getService(): ShotTimerService = this@ShotTimerService",
+        "override fun onBind(intent: Intent?): IBinder = binder",
+        "override fun onCreate() {",
+        "override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {",
+        "fun startTimerStage(",
+        "fun stopTimerStage() {",
+        "fun resetTimerStage() {",
+        "private fun acquireWakeLock() {",
+        "private fun releaseWakeLock() {",
+        "private fun createNotificationChannel() {",
+        "private fun startForegroundServiceNotification() {",
+        "private fun updateNotification(shotCount: Int, elapsedMs: Long) {",
+        "private fun buildNotification(shotCount: Int, elapsedMs: Long): Notification {",
+        "override fun onDestroy() {",
+        "companion object {",
+        "val endDelayTime = startDelayTime + delayMs",
+        "val metrics = calculateShotSplits.calculate(stoppedShots)",
+        "if (!sensitivity.isFinite() || lockoutMs < 0 || (parTimeMs != null && parTimeMs < 0L)) return"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "f463f0d1340cf1fa42bb09550b0ad7243459a9b51252085ab92f48cec625d2b3",
+        "frozen_sha256": "f463f0d1340cf1fa42bb09550b0ad7243459a9b51252085ab92f48cec625d2b3",
+        "initial_sha256": "f463f0d1340cf1fa42bb09550b0ad7243459a9b51252085ab92f48cec625d2b3",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "U19"
+      ],
+      "index": 6,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerService.kt",
+      "reason": "Public/binder/Intent guards, monitoring, start delay deadline, BOOTTIME beep/400ms blanking, par subtraction, 40ms ticker/30s Steel cap, ordered event/split/par classification, target auto-stop and strict >180s inactivity. Stop uses shared split calculator and one snapshot; notifications format ms/1000 Locale.US. Cancellation, capture errors and IO draft ownership reviewed; extreme-delay support, ordering/hardware/timing policy remain OPEN.",
+      "reviewer_role": "implementation+integration+presentation",
+      "role": "implementation",
+      "source_sha256": "f463f0d1340cf1fa42bb09550b0ad7243459a9b51252085ab92f48cec625d2b3",
+      "transport": {
+        "anchors_add": [
+          "val endDelayTime = startDelayTime + delayMs",
+          "val metrics = calculateShotSplits.calculate(stoppedShots)",
+          "if (!sensitivity.isFinite() || lockoutMs < 0 || (parTimeMs != null && parTimeMs < 0L)) return"
+        ],
+        "original_anchor_count": 24,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun ShotTimerRoute(",
+        "val connection = object : ServiceConnection {",
+        "override fun onServiceConnected(name: ComponentName?, service: IBinder?) {",
+        "override fun onServiceDisconnected(name: ComponentName?) {",
+        "fun ShotTimerScreen(",
+        "private fun ShotTimerScreenLightPreview() {",
+        "private fun ShotTimerScreenDarkPreview() {",
+        "onNavigateToHitFactor?.invoke(totalTimeSec, state.splits.size, null)"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "8187f1184409f96d04624348759aa70d1c1779317ca5169abb56dcae2f5379c3",
+        "frozen_sha256": "8187f1184409f96d04624348759aa70d1c1779317ca5169abb56dcae2f5379c3",
+        "initial_sha256": "8187f1184409f96d04624348759aa70d1c1779317ca5169abb56dcae2f5379c3",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A06",
+        "A07",
+        "A08",
+        "H04"
+      ],
+      "index": 7,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerScreen.kt",
+      "reason": "Service bind/dispose/pending start and permission branches, portrait/landscape dialog/control paths, live state and unsaved metrics.totalTimeMs/1000 plus actual split count/null ID handoff. Preview/layout arithmetic is cosmetic; notification-only permission gap and device lifecycle remain APP-10.",
+      "reviewer_role": "implementation+integration+presentation",
+      "role": "implementation",
+      "source_sha256": "8187f1184409f96d04624348759aa70d1c1779317ca5169abb56dcae2f5379c3",
+      "transport": {
+        "anchors_add": [
+          "onNavigateToHitFactor?.invoke(totalTimeSec, state.splits.size, null)"
+        ],
+        "original_anchor_count": 7,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data class ShotTimerUseCases("
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "6d2b76c46d49bded80db69364454681ed37747c93be7c88635f95bbe0081bebd",
+        "frozen_sha256": "6d2b76c46d49bded80db69364454681ed37747c93be7c88635f95bbe0081bebd",
+        "initial_sha256": "6d2b76c46d49bded80db69364454681ed37747c93be7c88635f95bbe0081bebd",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A07"
+      ],
+      "index": 8,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerUseCases.kt",
+      "reason": "Use-case bundle joins common split/report calculations with save/draft/history/profile/settings interfaces; no duplicated calculation. Default report-use-case construction is an integration dependency.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "6d2b76c46d49bded80db69364454681ed37747c93be7c88635f95bbe0081bebd",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data class ShotTimerProfileState(",
+        "data class Ready(",
+        "data object StartTimer : ShotTimerUiAction",
+        "data object StopTimer : ShotTimerUiAction",
+        "data object ResetTimer : ShotTimerUiAction",
+        "data class SelectDelayMode(val mode: StartDelayMode) : ShotTimerUiAction",
+        "data class SelectSensitivity(val threshold: Float) : ShotTimerUiAction",
+        "data class SelectLockout(val lockoutMs: Int) : ShotTimerUiAction",
+        "data class SelectParTime(val parTimeMs: Long?) : ShotTimerUiAction",
+        "data class SelectRangeEnvironment(val env: RangeEnvironment) : ShotTimerUiAction",
+        "data class SelectOperatingMode(val mode: TimerOperatingMode) : ShotTimerUiAction",
+        "data class SelectDrillPreset(val preset: DrillPreset) : ShotTimerUiAction",
+        "data class SelectProfile(val profile: ShootingProfile) : ShotTimerUiAction",
+        "data class SelectGunTypePreset(val preset: GunTypePreset) : ShotTimerUiAction",
+        "data class SetCustomRifle(val rifleName: String, val caliberName: String) : ShotTimerUiAction",
+        "data object ClearRifleSelection : ShotTimerUiAction",
+        "data object StartSensitivityTest : ShotTimerUiAction",
+        "data object StopSensitivityTest : ShotTimerUiAction",
+        "data class SaveSession(val title: String, val notes: String, val linkTargetAnalysisId: String?) : ShotTimerUiAction",
+        "class ShotTimerViewModel(",
+        "fun bindController(controller: ShotTimerController) {",
+        "fun unbindController() {",
+        "fun onAction(action: ShotTimerUiAction) {",
+        "fun generateFormattedShareText(state: ShotTimerUiState.Ready): String {",
+        "StartDelayMode.RANDOM_1_3S -> Random.nextLong(1000, 3001)",
+        "val restoredPar = draft.parTimeMillis?.takeIf { it >= 0L }"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "74344eaac32d91773da2b8d0a5db501fcdaebb9cc3a21fb5312254bd64486011",
+        "frozen_sha256": "74344eaac32d91773da2b8d0a5db501fcdaebb9cc3a21fb5312254bd64486011",
+        "initial_sha256": "74344eaac32d91773da2b8d0a5db501fcdaebb9cc3a21fb5312254bd64486011",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A06",
+        "A07",
+        "A08"
+      ],
+      "index": 9,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerViewModel.kt",
+      "reason": "Independent random/fixed delay selection in ms, split-only distinct pipeline/shared calculator, settings/profile combination, normalized draft par/late restoration, action guards and snapshot save/share payloads. All action/default/restoration branches read; service/ViewModel draft-write race and retained UI state remain OPEN, no runtime recertification.",
+      "reviewer_role": "implementation+integration",
+      "role": "implementation",
+      "source_sha256": "74344eaac32d91773da2b8d0a5db501fcdaebb9cc3a21fb5312254bd64486011",
+      "transport": {
+        "anchors_add": [
+          "StartDelayMode.RANDOM_1_3S -> Random.nextLong(1000, 3001)",
+          "val restoredPar = draft.parTimeMillis?.takeIf { it >= 0L }"
+        ],
+        "original_anchor_count": 24,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun DelayModeDialog(",
+        "private fun DelayModeDialogLightPreview() {",
+        "private fun DelayModeDialogDarkPreview() {"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "358c3f1e97827241dce53683b0ce882d123076d6366af6f14d138cd7f0a0bec1",
+        "frozen_sha256": "358c3f1e97827241dce53683b0ce882d123076d6366af6f14d138cd7f0a0bec1",
+        "initial_sha256": "358c3f1e97827241dce53683b0ce882d123076d6366af6f14d138cd7f0a0bec1",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A06",
+        "A08"
+      ],
+      "index": 10,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/DelayModeDialog.kt",
+      "reason": "Complete random/fixed/instant delay enum selection labels and callbacks feed the ViewModel millisecond policies; no separate delay formula in this dialog.",
+      "reviewer_role": "input+presentation",
+      "role": "caller",
+      "source_sha256": "358c3f1e97827241dce53683b0ce882d123076d6366af6f14d138cd7f0a0bec1",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 3,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun DrillPresetsDialog(",
+        "private fun DrillPresetsDialogLightPreview() {",
+        "private fun DrillPresetsDialogDarkPreview() {",
+        "defaultPar / 1000.0"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "f9c626bfbe8660851683cc9ce7399d8aef4135b805624ddb838d6a05c8ad4bcd",
+        "frozen_sha256": "f9c626bfbe8660851683cc9ce7399d8aef4135b805624ddb838d6a05c8ad4bcd",
+        "initial_sha256": "f9c626bfbe8660851683cc9ce7399d8aef4135b805624ddb838d6a05c8ad4bcd",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A08",
+        "U19"
+      ],
+      "index": 11,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/DrillPresetsDialog.kt",
+      "reason": "Drill enum selection and independent default-par ms/1000, one-decimal Locale.US supporting text with target-shot count; default/preset-free and preview branches reviewed. Labels are preset policy, not official stage adjudication.",
+      "reviewer_role": "implementation+presentation",
+      "role": "implementation",
+      "source_sha256": "f9c626bfbe8660851683cc9ce7399d8aef4135b805624ddb838d6a05c8ad4bcd",
+      "transport": {
+        "anchors_add": [
+          "defaultPar / 1000.0"
+        ],
+        "original_anchor_count": 3,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun LockoutDialog(",
+        "private fun LockoutDialogLightPreview() {",
+        "private fun LockoutDialogDarkPreview() {",
+        "val lockouts = persistentListOf(50, 80, 100, 120, 150, 200)"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "bbf49b2dd66f974e615a9011ad763fa4678feb7ed64729b57921a66a01dbb236",
+        "frozen_sha256": "bbf49b2dd66f974e615a9011ad763fa4678feb7ed64729b57921a66a01dbb236",
+        "initial_sha256": "bbf49b2dd66f974e615a9011ad763fa4678feb7ed64729b57921a66a01dbb236",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A08"
+      ],
+      "index": 12,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/LockoutDialog.kt",
+      "reason": "Explicit 50/80/100/120/150/200ms lockout options, current selection, labels and callback/dismiss flow; no seconds conversion or detector implementation in this dialog.",
+      "reviewer_role": "input+presentation",
+      "role": "caller",
+      "source_sha256": "bbf49b2dd66f974e615a9011ad763fa4678feb7ed64729b57921a66a01dbb236",
+      "transport": {
+        "anchors_add": [
+          "val lockouts = persistentListOf(50, 80, 100, 120, 150, 200)"
+        ],
+        "original_anchor_count": 3,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun OperatingModeDialog(",
+        "private fun OperatingModeDialogLightPreview() {",
+        "private fun OperatingModeDialogDarkPreview() {"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "7b7873cdc9a7bd1bf08ce983e265cc5ed04fac7c2eca6ab7531dd5f9d2aeb99c",
+        "frozen_sha256": "7b7873cdc9a7bd1bf08ce983e265cc5ed04fac7c2eca6ab7531dd5f9d2aeb99c",
+        "initial_sha256": "7b7873cdc9a7bd1bf08ce983e265cc5ed04fac7c2eca6ab7531dd5f9d2aeb99c",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A03",
+        "A04",
+        "A08"
+      ],
+      "index": 13,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/OperatingModeDialog.kt",
+      "reason": "Live/dry enum labels, selection and dismissal feed separate detector branches via configuration; no waveform formula or tuning claim.",
+      "reviewer_role": "input+integration",
+      "role": "caller",
+      "source_sha256": "7b7873cdc9a7bd1bf08ce983e265cc5ed04fac7c2eca6ab7531dd5f9d2aeb99c",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 3,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun ParTimeDialog(",
+        "private fun formatParSeconds(millis: Long): String =",
+        "private fun parseParMillis(raw: String): Long? = try {",
+        "private fun ParTimeDialogLightPreview() {",
+        "private fun ParTimeDialogDarkPreview() {"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "0fac595f112cc01b14741959b329e15e57f79205bd9469575fec9fbd8427c6dc",
+        "frozen_sha256": "0fac595f112cc01b14741959b329e15e57f79205bd9469575fec9fbd8427c6dc",
+        "initial_sha256": "0fac595f112cc01b14741959b329e15e57f79205bd9469575fec9fbd8427c6dc",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A08",
+        "U19"
+      ],
+      "index": 14,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ParTimeDialog.kt",
+      "reason": "Exact BigDecimal millisecond initialization; blank/Disable, preset/raw edits and stale confirmation reparse; exact [0.001,Long.MAX_VALUE/1000] seconds compare precedes movePointRight, DOWN truncation and exact Long conversion. Invalid/exception recovery reviewed. Protected decimal guard preserved; arbitrary-precision parse/compare cost and IME/device parity NOT_RUN.",
+      "reviewer_role": "implementation+input+presentation",
+      "role": "implementation",
+      "source_sha256": "0fac595f112cc01b14741959b329e15e57f79205bd9469575fec9fbd8427c6dc",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 5,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun ProfileSelectionDialog(",
+        "private fun ProfileSelectionDialogLightPreview() {",
+        "private fun ProfileSelectionDialogDarkPreview() {",
+        "profile.bulletGrain"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "21148e640effb0a2a7adbaf9ed8def45c82d2c936beb9680c3a7d271324459a6",
+        "frozen_sha256": "21148e640effb0a2a7adbaf9ed8def45c82d2c936beb9680c3a7d271324459a6",
+        "initial_sha256": "21148e640effb0a2a7adbaf9ed8def45c82d2c936beb9680c3a7d271324459a6",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "U19"
+      ],
+      "index": 15,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ProfileSelectionDialog.kt",
+      "reason": "All preset/custom/saved-profile tabs and selection/default-caliber/name callbacks reviewed. Raw persisted bulletGrain is displayed with gr; no weight conversion/ballistics calculation. Physical-unit presentation prevents a cosmetic exclusion; locale/unit-preference integration remains separate.",
+      "reviewer_role": "presentation",
+      "role": "caller",
+      "source_sha256": "21148e640effb0a2a7adbaf9ed8def45c82d2c936beb9680c3a7d271324459a6",
+      "transport": {
+        "anchors_add": [
+          "profile.bulletGrain"
+        ],
+        "original_anchor_count": 3,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun RangeEnvDialog(",
+        "private fun RangeEnvDialogLightPreview() {",
+        "private fun RangeEnvDialogDarkPreview() {"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "2ce01f413ce554652b980c74396171af6fe6fdbe592f80b42e731cc5c8c893ee",
+        "frozen_sha256": "2ce01f413ce554652b980c74396171af6fe6fdbe592f80b42e731cc5c8c893ee",
+        "initial_sha256": "2ce01f413ce554652b980c74396171af6fe6fdbe592f80b42e731cc5c8c893ee",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A03",
+        "A04",
+        "A08"
+      ],
+      "index": 16,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/RangeEnvDialog.kt",
+      "reason": "Outdoor/indoor/suppressed environment selection and callback dispatch feed separate detector threshold/decay branches; no independent environmental physics.",
+      "reviewer_role": "input+integration",
+      "role": "caller",
+      "source_sha256": "2ce01f413ce554652b980c74396171af6fe6fdbe592f80b42e731cc5c8c893ee",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 3,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun SaveSessionDialog(",
+        "private fun SaveSessionDialogLightPreview() {",
+        "private fun SaveSessionDialogDarkPreview() {"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "a50ae45c4152ec1a117be1dc4ee12792717e802094a37ac94f9f6cad0f520aa1",
+        "frozen_sha256": "a50ae45c4152ec1a117be1dc4ee12792717e802094a37ac94f9f6cad0f520aa1",
+        "initial_sha256": "a50ae45c4152ec1a117be1dc4ee12792717e802094a37ac94f9f6cad0f520aa1",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A07"
+      ],
+      "index": 17,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/SaveSessionDialog.kt",
+      "reason": "Shot-count/drill/date default title, blank-title fallback, 300-character notes and save/dismiss callback paths pass session metadata; date is wall-clock presentation, not elapsed-shot arithmetic.",
+      "reviewer_role": "presentation+integration",
+      "role": "caller",
+      "source_sha256": "a50ae45c4152ec1a117be1dc4ee12792717e802094a37ac94f9f6cad0f520aa1",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 3,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun SensitivityDialog(",
+        "private fun SensitivityDialogLightPreview() {",
+        "private fun SensitivityDialogTriggeredDarkPreview() {",
+        "val isTriggered = liveRms >= threshold",
+        ".fillMaxWidth(fraction = liveRms.coerceIn(0.01f, 1.0f))"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "64044a464f995a1f38c113be73d003485ff3e0da7f66d846af8c427d1922d200",
+        "frozen_sha256": "64044a464f995a1f38c113be73d003485ff3e0da7f66d846af8c427d1922d200",
+        "initial_sha256": "64044a464f995a1f38c113be73d003485ff3e0da7f66d846af8c427d1922d200",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A02",
+        "A03",
+        "A08"
+      ],
+      "index": 18,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/SensitivityDialog.kt",
+      "reason": "Live chunk RMS comparison against selected threshold, separate meter/marker clamp fractions, continuous monitoring lifetime and slider 0.20..0.99 input with Locale.US formatting. Indicator is RMS display, not equivalence to CFAR/TKEO classification; extreme sensitivity and hardware calibration unverified.",
+      "reviewer_role": "implementation+input+presentation",
+      "role": "implementation",
+      "source_sha256": "64044a464f995a1f38c113be73d003485ff3e0da7f66d846af8c427d1922d200",
+      "transport": {
+        "anchors_add": [
+          "val isTriggered = liveRms >= threshold",
+          ".fillMaxWidth(fraction = liveRms.coerceIn(0.01f, 1.0f))"
+        ],
+        "original_anchor_count": 3,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun ShotSplitTable(",
+        "private fun SplitCadenceSparkline(",
+        "private fun ShotSplitTableEmptyLightPreview() {",
+        "private fun ShotSplitTablePopulatedDarkPreview() {",
+        "val spread = (maxSplit - minSplit).coerceAtLeast(1L).toFloat()",
+        "((shot.splitTimeMillis - minSplit).toFloat() / spread).coerceIn(0.2f, 1.0f)"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "c4c60cb27ef169f268c8efcd3d1ebe2477bb38cd605bab4b837ee5b60b444516",
+        "frozen_sha256": "c4c60cb27ef169f268c8efcd3d1ebe2477bb38cd605bab4b837ee5b60b444516",
+        "initial_sha256": "c4c60cb27ef169f268c8efcd3d1ebe2477bb38cd605bab4b837ee5b60b444516",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A06",
+        "A07",
+        "A08",
+        "U19"
+      ],
+      "index": 19,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotSplitTable.kt",
+      "reason": "Independent drop-first min/max/distinct highlighting and cadence spread/fraction branches; first/intershot seconds formatting and model grace/overtime/late presentation. Equal/empty/single and previews read. Ordered nonnegative records assumed; corrupt stored Long subtraction/precision remains unsupported/unverified.",
+      "reviewer_role": "implementation+presentation",
+      "role": "implementation",
+      "source_sha256": "c4c60cb27ef169f268c8efcd3d1ebe2477bb38cd605bab4b837ee5b60b444516",
+      "transport": {
+        "anchors_add": [
+          "val spread = (maxSplit - minSplit).coerceAtLeast(1L).toFloat()",
+          "((shot.splitTimeMillis - minSplit).toFloat() / spread).coerceIn(0.2f, 1.0f)"
+        ],
+        "original_anchor_count": 4,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun ShotTimerControlsBar(",
+        "private fun ShotTimerControlsBarIdleLightPreview() {",
+        "private fun ShotTimerControlsBarRunningDarkPreview() {",
+        "private fun ShotTimerControlsBarStoppedWithSplitsDarkPreview() {"
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "32a2a6a23af20653307a25eb39a942f5180c1c0f3f6105e4892ba4a6b432b9ed",
+        "frozen_sha256": "32a2a6a23af20653307a25eb39a942f5180c1c0f3f6105e4892ba4a6b432b9ed",
+        "initial_sha256": "32a2a6a23af20653307a25eb39a942f5180c1c0f3f6105e4892ba4a6b432b9ed",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [],
+      "index": 20,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerControlsBar.kt",
+      "reason": "Running/reset/save visibility and Boolean split-presence controls dispatch supplied callbacks only; dimensions, icon colors and preview timing literals are cosmetic. Unused onHitFactorClick introduces no executable numeric handoff.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "32a2a6a23af20653307a25eb39a942f5180c1c0f3f6105e4892ba4a6b432b9ed",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 4,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun ShotTimerDialogs("
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "576b98798b1ac6abf3be22b47c0cd9c28970d6f6d298f1618ddd67176cf3690e",
+        "frozen_sha256": "576b98798b1ac6abf3be22b47c0cd9c28970d6f6d298f1618ddd67176cf3690e",
+        "initial_sha256": "576b98798b1ac6abf3be22b47c0cd9c28970d6f6d298f1618ddd67176cf3690e",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A03",
+        "A06",
+        "A07",
+        "A08"
+      ],
+      "index": 21,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerDialogs.kt",
+      "reason": "All dialog-visibility branches dispatch typed drill/delay/mode/environment/sensitivity/lockout/par/save/profile actions and monitoring lifetime. RMS collection/payload passing only; child implementations own formulas.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "576b98798b1ac6abf3be22b47c0cd9c28970d6f6d298f1618ddd67176cf3690e",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun ShotTimerLiveDisplay(",
+        "private fun TimerStatusBadge(timerState: TimerState, parTimeMillis: Long? = null) {",
+        "private fun MetricItem(",
+        "private fun ShotTimerLiveDisplayIdleLightPreview() {",
+        "private fun ShotTimerLiveDisplayRecordingDarkPreview() {",
+        "private fun ShotTimerLiveDisplayStoppedOverParDarkPreview() {",
+        "is TimerState.Delay -> String.format(Locale.US, \"%.1f\", timerState.remainingMs / 1000.0)"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "3fcb9b8596db56675a2a1c8ea585b43ea2925689003760f31e6d960d67345704",
+        "frozen_sha256": "3fcb9b8596db56675a2a1c8ea585b43ea2925689003760f31e6d960d67345704",
+        "initial_sha256": "3fcb9b8596db56675a2a1c8ea585b43ea2925689003760f31e6d960d67345704",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A06",
+        "A07",
+        "A08",
+        "U19"
+      ],
+      "index": 22,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerLiveDisplay.kt",
+      "reason": "Independent Idle/Delay/Beep/Recording/Stopped/Interrupted seconds display and accessibility text, strict elapsed>par colors/status, metric zero omission and high-vis typography branches. Locale.US ms conversion remains intentionally rounded; display threshold is not grace-rule adjudication.",
+      "reviewer_role": "implementation+presentation",
+      "role": "implementation",
+      "source_sha256": "3fcb9b8596db56675a2a1c8ea585b43ea2925689003760f31e6d960d67345704",
+      "transport": {
+        "anchors_add": [
+          "is TimerState.Delay -> String.format(Locale.US, \"%.1f\", timerState.remainingMs / 1000.0)"
+        ],
+        "original_anchor_count": 6,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun ShotTimerRifleCard(",
+        "private fun ShotTimerRifleCardSelectedLightPreview() {",
+        "private fun ShotTimerRifleCardUnselectedDarkPreview() {"
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "0ff3b982dc44f7daca0a932a79975bcf2b01ea1e196599881d7b08b7a03cbcfc",
+        "frozen_sha256": "0ff3b982dc44f7daca0a932a79975bcf2b01ea1e196599881d7b08b7a03cbcfc",
+        "initial_sha256": "0ff3b982dc44f7daca0a932a79975bcf2b01ea1e196599881d7b08b7a03cbcfc",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [],
+      "index": 23,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerRifleCard.kt",
+      "reason": "Rifle/caliber string labels, profile-star selection, null/name states, click/semantics and theme/layout previews contain no physical numeric computation or conversion.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "0ff3b982dc44f7daca0a932a79975bcf2b01ea1e196599881d7b08b7a03cbcfc",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 3,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun ShotTimerSetupBar(",
+        "private fun ShotTimerSetupBarLightPreview() {",
+        "private fun ShotTimerSetupBarDarkPreview() {",
+        "String.format(Locale.US, \"%.2fs\", parTimeMillis / 1000.0)"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "c22ac0f9685bab30907b71eb89f1c9c0c4a61153e591040bb10d9b973943b1e5",
+        "frozen_sha256": "c22ac0f9685bab30907b71eb89f1c9c0c4a61153e591040bb10d9b973943b1e5",
+        "initial_sha256": "c22ac0f9685bab30907b71eb89f1c9c0c4a61153e591040bb10d9b973943b1e5",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A06",
+        "A08",
+        "U19"
+      ],
+      "index": 24,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerSetupBar.kt",
+      "reason": "All delay/mode/environment chips, sensitivity Locale.US rendering, raw lockout ms and independent par ms/1000 two-decimal display; callbacks select configuration dialogs. Literal/unit precision is presentation policy, not exact editable par round trip.",
+      "reviewer_role": "implementation+input+presentation",
+      "role": "implementation",
+      "source_sha256": "c22ac0f9685bab30907b71eb89f1c9c0c4a61153e591040bb10d9b973943b1e5",
+      "transport": {
+        "anchors_add": [
+          "String.format(Locale.US, \"%.2fs\", parTimeMillis / 1000.0)"
+        ],
+        "original_anchor_count": 3,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun ShotTimerHistoryRoute(",
+        "fun ShotTimerHistoryScreen(",
+        "private fun ShotHistorySessionCard(",
+        "private fun MetricColumn(label: String, value: String) {",
+        "private fun ShotTimerHistoryScreenLightPreview() {",
+        "private fun ShotTimerHistoryScreenEmptyDarkPreview() {",
+        "session.totalTimeMillis / 1000.0"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "4856d6aead75e3b5159d425132051dae18e87fb02be8b6e533f713e8e23678c5",
+        "frozen_sha256": "4856d6aead75e3b5159d425132051dae18e87fb02be8b6e533f713e8e23678c5",
+        "initial_sha256": "4856d6aead75e3b5159d425132051dae18e87fb02be8b6e533f713e8e23678c5",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A06",
+        "A07",
+        "A08",
+        "H04",
+        "U19"
+      ],
+      "index": 25,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryScreen.kt",
+      "reason": "Loading/empty/list/delete/expand branches, independent history share construction and seconds/date/metric/split/late formatting; saved HF handoff passes stored totalTimeMillis/1000, shotCount and session ID. Stored aggregates are presented, not recomputed; malformed-record consistency, sharing/device and ID policy remain OPEN.",
+      "reviewer_role": "implementation+presentation+integration",
+      "role": "implementation",
+      "source_sha256": "4856d6aead75e3b5159d425132051dae18e87fb02be8b6e533f713e8e23678c5",
+      "transport": {
+        "anchors_add": [
+          "session.totalTimeMillis / 1000.0"
+        ],
+        "original_anchor_count": 6,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data object Loading : ShotTimerHistoryUiState",
+        "data class Success(val sessions: ImmutableList<ShotTimerSession> = persistentListOf()) : ShotTimerHistoryUiState",
+        "data class DeleteSession(val sessionId: String) : ShotTimerHistoryUiAction",
+        "class ShotTimerHistoryViewModel(",
+        "fun onAction(action: ShotTimerHistoryUiAction) {"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "71517c41255cf976c0445852f10faef4f3c34d6f6a7f866476003c1e3afc8600",
+        "frozen_sha256": "71517c41255cf976c0445852f10faef4f3c34d6f6a7f866476003c1e3afc8600",
+        "initial_sha256": "71517c41255cf976c0445852f10faef4f3c34d6f6a7f866476003c1e3afc8600",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A07"
+      ],
+      "index": 26,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryViewModel.kt",
+      "reason": "Observed sessions map to immutable history state; delete outcomes/message and subscription lifetime reviewed. No numeric transformation, time reconstruction or aggregate recalculation.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "71517c41255cf976c0445852f10faef4f3c34d6f6a7f866476003c1e3afc8600",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 5,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data class ShotTimerConfig(",
+        "class ShotTimerConfigManager(",
+        "private inline fun updateConfig(crossinline block: (ShotTimerConfig) -> ShotTimerConfig) {",
+        "fun setDelayMode(mode: StartDelayMode) = updateConfig { it.copy(delayMode = mode) }",
+        "fun setSensitivity(threshold: Float) {",
+        "fun setLockout(lockoutMs: Int) {",
+        "fun setParTime(parTimeMs: Long?) {",
+        "fun setRangeEnvironment(env: RangeEnvironment) = updateConfig { it.copy(rangeEnvironment = env) }",
+        "fun setOperatingMode(mode: TimerOperatingMode) = updateConfig { it.copy(operatingMode = mode) }",
+        "fun setDrillPreset(preset: DrillPreset) = updateConfig {",
+        "fun setGunTypePreset(preset: GunTypePreset) = updateConfig {",
+        "fun setCustomRifle(name: String, caliber: String) = updateConfig {",
+        "fun clearRifleSelection() = updateConfig {",
+        "val normalized = restored.copy("
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "b8a3c6716c26a131a0e31a624ae13aa200b48ae0d0aedce114f51878267b51d0",
+        "frozen_sha256": "b8a3c6716c26a131a0e31a624ae13aa200b48ae0d0aedce114f51878267b51d0",
+        "initial_sha256": "b8a3c6716c26a131a0e31a624ae13aa200b48ae0d0aedce114f51878267b51d0",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A08"
+      ],
+      "index": 27,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/state/ShotTimerConfigManager.kt",
+      "reason": "Saved JSON/default initialization, finite sensitivity and nonnegative lockout/par normalization, setters/no-op guards, custom versus preset par replacement and rifle metadata actions. Whole decode fallback is not field salvage; unit/timing semantics match A08 protected source.",
+      "reviewer_role": "implementation+input+integration",
+      "role": "implementation",
+      "source_sha256": "b8a3c6716c26a131a0e31a624ae13aa200b48ae0d0aedce114f51878267b51d0",
+      "transport": {
+        "anchors_add": [
+          "val normalized = restored.copy("
+        ],
+        "original_anchor_count": 13,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data class ServiceBridgeState(",
+        "class ShotTimerServiceCoordinator {",
+        "fun bindController(controller: ShotTimerController, scope: CoroutineScope) {",
+        "fun restoreTimerState(restoredState: TimerState) {",
+        "fun unbindController() {",
+        "fun startTimerStage(",
+        "fun stopTimerStage() {",
+        "fun resetTimerState() {",
+        "fun startSensitivityMonitoring(sensitivity: Float) {",
+        "fun stopSensitivityMonitoring() {",
+        "val splitsFlow: Flow<List<ShotRecord>> = serviceState"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "7b44c6571c89221259480d19b3a8c8c022ddbda0cc5bf1934df3cddbf06fc596",
+        "frozen_sha256": "7b44c6571c89221259480d19b3a8c8c022ddbda0cc5bf1934df3cddbf06fc596",
+        "initial_sha256": "7b44c6571c89221259480d19b3a8c8c022ddbda0cc5bf1934df3cddbf06fc596",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "A02",
+        "A06",
+        "A07",
+        "A08"
+      ],
+      "index": 28,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/state/ShotTimerServiceCoordinator.kt",
+      "reason": "Controller replacement cancels old state/RMS jobs, bridges states, derives Recording/Stopped splits with distinctUntilChanged, restore/unbind/reset and forwards all stage/monitor settings unchanged. Thread/lifecycle races unmeasured; no independent split or timestamp formula.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "7b44c6571c89221259480d19b3a8c8c022ddbda0cc5bf1934df3cddbf06fc596",
+      "transport": {
+        "anchors_add": [
+          "val splitsFlow: Flow<List<ShotRecord>> = serviceState"
+        ],
+        "original_anchor_count": 10,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data class HitFactorRoute("
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "7389bf0ed8230fa4da4dd36dbea9116f051914e69e70366fbab24595da87b4ad",
+        "frozen_sha256": "7389bf0ed8230fa4da4dd36dbea9116f051914e69e70366fbab24595da87b4ad",
+        "initial_sha256": "7389bf0ed8230fa4da4dd36dbea9116f051914e69e70366fbab24595da87b4ad",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "H04"
+      ],
+      "index": 29,
+      "path": "feature/hitfactor/api/src/main/java/com/eli/ballisticspec/feature/hitfactor/api/HitFactorRoute.kt",
+      "reason": "Serializable time-seconds/count/optional-ID route with explicit defaults; payload contract only, no scoring/time normalization or ID loading.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "7389bf0ed8230fa4da4dd36dbea9116f051914e69e70366fbab24595da87b4ad",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "val hitFactorFeatureModule = module {"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "9b991372ce5325250a86d5300aa7c255869c222a16859753827b8c80a5d369c2",
+        "frozen_sha256": "9b991372ce5325250a86d5300aa7c255869c222a16859753827b8c80a5d369c2",
+        "initial_sha256": "9b991372ce5325250a86d5300aa7c255869c222a16859753827b8c80a5d369c2",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "H01",
+        "H02",
+        "H03",
+        "H04"
+      ],
+      "index": 30,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/di/HitFactorFeatureModule.kt",
+      "reason": "Koin registration of use-case bundle and ViewModel preserves shared model/domain scoring; no new formula. DI execution NOT_RUN.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "9b991372ce5325250a86d5300aa7c255869c222a16859753827b8c80a5d369c2",
+      "transport": {
+        "anchors_add": [
+          "val hitFactorFeatureModule = module {"
+        ],
+        "original_anchor_count": 0,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun generateHitFactorShareText(context: Context, score: HitFactorScore, majorLabel: String, minorLabel: String): String {",
+        "fun HitFactorScreen(",
+        "score.aHits * 5",
+        "score.cHits * cPts",
+        "score.dHits * dPts",
+        "score.misses * 10",
+        "score.noShoots * 10",
+        "score.procedurals * 10"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "332bffacb66fef3338ff6e34842febb030a23744070e7bffe4838c01aaa1d7f1",
+        "frozen_sha256": "332bffacb66fef3338ff6e34842febb030a23744070e7bffe4838c01aaa1d7f1",
+        "initial_sha256": "332bffacb66fef3338ff6e34842febb030a23744070e7bffe4838c01aaa1d7f1",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "U19"
+      ],
+      "index": 31,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
+      "reason": "Actual share function independently multiplies A*5, Major/Minor C*4/3,D*2/1 and each penalty*10 as Int, unlike Long model; labels/ratios/tactics format separately. Screen initializes route args and wires all scoring/time/power-factor/share/reset/tactical branches. Existing H01 out-of-range display limitation now concretely pinned; re-entry remains APP-16.",
+      "reviewer_role": "implementation+presentation+integration",
+      "role": "implementation",
+      "source_sha256": "332bffacb66fef3338ff6e34842febb030a23744070e7bffe4838c01aaa1d7f1",
+      "transport": {
+        "anchors_add": [
+          "score.aHits * 5",
+          "score.cHits * cPts",
+          "score.dHits * dPts",
+          "score.misses * 10",
+          "score.noShoots * 10",
+          "score.procedurals * 10"
+        ],
+        "original_anchor_count": 2,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data object Loading : HitFactorUiState",
+        "data class Ready(",
+        "data class SetPowerFactor(val powerFactor: ScoringPowerFactor) : HitFactorUiAction",
+        "data class SetStageTime(val timeSeconds: Double) : HitFactorUiAction",
+        "data class SetRawTimeString(val rawString: String) : HitFactorUiAction",
+        "data object IncrementA : HitFactorUiAction",
+        "data object DecrementA : HitFactorUiAction",
+        "data object IncrementC : HitFactorUiAction",
+        "data object DecrementC : HitFactorUiAction",
+        "data object IncrementD : HitFactorUiAction",
+        "data object DecrementD : HitFactorUiAction",
+        "data object IncrementMiss : HitFactorUiAction",
+        "data object DecrementMiss : HitFactorUiAction",
+        "data object IncrementNoShoot : HitFactorUiAction",
+        "data object DecrementNoShoot : HitFactorUiAction",
+        "data object IncrementProcedural : HitFactorUiAction",
+        "data object DecrementProcedural : HitFactorUiAction",
+        "data object ResetScores : HitFactorUiAction",
+        "data object ResetToInitialTimer : HitFactorUiAction",
+        "data object ToggleTacticalExpand : HitFactorUiAction"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "cab58412d9ffe7bba0364e2cc3265640addc0ab9be3ae75097106e780b5eb1ee",
+        "frozen_sha256": "cab58412d9ffe7bba0364e2cc3265640addc0ab9be3ae75097106e780b5eb1ee",
+        "initial_sha256": "cab58412d9ffe7bba0364e2cc3265640addc0ab9be3ae75097106e780b5eb1ee",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "H01",
+        "H02",
+        "H03",
+        "H04"
+      ],
+      "index": 32,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorUiState.kt",
+      "reason": "Complete immutable loading/ready state and all score/time/power-factor/reset/tactical action payloads/defaults; no independent point/time arithmetic.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "cab58412d9ffe7bba0364e2cc3265640addc0ab9be3ae75097106e780b5eb1ee",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 20,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data class HitFactorUseCases("
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "ef36d47a87d900d1ea80b2b9b342ac3c56fd6939372e43a9ccc7eaf4389f8ca1",
+        "frozen_sha256": "ef36d47a87d900d1ea80b2b9b342ac3c56fd6939372e43a9ccc7eaf4389f8ca1",
+        "initial_sha256": "ef36d47a87d900d1ea80b2b9b342ac3c56fd6939372e43a9ccc7eaf4389f8ca1",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "index": 33,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorUseCases.kt",
+      "reason": "Bundle references shared CalculateHitFactorUseCase and CalculateTacticalBreakEvenUseCase only; no implementation formula in this feature file.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "ef36d47a87d900d1ea80b2b9b342ac3c56fd6939372e43a9ccc7eaf4389f8ca1",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "private fun roundToTwoDecimals(value: Double): Double {",
+        "private fun Int.incrementScoreCounter(): Int = if (this == Int.MAX_VALUE) this else this + 1",
+        "class HitFactorViewModel(",
+        "fun initialize(",
+        "fun onAction(action: HitFactorUiAction) {",
+        "private fun updateScore(currentState: HitFactorUiState.Ready, newScore: HitFactorScore) {",
+        "private fun recalculateScore(score: HitFactorScore): HitFactorScore {",
+        "if (_uiState.value is HitFactorUiState.Ready) return",
+        "val timerTime = initialTimeSeconds.takeIf { it.isFinite() && it > 0.0 }"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "6061795fe5d234434e06e143507842ee6f6f80db34464f17f8170367b9afa226",
+        "frozen_sha256": "6061795fe5d234434e06e143507842ee6f6f80db34464f17f8170367b9afa226",
+        "initial_sha256": "6061795fe5d234434e06e143507842ee6f6f80db34464f17f8170367b9afa226",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "H01",
+        "H02",
+        "H03",
+        "H04"
+      ],
+      "index": 34,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorViewModel.kt",
+      "reason": "First-initialize guard, finite positive route normalization before bounded centisecond rounding, Locale.US raw state, direct finite time/typed comma parse/zero retention, saturated counters and every decrement/reset/tactical branch. Shared domain recalc owns score math; second initialize ignores new route under retained ViewModel (APP-16). H02 tiny/nonfinite direct-domain policy unchanged.",
+      "reviewer_role": "implementation+integration",
+      "role": "implementation",
+      "source_sha256": "6061795fe5d234434e06e143507842ee6f6f80db34464f17f8170367b9afa226",
+      "transport": {
+        "anchors_add": [
+          "if (_uiState.value is HitFactorUiState.Ready) return",
+          "val timerTime = initialTimeSeconds.takeIf { it.isFinite() && it > 0.0 }"
+        ],
+        "original_anchor_count": 7,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun HitFactorHeroCard("
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "b03298adda1615227099d6ca8595cb3305ad46ddca338e97bdfc4236454d3ee2",
+        "frozen_sha256": "b03298adda1615227099d6ca8595cb3305ad46ddca338e97bdfc4236454d3ee2",
+        "initial_sha256": "b03298adda1615227099d6ca8595cb3305ad46ddca338e97bdfc4236454d3ee2",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "H01",
+        "H02",
+        "U19"
+      ],
+      "index": 35,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorHeroCard.kt",
+      "reason": "Model-derived HF four decimals, capped point/max badge, seconds and accuracy percentage Locale.US formatting. No repeated category product; Int display caps and uncapped ratio mismatch are declared API representation limits.",
+      "reviewer_role": "presentation",
+      "role": "caller",
+      "source_sha256": "b03298adda1615227099d6ca8595cb3305ad46ddca338e97bdfc4236454d3ee2",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun HitFactorPenaltiesCard("
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "e167040dad4f5ec22622d5ffcc5d3d463f37df4903702130b9c983e89d1ef48c",
+        "frozen_sha256": "e167040dad4f5ec22622d5ffcc5d3d463f37df4903702130b9c983e89d1ef48c",
+        "initial_sha256": "e167040dad4f5ec22622d5ffcc5d3d463f37df4903702130b9c983e89d1ef48c",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "H01"
+      ],
+      "index": 36,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorPenaltiesCard.kt",
+      "reason": "Miss/no-shoot/procedural counts and increment/decrement callbacks reuse shared counter row. No independent penalty multiplication or total formula.",
+      "reviewer_role": "presentation+integration",
+      "role": "caller",
+      "source_sha256": "e167040dad4f5ec22622d5ffcc5d3d463f37df4903702130b9c983e89d1ef48c",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun HitFactorScoringCard(",
+        "fun HitCounterRow(",
+        "initialShotsCount - totalShots",
+        "totalShots - initialShotsCount"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "aeadbb090cd3ddbfbde02d3a854a66cad74ae84b96e4b5db1d84d9bc4d4affce",
+        "frozen_sha256": "aeadbb090cd3ddbfbde02d3a854a66cad74ae84b96e4b5db1d84d9bc4d4affce",
+        "initial_sha256": "aeadbb090cd3ddbfbde02d3a854a66cad74ae84b96e4b5db1d84d9bc4d4affce",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "H01",
+        "H02",
+        "H04"
+      ],
+      "index": 37,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorScoringCard.kt",
+      "reason": "Independent total-versus-initial shot account/status subtraction, Major/Minor coefficient labels and shared counter controls/haptics. Nonnegative capped totals bound UI subtractions; default/uncounted/extra/equal branches reviewed. Capped total cannot certify complete-stage round accounting.",
+      "reviewer_role": "implementation+presentation",
+      "role": "implementation",
+      "source_sha256": "aeadbb090cd3ddbfbde02d3a854a66cad74ae84b96e4b5db1d84d9bc4d4affce",
+      "transport": {
+        "anchors_add": [
+          "initialShotsCount - totalShots",
+          "totalShots - initialShotsCount"
+        ],
+        "original_anchor_count": 2,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "private fun roundToTwoDecimals(value: Double): Double {",
+        "fun HitFactorStageTimeCard(",
+        "private fun QuickTimeChip(",
+        "(value * 100.0).roundToLong() / 100.0"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "c15e2d676f841053bff03230798b0fd7d71391f7e3b90f57cbc1ead14a867d74",
+        "frozen_sha256": "c15e2d676f841053bff03230798b0fd7d71391f7e3b90f57cbc1ead14a867d74",
+        "initial_sha256": "c15e2d676f841053bff03230798b0fd7d71391f7e3b90f57cbc1ead14a867d74",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "H02",
+        "H04"
+      ],
+      "index": 38,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorStageTimeCard.kt",
+      "reason": "Independent centisecond roundToLong helper and .1/.5/1s stepper/chip max/min policies, raw numeric String field and reset-to-normalized-timer branch. Actual caller supplies finite bounded seconds; direct standalone nonfinite props unsupported/unverified, not a new H04 model guard.",
+      "reviewer_role": "implementation+input+presentation",
+      "role": "implementation",
+      "source_sha256": "c15e2d676f841053bff03230798b0fd7d71391f7e3b90f57cbc1ead14a867d74",
+      "transport": {
+        "anchors_add": [
+          "(value * 100.0).roundToLong() / 100.0"
+        ],
+        "original_anchor_count": 3,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun HitFactorTacticalCard(",
+        "tacticalAnalysis?.cToABreakEvenSeconds ?: score.cToABreakEvenTimeSeconds"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "fbca29eda2dfa9907c253717d1f0627cb9e0df65391b298b11dc92196204a291",
+        "frozen_sha256": "fbca29eda2dfa9907c253717d1f0627cb9e0df65391b298b11dc92196204a291",
+        "initial_sha256": "fbca29eda2dfa9907c253717d1f0627cb9e0df65391b298b11dc92196204a291",
+        "qualification": "Completed HIGH final accounting retained in transport part16; not recorder rerun of historical audit."
+      },
+      "ids": [
+        "H03"
+      ],
+      "index": 39,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorTacticalCard.kt",
+      "reason": "Expanded/collapsed tactical card consumes domain break-even analysis or model getters as fallback; no separate delta/HF division or scientific recommendation calculation.",
+      "reviewer_role": "presentation",
+      "role": "caller",
+      "source_sha256": "fbca29eda2dfa9907c253717d1f0627cb9e0df65391b298b11dc92196204a291",
+      "transport": {
+        "anchors_add": [
+          "tacticalAnalysis?.cToABreakEvenSeconds ?: score.cToABreakEvenTimeSeconds"
+        ],
+        "original_anchor_count": 1,
+        "removed_anchors": [],
+        "replaced_anchors": []
+      },
+      "whole_file_branches_reviewed": true
+    }
+  ],
+  "schema_version": 1,
+  "transport_parts": {
+    "transport-part1.snapshot": {
+      "bytes": 1676,
+      "sha256": "f2127471305f5965acaab0cdf3525e3d7ea349186e6305b5456a0bdf80b050ff"
+    },
+    "transport-part10.snapshot": {
+      "bytes": 2196,
+      "sha256": "49d87117c0924be1f4bbd4ca31dd0882db84508001a6b29a2f9fd9e2af7a52d9"
+    },
+    "transport-part11.snapshot": {
+      "bytes": 2406,
+      "sha256": "7a51d4613dc7ff9d98d175308993050f7b134e6a580fd5c1294237eac0f035b9"
+    },
+    "transport-part12.snapshot": {
+      "bytes": 6730,
+      "sha256": "90fc4ef760c4eb914652ff8dbe054b208a9328a68efceaf8be56ea8bc6aee581"
+    },
+    "transport-part13.snapshot": {
+      "bytes": 3628,
+      "sha256": "0e119d529c51ac9834fa36f41d36ffa436a43000396edd8c41ffee1558e0db48"
+    },
+    "transport-part14.snapshot": {
+      "bytes": 4995,
+      "sha256": "096050b2127cbbec15d5021410e185470c7e423b8564be058aeec6f5b1d4b090"
+    },
+    "transport-part15.snapshot": {
+      "bytes": 4250,
+      "sha256": "24ce72f3a28637d3cb12dbb3f0d9b5e8f039f06aaec8b9d244465c17c46ecc97"
+    },
+    "transport-part16.snapshot": {
+      "bytes": 3652,
+      "sha256": "24c6dbd552135689bc5f347577cd2debc57dc21ce89151fad7fc98f96376c558"
+    },
+    "transport-part2.snapshot": {
+      "bytes": 4975,
+      "sha256": "1dc3cc361598b903a9d8972ab293e525e5b0bfe6e3231a84f2f93dd5eece7604"
+    },
+    "transport-part3.snapshot": {
+      "bytes": 3780,
+      "sha256": "3fc26cc21941994471b543f4e1fd08a1dfaeaf1637464d336c69d2ef89196736"
+    },
+    "transport-part4.snapshot": {
+      "bytes": 3746,
+      "sha256": "20cf4e1f932b2fb6abf72d145d060cdf2937d902e7d96253e28532e3645341a4"
+    },
+    "transport-part5.snapshot": {
+      "bytes": 4183,
+      "sha256": "d6c5f7c28f70d1c4f3b987716473789f0cbf51d193a3d1b60875b157b0f3f8a3"
+    },
+    "transport-part6.snapshot": {
+      "bytes": 4539,
+      "sha256": "ccbcb7596cc34a65d87aebdb0d1bcbd496381d64e6204ed98fd931853eb4b7e3"
+    },
+    "transport-part7.snapshot": {
+      "bytes": 5292,
+      "sha256": "3a6c7016b117e22f7e92dfe696b0ff3b90d846ac126c59b12dbc2174d4ee3cfa"
+    },
+    "transport-part8.snapshot": {
+      "bytes": 3371,
+      "sha256": "c6dc18777dd8d3d64199cb5b9551b10092244e014a001908d3173aff6a2b05b8"
+    },
+    "transport-part9.snapshot": {
+      "bytes": 2612,
+      "sha256": "2868bf2236a08fa2864ee2594bfc36c51213cd078ae7d0ac8db12a67dba57b6e"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "published_utc": "2026-10-16T08:43:16.547998+00:00",
+  "root_authorization": "U06 HIGH evidence-correction APPROVE signal released ancestor hold before publication",
+  "records": [
+    {
+      "path": "docs/audits/math/reference/index.md",
+      "before": {
+        "bytes": 5097,
+        "sha256": "738FE06EB925B0CE02B220F374EC3D706713881B126F7E5880B79B4319193FEC"
+      },
+      "snapshot": "reference-index-before.md.snapshot",
+      "after": {
+        "bytes": 5232,
+        "sha256": "C3CA0BC51CB44C236CB7DA1E116BBCC20F7746F4E8B3C49D92E4CAB8B00A2110"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+      "before": {
+        "bytes": 6426,
+        "sha256": "028AA116C5DE6B08CC3096E04B77552DC8199C279CC54DA1C91DF7941E804B1B"
+      },
+      "snapshot": "nondevice-progress-before.md.snapshot",
+      "after": {
+        "bytes": 7521,
+        "sha256": "223EF15CD92D82C182F5A53200E778FBE5B1F0BD46A058F7D96C814531573039"
+      }
+    }
+  ],
+  "rendered_indexes": [
+    "docs/audits/math/reference/wez-wind-scientific-acceptance-v1/index.md",
+    "docs/audits/math/reference/index.md"
+  ],
+  "selected_index_freshness": "PASS",
+  "qualification": "Exact old bytes archived for these intentionally changed live navigation/progress views; no blanket old-manifest unchanged-live claim or validator exemption."
+}

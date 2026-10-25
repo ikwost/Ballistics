@@ -1,0 +1,17 @@
+package com.eli.ballisticspec.core.ui.components.picker
+
+/** Existing picker arithmetic, extracted without repairing its Int overflow boundaries. */
+internal object WheelPickerIndexMath {
+    fun virtualCount(optionCount: Int, isInfinite: Boolean): Int =
+        if (isInfinite && optionCount > 1) optionCount * 10_000 else optionCount
+
+    fun initialVirtualIndex(optionCount: Int, isInfinite: Boolean, safeInitialIndex: Int): Int =
+        if (isInfinite && optionCount > 1) {
+            (5_000) * optionCount + safeInitialIndex
+        } else {
+            safeInitialIndex
+        }
+
+    fun realIndex(virtualIndex: Int, optionCount: Int): Int =
+        ((virtualIndex % optionCount) + optionCount) % optionCount
+}

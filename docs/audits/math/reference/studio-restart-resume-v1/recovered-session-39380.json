@@ -1,0 +1,33 @@
+{
+  "provenance": {
+    "session_path": "C:\\Users\\ikwos\\.codex\\sessions\\2026\\10\\01\\rollout-2026-10-01T16-20-42-01a0f79f-d0f2-7240-b4cb-6a0353597ef9.jsonl",
+    "physical_line_1based": 39381,
+    "json_ordinal": 39380,
+    "raw_line_sha256": "b6d121adaec31a93cac9f830adb2b291a53eb80aa9b2910ccd477db0f6acbdc5"
+  },
+  "record": {
+    "timestamp": "2026-10-14T15:41:29.266Z",
+    "ordinal": 39380,
+    "type": "response_item",
+    "payload": {
+      "type": "agent_message",
+      "id": "amsg_01a13b13-6532-7ec1-a844-bbedb5a35c18",
+      "author": "/root/resource_presentation_repair_review",
+      "recipient": "/root",
+      "content": [
+        {
+          "type": "input_text",
+          "text": "Message Type: FINAL_ANSWER\nTask name: /root\nSender: /root/resource_presentation_repair_review\nPayload:\nThe original completed HIGH receipt remains available in my context for lossless future DIRECT handoff to the active, exclusive MEDIUM documentation writer: 75 literal path/hash rows, the exact 254-key expansion selector, row defaults, caller qualifications, and explicit case outcomes. No new reads, writes, runs, review, or authority occurred.\n\nExisting receipt pins:\n\n- Completion: `3f93e4407b3152d745598cb48aa0a91f3725a5022ee23ccabc59f1f2e0a548eb`\n- Final owned pins: `8ce146f6e92aabc835af28f387458cfb6fb060333a81c7553591ece8fbad48e3`\n- Exact patch/key selector: `dc7b7d2a6aa255f82213e3fc36f0e88dccea24ebd5ab474d00dfa8e6989bd652`\n\nDIRECT provenance: completed fresh HIGH read-only `/root/resource_presentation_repair_review`, applying localization-specialist, test-engineer, and ballistics-math-auditor constraints. Approval is **COMPLETE_BOUNDED resource source/golden conformance**, with physical `AUDITED_OPEN`, translation/science `UNVERIFIED`, and executable-formula exclusion kept separate.\n\nRecorded verification:\n\n- Independently reconstructed all original 75 XML files byte-for-byte by reversing exactly 254 owned content replacements. All 760 keys and attributes per file, and all outside-content bytes, were preserved.\n- 198/198 final owned pins matched; baseline 7,189 files comprised 7,114 unchanged and 75 approved XML changes.\n- Directly inspected archived native logs/XML: same frozen SDK34 test, RED 7 tests/6 failures → GREEN 7/0; named parity 4/4; string gate 75 files/760 keys/signatures/aliases PASS.\n- Documentation FAIL (1): seven unchanged inherited UTF-16 BOM logs; correction chronology retained. No third retry.\n\nSerbian scope: 99 exact source restorations; **64 keys with pinned direct caller occurrences and typed compiled-resource formatting checks**, plus **35 keys without established direct reachability**. Absence checks do not establish that all 99 are live. Tests also covered signed precision, physical axes, literal humidity and actual ordinary Major/Minor share output.\n\nThe 155 compiled copy expectations establish frozen source/golden conformance, **not native-speaker accuracy**. Independent quarter-MOA arithmetic supports approximate `0.26 in`; it does not certify trajectory predictions. Slovak four-label `gr` changes remain dormant hygiene. Device rendering, bidi, IME, hardware, empirical accuracy and performance remain unverified.\n\nHistorical packets stay unchanged; only affected 75 current proof/routes may receive the bounded recorded delta. No current-worktree freshness claim is renewed by this transport. Full rows remain withheld until the specified writer is active. Read-only capacity released."
+        }
+      ],
+      "internal_chat_message_metadata_passthrough": {
+        "turn_id": "01a13ac2-69fb-7bf3-85fb-84c77e11463d",
+        "create_time": 1791992489.2665615
+      }
+    },
+    "metadata": {
+      "client_authored": false,
+      "user_input_order": 6653
+    }
+  }
+}

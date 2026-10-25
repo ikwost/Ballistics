@@ -1,0 +1,16 @@
+{
+    "utc":  "2026-10-15T05:59:03.0097765Z",
+    "nativeExit":  0,
+    "freshXml":  [
+                     {
+                         "skipped":  "0",
+                         "errors":  "0",
+                         "tests":  "1",
+                         "mtimeUtc":  "2026-10-15T05:59:02.8667935Z",
+                         "failures":  "0",
+                         "suiteTimestamp":  "2026-10-15T05:58:59.182Z",
+                         "file":  "TEST-com.eli.ballisticspec.di.AppModuleKoinTest.xml"
+                     }
+                 ],
+    "qualification":  "Runner summary/tail, not full Gradle stdout/stderr"
+}

@@ -1,0 +1,11 @@
+{
+    "command":  "\u0026 ./scripts/agent/verify_docs.ps1",
+    "attempt":  2,
+    "reason":  "Parent requested new remaining-task-handoffs concept after attempt1 began; deterministic leaf index regenerated before final gate",
+    "exit_code":  1,
+    "status":  "FAIL",
+    "capture":  "Merged PowerShell output streams, UTF-8 without BOM, LF line separators",
+    "application_tests":  "NOT_RUN",
+    "physical":  "DEFERRED",
+    "source_pair":  "STALE_PENDING_FINAL_CHANGES"
+}

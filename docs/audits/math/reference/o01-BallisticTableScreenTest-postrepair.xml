@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.ballistics.BallisticTableScreenTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-10-07T18:23:28.219Z" hostname="ELIYAHUOST" time="11.918">
+  <properties/>
+  <testcase name="muzzle velocity shows error when out of bounds in metric" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableScreenTest" time="8.193"/>
+  <testcase name="muzzle velocity textfield is not in error state on start with default parameters" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableScreenTest" time="0.305"/>
+  <testcase name="displays success trajectory table content when state is success" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableScreenTest" time="0.688"/>
+  <testcase name="displays loading indicator when UI state is loading" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableScreenTest" time="0.156"/>
+  <testcase name="calculation error keeps zero editor actionable" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableScreenTest" time="0.794"/>
+  <testcase name="muzzle velocity shows error when out of bounds in imperial" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableScreenTest" time="0.224"/>
+  <testcase name="calculation error exposes removal of the failed custom distance" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableScreenTest" time="0.194"/>
+  <testcase name="muzzle velocity textfield is not in error state in Arabic locale" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableScreenTest" time="0.193"/>
+  <testcase name="muzzle velocity textfield is not in error state in Metric unit system" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableScreenTest" time="0.193"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

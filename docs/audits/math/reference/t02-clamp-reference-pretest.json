@@ -1,0 +1,10 @@
+{
+  "helper": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasPanClamp.kt",
+  "helper_sha": "9BF133B5409995DA05A78619162D56FB94CDE0F218120E7EE2CE93EB49734D6D",
+  "test": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasPanClampTest.kt",
+  "test_sha": "5DAED05AA1BC6AA8491B7B46911C4FDD87EEE1AF4714ACBAC4AB9F4435B82DDA",
+  "methods": 6,
+  "policy": "FIRST coverage; no fabricated original-helper RED",
+  "literals": "400x300 z1.5:100,-75; z1:0;200x100z2:100,-50;400x300z2 cap200,-150;180,-140 retained; Size.Zero->0",
+  "tolerance_absolute_px": 0.001
+}

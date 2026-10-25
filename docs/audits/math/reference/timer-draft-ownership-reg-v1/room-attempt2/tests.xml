@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftRoomTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-14T15:28:20.656Z" hostname="ELIYAHUOST" time="4.154">
+  <properties/>
+  <testcase name="matchingSessionIdsRoundTripAndClearPreservesSavedRows" classname="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftRoomTest" time="3.513"/>
+  <testcase name="mismatchedParentAndShotSessionIdsCannotBeReportedAsSaved" classname="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftRoomTest" time="0.053"/>
+  <testcase name="replacementFailureAfterClearDoesNotSilentlyCertifyAtomicity" classname="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftRoomTest" time="0.029"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

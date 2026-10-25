@@ -1,0 +1,11 @@
+{
+    "Module":  ":feature:favorites:impl",
+    "Kind":  "unit",
+    "Task":  ":feature:favorites:impl:testDebugUnitTest",
+    "Arguments":  [
+                      ":feature:favorites:impl:testDebugUnitTest",
+                      "--tests",
+                      "com.eli.ballisticspec.ui.favorites.ProfileDraftStabilityCoherenceTest",
+                      "-q"
+                  ]
+}

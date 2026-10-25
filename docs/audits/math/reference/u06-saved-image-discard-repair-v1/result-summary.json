@@ -1,0 +1,94 @@
+{
+    "tests":  21,
+    "failures":  0,
+    "errors":  0,
+    "skipped":  0,
+    "native_exit":  0,
+    "xml_last_write_utc":  "2026-10-16T03:40:40.7807559Z",
+    "cases":  [
+                  {
+                      "name":  "sameKeyReentryRejectsOldExceptionFallback",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "oldSaveErrorCannotClearReenteredBBusyOrDraft",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "oldSaveSuccessPreservesLaterEditsAndErrors",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "earlyEditsSurviveDelayedActualProfileFirstAndHydrateUntouchedMetadata",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "differentKeyReentryRejectsOldExceptionFallback",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "resetWithoutReentryRejectsOldSuccessfulInitialization",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "successfulRemovalCleansSavedBaselineAndPersistsNoImage",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "earlyEditsSurviveDelayedActualSettingsFirstOrNullAndHydrateUntouchedMetadata",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "discardingReplacementPreservesPersistedBaselineImage",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "oldSaveExceptionCannotClearReenteredBBusyOrDraft",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "queuedSaveCapturesAuthorizedSnapshotBeforeDispatcherRuns",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "discardingRemovalPreservesPersistedBaselineImage",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "discardThenReopenPreservesSavedBaselineImage",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "oldSaveExceptionPreservesLaterEditsAndErrors",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "suspendedOldCleanupOwnsOnlyCapturedUrisAndCannotClearLaterB",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "oldSaveSuccessCannotClearReenteredBBusyOrDraft",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "sameKeyReentryRejectsOldSuccess",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "oldSaveErrorPreservesLaterEditsAndErrors",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "newProfileReentryRejectsOldExistingProfilePublication",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "differentKeyReentryRejectsOldSuccess",
+                      "status":  "PASS"
+                  },
+                  {
+                      "name":  "successfulReplacementCleansSavedBaselineAndRetainsReplacement",
+                      "status":  "PASS"
+                  }
+              ]
+}

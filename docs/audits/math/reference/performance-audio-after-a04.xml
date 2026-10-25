@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.shottimer.audio.ShotDetectorPerformanceProbeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-05T15:56:51.075Z" hostname="ELIYAHUOST" time="0.072">
+  <properties/>
+  <testcase name="recordArmedAudioChunkCost" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorPerformanceProbeTest" time="0.068"/>
+  <system-out><![CDATA[PROBE_ENV java.version=21.0.7 java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium java.home=C:\Users\ikwos\.gradle\jdks\eclipse_adoptium-21-amd64-windows.2 os.name=Windows 11 os.arch=amd64 host=ELIYAHUOST
+AUDIO_PROBE armed_1024samples_48k n=51 chunk_deadline_ms=21.333333 median_ms=0.093100 p90_ms=0.093600 max_ms=0.110300 samples_ns=110300,102200,93000,93600,93800,93200,93200,93100,93200,93300,92800,92900,93100,93200,92900,93000,93300,93300,92900,93100,93200,93100,92800,93100,93200,93200,92800,93600,93100,93200,92800,92900,94400,93300,92900,92900,93200,92900,92900,92900,92800,93000,92700,92700,93100,93100,92700,92700,93000,93100,92700 allocated_bytes=16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

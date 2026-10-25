@@ -1,0 +1,383 @@
+{
+  "anchors": 309,
+  "errors": [],
+  "exclusions": 12,
+  "math": 41,
+  "native_exit_code": 0,
+  "per_row": [
+    {
+      "anchor_count": 1,
+      "index": 0,
+      "path": "feature/ballistics/api/src/main/java/com/eli/ballisticspec/feature/ballistics/api/BallisticsRoute.kt",
+      "registration_source_sha256": "98f7e7fd9b67ef5187da81e58f1b5c7881e11be5aa2cfa724f48791403fa2624",
+      "source_sha256": "98f7e7fd9b67ef5187da81e58f1b5c7881e11be5aa2cfa724f48791403fa2624"
+    },
+    {
+      "anchor_count": 14,
+      "index": 1,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableExporter.kt",
+      "registration_source_sha256": "f2643711340fe01ff7352601f22ba3cdff9f77d8b0b519482097a6b32efd4a5f",
+      "source_sha256": "f2643711340fe01ff7352601f22ba3cdff9f77d8b0b519482097a6b32efd4a5f"
+    },
+    {
+      "anchor_count": 3,
+      "index": 2,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableScreen.kt",
+      "registration_source_sha256": "80aca2364222c1ce12993ab393ee88faab9352a57064115c9a2b23ef54f56b75",
+      "source_sha256": "80aca2364222c1ce12993ab393ee88faab9352a57064115c9a2b23ef54f56b75"
+    },
+    {
+      "anchor_count": 17,
+      "index": 3,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableState.kt",
+      "registration_source_sha256": "b0aae1a210322e21fa5f5fdae02259f632377e5eb76e932dcb1750167672c8e3",
+      "source_sha256": "b0aae1a210322e21fa5f5fdae02259f632377e5eb76e932dcb1750167672c8e3"
+    },
+    {
+      "anchor_count": 4,
+      "index": 4,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableViewModel.kt",
+      "registration_source_sha256": "490dd0a76ebed153b5279c6a5a05fd76d2afcec78b2e4445269e8c52d67b3940",
+      "source_sha256": "490dd0a76ebed153b5279c6a5a05fd76d2afcec78b2e4445269e8c52d67b3940"
+    },
+    {
+      "anchor_count": 20,
+      "index": 5,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTrajectoryCoordinator.kt",
+      "registration_source_sha256": "d3df59a4c08c385c195daa9d6d00b94964e1815eb08765e33b85274a33d1e4f6",
+      "source_sha256": "d3df59a4c08c385c195daa9d6d00b94964e1815eb08765e33b85274a33d1e4f6"
+    },
+    {
+      "anchor_count": 8,
+      "index": 6,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTransientStateManager.kt",
+      "registration_source_sha256": "ff7ccaa60987939626ff625ad2886919a4837b5add8b7f6cdd2f0629a5b046c6",
+      "source_sha256": "ff7ccaa60987939626ff625ad2886919a4837b5add8b7f6cdd2f0629a5b046c6"
+    },
+    {
+      "anchor_count": 1,
+      "index": 7,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticUseCases.kt",
+      "registration_source_sha256": "c9f9cb6dafd54e26c947b3273c1cd1967744027ba2e80c7edde893f8477d3ece",
+      "source_sha256": "c9f9cb6dafd54e26c947b3273c1cd1967744027ba2e80c7edde893f8477d3ece"
+    },
+    {
+      "anchor_count": 3,
+      "index": 8,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticCustomDistanceSection.kt",
+      "registration_source_sha256": "43622eddc02b3926c5e85f7f46f8e3a2f9b687cd78492fed11bc860af60f1150",
+      "source_sha256": "43622eddc02b3926c5e85f7f46f8e3a2f9b687cd78492fed11bc860af60f1150"
+    },
+    {
+      "anchor_count": 2,
+      "index": 9,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticSummaryCard.kt",
+      "registration_source_sha256": "1f85ea6cd5094c05e31c4afb2c2a20fe4b75d81486486a5818b2d945b7d02f51",
+      "source_sha256": "1f85ea6cd5094c05e31c4afb2c2a20fe4b75d81486486a5818b2d945b7d02f51"
+    },
+    {
+      "anchor_count": 1,
+      "index": 10,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticTableHeader.kt",
+      "registration_source_sha256": "2425102d84763299dff7a35a4bc2f0c979ba15c918befc3eb112192071f1e824",
+      "source_sha256": "2425102d84763299dff7a35a4bc2f0c979ba15c918befc3eb112192071f1e824"
+    },
+    {
+      "anchor_count": 3,
+      "index": 11,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticTableSetupCard.kt",
+      "registration_source_sha256": "c19fbfbbce809d82ec36f8c1aab4241ba763275ca60bedeab93ccbed01c03495",
+      "source_sha256": "c19fbfbbce809d82ec36f8c1aab4241ba763275ca60bedeab93ccbed01c03495"
+    },
+    {
+      "anchor_count": 1,
+      "index": 12,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/di/BallisticsFeatureModule.kt",
+      "registration_source_sha256": "ed64a8a340b8b4d77b472fd10b329be866fe6944b6ad8fa33fbe39728447095a",
+      "source_sha256": "ed64a8a340b8b4d77b472fd10b329be866fe6944b6ad8fa33fbe39728447095a"
+    },
+    {
+      "anchor_count": 1,
+      "index": 13,
+      "path": "feature/target/api/src/main/java/com/eli/ballisticspec/feature/target/api/TargetAnalysisRoute.kt",
+      "registration_source_sha256": "afd28d780ad05b908e68b0067f7c5128acc337b1cba1133bc86c6dfe51b33959",
+      "source_sha256": "afd28d780ad05b908e68b0067f7c5128acc337b1cba1133bc86c6dfe51b33959"
+    },
+    {
+      "anchor_count": 5,
+      "index": 14,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisScreen.kt",
+      "registration_source_sha256": "7062abbb2ea5867db48e94936b2478b7690139c508f5d25c617cdeae439f351a",
+      "source_sha256": "7062abbb2ea5867db48e94936b2478b7690139c508f5d25c617cdeae439f351a"
+    },
+    {
+      "anchor_count": 44,
+      "index": 15,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisState.kt",
+      "registration_source_sha256": "4106afacb7decd53961fa60d800a0b0b9fabcc0325134579a11464c39bb6ae41",
+      "source_sha256": "4106afacb7decd53961fa60d800a0b0b9fabcc0325134579a11464c39bb6ae41"
+    },
+    {
+      "anchor_count": 11,
+      "index": 16,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModel.kt",
+      "registration_source_sha256": "2d0fcc5fbce4c9ec1f37ea358efd170d5b806cb9f1bec82301870eccdac051c0",
+      "source_sha256": "2d0fcc5fbce4c9ec1f37ea358efd170d5b806cb9f1bec82301870eccdac051c0"
+    },
+    {
+      "anchor_count": 20,
+      "index": 17,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetDomainStateHolder.kt",
+      "registration_source_sha256": "044fb778e2a5edff41f5fbb712b8263063a12bb23ffa6a792a9372ceebdde8ac",
+      "source_sha256": "044fb778e2a5edff41f5fbb712b8263063a12bb23ffa6a792a9372ceebdde8ac"
+    },
+    {
+      "anchor_count": 9,
+      "index": 18,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetScannerManager.kt",
+      "registration_source_sha256": "5dcd53378dc50a3bda750900f5423e214246125a9bf99655803623f1018c99e8",
+      "source_sha256": "5dcd53378dc50a3bda750900f5423e214246125a9bf99655803623f1018c99e8"
+    },
+    {
+      "anchor_count": 9,
+      "index": 19,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetTransientStateManager.kt",
+      "registration_source_sha256": "c2e4782ae235c10b41fc26b42ee589725b34d495deed53584c412359b2479781",
+      "source_sha256": "c2e4782ae235c10b41fc26b42ee589725b34d495deed53584c412359b2479781"
+    },
+    {
+      "anchor_count": 1,
+      "index": 20,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetUseCases.kt",
+      "registration_source_sha256": "e6c649dbabdc0bd9afa37b3d0fea952a0f3105138171d7d6bcd9892ba1264b7d",
+      "source_sha256": "e6c649dbabdc0bd9afa37b3d0fea952a0f3105138171d7d6bcd9892ba1264b7d"
+    },
+    {
+      "anchor_count": 3,
+      "index": 21,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticAnalysisModeSegmentedRow.kt",
+      "registration_source_sha256": "31cf37646608655bc80d2fadb2903d68a51aff457fcd386c6396c581818508d0",
+      "source_sha256": "31cf37646608655bc80d2fadb2903d68a51aff457fcd386c6396c581818508d0"
+    },
+    {
+      "anchor_count": 3,
+      "index": 22,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticArcBanner.kt",
+      "registration_source_sha256": "615b13bf26498007059bf9df7c87f5c75e1d9504798e60b4dc07b910526b9a1a",
+      "source_sha256": "615b13bf26498007059bf9df7c87f5c75e1d9504798e60b4dc07b910526b9a1a"
+    },
+    {
+      "anchor_count": 3,
+      "index": 23,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticParametersRow.kt",
+      "registration_source_sha256": "f059f60c337dafc7ee5142491a413b17128b2b07a572064ab9fdd43bf4e0b1a4",
+      "source_sha256": "f059f60c337dafc7ee5142491a413b17128b2b07a572064ab9fdd43bf4e0b1a4"
+    },
+    {
+      "anchor_count": 4,
+      "index": 24,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/DigitalCoachBanner.kt",
+      "registration_source_sha256": "7fdf5c6ce362e4f4ad27d5fead86a04402dda2a337d3086b813c8e6c67d2e729",
+      "source_sha256": "7fdf5c6ce362e4f4ad27d5fead86a04402dda2a337d3086b813c8e6c67d2e729"
+    },
+    {
+      "anchor_count": 4,
+      "index": 25,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/ModeInstructionBanner.kt",
+      "registration_source_sha256": "9e487f852b958e45dc3f447c46f3d29911f440ff6f06392fff11325cbf78ef7b",
+      "source_sha256": "9e487f852b958e45dc3f447c46f3d29911f440ff6f06392fff11325cbf78ef7b"
+    },
+    {
+      "anchor_count": 1,
+      "index": 26,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/MultiGroupTabBar.kt",
+      "registration_source_sha256": "9c97cdaecf872b10718e5f336e612a7570aad5d23b0b45cd20b2de46e2807ff4",
+      "source_sha256": "9c97cdaecf872b10718e5f336e612a7570aad5d23b0b45cd20b2de46e2807ff4"
+    },
+    {
+      "anchor_count": 2,
+      "index": 27,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetAnalysisTopBar.kt",
+      "registration_source_sha256": "3e969298f47ec8b572e9d81de842fdbfa0e542c43987f2d2fd42072fc6a68028",
+      "source_sha256": "3e969298f47ec8b572e9d81de842fdbfa0e542c43987f2d2fd42072fc6a68028"
+    },
+    {
+      "anchor_count": 12,
+      "index": 28,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+      "registration_source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c",
+      "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+    },
+    {
+      "anchor_count": 4,
+      "index": 29,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TurretDialTile.kt",
+      "registration_source_sha256": "e89230918795c299ce4d94396e09ff60970cd40719335159ed4832b46afc1871",
+      "source_sha256": "e89230918795c299ce4d94396e09ff60970cd40719335159ed4832b46afc1871"
+    },
+    {
+      "anchor_count": 1,
+      "index": 30,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TurretZeroedBanner.kt",
+      "registration_source_sha256": "bd281d44bc93a615bfea4c9922c0bc4149db035fe8227e92af172948deac682b",
+      "source_sha256": "bd281d44bc93a615bfea4c9922c0bc4149db035fe8227e92af172948deac682b"
+    },
+    {
+      "anchor_count": 3,
+      "index": 31,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetBadgeDrawer.kt",
+      "registration_source_sha256": "e83933aa11abc9ffaa14850d2636b0be1d9a240a5508241cc0a1cfbfd120d3e9",
+      "source_sha256": "e83933aa11abc9ffaa14850d2636b0be1d9a240a5508241cc0a1cfbfd120d3e9"
+    },
+    {
+      "anchor_count": 2,
+      "index": 32,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCalibrationDrawer.kt",
+      "registration_source_sha256": "185cfab40ad9ba942f2060a9940593195507d9c899b67e45efa2dfa73e64987e",
+      "source_sha256": "185cfab40ad9ba942f2060a9940593195507d9c899b67e45efa2dfa73e64987e"
+    },
+    {
+      "anchor_count": 3,
+      "index": 33,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasActionSidebar.kt",
+      "registration_source_sha256": "8cd5c304eca3d70eefc344d198bca11eacead47793ddc209dec9749a2dfe133f",
+      "source_sha256": "8cd5c304eca3d70eefc344d198bca11eacead47793ddc209dec9749a2dfe133f"
+    },
+    {
+      "anchor_count": 11,
+      "index": 34,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasBitmapDecoder.kt",
+      "registration_source_sha256": "9aaebc005307a7558599e917452be993815b79237c58c71d2806f1d3968f99f8",
+      "source_sha256": "9aaebc005307a7558599e917452be993815b79237c58c71d2806f1d3968f99f8"
+    },
+    {
+      "anchor_count": 2,
+      "index": 35,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasEmptyState.kt",
+      "registration_source_sha256": "ad06febaf29d1b0dbc95aac29b6816d4ca52055430dab9271f6dde727383179a",
+      "source_sha256": "ad06febaf29d1b0dbc95aac29b6816d4ca52055430dab9271f6dde727383179a"
+    },
+    {
+      "anchor_count": 7,
+      "index": 36,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasGestureHandler.kt",
+      "registration_source_sha256": "cbe2d63e9749fd0e0c89e7f01462d5d35774866adf49271789d65b3a6df5f90a",
+      "source_sha256": "cbe2d63e9749fd0e0c89e7f01462d5d35774866adf49271789d65b3a6df5f90a"
+    },
+    {
+      "anchor_count": 2,
+      "index": 37,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasLoadingOverlay.kt",
+      "registration_source_sha256": "e7eae037acac538a70282d3b323f08af88288c7042a992b407e0cfa9a658fd3f",
+      "source_sha256": "e7eae037acac538a70282d3b323f08af88288c7042a992b407e0cfa9a658fd3f"
+    },
+    {
+      "anchor_count": 8,
+      "index": 38,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasOverlay.kt",
+      "registration_source_sha256": "3321fe1681e12328998b1dd12165d6cfb99393c8a1c0314da05dd13ccd0cca59",
+      "source_sha256": "3321fe1681e12328998b1dd12165d6cfb99393c8a1c0314da05dd13ccd0cca59"
+    },
+    {
+      "anchor_count": 3,
+      "index": 39,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasPanClamp.kt",
+      "registration_source_sha256": "9bf133b5409995da05a78619162d56fb94cde0f218120e7ee2ce93eb49734d6d",
+      "source_sha256": "9bf133b5409995da05a78619162d56fb94cde0f218120e7ee2ce93eb49734d6d"
+    },
+    {
+      "anchor_count": 1,
+      "index": 40,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasScannerControls.kt",
+      "registration_source_sha256": "0babe3b0ac5d154a63f6e7e6db65ab4d526077ffca23225e83332b01fc9c3cdb",
+      "source_sha256": "0babe3b0ac5d154a63f6e7e6db65ab4d526077ffca23225e83332b01fc9c3cdb"
+    },
+    {
+      "anchor_count": 1,
+      "index": 41,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasStyling.kt",
+      "registration_source_sha256": "74125935b4efd65f8a683cc825ff4ac3d6b6e54aa3444de065e15e20b8d91441",
+      "source_sha256": "74125935b4efd65f8a683cc825ff4ac3d6b6e54aa3444de065e15e20b8d91441"
+    },
+    {
+      "anchor_count": 6,
+      "index": 42,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCustomDotDrawers.kt",
+      "registration_source_sha256": "b333a33277e2d3e38e029d76994b8d73d5b4bd443e59669ad166b7b704ff6255",
+      "source_sha256": "b333a33277e2d3e38e029d76994b8d73d5b4bd443e59669ad166b7b704ff6255"
+    },
+    {
+      "anchor_count": 4,
+      "index": 43,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetGridDrawer.kt",
+      "registration_source_sha256": "2ab3ea930246fd0d97b6b0efe62158ab096659b8246fd09378c453b406672f72",
+      "source_sha256": "2ab3ea930246fd0d97b6b0efe62158ab096659b8246fd09378c453b406672f72"
+    },
+    {
+      "anchor_count": 3,
+      "index": 44,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetImageDrawer.kt",
+      "registration_source_sha256": "6d25f06356f6bae2ca6a90825f223131b7b9f22bbe917ed912e221f8ea4f6bce",
+      "source_sha256": "6d25f06356f6bae2ca6a90825f223131b7b9f22bbe917ed912e221f8ea4f6bce"
+    },
+    {
+      "anchor_count": 1,
+      "index": 45,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetScannerQuadDrawer.kt",
+      "registration_source_sha256": "6e05a1a271e49728ac2f2223796deb679a04a2997b551fbfe638af62f445867a",
+      "source_sha256": "6e05a1a271e49728ac2f2223796deb679a04a2997b551fbfe638af62f445867a"
+    },
+    {
+      "anchor_count": 3,
+      "index": 46,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetShotImpactDrawer.kt",
+      "registration_source_sha256": "988aef876cff46f6482c69de649f0e101402e6564ef66bc1cf3288a905f5a8bb",
+      "source_sha256": "988aef876cff46f6482c69de649f0e101402e6564ef66bc1cf3288a905f5a8bb"
+    },
+    {
+      "anchor_count": 3,
+      "index": 47,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetTouchPreviewLoupeDrawer.kt",
+      "registration_source_sha256": "953c17f61b6eceba97acd62ca3d85fe788e306b92d4c471eedab8b568a445683",
+      "source_sha256": "953c17f61b6eceba97acd62ca3d85fe788e306b92d4c471eedab8b568a445683"
+    },
+    {
+      "anchor_count": 1,
+      "index": 48,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/di/TargetFeatureModule.kt",
+      "registration_source_sha256": "4e3952c803e6899a45a684631d9a8fe681b77894bc4969a90a68bc613d652d96",
+      "source_sha256": "4e3952c803e6899a45a684631d9a8fe681b77894bc4969a90a68bc613d652d96"
+    },
+    {
+      "anchor_count": 10,
+      "index": 49,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetImageCoordinateUtil.kt",
+      "registration_source_sha256": "322377e9251d81ca59173f735b073feb833f557708fa1302eb886f756d6ba9b5",
+      "source_sha256": "322377e9251d81ca59173f735b073feb833f557708fa1302eb886f756d6ba9b5"
+    },
+    {
+      "anchor_count": 6,
+      "index": 50,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetImageLaunchers.kt",
+      "registration_source_sha256": "bba64d2a1adb1f94a2ac4534742ac47094ff0ca25dc1853caac5ade116eae54c",
+      "source_sha256": "bba64d2a1adb1f94a2ac4534742ac47094ff0ca25dc1853caac5ade116eae54c"
+    },
+    {
+      "anchor_count": 6,
+      "index": 51,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetScannerQuadUtil.kt",
+      "registration_source_sha256": "666f1c156285c6a43269c3867c4fb883d0221be89bf4ae386cee91b42c2cc0d9",
+      "source_sha256": "666f1c156285c6a43269c3867c4fb883d0221be89bf4ae386cee91b42c2cc0d9"
+    },
+    {
+      "anchor_count": 8,
+      "index": 52,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetZoomMetrics.kt",
+      "registration_source_sha256": "f0efd6e292942cfeabefd7be65990c7f1af84235757aacedae8446cfa1d8f316",
+      "source_sha256": "f0efd6e292942cfeabefd7be65990c7f1af84235757aacedae8446cfa1d8f316"
+    }
+  ],
+  "rows": 53,
+  "scope": "Exact transport reconstruction, literal occurrence and current/frozen source hash checks only; no new application/science audit.",
+  "source_hashes_match": true
+}

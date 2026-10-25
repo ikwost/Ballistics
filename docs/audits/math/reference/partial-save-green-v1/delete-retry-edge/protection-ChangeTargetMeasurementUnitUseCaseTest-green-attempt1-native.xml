@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.usecase.ChangeTargetMeasurementUnitUseCaseTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-19T04:52:42.859Z" hostname="ELIYAHUOST" time="0.145">
+  <properties/>
+  <testcase name="changing inches to centimetres preserves reference length in physical space" classname="com.eli.ballisticspec.domain.usecase.ChangeTargetMeasurementUnitUseCaseTest" time="0.135"/>
+  <testcase name="invoke with CENTIMETERS updates scale unit independently across calibration, profile, and settings" classname="com.eli.ballisticspec.domain.usecase.ChangeTargetMeasurementUnitUseCaseTest" time="0.002"/>
+  <testcase name="invoke with INCHES when no active profile updates calibration and user settings" classname="com.eli.ballisticspec.domain.usecase.ChangeTargetMeasurementUnitUseCaseTest" time="0.001"/>
+  <testcase name="changing feet per second to metres per second preserves velocity values" classname="com.eli.ballisticspec.domain.usecase.ChangeTargetMeasurementUnitUseCaseTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

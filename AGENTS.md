@@ -147,8 +147,10 @@ the corresponding SKILL.md for operational constraints when interacting with the
 ## 4. Operations and delegation
 
 Read [agent workflows](docs/agent-workflows.md) for supported hosts, prerequisites,
-command syntax, ownership and truthful verification. Use rg to locate symbols,
-then read small relevant file windows with tools available in the session.
+command syntax, ownership and truthful verification. Use rg to locate symbols;
+when rg is not on PATH, use `Select-String` over `src` paths and exclude `build/`
+outputs, whose long paths break recursive scans. Then read small relevant file
+windows with tools available in the session.
 
 - Within PowerShell use `& ./scripts/agent/run_test.ps1 -Class <ClassName> -q`.
   Never run unfiltered Gradle tests. Instrumentation requires `-Kind instrumentation`.

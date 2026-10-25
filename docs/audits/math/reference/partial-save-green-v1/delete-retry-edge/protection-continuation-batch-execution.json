@@ -1,0 +1,58 @@
+{
+  "outcome": "NOT_PASS",
+  "stopped_at": "protection-ProfileImageCleanupLivenessTest",
+  "results": [
+    {
+      "key": "protection-ProfileConstructorDefaultSaveCompatibilityTest",
+      "attempt": "protection-ProfileConstructorDefaultSaveCompatibilityTest-green-attempt1",
+      "capture_exit": 0,
+      "execution": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-ProfileConstructorDefaultSaveCompatibilityTest-green-attempt1-execution.json",
+        "bytes": 208455,
+        "sha256": "857DAA9E9FF7FF1E7C7E8C1B3FC3131FBAA333FD2116F8131F93D25E21759F23"
+      },
+      "runner_exit": 0,
+      "raw_outcome": "PASS",
+      "suite": {
+        "name": "com.eli.ballisticspec.ui.favorites.ProfileConstructorDefaultSaveCompatibilityTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-19T04:38:09.795Z",
+        "hostname": "ELIYAHUOST",
+        "time": "2.313"
+      },
+      "accepted": true
+    },
+    {
+      "key": "protection-ProfileImageCleanupLivenessTest",
+      "attempt": "protection-ProfileImageCleanupLivenessTest-green-attempt1",
+      "capture_exit": 0,
+      "execution": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-ProfileImageCleanupLivenessTest-green-attempt1-execution.json",
+        "bytes": 209207,
+        "sha256": "3AFAD818595A42D3EAF1D9C7EFEC1F8C7E7241B30BA2E65EB4F2EAAE4648216E"
+      },
+      "runner_exit": 1,
+      "raw_outcome": "NOT_PASS",
+      "suite": {
+        "name": "com.eli.ballisticspec.ui.favorites.ProfileImageCleanupLivenessTest",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "1",
+        "errors": "0",
+        "timestamp": "2026-10-19T04:39:03.068Z",
+        "hostname": "ELIYAHUOST",
+        "time": "2.388"
+      },
+      "accepted": false
+    }
+  ],
+  "retained_disposition": {
+    "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-withdrawn-disposition.json",
+    "bytes": 11596,
+    "sha256": "4B42D6B42A141626B8F6B46A8CB1493269537EDE97102D177A7C46896554BD60"
+  },
+  "full_green": false
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.data.ble.AndroidBlePeripheralDataSourceTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-05T11:08:54.350Z" hostname="ELIYAHUOST" time="1.991">
+  <properties/>
+  <testcase name="pressure decodes unsigned little endian and never publishes a negative wrap" classname="com.eli.ballisticspec.data.ble.AndroidBlePeripheralDataSourceTest" time="1.442"/>
+  <testcase name="humidity and temperature preserve last good values for unknown and short packets" classname="com.eli.ballisticspec.data.ble.AndroidBlePeripheralDataSourceTest" time="0.032"/>
+  <testcase name="wind speed uses unsigned uint16 and valid packet recovers after truncated one" classname="com.eli.ballisticspec.data.ble.AndroidBlePeripheralDataSourceTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

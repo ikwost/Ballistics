@@ -1,0 +1,180 @@
+{
+  "review": "PASS: final bounded B15 six-document GPT-6.1 Sol high review at historical frozen snapshot SHA91DB8DBC463DAB66F1F7B7121DF9000BEE26D5BEB0FA1E3232166D55744AE444; stored doc hashes describe that reviewed snapshot, not later W15 docs.",
+  "docs": {
+    "docs/audits/math/report.md": "90A90E0EF29FD2A1BCDB9B7C3B848340053963E54B7C43EAF6B56CFAC37F9444",
+    "docs/audits/math/evidence.md": "08B1C091395C6BBBBC54106ECB4999219ECEE9AF3E847A4F4F2F90FE441656F8",
+    "docs/audits/math/inventory.md": "2FFE77BCD152B056282B65FCD0CCEE568416337E57BA0D825DDB3DCF2F7A9D8B",
+    "docs/features/sniper-mode.md": "C74D40E1639CDDC108B3F06589E4F100FF8D09F7F608F3F785B9AFF07EE21FAA",
+    "docs/architecture/implementation-status.md": "85C5C8B558C21CDDF6273A91FE9E4D8CDE242EDC8BAAB02D6996F9F847F57591",
+    "docs/audit-remediation.md": "CA8E45E9A64478F7F616D3C11B6D28889E91254C1849FED21A868E698172DDF5"
+  },
+  "frozen_application_packet_sha256": "38C18DAEE238C5B0D9AD7A4AD65D2C8D53910867C2C570F8802ABC669C84B656",
+  "frozen_checks": {
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt": {
+      "expected": "F4A20E53DF5C91A76CDED7BA423A5230F314EE94416F082EFFC573B81197BA71",
+      "actual": "F4A20E53DF5C91A76CDED7BA423A5230F314EE94416F082EFFC573B81197BA71",
+      "pass": true
+    },
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt": {
+      "expected": "A710B34CA1A19A37B380A5CD25D19242231A7666486C0DBCD2957F7195616534",
+      "actual": "A710B34CA1A19A37B380A5CD25D19242231A7666486C0DBCD2957F7195616534",
+      "pass": true
+    },
+    "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperIntegrationBoundaryTest.kt": {
+      "expected": "138ACCB32B216FE708F31E658EB9BB83C9D5753963B9AEA4CBD43306855DE7E9",
+      "actual": "138ACCB32B216FE708F31E658EB9BB83C9D5753963B9AEA4CBD43306855DE7E9",
+      "pass": true
+    },
+    "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperZeroAtmosphereReferenceTest.kt": {
+      "expected": "AA9ACBD2B9AFA13362C7D5CAF07A1F53A4499C46BE3B8137023DC8F69696A3A6",
+      "actual": "AA9ACBD2B9AFA13362C7D5CAF07A1F53A4499C46BE3B8137023DC8F69696A3A6",
+      "pass": true
+    },
+    "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperZeroAtmospherePerformanceProbeTest.kt": {
+      "expected": "9A5C0EA7B52390F6BE5ECE578A282A52DC68AB400AE809312E90B4D6F5B188DA",
+      "actual": "9A5C0EA7B52390F6BE5ECE578A282A52DC68AB400AE809312E90B4D6F5B188DA",
+      "pass": true
+    },
+    "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperPointMassReferenceTest.kt": {
+      "expected": "2070D9EF1F4BD41DC74C0C891ECE29714D2DA64230906385061C68159951EE1D",
+      "actual": "2070D9EF1F4BD41DC74C0C891ECE29714D2DA64230906385061C68159951EE1D",
+      "pass": true
+    },
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt": {
+      "expected": "EB0A399957C0FAAB60D2025D6291761657C60CA84F8A9FB7863A7DF7F1B5D0C0",
+      "actual": "EB0A399957C0FAAB60D2025D6291761657C60CA84F8A9FB7863A7DF7F1B5D0C0",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15_zero_atmosphere_reference.py": {
+      "expected": "38869A0B60284189D35DA908F5682787DE5373292D9F0D1A84EF2171C4BEEA36",
+      "actual": "38869A0B60284189D35DA908F5682787DE5373292D9F0D1A84EF2171C4BEEA36",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15_zero_atmosphere_fixture.json": {
+      "expected": "778A8ADDE497E86676B98FADD3DCF6947029DCF4A636F121DB8BCE99EF065246",
+      "actual": "778A8ADDE497E86676B98FADD3DCF6947029DCF4A636F121DB8BCE99EF065246",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\sniper_point_mass_reference.py": {
+      "expected": "76B4076740554DA26A7B849BCF6E2F97FC9846DECBA71391E07478F39BD1EE15",
+      "actual": "76B4076740554DA26A7B849BCF6E2F97FC9846DECBA71391E07478F39BD1EE15",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\sniper_point_mass_fixture.json": {
+      "expected": "3F431D1DF00E5E0A597AF97D63A244A89DAD3610CFB53253E52A4100CF35021D",
+      "actual": "3F431D1DF00E5E0A597AF97D63A244A89DAD3610CFB53253E52A4100CF35021D",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\point_mass_reference.py": {
+      "expected": "D6C8FB3A72D19C265ECAF27AA5DFE99406E55E8F12752095FF8B19A0116894E6",
+      "actual": "D6C8FB3A72D19C265ECAF27AA5DFE99406E55E8F12752095FF8B19A0116894E6",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\point_mass_fixture.json": {
+      "expected": "7AB4C966EE1B85B1F30E3080949F53D1A0DEE5874470908BDF3C2027517C33D6",
+      "actual": "7AB4C966EE1B85B1F30E3080949F53D1A0DEE5874470908BDF3C2027517C33D6",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\jbm_mcg1.txt": {
+      "expected": "0E40F44240ABC62427065D5BF2DB67FE4522A093E8A9A6C839F2ACC930074635",
+      "actual": "0E40F44240ABC62427065D5BF2DB67FE4522A093E8A9A6C839F2ACC930074635",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-BryanLitzWezBenchmarkTest-postrepair.xml": {
+      "expected": "A7838F9262AD879A96B88AD9EC8288D253958EBCC5F3686CE3B2985FD81D27F2",
+      "actual": "A7838F9262AD879A96B88AD9EC8288D253958EBCC5F3686CE3B2985FD81D27F2",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-integration-helper-initial-postrepair-fail.xml": {
+      "expected": "F314D152AD79A34E5F41642FAE67B5DAD9E30B5EC0DD895E98FAF0B3298A2614",
+      "actual": "F314D152AD79A34E5F41642FAE67B5DAD9E30B5EC0DD895E98FAF0B3298A2614",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-MonteCarloWezSimulatorTest-postrepair.xml": {
+      "expected": "6C8340B16777D19038CEBFDF4C4683DAFE353036CCE0E219A15D12CDD6BC00C4",
+      "actual": "6C8340B16777D19038CEBFDF4C4683DAFE353036CCE0E219A15D12CDD6BC00C4",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-performance-after.xml": {
+      "expected": "F2813CA6AFC4B892F2C5C4ACE9DAA7A5DD3A29DDC6142E39A78221FCEF47FA4F",
+      "actual": "F2813CA6AFC4B892F2C5C4ACE9DAA7A5DD3A29DDC6142E39A78221FCEF47FA4F",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-performance-before.xml": {
+      "expected": "620086CFD861BDB681F0E04C63F6B11FCF03EAB10A02C0840BD50A2218E694F2",
+      "actual": "620086CFD861BDB681F0E04C63F6B11FCF03EAB10A02C0840BD50A2218E694F2",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-reference-final-postrepair.xml": {
+      "expected": "3AD7927FB9BF519CCE7719BB73C57CB4CA0F2C20A5BF19A73327EF92C2E11465",
+      "actual": "3AD7927FB9BF519CCE7719BB73C57CB4CA0F2C20A5BF19A73327EF92C2E11465",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-reference-first-postrepair.xml": {
+      "expected": "CD7CB18E6AEB96A79AB259CA792B841382FC504A0938ABE4DB1CF46781DD5759",
+      "actual": "CD7CB18E6AEB96A79AB259CA792B841382FC504A0938ABE4DB1CF46781DD5759",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-reference-prerepair.xml": {
+      "expected": "4C83620E16A050DFA7D588D944F281AE843DA607FF33B7F9FE3E167B5492300A",
+      "actual": "4C83620E16A050DFA7D588D944F281AE843DA607FF33B7F9FE3E167B5492300A",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-SniperBallisticsSolverTest-postrepair.xml": {
+      "expected": "5CF2D93DF13B5FEA58775272368082B447EDF8C8BA3F02F203E6AE34A621047A",
+      "actual": "5CF2D93DF13B5FEA58775272368082B447EDF8C8BA3F02F203E6AE34A621047A",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-SniperIntegrationBoundaryTest-postrepair.xml": {
+      "expected": "528815D7D444EFDF50BF7F8F60834196D73E6425ABD7DEF54F4B6844C484E6AC",
+      "actual": "528815D7D444EFDF50BF7F8F60834196D73E6425ABD7DEF54F4B6844C484E6AC",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-SniperPointMassReferenceTest-postrepair.xml": {
+      "expected": "CEA8FB50B10C4BC8D16BEBEAAE2260606D4C1A23CF463341903B816952F9A7CE",
+      "actual": "CEA8FB50B10C4BC8D16BEBEAAE2260606D4C1A23CF463341903B816952F9A7CE",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-ValidateTrajectoryTruingBoundaryTest-postrepair.xml": {
+      "expected": "8ECA80A54F1EA7A007092ED3589465125015B49E5DC7AD7DBE2C0633C13D4E16",
+      "actual": "8ECA80A54F1EA7A007092ED3589465125015B49E5DC7AD7DBE2C0633C13D4E16",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-ValidateTrajectoryTruingUseCaseTest-postrepair.xml": {
+      "expected": "5C0C4005B154CE21D66184A01B9B578B3002F3B20267DFDCBC6D0DEDECB6AEAB",
+      "actual": "5C0C4005B154CE21D66184A01B9B578B3002F3B20267DFDCBC6D0DEDECB6AEAB",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-VectorBallisticsEngineTest-postrepair.xml": {
+      "expected": "8903E9097657711F5731F764622F648D9EA5224AA8191AB6FE8531BB1406BCD1",
+      "actual": "8903E9097657711F5731F764622F648D9EA5224AA8191AB6FE8531BB1406BCD1",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-VectorBallisticsReferenceTest-postrepair.xml": {
+      "expected": "AD8A5325C343D9FF6E1B1C080A90AE423BB3FA1ECF8EEFDAE46FFFA3C02F836F",
+      "actual": "AD8A5325C343D9FF6E1B1C080A90AE423BB3FA1ECF8EEFDAE46FFFA3C02F836F",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-VectorZeroBoundaryTest-postrepair.xml": {
+      "expected": "DCBC0EFBA4D460AC2A930CFC93AFFC5C7146F51EF3C733B954834EF615763A9B",
+      "actual": "DCBC0EFBA4D460AC2A930CFC93AFFC5C7146F51EF3C733B954834EF615763A9B",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-VectorZeroLivenessTest-postrepair.xml": {
+      "expected": "F015B57F80392C884E7F56B0D076F6241EAA22C6D5AE9290596EC4AA56778BEF",
+      "actual": "F015B57F80392C884E7F56B0D076F6241EAA22C6D5AE9290596EC4AA56778BEF",
+      "pass": true
+    }
+  },
+  "gates": {
+    "verify_docs": "PASS:75documents1110references18testfiles22modules7roles33OKFconcepts0failures",
+    "git_diff_check": "PASS",
+    "tests": "NOT_RUN during documentation; existing frozen XML preserved",
+    "strings": "NOT_RUN: no resources changed",
+    "helper_tests": "NOT_RUN: no helper scripts changed",
+    "emulator_device": "NOT_RUN: user policy"
+  },
+  "scope": "Documentation only. Initial99audit rows and baseline scan history retained. Current internal B07/B15 helper attachment appended; reference8pins historical not unchanged current Solver/Engine. Grouped RED6/3 qualifiers, final12/12, helper2/1->2/2, oldSTDcontext3/3, originalBryan5/2FAIL and6rawprobe distributions with lowerP90 recorded. Scientific/device claims excluded.",
+  "prose_revision_provenance": "Prior6C4561C5 ->6245047F wording-only clarified18numeric literals=6outputs*3cases. This revision corrects bore tolerance to absolute bore error, not bore-angle magnitude; no source/test/reference/XML change.",
+  "reviewed_snapshot_sha256": "91DB8DBC463DAB66F1F7B7121DF9000BEE26D5BEB0FA1E3232166D55744AE444"
+}

@@ -1,0 +1,33 @@
+{
+  "provenance": {
+    "session_path": "C:\\Users\\ikwos\\.codex\\sessions\\2026\\10\\01\\rollout-2026-10-01T16-20-42-01a0f79f-d0f2-7240-b4cb-6a0353597ef9.jsonl",
+    "physical_line_1based": 33538,
+    "json_ordinal": 33537,
+    "raw_line_sha256": "925c4613f46d3ede295a48da08d49afa2475ca5393388a5bf106ca397085ebd9"
+  },
+  "record": {
+    "timestamp": "2026-10-13T05:40:10.625Z",
+    "ordinal": 33537,
+    "type": "response_item",
+    "payload": {
+      "type": "agent_message",
+      "id": "amsg_01a133c6-8501-7931-9b74-dd46188315ec",
+      "author": "/root/final_performance_coverage_audit",
+      "recipient": "/root",
+      "content": [
+        {
+          "type": "input_text",
+          "text": "Message Type: FINAL_ANSWER\nTask name: /root\nSender: /root/final_performance_coverage_audit\nPayload:\nCompleted the six-group read-only audit. Full literal recording payloads, raw sample arrays, SHA-256 pins and source-continuity qualifications were emitted visibly and handed to the parent. No files changed or probes rerun.\n\n| Group | Outcome | Reused measurements |\n|---|---|---|\n| Trajectory table | **PASS, current-only observation** | 20 warmups/21 samples; 800 m/s, G1 BC .5, 100 m zero, metric 500/1000/1500 m. Median/P90 **1.1133/1.3928 ms**, range **1.0063–1.5576**, **22,496 B** each sample. |\n| Sniper solving | **PASS, matched recorded host observations** | Three dry-zero atmosphere cohorts; 20/21 each. Latest standard/low-pressure/hot medians **1.9119/1.8064/1.7440 ms**; P90 **1.9423/1.9467/1.8989**. Allocation medians **1,288/1,232/1,232 B**. |\n| WEZ | **PASS, qualified source continuity** | Gong/IPSC/NATO, 1,000 draws, seed 42; 20/21 each. Latest medians **1.1194/1.1375/.6486 ms**, P90 **1.1955/1.3395/1.1724**. Allocation **10,200/10,200/10,920 B**, observed **+184 B** versus before. |\n| Group-size scaling | **PASS, observational; environments unmatched** | 25/100/400 deterministic impacts; 20/21 each. Latest medians **.0320/.0948/.5836 ms**, P90 **.0341/.0960/.5887**; **48 B** each sample. Baseline worker JVM is unknown. |\n| Audio chunks | **PASS, quiet armed path only** | 1,024 samples/48 kHz; 100 warmups/51 measurements. Median/P90 **.0941/.0974 ms**, range **.0936–.1420**; thirteen **16 B** allocations and thirty-eight **0 B**. Baseline JVM is unknown. |\n| Bitmap warping | **PASS, normal-path desktop timing; allocation NOT_RUN** | Uniform 2048 image/2047 quad, SDK34 NATIVE; 3/9. Before→after median **117.8295→46.7084 ms**, P90 **146.1332→56.6235**. No allocation counter exists. |\n\nLower P90 means sorted zero-based index `floor(.9*(n−1))`: 18, 45 and 7 for these cohorts. Median uses the middle sorted sample. Calling-thread allocation includes probe overhead and excludes other threads, native memory and retained heap.\n\nCurrent table source matches its executed pin. B15’s archived source reconstructs exactly; its measured executable span and Vector engine remain unchanged, while the Celsius comment and dormant B20 helper differ outside that path. WEZ current simulator/helper match final archives, but the executed simulator had CRLF bytes: explicit CRLF→LF equivalence qualifies reuse. Group measured functions match immutable HEAD bytes; its baseline lacks a directly archived executed whole-source pin. Audio’s entire `processChunk` suffix matches the archive; later setters run outside timing. Warp whole-source bytes match its measured final archive.\n\nTable and T13 native exit captures support **0**. B15, WEZ, group and audio process exits remain **UNAVAILABLE** despite passing XML. The successful table runner log contains only one newline; complete Gradle output is unavailable. Its initial native-1 attempt produced no XML and executed no test.\n\nThese are host observations, with process/JIT variability retained. No causal improvement, universal latency guarantee or scientific accuracy claim follows. Audio excludes shots, active lockout, subscribers and capture. Warp excludes reflected/nonuniform cost. A04 remains STOPPED3/inactive; device parity remains TODO after software.\n\n### [AGENT_HANDSHAKE_RESPONSE]\n\nAgent: ballistics-math-auditor / test-engineer  \nStatus: COMPLETED  \nAttempts: 0 probe/gate attempts  \nFiles Touched: none  \nVerification: app tests, benchmarks, gates and devices → NOT_RUN, as instructed  \nSummary: Exact six-group handoff delivered; evidence gaps and accepted measurement limits remain explicit."
+        }
+      ],
+      "internal_chat_message_metadata_passthrough": {
+        "turn_id": "01a1337c-3787-70c1-82af-040d2b4e9d24",
+        "create_time": 1791870010.6258674
+      }
+    },
+    "metadata": {
+      "client_authored": false,
+      "user_input_order": 5728
+    }
+  }
+}

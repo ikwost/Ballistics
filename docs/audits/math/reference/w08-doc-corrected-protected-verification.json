@@ -1,0 +1,17 @@
+{
+  "prior25_checked": true,
+  "only_authorized_correction": [
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "stage1_sha256": "37EDA910C288B6978150314F13FB30E8E16D0705896FE5242162CAED4AC1FFA1",
+      "current_sha256": "545AFB2CD293DC7B29C23F93FF27340EB9AEB6C55C31C61BA656716C0F7F9A35",
+      "archived_stage1": "docs/audits/math/reference/w08-doc-stage1-architecture.md.snapshot",
+      "reason": "Only new W08 appended phrase now explicitly identifies UI runtime/UI allocation NOT_RUN. Full simulation measurements unchanged."
+    }
+  ],
+  "UI636_current_exact": true,
+  "domain127_exact_except_previously_approved_Sheet": true,
+  "six_before_snapshots_unchanged": true,
+  "original102_prefix_unchanged": true,
+  "old_owned_diffs_proofs_logs_unchanged": true
+}

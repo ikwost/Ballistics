@@ -1,0 +1,4 @@
+Docs: 821; references: 2035; explicit resources: 205; referenced test files: 18; modules: 22; roles: 7
+FAIL: docs/audits/math/reference/index.md : Missing reference: h04-route-reentry-reg-v2/index.md
+FAIL: docs/audits/math/reference/index.md : Missing reference: h04-route-reentry-repair-v1/index.md
+Documentation checks failed: 2

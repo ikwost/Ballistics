@@ -1,0 +1,93 @@
+{
+  "utc": "2026-10-15T16:44:44.006434+00:00",
+  "initialHelperPins": [
+    {
+      "path": "scripts/agent/common.ps1",
+      "bytes": 56865,
+      "sha256": "56EEDF82EA15703F5A091E35D5909A45FD0EAD69B7FB9A8191B662E7846E46E0"
+    },
+    {
+      "path": "scripts/agent/documentation.psd1",
+      "bytes": 4288,
+      "sha256": "F80F6B1D629636DAF2DF1B94AB3BB42E37E23332F28FFDE34DBF9382C14B6D4C"
+    },
+    {
+      "path": "scripts/agent/verify_docs.ps1",
+      "bytes": 7519,
+      "sha256": "692D98A88B040E2C21F21401A27829B0042061389FD83CC62E06B5BC979FBEE5"
+    },
+    {
+      "path": "scripts/agent/test_agent_tools.ps1",
+      "bytes": 73042,
+      "sha256": "5A8791AFCAE429AE01E79FBEEDE8F5869418D8308AD4B3B7AFAC830654E66298"
+    },
+    {
+      "path": "scripts/agent/verify_okf.ps1",
+      "bytes": 1178,
+      "sha256": "58ACB4934E2427359DB5DB2945B6843B854F08F3AE847E20D7E30787AC3F1E37"
+    },
+    {
+      "path": "scripts/okf/okf.py",
+      "bytes": 15594,
+      "sha256": "C917A67D4F9AE4D10D5C17888EAF7EBA0D2885D45A7E303A0633DFEFDF9D9A9D"
+    }
+  ],
+  "sourceContainer": {
+    "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/manifest.json",
+    "bytes": 4786,
+    "sha256": "654D14784AEAE997026BF8A922F4C2B354440E78D65210B80ECF9DB9B4D140E7"
+  },
+  "sourceReportRecord": {
+    "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/result-report.md",
+    "bytes": 4052,
+    "sha256": "8a94a16590651259a8fd66c5df29c51324d5cb13f85ef5bf7af3e974e41148eb"
+  },
+  "archivedOriginal": {
+    "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/result-report.original.snapshot",
+    "bytes": 4052,
+    "sha256": "8A94A16590651259A8FD66C5DF29C51324D5CB13F85EF5BF7AF3E974E41148EB"
+  },
+  "currentView": {
+    "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/result-report.md",
+    "bytes": 4596,
+    "sha256": "9EC346DF08F355C11C2EA0CFED5A9C2D720146A670146FDEC990AD3957D7E47C"
+  },
+  "historicalTestAliases": [
+    {
+      "sourceContainer": {
+        "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/manifest.json",
+        "bytes": 4786,
+        "sha256": "654D14784AEAE997026BF8A922F4C2B354440E78D65210B80ECF9DB9B4D140E7"
+      },
+      "originalRecord": {
+        "path": "app/src/test/java/com/eli/ballisticspec/ui/navigation/HitFactorRouteReentryFixture.kt",
+        "bytes": 10863,
+        "sha256": "98f8f0a2f13844a6e148d51eb588fb5f1c54fb7db3bd4b42942da070990851d5"
+      },
+      "frozenDestinationRecord": {
+        "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/frozen-HitFactorRouteReentryFixture.kt",
+        "bytes": 10863,
+        "sha256": "98f8f0a2f13844a6e148d51eb588fb5f1c54fb7db3bd4b42942da070990851d5"
+      }
+    },
+    {
+      "sourceContainer": {
+        "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/manifest.json",
+        "bytes": 4786,
+        "sha256": "654D14784AEAE997026BF8A922F4C2B354440E78D65210B80ECF9DB9B4D140E7"
+      },
+      "originalRecord": {
+        "path": "app/src/test/java/com/eli/ballisticspec/ui/navigation/HitFactorRouteReentryTest.kt",
+        "bytes": 6111,
+        "sha256": "39258a016bf212bbe9699a30677dc04c88a4fc805c3fc1cfd16c3e99286de86a"
+      },
+      "frozenDestinationRecord": {
+        "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/frozen-HitFactorRouteReentryTest.kt",
+        "bytes": 6111,
+        "sha256": "39258a016bf212bbe9699a30677dc04c88a4fc805c3fc1cfd16c3e99286de86a"
+      }
+    }
+  ],
+  "baselineDiffAndStatus": "../timer-wait-aware-index-resolution-v1/baseline-diff.patch and baseline-status.txt; resume-baseline.json preserves resumed partial work",
+  "scope": "Historical report metadata only; current application tests and both original frozen copies are read-only."
+}

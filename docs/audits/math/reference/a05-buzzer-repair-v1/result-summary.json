@@ -1,0 +1,114 @@
+{
+  "groups": [
+    {
+      "label": "cancellation-green-attempt1",
+      "testsuite": {
+        "name": "com.eli.ballisticspec.shottimer.audio.BuzzerPlayerCancellationTest",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-16T08:55:11.844Z",
+        "hostname": "ELIYAHUOST",
+        "time": "6.883"
+      },
+      "cases": [
+        {
+          "name": "startCancellationReleasesOnceWithoutPostCancelHapticOrFallback",
+          "status": "PASS"
+        },
+        {
+          "name": "parCancellationReleasesOnceWithoutPostCancelHapticOrFallback",
+          "status": "PASS"
+        },
+        {
+          "name": "fallbackCancellationReleasesOnceWithoutStartingAnotherTone",
+          "status": "PASS"
+        },
+        {
+          "name": "ordinaryBuildFailureStillStartsAndReleasesOneFallback",
+          "status": "PASS"
+        },
+        {
+          "name": "completionFirstBurstCancellationDoesNotConstructSecondTrack",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "duration-green-attempt1",
+      "testsuite": {
+        "name": "com.eli.ballisticspec.shottimer.audio.BuzzerPlayerDurationBoundaryTest",
+        "tests": "13",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-16T08:55:37.538Z",
+        "hostname": "ELIYAHUOST",
+        "time": "7.049"
+      },
+      "cases": [
+        {
+          "name": "par44740MillisecondsUsesLongSampleArithmetic",
+          "status": "PASS"
+        },
+        {
+          "name": "serviceParPresetPcmCompatibilityCapture",
+          "status": "PASS"
+        },
+        {
+          "name": "serviceCompletionPresetPcmCompatibilityCapture",
+          "status": "PASS"
+        },
+        {
+          "name": "parZeroRejectedBeforeAndroidEffects",
+          "status": "PASS"
+        },
+        {
+          "name": "start44740MillisecondsUsesLongSampleArithmetic",
+          "status": "PASS"
+        },
+        {
+          "name": "parNegativeRejectedBeforeAndroidEffects",
+          "status": "PASS"
+        },
+        {
+          "name": "serviceStartPresetPcmCompatibilityCapture",
+          "status": "PASS"
+        },
+        {
+          "name": "parUnrepresentablePcmBytesRejectedBeforeAllocation",
+          "status": "PASS"
+        },
+        {
+          "name": "startUnrepresentableSamplesRejectedBeforeAllocation",
+          "status": "PASS"
+        },
+        {
+          "name": "startZeroRejectedBeforeAndroidEffects",
+          "status": "PASS"
+        },
+        {
+          "name": "startNegativeRejectedBeforeAndroidEffects",
+          "status": "PASS"
+        },
+        {
+          "name": "parUnrepresentableSamplesRejectedBeforeAllocation",
+          "status": "PASS"
+        },
+        {
+          "name": "startUnrepresentablePcmBytesRejectedBeforeAllocation",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "tests": 18,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "native_exits": [
+    0,
+    0
+  ]
+}

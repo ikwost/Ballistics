@@ -1,0 +1,61 @@
+{
+  "utc": "2026-10-18T15:39:15.229125+00:00",
+  "status": "READY_FOR_PARENT_NATIVE_BASELINE",
+  "writer_lock": "RETURNED TO PARENT after this preparation; child performs no further writes until explicit reassignment",
+  "native_attempts": 0,
+  "plans": "Both fixed named -Plan calls PASS(exit0), no Gradle executed",
+  "commands": [
+    "& ./.venv-docs/Scripts/python.exe -B docs/audits/math/reference/countdown-characterization-v1/capture.py run vm-attempt1 vm",
+    "& ./.venv-docs/Scripts/python.exe -B docs/audits/math/reference/countdown-characterization-v1/capture.py run header-attempt1 header"
+  ],
+  "execution_owner": "Parent executes with required escalation; child must not request escalation or launch tests",
+  "capture": "Fixed selectors, source ZIP/prelaunch pins and inherited preservation, unique SYSTEMTEMP live streams, closed copies only after runner exit, native exit and raw fresh XML/system text, postpins. Never automatically remove temp. Full Gradle streams unavailable through normal runner.",
+  "expectation": "8 VM and8 header cases, no skips/failures/errors. No init script/DI bypass.",
+  "max_failed_attempts_per_hypothesis": 3,
+  "do_not_run": "Unfiltered/direct Gradle, ARTEMIS, ADB/devices, installs, cache deletion or reset",
+  "policy": "Both actual user choices accepted; see policy-decisions.json. Production remains READ-ONLY until separate grant.",
+  "preservation": "prepared-preservation.json:12184 inherited regular files exact; only two task test additions outside own leaf; HEAD/index/sharedindexes/staged/unstaged exact",
+  "documentation": "NOT_RUN and no Markdown/index edits; parent doc handoff later",
+  "source_and_evidence_pins": [
+    {
+      "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperStageCountdownCharacterizationTest.kt",
+      "bytes": 6868,
+      "sha256": "846F145AB9543DA0D4FB189A1DEBCEB92AB6F6F3EFE1C3EE266A33CAB6408ACA"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperStageCountdownHeaderCharacterizationTest.kt",
+      "bytes": 4087,
+      "sha256": "C54B3B6D9012EA7A1BACFFF6274C8DE27928516719DF4237F2D1768993B7AE4B"
+    },
+    {
+      "path": "docs/audits/math/reference/countdown-characterization-v1/capture.py",
+      "bytes": 10413,
+      "sha256": "8AC28732161F6BA4EA3652219EDA1ABA34B307502ADAD2187ADF5906F0AE2B9C"
+    },
+    {
+      "path": "docs/audits/math/reference/countdown-characterization-v1/baseline.json",
+      "bytes": 2733834,
+      "sha256": "85E6419D5DAE785EDDE502EBA6226C220CF8DD92639D3AC6DCA7682A195E2322"
+    },
+    {
+      "path": "docs/audits/math/reference/countdown-characterization-v1/policy-decisions.json",
+      "bytes": 1133,
+      "sha256": "68ED27FAFAB25CEF938B29CFF1526A0E00EF9C09A0BCD8BE4EF781EA5040F924"
+    },
+    {
+      "path": "docs/audits/math/reference/countdown-characterization-v1/source-findings.json",
+      "bytes": 2909,
+      "sha256": "299D50B18B171EB415DDDF5A7CC77E320BBF95CBF14C010DBACF490ECA913A3F"
+    },
+    {
+      "path": "docs/audits/math/reference/countdown-characterization-v1/cached-api-review.json",
+      "bytes": 1823,
+      "sha256": "3851ACF79A7B9D14380B38B84D3236414815F487B196E05188FFF6A85BE3E8E3"
+    },
+    {
+      "path": "docs/audits/math/reference/countdown-characterization-v1/prepared-preservation.json",
+      "bytes": 2123,
+      "sha256": "FD43F1A6A8814D04160A360FBE4AE0C5388B3F2B31E75B4FFEE6B37F02B653D8"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+8:activityCompose = "1.13.0"
+23:robolectric = "4.17"
+38:androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+68:robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }

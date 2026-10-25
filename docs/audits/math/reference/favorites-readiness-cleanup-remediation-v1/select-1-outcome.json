@@ -1,0 +1,24 @@
+{
+  "class": "SelectActiveProfileUseCaseTest.*",
+  "module": ":core:domain",
+  "command": "& ./scripts/agent/run_test.ps1 -Class SelectActiveProfileUseCaseTest.* -Module :core:domain -q",
+  "native_exit": 0,
+  "started_utc": "2026-10-13T16:28:34.8639791Z",
+  "ended_utc": "2026-10-13T16:28:39.4611982Z",
+  "init_script": false,
+  "di_bypass": false,
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "timestamp": "2026-10-13T16:28:39.031Z",
+  "xml_source": "core\\domain\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.domain.usecase.SelectActiveProfileUseCaseTest.xml",
+  "xml_sha256": "68b1a6d3610056aaed2643343b54905b2ffc74c95763a7fb2d2aa56e2c87e319",
+  "xml_snapshot": "select-1.xml.snapshot",
+  "testcases": [
+    {
+      "name": "invoke delegates setting active profile to repository, synchronizes user settings, and updates active calibration",
+      "outcome": "PASS"
+    }
+  ]
+}

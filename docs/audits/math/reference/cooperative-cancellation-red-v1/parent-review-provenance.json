@@ -1,0 +1,18 @@
+{
+  "kind": "RETAINED_PARENT_SUMMARY",
+  "original_mailbox_bytes": "UNAVAILABLE",
+  "transport_byte_identity": "NOT_CLAIMED",
+  "summary_provider": "/root",
+  "independent_reviewer": "/root/cancellation_fix_review",
+  "reviewer_role": "read-only ballistics-math-auditor/test-engineer",
+  "reviewer_native_runs": 0,
+  "reviewer_writes": 0,
+  "retained_summary": {
+    "original_sniper": "Eight genuine RK4 work assertion RED and four forward-2 OutOfMemory invalid RED; retain every original failure",
+    "memory_correction": "Cached MockK primary sources independently checked by two agents; excludeRecords current=false suppresses retained verification logs, preserving answers, callOriginal and manual counters",
+    "final_pair": "Twelve Sniper and two WEZ genuine actual-work defect reproductions, plus two compatibility passes; all 16 unique final cases accounted for",
+    "fixture": "Original single native payload extracted once; current fixture exact 229834 bytes SHA256 804D346619C1537FB87604EEC7F71D0898997EFB4BFFFDB90D4D6A9AB0DDBD31; compatibility observations only",
+    "decision": "APPROVED minimal six-file future production plan after all 14 true RED; implementation and GREEN/post-repair review still required"
+  },
+  "limitations": "This record preserves attributed summary content supplied in the assignment, not original message bytes or independently archived reviewer transcript. Current doc-phase artifact checks are separate evidence-verification.json."
+}

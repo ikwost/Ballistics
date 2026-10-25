@@ -1,0 +1,7 @@
+{
+    "module":  ":feature:shottimer:impl",
+    "utc":  "2026-10-14T15:21:10.1748266Z",
+    "nativeExit":  0,
+    "class":  "ShotTimerDraftOwnershipTest",
+    "command":  "run_test.ps1 -Plan"
+}

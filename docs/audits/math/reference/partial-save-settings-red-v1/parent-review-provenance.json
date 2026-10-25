@@ -1,0 +1,6 @@
+{
+  "original_mailbox_bytes": "UNAVAILABLE",
+  "transport": "Parent-transcribed bounded assignment",
+  "policy": "Report partial failures and allow safe retry through existing stores; no rollback selected; validate global velocity overflow before writes",
+  "authority": "Regression-first tests only; future repair requires separate grant; no feature completion claimed"
+}

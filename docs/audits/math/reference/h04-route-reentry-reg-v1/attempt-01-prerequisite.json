@@ -1,0 +1,8 @@
+{
+  "classification": "NOT_EXECUTED",
+  "command": "& ./scripts/agent/run_test.ps1 -Class HitFactorRouteReentryTest -Module :app -q",
+  "observedExit": 1,
+  "reason": "gradlew.bat Access is denied before native test; no fresh H04 XML",
+  "timestamp": "No pre-invocation UTC record was successfully persisted; tool transcript is source",
+  "captureFailure": "Inline archival Python attempted unavailable powershell.exe subprocess for Plan and failed WinError2; not a live helper. Source/test pins and frozen copies had completed. Native shell command then ran and was denied."
+}

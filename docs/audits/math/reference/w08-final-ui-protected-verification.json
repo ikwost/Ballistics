@@ -1,0 +1,515 @@
+[
+  {
+    "packet": "w08-final-source-review-packet.json",
+    "sha256": "DA703DCC691E5698C862DC6D626E0AB8DF270D9C09ADF67680501EDCAEB77198",
+    "count": 127,
+    "authorized_exceptions": [
+      {
+        "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+        "prior": "42487EA74140EBF24968D8C5C210B08C9871C98B315927576C2F34306D05B758",
+        "current": "35BD66319AF5235FE66FEF2F0424617D5598B734CBF999CD1BA23AF2EC374565",
+        "qualification": "Authorized UI/resource addition"
+      }
+    ],
+    "unapproved_mismatches": 0
+  },
+  {
+    "packet": "w08-ui-preparation-review-packet.json",
+    "sha256": "5642AFD9624562CB8EAB6A2240194ABB3561221710AD20CA88BCFA0398CDF47F",
+    "count": 186,
+    "authorized_exceptions": [
+      {
+        "path": "core/common/src/main/res/values-af/strings.xml",
+        "prior": "9514FB75604BE098A4088B7E38A532F2283F7A7C6BBB3AA777402AD779124C20",
+        "current": "8606670CD3E9C5FA6C3F61446AD456CFE8DB9B0B92B5E24970D5D4D3411A24AA",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-am/strings.xml",
+        "prior": "BD1CA255D2763D59BE50048399CDB5BCD7E3AA3A3C87C1F0A02B3CCA736EC94E",
+        "current": "DC8CD6E9697B43FBC708057DF26234EA47631D432E66EB7FAD0A269E62F14102",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ar-rEG/strings.xml",
+        "prior": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981",
+        "current": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ar-rIL/strings.xml",
+        "prior": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981",
+        "current": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ar-rIQ/strings.xml",
+        "prior": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981",
+        "current": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ar-rLB/strings.xml",
+        "prior": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981",
+        "current": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ar-rMA/strings.xml",
+        "prior": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981",
+        "current": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ar-rSD/strings.xml",
+        "prior": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981",
+        "current": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ar/strings.xml",
+        "prior": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981",
+        "current": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-az/strings.xml",
+        "prior": "9FBA0E44847F0206C6BE6866AFAFFF0AA6852AAF7BDE1E383709CC26A6FEEEBD",
+        "current": "CA52227E7B2F9D472FAD5F9A59659715105AEAF45C20C6B17D3A102F3528A561",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-be/strings.xml",
+        "prior": "4A384B11A11F782FFD5C57689E4EA3A9E3B9040B1B74A5C2E8FD5D17229B7AD4",
+        "current": "2C97151F70398DB12A1B645220DD8400F765FA6FE6BA306D65910B5BF6501F7F",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-bg/strings.xml",
+        "prior": "2975D10D1EA7CEE50A07AE1E27FB583E1FFF4D4B4A5C4F57E471BC64B6A4169C",
+        "current": "246F7E630C4FA4E79AC0025E615D35DC187F01FDEFF2362ED8FFF688CA71ADC0",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-bn/strings.xml",
+        "prior": "016671AA3F19E56B58CA80CB83DB6B5301B444C9C78579F41A576C056935675A",
+        "current": "93642462684C413DCC21C74F1B128F3A6D9C1280878453E666E3B5D679EE0E7B",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ca/strings.xml",
+        "prior": "13ECBB76E149F06C7B1364ACB9046B71ED225F1A04512A3E91DAF447E33A80F0",
+        "current": "2E4F59866FDCB406D6A1E9143FC1056543F2C5E4E7EF81B32ABF181E367DFC8D",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-cs/strings.xml",
+        "prior": "08BEE6612590C8083F7599DAE4E3073FA8B31320D64A2D312B60D5638BD0C985",
+        "current": "922A533F8730B40AA791A2319FAEE7DF74E37476E38C8AA1E00812B2ACE511DE",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-da/strings.xml",
+        "prior": "C2739E187E68D0E353FF011A5B350F79DDC98EC4E4B21B8A7DB1974A9A84CBAF",
+        "current": "516D53CF08919A2EAD46BE9742B0C3CCCE278707B9EB4262C9D684B653C90125",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-de/strings.xml",
+        "prior": "0DFCCDE9B533F4BED722C09E4F9260F0A50715C96F8FBE8A4F9C3D9AE3C6EE84",
+        "current": "2976869D4272704F8AA51328DF16617E6AE669DB6FC746AD3012C7C1ED02263C",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-el/strings.xml",
+        "prior": "89A7BF4B325C3333B730FD801EACC2D11192E8B0917CC33978509E219EFCCFC1",
+        "current": "21F576C0B8BB9C9AA3E7A64E77F6D647B4339671B62FA5DD057CABEC873E763E",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-en-rGB/strings.xml",
+        "prior": "CAD80C89CC335376A4E1DD4B1F5613688EE4B5D0700516A7E81D778A9ED6E933",
+        "current": "BFDC9DDB5014BC6F680020F86390988A182F82081FB6889200764FFF822B45EB",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-en-rUS/strings.xml",
+        "prior": "AD314146E6C35216249C1B81B3A7D8944164895C945E6D53FFBA97D134CF6281",
+        "current": "A95C8EE26679961C02981691ABB7A435DF713DE42985F562F52666F426BD46D0",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-es/strings.xml",
+        "prior": "ECE18D1BDF75B75663A7781FBD01F91CF71164CDD2BA5DD0E333056A72726F6F",
+        "current": "96CF6F484DC00CB694C59026571DD09C9814D3FB0E84570DA2774DE44E5740D0",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-et/strings.xml",
+        "prior": "9677EC9CB23467177045C1273B0E9456293232947959905ABB0E9F7952961A59",
+        "current": "CCEC9B409574762E1ABF7BB1C939EB60A4255BCC4FF12E4DB3EAC1B65F751C0F",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-fa/strings.xml",
+        "prior": "AC0E7CC3E667B8AC2623FC92F8C40EC2D714682A6A3D498F9E6D14224878998C",
+        "current": "FA9FFEEB543BF68E69A4D7083A941E2B716459E19F90C22D1FB4B20AF0B27F81",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-fi/strings.xml",
+        "prior": "2AC8C798D1BE4A668AEF13A3C46F3BF4E1896FA8DD29F3E13D1DEC87A0292D55",
+        "current": "79A5ED41F6BA310A87D987417E73E3B509F0451122E297F309B75C0100E35000",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-fil/strings.xml",
+        "prior": "F5437670AEB44179067164725C3E7726003AA2C9E6533285947D2C64361307DB",
+        "current": "9C2A55886D1C4A5A3E28B27FAFDE864A848685532C3C1B5B6E69759D9F60AC5C",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-fr/strings.xml",
+        "prior": "EF42677CF9CFD37203CF4AD80FA7E6CF834D8F1D3A5686E731A73C1B11CE001E",
+        "current": "FE20C982E119A4DDC24C20F12305D8159765802E3CC53E7F51445EA3FB1D825D",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-gu/strings.xml",
+        "prior": "94BFB0C1A118A88462CE3348044117F24C22E06BF14FBE663B2B57753C76FE8A",
+        "current": "F070644C895F7CFBCA7A5BFACACB3DE564DBE7030552D4E9FD55564F95EF821E",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-he/strings.xml",
+        "prior": "C357B179C14280E595F658BBDCAF31C51EE978996D499D320D195A9EE55AA92C",
+        "current": "C74A0D53C50E1BBFB80FBAB452C18D1B8CBF4342E94D432AD8FB7AFC60179424",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-hi/strings.xml",
+        "prior": "8BA13FEC1D0ACEBC9ECF034A41A82614DCB6164CEEF7D5D9E9E74CAB09BEACF2",
+        "current": "792B54E0775149DBC419147418A96DFC006A5C680A03BD50E0CC53E37037BA84",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-hr/strings.xml",
+        "prior": "DB12F5EAEB00206BA3EBC424A4027AAA178C902AD7A43E5145522A48D570697E",
+        "current": "54193F2AE0AC90ADB833F2C4968B292DC99D2DE89196B9891FD49F143D7C4724",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-hu/strings.xml",
+        "prior": "207B2C5B399E950B9DEEFCDA513A157A96E1BC30ACEF0B89CED9CE3CBCF60802",
+        "current": "26312D361124632FA0807189DBB4AC22F85F620F340C184CC0AFDFFF816F313B",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-hy/strings.xml",
+        "prior": "22E3582D0B8892BDF6E720122BEAA95AFEA4E56CBCDC79B50A83448A9F0E60BE",
+        "current": "1A4B3DA22FDE483305FC8DC770DE342308FF47983FAA032E3C83ECA8AF61C2B4",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-id/strings.xml",
+        "prior": "C2B1F3715D9FFD05D128A0A245AD999C05EBB147C3C9EFF0833FBC804B1886D6",
+        "current": "643C9BA30B2647C45AA5C204268DFFA0A6B7CDD2D5B7C9D6453797F7E7D8D1AA",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-in/strings.xml",
+        "prior": "C2B1F3715D9FFD05D128A0A245AD999C05EBB147C3C9EFF0833FBC804B1886D6",
+        "current": "643C9BA30B2647C45AA5C204268DFFA0A6B7CDD2D5B7C9D6453797F7E7D8D1AA",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-it/strings.xml",
+        "prior": "E91190795AC579458D23E25D55C115268BF848B43E479C84821F4DB07841A700",
+        "current": "289153555FE09F7A3DC2249EFDBDFF53A71A561EF194501F252AE4CCC0788D6F",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-iw/strings.xml",
+        "prior": "C357B179C14280E595F658BBDCAF31C51EE978996D499D320D195A9EE55AA92C",
+        "current": "C74A0D53C50E1BBFB80FBAB452C18D1B8CBF4342E94D432AD8FB7AFC60179424",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ja/strings.xml",
+        "prior": "78D732667661C1B5AE8EAAF2E34A388ADD911B43CCD7CC6AE21A09A3D93BCD41",
+        "current": "C8AE80595A32F565034BC2239B1FC9791BD5CF34FBF8055C974503B252ED6089",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ka/strings.xml",
+        "prior": "4450BC43086FC6642BCDB55151658F1343296F8D9CDB586C835461FAC3202632",
+        "current": "7A37361A7388AC71BA6CFFB91867AD283CB8A80B7EBB14B022503EF7E5ECD62B",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-kk/strings.xml",
+        "prior": "EFD1A851BD178FBAB2F68B104E396BC8894234D1BF1E4CE15510ECA85D067206",
+        "current": "D6BB3E04469252CE75B9C39FD04981D47B124C350E8F577EDEC57637868A5A26",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-km/strings.xml",
+        "prior": "FD0318A25BB26B3C20C583BEA52A1F7534B9D88EA7373719634453200CB804E7",
+        "current": "1F90140620BD6CE50098D5DBDB8F73CB1204F12155DAB2418A0EDA8B68C629AB",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-kn/strings.xml",
+        "prior": "0FEDF75203C64F5CF020570F21E0921BD75E083E7A055936B53561BCC56EF6F5",
+        "current": "09338C6D4203A1AE9D33F0552E4E5CF9E5B36B1937BC4BDBACA74C968A9389E2",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ko/strings.xml",
+        "prior": "12AF70818DD0911E62929C748137FFFD4B83CE8905218070AA83329CD9C10D9D",
+        "current": "F8DA60507FEDB3220F638E81740CDD819ACC26365B2347AF656BE62DDC554479",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-lt/strings.xml",
+        "prior": "0F80CD1B40BD3D369B288F69F11FD2C6CD2D6F279451951056544E59690C73BA",
+        "current": "66B7691106D4C98CFBF9E8141F1E6228D6E1A0C62749093F4B317BF59E8BD0BE",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-lv/strings.xml",
+        "prior": "1CFDBEC1A6BCA46A140AEB710C0964D09DBB1FF28AA24312223160DE07E449CA",
+        "current": "D75CE3CEEFA0AEF09653035FAEFE417CCF61EA5E5EADCF6A0FE9A6F6165B5AD6",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ml/strings.xml",
+        "prior": "357D8126ABEA73578449148329A81B8CB933B051DD9C6D22A713F3470F53F78A",
+        "current": "14BA1A924371E3BD605EB655C4B9532067F3A30AC1439B398B81127A4F38A8CA",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-mr/strings.xml",
+        "prior": "7DBF01F5A2496C523E34EDB8B88E06BBAFE0F98496405F554588B3561BC80B0B",
+        "current": "AB4506454A780B7C267ED8DE39463AB566FC0AE2125309A97428CFCB1AEE503A",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ms/strings.xml",
+        "prior": "DE5E6A2B26059F37591C8422DE34205F04C6F5ADAE32A07B3F7003C94EF00453",
+        "current": "1C191C1CE29AA5984C284F3C6F1E29EEF36488EB7F42DD01792F0BF7FB107152",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-my/strings.xml",
+        "prior": "250FDE9999F8E42E89DC50A5AA9C923B5402E02B6B70C8168F5094928DDCD2FD",
+        "current": "72A2405B44E8C716C0D4D038DECAAE4B8296B57A9383B043C1AB3CB882BEB0BD",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-nb/strings.xml",
+        "prior": "48E948096B7A61F8158728DD9FB8CC6C2443F5ABC42DDB8418644E31EDA89BD1",
+        "current": "726080A84880387F63617C30D67A0CAECF1A3A8725E0A2EF4803D119A234191E",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ne/strings.xml",
+        "prior": "B756F90AE712E35ED29890D435CB8704B982CFF23AD5D52054D046BE5E3C71C0",
+        "current": "6DE1E261332829FEB79048271F01F03F2B861534C59E3A7ADDE5EBFE0D8AEBAA",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-nl/strings.xml",
+        "prior": "62269E3F85A250590300627FAB1734DB28A989AD4E5726FB18BD4E20E859D0A9",
+        "current": "1F145F39F8ABFAC7D378D97B4C18532E01394A74356CCB375F4B12F77AE03858",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-no/strings.xml",
+        "prior": "48E948096B7A61F8158728DD9FB8CC6C2443F5ABC42DDB8418644E31EDA89BD1",
+        "current": "726080A84880387F63617C30D67A0CAECF1A3A8725E0A2EF4803D119A234191E",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-pa/strings.xml",
+        "prior": "15E1FD7E6B8BEECC6AF1446DDC309F0218A68EDC8AA1B325DEBD06663DCFB5B4",
+        "current": "4790A57B3C9A8664789FE9D605CA92E2566B988037EFB77B63028FC2CC29F426",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-pl/strings.xml",
+        "prior": "002F1967561AFB4EFA2FA90E276FEA112E33F1D35D1266E464504F11B470CE60",
+        "current": "CE0C75BA8C17A40F49A4A17A20F5312FF8E806AA89D12A0CF993671254366BD1",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-pt/strings.xml",
+        "prior": "2D6C13E3725E047E91EFBA2A673C518A5A8DB12C6422A81650D3DBD4A921F5C6",
+        "current": "0B8C5C4840BF287793E13BAAE7E47D7F6E0A691C89A02DEF02EEDE4E37746181",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ro/strings.xml",
+        "prior": "2046CC550F9EE44691D56001F20EF77BEF0401CD8CB808D4240487AB45F80CE7",
+        "current": "F9C9D8263DE51B0F067CD318C35013506C280F5CEE4E6D4569BF30F2F908E1B8",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ru/strings.xml",
+        "prior": "3FB5D5B064AA38AA321F4A90628FA4CBE75B13F7AC2232E88C8411C69C115382",
+        "current": "B0AC2BB9EBA62C74817EC579C25D359078A8B60CB9764F05D40E78A6B5973BD4",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-si/strings.xml",
+        "prior": "447687DF1AAC92C0FB620F21631E59CD44DEF3715B161777AC41D01EF03798B0",
+        "current": "C7031DBB2DA72E5C9722FCED03D3961E4ECFB0EE72F1BCB49E5E7AB4DAD4FB93",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-sk/strings.xml",
+        "prior": "803DEE0A9440CEE4F2DF600B99116D19796E672A37CFCF956547EEA7B3DA8B2F",
+        "current": "D2D91F0B86DBA4F99973A04863F836063FE3E0B280B2F27E9D18DC1E79944E24",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-sl/strings.xml",
+        "prior": "EDB285EC08EE65F0D8948159E3E9AC51AE60AA540EDD28D8742D2858C882ACB4",
+        "current": "48B4B31BCFBE416454C58D9AB5518D9C40D13197B20049F03AFF7F6E2E7C3EE0",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-sr/strings.xml",
+        "prior": "0E01D5E9EB4F3DA9A37998F2F4BB68EB53C9B35B4966EC01F2BEDCAF07285FCD",
+        "current": "E9AB03C0152D62FCD65210C27EA722CB64C74BA393A80CF2B037489520C63F18",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-sv/strings.xml",
+        "prior": "5C2F6151951C2263C9F26AB61F2403FE947F2DC7CCD3AB7363C29BA914820FFF",
+        "current": "E301B37AF9FF885EE87EAB5E5F2BD7CAEE0959447376D37D90BBFE0FBD3DDE0C",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-sw/strings.xml",
+        "prior": "9C9F13536E5CE8BC84F6F0702D758D94F69317AEACE0123B677FC9E572A2D099",
+        "current": "CD826FFD2D1D3779598E2DC181B29586C990F9DF6028C047F4F923E9209489C5",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ta/strings.xml",
+        "prior": "B8F59719E20CCBE5EBB343B161AFB545BE8FD34B25EFE8C26485E7A6C7814343",
+        "current": "3305655687F8604F5226321625C1D5F5139B30C88C5626F4802F91C60F382646",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-te/strings.xml",
+        "prior": "D3067471755213ECBFAA3F38E7B6938B02F17BF75038875D4AEC37952946C14C",
+        "current": "A6B730ABAB8F955F1B72D21DA4602F703A8A8EF91587E1FA212E05EFBC92A458",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-th/strings.xml",
+        "prior": "5721D73823C683BC811814B6FD2A23CA65B16A68E137D81821B853C972B4BFF1",
+        "current": "E045139A16413A744576DF45DB95870D08254C1E7456674F9597808FAE6C0980",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-tl/strings.xml",
+        "prior": "F5437670AEB44179067164725C3E7726003AA2C9E6533285947D2C64361307DB",
+        "current": "9C2A55886D1C4A5A3E28B27FAFDE864A848685532C3C1B5B6E69759D9F60AC5C",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-tr/strings.xml",
+        "prior": "AB5235B46B4FA28622F44D8022654A9ED7B69C07AAB30DA4ADCD9232E0D4BFF2",
+        "current": "0EAEE766250FA78B26A350002514AA19A9567705AC9C54BEE76ED1BE3F2ABD19",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-uk/strings.xml",
+        "prior": "2493D2D490A80B32EBBBA7EEA1692A953FBABE6759CE45D232F38FEA439F5B91",
+        "current": "B12ACEF134242847B9EEC34EF3D78392E50508C33994BC4A7D819507206D0321",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-ur/strings.xml",
+        "prior": "C4A6A8589CB37224C2AB640E8117972901DEBA4A58B624EC3F1F74AD51A50956",
+        "current": "9D9059BB58C04345B6197BDB5FF38CFCACB65C5AEF54386AA884966D18BC484C",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-uz/strings.xml",
+        "prior": "D8C533DC46A2B926CCB87C5BB48B7466B7741427157BC2E7699D1C484D06C309",
+        "current": "FCE53ECB28C9AB11752ED32EE6AD323DEC7A30A2CBFDE40861A467FD0CF6AE1C",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-vi/strings.xml",
+        "prior": "30B85EB74BDDCC73BA647398F5862194DB07300A02A4FEF756215517848B81A3",
+        "current": "C3B7F640A9326769F13AF864E2B3B63239C1903B5F0A8F61E8AC9521337A1037",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-zh-rCN/strings.xml",
+        "prior": "6037D888636D3C9FA3BC085916B5EAAA89A9408C9500A06D8096FB2ED7273AE7",
+        "current": "617223EE4CF850A7D3D5E134F2ECA8538DF07D6E39B1D879C5C6AF4E2348FF86",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values-zh-rTW/strings.xml",
+        "prior": "65DE010EF48AA8BA7FA8C8C8345EF60BD4F12F5F6FA17F63AA92748441BBFE49",
+        "current": "AE60B7D03588E4EE9B367EE1406A2930E48DBEBFB479FA1CBFF09BA8A8FD1E15",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "core/common/src/main/res/values/strings.xml",
+        "prior": "AD314146E6C35216249C1B81B3A7D8944164895C945E6D53FFBA97D134CF6281",
+        "current": "A95C8EE26679961C02981691ABB7A435DF713DE42985F562F52666F426BD46D0",
+        "qualification": "Authorized UI/resource addition"
+      },
+      {
+        "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+        "prior": "42487EA74140EBF24968D8C5C210B08C9871C98B315927576C2F34306D05B758",
+        "current": "35BD66319AF5235FE66FEF2F0424617D5598B734CBF999CD1BA23AF2EC374565",
+        "qualification": "Authorized UI/resource addition"
+      }
+    ],
+    "unapproved_mismatches": 0
+  },
+  {
+    "packet": "w21-final-source-review-packet.json",
+    "sha256": "B89575FB0361D0120E291DCC042C36C3A5AA6DC1F673E5CF6538BA256F703591",
+    "count": 50,
+    "authorized_exceptions": [],
+    "unapproved_mismatches": 0
+  },
+  {
+    "packet": "w21-documentation-review-packet.json",
+    "sha256": "0727C5F35BE8723DA2AD18A0A71315C970E47E0A3CA84272FC37BCBBA1DFFBFB",
+    "count": 22,
+    "authorized_exceptions": [],
+    "unapproved_mismatches": 0
+  },
+  {
+    "packet": "w07-w22-final-source-review-packet.json",
+    "sha256": "6A6CA4CA8DB7E18132E0A87429A8447C6EE6E35AC28086EBD72E0AAF1AE03CCA",
+    "count": 190,
+    "authorized_exceptions": [
+      {
+        "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+        "prior": "42487EA74140EBF24968D8C5C210B08C9871C98B315927576C2F34306D05B758",
+        "current": "35BD66319AF5235FE66FEF2F0424617D5598B734CBF999CD1BA23AF2EC374565",
+        "qualification": "Authorized UI/resource addition"
+      }
+    ],
+    "unapproved_mismatches": 0
+  },
+  {
+    "packet": "b20-final-source-review-packet.json",
+    "sha256": "557DC10A81F056AEBD71F5C6DA63D8AC4AC49B909C5AFD737CB951DC62CC69E2",
+    "count": 42,
+    "authorized_exceptions": [],
+    "unapproved_mismatches": 0
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "source_changes": [
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TurretDialTile.kt",
+      "before_sha": "1505FDB19C979DDE0A27F69117BB9DF4355EDECD93F0CD7569151790D1F27AD1",
+      "after_sha": "E89230918795C299CE4D94396E09FF60970CD40719335159ED4832B46AFC1871",
+      "physical_glyphs": [
+        "ArrowBack",
+        "ArrowForward",
+        "RotateRight"
+      ],
+      "inverse_exact": true,
+      "snapshot": "t17-turret-repaired.kt.txt",
+      "diff": "t17-turret-repaired.kt.txt.diff"
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+      "before_sha": "D85439F74AAEAD074B742C1DF1C0719BBF1D8878FFB6C8A73225F1B7C5DBDF23",
+      "after_sha": "AE75EB5CDEF4734E6B80CC5D73AFF2F4C13E5D05820A77FF3EA5C86380C8414C",
+      "physical_glyphs": [
+        "ArrowBack",
+        "ArrowForward"
+      ],
+      "inverse_exact": true,
+      "snapshot": "t17-compact-repaired.kt.txt",
+      "diff": "t17-compact-repaired.kt.txt.diff"
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasActionSidebar.kt",
+      "before_sha": "43B16B69DD56DBA2C363C06606390D496C1452CBD682EB9334AD28239DA691C1",
+      "after_sha": "8CD5C304ECA3D70EEFC344D198BCA11EACEAD47793DDC209DEC9749A2DFE133F",
+      "physical_glyphs": [
+        "RotateRight"
+      ],
+      "inverse_exact": true,
+      "snapshot": "t17-sidebar-repaired.kt.txt",
+      "diff": "t17-sidebar-repaired.kt.txt.diff"
+    }
+  ],
+  "fixture_prefix_only": true,
+  "fixture_before_sha": "1192E7B23D3F94C435B3D77EE5E859595F90DA6EA62768BAF14C2A831A6BE91E",
+  "fixture_after_sha": "DB75D8AB0394F1A4ABD404938F0824E2B778918E45D10A9AF5060A31EDF77B48",
+  "policy": "HIGH F194 glyph/import substitutions only; all other bytes preserved, including CCW scaleX, AutoMirroredUndo and user changes. No callbacks/math/layout alteration."
+}

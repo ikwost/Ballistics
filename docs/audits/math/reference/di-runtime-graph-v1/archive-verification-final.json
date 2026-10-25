@@ -1,0 +1,55 @@
+{
+  "utc": "2026-10-18T06:58:54.830370+00:00",
+  "status": "PASS",
+  "attempts": [
+    {
+      "attempt": "attempt1",
+      "source_count": 40,
+      "archive": {
+        "path": "docs/audits/math/reference/di-runtime-graph-v1/attempt1-sources.zip",
+        "bytes": 87547,
+        "sha256": "981B34DC13FC0747AEBBB3ECB25B56D4EC707C81182E2048B064F4ABEFE64046"
+      },
+      "live_and_zip_pins": "PASS",
+      "closed_runner_stream_pins": "PASS",
+      "runner_exit": 1
+    },
+    {
+      "attempt": "attempt2",
+      "source_count": 40,
+      "archive": {
+        "path": "docs/audits/math/reference/di-runtime-graph-v1/attempt2-sources.zip",
+        "bytes": 87547,
+        "sha256": "981B34DC13FC0747AEBBB3ECB25B56D4EC707C81182E2048B064F4ABEFE64046"
+      },
+      "live_and_zip_pins": "PASS",
+      "closed_runner_stream_pins": "PASS",
+      "runner_exit": 0
+    }
+  ],
+  "native_xml": {
+    "path": "docs/audits/math/reference/di-runtime-graph-v1/attempt2-native.xml",
+    "bytes": 687,
+    "sha256": "E0DA4D4DB9C0547001F34E64E5CCA0E01BC19B742ACA69DF7A8A33CEF1E7F54D"
+  },
+  "native_freshness": "PASS: no prior XML; suite timestamp within captured run; live mtime and bytes match",
+  "native_cases": [
+    {
+      "name": "application_graph_resolves_roots_with_real_owner_saved_state_and_binding_lifetimes",
+      "classname": "com.eli.ballisticspec.di.AppModuleRuntimeGraphTest",
+      "time": "3.297"
+    }
+  ],
+  "system_text": "PASS: byte-exact UTF-8 extraction",
+  "older_modal_manifest": {
+    "path": "docs/audits/math/reference/sniper-modal-incline-v1/manifest.json",
+    "bytes": 25299,
+    "sha256": "E61DBCFF026AF45B8CFA8F40BC662BB268BA7FEE1FE9E01546C6765AB90FB94B"
+  },
+  "test": {
+    "path": "app/src/test/java/com/eli/ballisticspec/di/AppModuleRuntimeGraphTest.kt",
+    "bytes": 8247,
+    "sha256": "AD44B6E345F18185761D3BF05C8C86C0FF37E42B4C9A0615C9CE152AB754E7D8"
+  },
+  "limitations": "Captured normal runner streams are complete exposed streams; full Gradle streams unavailable. No test rerun."
+}

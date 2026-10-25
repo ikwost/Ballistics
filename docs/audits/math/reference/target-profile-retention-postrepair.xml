@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.target.TargetDomainStateHolderTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-05T05:13:49.187Z" hostname="ELIYAHUOST" time="0.218">
+  <properties/>
+  <testcase name="profile calibration survives impact emission without a manual edit" classname="com.eli.ballisticspec.ui.target.TargetDomainStateHolderTest" time="0.204"/>
+  <testcase name="resetCalibration preserves current aspectRatio and imageUri" classname="com.eli.ballisticspec.ui.target.TargetDomainStateHolderTest" time="0.0"/>
+  <testcase name="Session Unit Isolation preserves manual calibration changes when active profile emits" classname="com.eli.ballisticspec.ui.target.TargetDomainStateHolderTest" time="0.006"/>
+  <testcase name="rotateTargetImage inverts aspect ratio synchronously" classname="com.eli.ballisticspec.ui.target.TargetDomainStateHolderTest" time="0.001"/>
+  <testcase name="undoLastImpact correctly undoes points per AnalysisMode" classname="com.eli.ballisticspec.ui.target.TargetDomainStateHolderTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

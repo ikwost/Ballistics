@@ -1,0 +1,19 @@
+{
+  "checked_utc": "2026-10-16T09:03:58.940129+00:00",
+  "current_records": 15,
+  "protected_old_records": 86,
+  "mismatches": [],
+  "A05_current_source_pins_unchanged": true,
+  "head_unchanged": true,
+  "status_unchanged_excluding_exact_new_leaf": true,
+  "raw_index_before": {
+    "bytes": 112704,
+    "sha256": "250A6A2A60D5B9754AD9FBCC6C3E1E8966124ED9CC01A6E4CF2F3ACBC4F63EE4"
+  },
+  "raw_index_after": {
+    "bytes": 112704,
+    "sha256": "250A6A2A60D5B9754AD9FBCC6C3E1E8966124ED9CC01A6E4CF2F3ACBC4F63EE4"
+  },
+  "qualification": "Scoped current numerical inputs, old S1/A05 packets and held views only; no global source/physical certification or U06 historical index inference.",
+  "status": "PASS"
+}

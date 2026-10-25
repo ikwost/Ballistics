@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.CalculationPerformanceProbeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-01T21:15:31.607Z" hostname="ELIYAHUOST" time="0.281">
+  <properties/>
+  <testcase name="recordTrajectorySniperWezAndGroupScaling" classname="com.eli.ballisticspec.domain.util.CalculationPerformanceProbeTest" time="0.276"/>
+  <system-out><![CDATA[MATH_PROBE table_1500m n=11 median_ms=2.754900 p90_ms=3.152500 min_ms=2.633500 max_ms=3.305500 samples_ns=2746700,2751000,2754900,2676600,3305500,2700700,2633500,3138600,3046500,2769300,3152500 allocated_bytes=22536,22536,22536,22536,22536,22536,22536,22536,22536,22536,22992
+MATH_PROBE sniper_900m n=11 median_ms=2.065400 p90_ms=2.144200 min_ms=2.034400 max_ms=2.185800 samples_ns=2065400,2139000,2185800,2044800,2037600,2035000,2104600,2144200,2034400,2073800,2049600 allocated_bytes=1336,1336,1336,1336,1336,1336,1336,1336,1336,1336,1336
+MATH_PROBE wez_1000draws n=11 median_ms=1.560000 p90_ms=2.101900 min_ms=1.388600 max_ms=2.170900 samples_ns=1388600,1445100,1560000,1446500,1413100,2170900,2101900,1726600,1610700,1492200,1765600 allocated_bytes=12680,12680,12680,12680,12680,12680,12680,12680,12680,12680,12824
+MATH_PROBE group_extreme_spread_25 n=11 median_ms=0.132300 p90_ms=0.134500 min_ms=0.089600 max_ms=0.135000 samples_ns=135000,133100,132300,133300,133100,134500,102600,90300,92100,90500,89600 allocated_bytes=48,48,48,48,48,48,48,48,48,48,48
+MATH_PROBE group_extreme_spread_100 n=11 median_ms=1.502200 p90_ms=2.059900 min_ms=0.536100 max_ms=2.514100 samples_ns=1452100,1484200,1486100,1631500,1556100,2059900,2514100,1675400,1502200,614600,536100 allocated_bytes=48,48,48,48,48,48,48,48,48,48,48
+MATH_PROBE group_extreme_spread_400 n=11 median_ms=0.903700 p90_ms=1.249400 min_ms=0.810900 max_ms=2.185500 samples_ns=2185500,1249400,834200,813700,820700,1008200,821400,810900,903700,1151700,940300 allocated_bytes=48,48,48,48,48,48,48,48,48,48,48
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

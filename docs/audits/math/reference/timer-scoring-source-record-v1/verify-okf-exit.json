@@ -1,0 +1,7 @@
+{
+  "command": "& ./scripts/agent/verify_okf.ps1",
+  "native_exit_code": 0,
+  "outcome": "PASS",
+  "output_transcript": "verify-okf-output.snapshot",
+  "qualification": "Displayed native command stdout transcript; newline serialization UTF-8 without BOM."
+}

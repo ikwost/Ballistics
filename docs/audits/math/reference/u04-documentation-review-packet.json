@@ -1,0 +1,155 @@
+{
+  "status": "U04 bounded velocity documentation frozen; final high review pending. Source/test high PASS.",
+  "proof": "u04-documentation-proof.json",
+  "protected": [
+    {
+      "packet": "u23-final-source-review-packet.json",
+      "sha256": "5A09ABC22599B8E0117AEC54705AFFBA71EE88660F272B33165B3E3915763522",
+      "pins_checked": 66,
+      "approved_exceptions": [
+        {
+          "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
+          "reason": "Previously high-approved U04 current source counterpart"
+        }
+      ],
+      "other_mismatches": 0
+    },
+    {
+      "packet": "u23-documentation-corrected-review-packet.json",
+      "sha256": "16C859E15F874E7324A56BA7D21803A7EDD0441B1B2215A07C605A9A74309BA4",
+      "pins_checked": 11,
+      "approved_exceptions": [
+        {
+          "path": "docs/audits/math/evidence.md",
+          "reason": "Authorized append; exact prior prefix retained"
+        }
+      ],
+      "other_mismatches": 0
+    },
+    {
+      "packet": "o05-final-source-review-packet.json",
+      "sha256": "23094A4EB9340CC02869BC6621298F51D7AAC3296372E8ECA40A476F9088FB50",
+      "pins_checked": 50,
+      "approved_exceptions": [
+        {
+          "path": "docs/audits/math/reference/o05-index-green-helper-output.txt",
+          "reason": "Previously approved historical log encoding archive"
+        },
+        {
+          "path": "docs/audits/math/reference/o05-native-green-helper-output.txt",
+          "reason": "Previously approved historical log encoding archive"
+        }
+      ],
+      "other_mismatches": 0
+    },
+    {
+      "packet": "w08-ui-final-review-packet.json",
+      "sha256": "9BBD1196D2D5D9508C59A186A2A81FBC3ED3BFD7783D3BD8CC770982ABEB4D72",
+      "pins_checked": 636,
+      "approved_exceptions": [],
+      "other_mismatches": 0
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "sha256": "B17C352685E5B3946E2C559DE07CBE0CDBAD11FA21E3758FDC23746B2CCE9C68"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "sha256": "426DFD9ACDFFA5B83191575EF408262C3D2838D849314550C6E570378AA96D36"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "sha256": "D7BA023B20775875AF0A42ED5A2343AAAA3E70E467C7E7123842CD5BEF7132BC"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "sha256": "4DE569D4DE3C864E9DF2A8F6BC959B95D259FC7054D6B9EBBB97E369934309F9"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-doc-append-proof.json",
+      "sha256": "E5A58FFEA8218D9F7A240FAB0B29887C6C5CE16C18F0AC58253B0A039905305F"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-doc-audit-remediation.md.diff",
+      "sha256": "EB20FDD221B2829FECE5D1E8E6813A95AD29E14D0A9FF17CF0BD56FF3DC7A8EA"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-doc-before-audit-remediation.md.snapshot",
+      "sha256": "FC5D2A43F1654A84338696E653F73845B879F5A48F4C06151ED343E05AE44A1A"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-doc-before-evidence.md.snapshot",
+      "sha256": "4EC252E0A7514567385B2223B05B7A6E99C044CABE18A92FC901FC240FC91A85"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-doc-before-favorites-profiles.md.snapshot",
+      "sha256": "0C3E6098FF18E22F3E2BB255463320C751106E5A35C08EC38B9114A27492C433"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-doc-before-implementation-status.md.snapshot",
+      "sha256": "7D9D28F7297E32628C1F1C5A4948A0ABF06630DAD48D174030208280445B7DC8"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-doc-before-inventory.md.snapshot",
+      "sha256": "284EC1F24BD124007EF0399D2D122447F44D55B582989B3C29B69C8615474B4F"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-doc-before-report.md.snapshot",
+      "sha256": "9C69FFE76C7E324085B33138655B45672574DA308450306A0F1B381C695E819F"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-doc-diff-output.txt",
+      "sha256": "265EA3F5CF01E86AB27B93EA38D11C82BF87320675C7661C10CD35820AAF16EB"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-doc-evidence.md.diff",
+      "sha256": "0A991C041394C01C86086264A1EA71FF2DEC12A89A232E668927861DF6BFE35D"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-doc-favorites-profiles.md.diff",
+      "sha256": "B767FC113F7EDCCA328F8A7B3E8FE31192D4AD42D80496FA05B72BA8923E6B6E"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-doc-gates.json",
+      "sha256": "791D9B5F464F0A05CCA3693D1DF4B9674161A4609B67B0E0DDA120B3599A34B6"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-doc-implementation-status.md.diff",
+      "sha256": "196DAD85F1879BB51D3F1A728959CCE224C3CC3F18055340B1F371BFA445042B"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-doc-inventory.md.diff",
+      "sha256": "CFA0633C9206A1A737761E49D88441E4522990606169A92D6B10EC9A0108E6EF"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-doc-report.md.diff",
+      "sha256": "510720EEB8575939386C2F357BB77963997C7B654310338D71AD2B6CD7DBDB9F"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-doc-verify-output.txt",
+      "sha256": "701E602B7552CCCB37B67192E69AA12B87081686E153EC79609078C005522525"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-documentation-proof.json",
+      "sha256": "58CE9A24DD5B30767ECACDA7DA588368FA43A5173658A66661F223C0CE669BC2"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-documentation-stage.py",
+      "sha256": "B5560D84A393A536B9AF60A0011B8BF32B2DC84834A782BF76D9135F53F8D45E"
+    },
+    {
+      "path": "docs/audits/math/reference/u04-freeze-documentation.py",
+      "sha256": "7470136491453036D325165EA7D4C6D788872C5CF90E4652262C5B1FEC8C3EE9"
+    },
+    {
+      "path": "docs/audits/math/report.md",
+      "sha256": "06F17991640A5BEC5FA5AB69A1AF4DA31A6C636A6D70D82E1D6C3B87F352C36A"
+    },
+    {
+      "path": "docs/features/favorites-profiles.md",
+      "sha256": "82B42F7DEF085F3D6CDF907A1279B868384E615F3E4F08D09AD94CAE0FF2BFB4"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+    "contract":  "u06-saved-image-evidence-correction-v1",
+    "frozen_utc":  "2026-10-16T03:47:26.2592054Z",
+    "scope":  "append-only evidence correction; no native rerun",
+    "historical_raw_index_identity":  "NOT_ESTABLISHED",
+    "original_native_result":  "21 PASS, zero failures/errors/skips, native exit 0; not rerun",
+    "high_source_review":  "APPROVE via separately attributed visible-message transcription",
+    "high_correction_review":  "PENDING",
+    "files":  [
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/baseline-head.txt",
+                      "sha256":  "3D4545623C8B42174CF223838C4CC26064B9E6950CCFF8A98192DAF600D95654",
+                      "bytes":  42
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/baseline-staged-diff.txt",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                      "bytes":  0
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/baseline-status.txt",
+                      "sha256":  "AE34AE0111761937D3B62DB9C56FAF2D11448FFA74F6DE7F2BB8ECF53F6EE782",
+                      "bytes":  955817
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/baseline-tracked-pins.json",
+                      "sha256":  "D0DF9301BCA6E0A224071A6512C69687E545DF455065EE632B8DEDEF0C955DF4",
+                      "bytes":  135118
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/correction-report.md",
+                      "sha256":  "AE74D66D466679DA0873BD01005DBA5939BF05F030C19EE92789F34D7904171B",
+                      "bytes":  4858
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/derived-native-system-err.txt",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                      "bytes":  0
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/derived-native-system-out.txt",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                      "bytes":  0
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/historical-aliases.json",
+                      "sha256":  "20CD89732F489B08107ABCA97605560D8B9D2583C1AA440DD049830CA6174714",
+                      "bytes":  1271
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/historical-index.md.snapshot",
+                      "sha256":  "1BAB4EC3376509D3AB49B43766B9794C24DE9A8E6004C352B59BCAD14212C94C",
+                      "bytes":  4947
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/historical-progress-checklist.md.snapshot",
+                      "sha256":  "481EC301A7A3C2C4EE6ABC791ECF08165AB3083E4E8B2D16C10D8B1514DD5674",
+                      "bytes":  5699
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/index.md",
+                      "sha256":  "CF5B32FF8C228023302AD25BF90A6CE29CC74CB8B0BCF9137188C259A017112A",
+                      "bytes":  233
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/local-validation.json",
+                      "sha256":  "978E02AE1BBA4CB38CA8F07E41E72EE7A8E491C73FDB2B3E552F653C638A0ED0",
+                      "bytes":  276
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/observed-index-evidence.json",
+                      "sha256":  "504BD291A2E3B20037DA677290900C810898B12396E6B933CBF0BAACA2BF3565",
+                      "bytes":  673
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/preservation-checks.json",
+                      "sha256":  "B28532C389D887E097BBB0C8C1EBF29C1D16A5FDCADCD85400BFDE05A7D6F8AF",
+                      "bytes":  758
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/relayed-high-source-review.json",
+                      "sha256":  "3162D057EE60138EF5C6AA46F23E1BAE50D2276CE3B0364E08BF90D6ADCF6AF4",
+                      "bytes":  5295
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/review-relay-provenance.json",
+                      "sha256":  "594561B5BEDADA9086C207AF12016D592AEE07A224098E40E1E0321950611FB4",
+                      "bytes":  675
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/stream-extract-provenance.json",
+                      "sha256":  "01C4BFB9AA3AEB3441C7BCABED5EB281655114EF5E46A77F0F0F5C6A777A67B4",
+                      "bytes":  1233
+                  }
+              ],
+    "external_at_freeze":  [
+                               {
+                                   "path":  "docs/audits/math/reference/u06-saved-image-discard-repair-v1/packet-manifest.json",
+                                   "sha256":  "98C1ADD40ABD302111FC8CB5378253495664AB99499B6409A19460E13EBA45D5"
+                               },
+                               {
+                                   "path":  "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+                                   "sha256":  "2F4B89CC8A527DAF7A63BD33B454B56F4D576EB62E68B19A36FA2198FA65E97B"
+                               },
+                               {
+                                   "path":  "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileAsyncPublicationTest.kt",
+                                   "sha256":  "C96313A1AE9409E67E73E860F7222DB6EED3F2DEC499A676BA57D4E6512EE36D"
+                               },
+                               {
+                                   "path":  "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+                                   "sha256":  "028AA116C5DE6B08CC3096E04B77552DC8199C279CC54DA1C91DF7941E804B1B"
+                               },
+                               {
+                                   "path":  "docs/audits/math/reference/index.md",
+                                   "sha256":  "738FE06EB925B0CE02B220F374EC3D706713881B126F7E5880B79B4319193FEC"
+                               }
+                           ],
+    "exclusions":  [
+                       "packet-manifest.json",
+                       "packet-sha256.txt"
+                   ]
+}

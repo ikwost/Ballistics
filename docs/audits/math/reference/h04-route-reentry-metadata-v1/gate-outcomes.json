@@ -1,0 +1,64 @@
+{
+  "utc": "2026-10-15T16:59:29.526548+00:00",
+  "status": "COMPLETE bounded documentation extension; HIGH review pending",
+  "overallAudit": "INCOMPLETE; reconciliation, routing and current scan publication remain parent-owned",
+  "gates": {
+    "helper": {
+      "utcEnd": "2026-10-15T16:57:41.6138752Z",
+      "exitCode": 0,
+      "utcStart": "2026-10-15T16:50:17.1766436Z",
+      "testSha256": "373E4EB6A68617C21EA5771F468B4CF60CD34B729A3824EFEB02A28981144D49",
+      "command": "& ./scripts/agent/test_agent_tools.ps1",
+      "commonSha256": "ACCDB6E17857A9BED89082131516E9B33C5198F8927FD75854CD21C8A0EA42FC",
+      "capture": "All streams UTF-8 without BOM"
+    },
+    "namedOKF": {
+      "utcEnd": "2026-10-15T16:38:57.3866701Z",
+      "command": "& ./.venv-docs/Scripts/python.exe -B scripts/okf/test_okf.py OKFTests.test_index_determinism_and_check_no_write",
+      "exitCode": 0,
+      "utcStart": "2026-10-15T16:38:56.6841827Z",
+      "capture": "All streams UTF-8 without BOM"
+    },
+    "documentation": {
+      "utcEnd": "2026-10-15T16:52:07.0358356Z",
+      "exitCode": 0,
+      "utcStart": "2026-10-15T16:50:44.4618795Z",
+      "command": "& ./scripts/agent/verify_docs.ps1",
+      "reason": "Current helper source includes corrected guaranteed line-ending test mutant",
+      "capture": "All streams UTF-8 without BOM"
+    },
+    "OKF": {
+      "utcEnd": "2026-10-15T16:44:42.4448229Z",
+      "command": "& ./scripts/agent/verify_okf.ps1",
+      "exitCode": 0,
+      "utcStart": "2026-10-15T16:43:56.8845572Z",
+      "capture": "All streams UTF-8 without BOM"
+    }
+  },
+  "helperAssertions": 573,
+  "namedOKFTests": 1,
+  "additionalFocusedH04Regression": {
+    "phase": "Post-implementation additional coverage; not the original pre-implementation RED protocol",
+    "receipt": {
+      "utcEnd": "2026-10-15T16:53:02.8825560Z",
+      "command": "Execute frozen same-size-body-regression.ps1.snapshot ScriptBlock",
+      "exitCode": 0,
+      "utcStart": "2026-10-15T16:53:01.9987819Z",
+      "capture": "All streams UTF-8 without BOM"
+    },
+    "assertions": 1
+  },
+  "history": {
+    "preimplementationRED": "exit1;2 explicit missing-validator failures across425 assertions",
+    "attempt01": "Windows MAX_PATH fixture setup failure;57 assertions",
+    "attempt02": "Windows MAX_PATH fixture setup failure;57 assertions",
+    "attempt03": "PS5.1 array-before-PSCustomObject fixture conversion;90 assertions,2 failures",
+    "attempt04": "One-element fixture registration array collapsed by if output;117 assertions,1 failure",
+    "initialFullRun": "573 assertions;572 PASS,one unchanged LF-only line-ending mutant false expectation; no validator change",
+    "initialDocsAndOKF": "Two missing ordinary H04 reg-v2/repair-v1 indexes; preserved captures, then exact unchanged renderer outputs added"
+  },
+  "nativeApplicationTests": "NOT_RUN",
+  "scientificApproval": "NOT_GRANTED",
+  "currentScanPublication": "NOT_RUN; parent LAST step",
+  "gatesScope": "All PowerShell streams captured in strict UTF-8 without BOM; earlier captures and original historical packets are immutable."
+}

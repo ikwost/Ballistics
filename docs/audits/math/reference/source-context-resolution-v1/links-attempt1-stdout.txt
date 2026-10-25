@@ -1,0 +1,1 @@
+PASS: 43 resolver assertions; hermetic scratch only.

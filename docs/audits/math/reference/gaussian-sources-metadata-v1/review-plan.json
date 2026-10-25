@@ -1,0 +1,20 @@
+{
+  "origin": "/root/archive_review",
+  "mode": "Independent read-only HIGH review and separate metadata plan",
+  "transport": "Parent records returned agent review; original mailbox byte identity unavailable",
+  "archive_decision": "PASS within bounded archival scope; no blocking findings",
+  "archive_review_manifest_sha256": "42CA196FA7C2345FA17483DC75E9EAA0F2B50C0A6ACD1D4BE6D7007ECC149289",
+  "fresh_execution": "test_wind_raw_diff_archival.ps1 PASS (0), 70 checks; temporary fixtures only",
+  "integrity": "48 internal records, six authored sources and ZIP, both raw payloads/pointers, 909 unchanged baseline records plus eight expected changes, source-context and prior-navigation aliases, Gaussian original55 verified",
+  "approved_plan": [
+    "Separate exactly-one GaussianMetadataViews registration and exact two-row all-or-nothing manifest",
+    "Pin unchanged original 13024-byte Gaussian source container, sidecar, schema and 55-record inventory",
+    "Pinned ZIP with exactly two safe regular exact-name original payloads bound to source records",
+    "Insert fixed literal per-document sources before unique status marker inside existing first frontmatter; preserve all other bytes",
+    "Strict fields/types, duplicate-key rejection, exact-case safe paths/no reparses, complete reconstruction and 53 unchanged original records",
+    "Keep all previous archival families and ordinary live hygiene/link/metadata/index gates active",
+    "Focused negative tests, full helper/docs/OKF/index captures, preservation, final source archive and internal manifest frozen last"
+  ],
+  "authorization": "Existing continuation and latest next-metadata-handoff authorize this separate repair; no additional user confirmation required",
+  "native_math_device_ui": "NOT_RUN"
+}

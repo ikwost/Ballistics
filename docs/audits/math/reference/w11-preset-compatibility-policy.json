@@ -1,0 +1,14 @@
+{
+  "status": "HIGHpresetcompatibilitypending; proposalNOTapplied; firstGREENfailurepreserved",
+  "analytical_reference": {
+    "stored_preset_float_cm": 76.19999694824219,
+    "old_float_numerator": 762.0,
+    "old_float_final_m": 508.0,
+    "promoted_double_range_m": 507.99997965494794,
+    "promoted_final_float_m": 507.9999694824219
+  },
+  "reason": "NativeFIRST existing-preset integration frozenexact508 callback alreadyPASS before sourcefix; firstGREEN Double-promotion changes storedpresetbits507.99997 andfails thisunchangedoracle. No output/assertion/tolerance tuning. Preserveordinary presetFloat result only AFTER successful sharedDouble/finalFloat validation, unsafe Floatpreset intermediate retains promotedDouble fallback. Custom ALWAYS Double, malformedcustom nofallback, noIntcap, no guardrelaxation.",
+  "source": "One unique finalkernelreturn span only. SameFloat factor/order asoldpresetkernel. Existing original3sourceapprovedproposals preserved. Inverse to current7357E502... source byteexact; layout/action/format/Slider/units unchanged.",
+  "fixtures": "Original26helper cases immutable; extra preset3e38Floatheight/10MIL control new FIRSTcoverage verifies unsafelegacyFloat numeratorstillusesvalidatedDoublefinite3e38, tolerance3e32. Already-promotedcurrentkernel shouldPASS thisnewcase; not anotheroldRED. NativeDisplay22 unchangedF154snapshot, exact508 actionoracle retained. Allgenuineheader/Slidercases included; Customidleexcluded only.",
+  "gates": "NewHIGH BEFOREsourcecompatapply. Re-run27helperGREEN, unchangedDisplay21of22GREEN and wholeSniperVMcompat afterfinalsource ifpriorVMoldcompiledqualified. FreshCREATE_NEW invocationprefixes/no nativeCustomretry."
+}

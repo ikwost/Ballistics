@@ -1,0 +1,8 @@
+Command: & ./scripts/agent/run_test.ps1 -Class BallisticAmmunitionTemperaturePresentationTest -Module :app -q
+Native exit: 1
+4 tests completed, 2 failed
+Execution failed for task ':app:testDebugUnitTest'.
+There were failing tests.
+BUILD FAILED in 10s
+FAIL: BallisticAmmunitionTemperaturePresentationTest (unit)
+Runner failure excerpt transcribed from actual tool output; complete test details retained in XML snapshot.

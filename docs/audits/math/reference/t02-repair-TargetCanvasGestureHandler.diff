@@ -1,0 +1,40 @@
+--- baseline
++++ bounded repair
+@@ -5,6 +5,7 @@
+ import androidx.compose.foundation.gestures.calculatePan
+ import androidx.compose.foundation.gestures.calculateZoom
+ import androidx.compose.ui.geometry.Offset
++import androidx.compose.ui.geometry.Size
+ import androidx.compose.ui.input.pointer.PointerInputScope
+ import com.eli.ballisticspec.core.model.AnalysisMode
+ import com.eli.ballisticspec.core.model.BulletImpact
+@@ -155,13 +156,8 @@
+                 currentZoom = newZoom
+                 onZoomChange(newZoom)
+                 if (newZoom > 1.0f) {
+-                    val maxPanX = (canvasWidth * (newZoom - 1f)) / 2f
+-                    val maxPanY = (canvasHeight * (newZoom - 1f)) / 2f
+                     val newPan = currentPan + panChange
+-                    val clampedPan = Offset(
+-                        newPan.x.coerceIn(-maxPanX, maxPanX),
+-                        newPan.y.coerceIn(-maxPanY, maxPanY)
+-                    )
++                    val clampedPan = clampTargetCanvasPan(newPan, Size(canvasWidth, canvasHeight), newZoom)
+                     currentPan = clampedPan
+                     onPanChange(clampedPan)
+                 } else {
+@@ -198,13 +194,8 @@
+                     if (currentZoom > 1.0f || totalDragDistance > 8f) {
+                         val panChange = dragDelta * panSpeedMultiplier
+                         if (currentZoom > 1.0f) {
+-                            val maxPanX = (canvasWidth * (currentZoom - 1f)) / 2f
+-                            val maxPanY = (canvasHeight * (currentZoom - 1f)) / 2f
+                             val newPan = currentPan + panChange
+-                            val clampedPan = Offset(
+-                                newPan.x.coerceIn(-maxPanX, maxPanX),
+-                                newPan.y.coerceIn(-maxPanY, maxPanY)
+-                            )
++                            val clampedPan = clampTargetCanvasPan(newPan, Size(canvasWidth, canvasHeight), currentZoom)
+                             currentPan = clampedPan
+                             onPanChange(clampedPan)
+                         }

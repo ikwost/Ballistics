@@ -1,0 +1,20 @@
+--- docs\audits\math\reference\w03-doc-before-inventory.md.snapshot
++++ docs/audits/math/inventory.md
+@@ -230,3 +230,17 @@
+ Initial O01/B10 rows remain historical. BallisticTrajectoryCoordinator.trajectoryOutcomeFlow now uses mapLatest, per-attempt ordinary failure mapping, CancellationException propagation and post-return/before-failure ensureActive. Existing CalculateBallisticTrajectoryUseCase Default dispatch remains. Noncooperative work still holds cancel-and-join until release; publication protection is at emitted effective-parameter boundaries, not an immediate CPU preemption contract.
+ 
+ Public removeCustomDistance(Float) routes to internal unit-aware removal with boxed Float.equals. ViewModel commands derive CURRENT Success.result.params/Error.params units, while Loading commands do nothing. Exact custom classification in BallisticTrajectoryMath matches the distinct station identity; zero tolerance and physical sampling are unchanged. The [checkpoint](report.md#o01-latest-attempt-and-exact-distance-identity-checkpoint-2026-10-07---bounded-pass) attaches34/34,7/7 and downstream gates plus separate RED qualifications. Arbitrary old callback origins with matching units remain open. [B11 energy representability](report.md#b11-energy-representability-remaining-boundary-2026-10-07---open) awaits separate regression/guard review. Inventory stays100 with original99 preserved; final source reconciliation remains NOT_RUN.
++
++## W03 current shared contour routing and W21 registration, 2026-10-08
++
++Current inventory is 101: the original 99 initial rows and pinned scan remain historical, O05 is case 100, and W21 below is case 101. Earlier dated statements of count 100 describe their checkpoints. Final current-source reconciliation is NOT_RUN.
++
++Existing W03 now attaches `core/model/src/main/java/com/eli/ballisticspec/core/model/TargetContour.kt`: finite positive cm dimensions and finite abs(aspect)<90 degrees prepare Double projected half-dimensions once. Static normalized software-template vertices and type-authoritative containment drive TargetDimensions.isHit, MonteCarloWezSimulator's prepared loop predicate, scatter paint/packed classification and the ReticleCanvas silhouette branch. Legacy isCircular remains serialized. This helper is an implementation attachment, not another inventory case. The [W03 checkpoint](report.md#w03-shared-target-contour-checkpoint-2026-10-08---bounded-pass) pins actual model17/17, domain6/6 and desktop native11/11, high bounded source PASS and mixed observational probes. Private malformed scatter dimensions remain unsupported/NOT_RUN; artistic floors and downstream .05m statistical dimensions remain separate policies.
++
++W14 create/hold/lead/marks remain active. Actual Canvas target sizing now uses Double arithmetic; unchanged ReticleCanvasGeometry.targetSizePx has no production callers. ReticleCanvasGeometryTest.targetApparentSizeUsesPhysicalScaleBeforeArtisticFloor calls that dormant helper twice (100cm/500m ->20px FFP and10px SFP5/10, tolerance .001px). Those assertions are compatibility evidence, while the other eight tests cover shared live geometry methods; current class9/9 is separate from unexecuted W21 extreme-input evidence.
++
++| ID | Calculation/path | Integration boundary and units | Audit attachment | Status |
++| :--- | :--- | :--- | :--- | :--- |
++| W21 | Dormant ReticleCanvasGeometry.targetSizePx, retained Float multiply/divide | size cm/range m/physical px per angular unit -> px; no live Canvas caller | [Dated initial high audit](report.md#w21-dormant-target-size-helper-initial-high-audit-2026-10-08---source-fail-not_run); unchanged helper SHA72A11F57E9F6CDB9284B5CF0DEB23C78018EE69151F0FA4DED0957EFA5E78C0A | Initial high audit COMPLETE; huge finite multiply SOURCE FAIL; direct regression/performance NOT_RUN; guard policy/repair OPEN |
++
++W21 predeclares Float.MAX_VALUE cm at1000m with physicalPixels1/isMoa=false: expected finite approximately3.4028235e36px, relative tolerance2e-6. Ordinary10cm/100m=1px and50cm/100m=5px are exact; MOA10cm/100m=3.43775px within1e-5. Source cost is O(1); no measured performance or live bug is claimed.

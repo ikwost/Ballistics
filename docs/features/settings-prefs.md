@@ -30,8 +30,28 @@ Added granular bullet-weight, temperature, pressure, altitude, wind-speed, energ
 and bullet-dimension actions update settings directly. Preset changes propagate
 these values through `UpdateUnitPreferencesUseCase`; they are not profile or
 calibration fields. One granular change should preserve other preferences.
-The grains/grams preference and controls exist; stored bullet weight remains grains. Downstream grams rendering/conversion is not wired by this setting and
-requires application work. DataStore-only authority for the original four
+The [Favorites weight editor](../favorites-bullet-weight-units.md) now consumes the
+grains/grams preference reactively while preserving canonical grain storage and
+unchanged-save text. Other weight displays and the remaining added dimensions
+still require separately scoped consumer integration. DataStore-only authority for the original four
 dimensions and SI-only persistence remain proposed. APP-02 through APP-04 in the
 [requirements register](../architecture/implementation-status.md) track
 consistency, storage migration, and compatibility/round-trip evidence for added units.
+
+
+## Final nondevice integration checkpoint, 2026-10-19
+
+The [qualified partial-save checkpoint](../audits/math/reference/partial-save-green-v1/report.md)
+records accepted sequential partial completion with reported failure and safe
+retry through existing stores. Relevant Settings, Target, Shot Timer and
+Favorites callers handle results, including nested Save/Delete paths. Global
+velocity conversion preflights representability before writes and preserves
+stored velocity tags and existing valid Float formatting. This does not make
+cross-store updates atomic or restore completed earlier writes.
+
+Focused evidence is45 unique passing cases across source versions,52 successful
+executions; protection is248 cases with246 PASS and2 raw FAIL, full_green=false.
+Stable retry identity, owned-success consumption and observed active-identity
+snapshots have bounded desktop coverage. The withdrawn before-Init oracle is
+separate from the OPEN already-started image-delete API limitation. Same-ID
+reselection, wider races, durable recovery and physical deletion are not proven.

@@ -1,0 +1,17 @@
+{
+  "native_exit_code": 1,
+  "tests": 6,
+  "failures": 5,
+  "skipped": 0,
+  "genuine_red": true,
+  "test_sha256": "80D1F0A2E327E0275F6D7A646C110721C116727B48ABCD76B23F76DC622ABFAD",
+  "original_source_sha256": "E395EB7689AAD87500CCAB0AB9658B27EE4A019668A488CD2BC61391776B651A",
+  "baseline_files_preserved": 786,
+  "historical_leaves_preserved": 4965,
+  "compiler_execution_records": 22,
+  "di_validation": "NOT_RUN",
+  "source_application": "NOT_RUN: fresh HIGH unavailable",
+  "green": "NOT_RUN",
+  "writer_lease": "RELEASED after evidence preservation",
+  "system_out": "W20_ANNULUS knob=0 density=1.0 center=133.0,138.0 neutral=298 blue=336\nW20_ANNULUS knob=1 density=1.0 center=348.0,138.0 neutral=560 blue=94\n"
+}

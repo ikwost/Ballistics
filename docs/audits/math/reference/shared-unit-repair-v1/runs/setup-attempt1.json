@@ -1,0 +1,8 @@
+{
+    "class":  "com.eli.ballisticspec.ui.fields.BallisticSetupUnitBoundaryTest",
+    "label":  "setup-attempt1",
+    "plan":  false,
+    "startUtc":  "2026-10-14T05:10:28.2587178Z",
+    "endUtc":  "2026-10-14T05:10:28.3003262Z",
+    "nativeExit":  5
+}

@@ -1,0 +1,150 @@
+diff --git a/docs/audits/math/reference/matrix-v2-tooling-v1/math_case_matrix.py.baseline.snapshot b/scripts/agent/math_case_matrix.py
+index d6c8f96..0c42b78 100644
+--- a/docs/audits/math/reference/matrix-v2-tooling-v1/math_case_matrix.py.baseline.snapshot
++++ b/scripts/agent/math_case_matrix.py
+@@ -11,6 +11,89 @@ JSON_PATH='docs/audits/math/final-case-matrix.json'
+ MD_PATH='docs/audits/math/final-case-matrix.md'
+ STATUSES={'PASS','QUALIFIED','HISTORICAL','UNVERIFIED','OPEN','STOPPED3','WITHDRAWN','NOT_RUN','TODO_AFTER_SOFTWARE','FAIL_SOURCE_CONFIRMED','AUDITED_OPEN','REVIEW','REPAIRED_BOUNDED','MAPPED','EXCLUDED'}
+ AXES=('routing','reachability','correctness','science','performance')
++V2_LEAF='docs/audits/math/reference/matrix-v2-tooling-v1/'
++D='core/domain/src/main/java/com/eli/ballisticspec/domain/util/'
++M='core/model/src/main/java/com/eli/ballisticspec/core/model/'
++# Reviewed historical tracked dependencies; deliberately not a transitive graph.
++PERFORMANCE_TABLE=[
++    {'group':'trajectory_table','dependencies':[D+'BallisticTrajectoryMath.kt',D+'VectorBallisticsEngine.kt',M+'UnitConverterUtil.kt'],'ids':['B09','B10','B11','B23','B24','B25','B26','O01']},
++    {'group':'sniper_solving','dependencies':[D+'SniperBallisticsSolver.kt',D+'VectorBallisticsEngine.kt',M+'UnitConverterUtil.kt'],'ids':['B14','B15','B16','B18','B19','O02']},
++    {'group':'WEZ','dependencies':[D+'MonteCarloWezSimulator.kt',D+'WezSampleMoments.kt',D+'WezVarianceSummary.kt',D+'WezWilsonInterval.kt',M+'WezModels.kt'],'ids':['O03','W03','W04','W05','W06','W07','W08']},
++    {'group':'group_size_scaling','dependencies':[D+'BallisticMath.kt',M+'UnitConverterUtil.kt'],'ids':['T08','T09','T10']},
++    {'group':'audio_chunks','dependencies':['feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt'],'ids':['A01','A02','A03','A04','A05']},
++    {'group':'bitmap_warping','dependencies':['core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt'],'ids':['O04','T13','T14']},
++]
++W20_BASE='docs/audits/math/reference/'
++W20_PREPARATIONS=[W20_BASE+p for p in ('w20-prepare.py','w20-prepare-recovery.py','w20-prepare-recovery-v3.py')]
++W20_REPORT=W20_BASE+'final-case-matrix-v1/report.original.snapshot'
++
++def strict(obj,fields,label):
++    if type(obj) is not dict or set(obj)!=set(fields.split()):raise ValueError('Unexpected/missing '+label+' fields')
++
++def v2_claim(obj,refs):
++    if not isinstance(obj['reason'],str) or not obj['reason'].strip() or not obj['evidence_refs']:raise ValueError('V2 claim requires reason and evidence')
++    refs(obj['evidence_refs'])
++
++def validate_v2(policy,cases,sources,inputs,root,scan,refs,evidence):
++    w=policy['w20_disposition']
++    strict(w,'historical_preparation bounded_withdrawal current source_review additional_protection','W20 disposition')
++    h=w['historical_preparation'];strict(h,'status attempts scripts report reason evidence_refs','W20 preparation')
++    if h['status']!='STOPPED3' or type(h['attempts']) is not int or h['attempts']!=3 or h['scripts']!=W20_PREPARATIONS or h['report']!=W20_REPORT:raise ValueError('Lost W20 preparation history')
++    for path in [*h['scripts'],h['report']]:
++        if path not in inputs:raise ValueError('Unpinned W20 preparation history')
++    b=w['bounded_withdrawal'];strict(b,'status packet xml native_exit tested_source frozen_test tests reason evidence_refs','W20 withdrawal')
++    expected=[W20_BASE+p for p in ('w20-source-review-packet-v2.json','w20-native-green-v1.xml','w20-native-green-v2-exit.json')]
++    if [b['packet'],b['xml'],b['native_exit']]!=expected or b['status']!='QUALIFIED' or type(b['tests']) is not int or b['tests']!=6:raise ValueError('W20 withdrawal is six bounded native tests')
++    packet=json.loads(inputs[b['packet']]);native=json.loads(inputs[b['native_exit']]);xml=inputs[b['xml']];suite=ET.fromstring(xml)
++    for key in ('tests','failures','errors','skipped'):
++        value=6 if key=='tests' else 0
++        if suite.get(key)!=str(value) or type(native[key]) is not int or native[key]!=value or packet['green'][key]!=value:raise ValueError('W20 GREEN XML/native counts differ')
++    if len(suite.findall('testcase'))!=6 or suite.findall('.//failure') or suite.findall('.//error') or suite.findall('.//skipped'):raise ValueError('W20 GREEN test records differ')
++    if type(native['native_exit_code']) is not int or native['native_exit_code']!=0 or packet['green']['native_exit_code']!=0 or native['xml_sha256'].lower()!=digest(xml) or packet['green']['xml_sha256'].lower()!=digest(xml):raise ValueError('W20 GREEN native exit/XML binding differs')
++    for field,key in [('tested_source','source_sha256'),('frozen_test','frozen_test_sha256')]:
++        pin=b[field];strict(pin,'path bytes sha256','W20 historical source pin');pinned(root,pin,scan)
++        if pin['path'] not in inputs or digest(inputs[pin['path']])!=pin['sha256'].lower() or any(obj[key].lower()!=pin['sha256'].lower() for obj in (packet,packet['green'],native)):raise ValueError('W20 historical tested source differs')
++    c=w['current'];strict(c,'status reason evidence_refs','W20 current')
++    if c['status']!='QUALIFIED_OPEN' or 'W20' not in cases or cases['W20']['disposition']!=c['status']:raise ValueError('W20 current disposition differs')
++    review=w['source_review'];strict(review,'artifact_count meaning reason evidence_refs','W20 source review')
++    if type(review['artifact_count']) is not int or review['artifact_count']!=38 or review['meaning']!='source_artifacts':raise ValueError('38 source artifacts are not 38 tests')
++    extra=w['additional_protection'];strict(extra,'status reason evidence_refs','W20 additional protection')
++    if extra['status']!='UNVERIFIED':raise ValueError('W20 additional protection lacks independent receipt')
++    for obj in (h,b,c,review,extra):v2_claim(obj,refs)
++    # Each claim must cite the pinned authority it actually describes.
++    for obj,paths in [(h,[*h['scripts'],h['report']]),(b,expected)]:
++        if not set(paths)<={evidence[k]['path'] for k in obj['evidence_refs']}:raise ValueError('W20 claim omits its authority references')
++    p=policy['performance_applicability'];strict(p,'reviewed_table source_continuity groups','performance applicability')
++    pin=p['reviewed_table'];strict(pin,'path bytes sha256','reviewed performance table pin')
++    if pin['path']!=V2_LEAF+'reviewed-performance-table.json' or pin['path'] not in inputs:raise ValueError('Missing reviewed performance table authority')
++    table=json.loads(pinned(root,pin,scan))
++    if table!={'provenance':['final_plan_high_fresh','prior_consolidation_high_preflight'],'scope':'historically tracked 12 dependencies; not full transitive certification or native performance','groups':PERFORMANCE_TABLE}:raise ValueError('Reviewed performance table drift')
++    historical=json.loads(inputs[policy['performance_record']])['part1']['current_source_sha256']
++    expected_paths={path for g in PERFORMANCE_TABLE for path in g['dependencies']}
++    rows=p['source_continuity']
++    if type(rows) is not list or len(rows)!=12 or {r['path'] for r in rows}!=expected_paths or set(historical)!=expected_paths:raise ValueError('Performance continuity must cover exact 12 historical paths')
++    continuity={}
++    for row in rows:
++        strict(row,'path historical_sha256 current_sha256 status reason evidence_refs','performance continuity')
++        path=row['path']
++        if row['historical_sha256']!=historical[path].lower() or path not in sources or row['current_sha256']!=sources[path]['sha256'].lower():raise ValueError('Performance continuity hash differs from authority')
++        status='EXACT' if row['historical_sha256']==row['current_sha256'] else 'CHANGED'
++        if row['status']!=status:raise ValueError('False performance source continuity')
++        v2_claim(row,refs);continuity[path]=status
++    groups=p['groups']
++    if type(groups) is not list or len(groups)!=6 or {g['group'] for g in groups}!={g['group'] for g in PERFORMANCE_TABLE}:raise ValueError('Performance applicability group set differs')
++    for group in groups:
++        strict(group,'group dependencies ids current_status reason evidence_refs','performance group')
++        reviewed=next(g for g in PERFORMANCE_TABLE if g['group']==group['group'])
++        if any(group[k]!=reviewed[k] for k in ('dependencies','ids')):raise ValueError('Reviewed performance dependencies/IDs drift')
++        changed=any(continuity[path]=='CHANGED' for path in group['dependencies'])
++        if group['current_status']!=('NOT_RUN' if changed else 'QUALIFIED'):raise ValueError('Performance applicability exceeds continuity')
++        v2_claim(group,refs)
++        for id in group['ids']:
++            if id not in cases:raise ValueError('Reviewed performance case missing')
++            axis=cases[id]['performance']
++            if changed and (axis['status']!='HISTORICAL' or axis.get('current_status')!='NOT_RUN'):raise ValueError('Changed performance case requires HISTORICAL/current NOT_RUN')
++            if not changed and (axis['status'] in ('PASS','MAPPED','REPAIRED_BOUNDED') or axis.get('current_status','QUALIFIED') not in ('QUALIFIED','NOT_RUN','UNVERIFIED')):raise ValueError('Historical performance never confers current PASS')
+ 
+ def scanner(root):
+     spec=importlib.util.spec_from_file_location('matrix_source_scan',root/'docs/audits/math/build_source_scan.py')
+@@ -26,7 +109,7 @@ def pinned(root,record,scan):
+ 
+ def validate(data,root=ROOT,discovered=None):
+     root=Path(root);scan=scanner(ROOT)
+-    if type(data.get('schema_version')) is not int or data['schema_version']!=1: raise ValueError('Unsupported matrix schema')
++    if type(data.get('schema_version')) is not int or data['schema_version'] not in (1,2): raise ValueError('Unsupported matrix schema')
+     required={'schema_version','recorded_at','recorder','inputs','sources','routes','evidence','cases','findings','hardware_todos','historical_packet_resolution','validation'}
+     if set(data)!=required: raise ValueError('Unexpected/missing matrix fields')
+     inputs={}
+@@ -107,7 +190,8 @@ def validate(data,root=ROOT,discovered=None):
+             if set(obj['ids'])!={id for id,c in cases.items() if key in c[field]}:raise ValueError('Finding/hardware inverse incomplete')
+     limits=policy['retained_limits']
+     for id in ('A04','W11','W20'):
+-        if id in cases and (limits.get(id,{}).get('status')!='STOPPED3' or cases[id]['disposition']!='STOPPED3'):raise ValueError('Dropped STOPPED3 boundary')
++        disposition='QUALIFIED_OPEN' if data['schema_version']==2 and id=='W20' else 'STOPPED3'
++        if id in cases and (limits.get(id,{}).get('status')!='STOPPED3' or cases[id]['disposition']!=disposition):raise ValueError('Dropped STOPPED3 boundary')
+     for name in ('A06_OVERFLOW_WITHDRAWN','BRYAN_LITZ_2_OF_5_FAILURES','APP02','APP16'):
+         if not limits.get(name):raise ValueError('Dropped protected limitation')
+     resource=policy['resource_review']
+@@ -116,7 +200,10 @@ def validate(data,root=ROOT,discovered=None):
+     if {g['group'] for g in groups}!={'trajectory_table','sniper_solving','WEZ','group_size_scaling','audio_chunks','bitmap_warping'} or not policy.get('performance_part2_correction'):raise ValueError('Lost performance group/correction')
+     performance=json.loads(inputs[policy['performance_record']])
+     if groups!=performance['sixGroups'] or policy['performance_part2_correction']!=performance['authoritativeCorrection']:raise ValueError('Performance qualifications differ from literal receipt')
+-    if 'part1' in performance:
++    if data['schema_version']==2:
++        if not {'w20_disposition','performance_applicability'}<=set(policy):raise ValueError('Missing v2 applicability/disposition')
++        validate_v2(policy,cases,sources,inputs,root,scan,refs,evidence)
++    elif 'part1' in performance:
+         for path,value in performance['part1']['current_source_sha256'].items():
+             if path not in sources or sources[path]['sha256']!=value.lower():raise ValueError('Performance current-source continuity changed')
+     if not data['historical_packet_resolution'].get('qualification'):raise ValueError('Packet history must remain separate')
+@@ -138,6 +225,24 @@ def render(data):
+         for review in c['independent_reviews']:
+             lines+=['Attributed bounded review: '+review['scope'],'']
+     lines+=['## Preserved limits','','A04, W11 and W20 remain STOPPED3. The A06 overflow claim is withdrawn. Bryan Litz historical failures, APP02/APP16 policies, resource AUDITED_OPEN/generator REVIEW and all six qualified performance groups remain explicit in the authoritative JSON. Initial99 Astra reviews and11 later initial reviews are attributed history, not renewed correctness approval.','','Historical166/57 packet counts are not asserted current. Existing packet-resolution contracts are separate from application defects. Current source-scan publication is parent-owned after all final writes and HIGH review.','']
++    if data['schema_version']==2:
++        lines=[line.replace('A04, W11 and W20 remain STOPPED3.','A04 and W11 remain STOPPED3. W20 retains three historical STOPPED3 preparation failures; its current disposition is QUALIFIED_OPEN after the bounded six-test withdrawal.').replace('all six qualified performance groups','all six historical performance groups') for line in lines]
++        w=data['validation']['w20_disposition']
++        lines+=['## W20 historical and current boundaries','',
++            'Historical preparation: STOPPED3; three inverse-restoration preparation failures, distinct from native execution. '+w['historical_preparation']['reason'],'',
++            'Bounded withdrawal: six GREEN XML tests, native exit 0; historical tested source is pinned independently of current routing. '+w['bounded_withdrawal']['reason'],'',
++            'Current disposition: QUALIFIED_OPEN. '+w['current']['reason'],'',
++            'Historical source review: 38 source artifacts; this is not a 38-test receipt. '+w['source_review']['reason'],'',
++            'Additional protection: UNVERIFIED. '+w['additional_protection']['reason'],'',
++            '## Performance applicability at current sources','',
++            'Historical distributions, six-group qualifications and authoritative correction remain literal recorded evidence. This table covers only the reviewed historically tracked dependencies; it is not a full transitive certification or a native performance rerun.','',
++            '| Group | Current applicability | Reason |','| --- | --- | --- |']
++        for g in data['validation']['performance_applicability']['groups']:
++            lines.append('| '+g['group']+' | '+g['current_status']+' | '+g['reason'].replace('|','\\|').replace('\n',' ')+' |')
++        lines+=['','Affected cases retain HISTORICAL performance with explicit current NOT_RUN; unchanged groups retain at most QUALIFIED applicability and their original caveats.','']
++        for c in sorted(data['cases'],key=lambda c:c['id']):
++            if c['performance'].get('current_status')=='NOT_RUN':lines+=['- '+c['id']+': performance '+c['performance']['status']+'; current NOT_RUN.']
++        lines+=['']
+     return '\n'.join(lines)
+ 
+ def main(argv=None):

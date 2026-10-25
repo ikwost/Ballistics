@@ -1,0 +1,454 @@
+{
+  "added_anchors": 21,
+  "anchors": 196,
+  "archived_review_pair": {
+    "EXCLUDED": 135,
+    "MAPPED": 191,
+    "REVIEW": 117,
+    "check_native_exit_code": 0,
+    "generation_native_exit_code": 0,
+    "inventory_ids": 109,
+    "qualification": "Exact archived pair current at native check; new packet/status leaves expire live freshness. Final live publication/check follows all filenames and final packet bytes without self-hash cycle.",
+    "sources": 443
+  },
+  "artifacts": {
+    "baseline.json": {
+      "bytes": 1130895,
+      "sha256": "22a7bc8de0d19b15ea89e38e7336d21d346c728b4b385af4e73fb0c01c2c7346"
+    },
+    "before-00-source-scan-routing.json.snapshot": {
+      "bytes": 609306,
+      "sha256": "a2236acefbc0330c269ca0cd6ba5a4348aa5a1da32308a556c8bde672d99aabf"
+    },
+    "before-01-inventory.md.snapshot": {
+      "bytes": 127981,
+      "sha256": "fdbd032f6895fdceccb57b3d72caa0ee52b618e770c03123134e00ea3134a445"
+    },
+    "before-02-report.md.snapshot": {
+      "bytes": 319679,
+      "sha256": "9d5a36750d1e32fc6106cb4e7d40587c102f739b93e52302ca34f82c0a90aaab"
+    },
+    "before-03-evidence.md.snapshot": {
+      "bytes": 177786,
+      "sha256": "dbd567780d0db9b91134204ee3d3141296d128199904a068ac07ba7a97b414ee"
+    },
+    "before-04-sniper-mode.md.snapshot": {
+      "bytes": 40074,
+      "sha256": "c35e44a05ff762f069244f37da7ccbb5d0cbcd00a7d75e11896519932fee637e"
+    },
+    "before-05-audit-remediation.md.snapshot": {
+      "bytes": 77999,
+      "sha256": "c6e06cf27610f3f38b13226fc3605090e73d423391faf7fffb212035f4903594"
+    },
+    "before-06-source-scan-current.md.snapshot": {
+      "bytes": 204758,
+      "sha256": "2c794076a5d46185bebd4c48e3a94d65d67d84d7e72c5facc3a67aa9aba2724b"
+    },
+    "before-07-source-scan-current.manifest.json.snapshot": {
+      "bytes": 2164214,
+      "sha256": "3ee1a027a888938f1960373393ca18cd7da31f316d6ff5ac922a3482e168ebd9"
+    },
+    "capture-baseline.py": {
+      "bytes": 1969,
+      "sha256": "3cddd25035e180ff6353264988e7a89754f9c624481efa77d78e90b8933b7a05"
+    },
+    "diff.diff": {
+      "bytes": 5391028,
+      "sha256": "aac8e89f58ba38012a74e96f3205a09b3582b2e5584bd2209537b0d5415690ee"
+    },
+    "execution-attempts.json": {
+      "bytes": 1734,
+      "sha256": "73b025d72673503d6b1f960b4e11b7261e9d92cd1779faba3be9dbf8d815e2c4"
+    },
+    "existing-case-authority.json": {
+      "bytes": 13879,
+      "sha256": "af15b0a9f6f3e13ed5accb8d39e5473bf0313757a9e1782a58e511b5fbc3d98d"
+    },
+    "expand-proof.py": {
+      "bytes": 8913,
+      "sha256": "b73b94adf853a2f5451ba8b26dae5c42c58b8067a1c13ce29498e351a607522f"
+    },
+    "freeze-packet.py": {
+      "bytes": 7096,
+      "sha256": "45dfef3b09df4da477ef995b318b21f86fa17fe4d9ebe5618ba15f521a26ee4c"
+    },
+    "gate-outcomes.json": {
+      "bytes": 611,
+      "sha256": "60267b72cbd7dafcc1386cc03a1868333367deeaab875bda7eb378bccc3362b5"
+    },
+    "head.snapshot": {
+      "bytes": 41,
+      "sha256": "90fd4a74df20806abcf1eb2670f48831910e181a37a015555716f71454411aa3"
+    },
+    "index.snapshot": {
+      "bytes": 112704,
+      "sha256": "250a6a2a60d5b9754ad9fbcc6c3e1e8966124ed9cc01a6e4cf2f3acbc4f63ee4"
+    },
+    "input-00-AGENTS.md.snapshot": {
+      "bytes": 10175,
+      "sha256": "69a66f0e167574e68d0cf48de119d7d0b94919447bb1ca1e6377b411de3452c4"
+    },
+    "input-01-agent-workflows.md.snapshot": {
+      "bytes": 15023,
+      "sha256": "9da67bb77f548899c99de230d015e4ca1883e00c7779168db0516f5ebbe77340"
+    },
+    "input-02-implementation-status.md.snapshot": {
+      "bytes": 99392,
+      "sha256": "15b842574aa6ef0486d1f649716d844bd8e122733111ad3e92459f7454eb35a8"
+    },
+    "input-03-build_source_scan.py.snapshot": {
+      "bytes": 22910,
+      "sha256": "bdace1a10773356fcf0397f92b3ef3424958af3ea536b9faef916f45b83f2d6e"
+    },
+    "input-04-evidence.md.snapshot": {
+      "bytes": 177786,
+      "sha256": "dbd567780d0db9b91134204ee3d3141296d128199904a068ac07ba7a97b414ee"
+    },
+    "input-05-index.md.snapshot": {
+      "bytes": 987,
+      "sha256": "52f1c1999fa34e7fe642f4bd983c15b4a6da6fd5eade227c8b0892d369a318ab"
+    },
+    "input-06-inventory.md.snapshot": {
+      "bytes": 127981,
+      "sha256": "fdbd032f6895fdceccb57b3d72caa0ee52b618e770c03123134e00ea3134a445"
+    },
+    "input-07-parent-transcribed-whole-file-attestation.json.snapshot": {
+      "bytes": 34594,
+      "sha256": "f78d19c8f2313de0b1d812120ea659cb23bd2da316625875c0845a95277d3efd"
+    },
+    "input-08-build_source_scan-3550f351.py.snapshot.snapshot": {
+      "bytes": 9898,
+      "sha256": "1f0917b5aa978fbddceb11750664fa0aff3e4275c691cc0f3c2e63f359e523bb"
+    },
+    "input-09-parent-transcribed-whole-file-attestation.json.snapshot": {
+      "bytes": 60252,
+      "sha256": "49a34f9bf74921b3a116d493faefffc21974982abe2f94483fd44d2e5d650162"
+    },
+    "input-10-parent-transcribed-whole-file-attestation.json.snapshot": {
+      "bytes": 68299,
+      "sha256": "2086c84eeada1bbe10d0bed61642418f12f4ab3aa4dff1c311d21aee8a3d4afb"
+    },
+    "input-11-parent-transcribed-fresh-high-attestation.json.snapshot": {
+      "bytes": 1645,
+      "sha256": "79491ba17ccf5c21f9e8038ca0f7531eabce57b0f7efecdf364836a7e85d8f11"
+    },
+    "input-12-parent-transcribed-whole-file-attestation.json.snapshot": {
+      "bytes": 112265,
+      "sha256": "d3e96bc76a928733089aedcf5c0932bfac39e5faf3eec06e89696063359955da"
+    },
+    "input-13-report.md.snapshot": {
+      "bytes": 319679,
+      "sha256": "9d5a36750d1e32fc6106cb4e7d40587c102f739b93e52302ca34f82c0a90aaab"
+    },
+    "input-14-source-scan-routing.json.snapshot": {
+      "bytes": 609306,
+      "sha256": "a2236acefbc0330c269ca0cd6ba5a4348aa5a1da32308a556c8bde672d99aabf"
+    },
+    "input-15-source-scan.md.snapshot": {
+      "bytes": 60947,
+      "sha256": "f5adf3d8a52d45d5bb69087df32af07885cb72ccac7b05da922215677ed2d196"
+    },
+    "input-16-test_math_source_scan.py.snapshot": {
+      "bytes": 27371,
+      "sha256": "e4a57a850215929ed994288f853314de8a7ab961f1174121fd69bdd524a60640"
+    },
+    "open-source-leads.json": {
+      "bytes": 10505,
+      "sha256": "0c047a6549875404ef5b623b006e09ab0d4f886a405dcc3b338630991e4b8849"
+    },
+    "parent-transcribed-whole-file-attestation.json": {
+      "bytes": 72744,
+      "sha256": "812def61e1a8f6ebc9ef5aa757efb7e4ae9bafc977ad8ecccd8274d81e8c6fd5"
+    },
+    "preappend-input-pins.json": {
+      "bytes": 5362,
+      "sha256": "7e0b342c90d3ed8e031b041dfac7b107faa54c600de2c2c3cea76f6d4407953e"
+    },
+    "preservation.json": {
+      "bytes": 2063,
+      "sha256": "efab48eb53ca85e5847f91e87387e7b7849d575b804f75d3ed59e4b57be7ae84"
+    },
+    "register.py": {
+      "bytes": 18514,
+      "sha256": "4934cfc9a735619c90c22d3c7bcc4009f4eff253f7476e5e8dd546ba1bcc43d6"
+    },
+    "registration-mechanical-validation.json": {
+      "bytes": 12326,
+      "sha256": "4dbb430b0cf488255fc8ce420ef9327321764785dd4c9061468a0e167a8cb1d5"
+    },
+    "review-scan-outcome.json": {
+      "bytes": 489,
+      "sha256": "a9ba13599636821b7e3b2227885e463542d78cef199546405c75291951870139"
+    },
+    "review-scan.manifest.json.snapshot": {
+      "bytes": 2367076,
+      "sha256": "00c42e37efe349e2ba635f7c344e9a5d222d56bf8615167cc88ba63c76f6bc66"
+    },
+    "review-scan.md.snapshot": {
+      "bytes": 227496,
+      "sha256": "651bd518ea197931af143ce0d5f15493647eb5393bfaf5e318140ea63f10476d"
+    },
+    "stage.snapshot": {
+      "bytes": 86059,
+      "sha256": "ed09c04dffcfe4cd6d84bf7965193f47646c6cb13d6970abbaae866d9dab43bf"
+    },
+    "staged.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "status.snapshot": {
+      "bytes": 567332,
+      "sha256": "4bf6782044b04b221de60b5b4088078d246f0c228cf710cd5291498e208bc7e0"
+    },
+    "transport-part1.snapshot": {
+      "bytes": 5856,
+      "sha256": "48eeea818d695d6275d7d532cef2cd1192f556659f9c2d06396e7b05d094ea99"
+    },
+    "transport-part2.snapshot": {
+      "bytes": 4133,
+      "sha256": "def19c3cb5b54ba4467a9f6833130450bf666c180985c6bfc4de90fa584fbbcb"
+    },
+    "transport-part3.snapshot": {
+      "bytes": 3753,
+      "sha256": "baa597c43f1ffccb012ac5c474fa557c75eb156c94aeebe6791739ceeb5a5377"
+    },
+    "transport-part4.snapshot": {
+      "bytes": 3298,
+      "sha256": "2aa906c4c091ec4288a725bdab0edc5e6f7f84f2bef203fd40ce82e42e83f70a"
+    },
+    "transport-part5.snapshot": {
+      "bytes": 4812,
+      "sha256": "4049d31adf761b33316ebaff9d7411783003e486dd9e9497100747bd080ba1e4"
+    },
+    "transport-part6.snapshot": {
+      "bytes": 4837,
+      "sha256": "eb6775aff04425ea5eb669a4e7ccc6dc7d2ad343cae97f2c943de42981d828d5"
+    },
+    "transport-part7.snapshot": {
+      "bytes": 2886,
+      "sha256": "7ec3fc702b47cffadaf28480410cb0202a48d4471249fdca21ec024e1e5b39e5"
+    },
+    "transport-part8.snapshot": {
+      "bytes": 7057,
+      "sha256": "f5ca0f311fa10108305dbd88d0155d8e2e1bf0a9089c91a06256be6120f142b8"
+    },
+    "verify-docs-attempt1-exit.json": {
+      "bytes": 24,
+      "sha256": "46082a7738840f9a52bd64ae790a2aa750794b5b3b852acb32db098118aaac5d"
+    },
+    "verify-docs-attempt1-output.snapshot": {
+      "bytes": 692,
+      "sha256": "4c48578802f1840dff7bf79f3c7460d2de1ce51853339614ded81cf74793ad39"
+    },
+    "verify-docs-exit.json": {
+      "bytes": 24,
+      "sha256": "f386782d33592c0a06fc05840de39a6d3a3c68e84baf5f5d0e376daf85aff5a1"
+    },
+    "verify-docs-output.snapshot": {
+      "bytes": 38,
+      "sha256": "9f33232e7246fb704de3d5500de193f6b224aa0f2a97fd4e45e4932f5e0f07ed"
+    },
+    "verify-okf-exit.json": {
+      "bytes": 24,
+      "sha256": "f386782d33592c0a06fc05840de39a6d3a3c68e84baf5f5d0e376daf85aff5a1"
+    },
+    "verify-okf-output.snapshot": {
+      "bytes": 38,
+      "sha256": "9f33232e7246fb704de3d5500de193f6b224aa0f2a97fd4e45e4932f5e0f07ed"
+    },
+    "w24-initial-high-audit.json": {
+      "bytes": 8365,
+      "sha256": "ce9661db8cc60d3914a50b47853f82f5af215522ac5aea10ee3c54328e242970"
+    }
+  },
+  "base_anchors": 175,
+  "caller": 10,
+  "explicit_nonmath": 5,
+  "failure_chronology": "Initial mechanical accounting found37unique paths/196all-present anchors/valid IDs/frozen JSON hash, but manually transcribed payload row19 and32 SHA strings were malformed (65hex); diagnostics SHA_FORMAT,FROZEN_SHA,END_SHA for those2 only. No source mutation established. Reviewer stopped and reported to root, did not retry. Root explicitly authorized retrieval from exact pinned cohort, current byte comparison, correction ONLY these2 SHA fields and ONE final mechanical pass. Programmatically retrieved valid row19=14649cabbcec28f8491af788dca100638b7f62c1de3ff3b4112212157e9aa622 and row32=35bd66319af5235fe66fef2f0424617d5598b734cbf999cd1ba23af2ec374565; each equaled current bytes. That single final pass had zero errors. Four reason-only semantic clarifications for rows4,7,15,17 followed, already incorporated in parts1..3; no structural field changed and no extra accounting pass attempted.\n",
+  "gates": {
+    "docs": {
+      "native_exit_code": 0
+    },
+    "okf": {
+      "native_exit_code": 0
+    }
+  },
+  "implementation": 22,
+  "inventory_count": 109,
+  "limitations": "Completed source routing and mechanical documentation recording only. W24 bounded tick semantics does not certify elapsed time. All prior REDs/STOPPED histories,later bounded repairs,science/performance/hardware limits preserved. No runtime reproduction,app test,benchmark,UI/device/DI/ARTEMIS,source repair or commit.",
+  "math": 32,
+  "new_cases": [
+    "W24"
+  ],
+  "open_source_leads": [
+    {
+      "cases": [
+        "W13",
+        "W23",
+        "O02",
+        "B16"
+      ],
+      "full_lossless_payload": "AUTHORITATIVE TRANSPORT PART7/8 — existing gust-label source lead, full retained fields.\nCases:[W13,W23,O02,B16]. Title:Metric footer gust label diverges from stored solver gust.\nTrigger:Open integrated WindRoseDial with nonnull speed callback; both actual portrait input deck and landscape caller supply it. Mirage fixed card callback,manual UpdateWindSpeed with unequal gust policy,or selecting card with own average and shared global gust can make stored gust != average*1.5.\nExact parameter flow:MirageWindGuideDialog onSelectWindSpeedMps(card.representativeMps) -> SniperHudScreen UpdateWindSpeed(averageMps=it,gustMps=it*1.4f) -> VM stores both windBracket speeds and MANUAL_INPUT wind provenance. With active card VM maps active card average and shares gust globally. windForCard uses card.windSpeedMps or baseline average plus baseline.speedGustMps. B16 solver receives these stored speeds.\nPresentation:WindRoseDial top metric uses stored average/gust m/s; top imperial uses stored mph getters. Footer actual label 'Speed (Avg / Gust)'. Metric footer formats '%.1f m/s (Gust: %.1f)' with average and average*1.5; imperial footer formats stored averageMph/gustMph. Slider itself intentionally emits(it,it*1.5f),range0..20,which is a separate estimated gust policy.\nEvidence:Mirage4.5m/s -> stored gust6.3m/s and metric top6.3,while metric footer gust6.8 from6.75; imperial footer reports stored converted6.3m/s. This is analytic source composition,not runtime output evidence.\nUI contract/provenance:WindBracket KDoc describes average speed and maximum gust; named footer/top/model parameters provide stored-bracket meaning,no estimated-footer label or separate estimated-gust field. Sniper feature contract documents mirage1.4 and independent shared-gust policy. No pinned explicit product requirement for footer equivalence found:label/value source consistency lead,contract clarification/repair pending. MANUAL_INPUT provenance does not distinguish mirage estimator from slider estimator.\nGuards/suspension/output:Callback-null guard only hides footer; metric flag selects divergent branch. Slider movement changes actual gust to1.5 and masks divergence,while card selection/mirage can recreate it. No suspension within render; asynchronous30ms solve receives stored gust separately. Scalar gust science1.4/1.5 UNVERIFIED.\nCorrectness:SOURCE-CONSISTENCY LEAD,no executed RED or runtime confirmation; retain existing W13 presentation branch with W23 caller evidence,no new case.\nRegression shape:Actual integrated dial renders a known unequal stored bracket in both unit systems; top/footer must follow clarified stored-vs-estimated semantics. Five-card callback asserts avg and1.4 gust separately; slider callback asserts1.5 policy; select inactive card with distinct average/shared gust. Assert labels/provenance distinction if estimated footer is intentionally retained.\n",
+      "status": "SOURCE-CONSISTENCY LEAD; runtime NOT_RUN",
+      "title": "Metric footer gust label diverges from stored solver gust"
+    },
+    {
+      "cases": [
+        "W15",
+        "U01",
+        "U19",
+        "O02"
+      ],
+      "full_lossless_payload": "cases:[W15,U01,U19,O02]. Title:Raw HUD Add-target NaN accepted before card roundToInt.\nTrigger:HUD MultiTargetRangeCardView Add dialog raw OutlinedTextField onValueChange sets distInput without numeric filtering; user types/pastes literal NaN and clicks Add (BallisticSpecDialog confirmEnabled defaulttrue). Both metric and imperial branches.\nCalculation:distInput.toFloatOrNull() ?:500f returns Float.NaN for valid JVM named float constant,so fallback does not run. Metric passes rawNaN; imperial UnitConverterUtil yard*0.9144 remainsNaN. onAddTarget -> AddRangeCardTarget; VM constructs UUID card and appends distance directly with no finite guard,then recalculateSolution.\nSuspension/guards/output:Card state append happens synchronously before solve launch/debounce delay30ms. Render uses target.distanceMeters.roundToInt() metric or convertMetersToYards(target.distanceMeters).roundToInt() imperial. Expected exception is kotlin.math Float.roundToInt IllegalArgumentException forNaN. Solver's later input handling/catch/null card solution cannot protect the earlier list-distance text expression. No NaN runtime fixture executed.\nPrimary evidence:https://raw.githubusercontent.com/JetBrains/kotlin/v2.4.20/libraries/stdlib/jvm/src/kotlin/text/StringNumberConversionsJVM.kt — pinned project Kotlin2.4.20:toFloatOrNull delegates screenFloatValue/Float.parseFloat; isValidFloat handles namedNaN/Infinity,so NaN is nonnull. https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.math/round-to-int.html — official API:Float NaN.roundToInt throws IllegalArgumentException; infinities/out-of-Int values saturate,distinct from NaN.\nCorrectness:SOURCE/API-CONFIRMED REACHABLE LEAD,runtime/regression NOT_RUN; no claimed executed failure. Raw numericOnly MatchManagement editor differs,so do not attribute same literal-entry reachability there without evidence.\nRegression shape:Public Add dialog entersNaN in metric and imperial modes,action boundary rejects before state append/solver work or explicitly defines inert rendering policy; actual card renders safely and accepts subsequent valid input. Check malformed-null fallback500 separately and infinity saturation separately. No repair before all initial audits.\n",
+      "status": "SOURCE/API-CONFIRMED REACHABLE LEAD; runtime/regression NOT_RUN",
+      "title": "Raw HUD Add-target NaN accepted before card roundToInt"
+    },
+    {
+      "cases": [
+        "W15"
+      ],
+      "full_lossless_payload": "cases:[W15]. Title:Portrait range-card highlight uses header-stage ID namespace.\nTrigger:Portrait RANGE_CARD_VIEW contains a newly added UUID range card; select it.\nCalculation/consumer:SelectRangeCardTarget updates uiState.activeTargetId to card.id and physical distance/look-angle/heading plus card wind; it does not update activeStageTargetId. Portrait SniperHudLayouts passes activeTargetId=uiState.activeStageTargetId to MultiTargetRangeCardView,whose equality target.id==activeTargetId drives selected blue row. Header-stage defaultT2 and stage-chip SelectStageTarget update separate stage namespace. Landscape ReticleScopeOrCardContent correctly passes uiState.activeTargetId.\nGuards/suspension/output:Display-mode/orientation makes branch reachable; selection only guards card existence. Physical target input and solve can be correct while selected highlight is absent; UUID versus defaultT2 makes ordinary case. No delay/coroutine required for ID mismatch; selected target solve dispatch is independent. No runtime/native evidence.\nCorrectness:SOURCE-CONFIRMED PRESENTATION LEAD; retain W15,no distinct omitted algorithm. Selected card vs header stage meanings explicit; do not alias names merely because both select a target.\nRegression shape:Actual portrait card select/deselect/removal and match-loaded card highlight follow card activeTargetId; landscape matches. Header stage-chip selection remains independently tested and must not accidentally mark unrelated range card.\n",
+      "status": "SOURCE-CONFIRMED PRESENTATION LEAD; runtime NOT_RUN",
+      "title": "Portrait range-card highlight uses header-stage ID namespace"
+    }
+  ],
+  "preservation": {
+    "all_historical_reference_bytes_preserved": true,
+    "application_configuration_tests_tooling_readonly": true,
+    "baseline_nonowned_pins": 7273,
+    "chronological_prefixes": [
+      {
+        "archive": "docs/audits/math/reference/sniper-source-record-v1/before-01-inventory.md.snapshot",
+        "bytes": 127981,
+        "path": "docs/audits/math/inventory.md",
+        "sha256": "fdbd032f6895fdceccb57b3d72caa0ee52b618e770c03123134e00ea3134a445"
+      },
+      {
+        "archive": "docs/audits/math/reference/sniper-source-record-v1/before-02-report.md.snapshot",
+        "bytes": 319679,
+        "path": "docs/audits/math/report.md",
+        "sha256": "9d5a36750d1e32fc6106cb4e7d40587c102f739b93e52302ca34f82c0a90aaab"
+      },
+      {
+        "archive": "docs/audits/math/reference/sniper-source-record-v1/before-03-evidence.md.snapshot",
+        "bytes": 177786,
+        "path": "docs/audits/math/evidence.md",
+        "sha256": "dbd567780d0db9b91134204ee3d3141296d128199904a068ac07ba7a97b414ee"
+      },
+      {
+        "archive": "docs/audits/math/reference/sniper-source-record-v1/before-04-sniper-mode.md.snapshot",
+        "bytes": 40074,
+        "path": "docs/features/sniper-mode.md",
+        "sha256": "c35e44a05ff762f069244f37da7ccbb5d0cbcd00a7d75e11896519932fee637e"
+      },
+      {
+        "archive": "docs/audits/math/reference/sniper-source-record-v1/before-05-audit-remediation.md.snapshot",
+        "bytes": 77999,
+        "path": "docs/audit-remediation.md",
+        "sha256": "c6e06cf27610f3f38b13226fc3605090e73d423391faf7fffb212035f4903594"
+      }
+    ],
+    "head_exact": true,
+    "index_exact": true,
+    "index_stage_exact": true,
+    "mismatches": [],
+    "other_406_routes_exact": true,
+    "outside_scope_status_exact": true,
+    "preservation_qualification": "All preexisting nonowned raw byte hashes/outside status exact; inherited application/test/config/helper/history edits preserved. Optimistic sole-writer protection, not arbitrary concurrent mutation protection.",
+    "protected_history_files": 6479,
+    "shared_index_baseline": null,
+    "shared_index_current": null,
+    "staged_diff_exact": true
+  },
+  "proof_sha256": "812def61e1a8f6ebc9ef5aa757efb7e4ae9bafc977ad8ecccd8274d81e8c6fd5",
+  "provenance": "Parent-authorized MEDIUM sole-writer recording of completed fresh Sol6.1 HIGH /root/sniper_source_reconciliation, received directly as eight retained transport messages. Exact original/normalized roles, reasons, decisions, flags and deltas are transcribed losslessly. Frozen cohort supplies only mechanically expanded paths and base anchors. APPROVE is whole-file source routing only; scientific/runtime/release accuracy is not approved. Recorder mechanical checks are not a fresh source audit.",
+  "reason_only_clarifications": [
+    4,
+    7,
+    15,
+    17
+  ],
+  "removed_anchors": 0,
+  "replaced_anchors": 0,
+  "reserved_untouched": "U24",
+  "retained_completion": {
+    "added_anchors": 21,
+    "anchors": 196,
+    "api": 1,
+    "authority": "transport-part5.snapshot",
+    "base_anchors": 175,
+    "caller": 10,
+    "cosmetic": 5,
+    "distinct_ids": 45,
+    "end_hash_matches": 37,
+    "existing_ids": 44,
+    "files": 37,
+    "final_errors": 0,
+    "impl": 36,
+    "implementation": 22,
+    "initial_hash_matches": 37,
+    "lines": 9073,
+    "mapped": 32,
+    "new_ids": [
+      "W24"
+    ],
+    "removed_anchors": 0,
+    "replaced_anchors": 0,
+    "unique": 37
+  },
+  "reviewed_ids": [
+    "B02",
+    "B13",
+    "B15",
+    "B16",
+    "B18",
+    "B19",
+    "O02",
+    "O03",
+    "U01",
+    "U02",
+    "U04",
+    "U05",
+    "U06",
+    "U09",
+    "U10",
+    "U13",
+    "U14",
+    "U16",
+    "U17",
+    "U18",
+    "U19",
+    "U23",
+    "W01",
+    "W03",
+    "W04",
+    "W05",
+    "W06",
+    "W07",
+    "W08",
+    "W09",
+    "W10",
+    "W11",
+    "W12",
+    "W13",
+    "W14",
+    "W15",
+    "W16",
+    "W17",
+    "W18",
+    "W19",
+    "W20",
+    "W21",
+    "W22",
+    "W23",
+    "W24"
+  ],
+  "reviewed_lines": 9073,
+  "reviewed_rows": 37,
+  "schema_version": 1,
+  "science_pass_claimed": false,
+  "scope": "Only37 sniper routes,W24 new case,five chronological document appends,owned recording artifacts and current output pair.406 other routes/all nonowned bytes preserved.",
+  "source_routing_only": true,
+  "status": "REGISTERED_PENDING_FRESH_INDEPENDENT_HIGH_REVIEW",
+  "w24_initial_audit_sha256": "ce9661db8cc60d3914a50b47853f82f5af215522ac5aea10ee3c54328e242970"
+}

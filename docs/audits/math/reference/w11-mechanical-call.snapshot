@@ -1,0 +1,4 @@
+    val calculatedRangeMeters = calculateTargetMillingRange(
+        customHeightCmText, isCustom, selectedPreset.heightCm, measuredSubtension, isMilUnit
+    )
+

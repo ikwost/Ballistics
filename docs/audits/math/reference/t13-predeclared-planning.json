@@ -1,0 +1,200 @@
+{
+  "status": "T13 read-only planning/reference freeze; HIGH planning required before fixtures/tests/repair",
+  "sources": [
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasBitmapDecoder.kt",
+      "sha256": "B65E106B6F0575F08C09BF3905FC758EFDA1E41637FBBC2976C30395813C5030",
+      "snapshot": "t13-before-TargetCanvasBitmapDecoder.kt.snapshot",
+      "test_methods": null
+    },
+    {
+      "path": "core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt",
+      "sha256": "3F05304C9C6978D097EF09E4BE288E8DC26C05DD1054824B2FDCF380B33AFB40",
+      "snapshot": "t13-before-PerspectiveWarpUtil.kt.snapshot",
+      "test_methods": null
+    },
+    {
+      "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasBitmapDecoderTest.kt",
+      "sha256": "2F83A69815E66E19333011BEB78939FBA118BCF174C914AD82DACD14F153B7A4",
+      "snapshot": "t13-before-TargetCanvasBitmapDecoderTest.kt.snapshot",
+      "test_methods": 6
+    },
+    {
+      "path": "core/data/src/test/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtilTest.kt",
+      "sha256": "C115485C77115CE023C94781BF521247E33CC2EF500936CE237B67178C28FBC7",
+      "snapshot": "t13-before-PerspectiveWarpUtilTest.kt.snapshot",
+      "test_methods": 9
+    },
+    {
+      "path": "app/src/androidTest/java/com/eli/ballisticspec/ui/target/PerspectiveWarpDeviceTest.kt",
+      "sha256": "7353FE7246D0BE92FFB51A0F186B23108BB76860EC9AEA689B2A390FEF3E5854",
+      "snapshot": "t13-before-PerspectiveWarpDeviceTest.kt.snapshot",
+      "test_methods": 1
+    }
+  ],
+  "cached_primary": [
+    {
+      "path": "C:\\Users\\ikwos\\.gradle\\caches\\modules-2\\files-2.1\\androidx.exifinterface\\exifinterface\\1.4.2\\f3d68188af5162e9b308eddfa83a0ab68ac9cc9f\\exifinterface-1.4.2-sources.jar",
+      "sha256": "DC69C04F03E72AD38ED43774554E6612DD9FFE7299EACAAB62A38DF8AC2C7767",
+      "member": "androidx/exifinterface/media/ExifInterface.java",
+      "member_sha256": "968456DFED2739AF519113ECD57731E8651F2D77C66D282FE51FDA703FE246A0",
+      "purpose": "Configured1.4.2 primary source; no new artifact download"
+    }
+  ],
+  "primary_sources": [
+    {
+      "url": "https://developer.android.com/reference/androidx/exifinterface/media/ExifInterface",
+      "accessed": "2026-10-10",
+      "claim": "Orientation5 is main-diagonal reflection;7 anti-diagonal. getRotationDegrees assumes horizontal flip before clockwise rotation. Official API plus cached1.4.2 source support semantics."
+    },
+    {
+      "url": "https://developer.android.com/reference/android/graphics/Matrix",
+      "accessed": "2026-10-10",
+      "claim": "postRotate left-multiplies existing matrix by rotation; postScale left-multiplies by scale."
+    },
+    {
+      "url": "https://robolectric.org/compatibility_table/",
+      "accessed": "2026-10-10",
+      "claim": "Official runtime compatibility reference; actualSDK27 native execution still NOT_RUN."
+    },
+    {
+      "url": "https://robolectric.org/javadoc/4.17/org/robolectric/annotation/GraphicsMode.html",
+      "accessed": "2026-10-10",
+      "claim": "Configured4.17 native annotation; no claim a codec or SDK executes until actual test results."
+    }
+  ],
+  "actual_source_finding": "Display legacy/fallback and warp BitmapFactory branches both map onlyEXIF3/6/8 to rotation; reflections2/4/5/7 fall through0. Source finding, not actual numerical/pixel RED yet.",
+  "fixture": "Encoded400x300 JPEG100 asymmetric redTL/greenTR/yellowBL/blueBR; save EXIF tag with configured1.4.2, read tag back before decode. NativeSDK27 actual public decoder plus actual public warp, separate named classes10 methods each. Warp full oriented canvas quad, magicColorfalse; output JPEG85 alreadyexisting. Literal dimension+quadrant centers25%/75%, channel abs tolerance40 predeclared beforeoutputs.",
+  "cases": [
+    {
+      "orientation": 1,
+      "manual_cw_degrees": 0,
+      "width": 400,
+      "height": 300,
+      "quadrant_order": [
+        "R",
+        "G",
+        "Y",
+        "B"
+      ]
+    },
+    {
+      "orientation": 2,
+      "manual_cw_degrees": 0,
+      "width": 400,
+      "height": 300,
+      "quadrant_order": [
+        "G",
+        "R",
+        "B",
+        "Y"
+      ]
+    },
+    {
+      "orientation": 3,
+      "manual_cw_degrees": 0,
+      "width": 400,
+      "height": 300,
+      "quadrant_order": [
+        "B",
+        "Y",
+        "G",
+        "R"
+      ]
+    },
+    {
+      "orientation": 4,
+      "manual_cw_degrees": 0,
+      "width": 400,
+      "height": 300,
+      "quadrant_order": [
+        "Y",
+        "B",
+        "R",
+        "G"
+      ]
+    },
+    {
+      "orientation": 5,
+      "manual_cw_degrees": 0,
+      "width": 300,
+      "height": 400,
+      "quadrant_order": [
+        "R",
+        "Y",
+        "G",
+        "B"
+      ]
+    },
+    {
+      "orientation": 6,
+      "manual_cw_degrees": 0,
+      "width": 300,
+      "height": 400,
+      "quadrant_order": [
+        "Y",
+        "R",
+        "B",
+        "G"
+      ]
+    },
+    {
+      "orientation": 7,
+      "manual_cw_degrees": 0,
+      "width": 300,
+      "height": 400,
+      "quadrant_order": [
+        "B",
+        "G",
+        "Y",
+        "R"
+      ]
+    },
+    {
+      "orientation": 8,
+      "manual_cw_degrees": 0,
+      "width": 300,
+      "height": 400,
+      "quadrant_order": [
+        "G",
+        "B",
+        "R",
+        "Y"
+      ]
+    },
+    {
+      "orientation": 1,
+      "manual_cw_degrees": 90,
+      "width": 300,
+      "height": 400,
+      "quadrant_order": [
+        "Y",
+        "R",
+        "B",
+        "G"
+      ]
+    },
+    {
+      "orientation": 2,
+      "manual_cw_degrees": 90,
+      "width": 300,
+      "height": 400,
+      "quadrant_order": [
+        "B",
+        "G",
+        "Y",
+        "R"
+      ]
+    }
+  ],
+  "supported_attempt": "Existing minSDK26 and Robolectric4.17 configured. SDK27 runtime not currentlycached in inspected .m2; standard named invocation may resolve configuredSDK runtime. No app dependency/build edit/install. If runtime/native codec unavailable, record NOT_RUN and freeze before considering separately reviewed source-equivalent fallback seam; never claimSDK27 fromSDK34.",
+  "sdk_cache_inventory": [
+    "11-robolectric-6757853-i7\\android-all-instrumented-11-robolectric-6757853-i7.jar",
+    "14-robolectric-10818077-i7\\android-all-instrumented-14-robolectric-10818077-i7.jar",
+    "15-robolectric-12650502-i7\\android-all-instrumented-15-robolectric-12650502-i7.jar",
+    "5.0.2_r3-robolectric-r0-i7\\android-all-instrumented-5.0.2_r3-robolectric-r0-i7.jar",
+    "6.0.1_r3-robolectric-r1-i7\\android-all-instrumented-6.0.1_r3-robolectric-r1-i7.jar"
+  ],
+  "scope": "Only confirmed legacy/fallback EXIF reflection normalization in BOTH active paths after actualRED/HIGH. Preserve modern ImageDecoder path/downsampling2048/manualrotationafterEXIF/ownership/recycle/warp output100..2048/cancellation/publicsignatures. No extraction or production edits now.",
+  "device": "No emulator/device; actualAPI26-27 physical codec parity deferredTODO after remainingwork, reasondesktopSDK/native cannot certify hardwarecodec/contentprovider/camera behavior."
+}

@@ -1,0 +1,17 @@
+--- feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt
++++ feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt
+@@ -308,11 +308,12 @@
+                 recalculateSolution()
+             }
+             is SniperUiAction.UpdateWindDirection -> {
+-                val deg = (action.clockHour * 30.0f) % 360f
++                val clockHour = WindClockMath.normalizeClockHour(action.clockHour) ?: return
++                val deg = WindClockMath.clockToDegrees(clockHour)
+                 _uiState.update {
+                     it.copy(
+                         windBracket = it.windBracket.copy(
+-                            directionClockHour = action.clockHour,
++                            directionClockHour = clockHour,
+                             directionDegrees = deg
+                         ),
+                         windProvenance = DataProvenance.MANUAL_INPUT

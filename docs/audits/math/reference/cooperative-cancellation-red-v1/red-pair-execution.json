@@ -1,0 +1,138 @@
+{
+  "attempts": [
+    {
+      "attempt": "sniper-red-attempt1",
+      "selector": "SniperCooperativeCancellationTest",
+      "capture_helper_exit": 0,
+      "native_runner_exit": 1,
+      "xml": {
+        "fresh": true,
+        "pin": {
+          "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/sniper-red-attempt1-native.xml",
+          "bytes": 70560,
+          "sha256": "2080A6FE79ED2A9EA7A828EF236E7E516D1309FEA033C01B87EBEF29BDEB5D44"
+        },
+        "suite": {
+          "name": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+          "tests": "13",
+          "skipped": "0",
+          "failures": "12",
+          "errors": "0",
+          "timestamp": "2026-10-18T14:16:57.576Z",
+          "hostname": "ELIYAHUOST",
+          "time": "92.597"
+        },
+        "cases": [
+          {
+            "name": "velocityForward2PrimaryStopsAtRealStep32",
+            "classname": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+            "time": "20.044"
+          },
+          {
+            "name": "velocityBaselineZeroStopsAtRealStep32",
+            "classname": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+            "time": "1.358"
+          },
+          {
+            "name": "rawPrimaryStopsAtRealStep32",
+            "classname": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+            "time": "1.009"
+          },
+          {
+            "name": "bcBaselinePrimaryStopsAtRealStep32",
+            "classname": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+            "time": "0.983"
+          },
+          {
+            "name": "profilePrimaryStopsAtRealStep32",
+            "classname": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+            "time": "1.015"
+          },
+          {
+            "name": "bcBaselineZeroStopsAtRealStep32",
+            "classname": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+            "time": "0.95"
+          },
+          {
+            "name": "velocityForward2ZeroStopsAtRealStep32",
+            "classname": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+            "time": "18.271"
+          },
+          {
+            "name": "rawZeroStopsAtRealStep32",
+            "classname": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+            "time": "1.136"
+          },
+          {
+            "name": "bcForward2ZeroStopsAtRealStep32",
+            "classname": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+            "time": "23.962"
+          },
+          {
+            "name": "velocityBaselinePrimaryStopsAtRealStep32",
+            "classname": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+            "time": "1.2"
+          },
+          {
+            "name": "profileZeroStopsAtRealStep32",
+            "classname": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+            "time": "1.045"
+          },
+          {
+            "name": "uncancelledSniperAndTruingMatchFrozenRawFields",
+            "classname": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+            "time": "0.166"
+          },
+          {
+            "name": "bcForward2PrimaryStopsAtRealStep32",
+            "classname": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+            "time": "21.454"
+          }
+        ]
+      }
+    },
+    {
+      "attempt": "wez-red-attempt1",
+      "selector": "WezCooperativeCancellationTest",
+      "capture_helper_exit": 0,
+      "native_runner_exit": 1,
+      "xml": {
+        "fresh": true,
+        "pin": {
+          "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/wez-red-attempt1-native.xml",
+          "bytes": 15478,
+          "sha256": "D3539294206386A9AD766160503E4DAA4891C6867B661534603B05AB100F9532"
+        },
+        "suite": {
+          "name": "com.eli.ballisticspec.domain.util.WezCooperativeCancellationTest",
+          "tests": "3",
+          "skipped": "0",
+          "failures": "2",
+          "errors": "0",
+          "timestamp": "2026-10-18T14:18:33.353Z",
+          "hostname": "ELIYAHUOST",
+          "time": "1.445"
+        },
+        "cases": [
+          {
+            "name": "cancelAfterRealPrepareStopsBeforeFirstContains",
+            "classname": "com.eli.ballisticspec.domain.util.WezCooperativeCancellationTest",
+            "time": "1.257"
+          },
+          {
+            "name": "uncancelledNormalAndTerrainMatchEveryFrozenImpactAndSummary",
+            "classname": "com.eli.ballisticspec.domain.util.WezCooperativeCancellationTest",
+            "time": "0.13"
+          },
+          {
+            "name": "cancelAfterRealContains32StopsBeforeContains33",
+            "classname": "com.eli.ballisticspec.domain.util.WezCooperativeCancellationTest",
+            "time": "0.054"
+          }
+        ]
+      }
+    }
+  ],
+  "product_pass": "NOT_CLAIMED",
+  "meaning": "Native runner exits/XML are authoritative; expected RED is defect evidence, not product success"
+}

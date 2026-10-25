@@ -1,0 +1,21 @@
+{
+  "full_green": false,
+  "withdrawn_policy_oracle": {
+    "class_name": "ProfileInitializationSaveEligibilityTest",
+    "tests": 8,
+    "raw_failures": 1,
+    "method": "saveBeforeAnyAcceptedInitializationRejectsWithoutDefaultProfileEffects",
+    "status": "WITHDRAWN_POLICY_ORACLE",
+    "authority": "docs/audits/math/reference/favorites-constructor-compat-v1/constructor-report.md",
+    "positive_current": "ProfileConstructorDefaultSaveCompatibilityTest1PASS"
+  },
+  "started_delete": {
+    "class_name": "ProfileImageCleanupLivenessTest",
+    "tests": 5,
+    "raw_failures": 1,
+    "method": "alreadyStartedSuspendedDeletionCannotCompleteAfterBSelectsX",
+    "status": "KNOWN_OPEN_STARTED_DELETE_FAILURE/UNRESOLVED_API_LIMITATION",
+    "qualification": "NOT withdrawn, NOT PASS. Existing before-call ownership guards cannot revoke already-started IO through unchanged API. Actual UI URI reuse/disk unlink unproved."
+  },
+  "review_provenance": "parent-review-provenance.json"
+}

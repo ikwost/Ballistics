@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.BallisticEnergyPerformanceProbeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-08T13:58:14.793Z" hostname="ELIYAHUOST" time="0.135">
+  <properties/>
+  <testcase name="recordTable1500m" classname="com.eli.ballisticspec.domain.util.BallisticEnergyPerformanceProbeTest" time="0.132"/>
+  <system-out><![CDATA[ENERGY_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64
+ENERGY_INPUT BallisticTrajectoryParams(ammoPreset=NATO_556_M855, zeroDistance=100.0, muzzleVelocityMps=800.0, ballisticCoefficientG1=0.5, sightHeightInches=1.5, riserHeightInches=0.0, bulletWeightGrains=62.0, unitSystem=METRIC, customDistances=[500.0, 1000.0, 1500.0]) warmups=20 samples=21 entire_calculateTrajectory_timed=true allocations_sorted=true
+MATH_PROBE table_1500m n=21 median_ms=1.048400 p90_ms=1.166300 min_ms=0.982100 max_ms=1.238700 samples_ns=1016300,996600,1054900,1051300,1025100,1095500,1004500,1006600,1135400,1042800,1048400,1166300,1056700,1009400,1238700,1037700,1177300,1073500,1064300,993400,982100 allocated_bytes=22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,23448
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

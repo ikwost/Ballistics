@@ -1,0 +1,30 @@
+{
+  "utc": "2026-10-15T05:53:41.959899+00:00",
+  "baseline_files": 10540,
+  "unchanged_baseline_files": 10532,
+  "authorized_changed_paths": [
+    "docs/agent-workflows.md",
+    "docs/audits/math/reference/index.md",
+    "docs/audits/math/reference/target-async-repair-v1/index.md",
+    "docs/okf-profile.md",
+    "scripts/agent/common.ps1",
+    "scripts/agent/documentation.psd1",
+    "scripts/agent/test_agent_tools.ps1",
+    "scripts/agent/verify_docs.ps1"
+  ],
+  "outside_changes": [],
+  "packet_preservation": {
+    "Shared": {
+      "records_verified": 146,
+      "archived_original_index": 0,
+      "unchanged_live": 146
+    },
+    "Target": {
+      "records_verified": 24,
+      "archived_original_index": 1,
+      "unchanged_live": 23
+    }
+  },
+  "current_scan_outputs_unchanged": true,
+  "protected_okf_and_verify_okf_unchanged": true
+}

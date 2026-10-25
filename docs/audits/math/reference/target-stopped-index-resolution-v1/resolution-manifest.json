@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "transform": "archived original index + current deterministic discovery view",
+  "provenance": "The Target async stopped checkpoint originally froze a 154-byte discovery index. Its exact original bytes are archived before replacing only the logical index with the unchanged OKF renderer output. Historical status remains INCOMPLETE; no native rerun or scientific approval follows.",
+  "sourceManifest": "docs/audits/math/reference/target-async-repair-v1/review-packet.json",
+  "sourceManifestSha256": "1D0AAFD48328A527D38065BFCDB5E2FB0502F740FDDAADD6D1EC9830A8111109",
+  "sourceManifestBytes": 9493,
+  "sourceSidecar": "docs/audits/math/reference/target-async-repair-v1/packet-sha256.txt",
+  "sourceSidecarSha256": "1553403DF87F9FBAD4F7BE930D93CE1EB9DF03EC56F77E26A72B64E58AAF6521",
+  "sourceSidecarBytes": 65,
+  "sourceRoot": "docs/audits/math/reference/target-async-repair-v1",
+  "sourceArtifactCount": 24,
+  "sourceIndexRecord": {
+    "path": "docs/audits/math/reference/target-async-repair-v1/index.md",
+    "size": 154,
+    "sha256": "9FCCBE4A03C05A90C8F4B28A79106BFF43E936172181E99153A88EB19F50A891"
+  },
+  "views": [
+    {
+      "rawSnapshotPath": "docs/audits/math/reference/target-stopped-index-resolution-v1/index.original.snapshot",
+      "rawBytes": 154,
+      "rawSha256": "9FCCBE4A03C05A90C8F4B28A79106BFF43E936172181E99153A88EB19F50A891",
+      "livePath": "docs/audits/math/reference/target-async-repair-v1/index.md",
+      "liveBytes": 236,
+      "liveSha256": "10F6BA691B94E909C7C51AC9A4B57CE9F1848BF4B082CFE0A58D862494ABB8BE"
+    }
+  ]
+}

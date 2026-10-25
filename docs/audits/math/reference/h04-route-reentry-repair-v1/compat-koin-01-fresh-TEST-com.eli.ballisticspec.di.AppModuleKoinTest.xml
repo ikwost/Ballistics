@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.di.AppModuleKoinTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-15T05:58:59.182Z" hostname="ELIYAHUOST" time="3.569">
+  <properties/>
+  <testcase name="verify_all_viewmodels_can_be_successfully_created_by_Koin" classname="com.eli.ballisticspec.di.AppModuleKoinTest" time="2.814"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,96 @@
+{
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\scripts\\agent\\run_test.ps1",
+    "-Module",
+    ":app",
+    "-Class",
+    "com.eli.ballisticspec.ui.sniper.SniperRangeCardModalCoverageTest.smokeCancelOpensAndDismissesActualHudDialog",
+    "-q"
+  ],
+  "started_utc": "2026-10-17T21:13:53.500567+00:00",
+  "finished_utc": "2026-10-17T21:13:54.140053+00:00",
+  "runner_exit": 1,
+  "streams": {
+    "stdout": {
+      "path": "docs/audits/math/reference/sniper-modal-incline-v1/smoke-attempt1-runner.stdout.txt",
+      "bytes": 122,
+      "sha256": "E07BE73C7BDBCDBD539E9510DA36F01AE16E0F92D039A2EEA538C10C35912EF1"
+    },
+    "stderr": {
+      "path": "docs/audits/math/reference/sniper-modal-incline-v1/smoke-attempt1-runner.stderr.txt",
+      "bytes": 641,
+      "sha256": "AC0D78F363790E50B26FA4973D14AAA0BF071BCA37A19F0164D284B1B08C94D6"
+    }
+  },
+  "source_pins_unchanged": true,
+  "post_source_pins": [
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperRangeCardModalCoverageTest.kt",
+      "bytes": 7081,
+      "sha256": "3FFB5F42C0159019E592F6AE443FBE1B8296531FEDB94DF293530D962FE225DE"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperRangeCardPresentationTest.kt",
+      "bytes": 10548,
+      "sha256": "D8217705EB950D082B63EB01236E1973D1C8004A20FD2F6E0719BEF7A562F278"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperHudScreen.kt",
+      "bytes": 18906,
+      "sha256": "0F217307F780B7280BCFA7D01EFD95BA9D4E219A2764F5C533CE43EBE6EC0EFE"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+      "bytes": 53741,
+      "sha256": "67BBB0708F05A368E615810FFE9BFF5CB5F1E964141BD08112607CE04D169601"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MultiTargetRangeCardView.kt",
+      "bytes": 19159,
+      "sha256": "C23E46A2C77E6C687D57605DD896D87202035DCD3C8AA11FF4BCDB4F3BD83B01"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperHudLayouts.kt",
+      "bytes": 12570,
+      "sha256": "FCEB66C522A92BB99DD6D9D4400A028288C77131B9E5F44A1BFA27CCF71B9713"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleScopeOrCardContent.kt",
+      "bytes": 9568,
+      "sha256": "A2DD1CCE98A32D40466E46E0BD904898C5407CDC2B333666E9747EDFF6F00DDC"
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "bytes": 4221,
+      "sha256": "3671FF56F58ECA0FA0DA76FF32FC9AEF45AE0606B2BC8C4D1E2B515EEA5B6ACF"
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "bytes": 5421,
+      "sha256": "4AC36AE9574BC2A99A540E60409A8A283FFC92E97F3DC7912795C777F6799FE9"
+    },
+    {
+      "path": "scripts/agent/run_test.ps1",
+      "bytes": 1167,
+      "sha256": "60082B91CA38F1BDF6CE35D75304E3F88B9755D5C8267673DB664B9B7E14EDD1"
+    },
+    {
+      "path": "scripts/agent/common.ps1",
+      "bytes": 98291,
+      "sha256": "F21EAE2A704289569C389198B8C5A4564E56BD2E286F81A1584B6664D490B807"
+    },
+    {
+      "path": "docs/audits/math/reference/sniper-modal-incline-v1/capture_native.py",
+      "bytes": 5297,
+      "sha256": "016A0353FC815E52D3CF6DE59816FE2EA878F492E02E149DEEA6BD08FF3647EC"
+    }
+  ],
+  "xml": null,
+  "outcome": "NOT_PASS",
+  "full_gradle_streams": "UNAVAILABLE;existing runner retains only bounded failure excerpt"
+}

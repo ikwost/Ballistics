@@ -1,0 +1,138 @@
+{
+  "status": "Corrected capture protocol frozen before second invocation; production tagged source unchanged",
+  "pins": [
+    {
+      "path": "docs/audits/math/reference/t17-native-pretest-review-packet.json",
+      "sha256": "FD437902DA190541F7554874A442ECDB42EC3C003A39B3BED2B8BC18CACC983B"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-native-pretest.kt.txt",
+      "sha256": "2F8FA10F9A77585E60ECB2F64012306140B7328571E93D12206DF06347C58B9C"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-native-red.xml",
+      "sha256": "93BA637D02E04FA2D9BB244DB707EC057B9361253A81FC0B990B0B933640E0B7"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-native-red-helper-output.txt",
+      "sha256": "C37A88907D81A53B0F59A6C1591A25C9E2CF875D73D72C86248AE2807BCB6884"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-native-red-exit.json",
+      "sha256": "C6C9D4EE2ABB4CD871EA2B6848E176F3A3115031A71407E899BC753A1358BFF3"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-native-capture2-pretest.kt.txt",
+      "sha256": "DDA93F5551966287F9BDFAA441BE33FE2E2D40C76D03EDB0AA7A37D3A4610638"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-native-capture2-test.diff",
+      "sha256": "007635B728793FB32D37247833EBE2921B7983D74A694BC0F8A91EC6A2D0BB38"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-native-capture2.init.gradle",
+      "sha256": "002FB70C83A834A89B879BE515A98C16722E553E465A24C21C7FA165C7D7D06E"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-native-capture2-predeclared-policy.json",
+      "sha256": "ACAC6383D635035C72C7A6B73052C6689D807739011202FE7D2C6F88CB16F1B7"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetPhysicalDirectionRtlTest.kt",
+      "sha256": "DDA93F5551966287F9BDFAA441BE33FE2E2D40C76D03EDB0AA7A37D3A4610638"
+    }
+  ],
+  "policy": {
+    "date": "2026-10-10",
+    "source_stage": "HIGH mechanical tags 4AFDEC6C; no glyph repair",
+    "tests": 12,
+    "native": "SDK34 NATIVE w600dp-h1000dp-mdpi; Locale.US restored; explicit LTR/RTL providers",
+    "oracle": "Actual production icon captures versus independent fixed Icons.Filled reference rendered under forced LTR. Reference arrow physical RIGHT(+7)/LEFT(-7), spin RotateRight CW and explicit horizontal mirror for CCW. No signed adjustment callback: actual tile tap only confirms.",
+    "mask": "red > .65, green < .25, blue < .25; at least 8 glyph pixels; equal capture size; at most 2 mask-pixel disagreements; fixed before outputs",
+    "scope": [
+      "full LEFT/RIGHT prescriptions and confirmation",
+      "CW/CCW decorative physical guidance",
+      "compact public card wind glyph",
+      "photo sidebar real click callback invoking unchanged public RotateTargetImageUseCase with 100x100 positive canvas"
+    ],
+    "controls": [
+      "UP/DOWN glyphs",
+      "NONE no arrow with actual confirmation",
+      "Undo continues mirroring and back callback",
+      "null bitmap sidebar absent"
+    ],
+    "rotation": "real sidebar callback count then existing usecase rotation 90 and 180 degrees, no new geometry or zero-canvas policy",
+    "attribution": "Reference and controls can already pass baseline. Failures classified individually. Masks/literals/expected callbacks must not be tuned after observed outcomes.",
+    "not_run": [
+      "emulator/device",
+      "DI validation under conditional compiler-safety bypass",
+      "UI timing/allocation",
+      "physical calibration/accuracy",
+      "T17 ties/nonfinite numeric policy and T04 zero-canvas/reinit repair"
+    ],
+    "chronology": "High fixture advice arrived after original invocation launch. Original first 12/7 result preserved, not seven certified application defects. Refinements applied after first execution, before corrected execution.",
+    "fixture_refinements": [
+      "Capture actual glyph before bounce/ripple click, then assert callback before comparing saved mask",
+      "Undo RTL must equal horizontal mirror of actual LTR under unchanged tolerance",
+      "CREATE_NEW actual/reference PNG capture before masks/assertions; count/dimensions diagnostic only"
+    ],
+    "first_result": {
+      "tests": "12",
+      "failures": "7",
+      "errors": "0",
+      "timestamp": "2026-10-10T18:48:43.586Z",
+      "cases": [
+        {
+          "name": "compactLeftMinusSevenKeepsPhysicalArrowInRtl",
+          "first_failure": "java.lang.AssertionError: Actual glyph must contain at least 8 red pixels"
+        },
+        {
+          "name": "clockwiseBadgeKeepsClockwiseShapeInRtl",
+          "first_failure": null
+        },
+        {
+          "name": "noneStillConfirmsWithoutDirectionArrow",
+          "first_failure": null
+        },
+        {
+          "name": "counterclockwiseBadgeKeepsExplicitOppositeShapeInRtl",
+          "first_failure": null
+        },
+        {
+          "name": "fullLeftMinusSevenKeepsPhysicalArrowInRtl",
+          "first_failure": "java.lang.AssertionError: Physical glyph mismatch: 9 / 324"
+        },
+        {
+          "name": "fullRightSevenKeepsPhysicalArrowInRtl",
+          "first_failure": "java.lang.AssertionError: Physical glyph mismatch: 21 / 324"
+        },
+        {
+          "name": "downwardGlyphRemainsUnmirrored",
+          "first_failure": "java.lang.AssertionError: Physical glyph mismatch: 16 / 324"
+        },
+        {
+          "name": "undoKeepsNavigationMirroringAndBackCallback",
+          "first_failure": null
+        },
+        {
+          "name": "photoClockwiseGlyphMatchesCallbackInBothLayouts",
+          "first_failure": "java.lang.AssertionError: Physical glyph mismatch: 34 / 2304"
+        },
+        {
+          "name": "compactRightSevenKeepsPhysicalArrowInRtl",
+          "first_failure": "java.lang.AssertionError: Actual glyph must contain at least 8 red pixels"
+        },
+        {
+          "name": "absentBitmapKeepsSidebarAbsent",
+          "first_failure": null
+        },
+        {
+          "name": "upwardGlyphRemainsUnmirrored",
+          "first_failure": "java.lang.AssertionError: Physical glyph mismatch: 14 / 324"
+        }
+      ]
+    },
+    "mask_unchanged": true,
+    "callbacks_and_literals_unchanged": true
+  }
+}

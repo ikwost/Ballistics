@@ -1,0 +1,159 @@
+{
+  "status": "PASS",
+  "runner_exit": null,
+  "testsuite": {
+    "name": "com.eli.ballisticspec.domain.util.WezGaussianAcceptanceTest",
+    "tests": "3",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-10-16T13:56:47.689Z",
+    "hostname": "ELIYAHUOST",
+    "time": "0.227"
+  },
+  "runner_exit_qualification": "Original native run runner exit UNKNOWN; interrupted PIPE capture. Recovery runner exit is a separate cached command outcome.",
+  "recovery_runner_exit": 0,
+  "recovery_fresh_xml": false,
+  "testcases": [
+    {
+      "name": "seedZeroRepeatsEveryPackedCoordinateExactlyForEachShape",
+      "status": "PASS",
+      "failure_type": null,
+      "failure_message": null
+    },
+    {
+      "name": "zeroMechanicalNoiseIsCenteredForAllFourShapes",
+      "status": "PASS",
+      "failure_type": null,
+      "failure_message": null
+    },
+    {
+      "name": "all64FrozenShapeSeedDiagnosticsStayWithinTheirLiteralBands",
+      "status": "PASS",
+      "failure_type": null,
+      "failure_message": null
+    }
+  ],
+  "observations": 64,
+  "literal_band_inventory_exact": true,
+  "invalid_observations": 0,
+  "repeat_shape_controls": 4,
+  "zero_shape_controls": 4,
+  "shapes": [
+    {
+      "shape": "square_1sigma",
+      "inclusive_band": [
+        398,
+        534
+      ],
+      "observations": 16,
+      "hits_by_seed": [
+        465,
+        453,
+        472,
+        498,
+        469,
+        488,
+        439,
+        479,
+        461,
+        478,
+        429,
+        463,
+        478,
+        483,
+        465,
+        498
+      ],
+      "minimum_hits": 429,
+      "maximum_hits": 498
+    },
+    {
+      "shape": "square_2sigma",
+      "inclusive_band": [
+        870,
+        947
+      ],
+      "observations": 16,
+      "hits_by_seed": [
+        903,
+        903,
+        924,
+        912,
+        907,
+        907,
+        907,
+        917,
+        916,
+        918,
+        906,
+        909,
+        904,
+        904,
+        899,
+        918
+      ],
+      "minimum_hits": 899,
+      "maximum_hits": 924
+    },
+    {
+      "shape": "circle_1sigma",
+      "inclusive_band": [
+        327,
+        461
+      ],
+      "observations": 16,
+      "hits_by_seed": [
+        386,
+        401,
+        413,
+        429,
+        393,
+        410,
+        381,
+        395,
+        393,
+        374,
+        367,
+        374,
+        405,
+        404,
+        384,
+        418
+      ],
+      "minimum_hits": 367,
+      "maximum_hits": 429
+    },
+    {
+      "shape": "circle_2sigma",
+      "inclusive_band": [
+        816,
+        909
+      ],
+      "observations": 16,
+      "hits_by_seed": [
+        857,
+        851,
+        876,
+        867,
+        867,
+        862,
+        856,
+        863,
+        871,
+        872,
+        842,
+        856,
+        863,
+        851,
+        854,
+        873
+      ],
+      "minimum_hits": 842,
+      "maximum_hits": 876
+    }
+  ],
+  "preexecution_pins_match": true,
+  "postexecution_pins_unchanged": true,
+  "qualification": "PASS describes original observed fresh native XML only, not its unknown runner exit. Recovery cached command exit0 is separate. Conditional ideal-IID Gaussian diagnostics/fixed-seed wiring only, not calibrated exact PRNG familywise or empirical WEZ accuracy"
+}

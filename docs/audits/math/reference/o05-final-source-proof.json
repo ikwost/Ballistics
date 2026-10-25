@@ -1,0 +1,203 @@
+{
+  "status": "O05 bounded repair frozen; high source/test review PENDING; no documentation closure yet.",
+  "source": {
+    "wheel": "FCE7C07299E5FA22749DA66E553AA8398AA607911D4478505FD225FAA67A7A0A",
+    "helper": "7AB5851A1565D14A82583667C4FF64FB0B652F52D12090A3510DCFD4BD1FA95A",
+    "sheet": "258FAF4F1032C90C120333EAF9F1A5B327E17F9952DD7E9CC4AC4E0370EFDD68"
+  },
+  "scope": "Only active count/start/both realIndex routes and latest selection callback. Sheet, empty return, clamp, listState/effect keys, mount suppression, haptic, viewport/animation/item tap behavior unchanged.",
+  "proof": "For valid n>1 infinite, C=min(10000, floor(MAX/n)) is in [1,10000]. Long count=n*C is in [n,MAX]. With 0<=safe<n, start=floor(C/2)*n+safe is nonnegative and <count (floor(C/2)<=C-1). All casts are proved representable. C=1 retains safe index in one bounded cycle. Finite/singleton branches unchanged. Framework virtual indices are nonnegative, so virtual%n is in [0,n) without addition overflow.",
+  "no_extra_policy": "No n=0 helper guards/caps or negative-virtual-index policy invented; actual Wheel returns on empty. Reorder/count-change/reset and malformed viewport policies remain OPEN.",
+  "tests": "Original core12 byte-identical; corrected native12 byte-identical. Core12/5->12/12; native corrected12/3->12/12. Native9 controls passed before repair, including four first-PASS corrected controls; no fabricated production RED.",
+  "history": "Source-preserving stage1 passed equivalence. Initial native compile-only subList failure, initial12/7, control12/5, observation1/1 and launch-only missing-init stale XML remain immutable qualified history. Stale-B RED stopped at B receipt assertion; final GREEN also executes A-empty assertion.",
+  "cost": "Arithmetic/latest callback O(1); viewport nearest selection O(visible rows), existing Sheet entries O(n). Timing/allocation NOT_RUN; cosmetic historical jitter-free claim is not benchmark evidence.",
+  "limits": "Very large lists use bounded one cycle, no universal endless claim. Public scrim accessibility action/public actual dialog dispatcher verified desktop; physical touch/back/device/optics NOT_RUN with no emulator. DI safety validation NOT_RUN under conditional Koin bypass.",
+  "xml": [
+    {
+      "path": "o05-index-postrepair.xml",
+      "attributes": {
+        "name": "com.eli.ballisticspec.core.ui.components.picker.BallisticWheelIndexBoundaryTest",
+        "tests": "12",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-09T05:53:24.864Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.007"
+      }
+    },
+    {
+      "path": "o05-native-postrepair.xml",
+      "attributes": {
+        "name": "com.eli.ballisticspec.ui.picker.BallisticWheelPickerBoundaryTest",
+        "tests": "12",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-09T05:53:47.474Z",
+        "hostname": "ELIYAHUOST",
+        "time": "13.194"
+      }
+    }
+  ],
+  "compiler_actual_doFirst_false": [
+    {
+      "path": "o05-index-green-executed_core_designsystem_compileDebugKotlin.json",
+      "task": ":core:designsystem:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-index-green-executed_core_domain_compileDebugKotlin.json",
+      "task": ":core:domain:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-index-green-executed_core_model_compileDebugKotlin.json",
+      "task": ":core:model:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-index-green-executed_core_ui_compileDebugKotlin.json",
+      "task": ":core:ui:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-index-green-executed_core_ui_compileDebugUnitTestKotlin.json",
+      "task": ":core:ui:compileDebugUnitTestKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_app_compileDebugKotlin.json",
+      "task": ":app:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_app_compileDebugUnitTestKotlin.json",
+      "task": ":app:compileDebugUnitTestKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_core_data_compileDebugKotlin.json",
+      "task": ":core:data:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_core_designsystem_compileDebugKotlin.json",
+      "task": ":core:designsystem:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_core_domain_compileDebugKotlin.json",
+      "task": ":core:domain:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_core_model_compileDebugKotlin.json",
+      "task": ":core:model:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_core_navigation_compileDebugKotlin.json",
+      "task": ":core:navigation:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_core_ui_compileDebugKotlin.json",
+      "task": ":core:ui:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "task": ":feature:ballistics:api:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "task": ":feature:ballistics:impl:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "task": ":feature:favorites:api:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "task": ":feature:favorites:impl:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "task": ":feature:hitfactor:api:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "task": ":feature:hitfactor:impl:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_feature_settings_api_compileDebugKotlin.json",
+      "task": ":feature:settings:api:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_feature_settings_impl_compileDebugKotlin.json",
+      "task": ":feature:settings:impl:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "task": ":feature:shottimer:api:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "task": ":feature:shottimer:impl:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "task": ":feature:sniper:api:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "task": ":feature:sniper:impl:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_feature_target_api_compileDebugKotlin.json",
+      "task": ":feature:target:api:compileDebugKotlin",
+      "incremental": false
+    },
+    {
+      "path": "o05-native-green-executed_feature_target_impl_compileDebugKotlin.json",
+      "task": ":feature:target:impl:compileDebugKotlin",
+      "incremental": false
+    }
+  ],
+  "protected": [
+    {
+      "packet": "o05-corrected-controls-review-packet.json",
+      "sha256": "8537F4F3178B02269ACCBD3C023D7C1EB6F586A5148FD02F37855D538D595756",
+      "pins_checked": 97,
+      "mismatches": 0
+    },
+    {
+      "packet": "w08-ui-final-review-packet.json",
+      "sha256": "9BBD1196D2D5D9508C59A186A2A81FBC3ED3BFD7783D3BD8CC770982ABEB4D72",
+      "pins_checked": 636,
+      "mismatches": 0
+    },
+    {
+      "packet": "w08-documentation-corrected-review-packet.json",
+      "sha256": "B69CA7D5C4FE8C63E024CBA6A74B1285457462B7B18A6142A6DCBCE97054BB00",
+      "pins_checked": 32,
+      "mismatches": 0
+    }
+  ],
+  "wheel_owned_hunks_reverse_byte_exact": true,
+  "public_signatures_schema_resources_build": "unchanged",
+  "diff_check": "PASS 0"
+}

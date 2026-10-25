@@ -1,0 +1,6 @@
+{
+  "only_delta": "runtime/allocation and physical-device/IME field behavior are NOT_RUN",
+  "stage1_sha256": "C1E36B9A854C702EB34A99823B5B31555D5E5E7B7A3FD05F88C9D8CC0E2BD899",
+  "current_sha256": "4EC252E0A7514567385B2223B05B7A6E99C044CABE18A92FC901FC240FC91A85",
+  "prior_gate_qualification": "First verify_docs exit 0 is retained. Full 137 docs/1304 references summary was observed in tool console, not archived in the thin output file; it retained only OKF 33/0. New all-stream gate is authoritative retained output."
+}

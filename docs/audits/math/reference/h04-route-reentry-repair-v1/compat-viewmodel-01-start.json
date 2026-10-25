@@ -1,0 +1,7 @@
+{
+    "utc":  "2026-10-15T05:57:58.9509058Z",
+    "class":  "HitFactorViewModelTest",
+    "module":  ":feature:hitfactor:impl",
+    "command":  "\u0026 ./scripts/agent/run_test.ps1 -Class HitFactorViewModelTest -Module :feature:hitfactor:impl -q",
+    "initScript":  null
+}

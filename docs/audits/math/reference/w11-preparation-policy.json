@@ -1,0 +1,310 @@
+{
+  "status": "HIGHrepairpreparationpending; only approvedmechanicalseam applied",
+  "actual_baselines": [
+    {
+      "artifact": "w11-helper-red.xml",
+      "summary": {
+        "name": "com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest",
+        "tests": "26",
+        "skipped": "0",
+        "failures": "17",
+        "errors": "0",
+        "timestamp": "2026-10-11T17:02:05.067Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.026"
+      },
+      "methods": [
+        {
+          "name": "earlierThreeE37ControlDidNotOverflowFloatNumerator",
+          "result": "PASS",
+          "first": ""
+        },
+        {
+          "name": "greaterThanTenIsPreservedForExistingConfirmThreshold",
+          "result": "PASS",
+          "first": ""
+        },
+        {
+          "name": "doubleNumeratorOverflowIsUnavailable",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Unavailable milling result"
+        },
+        {
+          "name": "infiniteAngleIsUnavailable",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Unavailable milling result"
+        },
+        {
+          "name": "negativeAngleIsUnavailable",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Unavailable milling result"
+        },
+        {
+          "name": "positiveInfinityIsUnavailable",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Unavailable milling result"
+        },
+        {
+          "name": "nanAngleIsUnavailable",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Unavailable milling result"
+        },
+        {
+          "name": "milFiftyCentimeterReferenceIsFiveHundredMeters",
+          "result": "PASS",
+          "first": ""
+        },
+        {
+          "name": "finalFloatOverflowIsUnavailable",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Unavailable milling result"
+        },
+        {
+          "name": "nanIsUnavailable",
+          "result": "PASS",
+          "first": ""
+        },
+        {
+          "name": "largeFiniteRangeAboveIntIsSupported",
+          "result": "PASS",
+          "first": ""
+        },
+        {
+          "name": "negativeHeightIsUnavailable",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Unavailable milling result"
+        },
+        {
+          "name": "oneMoaRetainsRoundedConstant",
+          "result": "PASS",
+          "first": ""
+        },
+        {
+          "name": "equalLegacyAngleThresholdIsUnavailable",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Unavailable milling result"
+        },
+        {
+          "name": "promotedNumeratorPreservesFiniteFinalFloat",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: expected:<3.0E38> but was:<Infinity>"
+        },
+        {
+          "name": "analyticMoaRelationUsesDeclaredConstant",
+          "result": "PASS",
+          "first": ""
+        },
+        {
+          "name": "negativeInfinityIsUnavailable",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Unavailable milling result"
+        },
+        {
+          "name": "blankDoesNotSubstituteDefault",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Unavailable milling result"
+        },
+        {
+          "name": "malformedDoesNotSubstituteDefault",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Unavailable milling result"
+        },
+        {
+          "name": "zeroHeightIsUnavailable",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Unavailable milling result"
+        },
+        {
+          "name": "validTextRecoversAfterInvalidHelperCall",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError"
+        },
+        {
+          "name": "promotedTextBelowFloatMinimumCanProduceRepresentableResult",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: expected:<1> but was:<0>"
+        },
+        {
+          "name": "nominalPresetStillIgnoresCustomText",
+          "result": "PASS",
+          "first": ""
+        },
+        {
+          "name": "finalFloatZeroUnderflowIsUnavailable",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Unavailable milling result"
+        },
+        {
+          "name": "exactlyTenRangeIsPreservedForExistingConfirmThreshold",
+          "result": "PASS",
+          "first": ""
+        },
+        {
+          "name": "zeroAngleIsUnavailable",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Unavailable milling result"
+        }
+      ]
+    },
+    {
+      "artifact": "w11-display-red-native.xml",
+      "summary": {
+        "name": "com.eli.ballisticspec.ui.sniper.SniperMillingDisplayTest",
+        "tests": "20",
+        "skipped": "0",
+        "failures": "14",
+        "errors": "0",
+        "timestamp": "2026-10-11T16:48:26.139Z",
+        "hostname": "ELIYAHUOST",
+        "time": "93.046"
+      },
+      "methods": [
+        {
+          "name": "cardNegativeInfinityUsesUnavailableHeader",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Failed: assertExists."
+        },
+        {
+          "name": "cardIntSafeMetersWithUnsafeYardsDoesNotShowTransitZero",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Failed: assertExists."
+        },
+        {
+          "name": "cardZeroRetainsExistingCanonicalStateFormatting",
+          "result": "PASS",
+          "first": ""
+        },
+        {
+          "name": "hudLandscapeLargeDoesNotShowTransitSentinel",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Failed: assertExists."
+        },
+        {
+          "name": "cardYardFloatOverflowStillDisplaysFinitePromotedValue",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Failed: assertExists."
+        },
+        {
+          "name": "cardBelowIntDoesNotShowSaturatedOrSentinelIntegers",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Failed: assertExists."
+        },
+        {
+          "name": "hudOrdinaryYardsRetainsExistingConverter",
+          "result": "PASS",
+          "first": ""
+        },
+        {
+          "name": "hudIntSafeMetersWithUnsafeYardsDoesNotShowTransitZero",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Failed: assertExists."
+        },
+        {
+          "name": "hudPortraitLargeDoesNotShowTransitSentinel",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Failed: assertExists."
+        },
+        {
+          "name": "hudMillingAppliesCanonicalMetersAndDismissAction",
+          "result": "androidx.test.espresso.AppNotIdleException",
+          "first": "androidx.test.espresso.AppNotIdleException: Compose did not get idle after 30429 attempts in 60 SECONDS."
+        },
+        {
+          "name": "hudLandscapeNanDoesNotCrashOrFabricateRange",
+          "result": "java.lang.IllegalArgumentException",
+          "first": "java.lang.IllegalArgumentException: Cannot round NaN value."
+        },
+        {
+          "name": "cardPositiveInfinityUsesUnavailableHeader",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Failed: assertExists."
+        },
+        {
+          "name": "hudPortraitNanDoesNotCrashOrFabricateRange",
+          "result": "java.lang.IllegalArgumentException",
+          "first": "java.lang.IllegalArgumentException: Cannot round NaN value."
+        },
+        {
+          "name": "hudPortraitInfinityDoesNotFabricateRange",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Failed: assertExists."
+        },
+        {
+          "name": "cardNegativeFiniteRetainsExistingCanonicalStateFormatting",
+          "result": "PASS",
+          "first": ""
+        },
+        {
+          "name": "cardNanUsesUnavailableHeader",
+          "result": "java.lang.IllegalArgumentException",
+          "first": "java.lang.IllegalArgumentException: current must not be NaN"
+        },
+        {
+          "name": "cardOrdinaryImperialRetainsSuppliedYards",
+          "result": "PASS",
+          "first": ""
+        },
+        {
+          "name": "cardOrdinaryMetersRetainTruncation",
+          "result": "PASS",
+          "first": ""
+        },
+        {
+          "name": "cardDirectInputCallbacksRetainBothHeaderAndIcon",
+          "result": "PASS",
+          "first": ""
+        },
+        {
+          "name": "cardAboveIntDoesNotShowSaturatedOrSentinelIntegers",
+          "result": "java.lang.AssertionError",
+          "first": "java.lang.AssertionError: Failed: assertExists."
+        }
+      ]
+    },
+    {
+      "artifact": "w11-slider-extension-red.xml",
+      "summary": {
+        "name": "com.eli.ballisticspec.ui.sniper.SniperMillingDisplayTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "1",
+        "errors": "0",
+        "timestamp": "2026-10-11T16:54:49.289Z",
+        "hostname": "ELIYAHUOST",
+        "time": "11.342"
+      },
+      "methods": [
+        {
+          "name": "invalidSliderPresentationRetainsCanonicalStateAndRecoversWithoutEmission",
+          "result": "java.lang.IllegalArgumentException",
+          "first": "java.lang.IllegalArgumentException: current must not be NaN"
+        }
+      ]
+    },
+    {
+      "artifact": "w11-dialog-red-fixed.xml",
+      "summary": {
+        "name": "com.eli.ballisticspec.ui.sniper.TargetMillingBoundaryTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "1",
+        "errors": "0",
+        "timestamp": "2026-10-11T16:55:40.239Z",
+        "hostname": "ELIYAHUOST",
+        "time": "71.741"
+      },
+      "methods": [
+        {
+          "name": "overflowingFloatNumeratorStillAppliesRepresentableFinalMeters",
+          "result": "androidx.test.espresso.AppNotIdleException",
+          "first": "androidx.test.espresso.AppNotIdleException: Compose did not get idle after 126743 attempts in 60 SECONDS."
+        }
+      ]
+    }
+  ],
+  "attribution": "Helper26/17actuallegacy-kernel failures/9PASS, FIRSThelpercoverage over reviewedexact oldkernel extraction; true3e38*10 overflow producesInfinity vsfinite3e38, tiny1e-46 oldparsezero. KernelNaN alreadyPASS, nativeNaNdisplay/separateSliderfail genuine. NativeDisplay20/14failure=12header-rounddefects+1SliderNaNdefect+1Customidleharnessfailure, sixcontrolsPASS. NewSlider1/1genuineNaNcompositionexception; state/callbackrecoverylaterGREENonly. NativeCustom3runtimehosthypothesesfailed; stoproute, no publicCustomcallbackRED or full40GREEN.",
+  "approved_scope": "Threefinalsourcefiles only: TargetDialoginternalkernel/format/currentconfirm+Localeimport; HUDexistingdistanceformatspan; Cardheader+Localeimport AND rootexplicitexistingSlider.value nonfiniteonly25f presentationguard. APIs/actionmodels/stringsresources/storage/layout/finiteSlider/units/presets/quantization/truethreshold/always-dismiss unchanged. OriginalCallback500Customtest preservedUNVERIFIED.",
+  "numerical_policy": "FinitepositiveDoubleheight/numerator/range andfiniteangle>.05f; positivefinitefinalFloatmetres. InvalidsentinelNaN internalonly; no fallback76.2 for invalidcustom. Supportvalidhuge noIntcap andsubnormalFloatMIN. Keep MIL10/MOA34.3775; canonicalunits unchanged. Meter/Yard display usesexacttwo-sidedIntDoubleguard, existingordinaryround/truncation; finiteunsafe scientificallyLocaleUS3digits, nonfinite emdash. DialogordinaryFloatyard1.09361f, largeDouble1.09361; HUD/Cardordinaryconverter/.9144f, largeDouble/.9144 distinct. Transit0 neverrendered forunsafe conversion.",
+  "fixed_verification": "Same26helperassertions/tolerancesGREEN. NativeDisplay22 currentmethods with HIGH-approved exclusionONLYexact originalCustomidle method ->21executed; allnumericalfailuresincluded. Independently frozenpresetHUD508 FIRSTbaseline thenGREEN, no replacementofCustom500oracle. ExistingSniperViewModelTest wholeclasscompat800/100000 controls, no solver/statechanges. NativeCustomDialog21 NOT_RUN/UNVERIFIED afterstoppedhostroute. DIunderappbypassNOT_RUN, selectedvsactualcompiler recordsseparate. Device/IME/optical/timingallocationNOT_RUN/TODO.",
+  "cost": "Constant arithmetic perrange; textparse/formatlengthdependent. No sampled solver/Canvas/persistencechanges. No runtimeallocation/speedaccuracyclaims."
+}

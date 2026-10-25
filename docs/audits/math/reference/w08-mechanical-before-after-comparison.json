@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "cases": 8,
+  "packed_bits_per_case": 2000,
+  "metric_bits_per_case": 13,
+  "hits_and_rounds_exact": true,
+  "instructions": "Parse W08_MECHANICAL records from archived XML. Compare all dictionaries including seed, hits, n, metric_bits and packed_bits against baseline JSON using exact equality.",
+  "before_sha256": "9D5139AAA93F2D2C8D3327571B6E450414FDEFDBDC1EDE6FC2D10E2833A5176B",
+  "after_xml_sha256": "31C2D85D7E67F2EA44A3BBF514CEB8FA29A5F3B245FB460A5D68B5CA4A7FD232",
+  "sampling_prefix_byte_exact": true,
+  "source_EOL_qualification": "Tested source had own CRLF write conversion; exact Kotlin tokens unchanged. Final source restores baseline LF. Tested bytes archived separately, not a fresh execution."
+}

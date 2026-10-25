@@ -1,0 +1,1 @@
+PASS: BallisticTrajectoryNearZeroCompatibilityTest (unit, :core:domain)

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "transform": "strict UTF-8 metadata prefix + entire original report bytes",
+  "provenance": "Historical metadata repair only; old review status and native outcomes are preserved, with no native rerun or approval.",
+  "sourceContainer": {
+    "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/manifest.json",
+    "bytes": 4786,
+    "sha256": "654D14784AEAE997026BF8A922F4C2B354440E78D65210B80ECF9DB9B4D140E7"
+  },
+  "sourceArtifactCount": 22,
+  "sourceReportRecord": {
+    "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/result-report.md",
+    "bytes": 4052,
+    "sha256": "8a94a16590651259a8fd66c5df29c51324d5cb13f85ef5bf7af3e974e41148eb"
+  },
+  "rawSnapshot": {
+    "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/result-report.original.snapshot",
+    "bytes": 4052,
+    "sha256": "8A94A16590651259A8FD66C5DF29C51324D5CB13F85EF5BF7AF3E974E41148EB"
+  },
+  "prefix": {
+    "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/metadata-prefix.txt",
+    "bytes": 544,
+    "sha256": "A247E85115C6E3CEB451FCA0874B01C57AB34CF0DE38B85F54D8BE49F1E0D153"
+  },
+  "current": {
+    "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/result-report.md",
+    "bytes": 4596,
+    "sha256": "9EC346DF08F355C11C2EA0CFED5A9C2D720146A670146FDEC990AD3957D7E47C"
+  },
+  "historicalTestAliases": [
+    {
+      "sourceContainer": {
+        "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/manifest.json",
+        "bytes": 4786,
+        "sha256": "654D14784AEAE997026BF8A922F4C2B354440E78D65210B80ECF9DB9B4D140E7"
+      },
+      "originalRecord": {
+        "path": "app/src/test/java/com/eli/ballisticspec/ui/navigation/HitFactorRouteReentryFixture.kt",
+        "bytes": 10863,
+        "sha256": "98f8f0a2f13844a6e148d51eb588fb5f1c54fb7db3bd4b42942da070990851d5"
+      },
+      "frozenDestinationRecord": {
+        "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/frozen-HitFactorRouteReentryFixture.kt",
+        "bytes": 10863,
+        "sha256": "98f8f0a2f13844a6e148d51eb588fb5f1c54fb7db3bd4b42942da070990851d5"
+      }
+    },
+    {
+      "sourceContainer": {
+        "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/manifest.json",
+        "bytes": 4786,
+        "sha256": "654D14784AEAE997026BF8A922F4C2B354440E78D65210B80ECF9DB9B4D140E7"
+      },
+      "originalRecord": {
+        "path": "app/src/test/java/com/eli/ballisticspec/ui/navigation/HitFactorRouteReentryTest.kt",
+        "bytes": 6111,
+        "sha256": "39258a016bf212bbe9699a30677dc04c88a4fc805c3fc1cfd16c3e99286de86a"
+      },
+      "frozenDestinationRecord": {
+        "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/frozen-HitFactorRouteReentryTest.kt",
+        "bytes": 6111,
+        "sha256": "39258a016bf212bbe9699a30677dc04c88a4fc805c3fc1cfd16c3e99286de86a"
+      }
+    }
+  ]
+}

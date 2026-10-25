@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingBoundaryTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-06T16:12:39.572Z" hostname="ELIYAHUOST" time="0.264">
+  <properties/>
+  <testcase name="ar15RiserSightHeightParticipatesInForwardSelfConsistency" classname="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingBoundaryTest" time="0.146"/>
+  <testcase name="finiteVelocityEndpointRootsAreAcceptedAndBeyondBothEndpointsIsNot" classname="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingBoundaryTest" time="0.016"/>
+  <testcase name="metricVelocityTagKeeps800MetersPerSecondAndReportsItsFpsEquivalent" classname="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingBoundaryTest" time="0.009"/>
+  <testcase name="nominalZeroRangeWeakResponseCannotIdentifyAnArbitraryVelocity" classname="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingBoundaryTest" time="0.004"/>
+  <testcase name="blankAndWhitespaceLegacyBulletWeightRetainTheTruing168GrainDefault" classname="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingBoundaryTest" time="0.028"/>
+  <testcase name="impossibleObservationNeverBecomesUsableConvergence" classname="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingBoundaryTest" time="0.004"/>
+  <testcase name="zeroOrNonfiniteRangeIsRejectedBeforeSolving" classname="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingBoundaryTest" time="0.002"/>
+  <testcase name="finiteBcEndpointAndInteriorForwardObservationsHaveSmallResidual" classname="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingBoundaryTest" time="0.015"/>
+  <testcase name="nonfiniteSelectedObservationIsRejectedBeforeSolving" classname="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingBoundaryTest" time="0.003"/>
+  <testcase name="clickObservationUsesTrueRatioButPhysicalMilAndMoaKeepPrecedence" classname="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingBoundaryTest" time="0.02"/>
+  <testcase name="metricZeroDistanceIsUsedAsMetersInForwardSelfConsistency" classname="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingBoundaryTest" time="0.01"/>
+  <testcase name="nonfiniteProfileAndAtmosphereAreRejectedBeforeForwardClamps" classname="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingBoundaryTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

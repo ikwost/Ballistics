@@ -1,0 +1,8 @@
+Docs: 338; references: 1550; explicit resources: 205; referenced test files: 18; modules: 22; roles: 7
+FAIL: docs/architecture/implementation-status.md : Missing reference: ../audits/math/reference/b10-nearzero-execution-review-packet-v2.json
+FAIL: docs/audit-remediation.md : Missing reference: audits/math/reference/b10-nearzero-execution-review-packet-v2.json
+FAIL: docs/audits/math/evidence.md : Missing reference: reference/b10-nearzero-execution-review-packet-v2.json
+FAIL: docs/audits/math/inventory.md : Missing reference: reference/b10-nearzero-execution-review-packet-v2.json
+FAIL: docs/audits/math/report.md : Missing reference: reference/b10-nearzero-execution-review-packet-v2.json
+FAIL: docs/features/ballistic-table.md : Missing reference: ../audits/math/reference/b10-nearzero-execution-review-packet-v2.json
+Documentation checks failed: 6

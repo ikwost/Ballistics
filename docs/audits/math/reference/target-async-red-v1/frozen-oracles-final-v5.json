@@ -1,0 +1,18 @@
+{
+  "reason": "Root-authorized HIGH-confirmed setup-only future Main marshalling readiness: bounded waitUntil drives scheduler.runCurrent while awaiting captured actual outer launch Job completion. No sleeps, advanceUntilIdle, assertion changes or production edits.",
+  "executed_scope": "One named currentGalleryCopyPublishesDeclaredCache source-validation method only; v3/v4 complete suites remain historical exact testsourceversions, not recertified v5 runs.",
+  "tests": [
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageLaunchersFixture.kt",
+      "sha256": "2A0D54E59A75BDA784D852492600C3A4033C9F5E653EE93DA58F76D8C5D61435"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageLaunchersSupersessionTest.kt",
+      "sha256": "B64E07F0C3EFB450FE6C937E2CABBB73C121BDF94B1E37224CEFC323F3A3184E"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageCallerSupersessionTest.kt",
+      "sha256": "E97F4162ECF2473B0D0DE29F1D9E769BCDB3FECFF62101D0A46E5F9E7F60EA8F"
+    }
+  ]
+}

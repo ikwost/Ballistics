@@ -1,0 +1,37 @@
+{
+  "status": "TEST-ONLY diagnostics PREPARED; notexecuted; production/15originalassertionsunchanged",
+  "inputs": "Same two moderatecases/literals:packedrepeat(10,-20);center288,260;radii40,10;frozenprobeoffset60,40;expectedapproxredbboxdx[-20,60]/dy[30,50]diagnosticnotnewtolerance",
+  "observations": "ExactparentSideEffectcomposedresultidentity before capture;replacementnewinstancelatch;requests/currentclock/autoAdvance;redcount/bbox/nearestsamecolorcriterion;CREATE_NEWPNGcaptures. Parentlatchprovesinputonly, notprivateCanvasinternals.",
+  "hold": "No sourcehelperpatch. Later independentW22naiveDouble cancellationlead[1e20f,0,1f,0,-1e20f,0,1f,0]exactmean.5vsactual.25 reservedseparate; notnativeexplanation.",
+  "pinned_files": [
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/WezEllipseCentroidDiagnosticTest.kt",
+      "sha256": "F20B36AB541C20A33E633D0AE6C749C888A88CE490A13B1699E21B483B752253"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/WezEllipseRenderingTest.kt",
+      "sha256": "D6FC0F2B5F896C5B24FF6A5F12B8FE1DE5D025DF19C232402334415FF32D1F84"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-w22-first-canvas-repair-review-packet.json",
+      "sha256": "2D25D7F750773CDE9F76CF23C60A8DC73311E73BF6879BB5AE0B8080E4A8DEE3"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezEllipseGeometry.kt",
+      "sha256": "484FCFD1DBA9E4237FD80F9D8D174354F18FC0A225068661B35F751532BA2B9F"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+      "sha256": "42487EA74140EBF24968D8C5C210B08C9871C98B315927576C2F34306D05B758"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-centroid-diagnostic-firstprep.json",
+      "sha256": "C48C71CCD211F8002C9258B3BD11FFAB3D2A1C4A2B73CE7E7588C5C2E467B973"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-centroid-diagnostic-firstprep.kt.snapshot",
+      "sha256": "F002687C3E66E3E0B5A6EE79EA8B52C714F72B2566165BA4BE3B937F9ACDCF2A"
+    }
+  ],
+  "correction": "ExactcomposedInputlocalcapturedbeforeSheetandlatchedbySideEffect; noeffect-timestatereread. Priorprepandsourcearchived."
+}

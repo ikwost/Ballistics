@@ -1,0 +1,187 @@
+{
+  "status": "T03 bounded documentation frozen; HIGH review pending",
+  "source_high": "9C57E70F3358869D6C248D9C7EE1FC47C3035B7AD780BE9DE46BADFB49AC6F2E",
+  "current_cases": 102,
+  "append_only_documents": 6,
+  "verification": {
+    "full_all_stream_utf8_no_bom": true,
+    "documents": 213,
+    "references": 1407,
+    "okf_concepts": 33,
+    "okf_failures": 0,
+    "native_exit": 0,
+    "diff_exit": 0
+  },
+  "source_tests_resources": "Read-only during documentation",
+  "protected": [
+    {
+      "packet": "t03-final-source-review-packet.json",
+      "sha256": "9C57E70F3358869D6C248D9C7EE1FC47C3035B7AD780BE9DE46BADFB49AC6F2E",
+      "pins_checked": 78,
+      "approved_exceptions": [],
+      "mismatches": 0
+    },
+    {
+      "packet": "t02-final-source-review-packet.json",
+      "sha256": "EAE693C8C045AE25F689A5F6E8009B44DBD0D2E886DBDB9FDD369270218AFC5E",
+      "pins_checked": 94,
+      "approved_exceptions": [],
+      "mismatches": 0
+    },
+    {
+      "packet": "t02-documentation-review-packet.json",
+      "sha256": "332016A53B1D98D0AA2E7F3D9CBCD310A8348F08E878677347B579825AB2FC26",
+      "pins_checked": 25,
+      "approved_exceptions": [
+        {
+          "path": "docs/audits/math/report.md",
+          "reason": "Authorized T03 append, exact previous byte prefix retained"
+        },
+        {
+          "path": "docs/audits/math/evidence.md",
+          "reason": "Authorized T03 append, exact previous byte prefix retained"
+        },
+        {
+          "path": "docs/audits/math/inventory.md",
+          "reason": "Authorized T03 append, exact previous byte prefix retained"
+        },
+        {
+          "path": "docs/audit-remediation.md",
+          "reason": "Authorized T03 append, exact previous byte prefix retained"
+        },
+        {
+          "path": "docs/features/target-analysis.md",
+          "reason": "Authorized T03 append, exact previous byte prefix retained"
+        },
+        {
+          "path": "docs/architecture/implementation-status.md",
+          "reason": "Authorized T03 append, exact previous byte prefix retained"
+        }
+      ],
+      "mismatches": 0
+    },
+    {
+      "packet": "t13-final-source-review-packet.json",
+      "sha256": "B544FBF45311EDF9618353B6BEEA0E72737A0597A8A004FD76461403A0BD8470",
+      "pins_checked": 76,
+      "approved_exceptions": [],
+      "mismatches": 0
+    },
+    {
+      "packet": "t05-final-source-review-packet.json",
+      "sha256": "E2A1B5460AB2C74965014B4B347E299D109AEB358FE7A8BD765000820FDD0F7F",
+      "pins_checked": 38,
+      "approved_exceptions": [],
+      "mismatches": 0
+    },
+    {
+      "packet": "t17-final-source-review-packet.json",
+      "sha256": "5C9A1F350529A6BE5DC74085BE964D876DF6425D7D3186301E35FC0C2C8C8F17",
+      "pins_checked": 93,
+      "approved_exceptions": [],
+      "mismatches": 0
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/t03-append-documentation.py",
+      "sha256": "C2FF31FED31795AD2E8ED6FC1D8B322B2BF2634931BC4FBE06F79017E8ECFA2B"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-doc-audit-remediation.diff",
+      "sha256": "F9DA700C8B5439825A1749CBF5E174EE4A5C6D02E3D942BD8289F09A8C0D96D5"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-doc-before-audit-remediation.md.snapshot",
+      "sha256": "E8260DBD7A29806A70CF9CF173DCD5019438458467A818F20F4E25C24B819179"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-doc-before-evidence.md.snapshot",
+      "sha256": "167E97EB98766F120F8F183AC7B7F905238D691083C559FE21ED6C306B3ED71D"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-doc-before-implementation-status.md.snapshot",
+      "sha256": "6F6742CD06AB33DBBA9A97637B00673BA9B9D1B4B6564C3B641D457FD34DD3A0"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-doc-before-inventory.md.snapshot",
+      "sha256": "2EAEE3225D970916EC5A696092E80F10B7423E5DA8272C4B8457C83C1A45F411"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-doc-before-report.md.snapshot",
+      "sha256": "B611D8CD665506418A71CCA9F6CDE25AC125AEC34357C7DAAAEFC232D8F3FB28"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-doc-before-target-analysis.md.snapshot",
+      "sha256": "8C8FD45FE2AFC850CB730DD2EC29B5DAD91265F7FA718BC6A28FCCC2593793BF"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-doc-diff-exit.json",
+      "sha256": "0849DB4A0B7391D48C2CB70EE4CC4B56672A052B36510FC8199E65323B9B4F4E"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-doc-diff-output.txt",
+      "sha256": "8562F97D6076F00AE2D3C18F9A46F75D4C66D4949FFC01FBD3F96F81B1227C87"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-doc-evidence.diff",
+      "sha256": "EF5538C8BFF10793B5F90F227417C49ED5C029D0D6378AECEFAD7358164A60F5"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-doc-implementation-status.diff",
+      "sha256": "C1F2BF431D7E82AB997800FDF10CF623B011A76A2D7BF68BE921BD6D2A906A68"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-doc-inventory.diff",
+      "sha256": "E4D4D8D42A2683BB3DFE3DCDD6F034162FC4F61F70C57A87F7C868D0B9BE2DCD"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-doc-report.diff",
+      "sha256": "9DC7BA301385EEC95C067CD769BFF3552F5392889DAB2CE252AB1B1984C72906"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-doc-target-analysis.diff",
+      "sha256": "8862F96A1E0F08AFA6E2590003D1C7F7A44C1DE167C644209644818411342392"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-doc-verify-exit.json",
+      "sha256": "7F44E67B6B8BFDCF66A9FE653BA37E08523CFF3D21288D931ECE730F6EE6729B"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-doc-verify-output.txt",
+      "sha256": "4B8DE4DDDC437C81626B464F0742B8E2006BA695BA6352D8E04468281F35663D"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-documentation-append-proof.json",
+      "sha256": "34F925B6EF000DC679CA8685326AE40741A905B7FEA9EB5C1B0942019C41A7C6"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-freeze-documentation.py",
+      "sha256": "AA16769514009DC8C847E93900CCFECEC86046509DA5F3EF22AA75A6AE5FE4C6"
+    },
+    {
+      "path": "docs/audits/math/report.md",
+      "sha256": "0C93105A19A59C4A0DDD9045CD034B37DBA51AB64C34E341262851079F9D14B7"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "sha256": "E8C1C59E8C1114FE69B48C5147855625A577BC1CF9A8997CEE2AEDEBBF3C0BF2"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "sha256": "C202A1882B276CF08F69E30B71FC389285E8399B3099EC7769CAC3EFD1D2B7B7"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "sha256": "742397F92F19C77E1B3187FCA2E8661C8FFCC2A19031AA5FF9827E330394B6F6"
+    },
+    {
+      "path": "docs/features/target-analysis.md",
+      "sha256": "E2D5CBC54E17B971B55286BFDC98768D81DDA1519C42FA0E7841E05072B4B8A3"
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "sha256": "2BF8B1B2EEF39CE91A83B04F994183D83D11D0CD8096755CC15C8B33C9A314C4"
+    }
+  ]
+}

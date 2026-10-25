@@ -1,0 +1,113 @@
+{
+  "audits": [
+    {
+      "bounds": "Inherits finite positive requested station input, table clamped v0[50,2000] and successful 12-second trajectory. Angle branch>.001m; lag floor0. No user wind/direction/gust input.",
+      "callers": [
+        "CalculateBallisticTrajectoryUseCase.invoke -> BallisticTrajectoryCoordinator.trajectoryOutcomeFlow -> table/exporter/column rendering",
+        "BallisticMath.calculateExpectedTrajectoryOffset -> CalculateShotGroupUseCase (table tactical outputs computed but only matching deviationInches consumed)"
+      ],
+      "case_id": "B23",
+      "execution_attempts": 0,
+      "expected_vs_actual": "Source computes lag drift under fixed crosswind then angular correction and fixed1.5 angular gust. These are the observed expressions; no independent full trajectory/wind oracle executed. The1.5 angle multiplier is not identical to recalculating atan2 at1.5 wind speed, so it is explicitly a presentation estimate.",
+      "formulas": "lag=max(interpT-targetM/v0,0); driftM=4.4704*lag; angle=atan2(driftM,targetM) when targetM>.001 else0; MIL=1000*angle; MOA=60*degrees(angle); gust angular values=average angular values*1.5",
+      "initial_audit": "Fresh Sol 6.1 HIGH initial source audit COMPLETE",
+      "inputs_units": "Interpolated flight time seconds, requested station metres, clamped v0 m/s; fixed average crosswind4.4704m/s",
+      "mapping_status": "PASS",
+      "production_fix_authorized": false,
+      "runtime": "NOT_RUN: O(1) source cost per emitted table row, no measured branch latency/allocation",
+      "science": "UNVERIFIED: independent wind-field/lag and1.5 gust-angle provenance/validated support range absent",
+      "source_correctness": "PASS for bounded dimensional/source composition and exact branch identification; no new confirmed defect",
+      "source_path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt",
+      "source_sha256": "9a917c1993d4e00792775358bff004af42530224caa36df129019d3956aefa13",
+      "symbols": [
+        "BallisticTrajectoryMath.calculateTrajectory: deltaT, windDeflectionM, windageAngleRad, windageMOA/MIL, windageGustMOA/MIL"
+      ],
+      "test_status": "NOT_RUN: no focused table wind numerical-reference assertion found in bounded test search; table snapshots/exporter fixture fields are preservation/presentation evidence only",
+      "title": "Independent table fixed crosswind and gust estimate"
+    },
+    {
+      "bounds": "Inherits successful finite table station crossing and12s horizon; no user heading/speed, no signed opposite crossing",
+      "callers": [
+        "CalculateBallisticTrajectoryUseCase.invoke -> BallisticTrajectoryCoordinator.trajectoryOutcomeFlow -> table/exporter/column rendering",
+        "BallisticMath.calculateExpectedTrajectoryOffset -> CalculateShotGroupUseCase (table tactical outputs computed but only matching deviationInches consumed)"
+      ],
+      "case_id": "B24",
+      "execution_attempts": 0,
+      "expected_vs_actual": "A fixed positive perpendicular3mph-equivalent speed produces time-dependent displacement then exact atan2. Unlike sniper B18's configurable heading/sign and small-angle MIL function, this code is independent. No numerical lead oracle executed.",
+      "formulas": "leadM=1.34112*interpT; angle=atan2(leadM,targetM) if targetM>.001 else0; MIL=1000*angle; MOA=60*degrees(angle)",
+      "initial_audit": "Fresh Sol 6.1 HIGH initial source audit COMPLETE",
+      "inputs_units": "Interpolated flight time seconds and requested station metres; fixed perpendicular walker speed1.34112m/s",
+      "mapping_status": "PASS",
+      "production_fix_authorized": false,
+      "runtime": "NOT_RUN: O(1) source operations per emitted table row, no branch benchmark",
+      "science": "UNVERIFIED: chosen walker-speed/geometry scope and field/reference accuracy absent; unit dimensional consistency is not calibration",
+      "source_correctness": "PASS for bounded dimensional/source composition and exact branch identification; no new confirmed defect",
+      "source_path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt",
+      "source_sha256": "9a917c1993d4e00792775358bff004af42530224caa36df129019d3956aefa13",
+      "symbols": [
+        "BallisticTrajectoryMath.calculateTrajectory: leadDeflectionM, leadAngleRad, leadMOA/MIL"
+      ],
+      "test_status": "NOT_RUN: no focused table lead reference found in bounded test search; exporter authored lead fields do not test calculation",
+      "title": "Independent table fixed moving-target lead estimate"
+    },
+    {
+      "bounds": "Angle threshold>.001rad; angle from absolute current-step component values, not interpolated requested-station velocity. Current table loop/zero guards bound successful trajectories, not empirical danger-space support.",
+      "callers": [
+        "CalculateBallisticTrajectoryUseCase.invoke -> BallisticTrajectoryCoordinator.trajectoryOutcomeFlow -> table/exporter/column rendering",
+        "BallisticMath.calculateExpectedTrajectoryOffset -> CalculateShotGroupUseCase (table tactical outputs computed but only matching deviationInches consumed)"
+      ],
+      "case_id": "B25",
+      "execution_attempts": 0,
+      "expected_vs_actual": "Observed fixed-height tangent quotient and0 small-angle fallback. Source uses the loop's endpoint vx/vy when any requested rows cross in that step; time/speed are separately interpolated. No independent station-slope oracle or step-error tolerance executed, so no confirmed interpolation defect is claimed.",
+      "formulas": "fall=atan2(abs(vy),abs(vx)); dangerM=max(.254/tan(fall),0) when fall>.001rad else0; yard conversion via centralized converter",
+      "initial_audit": "Fresh Sol 6.1 HIGH initial source audit COMPLETE",
+      "inputs_units": "Current integration-step vy/vx m/s and fixed target height0.254m, resulting distance metres/yards",
+      "mapping_status": "PASS",
+      "production_fix_authorized": false,
+      "runtime": "NOT_RUN: O(1) per emitted row plus unit conversion, no timing/allocation evidence",
+      "science": "UNVERIFIED: fixed height, small-angle zero fallback and danger-space physical interpretation lack pinned accepted reference",
+      "source_correctness": "PASS for bounded units/nonnegative branch/source identification; numerical row approximation and threshold policy UNVERIFIED",
+      "source_path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt",
+      "source_sha256": "9a917c1993d4e00792775358bff004af42530224caa36df129019d3956aefa13",
+      "symbols": [
+        "BallisticTrajectoryMath.calculateTrajectory: angleOfFallRad, dangerSpaceM/Yds"
+      ],
+      "test_status": "NOT_RUN: no focused table danger-space reference found; sniper/WEZ danger-space tests concern distinct algorithms",
+      "title": "Independent table fixed 10-inch danger-space estimate"
+    },
+    {
+      "bounds": "sigma floor.01m;0..100 percent clamp; independent fixed centered isotropic model, no target shape/uncertainty/user precision fields. Inherits successfully reached table stations.",
+      "callers": [
+        "CalculateBallisticTrajectoryUseCase.invoke -> BallisticTrajectoryCoordinator.trajectoryOutcomeFlow -> table/exporter/column rendering",
+        "BallisticMath.calculateExpectedTrajectoryOffset -> CalculateShotGroupUseCase (table tactical outputs computed but only matching deviationInches consumed)"
+      ],
+      "case_id": "B26",
+      "execution_attempts": 0,
+      "expected_vs_actual": "Observed centered circular Gaussian/Rayleigh-style cumulative expression uses fixed10-inch diameter and1-MOA sigma interpretation. This is independently implemented from WEZ W03-W09 and cannot inherit their test/reference PASS. No literal probability oracle or finiteFloat cancellation study executed.",
+      "formulas": "sigmaM=max((1/60)*(pi/180)*targetM,.01m); percent=clamp(100*(1-exp(-.5*.127^2/sigmaM^2)),0,100)",
+      "initial_audit": "Fresh Sol 6.1 HIGH initial source audit COMPLETE",
+      "inputs_units": "Requested station metres; fixed radius0.127m; angular sigma1MOA converted to radians; percent output",
+      "mapping_status": "PASS",
+      "production_fix_authorized": false,
+      "runtime": "NOT_RUN: O(1) per row, exponential intrinsic; no branch allocation/latency measurement",
+      "science": "UNVERIFIED: empirical dispersion model, meaning of1MOA standard shooter dispersion and range support/probability calibration lack pinned provenance",
+      "source_correctness": "PASS for bounded dimensional/source expression identification; distribution/roundoff accuracy UNVERIFIED",
+      "source_path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt",
+      "source_sha256": "9a917c1993d4e00792775358bff004af42530224caa36df129019d3956aefa13",
+      "symbols": [
+        "BallisticTrajectoryMath.calculateTrajectory: sigmaM, hitProbPercent"
+      ],
+      "test_status": "NOT_RUN: no focused table hit-probability reference found; exporter authored percent fields and legacy WEZ/Bryan Litz assertions do not validate this algorithm",
+      "title": "Independent table fixed circular hit-probability estimate"
+    }
+  ],
+  "provenance": "Recovery writer transcription of six immutable saved transport chunks from completed HIGH reviewer; not a reviewer-authored artifact and not a new audit",
+  "transport_inputs": {
+    "docs/audits/math/reference/domain-record-v1/transport-part1.json": "7137287da4fde616afd9d83cf01dbd2ab4b27bfc2bff2d8b838360d97613f8e1",
+    "docs/audits/math/reference/domain-record-v1/transport-part2.json": "3c13376b65765be1e17c5abc5d8857e7bc0d87d3d07ec2561584f60e9a7b0518",
+    "docs/audits/math/reference/domain-record-v1/transport-part3.json": "f149d128be4c5735c721761e925f6a580c66582a5bd36f0967984a363b3c518e",
+    "docs/audits/math/reference/domain-record-v1/transport-part4.json": "485b886d99e9217c1f57d45bcc178690e190f8e8f2be8a605767d2ea3f8c7f35",
+    "docs/audits/math/reference/domain-record-v1/transport-part5.json": "c71cfdad47c6381c5e0bd8d45d86bd0cf99bd5be2d8752a90d2ad866f1927ffd",
+    "docs/audits/math/reference/domain-record-v1/transport-part6.json": "23236d57fbc7e0254be3c47a41811406330f3ba93576683418daa28ee075b9cd"
+  }
+}

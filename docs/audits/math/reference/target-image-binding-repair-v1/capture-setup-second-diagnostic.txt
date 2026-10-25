@@ -1,0 +1,1 @@
+Second capture helper attempted an absolute path with a Python-interpreted vertical-tab escape. WinError 2 occurred before the first plan/native test invocation. Exact malformed helper bytes remain in run-compat-path-diagnostic.py. Corrected forward-slash absolute path then executed all eleven suites. No application/test correction was needed.

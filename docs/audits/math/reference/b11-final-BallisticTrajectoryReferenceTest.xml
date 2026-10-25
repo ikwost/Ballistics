@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.BallisticTrajectoryReferenceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-08T13:57:44.441Z" hostname="ELIYAHUOST" time="0.057">
+  <properties/>
+  <testcase name="oneYardZeroIsSolvedAtOneYardRatherThanRoundedToOneMetre" classname="com.eli.ballisticspec.domain.util.BallisticTrajectoryReferenceTest" time="0.04"/>
+  <testcase name="tableDropSpeedAndTimeMatchPinnedG1PointMassModel" classname="com.eli.ballisticspec.domain.util.BallisticTrajectoryReferenceTest" time="0.013"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

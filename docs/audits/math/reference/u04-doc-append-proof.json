@@ -1,0 +1,54 @@
+{
+  "records": [
+    {
+      "path": "docs/audits/math/report.md",
+      "before_snapshot": "docs/audits/math/reference/u04-doc-before-report.md.snapshot",
+      "before_sha256": "9C69FFE76C7E324085B33138655B45672574DA308450306A0F1B381C695E819F",
+      "after_sha256": "06F17991640A5BEC5FA5AB69A1AF4DA31A6C636A6D70D82E1D6C3B87F352C36A",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u04-doc-report.md.diff"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "before_snapshot": "docs/audits/math/reference/u04-doc-before-evidence.md.snapshot",
+      "before_sha256": "4EC252E0A7514567385B2223B05B7A6E99C044CABE18A92FC901FC240FC91A85",
+      "after_sha256": "D7BA023B20775875AF0A42ED5A2343AAAA3E70E467C7E7123842CD5BEF7132BC",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u04-doc-evidence.md.diff"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "before_snapshot": "docs/audits/math/reference/u04-doc-before-inventory.md.snapshot",
+      "before_sha256": "284EC1F24BD124007EF0399D2D122447F44D55B582989B3C29B69C8615474B4F",
+      "after_sha256": "4DE569D4DE3C864E9DF2A8F6BC959B95D259FC7054D6B9EBBB97E369934309F9",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u04-doc-inventory.md.diff"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "before_snapshot": "docs/audits/math/reference/u04-doc-before-audit-remediation.md.snapshot",
+      "before_sha256": "FC5D2A43F1654A84338696E653F73845B879F5A48F4C06151ED343E05AE44A1A",
+      "after_sha256": "426DFD9ACDFFA5B83191575EF408262C3D2838D849314550C6E570378AA96D36",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u04-doc-audit-remediation.md.diff"
+    },
+    {
+      "path": "docs/features/favorites-profiles.md",
+      "before_snapshot": "docs/audits/math/reference/u04-doc-before-favorites-profiles.md.snapshot",
+      "before_sha256": "0C3E6098FF18E22F3E2BB255463320C751106E5A35C08EC38B9114A27492C433",
+      "after_sha256": "82B42F7DEF085F3D6CDF907A1279B868384E615F3E4F08D09AD94CAE0FF2BFB4",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u04-doc-favorites-profiles.md.diff"
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "before_snapshot": "docs/audits/math/reference/u04-doc-before-implementation-status.md.snapshot",
+      "before_sha256": "7D9D28F7297E32628C1F1C5A4948A0ABF06630DAD48D174030208280445B7DC8",
+      "after_sha256": "B17C352685E5B3946E2C559DE07CBE0CDBAD11FA21E3758FDC23746B2CCE9C68",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u04-doc-implementation-status.md.diff"
+    }
+  ],
+  "status": "Six append-only U04 records; gates/review pending.",
+  "draft_refinement": "Before freeze, inventory append explicitly notes existing domain alias UnitConverterUtilTest retained but NOT_RUN. No prior prefix changed."
+}

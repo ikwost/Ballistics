@@ -1,0 +1,19 @@
+Native log fixture valid -> 
+Native log fixture wrong-archive -> Native log resolution: Archive hash mismatch
+Native log fixture wrong-raw -> Native log resolution: Raw artifact hash mismatch
+Native log fixture wrong-live -> Native log resolution: Live view pin mismatch
+Native log fixture wrong-source -> Native log resolution: Invalid artifact size or pin
+Native log fixture wrong-manifest -> Native log resolution: Resolution manifest hash mismatch
+Native log fixture altered-lineends -> Native log resolution: Live view is not exact strict reconstruction
+Native log fixture malformed-utf16 -> Native log resolution: Exception calling "GetString" with "3" argument(s): "Unable to translate bytes [00][D8] at index 0 from specified code page to Unicode."
+Native log fixture missing-entry -> Native log resolution: Unexpected archive inventory count
+Native log fixture duplicate-entry -> Native log resolution: Duplicate archive entry
+Native log fixture extra-entry -> Native log resolution: Unexpected archive inventory count
+Native log fixture traversal-entry -> Native log resolution: Unsafe archive entry
+Native log fixture duplicate-alias -> Native log resolution: Duplicate or invalid view alias
+Native log fixture path-escape -> Native log resolution: View logical path or encoding mismatch
+Native log fixture entry-case -> Native log resolution: Archive entry case differs from exact inventory
+Native log fixture wrong-unconverted -> Native log resolution: Unconverted original artifact changed
+Native log fixture archive-path-escape -> Native log resolution: Unsafe resolution path: ../outside.zip
+Native log fixture manifest-path-escape -> Native log resolution: Unsafe resolution path: ../outside-resolution.json
+PASS: 105 helper regression assertions; fake device commands, isolated Git repos, no commits.

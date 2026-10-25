@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.BallisticTrajectoryNearZeroReferenceTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-12T11:42:34.368Z" hostname="ELIYAHUOST" time="0.054">
+  <properties/>
+  <testcase name="imperial200MetreEquivalent" classname="com.eli.ballisticspec.domain.util.BallisticTrajectoryNearZeroReferenceTest" time="0.041"/>
+  <testcase name="imperial100MetreEquivalent" classname="com.eli.ballisticspec.domain.util.BallisticTrajectoryNearZeroReferenceTest" time="0.003"/>
+  <testcase name="metric100MetreFixture" classname="com.eli.ballisticspec.domain.util.BallisticTrajectoryNearZeroReferenceTest" time="0.003"/>
+  <testcase name="metric200MetreFixture" classname="com.eli.ballisticspec.domain.util.BallisticTrajectoryNearZeroReferenceTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

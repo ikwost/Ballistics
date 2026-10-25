@@ -1,0 +1,66 @@
+[
+  {
+    "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WindRoseDial.kt",
+    "before_sha256": "B99DE4C021BF7658BE5B74FC2CF7C34C5C30B032B2D7612DCB0B754B7F39295E",
+    "proposal_sha256": "D71105CD874C1D1027F2F0C24DB3DF9A8BA87FFE13E938D80825C4DEFEDB7698",
+    "inverse_exact": true,
+    "transforms": [
+      {
+        "old": "val currentClock = windBracket.directionClockHour",
+        "new": "val currentClock = WindClockMath.normalizeClockHour(windBracket.directionClockHour)"
+      },
+      {
+        "old": "val currentAngleDeg = WindClockMath.clockToDegrees(currentClock)",
+        "new": "val currentAngleDeg = currentClock?.let(WindClockMath::clockToDegrees)"
+      },
+      {
+        "old": "val clockInt = currentClock.roundToInt().let { if (it <= 0 || it > 12) 12 else it }",
+        "new": "val clockInt = currentClock?.roundToInt()?.let { if (it <= 0 || it > 12) 12 else it }"
+      },
+      {
+        "old": "val directionLabel = when (clockInt) {",
+        "new": "val directionLabel = when (clockInt) {\n        null -> \"\\u2014\""
+      },
+      {
+        "old": "onWindDirectionChanged(initialHour)",
+        "new": "initialHour?.let(onWindDirectionChanged)"
+      },
+      {
+        "old": "onWindDirectionChanged(hour)",
+        "new": "hour?.let(onWindDirectionChanged)"
+      },
+      {
+        "old": "                    // Draw Wind Vector Arrow pointing inwards from origin clock angle\n                    val windOriginRad = (currentAngleDeg - 90.0) * (PI / 180.0)\n                    val startX = center.x + radius * cos(windOriginRad).toFloat()\n                    val startY = center.y + radius * sin(windOriginRad).toFloat()\n\n                    val endX = center.x + (radius * 0.35f) * cos(windOriginRad).toFloat()\n                    val endY = center.y + (radius * 0.35f) * sin(windOriginRad).toFloat()\n\n                    // Wind 1 Average line\n                    drawLine(\n                        color = windColor,\n                        start = Offset(startX, startY),\n                        end = Offset(endX, endY),\n                        strokeWidth = 4.dp.toPx()\n                    )\n\n                    // Arrow head at target inward point\n                    val arrowHeadRad1 = windOriginRad + PI - 0.35\n                    val arrowHeadRad2 = windOriginRad + PI + 0.35\n                    val headLen = 14.dp.toPx()\n\n                    val p1 = Offset(\n                        endX + headLen * cos(arrowHeadRad1).toFloat(),\n                        endY + headLen * sin(arrowHeadRad1).toFloat()\n                    )\n                    val p2 = Offset(\n                        endX + headLen * cos(arrowHeadRad2).toFloat(),\n                        endY + headLen * sin(arrowHeadRad2).toFloat()\n                    )\n\n                    val arrowPath = Path().apply {\n                        moveTo(endX, endY)\n                        lineTo(p1.x, p1.y)\n                        lineTo(p2.x, p2.y)\n                        close()\n                    }\n                    drawPath(arrowPath, color = windColor)\n\n                    // Wind 2 Gust indicator (outer dot)\n                    drawCircle(\n                        color = gustColor.copy(alpha = 0.85f),\n                        radius = 5.dp.toPx(),\n                        center = Offset(startX, startY)\n                    )",
+        "new": "                    if (currentAngleDeg != null) {\n                        // Draw Wind Vector Arrow pointing inwards from origin clock angle\n                        val windOriginRad = (currentAngleDeg - 90.0) * (PI / 180.0)\n                        val startX = center.x + radius * cos(windOriginRad).toFloat()\n                        val startY = center.y + radius * sin(windOriginRad).toFloat()\n\n                        val endX = center.x + (radius * 0.35f) * cos(windOriginRad).toFloat()\n                        val endY = center.y + (radius * 0.35f) * sin(windOriginRad).toFloat()\n\n                        // Wind 1 Average line\n                        drawLine(\n                            color = windColor,\n                            start = Offset(startX, startY),\n                            end = Offset(endX, endY),\n                            strokeWidth = 4.dp.toPx()\n                        )\n\n                        // Arrow head at target inward point\n                        val arrowHeadRad1 = windOriginRad + PI - 0.35\n                        val arrowHeadRad2 = windOriginRad + PI + 0.35\n                        val headLen = 14.dp.toPx()\n\n                        val p1 = Offset(\n                            endX + headLen * cos(arrowHeadRad1).toFloat(),\n                            endY + headLen * sin(arrowHeadRad1).toFloat()\n                        )\n                        val p2 = Offset(\n                            endX + headLen * cos(arrowHeadRad2).toFloat(),\n                            endY + headLen * sin(arrowHeadRad2).toFloat()\n                        )\n\n                        val arrowPath = Path().apply {\n                            moveTo(endX, endY)\n                            lineTo(p1.x, p1.y)\n                            lineTo(p2.x, p2.y)\n                            close()\n                        }\n                        drawPath(arrowPath, color = windColor)\n\n                        // Wind 2 Gust indicator (outer dot)\n                        drawCircle(\n                            color = gustColor.copy(alpha = 0.85f),\n                            radius = 5.dp.toPx(),\n                            center = Offset(startX, startY)\n                        )\n                    }"
+      }
+    ]
+  },
+  {
+    "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+    "before_sha256": "F4BB77A83A8B2B3DB70FBDCFEE9959D3AEE06D61539ECA61E06B318A7223C617",
+    "proposal_sha256": "96D540A10A67978CB66610F31812E89F91D1C3AB0247FA17AF839FCE870813CF",
+    "inverse_exact": true,
+    "transforms": [
+      {
+        "old": "            is SniperUiAction.UpdateWindDirection -> {\n                val deg = (action.clockHour * 30.0f) % 360f",
+        "new": "            is SniperUiAction.UpdateWindDirection -> {\n                val clockHour = WindClockMath.normalizeClockHour(action.clockHour) ?: return\n                val deg = WindClockMath.clockToDegrees(clockHour)"
+      },
+      {
+        "old": "directionClockHour = action.clockHour,",
+        "new": "directionClockHour = clockHour,"
+      }
+    ]
+  },
+  {
+    "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/WindClockMath.kt",
+    "before_sha256": "8FEB36EA5FA49841654D5C4F0491B3680690BE3A21C824DE0C1351884956E020",
+    "proposal_sha256": "C0FA206D210D796A67D4BB63117881A378A5E8B5A8B8C98E9D80C584EE8CDC28",
+    "inverse_exact": true,
+    "transforms": [
+      {
+        "old": "package com.eli.ballisticspec.feature.sniper.ui\n\nimport kotlin.math.atan2\n\n/** Internal clock/pointer conversion seam; legacy behavior retained for the baseline. */\ninternal object WindClockMath {\n    fun clockToDegrees(clockHour: Float): Float = (clockHour * 30.0f) % 360f\n\n    fun clockHourFromPoint(x: Float, y: Float, centerX: Float, centerY: Float): Float {\n        val dx = x - centerX\n        val dy = y - centerY\n        val angleRad = atan2(dy.toDouble(), dx.toDouble())\n        var clockAngleDeg = Math.toDegrees(angleRad) + 90.0\n        if (clockAngleDeg < 0) clockAngleDeg += 360.0\n        return (clockAngleDeg / 30.0).toFloat().coerceIn(0.1f, 12.0f)\n    }\n}\n",
+        "new": "package com.eli.ballisticspec.feature.sniper.ui\n\nimport kotlin.math.atan2\n\n/** Physical clockwise wind origin: top=12, right=3, bottom=6, left=9. */\ninternal object WindClockMath {\n    fun normalizeClockHour(clockHour: Float): Float? {\n        if (!clockHour.isFinite()) return null\n        val remainder = clockHour.toDouble() % 12.0\n        val wrapped = if (remainder < 0.0) remainder + 12.0 else remainder\n        val hour = wrapped.toFloat()\n        // Float rounding can place a direction immediately below twelve at twelve.\n        return if (hour == 0f || hour == 12f) 12f else hour\n    }\n\n    fun clockToDegrees(clockHour: Float): Float {\n        val hour = normalizeClockHour(clockHour) ?: return Float.NaN\n        return (hour % 12f) * 30f\n    }\n\n    fun clockHourFromPoint(x: Float, y: Float, centerX: Float, centerY: Float): Float? {\n        if (!x.isFinite() || !y.isFinite() || !centerX.isFinite() || !centerY.isFinite()) return null\n        val dx = x.toDouble() - centerX.toDouble()\n        val dy = y.toDouble() - centerY.toDouble()\n        if (dx == 0.0 && dy == 0.0) return null\n        var degrees = Math.toDegrees(atan2(dy, dx)) + 90.0\n        if (degrees < 0.0) degrees += 360.0\n        return normalizeClockHour((degrees / 30.0).toFloat())\n    }\n}\n"
+      }
+    ]
+  }
+]

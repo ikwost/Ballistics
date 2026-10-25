@@ -1,0 +1,110 @@
+{
+  "leads": [
+    {
+      "classification": "PERFORMANCE_SOURCE_LEAD_OPEN",
+      "full_lossless_payload": "FINAL67 retained source lead W15. Classification PERFORMANCE_SOURCE_LEAD_OPEN; no new case, no measured retained-heap defect. source_ref=core/ui:8 (pinned path/SHA mechanically expand). Exact anchors: `val labelLayoutCache = remember(textStyle) { mutableMapOf<String, androidx.compose.ui.text.TextLayoutResult>() }`; `val textLayout = labelLayoutCache.getOrPut(labelText) {`; `val textLayout = labelLayoutCache.getOrPut(xLabel) {`; `val losLabelLayout = labelLayoutCache.getOrPut(losStyleKey) {`.\nTrigger: keep chart composition and identical textStyle alive while successive valid trajectory results produce distinct formattedX/Y labels. Branch: Canvas computes result-specific labels then getOrPut retains text layouts in map remembered only bytextStyle. Result-keyed inspection epochs do not clear map. No suspension in insertion; retainedstate crosses recompositions/results synchronously. Reachableguards: production chart gets recalculated results from table parameters; color/font maystay equal; resultreplace clearsinspection under boundedW15repair but absentcachekey. Locale/unit/style changes may incidentally alter/reset labels/style; not everyupdate necessarilygrowsmap. Output: oneTextLayoutResult perdistinct label/style-key untiltextStyle/compositionreset; sourceO(u)storage forunique encounteredlabels; no explicitcap/epocheviction. Evidence: pinned chart fullyread; existingW15result/gesture epochregressions coverstaleinspection, notallocation/cachelifetime. Gap: no allocation/profilebenchmark orbounded-cacheregression run/found. Runtimeperformance/uservisibleimpactUNVERIFIED.",
+      "id": "W15",
+      "source": {
+        "anchors": [
+          "fun BallisticTrajectoryChart(",
+          "fun findClosestPoint(targetDist: Float): DenseTrajectoryPoint? {",
+          "private fun TrajectoryChartHeader(",
+          "private fun TrajectoryInspectorCard(",
+          "val labelLayoutCache = remember(textStyle) { mutableMapOf<String, androidx.compose.ui.text.TextLayoutResult>() }",
+          "val textLayout = labelLayoutCache.getOrPut(labelText) {"
+        ],
+        "classification": "mathematical_mapping",
+        "decision": "APPROVE",
+        "full_file_read": true,
+        "historical_validation": {
+          "end_sha256": "2d12e2730dd949017c44aaf58e3541417debfd78c573e7fc7b2ac8e29e639868",
+          "initial_sha256": "2d12e2730dd949017c44aaf58e3541417debfd78c573e7fc7b2ac8e29e639868",
+          "qualification": "Completed HIGH final accounting retained in transport-part13; recorder does not rerun historical audit."
+        },
+        "ids": [
+          "W15",
+          "U19"
+        ],
+        "index": 8,
+        "module": "core/ui",
+        "original_proposed_role": "caller",
+        "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/chart/BallisticTrajectoryChart.kt",
+        "reason": "Physical trajectory coordinate projection, axis/apex/zero/muzzle presentation, closest-point lookup and inspection conversions; result-key epochs bounded repair preserved, label-cache growth source lead open.",
+        "reviewer_role": "chart-implementation",
+        "role": "implementation",
+        "source_sha256": "2d12e2730dd949017c44aaf58e3541417debfd78c573e7fc7b2ac8e29e639868",
+        "transport": {
+          "anchors_add": [
+            "val labelLayoutCache = remember(textStyle) { mutableMapOf<String, androidx.compose.ui.text.TextLayoutResult>() }",
+            "val textLayout = labelLayoutCache.getOrPut(labelText) {"
+          ],
+          "base_anchors": [
+            "fun BallisticTrajectoryChart(",
+            "fun findClosestPoint(targetDist: Float): DenseTrajectoryPoint? {",
+            "private fun TrajectoryChartHeader(",
+            "private fun TrajectoryInspectorCard("
+          ],
+          "original_anchor_count": 4,
+          "removed_anchors": [],
+          "replaced_anchors": [],
+          "selector": "modules[core/ui][7]"
+        },
+        "whole_file_branches_reviewed": true
+      }
+    },
+    {
+      "classification": "GENERIC_API_SOURCE_LEAD_UNVERIFIED",
+      "full_lossless_payload": "FINAL67 retained source lead U23. Classification GENERIC_API_SOURCE_LEAD_UNVERIFIED; no newcase orconfirmedliveunit/bounddefect. source_ref=core/ui:11 (pinnedpath/SHAmechanicallyexpand). Exact anchors: `var inputText by remember { mutableStateOf(currentValue) }`; `val (parsedValue, errorMessage) = remember(inputText, errInvalid) {`; `val err = validate(parsed)`; `enabled = parsedValue != null,`.\nTrigger: within sameCustomValueInputContent composition, replacecurrentValue orvalidatorsemantics whileinputText/errInvalid unchanged. Branch: initialinputText rememberedwithoutcurrentValuekey; validation rememberedonlyinputText/errInvalid, so replacementvalidateclosurealone doesnotreevaluateacceptedparsedValue. ApplyusesrememberedparsedValue andcurrentonApply. No suspensionparser/validator; upstreamrecomposition possible, materialdynamic-validatorproductiontrigger notdemonstrated. Guards: finiteparsing/lastcallervalidationpresent;blank/malformed/NaN/infinityrejected. Reviewedproductionvalidators fixedpositive/rangebounds, changingacceptanceinlivecaller unproven. Draftpreservationwithupstreamvaluechange mayintentionalpolicy. Output: genericcomponentcanretainexistingdraft/validation whenonlypropschange; doNOTclaimproductionwrong-unitapplication orinvalidacceptancewithoutchangedcallersemantics. Evidence: sharededitorwholefile plusconcretetarget/favorites/tablevalidatorsread;unitlabelscallerowned; transformedfiniteguardrepairremainsintactinBallisticUnitTextField. Gap: no dynamic-validator/currentValue-replacementpolicyregressionrun; lifecycle/edit-draftpolicyOPEN/UNVERIFIED.\nLead anchors beyondthe14additions are evidence citations ONLY, not extra coverage-row additions.",
+      "id": "U23",
+      "source": {
+        "anchors": [
+          "fun CustomValueInputContent(",
+          "fun BallisticCustomValueBottomSheet(",
+          "private fun BallisticCustomValueBottomSheetLightPreview() {",
+          "private fun BallisticCustomValueBottomSheetDarkPreview() {",
+          "var inputText by remember { mutableStateOf(currentValue) }",
+          "val (parsedValue, errorMessage) = remember(inputText, errInvalid) {"
+        ],
+        "classification": "mathematical_mapping",
+        "decision": "APPROVE",
+        "full_file_read": true,
+        "historical_validation": {
+          "end_sha256": "2b144e414908229f874ef6e450a77b137d1ca09efc8079ff2e6e812d55d960d4",
+          "initial_sha256": "2b144e414908229f874ef6e450a77b137d1ca09efc8079ff2e6e812d55d960d4",
+          "qualification": "Completed HIGH final accounting retained in transport-part13; recorder does not rerun historical audit."
+        },
+        "ids": [
+          "U20",
+          "U23"
+        ],
+        "index": 11,
+        "module": "core/ui",
+        "original_proposed_role": "caller",
+        "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/picker/BallisticCustomValueBottomSheet.kt",
+        "reason": "Comma-normalized finite Float parsing and caller validator before Apply; supplied unit semantics stay caller-owned. Remembered validator/key source lead remains unverified.",
+        "reviewer_role": "numeric-validation-implementation",
+        "role": "implementation",
+        "source_sha256": "2b144e414908229f874ef6e450a77b137d1ca09efc8079ff2e6e812d55d960d4",
+        "transport": {
+          "anchors_add": [
+            "var inputText by remember { mutableStateOf(currentValue) }",
+            "val (parsedValue, errorMessage) = remember(inputText, errInvalid) {"
+          ],
+          "base_anchors": [
+            "fun CustomValueInputContent(",
+            "fun BallisticCustomValueBottomSheet(",
+            "private fun BallisticCustomValueBottomSheetLightPreview() {",
+            "private fun BallisticCustomValueBottomSheetDarkPreview() {"
+          ],
+          "original_anchor_count": 4,
+          "removed_anchors": [],
+          "replaced_anchors": [],
+          "selector": "modules[core/ui][10]"
+        },
+        "whole_file_branches_reviewed": true
+      }
+    }
+  ],
+  "provenance": "Parent-authorized MEDIUM sole-writer recording of completed HIGH /root/shared_source_reconciliation, directly received FINAL67 parts0..13. Lost functions.store recovery used only pinned frozen bases and visible completed-task reviewer literals, without re-audit. Exact replacement IDs, reviewer and normalized roles, reasons, universal APPROVE/full_file_read=true and explicit fourteen additions are retained. Source routing only, not scientific/runtime/release approval.",
+  "qualification": "Evidence-only lead anchors do not add route coverage; no runtime defect/repair confirmed."
+}

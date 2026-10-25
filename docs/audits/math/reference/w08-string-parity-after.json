@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "native_exit": 0,
+  "actual_output": "PASS: 75 resource files, 760 keys; argument signatures and required aliases.",
+  "qualification": "Structural only; not language quality certification."
+}

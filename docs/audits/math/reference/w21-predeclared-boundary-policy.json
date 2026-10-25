@@ -1,0 +1,22 @@
+{
+  "status": "PREDECLARED before actual helper outputs",
+  "initial_audit": "Existing registered W21 SOURCE FAIL; retained dormanttargetSizePx with no productioncaller sinceW03. Currentcase102 unchanged.",
+  "limits": "MAXcm1000m expected3.4028235e36px relative2e-6; ordinary1/5 exact; roundedMOA3.43775 abs1e-5; exact subnormal/outputbit controls predeclared",
+  "future_policy": "Only consumed size/range/physicalScale finitepositive; signedzero rejected. Promote size before size*10/range; existing3.43775f factor promoted whenisMoa; finalFloat finite>0. Supportedpositive subnormal accepted, finalunrepresentablezero rejects. No cap/floor. Unrelatedcenter/markfields not guarded.",
+  "inputs": [
+    "FloatMAXcm/1000m/scale1",
+    "10cm/100m/scale1",
+    "50cm/100m/scale1",
+    "MOA10cm/100m/scale1",
+    "MAXcm/MAXm/scale1",
+    "MINcm/10m/scale1",
+    "MINcm/MAXm/scaleMAX",
+    "10cm/100m/scaleMAX",
+    "everyconsumedfieldNaN/positiveInfinity/negativeInfinity/negativezero/positivezero/negative",
+    "MAXcm/1m/scale1 overflow",
+    "MINcm/MAXm/scale1 underflow",
+    "unusednonfinitecenter/mark validconsumedvalues"
+  ],
+  "cost": "O(1) arithmetic/guards, runtime/allocation/paint/field accuracy NOT_RUN",
+  "scope": "FuturetargetSizePxbodyonly; existingcreate/marks/hold/lead and actualCanvas unchanged"
+}

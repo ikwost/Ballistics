@@ -43,3 +43,12 @@ installs packages. To prepare it manually, create `.venv-docs` with Python
 and install `scripts/okf/requirements.txt`. The Python CLI supports `check`
 with `--profile spec|project` and `indexes --check`. Index generation is
 deterministic and must be committed intentionally after review.
+
+A separately registered [historical Target index snapshot](audits/math/reference/target-stopped-index-resolution-v1/resolution-report.md) resolves one original frozen index pin while the logical index remains a current deterministic navigation view. Archival qualification never suppresses ordinary live syntax, metadata or index-freshness checks. The original stopped checkpoint remains INCOMPLETE.
+
+
+### Timer and H04 context-bound archival extensions
+
+The [Timer supplement](audits/math/reference/timer-wait-aware-index-resolution-v1/resolution-report.md) adds three exact current index aliases alongside Target, with full collection validation before qualification. Nine container/section/path/hash bindings distinguish older protocol identities from later review identities. V1 retains 121 live records plus two snapshots; V2 retains 125 plus one. Its new archival navigation concept is disclosed separately.
+
+The separate [H04 supplement](audits/math/reference/h04-route-reentry-metadata-v1/resolution-report.md) reconstructs the report from a strict metadata prefix and its complete original bytes. The 22 original records resolve as 19 retained live artifacts, two historical test aliases to existing frozen copies, and one archived report. Current tests are not claimed unchanged. All current metadata, links, hygiene and deterministic freshness checks remain active; original manifests and recorded native outcomes remain historical.

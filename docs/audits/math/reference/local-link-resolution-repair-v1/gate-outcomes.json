@@ -1,0 +1,43 @@
+{
+  "OKF": "Executed by verify_docs nested verify_okf; see docs combined capture.",
+  "REDAssertionExecutions": 45,
+  "REDFailures": 25,
+  "applicationNativeTests": "NOT_RUN by scope",
+  "baselineRED": {
+    "command": "& ./scripts/agent/test_document_targets.ps1",
+    "endedUtc": "2026-10-15T17:26:31.0949634Z",
+    "exitCode": 1,
+    "log": "baseline-red.combined.log",
+    "startedUtc": "2026-10-15T17:26:30.8365352Z",
+    "streams": "All PowerShell streams merged in invocation order; exception formatted if thrown",
+    "terminatingException": false
+  },
+  "benchmarks": "NOT_RUN by scope",
+  "chronology": "RED includes two additional catch-path assertions for thrown MD/TXT enumeration; fixed original test source is byte-identical in GREEN.",
+  "currentPairPublication": "NOT_RUN; existing pair preserved",
+  "deviceChecks": "NOT_RUN by scope",
+  "documentation": {
+    "command": "& ./scripts/agent/verify_docs.ps1",
+    "endedUtc": "2026-10-15T17:30:03.3141271Z",
+    "exitCode": 0,
+    "log": "docs-gate.combined.log",
+    "startedUtc": "2026-10-15T17:28:28.6203774Z",
+    "streams": "All PowerShell streams merged in invocation order; exception formatted if thrown",
+    "terminatingException": false
+  },
+  "generalHelperGate": {
+    "reason": "Parent explicitly deferred full helper suite until final combined matrix tooling verification.",
+    "status": "NOT_RUN"
+  },
+  "repairAttempts": 1,
+  "targetedAssertions": 43,
+  "targetedGREEN": {
+    "command": "& ./scripts/agent/test_document_targets.ps1",
+    "endedUtc": "2026-10-15T17:27:02.4884136Z",
+    "exitCode": 0,
+    "log": "targeted-green.combined.log",
+    "startedUtc": "2026-10-15T17:27:02.1787453Z",
+    "streams": "All PowerShell streams merged in invocation order; exception formatted if thrown",
+    "terminatingException": false
+  }
+}

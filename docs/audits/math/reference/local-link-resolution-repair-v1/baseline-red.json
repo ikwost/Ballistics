@@ -1,0 +1,9 @@
+{
+    "command":  "\u0026 ./scripts/agent/test_document_targets.ps1",
+    "startedUtc":  "2026-10-15T17:26:30.8365352Z",
+    "endedUtc":  "2026-10-15T17:26:31.0949634Z",
+    "exitCode":  1,
+    "terminatingException":  false,
+    "streams":  "All PowerShell streams merged in invocation order; exception formatted if thrown",
+    "log":  "baseline-red.combined.log"
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.core.ui.components.picker.BallisticWheelIndexBoundaryTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-09T05:53:24.864Z" hostname="ELIYAHUOST" time="0.007">
+  <properties/>
+  <testcase name="singletonCount" classname="com.eli.ballisticspec.core.ui.components.picker.BallisticWheelIndexBoundaryTest" time="0.002"/>
+  <testcase name="singletonStart" classname="com.eli.ballisticspec.core.ui.components.picker.BallisticWheelIndexBoundaryTest" time="0.0"/>
+  <testcase name="ordinaryModuloWraps" classname="com.eli.ballisticspec.core.ui.components.picker.BallisticWheelIndexBoundaryTest" time="0.0"/>
+  <testcase name="maximumCountUsesOneCycle" classname="com.eli.ballisticspec.core.ui.components.picker.BallisticWheelIndexBoundaryTest" time="0.0"/>
+  <testcase name="maximumCountStartRetainsInitialIndex" classname="com.eli.ballisticspec.core.ui.components.picker.BallisticWheelIndexBoundaryTest" time="0.0"/>
+  <testcase name="firstOverflowCountUsesCompleteRepresentableCycles" classname="com.eli.ballisticspec.core.ui.components.picker.BallisticWheelIndexBoundaryTest" time="0.0"/>
+  <testcase name="ordinaryInfiniteCount" classname="com.eli.ballisticspec.core.ui.components.picker.BallisticWheelIndexBoundaryTest" time="0.0"/>
+  <testcase name="ordinaryInfiniteStart" classname="com.eli.ballisticspec.core.ui.components.picker.BallisticWheelIndexBoundaryTest" time="0.0"/>
+  <testcase name="maximumCountModuloRetainsValidIndex" classname="com.eli.ballisticspec.core.ui.components.picker.BallisticWheelIndexBoundaryTest" time="0.0"/>
+  <testcase name="firstOverflowStartUsesHalfTheCompleteCycles" classname="com.eli.ballisticspec.core.ui.components.picker.BallisticWheelIndexBoundaryTest" time="0.0"/>
+  <testcase name="finiteCount" classname="com.eli.ballisticspec.core.ui.components.picker.BallisticWheelIndexBoundaryTest" time="0.0"/>
+  <testcase name="finiteStart" classname="com.eli.ballisticspec.core.ui.components.picker.BallisticWheelIndexBoundaryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

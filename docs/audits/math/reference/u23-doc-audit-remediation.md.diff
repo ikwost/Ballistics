@@ -1,0 +1,13 @@
+--- before/docs/audit-remediation.md
++++ after/docs/audit-remediation.md
+@@ -179,3 +179,10 @@
+ [O05 checkpoint](audits/math/report.md#o05-bounded-picker-indices-and-current-callback-checkpoint-2026-10-09) has high bounded source/test PASS at 23094A4E...8FB50: exact old-expression extraction/equivalence, genuine core 12 / 5 and corrected desktop 12 / 3 RED -> unchanged 24 GREEN. Three defects are repaired (virtual count/start overflow, both modulo routes, stale callback); four corrected fixture controls are first-PASS evidence rather than product defects. Sheet exact original Float selection/order and view policies remain unchanged.
+ 
+ W08 final corrected documentation B69CA7D5...54BB00 has high PASS; old frozen pending statuses/history remain. Current 102/original audits and other work are preserved. Device TODO: physical modal scrim/back and existing picker instrumentation are NOT_RUN because desktop public accessibility/dispatcher coverage does not reproduce physical input and emulator testing is excluded. Timing/allocation, reorder/count-change/reset/invalid viewport policy, wider queue and final current-source scan remain open. This append-only doc batch does not authorize new application work.
++
++
++## U23 bounded conversion boundary closure, 2026-10-09
++
++[U23 checkpoint](audits/math/report.md#u23-converted-canonical-finite-boundary-checkpoint-2026-10-09) has high source/test PASS at 5A09ABC2...5763522: three genuine converted nonfinite callback REDs -> unchanged field 12 GREEN; Setup first coverage and compatibility each pass three. Only the canonical finite guard changes production, before tracking/callback; raw/validation and existing finite behavior remain. Fixture suffix mismatch and aborted capture history are qualified independently, not additional application defects.
++
++O05 corrected documentation 3B136572...715E3603 has final high PASS; historical frozen pending metadata remains. Current 102/history and wider queue remain open. Device TODO: keyboard/IME/cursor and physical process recreation need device evidence because desktop semantics do not reproduce those input/lifecycle paths; no emulator is used. DI correctness under temporary compile-safety bypass, timing/allocation and final current-source scan are NOT_RUN. This documentation batch awaits its separate high gate.

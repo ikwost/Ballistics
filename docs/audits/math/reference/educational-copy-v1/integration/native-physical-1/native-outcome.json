@@ -1,0 +1,9 @@
+{
+    "command":  "./scripts/agent/run_test.ps1 -Module :app -Class ParameterExplanationPhysicalCopyTest -q",
+    "startUtc":  "2026-10-19T10:33:57.0498323Z",
+    "endUtc":  "2026-10-19T10:34:34.5528371Z",
+    "nativeExitCode":  0,
+    "freshTargetXml":  true,
+    "xmlSha256":  "7C9DA887C77199E2A4A1CC58A152FC5B891FD6A3B48E1E6350255D775A845E36",
+    "closedStreamTempDirectory":  "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec-educational-copy-38306f3aacc446a9929fb8a156301f7c"
+}

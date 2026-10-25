@@ -1,0 +1,11 @@
+--- w03-nonincremental-model-attempt1
++++ w06-compat-montecarlo
+@@ -1,7 +1,7 @@
+ // Invocation-only compiler harness. No source/config edits or manual cache deletion.
+ // Verified KGP2.4.20 property precedence: project extraProperties before first lookup.
+ def records = []
+-def prefix = 'w03-nonincremental-model-attempt1'
++def prefix = 'w06-compat-montecarlo'
+ def writeNew = { name, fields ->
+     def artifact = new File(gradle.rootProject.rootDir, "docs/audits/math/reference/${name}.json")
+     def json = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(fields)) + '\n'

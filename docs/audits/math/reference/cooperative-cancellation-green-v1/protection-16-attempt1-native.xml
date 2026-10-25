@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingUseCaseTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-18T15:23:55.405Z" hostname="ELIYAHUOST" time="0.169">
+  <properties/>
+  <testcase name="invoke with MUZZLE_VELOCITY at supersonic Mach 1_2 converges successfully" classname="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingUseCaseTest" time="0.158"/>
+  <testcase name="invoke with MUZZLE_VELOCITY below Mach 1_2 throws IllegalStateException" classname="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingUseCaseTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

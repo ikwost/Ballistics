@@ -1,0 +1,23 @@
+{
+  "status": "HIGH frozen fixture pending; no outputs/source changes",
+  "planning_sha": "42DE61B4C3EFBC71C4BBF51F8DE7AE2B3D05B52D005895E51899D7D4A68C748C",
+  "methods": {
+    "TargetMillingBoundaryTest": 20,
+    "SniperMillingDisplayTest": 18
+  },
+  "clarification": "All Int conversions use exact two-sided Int.MIN_VALUE.toDouble()..Int.MAX_VALUE.toDouble() guard on representedFloat promotedDouble. Signedfinite/zero canonical HUD/card remain ordinary, milling only requires positive. Card treats originalcanonical/conversion safety independently before suppliedtransityards; unusedInt transit0 is never rendered as unavailable actualrange.",
+  "ordinary": "Dialog rounds bothmetres/yards; Card truncatesmetres, retainsprovidedordinaryroundedYards. Dialog500m*1.09361f rounds547; HUD500.75m/.9144f rounds548. Default76.2cm/1.5MIL508m556yd. MOA50cm/1MOA1718.875m1880yd. Slider3.43775->3.4 yields505.55147f +/- .001f; analytic50cm/3.43775MOA500m is not actualslider fixture.",
+  "large_scientific": "Locale.US %.3e. Literal3.000e+09 /3.281e+09 and3.000e+37 /3.281e+37. Stored3.2e38f prints3.200e+38; divideby .9144Double prints3.500e+38. Negative signs retained. OriginalFloat values detailed below independent before outputs.",
+  "stored_float": {
+    "3000000000.0": 3000000000.0,
+    "3e+37": 3.000000106909804e+37,
+    "3.2e+38": 3.19999997882106e+38
+  },
+  "independent_large_yards": {
+    "3000000000.0": 3280839895.0131235,
+    "3.2e+38": 3.4995625315190944e+38
+  },
+  "invalid": "Em dash literal existingUnicode symbol, no newstringresourcekeys. Distinct malformed/blank/NaN/+Inf/-Inf/zero/negative/finalFloatOverflow/finalFloatZeroUnderflow dialog methods. Each invalidfirst assertsunavailable beforeconfirm, later callbacks/dismiss GREENcoverage iffirstfails; individually attribute actual baseline. Native HUD NaN may crashbeforeheader. Invalidrecovery samecomposition, always-dismiss, exactly10noapply,11apply controls.",
+  "native": "SDK34 desktop Robolectric existinglibraries actualcomposables. Dialog800x900dp; Card/defaultHUD400x900dp; methodoverride900x600dp foractualLandscape. NativeHudcallback uses slideridentifiedrangeStart.2 to avoid backgroundHUDslider, current UpdateDistance500 thenSetMillingDialogVisible(false) actions. DirectCardheader/iconcallback controls. No actualdevice/IMEgesture/timingallocation/fieldoptics/DI claims.",
+  "lineage": "Fixtures need no observation/helper seam; production remains snapshotexact before actualRED. Existingfixture assertions/tolerances byte-identical afterrepair. FreshinvocationCREATE_NEW diagnostics for eachclass, archiveXML immediately. SourceprepHIGH afterRED mandatory."
+}

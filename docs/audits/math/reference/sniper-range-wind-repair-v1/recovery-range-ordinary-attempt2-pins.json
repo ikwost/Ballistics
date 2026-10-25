@@ -1,0 +1,668 @@
+{
+    "module":  ":app",
+    "utc":  "2026-10-13T22:53:56.5102729Z",
+    "oracleSha256":  "E7ACF286844F6738538C53BBB8108DC8E308A70E3B74376072A25E1B3C8BE161",
+    "files":  [
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/di/SniperFeatureModule.kt",
+                      "sha256":  "ED63AE5830809BCAE12FF6AF02230B5B8E7051E65DBE9066E4E53BE9EF25F2F5",
+                      "bytes":  2145
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperHudScreen.kt",
+                      "sha256":  "0F217307F780B7280BCFA7D01EFD95BA9D4E219A2764F5C533CE43EBE6EC0EFE",
+                      "bytes":  18906
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperUiState.kt",
+                      "sha256":  "7584E90773A2D4600EFC147E3483F098F435520270E36FBC890BEC0C981A8744",
+                      "bytes":  8276
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+                      "sha256":  "67BBB0708F05A368E615810FFE9BFF5CB5F1E964141BD08112607CE04D169601",
+                      "bytes":  53741
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/WindClockMath.kt",
+                      "sha256":  "C0FA206D210D796A67D4BB63117881A378A5E8B5A8B8C98E9D80C584EE8CDC28",
+                      "bytes":  1272
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/AtmosphericSensorSheet.kt",
+                      "sha256":  "32D519F623F8A31FE6727B6C9C3B32D846B7FB7882729E697B682D6B72C908ED",
+                      "bytes":  22901
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/DensityAltitudeDialog.kt",
+                      "sha256":  "85B39134A217AA781FC04959E646B480CEF50F38C4B1BD686A77F768A0339564",
+                      "bytes":  5597
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/EngagementRangeCard.kt",
+                      "sha256":  "326A1699ECF380B1ECBA69DC31644A2921A20A9DFA346892C9581FDA7C7192C7",
+                      "bytes":  6984
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MirageWindGuideDialog.kt",
+                      "sha256":  "51F3C0E8737AEEFE6B9511D9FD35EFB3F7CC0C953234125397DFCD5FA982A8E6",
+                      "bytes":  6578
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ModeSegmentedSelector.kt",
+                      "sha256":  "D06170101124CFD4218DC9E2A9CE1A028BCE685563EE6910DC3E6A29B1D27948",
+                      "bytes":  3805
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MovingTargetSpeedDialog.kt",
+                      "sha256":  "C1EEF9FAE5E8AFA1B9F55DD1953F09F932C99DB8824A3F75E8CC0781F09D0569",
+                      "bytes":  9697
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MultiTargetRangeCardView.kt",
+                      "sha256":  "C23E46A2C77E6C687D57605DD896D87202035DCD3C8AA11FF4BCDB4F3BD83B01",
+                      "bytes":  19159
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/RangeInputBottomSheet.kt",
+                      "sha256":  "50F85660ABB47E3D2EECD7A33EF9A0F23CBB3B9B3A9726FD1D58407EB6EE018D",
+                      "bytes":  8638
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometry.kt",
+                      "sha256":  "A50603A9CBAAA794C76AB82671411E16CC9CA4ACC0D14899D27911F39710115E",
+                      "bytes":  3067
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt",
+                      "sha256":  "83726527B08EA4E9FBE642AB7FB5B8A8C5AF784D788AB3BFFD41B5369D99687F",
+                      "bytes":  11969
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleChooserDialog.kt",
+                      "sha256":  "8C055C37756E7DCC50E30A9686279C5477FB48043E1C7CA4100FFAB87F64AC19",
+                      "bytes":  3175
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleGestureModifier.kt",
+                      "sha256":  "6DA32683D7E1823FC9FB0F0121B563629E162F28735E6F19F44ED146083C3DD4",
+                      "bytes":  1433
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleScopeOrCardContent.kt",
+                      "sha256":  "A2DD1CCE98A32D40466E46E0BD904898C5407CDC2B333666E9747EDFF6F00DDC",
+                      "bytes":  9568
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperElevationWindCard.kt",
+                      "sha256":  "14649CABBCEC28F8491AF788DCA100638B7F62C1DE3FF3B4112212157E9AA622",
+                      "bytes":  25984
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperHudLayouts.kt",
+                      "sha256":  "FCEB66C522A92BB99DD6D9D4400A028288C77131B9E5F44A1BFA27CCF71B9713",
+                      "bytes":  12570
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperHudTheme.kt",
+                      "sha256":  "2F975723C153D2A9F70A653041B694A21DF9D71A7C725119942EBF6AE78B3D70",
+                      "bytes":  1451
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperHudTopAppBar.kt",
+                      "sha256":  "14DAB0EA541EA3F647D33581D3D38ED0BFDB451F036FD6D47C974864D8DBEA93",
+                      "bytes":  4356
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperInputDeck.kt",
+                      "sha256":  "28B60DB61E898C06A3ED2F097EC93B0D2854573AAEF24E8143E5AD7407125FFE",
+                      "bytes":  4648
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperLargeTurretDialView.kt",
+                      "sha256":  "2286A1CF236968901EE745CF28EA9D8DC0B407A91A2EA00D3BE01273FB316A6B",
+                      "bytes":  16241
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/StickyTacticalHudHeader.kt",
+                      "sha256":  "B229917E396B04CA2C2C795532E1FC051D1FEF64C9F23BB21912998B943A1353",
+                      "bytes":  5034
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TacticalSplitScreenScaffold.kt",
+                      "sha256":  "222DBBC7911BDF1DC3B59403D0CBDE24CBA40FA670AFFD52BAA7D82663885EA6",
+                      "bytes":  2352
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TacticalToolsBottomSheet.kt",
+                      "sha256":  "192BBA0A2FF882B0C8C5110171DB92B16133B1B3AC46534524DE5974474734BC",
+                      "bytes":  8355
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TargetMillingDialog.kt",
+                      "sha256":  "3DC51D50488E22FF5023212DCF360660126AC4A6546B42B7BA4D404A574FD283",
+                      "bytes":  11898
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TrajectoryTruingDialog.kt",
+                      "sha256":  "0DEDB3BF94FDB2456264C778F1609EE8A24E18B24A1FD7FCC312A3C8D81CEF5E",
+                      "bytes":  20720
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TransonicWarningBanner.kt",
+                      "sha256":  "E8E2B1863DC4D6760F6F68E75F796961C671C7137DA604A4990CE69E592ADA47",
+                      "bytes":  2580
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezEllipseGeometry.kt",
+                      "sha256":  "CA9D1EB87BD61233AA7F384769F3D771AC6025B4D2842DFF9047B275D574D785",
+                      "bytes":  4009
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+                      "sha256":  "35BD66319AF5235FE66FEF2F0424617D5598B734CBF999CD1BA23AF2EC374565",
+                      "bytes":  38786
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WindRoseDial.kt",
+                      "sha256":  "271795CB8B111285FEA2961276FA27472485FC590A0DC91BDD25FDD220250963",
+                      "bytes":  15214
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/match/MatchManagementScreen.kt",
+                      "sha256":  "C36A392F476C8C81D28FA258360DDC173DDE1A912A42BD6661D1A86B92E245E0",
+                      "bytes":  36332
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/match/MatchManagementUiState.kt",
+                      "sha256":  "6BF21278C2A7EE6018FC3AE22E739208127F921D30D5A88EC2C00B9DA723028B",
+                      "bytes":  2735
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/match/MatchManagementViewModel.kt",
+                      "sha256":  "8E5A5815D6467DA189C348627DB13D6C7BF28B646AD138443740533E2E2D03DD",
+                      "bytes":  11379
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/AerodynamicJumpPublicationTest.kt",
+                      "sha256":  "468FC03607770733991B09BD42CE214B288ABF4DD957A16A391CAAD7AEDA4EF1",
+                      "bytes":  9709
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/MovingTargetStopwatchTest.kt",
+                      "sha256":  "3899674B1B3E547392EEB713700862DA8236F1D4A5E2855D505B8AD008173E79",
+                      "bytes":  10677
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperAsyncPublicationTest.kt",
+                      "sha256":  "9EE9D7A665E282086BE41F028CF3402D2897EB99DEA1FFEE758AB6CB9DCE2BA0",
+                      "bytes":  27811
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperRangeCardBoundaryTest.kt",
+                      "sha256":  "9E8958517352359C3D05E837207921C2AFA83BF30BE9EC98D10BCC748F844D4B",
+                      "bytes":  12509
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModelTest.kt",
+                      "sha256":  "FD7DC798AE86B531D9239B7FB7AAB1D35B28AB80A50F3CC765A2D126D7C8A463",
+                      "bytes":  31791
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/WindClockBoundaryTest.kt",
+                      "sha256":  "41ED2F9D8382CCA57B5C352CA20BAB84C8C0904DC65C121F6760310DF9DEDB38",
+                      "bytes":  5186
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/WindClockMathTest.kt",
+                      "sha256":  "AEAD9F919B858DBBBE1E6F10119A9740B83EFD8A297F4066EB3483CB74EFB8E4",
+                      "bytes":  1815
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometryTest.kt",
+                      "sha256":  "0280B67E8A9616F36A54D3B080C3352BA108AC889EF4C3D30EBF3E21FDFD69D3",
+                      "bytes":  3991
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleTargetSizeBoundaryTest.kt",
+                      "sha256":  "342C114578B37A2FF2E5B54F6826ECDFF6EF6B7E0D3A2A9F30760E075F70F2B0",
+                      "bytes":  2675
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/components/TargetMillingRangeBoundaryTest.kt",
+                      "sha256":  "05F206A57269916A5219FE2696377A1CF1DE18E4488B7D12669062C483A7F966",
+                      "bytes":  3083
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/components/WezCentroidCancellationTest.kt",
+                      "sha256":  "318197D1FD7FB641E3D32609D1060E266DA7F4FD67F6B265893F34CCED68B54D",
+                      "bytes":  1092
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/components/WezEllipseGeometryTest.kt",
+                      "sha256":  "716A74BAB2B5537AC385A7C438C1DC15911DB251549B3CE0D8C0E00BC7FFF8C9",
+                      "bytes":  3963
+                  },
+                  {
+                      "path":  "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/match/MatchManagementViewModelTest.kt",
+                      "sha256":  "EDB3DE5C0EC91667E21D364E9F04CDF0152C22A3803DF7B34C0D57A6ECE786E3",
+                      "bytes":  5452
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/DensityAltitudeDialogTest.kt",
+                      "sha256":  "5B56A162B147F267278385204051C5D628A1A1B1B716A0AD510E784642381CEF",
+                      "bytes":  2885
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/MovingTargetSpeedDisplayTest.kt",
+                      "sha256":  "CBABB21AC84E77E7C739886934BC9273BB0FF69E5E97D7B6E50936532B17858E",
+                      "bytes":  4900
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/MovingTargetSpeedLargeDisplayTest.kt",
+                      "sha256":  "A6D256637B6E640617817708D389D08BA57A659AD7BB192BFA9665638816E9AD",
+                      "bytes":  1873
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/ReticleCanvasViewTest.kt",
+                      "sha256":  "B1720F094027EEE6174BBEF6D4E81D2BA5DC50C1368259B108BC072D9D2D7BA2",
+                      "bytes":  3948
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/ReticleStageOverlayWithdrawalTest.kt",
+                      "sha256":  "6B98C22BDDC37FA7B8558E6A6F1B593E51543FDD0C193A4E239CE522A27C0262",
+                      "bytes":  3997
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperMillingDisplayTest.kt",
+                      "sha256":  "043BB536A241E017A0B00CD566E723C3C2E81C07FA78FFC0839907FA6C3B1FB2",
+                      "bytes":  6667
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperRangeCardPresentationTest.kt",
+                      "sha256":  "D8217705EB950D082B63EB01236E1973D1C8004A20FD2F6E0719BEF7A562F278",
+                      "bytes":  10548
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/TargetMillingBoundaryTest.kt",
+                      "sha256":  "45414B465F98E5FC3E1287092F2864E7AEB66E94C5A056982EBE2CA056E859B4",
+                      "bytes":  5742
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/TrajectoryTruingDialogTest.kt",
+                      "sha256":  "D4152F31F6CC925152EFAEC76780498122003D172331C51EB4EF215B5DFD3E03",
+                      "bytes":  11668
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/TurretCapacityWithdrawalTest.kt",
+                      "sha256":  "80D1F0A2E327E0275F6D7A646C110721C116727B48ABCD76B23F76DC622ABFAD",
+                      "bytes":  6342
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/WezEllipseRenderingTest.kt",
+                      "sha256":  "B0BB384DD2BB4093C15ED1E552081BD3D49C5D7E1CAFF93E505F9EC9F032864B",
+                      "bytes":  5903
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/WezSheetWithdrawalTest.kt",
+                      "sha256":  "7FC9D3FE620A50846254AFCE527264C8F7F9A3D0AC0E835E4B5C1C1841D9C676",
+                      "bytes":  2301
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/WezTargetContourRenderingTest.kt",
+                      "sha256":  "9C037B688880DC79ADDDC1CEA3716BC3ED4504F77B0EBF85C4E64B03B046CA57",
+                      "bytes":  7058
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/WezTranslatedSummaryRenderingTest.kt",
+                      "sha256":  "6B5BE74E62217142A550677465262F9CEF3F965A5DF432F6D84ACB4A84AC6923",
+                      "bytes":  5446
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/WezVarianceSummaryPresentationTest.kt",
+                      "sha256":  "3489C09A586DC1EE022DE0B5F16C43D9E27D8C0D8541BFFB9704C74A71FCDA3D",
+                      "bytes":  5102
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/WezWilsonCalloutTest.kt",
+                      "sha256":  "11A998B60AC658B5AEB0174EA4CFF443C9A61103AFFFEFC64BDA83C53E4DE6AC",
+                      "bytes":  2491
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/WindRoseDialTest.kt",
+                      "sha256":  "9C3A5AD4A8D0CDD8F1DCC194BE7D18723D0422A17F1447636CBFA4238FBB4368",
+                      "bytes":  8330
+                  },
+                  {
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/WindStoredGustPresentationTest.kt",
+                      "sha256":  "4D0ACD1E4D54FAC15A0BC832411E4A31DEC14E8A549AED1367C28B84B0931822",
+                      "bytes":  5574
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt",
+                      "sha256":  "0974C7D106C2B4C59CBD600BE2A66D06AAC483CC4AB769D70C07A2AF823C6B1B",
+                      "bytes":  5552
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticError.kt",
+                      "sha256":  "715231F99658DD05E7ED02941D34D4EA389301103069E92530E42E0AA46F8E55",
+                      "bytes":  292
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticFormatter.kt",
+                      "sha256":  "579406D2EA1E32E5B141CB5C5CDAAB35AEE2FD841F18E5B1849A72529A1A370F",
+                      "bytes":  2656
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticsModels.kt",
+                      "sha256":  "D68780F539E00BF9163ED0484D6D5DA5E03B4B1DD9EF0D575CD9EF356C9470CA",
+                      "bytes":  11514
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticTrajectoryModels.kt",
+                      "sha256":  "8B61ABB2FEBEAB8777C2FC6E8F7E46204CD1CA25498610C25AA71379A239D7A9",
+                      "bytes":  7113
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/DataError.kt",
+                      "sha256":  "9EBC75A2DBAE34D420C848316B6F550BA36DE1184B309A3A8386B4114F024A54",
+                      "bytes":  301
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/HitFactorModels.kt",
+                      "sha256":  "EBF43528EAA785DB3E93C0485753357A96AFB844B9042AB15D393F410FCCB224",
+                      "bytes":  2711
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/PointF.kt",
+                      "sha256":  "D48FAD0D138FFACFE46685BA4526653009A2B9C43E4D32BD1858A351849B5FBD",
+                      "bytes":  145
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/ProfileInput.kt",
+                      "sha256":  "2DA8CEC4661E5050E93FA6E8FC015FF927E76E6357B655845466CF35F16F1DE4",
+                      "bytes":  1781
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/ProfileSaveError.kt",
+                      "sha256":  "676BD0715D5B7102E04C94722075A11A35996AF349B22615DEB90AF1D5A5A8D8",
+                      "bytes":  605
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/ProfileValidationError.kt",
+                      "sha256":  "A5952159D5665C1E68F030231039238425AFBB16F1CAA19395503249C02941F6",
+                      "bytes":  747
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/Result.kt",
+                      "sha256":  "5997434D963CD7B395EA2981ED1DB59FBF3A5EBC5590D889FC0CA4046286A763",
+                      "bytes":  555
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/SectorModels.kt",
+                      "sha256":  "1C99193C60FB5282AE5439C575FE1EAAE04C9B24C5F24CB775A146F57FC5EA64",
+                      "bytes":  1376
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/ShootingProfile.kt",
+                      "sha256":  "C0A1166F31B80D959097C7371FC3DBBC97C18E31170BA71D945B5A563CB121C4",
+                      "bytes":  4748
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/ShotTimerModels.kt",
+                      "sha256":  "95021724B711B52F2F110113A4844A43701CC412DFA89CEC129A28F87C1EA340",
+                      "bytes":  3551
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
+                      "sha256":  "A8B1C4F909114E9EF79BB04ABC64089B9AC0BDC274215AAD76A40DF69FE46909",
+                      "bytes":  11096
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/TargetContour.kt",
+                      "sha256":  "C5A9F7AEBFDDCAE8D7C948224F978DB0049BC989A1076AC7E2DFA705D9F18A53",
+                      "bytes":  3026
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/TargetDotStyles.kt",
+                      "sha256":  "5ACE44D32E53B0DE163B5FB5CF43248DED264847AEC2D44E5597591C297DE305",
+                      "bytes":  1150
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
+                      "sha256":  "E98D42C1AD84F86F8AE141EA591603E74703DD151631A5F31F4454E225ECAE30",
+                      "bytes":  6286
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt",
+                      "sha256":  "99241DEBFD7C77297BB55F72BCCF3D4762AA388596DAE87725C0D73FD8439151",
+                      "bytes":  12799
+                  },
+                  {
+                      "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
+                      "sha256":  "E18B1850033E14FA1051349C59BEF92444A22872F953851784A6F969676123BF",
+                      "bytes":  13208
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ApplyUnitSystemPresetUseCase.kt",
+                      "sha256":  "4A6F4004ED26C9952E60F712901C2DF1FDDF05312E891BD7390479C59FC6C490",
+                      "bytes":  693
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateBallisticTrajectoryUseCase.kt",
+                      "sha256":  "0ADACD7E05FDEB0CCF1167994C465A8E32A395AF19EC097C8EF130F8EF026480",
+                      "bytes":  1198
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateRiserSightHeightUseCase.kt",
+                      "sha256":  "D4B697CDF69C9938CC75643F822531582817142F09FB7D3A4545DD67B5D870A4",
+                      "bytes":  500
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateShotGroupUseCase.kt",
+                      "sha256":  "C2D90F247026280EEBAA233EB38826B7AA0B2F821445C78F799733C6FD3CE108",
+                      "bytes":  7096
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt",
+                      "sha256":  "1C4ACADCC7B316E6F35922046AE3EB487B2235689A8F59B5555ADE6564D36DDC",
+                      "bytes":  5149
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateWezDistanceCurveUseCase.kt",
+                      "sha256":  "041CDCFD18FE74D45ADA25EDADEEA6FC6F08FD36FD422F83BEAC0063FFF94968",
+                      "bytes":  1183
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetDistanceUnitUseCase.kt",
+                      "sha256":  "D4612BB5F881F8AA239A5278D312EA62F150E3EC066A70B29F4914104A09AC2F",
+                      "bytes":  493
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetGunTypeUseCase.kt",
+                      "sha256":  "493A3F98527B3F8D5A128F9D48FAD6FF54EC8A8A4C9AA88A9B7F73F26BD32828",
+                      "bytes":  753
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetMeasurementUnitUseCase.kt",
+                      "sha256":  "5A0AB1A8F8B5F9F2104420DAD1DFEF6665E4FDE3474637467E2F496E39DA2F4F",
+                      "bytes":  492
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetTurretIncrementUseCase.kt",
+                      "sha256":  "C69D3A91B756EC9E696EE9E228D409D702B5C5B4FCF43C1A3252C234E88CCF2E",
+                      "bytes":  533
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetVelocityUnitUseCase.kt",
+                      "sha256":  "8F80BA278BA1EBA352AAD9F485DFDDB999C9B54936628A65234B3DC01F69F44F",
+                      "bytes":  443
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CleanUpTempImageUseCase.kt",
+                      "sha256":  "8C954C549D0A84FB4B2D625A5E1FC518A96971C9EC8E6265FB556C261C1B507C",
+                      "bytes":  409
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CropTargetDocumentUseCase.kt",
+                      "sha256":  "5B4429677CED6ADA87E5B69150E14BE08B0CD4A4D161E7FC96E66B32DD29E380",
+                      "bytes":  1670
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/DeleteFavoriteProfileUseCase.kt",
+                      "sha256":  "B4FCF3ACD49AD1E437A9605E53691BEF72756FEE7601993783119521E800A70D",
+                      "bytes":  1188
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/FetchOnlineAtmosphericDataUseCase.kt",
+                      "sha256":  "2604B1DA33E08178CE3B3AE86F7FA5CC744F9FE07680CB1370B4E14FC0D7181E",
+                      "bytes":  904
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/FormatShotTimerReportUseCase.kt",
+                      "sha256":  "8CD5BE26086FA0D54B7CBE603ED1F16D3DE65C785FABB30B661CA34B2FD00198",
+                      "bytes":  2407
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/GetFavoritesUseCase.kt",
+                      "sha256":  "9935D7F83B3BCB46B3CD6DBEB5D1D87FF135F80AE1DEA5D3A4D51B48F41F58CA",
+                      "bytes":  965
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/GetProfileByIdUseCase.kt",
+                      "sha256":  "D277A2BC2D8AB95D8581403E687526F6D711EDA27D58116F78E1795C5CAA238A",
+                      "bytes":  509
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/GetReticleDefinitionsUseCase.kt",
+                      "sha256":  "2BDE321CDB8418B5D15A49572DB4A9267F33992ED36B9D9505D58DF60F89FFBC",
+                      "bytes":  6291
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/GetShootingProfilesUseCase.kt",
+                      "sha256":  "D0C57885E172A84D2A96E36830F1BBD59B396A6000604B142ACE60E91218E426",
+                      "bytes":  449
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/HitFactorUseCases.kt",
+                      "sha256":  "329C3E488B799223F31BE42A505595E8A608AAF71AFD328400AAF02E260978A5",
+                      "bytes":  2502
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ImportTargetImageUseCase.kt",
+                      "sha256":  "31A70B61E390FA8CDC92BD4801DFCBA24F97332E1ADB6CF81A8D4252884D8504",
+                      "bytes":  1008
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ObserveActiveCalibrationUseCase.kt",
+                      "sha256":  "5EBB909142FFA98A796D9E24EA78352C73CBE99025FC5E1BEE3A10EF77DD2FB4",
+                      "bytes":  401
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ObserveActiveProfileUseCase.kt",
+                      "sha256":  "E3630FC96E82C67035B8A83C90580FAF9B10382BE42A2FA99A90712B40F732CB",
+                      "bytes":  444
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ObserveUserSettingsUseCase.kt",
+                      "sha256":  "98AEAF6844F0E56D29CCE2E714FC80A67408F1B90872DD6830F3E3AA5ED9820A",
+                      "bytes":  423
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/PlaceCalibrationPointUseCase.kt",
+                      "sha256":  "D1D806368975BA3A03861CA9CC2B3147919E49A8E5ED1DB8AEB8CFE72766DA06",
+                      "bytes":  2279
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/PrepareProfileDraftUseCase.kt",
+                      "sha256":  "F374E5FAE1F84A40A8BA7FCECE46A5BC152C07CAEC577395CBA4AEEA1A8683B2",
+                      "bytes":  10289
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResetActiveCalibrationUseCase.kt",
+                      "sha256":  "CC7D9E405563208E3E24B67AD1F063D7CFAB6D0B11695FB5A97C0DD63695B392",
+                      "bytes":  285
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResetUserSettingsUseCase.kt",
+                      "sha256":  "FE001344EDC538393D2AA6CFA8215EE640A869016C897F37799A8A8AE5E6A244",
+                      "bytes":  648
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResolveBallisticTrajectoryParamsUseCase.kt",
+                      "sha256":  "CB01164334918E01C5B5A432BBC4C0CB2D1B2A90C92A2B4F967D4A7ADCD5D37D",
+                      "bytes":  7929
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/RotateTargetImageUseCase.kt",
+                      "sha256":  "4ADDD9F761A11DF95DE46E5C3A8F56876AA5373949F8393AF0C1B040637D9F66",
+                      "bytes":  1512
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCase.kt",
+                      "sha256":  "1EF720FDB779114B1776B17A6E39A9C3EBEBEFC0C76FD73D9C230AFBF4E9A69F",
+                      "bytes":  7856
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SaveTargetSessionUseCase.kt",
+                      "sha256":  "B2F517BC39E9F07CC8FA1035B0DAE9A4FBA3936F513C702C921E335FA3499760",
+                      "bytes":  806
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt",
+                      "sha256":  "01429016B66C4632CD506C06B1624BED204B194B64EE0D1FAE2061CA4CF017CC",
+                      "bytes":  1795
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ShotTimerUseCases.kt",
+                      "sha256":  "A046BCDF738FDF4D622D596CB788661DB505887EF8730B4370B4C62559EC169B",
+                      "bytes":  2590
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SimulateWezHitProbabilityUseCase.kt",
+                      "sha256":  "04C7CE0D18C0DD38C0061D0584835306811FAD63EB8A43B34E2E664473427E95",
+                      "bytes":  1223
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/TargetImpactOperationsUseCases.kt",
+                      "sha256":  "80155988A04A47144A148CABAB20DBB071AFC47E59696ACD6550B23947F7D29F",
+                      "bytes":  5115
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateActiveCalibrationUseCase.kt",
+                      "sha256":  "18537F03FD76917309F200F7CFEE3F4F9A6B390E255FC71F276EE3282D5B1C01",
+                      "bytes":  520
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt",
+                      "sha256":  "94C1E40BDAC084B159B9650023B2EB9C849216EA95FE0A01B9A3EB121EA5ACF1",
+                      "bytes":  4737
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUserSettingsUseCase.kt",
+                      "sha256":  "64FEC31EF3FFADFAEC43BEE9E251F0653876ABCA56C7E04A4F046CDB9289BDD7",
+                      "bytes":  453
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ValidateAnalysisModeTransitionUseCase.kt",
+                      "sha256":  "27F058D1132F1B19FF3F045A97E034F01107F60A908C9AF696FEDD2AE9C80E22",
+                      "bytes":  1742
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ValidateTrajectoryTruingUseCase.kt",
+                      "sha256":  "165E23A2B8CEFC95EC5A7232CE602F4671DDF83D4CFAB55C53AD5AAA2ED83823",
+                      "bytes":  11959
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/ble/BlePeripheralRepository.kt",
+                      "sha256":  "203966BFF0634BB5BBE4BEFB9F9BD93F317F1A456D14FF6958D6025BD9C8CF41",
+                      "bytes":  1070
+                  },
+                  {
+                      "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/sensor/DeviceSensorRepository.kt",
+                      "sha256":  "5ED7E53695EC9EC39D5D8BDF6DCBC705073640482D2B512DA9D67667437092B9",
+                      "bytes":  626
+                  }
+              ],
+    "class":  "com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest.ordinary*"
+}

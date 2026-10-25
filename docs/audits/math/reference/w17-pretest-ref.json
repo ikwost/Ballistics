@@ -1,0 +1,16 @@
+{
+  "units": "Float MIL = mrad",
+  "fake_primary_values": [
+    0.025,
+    -0.0375
+  ],
+  "tolerance": "Float raw bits exact publication; unchanged existing compatibility tolerances",
+  "cases": 8,
+  "actual_profile": {
+    "twist_inches": 8,
+    "bullet_length_inches": 1.25,
+    "wind_mps": 5,
+    "clock_hour": 3
+  },
+  "accuracy": "Publication agreement only; empirical AJ accuracy OPEN; profile handedness not forwarded and RH raw default preserved"
+}

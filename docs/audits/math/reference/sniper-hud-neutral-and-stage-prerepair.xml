@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="3" failures="3" errors="0" skipped="0" time="0.000" timestamp="2026-10-04T16:58:02" hostname="localhost">
+  <testsuite name="com.eli.ballisticspec.ui.sniper.SniperUnavailablePresentationTest" tests="3" failures="3" errors="0" skipped="0" time="7.718" timestamp="2026-10-04T16:58:02" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="noSolutionCardShowsUnavailableStateInsteadOfZeroDialInstructions" classname="com.eli.ballisticspec.ui.sniper.SniperUnavailablePresentationTest" time="2.731">
+      <failure>java.lang.AssertionError: Failed: assertExists.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Solution unavailable' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at com.eli.ballisticspec.ui.sniper.SniperUnavailablePresentationTest.noSolutionCardShowsUnavailableStateInsteadOfZeroDialInstructions(SniperUnavailablePresentationTest.kt:31)
+</failure>
+    </testcase>
+    <testcase name="noSolutionReticleDoesNotPlaceStageTargetsAtZeroDrop" classname="com.eli.ballisticspec.ui.sniper.SniperUnavailablePresentationTest" time="2.687">
+      <failure>java.lang.AssertionError: No solution must not fabricate stage-target positions
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.eli.ballisticspec.ui.sniper.SniperUnavailablePresentationTest.noSolutionReticleDoesNotPlaceStageTargetsAtZeroDrop(SniperUnavailablePresentationTest.kt:60)
+</failure>
+    </testcase>
+    <testcase name="noSolutionLargeDialShowsUnavailableStateInsteadOfZeroTurrets" classname="com.eli.ballisticspec.ui.sniper.SniperUnavailablePresentationTest" time="2.300">
+      <failure>java.lang.AssertionError: Failed: assertExists.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Solution unavailable' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+	at com.eli.ballisticspec.ui.sniper.SniperUnavailablePresentationTest.noSolutionLargeDialShowsUnavailableStateInsteadOfZeroTurrets(SniperUnavailablePresentationTest.kt:39)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "transform": "UTF-8 prefix bytes + byte-exact original snapshot body",
+  "provenance": "2026-10-13 standalone Favorites GREEN historical report metadata view; no new execution, candidate approval or scientific claim",
+  "sourceManifest": "docs/audits/math/reference/favorites-math-repair-green-v1/green-review-packet.json",
+  "sourceManifestSha256": "821854C7C796F7C76EAA4826A193AE89629F3F806C3209D156CC13EB93D46DF2",
+  "sourceArtifactCount": 95,
+  "sourceReportRecord": {
+    "path": "docs/audits/math/reference/favorites-math-repair-green-v1/repair-report.md",
+    "sha256": "b15017e99f7679fbcfc5f97e0135c513ac7f35c476739ef32de03555072afa58"
+  },
+  "views": [
+    {
+      "rawSnapshotPath": "docs/audits/math/reference/favorites-green-metadata-v1/repair-report.original.snapshot",
+      "rawBytes": 3038,
+      "rawSha256": "B15017E99F7679FBCFC5F97E0135C513AC7F35C476739EF32DE03555072AFA58",
+      "prefixPath": "docs/audits/math/reference/favorites-green-metadata-v1/metadata-prefix.txt",
+      "prefixBytes": 1012,
+      "prefixSha256": "EA29AA270BE71BC1091307989D39E4E3A1936585D7CC7179D1419C8BD8B34900",
+      "livePath": "docs/audits/math/reference/favorites-math-repair-green-v1/repair-report.md",
+      "liveBytes": 4050,
+      "liveSha256": "DE595030C326949E48925D67301B968604267C151BDD4B3405F1097A8E81B759"
+    }
+  ]
+}

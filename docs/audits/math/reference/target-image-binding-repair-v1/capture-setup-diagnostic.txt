@@ -1,0 +1,1 @@
+Initial capture helper could not resolve powershell executable through PATH (WinError 2), before any native test invocation. Corrected to observed absolute WindowsPowerShell process path. This is not a test failure.

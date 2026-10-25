@@ -1,0 +1,245 @@
+{
+  "status": "B20 public scalar-only source/test packet frozen; high review PENDING; no docs edits",
+  "source": {
+    "before": "CF9579F0D3C81357372A0D396955454632E5CCAC4080E08D65511A8E6ADFC062",
+    "after": "9D120408A659893E1E7D65399D3A732D4CD5CDF6A7DBD4A049278B2B368ECDDB",
+    "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt"
+  },
+  "scope": "Only calculateDragAcceleration body changed. All source before/after body matches by exact Unicode text; external comments, live solver and private dormant solveBoreAngle retained. No tables/caller/public interface/API/schema/resources/build changed.",
+  "baseline": "Actual unchanged scalar19 /16assertionRED at19:13:11.886Z; three controls alreadyPASS. Fixed test/oracle/tolerance unchanged aftersource repair. OriginalB20 audit DEAD/LATENT, not retroactively labeled numericalFAIL.",
+  "xml": [
+    {
+      "path": "docs/audits/math/reference/b20-scalar-postrepair.xml",
+      "name": "com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest",
+      "tests": "19",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T19:16:54.518Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.034"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-solver-compat.xml",
+      "name": "com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest",
+      "tests": "17",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T19:17:11.615Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.112"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-pointmass-compat.xml",
+      "name": "com.eli.ballisticspec.domain.util.SniperPointMassReferenceTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T19:17:26.365Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.046"
+    }
+  ],
+  "formula": "Double Math.PI*(1.225*densityRatio)*Cd*speed*speed/(8*703.069579639159*effectiveBC); speed promoted before square, positive .01f floor preserved. Raw finite nonnegative v/Mach/ratio and finitepositiveBC validated before exact positivezero shortcut. Final Float finite>=0; supportedpositive underflow to+0. No caps or v/Mach coherence policy.",
+  "reference": "Fixed 0.01 m/s^2 absolute tolerance; six independently pinned conventionalBC/JBM literals. Frozen prep prose has descriptive m/s? encoding typo only; actual _mps2 policy/test limits/oracle correct and unchanged. No fresh download/field accuracy claim.",
+  "compatibility": "Existing solver17 and pointmass3 assertions/fixtures/contexts unchanged; pointmass historicalstandardzero context remains. Passing livepath compatibility does not create scalarlivecaller or close privateODE zeroing capability.",
+  "cost": "O(log table) existinglookup plusO(1)guards/scalar; dormant timing/allocation NOT_RUN; no latency/calibration/wholeprivatezeroing claim.",
+  "harness": "Actual doFirst compiler records vs selected-only proof distinguished; temporary earlyincrementalfalse, no build/cache mutation, noemulator.",
+  "gates": {
+    "named_tests": "19 /19 +17 /17 +3 /3 PASS, freshXML archived immediately before next run",
+    "diff_check": "PASS exit0: git -c core.safecrlf=false diff --check",
+    "documentation": "NOT_RUN; docs source read-only in this phase"
+  },
+  "protected": [
+    {
+      "packet": "docs/audits/math/reference/w02-final-source-review-packet.json",
+      "sha256": "C7A539FEDA75A8E3410771482AA9C01584141E346A75451C9F1969E66DCD0F08",
+      "verified_pins": 38,
+      "authorized_exceptions": []
+    },
+    {
+      "packet": "docs/audits/math/reference/w02-documentation-review-packet.json",
+      "sha256": "63F8E78E024337E8D6782EC0B864A32C6A44EAC7AA2210C37E58CDF7295797B3",
+      "verified_pins": 22,
+      "authorized_exceptions": []
+    },
+    {
+      "packet": "docs/audits/math/reference/w07-w22-final-source-review-packet.json",
+      "sha256": "6A6CA4CA8DB7E18132E0A87429A8447C6EE6E35AC28086EBD72E0AAF1AE03CCA",
+      "verified_pins": 190,
+      "authorized_exceptions": []
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
+      "sha256": "9D120408A659893E1E7D65399D3A732D4CD5CDF6A7DBD4A049278B2B368ECDDB"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolverTest.kt",
+      "sha256": "6726A204F872C25F46272A5D2D33132BBE042E96597F342F6F9738C57669F95E"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperDragAccelerationReferenceTest.kt",
+      "sha256": "C8004C108675E7F9D115E7A0E7A7EED5689FD781905BA8A88E469C91C97BE595"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperPointMassReferenceTest.kt",
+      "sha256": "2070D9EF1F4BD41DC74C0C891ECE29714D2DA64230906385061C68159951EE1D"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-before-solver.kt.snapshot",
+      "sha256": "CF9579F0D3C81357372A0D396955454632E5CCAC4080E08D65511A8E6ADFC062"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-drag-decimal-reference-output.json",
+      "sha256": "489DF2577A60BB3002140F513F2F119CBCC48460616D81989F344F4A503BD193"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-final-solver.kt.snapshot",
+      "sha256": "9D120408A659893E1E7D65399D3A732D4CD5CDF6A7DBD4A049278B2B368ECDDB"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-pointmass-compat-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-pointmass-compat-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-pointmass-compat-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-pointmass-compat-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-pointmass-compat.init.gradle",
+      "sha256": "28B2284D8F0F61F92129926B494166E17D1517D05B28948D30613CC6F43A4E1A"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-pointmass-compat.xml",
+      "sha256": "3D7B9A9C6BFC8998146A4CA8E3173B0305A656169CCB99CFBBAF513C4E80E06C"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-predeclared-reference-policy.json",
+      "sha256": "31B46FA0215525A80D0CDDCA9782B9475F9CE9D14A4D261E4A5806D2720CE069"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-preparation-review-packet.json",
+      "sha256": "A5ED3428C7EA3F309E60AFC664CBE261ADFB778C2CC8A5234485466AC34D9862"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-pretest-test.kt.snapshot",
+      "sha256": "C8004C108675E7F9D115E7A0E7A7EED5689FD781905BA8A88E469C91C97BE595"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-scalar-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-scalar-green-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-scalar-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-scalar-green-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-scalar-green.init.gradle",
+      "sha256": "A53D027E89F3DDE405BEDCE912DF49913BEAB75BB08AE8C3867E0C81DFE895D1"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-scalar-own.diff",
+      "sha256": "9C6904A6687595A5109B8E1F8498C1F8CADB0DDB0F4E9A99C8B39454C3B0F27A"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-scalar-postrepair.xml",
+      "sha256": "7E5288546F933F9B57FA732B62CD45BC3CE811C3E297CF38E313BB237BC3C56B"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-scalar-prerepair.xml",
+      "sha256": "292A264B5A14EB641D3FD242A77A2B959C5BDCBAD0D82A4FD2C6D1E87136BA10"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-scalar-red-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-scalar-red-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-scalar-red-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-scalar-red-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-scalar-red.init.gradle",
+      "sha256": "11B11502160264B493C60F6841091975F68E9F68A7A1544A39C2D3814769852A"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-solver-compat-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-solver-compat-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-solver-compat-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-solver-compat-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-solver-compat.init.gradle",
+      "sha256": "4E1A8E2A003248E82CDBC57915AC924ED8E96B1F71E8A54B8FE0656C9A326C40"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-solver-compat.xml",
+      "sha256": "9D9087CA48B12C7ED5FEF5335E45CEDE7DC4B316068EA4A0BCD47DECD4260876"
+    },
+    {
+      "path": "docs/audits/math/reference/b20_drag_decimal_reference.py",
+      "sha256": "F069139B302F54504F185E906608506AC784B1C137BBACCD91992CF3AE3060A2"
+    },
+    {
+      "path": "docs/audits/math/reference/jbm_mcg1.txt",
+      "sha256": "0E40F44240ABC62427065D5BF2DB67FE4522A093E8A9A6C839F2ACC930074635"
+    },
+    {
+      "path": "docs/audits/math/reference/jbm_mcg7.txt",
+      "sha256": "7338F3BFA037B9C39C39894C269E1E7D46D81C27397CAAB43A9260EA3607FCD8"
+    },
+    {
+      "path": "docs/audits/math/reference/point_mass_reference.py",
+      "sha256": "D6C8FB3A72D19C265ECAF27AA5DFE99406E55E8F12752095FF8B19A0116894E6"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-documentation-review-packet.json",
+      "sha256": "63F8E78E024337E8D6782EC0B864A32C6A44EAC7AA2210C37E58CDF7295797B3"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-final-source-review-packet.json",
+      "sha256": "C7A539FEDA75A8E3410771482AA9C01584141E346A75451C9F1969E66DCD0F08"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-w22-final-source-review-packet.json",
+      "sha256": "6A6CA4CA8DB7E18132E0A87429A8447C6EE6E35AC28086EBD72E0AAF1AE03CCA"
+    }
+  ]
+}

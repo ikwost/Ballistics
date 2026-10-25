@@ -1,0 +1,16 @@
+{
+    "utc":  "2026-10-15T05:56:36.6314059Z",
+    "nativeExit":  1,
+    "freshXml":  [
+                     {
+                         "skipped":  "0",
+                         "errors":  "0",
+                         "tests":  "12",
+                         "mtimeUtc":  "2026-10-15T05:56:36.4003894Z",
+                         "failures":  "8",
+                         "suiteTimestamp":  "2026-10-15T05:56:18.211Z",
+                         "file":  "TEST-com.eli.ballisticspec.ui.navigation.HitFactorRouteReentryTest.xml"
+                     }
+                 ],
+    "qualification":  "Runner summary/tail, not full Gradle stdout/stderr"
+}

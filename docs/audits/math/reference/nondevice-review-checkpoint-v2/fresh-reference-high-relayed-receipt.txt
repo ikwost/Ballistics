@@ -1,0 +1,65 @@
+Fresh independent HIGH review completed. No new blocking defect found within the bounded conditional-reference scope.
+
+| Fixture group | Disposition |
+|---|---|
+| S1 Wilson, n=1000, k=0/1/500/999/1000 | **READY** as conditional score-interval references |
+| S1 four Gaussian shapes, represented dimensions and inclusive bands | **READY** under the declared ideal IID Gaussian assumptions |
+| S1 normal-speed/normal-angle wind moments | **READY** under the declared independent, untruncated distributions |
+| Original S1 point-mass pair | **NOT_READY**: retained speed/air-speed convergence failure |
+| V2 original executed 21-case point-mass references | **READY**, bounded to the frozen model, inputs and successful domain |
+| Capture-correction aggregation/publication behavior | **READY** for the five specified scenarios; actual retained tests 5/5, exit0 |
+| Corrected generator’s numerical results | **NOT_READY / NOT_RUN**: no corrected-code numerical execution exists |
+| Application S2, empirical accuracy, fixed Java/Float familywise calibration | **NOT_READY / NOT_RUN** |
+
+Numbered findings and qualifications:
+
+1. **V2 preexecution executable attribution is weaker than its protocol attribution.**  
+   `wez-wind-reference-convergence-v2/capture_run.py:21–27` starts the process before computing its recorded script/protocol/register hashes. The prospectively frozen source register contains inputs, but no generator-byte record. The protocol predates generation, and current script/capture/manifest joins match exactly; however, an independently recorded preexecution generator hash is not established by this wrapper. Executed-code attribution therefore retains the coordinated one-writer/no-edit-history assumption. This does not invalidate the stored successful-domain numerical references.
+
+2. **Original failure remains a failure.**  
+   `wez-wind-scientific-acceptance-v1/comparison.json:13` records maximum speed and air-speed discrepancy `2.0249731846888608e-6 m/s`, exceeding `1e-6`. Retained generation/verification exit1 and STOPPED3 checker evidence remain historical. V2 neither explains that failure causally nor converts it retrospectively to PASS.
+
+3. **V2 segmentation is mathematically justified only inside its explicit domain.**  
+   `wez-wind-reference-convergence-v2/independent_reference.py:37–106` uses the positive global Cd minimum, retains `−2 Ω×v`, selects the strictly lower initial knot, decrements its index once, and restarts with exact event time/state. The bound follows from `u·(Ω×u)=0`; its gravity and `Ω×wind` upper bounds are valid. Domain and progress guards reject unsupported cases.
+
+4. **The prospective publication defect is real and boundedly corrected.**  
+   Original `independent_reference.py:124–126,162` can return one empty mode and subsequently raise from `zip(strict=True)` before raw publication. The replacement helper’s `reference_aggregation.py:24–74` records missing/duplicate/unexpected inventories, retains raw structures, rejects invalid groups and preserves valid-channel arithmetic. Successful original21+21 execution is unaffected.
+
+5. **Correction evidence has appropriate causal limits.**  
+   `test_reference_aggregation.py:36–112` exercises the helper and serialized raw-plus-comparison stubs, including exact successful-comparison equality. It does not execute the corrected scientific generator or actual filesystem publication path. Static caller inspection confirms helper binding and missing-row-safe construction; the report correctly limits its claims.
+
+6. **Gaussian readiness is conditional.**  
+   S1 `independent_reference.py:63–121` matches the represented precision/divisor/conversion/dimensions and intended square/circle laws. Current simulator source confirms Mach2/Sg2 disables its transonic multiplier, RETICLE_HOLD removes click bias, and zero remaining SDs isolate mechanical dispersion. Binomial/Bonferroni bands do not prove fixed-PRNG Float familywise calibration or empirical ES-to-sigma validity.
+
+Independent read-only verification established:
+
+- All **45 S1,20 V2,22 correction manifest records** match their recorded raw sizes/SHA256.
+- All **15 relevant current V2 input pins** match.
+- V2’s entire inherited point-mass contract equals S1’s original contract.
+- All **147 channel residual rows and seven maxima** exactly match Python binary64 arithmetic.
+- All **906 segments**, including zero-root trials, retain consistent restarts; **63,900 stored mesh rows** remain inside the declared domain.
+- Minimum speed margin is approximately **154.818m/s**; conservative speed-rate bounds remain negative. Maximum recorded downrange residual is **1.7053e-13m**.
+- Both dry-zero residuals satisfy the unchanged `1e-9m` limit.
+- Original executed generator `8910705D…` reconstructs byte-exactly by reversing only the correction spans. The five solver-related function ASTs are unchanged.
+- Correction protocol/register copies are byte-exact historical copies. Its six preexecution pins precede its retained test invocation.
+- Captures, stdout/stderr hashes, protocol/register joins and manifests agree.
+
+The local79-node table matches the current canonical [JBM G1 table](https://jbmballistics.com/downloads/mcg1.txt); the [JBM index](https://jbmballistics.com/downloads.html) identifies its Cd/Mach columns and BRL provenance. This checks numerical table content, without claiming a newly byte-pinned web download.
+
+Model acceptance remains explicit: conventional BC SI normalization and π/8 drag; current dry T/P zero rather than legacy1.225/340.29; moist live atmosphere; nonzero live Coriolis despite latitude/azimuth0; signed physical lateral displacement distinct from angular hold. No application-output comparison or field-calibration claim follows.
+
+```text
+### [AGENT_HANDSHAKE_RESPONSE]
+Agent: ballistics-math-auditor; fresh bounded independent HIGH reviewer
+Status: COMPLETED
+Attempts: 0 scientific/test executions; read-only source/hash/JSON/arithmetic review
+Files Touched: none
+Verification: manifest/input/capture joins PASS; stored residual/trace checks PASS;
+retained correction tests 5/5 PASS/native0 inspected, not rerun;
+original S1 point-mass FAIL retained; corrected numerical/application/native/device
+execution NOT_RUN
+Summary: conditional references READY as listed; no blocking new defect;
+V2 preexecution executable-pin limitation disclosed. No prior reviewer approval
+was inherited or used. No writes, children, generators, tests, installs, ADB,
+emulator, ARTEMIS, broad diff/matrix or A05 content review.
+```

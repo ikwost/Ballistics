@@ -1,0 +1,29 @@
+[
+  {
+    "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCase.kt",
+    "lines": [
+      138,
+      141
+    ],
+    "behavior": "invoke saves profile, then successful branch invokes selectActiveProfile(profile)",
+    "sha256": "1EF720FDB779114B1776B17A6E39A9C3EBEBEFC0C76FD73D9C230AFBF4E9A69F"
+  },
+  {
+    "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt",
+    "lines": [
+      28,
+      29
+    ],
+    "behavior": "nonnull profile is saved again, then setActiveShootingProfile(profile)",
+    "sha256": "01429016B66C4632CD506C06B1624BED204B194B64EE0D1FAE2061CA4CF017CC"
+  },
+  {
+    "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt",
+    "lines": [
+      1125,
+      1146
+    ],
+    "behavior": "frozen recovery assertions expected one save; actual existing call graph produces two. No source or fixture correction applied after output; pending fresh HIGH review.",
+    "sha256": "EE6467814CA9D3CC36FCBBE5A4B40F381F6084EB330111B79ABB42FAB3A8CBEE"
+  }
+]

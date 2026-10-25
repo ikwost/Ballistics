@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-Command",
+    "& ./scripts/agent/run_test.ps1 -Module :feature:sniper:impl -Class com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest -Plan"
+  ],
+  "exit": 0,
+  "native_tests_executed": false
+}

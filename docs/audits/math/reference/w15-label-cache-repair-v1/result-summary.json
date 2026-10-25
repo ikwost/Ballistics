@@ -1,0 +1,231 @@
+[
+  {
+    "attempt": "cache-attempt1",
+    "xml_summary": {
+      "name": "com.eli.ballisticspec.ui.ballistics.BallisticTrajectoryChartCacheRetentionTest",
+      "tests": "10",
+      "skipped": "0",
+      "failures": "2",
+      "errors": "0",
+      "timestamp": "2026-10-16T02:55:37.098Z",
+      "hostname": "ELIYAHUOST",
+      "time": "18.935"
+    },
+    "native_exit": 1,
+    "cases": [
+      {
+        "name": "densityFontScaleDirectionAndResolverInvalidateSameResultLayouts",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "disposalAndRemountCreateFreshCacheWithoutClaimingGarbageCollection",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "textAndNumericLocalesIndependentlyInvalidateSameResultAndResources",
+        "outcome": "FIXTURE_QUALIFICATION_FAIL",
+        "failure": "org.junit.ComparisonFailure: expected:<[fr-FR]> but was:<[en-US]>"
+      },
+      {
+        "name": "recordsActualCurrentCacheAcross64ResultUpdates",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "repeatedSameResultDrawsDoNotInventLabels",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "distinctResultsWithIdenticalFormattedAxisLabelsDoNotGrowCache",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "metricImperialReplacementDrawsActualUnitLabels",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "styleReplacementCreatesFreshCurrentLabelCache",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "currentEpochCachePolicyRejectsObsoleteKeysAndMoreThan11Entries",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "localizedResourceLosChangesIndependentlyOfUsNumericLocale",
+        "outcome": "FIXTURE_QUALIFICATION_FAIL",
+        "failure": "org.junit.ComparisonFailure: Localized LOS must be independently expected expected:<los_Ligne de vis[?]e (LOS)> but was:<los_Ligne de vis[\u00e9]e (LOS)>"
+      }
+    ]
+  },
+  {
+    "attempt": "cache-attempt2",
+    "xml_summary": {
+      "name": "com.eli.ballisticspec.ui.ballistics.BallisticTrajectoryChartCacheRetentionTest",
+      "tests": "10",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-16T03:29:00.304Z",
+      "hostname": "ELIYAHUOST",
+      "time": "13.318"
+    },
+    "native_exit": 0,
+    "cases": [
+      {
+        "name": "densityFontScaleDirectionAndResolverInvalidateSameResultLayouts",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "disposalAndRemountCreateFreshCacheWithoutClaimingGarbageCollection",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "textAndNumericLocalesIndependentlyInvalidateSameResultAndResources",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "recordsActualCurrentCacheAcross64ResultUpdates",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "repeatedSameResultDrawsDoNotInventLabels",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "distinctResultsWithIdenticalFormattedAxisLabelsDoNotGrowCache",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "metricImperialReplacementDrawsActualUnitLabels",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "styleReplacementCreatesFreshCurrentLabelCache",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "currentEpochCachePolicyRejectsObsoleteKeysAndMoreThan11Entries",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "localizedResourceLosChangesIndependentlyOfUsNumericLocale",
+        "outcome": "PASS",
+        "failure": null
+      }
+    ]
+  },
+  {
+    "attempt": "epoch",
+    "xml_summary": {
+      "name": "com.eli.ballisticspec.ui.ballistics.BallisticTrajectoryChartEpochTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-16T03:29:36.504Z",
+      "hostname": "ELIYAHUOST",
+      "time": "8.172"
+    },
+    "native_exit": 0,
+    "cases": [
+      {
+        "name": "unitOnlyResultReplacementClearsInspection",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "replacingDifferentValuesAtSameRangesClearsThenReopensNewPoint",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "sameResultAngularSelectionRetainsInspection",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "heldOldGestureCannotPublishIntoReplacement",
+        "outcome": "PASS",
+        "failure": null
+      },
+      {
+        "name": "retainedExitTooltipCannotCarryOldResult",
+        "outcome": "PASS",
+        "failure": null
+      }
+    ]
+  },
+  {
+    "attempt": "cache-attempt3",
+    "xml_summary": {
+      "name": "com.eli.ballisticspec.ui.ballistics.BallisticTrajectoryChartCacheRetentionTest",
+      "tests": "10",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-16T03:32:16.943Z",
+      "hostname": "ELIYAHUOST",
+      "time": "13.566"
+    },
+    "native_exit": 0,
+    "cases": [
+      {
+        "name": "densityFontScaleDirectionAndResolverInvalidateSameResultLayouts",
+        "outcome": "PASS"
+      },
+      {
+        "name": "disposalAndRemountCreateFreshCacheWithoutClaimingGarbageCollection",
+        "outcome": "PASS"
+      },
+      {
+        "name": "textAndNumericLocalesIndependentlyInvalidateSameResultAndResources",
+        "outcome": "PASS"
+      },
+      {
+        "name": "recordsActualCurrentCacheAcross64ResultUpdates",
+        "outcome": "PASS"
+      },
+      {
+        "name": "repeatedSameResultDrawsDoNotInventLabels",
+        "outcome": "PASS"
+      },
+      {
+        "name": "distinctResultsWithIdenticalFormattedAxisLabelsDoNotGrowCache",
+        "outcome": "PASS"
+      },
+      {
+        "name": "metricImperialReplacementDrawsActualUnitLabels",
+        "outcome": "PASS"
+      },
+      {
+        "name": "styleReplacementCreatesFreshCurrentLabelCache",
+        "outcome": "PASS"
+      },
+      {
+        "name": "currentEpochCachePolicyRejectsObsoleteKeysAndMoreThan11Entries",
+        "outcome": "PASS"
+      },
+      {
+        "name": "localizedResourceLosChangesIndependentlyOfUsNumericLocale",
+        "outcome": "PASS"
+      }
+    ]
+  }
+]

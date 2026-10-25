@@ -1,0 +1,54 @@
+{
+  "utc": "2026-10-14T04:51:00.684205+00:00",
+  "inherits": {
+    "reservedUtc": "2026-10-13T23:51:50.1696333Z",
+    "paths": [
+      "regression-report.md",
+      "index.md",
+      "review-manifest.json",
+      "review-manifest.sha256.txt",
+      "execution-results.json",
+      "source-versions.json",
+      "preservation.json",
+      "final-status.txt",
+      "final-diff.patch",
+      "owned-files.json",
+      "reserved-paths.json",
+      "derived-final-method-matrix.json",
+      "docs-gate-runner.txt",
+      "docs-gate-runner.raw.bin",
+      "docs-gate-exit.json",
+      "okf-gate-runner.txt",
+      "okf-gate-runner.raw.bin",
+      "okf-gate-exit.json",
+      "current-freshness-runner.txt",
+      "current-freshness-runner.raw.bin",
+      "current-freshness-exit.json"
+    ],
+    "selfHashRule": "Manifest excludes itself and its digest file; all other planned evidence finalized first"
+  },
+  "additionalPaths": [
+    "resume-baseline.json",
+    "resume-report-draft.snapshot",
+    "resume-preservation.snapshot",
+    "resume-final-status.snapshot",
+    "resume-source-versions.snapshot",
+    "resume-status.txt",
+    "resume-diff.patch",
+    "resume-staged.patch",
+    "source-execution-binding.json",
+    "raw-view-verification.json",
+    "source-version-archive.zip",
+    "archive-verification.json",
+    "reserved-recovery-paths.json",
+    "final-preservation.json",
+    "packet-audit.json",
+    "index-review.diff"
+  ],
+  "existingMutablePaths": [
+    "regression-report.md",
+    "preservation.json",
+    "final-status.txt"
+  ],
+  "manifestRule": "No self hash; review-manifest.json and review-manifest.sha256.txt excluded from artifact list; all other leaf artifacts included."
+}

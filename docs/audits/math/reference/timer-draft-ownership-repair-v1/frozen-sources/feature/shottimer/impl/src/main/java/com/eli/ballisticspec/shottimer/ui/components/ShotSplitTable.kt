@@ -1,0 +1,362 @@
+package com.eli.ballisticspec.shottimer.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.eli.ballisticspec.core.common.R
+import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
+import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecEmptyState
+import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
+import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
+import com.eli.ballisticspec.core.model.ShotRecord
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import java.util.Locale
+
+@Composable
+fun ShotSplitTable(
+    splits: ImmutableList<ShotRecord>,
+    modifier: Modifier = Modifier
+) {
+    val subsequentSplits = remember(splits) {
+        if (splits.size >= 2) splits.drop(1).map { it.splitTimeMillis } else emptyList()
+    }
+    val minSplit = remember(subsequentSplits) { subsequentSplits.minOrNull() }
+    val maxSplit = remember(subsequentSplits) { subsequentSplits.maxOrNull() }
+    val hasDistinctSplits = minSplit != null && maxSplit != null && minSplit != maxSplit && splits.size >= 3
+
+    BallisticSpecCard(
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(6.dp)
+        ) {
+            // Visual Cadence Sparkline (when at least 2 shots are recorded)
+            if (splits.size >= 2) {
+                SplitCadenceSparkline(
+                    splits = splits,
+                    minSplit = minSplit ?: 0L,
+                    maxSplit = maxSplit ?: 1L,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(36.dp)
+                        .padding(horizontal = 12.dp, vertical = 4.dp)
+                )
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp)
+                )
+            }
+
+            // Header Row
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.shot_timer_col_shot_num),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.width(48.dp),
+                    textAlign = TextAlign.Start
+                )
+                Text(
+                    text = stringResource(R.string.shot_timer_split),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f),
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    text = stringResource(R.string.shot_timer_col_total_time),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.End,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.width(95.dp)
+                )
+            }
+
+            HorizontalDivider(
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
+            )
+
+            if (splits.isEmpty()) {
+                BallisticSpecEmptyState(
+                    title = stringResource(R.string.shot_timer_no_shots),
+                    subtitle = "",
+                    icon = BallisticIcons.Analytics,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 16.dp)
+                )
+            } else {
+                val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+
+                androidx.compose.runtime.LaunchedEffect(splits.size) {
+                    if (splits.isNotEmpty()) {
+                        listState.scrollToItem(splits.size - 1)
+                    }
+                }
+
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    itemsIndexed(
+                        items = splits,
+                        key = { _, item -> item.id },
+                        contentType = { _, _ -> "shot_split_row" }
+                    ) { index, shot ->
+                        val isEven = index % 2 == 0
+                        val rowBg = if (isEven) {
+                            MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.45f)
+                        } else {
+                            Color.Transparent
+                        }
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(MaterialTheme.shapes.small)
+                                .background(rowBg)
+                                .padding(horizontal = 8.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "#${shot.shotNumber}",
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.width(48.dp),
+                                textAlign = TextAlign.Start
+                            )
+
+                            Box(
+                                modifier = Modifier.weight(1f),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (shot.shotNumber == 1) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.Center
+                                    ) {
+                                        Text(
+                                            text = String.format(Locale.US, "%.2fs", shot.splitTimeMillis / 1000.0),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            fontFamily = FontFamily.Monospace,
+                                            color = MaterialTheme.colorScheme.onSurface
+                                        )
+                                        androidx.compose.foundation.layout.Spacer(modifier = Modifier.width(5.dp))
+                                        Surface(
+                                            shape = CircleShape,
+                                            color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f)
+                                        ) {
+                                            Text(
+                                                text = "1st",
+                                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                                            )
+                                        }
+                                    }
+                                } else {
+                                    val isBest = hasDistinctSplits && shot.splitTimeMillis == minSplit
+                                    val isSlow = hasDistinctSplits && shot.splitTimeMillis == maxSplit
+
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.Center
+                                    ) {
+                                        Text(
+                                            text = String.format(Locale.US, "+%.2fs", shot.splitTimeMillis / 1000.0),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            fontFamily = FontFamily.Monospace,
+                                            color = if (isBest) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary,
+                                            textAlign = TextAlign.Center
+                                        )
+                                        if (isBest) {
+                                            androidx.compose.foundation.layout.Spacer(modifier = Modifier.width(5.dp))
+                                            Surface(
+                                                shape = CircleShape,
+                                                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f)
+                                            ) {
+                                                Text(
+                                                    text = stringResource(R.string.shot_timer_badge_best),
+                                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                                                    fontWeight = FontWeight.Black,
+                                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                                                )
+                                            }
+                                        } else if (isSlow) {
+                                            androidx.compose.foundation.layout.Spacer(modifier = Modifier.width(5.dp))
+                                            Surface(
+                                                shape = CircleShape,
+                                                color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.7f)
+                                            ) {
+                                                Text(
+                                                    text = stringResource(R.string.shot_timer_badge_slow),
+                                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                                                    fontWeight = FontWeight.Black,
+                                                    color = MaterialTheme.colorScheme.onErrorContainer,
+                                                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            val deltaToPar = shot.deltaToParMillis
+                            val lateLabel = stringResource(R.string.shot_timer_badge_late)
+                            val totalTimeText = when {
+                                shot.isOvertimePenalty && deltaToPar != null -> {
+                                    String.format(Locale.US, "%.2fs (+%.2fs OT)", shot.absoluteTimeMillis / 1000.0, deltaToPar / 1000.0)
+                                }
+                                shot.isWithinGraceWindow && deltaToPar != null -> {
+                                    String.format(Locale.US, "%.2fs (+%.2fs Grace)", shot.absoluteTimeMillis / 1000.0, deltaToPar / 1000.0)
+                                }
+                                shot.isLate && deltaToPar != null -> {
+                                    String.format(Locale.US, "%.2fs (+%.2fs)", shot.absoluteTimeMillis / 1000.0, deltaToPar / 1000.0)
+                                }
+                                shot.isLate -> {
+                                    String.format(Locale.US, "%.2fs (%s)", shot.absoluteTimeMillis / 1000.0, lateLabel)
+                                }
+                                else -> {
+                                    String.format(Locale.US, "%.2fs", shot.absoluteTimeMillis / 1000.0)
+                                }
+                            }
+
+                            val totalTimeColor = when {
+                                shot.isOvertimePenalty -> MaterialTheme.colorScheme.error
+                                shot.isWithinGraceWindow -> MaterialTheme.colorScheme.tertiary
+                                shot.isLate -> MaterialTheme.colorScheme.error
+                                else -> MaterialTheme.colorScheme.onSurface
+                            }
+
+                            Text(
+                                text = totalTimeText,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = FontFamily.Monospace,
+                                textAlign = TextAlign.End,
+                                color = totalTimeColor,
+                                modifier = Modifier.width(95.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SplitCadenceSparkline(
+    splits: List<ShotRecord>,
+    minSplit: Long,
+    maxSplit: Long,
+    modifier: Modifier = Modifier
+) {
+    val spread = (maxSplit - minSplit).coerceAtLeast(1L).toFloat()
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val tertiaryColor = MaterialTheme.colorScheme.tertiary
+    val errorColor = MaterialTheme.colorScheme.error
+    val neutralColor = MaterialTheme.colorScheme.outlineVariant
+
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.Bottom
+    ) {
+        splits.forEach { shot ->
+            val isFirst = shot.shotNumber == 1
+            val fraction = if (isFirst) {
+                0.5f
+            } else if (minSplit == maxSplit) {
+                0.6f
+            } else {
+                ((shot.splitTimeMillis - minSplit).toFloat() / spread).coerceIn(0.2f, 1.0f)
+            }
+
+            val barColor = when {
+                shot.isLate -> errorColor
+                isFirst -> neutralColor
+                shot.splitTimeMillis == minSplit && minSplit != maxSplit -> primaryColor
+                else -> tertiaryColor
+            }
+
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(fraction)
+                    .clip(MaterialTheme.shapes.extraSmall)
+                    .background(barColor)
+            )
+        }
+    }
+}
+
+@Preview(name = "Light Mode - Empty", showBackground = true)
+@Composable
+private fun ShotSplitTableEmptyLightPreview() {
+    TestAiTheme(darkTheme = false) {
+        ShotSplitTable(
+            splits = persistentListOf()
+        )
+    }
+}
+
+@Preview(name = "Dark Mode - Populated Splits", showBackground = true)
+@Composable
+private fun ShotSplitTablePopulatedDarkPreview() {
+    TestAiTheme(darkTheme = true) {
+        ShotSplitTable(
+            splits = persistentListOf(
+                ShotRecord(id = "1", sessionId = "1", shotNumber = 1, absoluteTimeMillis = 1200L, splitTimeMillis = 1200L),
+                ShotRecord(id = "2", sessionId = "1", shotNumber = 2, absoluteTimeMillis = 1750L, splitTimeMillis = 550L),
+                ShotRecord(id = "3", sessionId = "1", shotNumber = 3, absoluteTimeMillis = 2300L, splitTimeMillis = 550L),
+                ShotRecord(id = "4", sessionId = "1", shotNumber = 4, absoluteTimeMillis = 3100L, splitTimeMillis = 800L, isLate = true, deltaToParMillis = 100L)
+            )
+        )
+    }
+}
+

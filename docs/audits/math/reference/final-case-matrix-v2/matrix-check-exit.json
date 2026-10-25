@@ -1,0 +1,44 @@
+{
+  "archive": {
+    "bytes": 289,
+    "path": "docs/audits/math/reference/final-case-matrix-v2/matrix-check-raw.zip",
+    "sha256": "6db95f89fd6fbda555c7ce954f9fd945a1bc41ce051bfec03a42a5395709b886"
+  },
+  "command": [
+    "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\.venv-docs\\Scripts\\python.exe",
+    "-B",
+    "scripts/agent/math_case_matrix.py",
+    "--check"
+  ],
+  "ended_at": "2026-10-19T11:09:12.499655+00:00",
+  "native_exit": 0,
+  "qualification": "Closed subprocess streams retained after exit; no native app execution. SYSTEMTEMP files removed only after archival.",
+  "started_at": "2026-10-19T11:09:11.014247+00:00",
+  "status": "PASS",
+  "streams": [
+    {
+      "bytes": 85,
+      "encoding": "utf-8",
+      "entry": "stdout.raw",
+      "qualification": "Strict decoded view; not raw-byte identity.",
+      "sha256": "60bb02af7ccd7c467e728cf05f4e77fc0c95b42aa62822c2e5ce5b02ab584c4b",
+      "view": {
+        "bytes": 85,
+        "path": "docs/audits/math/reference/final-case-matrix-v2/matrix-check-stdout-view.txt",
+        "sha256": "60bb02af7ccd7c467e728cf05f4e77fc0c95b42aa62822c2e5ce5b02ab584c4b"
+      }
+    },
+    {
+      "bytes": 0,
+      "encoding": "utf-8",
+      "entry": "stderr.raw",
+      "qualification": "Strict decoded view; not raw-byte identity.",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "view": {
+        "bytes": 0,
+        "path": "docs/audits/math/reference/final-case-matrix-v2/matrix-check-stderr-view.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}

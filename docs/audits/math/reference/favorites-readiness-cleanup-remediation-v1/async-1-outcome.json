@@ -1,0 +1,84 @@
+{
+  "class": "ProfileAsyncPublicationTest.*",
+  "module": ":feature:favorites:impl",
+  "command": "& ./scripts/agent/run_test.ps1 -Class ProfileAsyncPublicationTest.* -Module :feature:favorites:impl -q",
+  "native_exit": 0,
+  "started_utc": "2026-10-13T16:26:37.4004098Z",
+  "ended_utc": "2026-10-13T16:26:50.1923109Z",
+  "init_script": false,
+  "di_bypass": false,
+  "tests": 16,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "timestamp": "2026-10-13T16:26:46.881Z",
+  "xml_source": "feature\\favorites\\impl\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest.xml",
+  "xml_sha256": "2fdde9996e3a9f0acca176df29725ce94cf8e97acdffe64dc55968048820282d",
+  "xml_snapshot": "async-1.xml.snapshot",
+  "testcases": [
+    {
+      "name": "sameKeyReentryRejectsOldExceptionFallback",
+      "outcome": "PASS"
+    },
+    {
+      "name": "oldSaveErrorCannotClearReenteredBBusyOrDraft",
+      "outcome": "PASS"
+    },
+    {
+      "name": "oldSaveSuccessPreservesLaterEditsAndErrors",
+      "outcome": "PASS"
+    },
+    {
+      "name": "earlyEditsSurviveDelayedActualProfileFirstAndHydrateUntouchedMetadata",
+      "outcome": "PASS"
+    },
+    {
+      "name": "differentKeyReentryRejectsOldExceptionFallback",
+      "outcome": "PASS"
+    },
+    {
+      "name": "resetWithoutReentryRejectsOldSuccessfulInitialization",
+      "outcome": "PASS"
+    },
+    {
+      "name": "earlyEditsSurviveDelayedActualSettingsFirstOrNullAndHydrateUntouchedMetadata",
+      "outcome": "PASS"
+    },
+    {
+      "name": "oldSaveExceptionCannotClearReenteredBBusyOrDraft",
+      "outcome": "PASS"
+    },
+    {
+      "name": "queuedSaveCapturesAuthorizedSnapshotBeforeDispatcherRuns",
+      "outcome": "PASS"
+    },
+    {
+      "name": "oldSaveExceptionPreservesLaterEditsAndErrors",
+      "outcome": "PASS"
+    },
+    {
+      "name": "suspendedOldCleanupOwnsOnlyCapturedUrisAndCannotClearLaterB",
+      "outcome": "PASS"
+    },
+    {
+      "name": "oldSaveSuccessCannotClearReenteredBBusyOrDraft",
+      "outcome": "PASS"
+    },
+    {
+      "name": "sameKeyReentryRejectsOldSuccess",
+      "outcome": "PASS"
+    },
+    {
+      "name": "oldSaveErrorPreservesLaterEditsAndErrors",
+      "outcome": "PASS"
+    },
+    {
+      "name": "newProfileReentryRejectsOldExistingProfilePublication",
+      "outcome": "PASS"
+    },
+    {
+      "name": "differentKeyReentryRejectsOldSuccess",
+      "outcome": "PASS"
+    }
+  ]
+}

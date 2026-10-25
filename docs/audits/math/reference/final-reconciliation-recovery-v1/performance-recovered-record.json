@@ -1,0 +1,4208 @@
+{
+  "authoritativeCorrection": "B15 source exception is a single Celsius-symbol comment encoding change outside measured executable span (ASCII wording here preserves transport); no executable constant value changed.",
+  "authority": "Prior completed recorded performance receipt; no new execution or causal performance approval.",
+  "part1": {
+    "authority": "Fresh HIGH read-only reconciliation; no reruns/writes/gates/device activity",
+    "current_probe_pins": [
+      {
+        "bytes": 2890,
+        "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticEnergyPerformanceProbeTest.kt",
+        "sha256": "13A7206A58FF726F44EB9CD38E7664F6059CE0E780E338866FB12FF108EFD2B5"
+      },
+      {
+        "bytes": 2750,
+        "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperZeroAtmospherePerformanceProbeTest.kt",
+        "sha256": "9A5C0EA7B52390F6BE5ECE578A282A52DC68AB400AE809312E90B4D6F5B188DA"
+      },
+      {
+        "bytes": 2584,
+        "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezPerformanceProbeTest.kt",
+        "sha256": "E81EE79CCF943076DCEBE3D8ACE3E6C01F1F3D4567A1233B53C199208093926E"
+      },
+      {
+        "bytes": 2957,
+        "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezTargetPerformanceProbeTest.kt",
+        "sha256": "D702DFFEB437AFC3004D5F6AF13AA1B7F575A895FB3EE9B8A9D0A2A59389AC39"
+      },
+      {
+        "bytes": 5143,
+        "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/CalculationPerformanceProbeTest.kt",
+        "sha256": "4BF0383F674C422C48169E86C89F7F46319F9B4370444814DC5F00086C52F4F8"
+      },
+      {
+        "bytes": 2766,
+        "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/ShotDetectorPerformanceProbeTest.kt",
+        "sha256": "B99CD64292D37F670B343D37BB5E4B445F47F242BC9219B523DE973D0B40EFAF"
+      },
+      {
+        "bytes": 3052,
+        "path": "core/data/src/test/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpPerformanceProbeTest.kt",
+        "sha256": "DA673801EA8B1284F1E62D03B3DB2F1BF39F03C35812C8F91BAE16571A36D1D5"
+      }
+    ],
+    "current_source_sha256": {
+      "core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt": "AA20D5FD8DBDAD6BC65A0E0CD8FA5089ACFAF2CCA47BFA3EF2206D1A85A3791E",
+      "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticMath.kt": "DC840040CF59AF3C1064F0B7D8D1CFB91EDDAB63CF0C20FBCF411257624B00F2",
+      "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt": "9A917C1993D4E00792775358BFF004AF42530224CAA36DF129019D3956AEFA13",
+      "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt": "6921AFA81DD3D52858E6A7DE5CE183973D8F8B9793424A30571A1AC339B1FEA3",
+      "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt": "9D120408A659893E1E7D65399D3A732D4CD5CDF6A7DBD4A049278B2B368ECDDB",
+      "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt": "A710B34CA1A19A37B380A5CD25D19242231A7666486C0DBCD2957F7195616534",
+      "core/domain/src/main/java/com/eli/ballisticspec/domain/util/WezSampleMoments.kt": "AA73C03806DA1BA07994205C0CAD732E14B0A7825AA18605ADE847ACFF90040F",
+      "core/domain/src/main/java/com/eli/ballisticspec/domain/util/WezVarianceSummary.kt": "587BD946C532CBB360E946A4E2C10FAAC25593C9AB5F2132A78A02D4FFB65862",
+      "core/domain/src/main/java/com/eli/ballisticspec/domain/util/WezWilsonInterval.kt": "BF5D25DEAFECB079F9EAC3E5591DA13BBB6490045C1F672EA2DDDB27F3588F07",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt": "E98D42C1AD84F86F8AE141EA591603E74703DD151631A5F31F4454E225ECAE30",
+      "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt": "E18B1850033E14FA1051349C59BEF92444A22872F953851784A6F969676123BF",
+      "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt": "AE96311D6329471BAD673A4A4226A78AB229291B2CF784CB4479C51A2CEEF4C0"
+    },
+    "definitions": {
+      "allocation": "ThreadMXBean calling-thread deltas when present; includes probe consumption/boxing and excludes other threads/native/retained heap; warp counter absent",
+      "lowerP90": "sorted zero-based index floor(0.9*(n-1)); n21 index18, n51 index45, n9 index7",
+      "median": "sorted zero-based middle: n21 index10,n51 index25,n9 index4",
+      "science": "timings/allocation do not establish numerical or empirical field accuracy",
+      "timing": "System.nanoTime elapsed; desktop host observations, no universal latency threshold or timing assertion"
+    },
+    "head": "3550f35125667b7a87838c52bb5f1c2a674834af",
+    "payload_id": "six-group-performance-readonly-handoff-2026-10-13",
+    "six_groups": [
+      {
+        "data": {
+          "distributions": [
+            {
+              "allocation_order": "independently sorted, unpaired with timing",
+              "literal_raw_line": "MATH_PROBE table_1500m n=21 median_ms=1.113300 p90_ms=1.392800 min_ms=1.006300 max_ms=1.557600 samples_ns=1160900,1303700,1410400,1171300,1080300,1128300,1058600,1017700,1122700,1113300,1039600,1071500,1072400,1392800,1557600,1067600,1229500,1179900,1042900,1011400,1006300 allocated_bytes=22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496",
+              "min_median_lowerP90_max_ms": [
+                1.0063,
+                1.1133,
+                1.3928,
+                1.5576
+              ],
+              "n": 21,
+              "raw_bytes": [
+                22496,
+                22496,
+                22496,
+                22496,
+                22496,
+                22496,
+                22496,
+                22496,
+                22496,
+                22496,
+                22496,
+                22496,
+                22496,
+                22496,
+                22496,
+                22496,
+                22496,
+                22496,
+                22496,
+                22496,
+                22496
+              ],
+              "raw_ns": [
+                1160900,
+                1303700,
+                1410400,
+                1171300,
+                1080300,
+                1128300,
+                1058600,
+                1017700,
+                1122700,
+                1113300,
+                1039600,
+                1071500,
+                1072400,
+                1392800,
+                1557600,
+                1067600,
+                1229500,
+                1179900,
+                1042900,
+                1011400,
+                1006300
+              ]
+            }
+          ],
+          "environment_lines": [
+            "ENERGY_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64"
+          ],
+          "suite": {
+            "errors": "0",
+            "failures": "0",
+            "hostname": "ELIYAHUOST",
+            "name": "com.eli.ballisticspec.domain.util.BallisticEnergyPerformanceProbeTest",
+            "skipped": "0",
+            "tests": "1",
+            "time": "0.173",
+            "timestamp": "2026-10-12T15:27:03.239Z"
+          },
+          "xml": {
+            "bytes": 1432,
+            "path": "docs/audits/math/reference/final-table-performance-v1-testDebugUnitTest.xml",
+            "sha256": "1FF346E3952419F1EEF4966FA7C52EBE5095BAA3ACF1204C5485323A43758947"
+          }
+        },
+        "group": "trajectory_table",
+        "historical_comparison": "Older B11 paired workload/old0DA-to9A source remains separate; no current nearzero causal comparison or unknown-old-JVM substitution",
+        "initial_infrastructure_attempt": {
+          "exit_pin": {
+            "bytes": 367,
+            "path": "docs/audits/math/reference/final-table-performance-v1-attempt1-exit.json",
+            "sha256": "C4ABEB9EB9B5EC7D19B1D9C975C3C7361E49DA23B5CF522CAE878595D2E37FE1"
+          },
+          "fresh_xml": false,
+          "log_pin": {
+            "bytes": 257,
+            "path": "docs/audits/math/reference/final-table-performance-v1-runner-attempt1.log",
+            "sha256": "9A548BA89E8C77E2405E9B59784F552855F5FA79979E52331597EEED66CFD765"
+          },
+          "native_exit": 1,
+          "reason": "wrong inherited GRADLE_USER_HOME/C:\\.gradle wrapper lock parent unavailable",
+          "test_executed": false
+        },
+        "input_cohort": "NATO_556_M855/default62gr;800m/s,G1BC0.5,sight1.5in,riser0,zero100m,METRIC,custom[500,1000,1500]m",
+        "missing_evidence": "matched current-source pre-nearzero comparator, device/native allocation/fullGradlestdout NOT_RUN/UNAVAILABLE",
+        "native_exit": 0,
+        "native_exit_pin": {
+          "bytes": 418,
+          "path": "docs/audits/math/reference/final-table-performance-v1-attempt2-exit.json",
+          "sha256": "0E21CE42AEFA85CF8E6E99084DD9BE08F8EAE46D964EF1C2CEFF457F816B578E"
+        },
+        "outcome": "PASS_REUSED_CURRENT_ONLY_DISTRIBUTION; no causal pre-nearzero comparison",
+        "review_packet": {
+          "bytes": 1359495,
+          "path": "docs/audits/math/reference/final-table-performance-v1-review-packet.json",
+          "sha256": "4414D017F3AF89505862C0A2FC58844B2A49CD5BE197E3E348C9E5416EB485AE"
+        },
+        "runner_log_qualification": "exactly one LF; full Gradle stdout/stderr unavailable, so native0 derives from exitJSON with freshXML1PASS",
+        "samples_per_case": 21,
+        "scope": "Entire calculateTrajectory plus points.size/Number.toDouble consumption timed; calling-thread allocation independently sorted",
+        "separate_historical_B11_packet": {
+          "bytes": 2979,
+          "path": "docs/audits/math/reference/b11-paired-performance-summary.json",
+          "sha256": "12A3DA08C0A8C0DF606DFEEF996FEF3211FF6E97AF3D6EB1F90C47B5B66D7772"
+        },
+        "source_qualification": "currentTrajectory9A917C1993D4E00792775358BFF004AF42530224CAA36DF129019D3956AEFA13 exactly matches executed source pin; VectorA710B34CA1A19A37B380A5CD25D19242231A7666486C0DBCD2957F7195616534 dependency unchanged",
+        "successful_runner_log": {
+          "bytes": 1,
+          "path": "docs/audits/math/reference/final-table-performance-v1-runner-attempt2.log",
+          "sha256": "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B"
+        },
+        "warmups": 20
+      },
+      {
+        "after": {
+          "distributions": [
+            {
+              "allocation_order": "iteration order, paired with timing",
+              "literal_raw_line": "B15_PROBE case=standard zero_T=15.0 zero_P=1013.25 warmups=20 samples=21 input_creation_outside_clock=true whole_zero_plus_live_solve_inside=true samples_ns=1942300,1886800,1865300,1879600,1876900,1865800,1874200,1888600,1859000,1860900,2053500,1954000,1920800,1911900,1906300,1930900,1912200,1913000,1915000,1913300,1916300 calling_thread_allocated_bytes=1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288 blackHole=7.181378",
+              "min_median_lowerP90_max_ms": [
+                1.859,
+                1.9119,
+                1.9423,
+                2.0535
+              ],
+              "n": 21,
+              "raw_bytes": [
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288
+              ],
+              "raw_ns": [
+                1942300,
+                1886800,
+                1865300,
+                1879600,
+                1876900,
+                1865800,
+                1874200,
+                1888600,
+                1859000,
+                1860900,
+                2053500,
+                1954000,
+                1920800,
+                1911900,
+                1906300,
+                1930900,
+                1912200,
+                1913000,
+                1915000,
+                1913300,
+                1916300
+              ]
+            },
+            {
+              "allocation_order": "iteration order, paired with timing",
+              "literal_raw_line": "B15_PROBE case=low_pressure zero_T=15.0 zero_P=650.0 warmups=20 samples=21 input_creation_outside_clock=true whole_zero_plus_live_solve_inside=true samples_ns=1875500,1853000,2300700,1890000,1873400,1945500,1955700,1920000,1819600,1703300,1749700,1946700,1794100,1752500,1792600,1701900,1698900,1675100,1691800,1798700,1806400 calling_thread_allocated_bytes=1288,1288,1288,1288,1288,1288,1288,1288,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232 blackHole=7.339577",
+              "min_median_lowerP90_max_ms": [
+                1.6751,
+                1.8064,
+                1.9467,
+                2.3007
+              ],
+              "n": 21,
+              "raw_bytes": [
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232
+              ],
+              "raw_ns": [
+                1875500,
+                1853000,
+                2300700,
+                1890000,
+                1873400,
+                1945500,
+                1955700,
+                1920000,
+                1819600,
+                1703300,
+                1749700,
+                1946700,
+                1794100,
+                1752500,
+                1792600,
+                1701900,
+                1698900,
+                1675100,
+                1691800,
+                1798700,
+                1806400
+              ]
+            },
+            {
+              "allocation_order": "iteration order, paired with timing",
+              "literal_raw_line": "B15_PROBE case=hot zero_T=40.0 zero_P=1013.25 warmups=20 samples=21 input_creation_outside_clock=true whole_zero_plus_live_solve_inside=true samples_ns=2021000,1820800,1770000,1763900,1744000,1741900,1704500,1703600,1745100,1775100,1716800,1713700,1705100,1705100,1704500,1704500,1703400,1999400,1898900,1870500,1798300 calling_thread_allocated_bytes=1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,2184,1232 blackHole=7.2104626",
+              "min_median_lowerP90_max_ms": [
+                1.7034,
+                1.744,
+                1.8989,
+                2.021
+              ],
+              "n": 21,
+              "raw_bytes": [
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                2184,
+                1232
+              ],
+              "raw_ns": [
+                2021000,
+                1820800,
+                1770000,
+                1763900,
+                1744000,
+                1741900,
+                1704500,
+                1703600,
+                1745100,
+                1775100,
+                1716800,
+                1713700,
+                1705100,
+                1705100,
+                1704500,
+                1704500,
+                1703400,
+                1999400,
+                1898900,
+                1870500,
+                1798300
+              ]
+            }
+          ],
+          "environment_lines": [
+            "B15_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64"
+          ],
+          "suite": {
+            "errors": "0",
+            "failures": "0",
+            "hostname": "ELIYAHUOST",
+            "name": "com.eli.ballisticspec.domain.util.SniperZeroAtmospherePerformanceProbeTest",
+            "skipped": "0",
+            "tests": "1",
+            "time": "0.309",
+            "timestamp": "2026-10-07T13:28:56.996Z"
+          },
+          "xml": {
+            "bytes": 2119,
+            "path": "docs/audits/math/reference/b15-performance-after.xml",
+            "sha256": "F2813CA6AFC4B892F2C5C4ACE9DAA7A5DD3A29DDC6142E39A78221FCEF47FA4F"
+          }
+        },
+        "before": {
+          "distributions": [
+            {
+              "allocation_order": "iteration order, paired with timing",
+              "literal_raw_line": "B15_PROBE case=standard zero_T=15.0 zero_P=1013.25 warmups=20 samples=21 input_creation_outside_clock=true whole_zero_plus_live_solve_inside=true samples_ns=2012400,1922400,1791500,1816700,1796200,1811000,1768100,1783300,1814200,1777600,1776400,1815600,2001400,1827400,1811900,1814000,1847400,1870600,1806200,1820700,1905700 calling_thread_allocated_bytes=1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288 blackHole=7.181378",
+              "min_median_lowerP90_max_ms": [
+                1.7681,
+                1.8142,
+                1.9224,
+                2.0124
+              ],
+              "n": 21,
+              "raw_bytes": [
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1288
+              ],
+              "raw_ns": [
+                2012400,
+                1922400,
+                1791500,
+                1816700,
+                1796200,
+                1811000,
+                1768100,
+                1783300,
+                1814200,
+                1777600,
+                1776400,
+                1815600,
+                2001400,
+                1827400,
+                1811900,
+                1814000,
+                1847400,
+                1870600,
+                1806200,
+                1820700,
+                1905700
+              ]
+            },
+            {
+              "allocation_order": "iteration order, paired with timing",
+              "literal_raw_line": "B15_PROBE case=low_pressure zero_T=15.0 zero_P=650.0 warmups=20 samples=21 input_creation_outside_clock=true whole_zero_plus_live_solve_inside=true samples_ns=1893600,1893900,2045300,1846500,1928200,1889300,1762100,1764000,1719000,1762500,1770000,1796600,1762300,1727500,1740400,1841300,1847700,1860900,1878200,1885900,1837100 calling_thread_allocated_bytes=1288,1288,1288,1288,1288,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232 blackHole=7.181378",
+              "min_median_lowerP90_max_ms": [
+                1.719,
+                1.8413,
+                1.8939,
+                2.0453
+              ],
+              "n": 21,
+              "raw_bytes": [
+                1288,
+                1288,
+                1288,
+                1288,
+                1288,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232
+              ],
+              "raw_ns": [
+                1893600,
+                1893900,
+                2045300,
+                1846500,
+                1928200,
+                1889300,
+                1762100,
+                1764000,
+                1719000,
+                1762500,
+                1770000,
+                1796600,
+                1762300,
+                1727500,
+                1740400,
+                1841300,
+                1847700,
+                1860900,
+                1878200,
+                1885900,
+                1837100
+              ]
+            },
+            {
+              "allocation_order": "iteration order, paired with timing",
+              "literal_raw_line": "B15_PROBE case=hot zero_T=40.0 zero_P=1013.25 warmups=20 samples=21 input_creation_outside_clock=true whole_zero_plus_live_solve_inside=true samples_ns=1844000,2014200,1797200,1814900,1793900,1795800,1855400,1792300,1789400,1809900,1793900,1789900,1847200,1830100,1822900,1823500,1882400,1875500,1824800,1795400,1800200 calling_thread_allocated_bytes=1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232 blackHole=7.181378",
+              "min_median_lowerP90_max_ms": [
+                1.7894,
+                1.8149,
+                1.8755,
+                2.0142
+              ],
+              "n": 21,
+              "raw_bytes": [
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232,
+                1232
+              ],
+              "raw_ns": [
+                1844000,
+                2014200,
+                1797200,
+                1814900,
+                1793900,
+                1795800,
+                1855400,
+                1792300,
+                1789400,
+                1809900,
+                1793900,
+                1789900,
+                1847200,
+                1830100,
+                1822900,
+                1823500,
+                1882400,
+                1875500,
+                1824800,
+                1795400,
+                1800200
+              ]
+            }
+          ],
+          "environment_lines": [
+            "B15_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64"
+          ],
+          "suite": {
+            "errors": "0",
+            "failures": "0",
+            "hostname": "ELIYAHUOST",
+            "name": "com.eli.ballisticspec.domain.util.SniperZeroAtmospherePerformanceProbeTest",
+            "skipped": "0",
+            "tests": "1",
+            "time": "0.298",
+            "timestamp": "2026-10-07T13:25:26.055Z"
+          },
+          "xml": {
+            "bytes": 2118,
+            "path": "docs/audits/math/reference/b15-performance-before.xml",
+            "sha256": "620086CFD861BDB681F0E04C63F6B11FCF03EAB10A02C0840BD50A2218E694F2"
+          }
+        },
+        "environment_qualification": "Both XML record EclipseAdoptium21.0.7+6-LTS/OpenJDK64bit/Win11amd64; matched recorded metadata does not control process/JIT/scheduling; no causal change claim",
+        "group": "sniper_solving",
+        "input_cohort": "Public complete zero+live solves: G1BC0.5,168gr,800m/s,powderSensitivity0,sight1.5in,zero300m at standard15C/1013.25hPa,lowpressure15C/650hPa,hot40C/1013.25hPa; live1013.25hPa/15C/RH0,target800m/latitude0/azimuth0/look0/cant0/speed0,windavg0/gust0,twist10in,length1.25in,caliber0.308in,remaining defaults from pinned probe",
+        "limits": "Calling-thread bytes only; no hardware responsiveness/retained heap/empirical accuracy/zeroRHorCOMPLEX broader performance claim",
+        "logs": "Raw system-out lives in pinned XML; complete Gradle stdout/stderr unavailable",
+        "native_exit": "UNAVAILABLE: no native process-exit artifact found; bothXML1PASS supports probe execution",
+        "outcome": "PASS_REUSED_MATCHED_RECORDED_HOST_OBSERVATIONS; measured-path continuity PASS",
+        "review_packet": {
+          "bytes": 21809,
+          "path": "docs/audits/math/reference/b15-application-review-packet.json",
+          "sha256": "38C18DAEE238C5B0D9AD7A4AD65D2C8D53910867C2C570F8802ABC669C84B656"
+        },
+        "samples_per_case": 21,
+        "scope": "Input objects outside clock; entire public zero+live solve and elevationMil consumption inside; calling-thread allocation iteration order",
+        "source_continuity": {
+          "archived_before": {
+            "bytes": 26915,
+            "path": "docs/audits/math/reference/b15-before-SniperBallisticsSolver.kt",
+            "sha256": "F86828BA65247E61250590743FD49D7469E621610436861FB8CD54EFFB6244CC"
+          },
+          "call_graph": "Public solve calls clockWindComponents,computeMoistAtmosphere/density,solveBoreVectorAtDryZeroAtmosphere->solveBoreElevationSimple->stepRk4->evaluateDerivativesArray/getDragCoefficient,computeCoriolisOmega,stability/spin/coriolis/AJ/lead helpers; calculateDragAcceleration called only from private solveBoreAngle; no solveBoreAngle caller found. B20 dormant helper not on measured solve path.",
+          "current_solver_sha256": "9D120408A659893E1E7D65399D3A732D4CD5CDF6A7DBD4A049278B2B368ECDDB",
+          "exact_after_reconstructed_in_memory_sha256": "F4A20E53DF5C91A76CDED7BA423A5230F314EE94416F082EFFC573B81197BA71",
+          "exact_measured_span": "private const val GRAIN_TO_KG through byte before fun calculateDragAcceleration;23362bytes",
+          "exceptions": "Outside that span: ?C comment bytes changed before it; dormant calculateDragAcceleration changed byB20; suffix private solveBoreAngle exact",
+          "scoped_diff": {
+            "bytes": 888,
+            "path": "docs/audits/math/reference/b15-scoped-SniperBallisticsSolver.diff",
+            "sha256": "77E6E516614215FD8403E504BE51F632B26A52D426CD04A688B4349721B90A84"
+          },
+          "span_sha256": "BAA09ADBEBDAB646B06AEC8FF5FF032419415E7181E9235A192AEE343E2A960B",
+          "vector_archive_exact_current": {
+            "bytes": 27713,
+            "path": "docs/audits/math/reference/b10-nearzero-before-VectorBallisticsEngine.kt.snapshot",
+            "sha256": "A710B34CA1A19A37B380A5CD25D19242231A7666486C0DBCD2957F7195616534"
+          }
+        },
+        "warmups": 20
+      },
+      {
+        "after_gong": {
+          "distributions": [
+            {
+              "allocation_order": "iteration order, paired with timing",
+              "literal_raw_line": "WEZ_PROBE seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 samples_ns=1133200,1117800,1109500,1141800,1169500,1270200,1123600,1113800,1128200,1109000,1113600,1195500,1117400,1108800,1106400,1130700,1221100,1160000,1119400,1107500,1105000 calling_thread_allocated_bytes=10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200 blackHole=3.8",
+              "min_median_lowerP90_max_ms": [
+                1.105,
+                1.1194,
+                1.1955,
+                1.2702
+              ],
+              "n": 21,
+              "raw_bytes": [
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200
+              ],
+              "raw_ns": [
+                1133200,
+                1117800,
+                1109500,
+                1141800,
+                1169500,
+                1270200,
+                1123600,
+                1113800,
+                1128200,
+                1109000,
+                1113600,
+                1195500,
+                1117400,
+                1108800,
+                1106400,
+                1130700,
+                1221100,
+                1160000,
+                1119400,
+                1107500,
+                1105000
+              ]
+            }
+          ],
+          "environment_lines": [
+            "WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64"
+          ],
+          "suite": {
+            "errors": "0",
+            "failures": "0",
+            "hostname": "ELIYAHUOST",
+            "name": "com.eli.ballisticspec.domain.util.WezPerformanceProbeTest",
+            "skipped": "0",
+            "tests": "1",
+            "time": "0.123",
+            "timestamp": "2026-10-08T20:05:55.305Z"
+          },
+          "xml": {
+            "bytes": 1084,
+            "path": "docs/audits/math/reference/w08-probe-after-gong.xml",
+            "sha256": "A78B59FFB531D08AA25EBB2D24D2CF7134C83961A34D7D61D15E00AFA77CDAC2"
+          }
+        },
+        "after_summary_pin": {
+          "bytes": 4095,
+          "path": "docs/audits/math/reference/w08-after-probe-summary.json",
+          "sha256": "8F1FABC65823BEDF0793F3C46A2D330C3BB132D2437EDA5E20E089B670B659E8"
+        },
+        "after_targets": {
+          "distributions": [
+            {
+              "allocation_order": "iteration order, paired with timing",
+              "literal_raw_line": "WEZ_TARGET_PROBE type=IPSC_FULL seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 samples_ns=1178700,1137500,1130300,1141900,1135600,1258800,1178600,1126700,1133000,1110500,1088800,1103700,1096700,1124500,1164500,1164900,1124800,1393000,1191500,1339500,1475800 calling_thread_allocated_bytes=10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200 blackHole=11.7 sinkCount=2117",
+              "min_median_lowerP90_max_ms": [
+                1.0888,
+                1.1375,
+                1.3395,
+                1.4758
+              ],
+              "n": 21,
+              "raw_bytes": [
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200,
+                10200
+              ],
+              "raw_ns": [
+                1178700,
+                1137500,
+                1130300,
+                1141900,
+                1135600,
+                1258800,
+                1178600,
+                1126700,
+                1133000,
+                1110500,
+                1088800,
+                1103700,
+                1096700,
+                1124500,
+                1164500,
+                1164900,
+                1124800,
+                1393000,
+                1191500,
+                1339500,
+                1475800
+              ]
+            },
+            {
+              "allocation_order": "iteration order, paired with timing",
+              "literal_raw_line": "WEZ_TARGET_PROBE type=NATO_E_TYPE seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 samples_ns=1171200,1147200,1314200,1368300,1172400,980800,1077500,1059900,1041800,895500,648600,640200,644700,637800,623300,625600,621800,626700,621900,622200,625400 calling_thread_allocated_bytes=10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920 blackHole=17.3 sinkCount=2173",
+              "min_median_lowerP90_max_ms": [
+                0.6218,
+                0.6486,
+                1.1724,
+                1.3683
+              ],
+              "n": 21,
+              "raw_bytes": [
+                10920,
+                10920,
+                10920,
+                10920,
+                10920,
+                10920,
+                10920,
+                10920,
+                10920,
+                10920,
+                10920,
+                10920,
+                10920,
+                10920,
+                10920,
+                10920,
+                10920,
+                10920,
+                10920,
+                10920,
+                10920
+              ],
+              "raw_ns": [
+                1171200,
+                1147200,
+                1314200,
+                1368300,
+                1172400,
+                980800,
+                1077500,
+                1059900,
+                1041800,
+                895500,
+                648600,
+                640200,
+                644700,
+                637800,
+                623300,
+                625600,
+                621800,
+                626700,
+                621900,
+                622200,
+                625400
+              ]
+            }
+          ],
+          "environment_lines": [
+            "WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64"
+          ],
+          "suite": {
+            "errors": "0",
+            "failures": "0",
+            "hostname": "ELIYAHUOST",
+            "name": "com.eli.ballisticspec.domain.util.WezTargetPerformanceProbeTest",
+            "skipped": "0",
+            "tests": "1",
+            "time": "0.172",
+            "timestamp": "2026-10-08T20:06:01.342Z"
+          },
+          "xml": {
+            "bytes": 1616,
+            "path": "docs/audits/math/reference/w08-probe-after-targets.xml",
+            "sha256": "B90F627DE6276A18C7E80CED6A6600EC50C9A5B757E3159913F0D2CB27E75AC0"
+          }
+        },
+        "before_gong": {
+          "distributions": [
+            {
+              "allocation_order": "iteration order, paired with timing",
+              "literal_raw_line": "WEZ_PROBE seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 samples_ns=1107200,1086000,1067400,1117500,1233300,1526500,1196000,1091400,1091000,1092700,1078400,1213200,1092300,1081500,1102100,1147300,1256500,1118100,1121700,1084200,1062500 calling_thread_allocated_bytes=10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016 blackHole=3.8",
+              "min_median_lowerP90_max_ms": [
+                1.0625,
+                1.1021,
+                1.2333,
+                1.5265
+              ],
+              "n": 21,
+              "raw_bytes": [
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016
+              ],
+              "raw_ns": [
+                1107200,
+                1086000,
+                1067400,
+                1117500,
+                1233300,
+                1526500,
+                1196000,
+                1091400,
+                1091000,
+                1092700,
+                1078400,
+                1213200,
+                1092300,
+                1081500,
+                1102100,
+                1147300,
+                1256500,
+                1118100,
+                1121700,
+                1084200,
+                1062500
+              ]
+            }
+          ],
+          "environment_lines": [
+            "WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64"
+          ],
+          "suite": {
+            "errors": "0",
+            "failures": "0",
+            "hostname": "ELIYAHUOST",
+            "name": "com.eli.ballisticspec.domain.util.WezPerformanceProbeTest",
+            "skipped": "0",
+            "tests": "1",
+            "time": "0.127",
+            "timestamp": "2026-10-08T19:46:37.684Z"
+          },
+          "xml": {
+            "bytes": 1084,
+            "path": "docs/audits/math/reference/w08-probe-before-gong.xml",
+            "sha256": "808058624FC78EFD1B273FF604A2D5D208220DAA30B9306E362889631EFCCFC9"
+          }
+        },
+        "before_summary_pin": {
+          "bytes": 5644,
+          "path": "docs/audits/math/reference/w08-before-probe-summary.json",
+          "sha256": "382A4DD1D15D80361ADB9BC6CF879BA2C188AE178F4D5B1AA3F4AB67DD2AA475"
+        },
+        "before_targets": {
+          "distributions": [
+            {
+              "allocation_order": "iteration order, paired with timing",
+              "literal_raw_line": "WEZ_TARGET_PROBE type=IPSC_FULL seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 samples_ns=1133100,1395500,1218600,1110800,1110200,1176400,1111900,1112300,1183300,1145500,1116100,1119200,1108900,1129800,1106100,1115200,1119800,1111600,1106000,1101400,1100300 calling_thread_allocated_bytes=10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016 blackHole=11.7 sinkCount=2117",
+              "min_median_lowerP90_max_ms": [
+                1.1003,
+                1.1152,
+                1.1833,
+                1.3955
+              ],
+              "n": 21,
+              "raw_bytes": [
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016,
+                10016
+              ],
+              "raw_ns": [
+                1133100,
+                1395500,
+                1218600,
+                1110800,
+                1110200,
+                1176400,
+                1111900,
+                1112300,
+                1183300,
+                1145500,
+                1116100,
+                1119200,
+                1108900,
+                1129800,
+                1106100,
+                1115200,
+                1119800,
+                1111600,
+                1106000,
+                1101400,
+                1100300
+              ]
+            },
+            {
+              "allocation_order": "iteration order, paired with timing",
+              "literal_raw_line": "WEZ_TARGET_PROBE type=NATO_E_TYPE seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 samples_ns=1343200,1119000,1581200,1145600,903500,914100,886500,925600,763500,624600,606100,790500,738000,700900,710200,636700,626700,622800,620700,619900,617700 calling_thread_allocated_bytes=10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736 blackHole=17.3 sinkCount=2173",
+              "min_median_lowerP90_max_ms": [
+                0.6061,
+                0.738,
+                1.1456,
+                1.5812
+              ],
+              "n": 21,
+              "raw_bytes": [
+                10736,
+                10736,
+                10736,
+                10736,
+                10736,
+                10736,
+                10736,
+                10736,
+                10736,
+                10736,
+                10736,
+                10736,
+                10736,
+                10736,
+                10736,
+                10736,
+                10736,
+                10736,
+                10736,
+                10736,
+                10736
+              ],
+              "raw_ns": [
+                1343200,
+                1119000,
+                1581200,
+                1145600,
+                903500,
+                914100,
+                886500,
+                925600,
+                763500,
+                624600,
+                606100,
+                790500,
+                738000,
+                700900,
+                710200,
+                636700,
+                626700,
+                622800,
+                620700,
+                619900,
+                617700
+              ]
+            }
+          ],
+          "environment_lines": [
+            "WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64"
+          ],
+          "suite": {
+            "errors": "0",
+            "failures": "0",
+            "hostname": "ELIYAHUOST",
+            "name": "com.eli.ballisticspec.domain.util.WezTargetPerformanceProbeTest",
+            "skipped": "0",
+            "tests": "1",
+            "time": "0.166",
+            "timestamp": "2026-10-08T19:47:40.023Z"
+          },
+          "xml": {
+            "bytes": 1612,
+            "path": "docs/audits/math/reference/w08-probe-before-target.xml",
+            "sha256": "3B506045E89FE3B197B0E4FBA4288FD08CD4E46EFE7B4FFE52F4709664C3BE4C"
+          }
+        },
+        "environment_qualification": "Adoptium21.0.7+6-LTS/Win11amd64 bothsides; same recorded protocol/tempnonincremental mode. Mixed timings/lateNATOJIT shifts; +184B all three median calling-thread allocation observations, no causal/stable latency/allocation-free claim",
+        "group": "WEZ",
+        "input_cohort": "GONG_12_INCH,IPSC_FULL,NATO_E_TYPE;target900m,1000draws,seed42,suppliednominalWind4.47m/s; SDmv12fps,range1.5percent,wind1m/s,precision0.6MOA; nominal G7BC0.243,175gr,800m/s,powder0,sight1.5in,zero100m,standardSeaLevel,target900m,windavg4m/s generated once outsideclock; otherdefaults from pinned probe",
+        "missing_evidence": "Process exits/fullGradlestdout unavailable; UI/off-thread/native allocation/retained heap/device and calibrated probability performance NOT_RUN",
+        "native_exit": "UNAVAILABLE: no native exit capture found; fourXML1PASS with actual compiler-doFirst incrementalfalse artifacts; selected metadata alone is not execution",
+        "outcome": "PASS_REUSED_MATCHED_RECORDED_HOST_OBSERVATIONS_WITH_EOL_QUALIFICATION",
+        "review_packet": {
+          "bytes": 39531,
+          "path": "docs/audits/math/reference/w08-final-source-review-packet.json",
+          "sha256": "DA703DCC691E5698C862DC6D626E0AB8DF270D9C09ADF67680501EDCAEB77198"
+        },
+        "samples_per_case": 21,
+        "scope": "Full simulator plus hitProbability/silhouette sink consumption timed; nominalsolve outside clock; calling-thread allocations iteration order",
+        "source_continuity": {
+          "actually_tested_archive": {
+            "bytes": 18671,
+            "path": "docs/audits/math/reference/w08-tested-simulator-before-eol-normalization.kt.snapshot",
+            "sha256": "A311C40C20B8029D29D1E4A80C7CDEF23C281CBA85539DC5EE38390E839F8140"
+          },
+          "call_graph": "simulate->uncertainty/target/finite guards,TargetContour.prepare/contains,Random(seed42),WezSampleMoments,calculateWezWilsonInterval,summarizeWezVariances,calculateDistanceCurve(empty). Current simulator and variancehelper exact final archived bytes.",
+          "final_archive_exact_current": {
+            "bytes": 18315,
+            "path": "docs/audits/math/reference/w08-final-simulator.kt.snapshot",
+            "sha256": "6921AFA81DD3D52858E6A7DE5CE183973D8F8B9793424A30571A1AC339B1FEA3"
+          },
+          "helper_archive_exact_current": {
+            "bytes": 2810,
+            "path": "docs/audits/math/reference/w08-final-helper.kt.snapshot",
+            "sha256": "587BD946C532CBB360E946A4E2C10FAAC25593C9AB5F2132A78A02D4FFB65862"
+          },
+          "tested_to_current": "Exact archived A311C40C20B8029D29D1E4A80C7CDEF23C281CBA85539DC5EE38390E839F8140 CRLF->LF replacement equals current6921AFA81DD3D52858E6A7DE5CE183973D8F8B9793424A30571A1AC339B1FEA3; executed whole-file rawSHA differs, so retain explicit EOL-only continuity"
+        },
+        "warmups": 20
+      }
+    ]
+  },
+  "part2": {
+    "correction_to_part1": "B15 source exception is a single Celsius-symbol comment encoding change outside measured executable span (ASCII wording here preserves transport); no executable constant value changed.",
+    "disposition": "Six defined performance groups have reusable passing probeXML observations; coverage is bounded, not universal throughput/science. Nativeexit missing forB15/W08/group/audio is actual evidencegap; userforbidden reruns remain NOT_RUN. Accepted allocation/quiet/normalpath limitations do not imply a defect. Futureperformance work requires separate scope; no flaky timing assertions or universal threshold.",
+    "merge_instruction": "Append these threegroups to PART1 six_groups, giving exactly sixgroups; definitions/current source/probe pins from PART1 govern all. Retain literal payload visibly and keep all limitations.",
+    "payload_id": "six-group-performance-readonly-handoff-2026-10-13",
+    "six_groups": [
+      {
+        "after": {
+          "distributions": [
+            {
+              "allocation_order": "independently sorted; unpaired with timing",
+              "literal_raw_line": "MATH_PROBE group_extreme_spread_25 n=21 median_ms=0.032000 p90_ms=0.034100 min_ms=0.028800 max_ms=0.037100 samples_ns=34100,33600,34300,32800,32500,33200,31700,31900,31600,31900,32000,32000,31800,31700,32400,31800,31400,32000,37100,28800,29200 allocated_bytes=48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48",
+              "min_median_lowerP90_max_ms": [
+                0.0288,
+                0.032,
+                0.0341,
+                0.0371
+              ],
+              "n": 21,
+              "raw_bytes": [
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48
+              ],
+              "raw_ns": [
+                34100,
+                33600,
+                34300,
+                32800,
+                32500,
+                33200,
+                31700,
+                31900,
+                31600,
+                31900,
+                32000,
+                32000,
+                31800,
+                31700,
+                32400,
+                31800,
+                31400,
+                32000,
+                37100,
+                28800,
+                29200
+              ]
+            },
+            {
+              "allocation_order": "independently sorted; unpaired with timing",
+              "literal_raw_line": "MATH_PROBE group_extreme_spread_100 n=21 median_ms=0.094800 p90_ms=0.096000 min_ms=0.093700 max_ms=0.100400 samples_ns=96000,95400,95100,94600,95000,95500,97700,100400,94800,94200,94900,94400,95200,94200,94500,93700,94700,95300,94500,94600,94200 allocated_bytes=48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48",
+              "min_median_lowerP90_max_ms": [
+                0.0937,
+                0.0948,
+                0.096,
+                0.1004
+              ],
+              "n": 21,
+              "raw_bytes": [
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48
+              ],
+              "raw_ns": [
+                96000,
+                95400,
+                95100,
+                94600,
+                95000,
+                95500,
+                97700,
+                100400,
+                94800,
+                94200,
+                94900,
+                94400,
+                95200,
+                94200,
+                94500,
+                93700,
+                94700,
+                95300,
+                94500,
+                94600,
+                94200
+              ]
+            },
+            {
+              "allocation_order": "independently sorted; unpaired with timing",
+              "literal_raw_line": "MATH_PROBE group_extreme_spread_400 n=21 median_ms=0.583600 p90_ms=0.588700 min_ms=0.562300 max_ms=0.650200 samples_ns=580000,583800,586900,562300,572800,586600,574100,563600,590000,583600,586800,588700,574100,571700,583700,573600,583900,581200,576500,585300,650200 allocated_bytes=48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48",
+              "min_median_lowerP90_max_ms": [
+                0.5623,
+                0.5836,
+                0.5887,
+                0.6502
+              ],
+              "n": 21,
+              "raw_bytes": [
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48
+              ],
+              "raw_ns": [
+                580000,
+                583800,
+                586900,
+                562300,
+                572800,
+                586600,
+                574100,
+                563600,
+                590000,
+                583600,
+                586800,
+                588700,
+                574100,
+                571700,
+                583700,
+                573600,
+                583900,
+                581200,
+                576500,
+                585300,
+                650200
+              ]
+            }
+          ],
+          "environment_lines": [
+            "PROBE_ENV java.version=21.0.7 java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium java.home=C:\\Users\\ikwos\\.gradle\\jdks\\eclipse_adoptium-21-amd64-windows.2 os.name=Windows 11 os.arch=amd64 host=ELIYAHUOST"
+          ],
+          "suite": {
+            "errors": "0",
+            "failures": "0",
+            "hostname": "ELIYAHUOST",
+            "name": "com.eli.ballisticspec.domain.util.CalculationPerformanceProbeTest",
+            "skipped": "0",
+            "tests": "1",
+            "time": "0.288",
+            "timestamp": "2026-10-05T11:20:01.937Z"
+          },
+          "xml": {
+            "bytes": 2926,
+            "path": "docs/audits/math/reference/performance-postrepair.xml",
+            "sha256": "8C8E115C57C5045FED3F06A523B00CF11B8B7121C3C6DAA6CBB5E80C2FF185E4"
+          }
+        },
+        "before": {
+          "distributions": [
+            {
+              "allocation_order": "independently sorted; unpaired with timing",
+              "literal_raw_line": "MATH_PROBE group_extreme_spread_25 n=21 median_ms=0.070500 p90_ms=0.073000 min_ms=0.068800 max_ms=0.082800 samples_ns=72200,72300,73600,73000,71700,72200,71600,71600,82800,69000,68800,69200,70500,70500,70300,68800,68800,69100,68800,68800,69200 allocated_bytes=48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48",
+              "min_median_lowerP90_max_ms": [
+                0.0688,
+                0.0705,
+                0.073,
+                0.0828
+              ],
+              "n": 21,
+              "raw_bytes": [
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48
+              ],
+              "raw_ns": [
+                72200,
+                72300,
+                73600,
+                73000,
+                71700,
+                72200,
+                71600,
+                71600,
+                82800,
+                69000,
+                68800,
+                69200,
+                70500,
+                70500,
+                70300,
+                68800,
+                68800,
+                69100,
+                68800,
+                68800,
+                69200
+              ]
+            },
+            {
+              "allocation_order": "independently sorted; unpaired with timing",
+              "literal_raw_line": "MATH_PROBE group_extreme_spread_100 n=21 median_ms=0.099800 p90_ms=0.103500 min_ms=0.093200 max_ms=0.116600 samples_ns=94500,93800,94000,93200,93500,93500,104500,99000,102300,93500,116600,103500,102000,101200,99800,100600,99900,100500,97700,97700,102300 allocated_bytes=48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48",
+              "min_median_lowerP90_max_ms": [
+                0.0932,
+                0.0998,
+                0.1035,
+                0.1166
+              ],
+              "n": 21,
+              "raw_bytes": [
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48
+              ],
+              "raw_ns": [
+                94500,
+                93800,
+                94000,
+                93200,
+                93500,
+                93500,
+                104500,
+                99000,
+                102300,
+                93500,
+                116600,
+                103500,
+                102000,
+                101200,
+                99800,
+                100600,
+                99900,
+                100500,
+                97700,
+                97700,
+                102300
+              ]
+            },
+            {
+              "allocation_order": "independently sorted; unpaired with timing",
+              "literal_raw_line": "MATH_PROBE group_extreme_spread_400 n=21 median_ms=0.568200 p90_ms=0.589600 min_ms=0.553600 max_ms=0.651600 samples_ns=559200,589600,558100,565700,587400,561700,566400,566400,651600,586200,553600,586300,568200,581400,555000,564400,588900,600200,573500,584800,564000 allocated_bytes=48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48",
+              "min_median_lowerP90_max_ms": [
+                0.5536,
+                0.5682,
+                0.5896,
+                0.6516
+              ],
+              "n": 21,
+              "raw_bytes": [
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48,
+                48
+              ],
+              "raw_ns": [
+                559200,
+                589600,
+                558100,
+                565700,
+                587400,
+                561700,
+                566400,
+                566400,
+                651600,
+                586200,
+                553600,
+                586300,
+                568200,
+                581400,
+                555000,
+                564400,
+                588900,
+                600200,
+                573500,
+                584800,
+                564000
+              ]
+            }
+          ],
+          "environment_lines": [],
+          "suite": {
+            "errors": "0",
+            "failures": "0",
+            "hostname": "ELIYAHUOST",
+            "name": "com.eli.ballisticspec.domain.util.CalculationPerformanceProbeTest",
+            "skipped": "0",
+            "tests": "1",
+            "time": "0.304",
+            "timestamp": "2026-10-02T05:55:52.401Z"
+          },
+          "xml": {
+            "bytes": 2726,
+            "path": "docs/audits/math/reference/performance-warmed-baseline.xml",
+            "sha256": "60CB13A0656C8D821800CF399D3094DFBD7E64C299DB627C0A64D49D4DAE3010"
+          }
+        },
+        "environment_qualification": "BaselineXML has no actual JVM metadata; launcherJBR25 is not worker proof. AfterXML AdoptiumJava21.0.7/Windows11amd64/hostELIYAHUOST. Exact runtime/dependency equivalence unverified; early warmup/sample/JIT/order variation prevents causal scaling or speedup interpretation",
+        "group": "group_size_scaling",
+        "history": "Older3warmup/11sample baseline is historical and not the warmed comparator; no run for freshness",
+        "input_cohort": "25/100/400 BulletImpact objects built outsideclock; id=i.toString,offsetx=(i*73%997),offsety=(i*307%991);pixelsPerInch100,distance100yards;consumed extremeSpreadInches",
+        "missing_evidence": "BaselineworkerJVM/executed-sourcewholepin/nativeexit/fullGradlelogs unavailable; hardware/UI/fullgroupworkflow/allocationoutsidecallingthread NOT_RUN",
+        "native_exit": "UNAVAILABLE: raw process exits/log captures not found; each shareddomainXML1PASS. Both are reused historical execution, not fresh gates",
+        "outcome": "PASS_REUSED_OBSERVATIONAL_UNMATCHED_ENVIRONMENT; current measured algorithm continuity PASS; no causal scaling improvement",
+        "samples_per_case": 21,
+        "scope": "Full calculateExtremeSpread plus Number.toDouble/volatile consumption; independently sorted calling-thread allocation48B every measured size/sample, including probe overhead",
+        "source_continuity": {
+          "HEAD": "3550f35125667b7a87838c52bb5f1c2a674834af",
+          "HEAD_archive_source_sha256": "00F192EF5DFFF805F34D86A680A80412FA9AFAC49CB80A9833598872EF1E6074",
+          "call_graph": "calculateExtremeSpread->all i<j distances via hypot, inchesPerMOAAtDistance, inchesPerMILAtDistance, ExtremeSpreadResult; aliases use UnitConverterUtil constantsMOA1.04719755f/MIL3.6f; conversion/constants do not change during this measured path",
+          "current_BallisticMath": {
+            "bytes": 7140,
+            "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticMath.kt",
+            "sha256": "DC840040CF59AF3C1064F0B7D8D1CFB91EDDAB63CF0C20FBCF411257624B00F2"
+          },
+          "exact_span_current_equals_HEAD": true,
+          "qualification": "Whole-file hash differs due unrelated expected-trajectory helper; exact measured span equality supports algorithm continuity, but baselineXML lacks a directly archived executed whole-source hash. Preserve that provenance gap.",
+          "span": "fun inchesPerMOAAtDistance through before fun calculateMeanPointOfImpact, including inchesPerMILAtDistance and calculateExtremeSpread",
+          "span_bytes": 1790,
+          "span_sha256": "D41C59E2DA3ABE69F32B958DCC963EDE2E40DA439B4548FA0F98F16B98B78CF8"
+        },
+        "warmups": 20
+      },
+      {
+        "accepted_limits": "1024/48000=21.333333ms is input sample interval, not verified device processingdeadline; excludes confirmedshots,lockoutdecrement/release,subscribers,capturehardware/configstartup",
+        "baseline": {
+          "distributions": [
+            {
+              "allocation_order": "iteration order; paired with timing",
+              "literal_raw_line": "AUDIO_PROBE armed_1024samples_48k n=51 chunk_deadline_ms=21.333333 median_ms=0.074200 p90_ms=0.074700 max_ms=0.111500 samples_ns=85100,111500,74600,74200,74700,74100,70900,73800,74300,72400,74000,74100,74100,78800,73200,74200,74500,74600,74100,73800,74200,74300,73900,74100,74200,74200,74100,89800,74600,74600,74200,74100,74700,74500,74200,74000,74600,74300,74100,74000,81500,74500,74000,74000,74300,74200,74000,74100,74400,74200,74000 allocated_bytes=16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0",
+              "min_median_lowerP90_max_ms": [
+                0.0709,
+                0.0742,
+                0.0747,
+                0.1115
+              ],
+              "n": 51,
+              "raw_bytes": [
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0
+              ],
+              "raw_ns": [
+                85100,
+                111500,
+                74600,
+                74200,
+                74700,
+                74100,
+                70900,
+                73800,
+                74300,
+                72400,
+                74000,
+                74100,
+                74100,
+                78800,
+                73200,
+                74200,
+                74500,
+                74600,
+                74100,
+                73800,
+                74200,
+                74300,
+                73900,
+                74100,
+                74200,
+                74200,
+                74100,
+                89800,
+                74600,
+                74600,
+                74200,
+                74100,
+                74700,
+                74500,
+                74200,
+                74000,
+                74600,
+                74300,
+                74100,
+                74000,
+                81500,
+                74500,
+                74000,
+                74000,
+                74300,
+                74200,
+                74000,
+                74100,
+                74400,
+                74200,
+                74000
+              ]
+            }
+          ],
+          "environment_lines": [],
+          "suite": {
+            "errors": "0",
+            "failures": "0",
+            "hostname": "ELIYAHUOST",
+            "name": "com.eli.ballisticspec.shottimer.audio.ShotDetectorPerformanceProbeTest",
+            "skipped": "0",
+            "tests": "1",
+            "time": "0.059",
+            "timestamp": "2026-10-02T06:03:46.401Z"
+          },
+          "xml": {
+            "bytes": 1074,
+            "path": "docs/audits/math/reference/performance-audio-baseline.xml",
+            "sha256": "07699EA4EC99754FFC9394141ABC9870B6AB47694E5FCE7349A65AFA059CC852"
+          }
+        },
+        "environment_qualification": "BaselineworkerJVM unrecorded; post/afterA08 actualAdoptium21.0.7,Windows11amd64/ELIYAHUOST. No exact baseline equivalence or causal performance comparison",
+        "group": "audio_chunks",
+        "input_cohort": "Armed1024Float PCM samples at48kHz,alternating+0.001/-0.001;threshold0.8,echo100ms,OUTDOOR_FAST,LIVE_FIRE;start1e9ns then sequence*1024*1e9/48000;no subscribers;configuration outside clock",
+        "intermediate_A04_probe_pin_only": {
+          "bytes": 1296,
+          "path": "docs/audits/math/reference/performance-audio-after-a04.xml",
+          "sha256": "D8C82BA7955E420A1928BF1F51726E75D7E3784EB29A198B2C3A351081AAD705"
+        },
+        "intermediate_qualification": "afterA04XML times an intermediate detector snapshot; remains separate, not finalA04 evidence; A04STOPPED3inactive,no fullShotDetectorTest/fourthhypothesis",
+        "latest_usable_pre_direct_guard_probe": {
+          "distributions": [
+            {
+              "allocation_order": "iteration order; paired with timing",
+              "literal_raw_line": "AUDIO_PROBE armed_1024samples_48k n=51 chunk_deadline_ms=21.333333 median_ms=0.094100 p90_ms=0.097400 max_ms=0.142000 samples_ns=102500,99800,96700,110900,97100,97400,93800,93600,94500,94200,93900,94000,94200,94200,93900,93900,94100,94000,94000,93900,94200,94100,93900,93900,94200,94100,94000,95200,94400,94400,93900,94200,142000,95800,94000,93900,95600,94100,93600,93800,94400,94000,93900,93900,130000,94600,93800,93900,94600,94000,94000 allocated_bytes=16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0",
+              "min_median_lowerP90_max_ms": [
+                0.0936,
+                0.0941,
+                0.0974,
+                0.142
+              ],
+              "n": 51,
+              "raw_bytes": [
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0
+              ],
+              "raw_ns": [
+                102500,
+                99800,
+                96700,
+                110900,
+                97100,
+                97400,
+                93800,
+                93600,
+                94500,
+                94200,
+                93900,
+                94000,
+                94200,
+                94200,
+                93900,
+                93900,
+                94100,
+                94000,
+                94000,
+                93900,
+                94200,
+                94100,
+                93900,
+                93900,
+                94200,
+                94100,
+                94000,
+                95200,
+                94400,
+                94400,
+                93900,
+                94200,
+                142000,
+                95800,
+                94000,
+                93900,
+                95600,
+                94100,
+                93600,
+                93800,
+                94400,
+                94000,
+                93900,
+                93900,
+                130000,
+                94600,
+                93800,
+                93900,
+                94600,
+                94000,
+                94000
+              ]
+            }
+          ],
+          "environment_lines": [
+            "PROBE_ENV java.version=21.0.7 java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium java.home=C:\\Users\\ikwos\\.gradle\\jdks\\eclipse_adoptium-21-amd64-windows.2 os.name=Windows 11 os.arch=amd64 host=ELIYAHUOST"
+          ],
+          "suite": {
+            "errors": "0",
+            "failures": "0",
+            "hostname": "ELIYAHUOST",
+            "name": "com.eli.ballisticspec.shottimer.audio.ShotDetectorPerformanceProbeTest",
+            "skipped": "0",
+            "tests": "1",
+            "time": "0.101",
+            "timestamp": "2026-10-05T21:14:13.443Z"
+          },
+          "xml": {
+            "bytes": 1298,
+            "path": "docs/audits/math/reference/performance-audio-after-a08.xml",
+            "sha256": "73B480F881571CBD4C7817C2BB8C200416F16C46ACA296E0CABFDF0EDD04A029"
+          }
+        },
+        "missing_evidence": "Actual baselineJVM/historicalnativeexits/fullGradlelogs unavailable; activeLOCKOUT,shotload/subscribers/captureandhardware allocation/runtime NOT_RUN",
+        "native_exit": "UNAVAILABLE: no captured process exit/log found for chosen historicalaudioXML; eachXML1PASS",
+        "outcome": "PASS_REUSED_QUIET_ARMED_OBSERVATIONS_WITH_UNMATCHED_BASELINE_ENVIRONMENT; measured suffix continuity PASS",
+        "retained_early_postrepair": {
+          "distributions": [
+            {
+              "allocation_order": "iteration order; paired with timing",
+              "literal_raw_line": "AUDIO_PROBE armed_1024samples_48k n=51 chunk_deadline_ms=21.333333 median_ms=0.078100 p90_ms=0.094400 max_ms=0.239400 samples_ns=89700,79200,76400,76300,76400,76400,76300,76200,76500,76500,76300,76300,76500,76400,76200,76100,76400,76400,76200,76300,76700,239400,92500,96800,78000,77900,182000,95300,94400,94200,91800,92000,116300,80000,78200,78000,78900,78400,78100,78100,78500,78200,78200,78100,78300,83500,78200,78000,78500,77900,76600 allocated_bytes=16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0",
+              "min_median_lowerP90_max_ms": [
+                0.0761,
+                0.0781,
+                0.0944,
+                0.2394
+              ],
+              "n": 51,
+              "raw_bytes": [
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0,
+                0,
+                16,
+                0,
+                0
+              ],
+              "raw_ns": [
+                89700,
+                79200,
+                76400,
+                76300,
+                76400,
+                76400,
+                76300,
+                76200,
+                76500,
+                76500,
+                76300,
+                76300,
+                76500,
+                76400,
+                76200,
+                76100,
+                76400,
+                76400,
+                76200,
+                76300,
+                76700,
+                239400,
+                92500,
+                96800,
+                78000,
+                77900,
+                182000,
+                95300,
+                94400,
+                94200,
+                91800,
+                92000,
+                116300,
+                80000,
+                78200,
+                78000,
+                78900,
+                78400,
+                78100,
+                78100,
+                78500,
+                78200,
+                78200,
+                78100,
+                78300,
+                83500,
+                78200,
+                78000,
+                78500,
+                77900,
+                76600
+              ]
+            }
+          ],
+          "environment_lines": [
+            "PROBE_ENV java.version=21.0.7 java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium java.home=C:\\Users\\ikwos\\.gradle\\jdks\\eclipse_adoptium-21-amd64-windows.2 os.name=Windows 11 os.arch=amd64 host=ELIYAHUOST"
+          ],
+          "suite": {
+            "errors": "0",
+            "failures": "0",
+            "hostname": "ELIYAHUOST",
+            "name": "com.eli.ballisticspec.shottimer.audio.ShotDetectorPerformanceProbeTest",
+            "skipped": "0",
+            "tests": "1",
+            "time": "0.073",
+            "timestamp": "2026-10-05T15:34:06.815Z"
+          },
+          "xml": {
+            "bytes": 1296,
+            "path": "docs/audits/math/reference/performance-audio-postrepair.xml",
+            "sha256": "B9F084716BE91A80054BBAAAF8132B8A4BF5F0B2E7F82F5AEF37A3512416B231"
+          }
+        },
+        "samples_per_case": 51,
+        "scope": "Timed local process() includes startNanos arithmetic, processChunk, sequence increment. Allocation iteration-paired:13samples16B and38samples0B afterA08; total208B/51calls. Counter cannot show capture/offthread/native or subscriber costs",
+        "source_continuity": {
+          "archived_before_direct_guards": {
+            "bytes": 18950,
+            "path": "docs/audits/math/reference/a08-direct-v1-before-feature_shottimer_impl_src_main_java_com_eli_ballisticspec_shottimer_audio_ShotDetector.kt.snapshot",
+            "sha256": "880D1732A62400961F5BEA021764970F31C3E4FD0263B3A2069F44141C62D4AF"
+          },
+          "call_graph": "processChunk->quiet DSP/state-machine loop/liveRmsFlow.tryEmit every4chunks; confirmed event emission/reset helpers exist in exactsuffix but no shots/activeLOCKOUT reached in this quietcohort",
+          "current": {
+            "bytes": 19102,
+            "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt",
+            "sha256": "AE96311D6329471BAD673A4A4226A78AB229291B2CF784CB4479C51A2CEEF4C0"
+          },
+          "exact_processChunk_to_EOF_suffix": true,
+          "exception": "Only two finite/nonnegative configsetters differ in fullfile;outside timed loop. Valid0.8/100 fixture configuration yields same stored state. Constructor/state and remaining measured code preserved. EarlierA04 timing snapshots are not promoted.",
+          "span_bytes": 14636,
+          "span_sha256": "88FF3A0A911DBD7EC2E1B0F48BB0CD2763D0AFD48501D681994DAF1DB61106AC"
+        },
+        "warmups": 100
+      },
+      {
+        "after": {
+          "distributions": [
+            {
+              "allocation_order": "NOT_RUN: no allocation counter",
+              "literal_raw_line": "BITMAP_PROBE 2048_source_2047_quad n=9 median_ms=46.708400 p90_ms=56.623500 min_ms=33.066500 max_ms=60.182400 samples_ns=46391300,33066500,51642700,56623500,39812100,33660900,46708400,60182400,50994100 native_allocations=NOT_RUN",
+              "min_median_lowerP90_max_ms": [
+                33.0665,
+                46.7084,
+                56.6235,
+                60.1824
+              ],
+              "n": 9,
+              "raw_bytes": null,
+              "raw_ns": [
+                46391300,
+                33066500,
+                51642700,
+                56623500,
+                39812100,
+                33660900,
+                46708400,
+                60182400,
+                50994100
+              ]
+            }
+          ],
+          "environment_lines": [
+            "PROBE_ENV java.version=21.0.7 java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium java.home=C:\\Users\\ikwos\\.gradle\\jdks\\eclipse_adoptium-21-amd64-windows.2 os.name=Windows 11 os.arch=amd64 host=ELIYAHUOST robolectric.sdk=34 graphics.mode.property=unset(default)"
+          ],
+          "suite": {
+            "errors": "0",
+            "failures": "0",
+            "hostname": "ELIYAHUOST",
+            "name": "com.eli.ballisticspec.data.scanner.PerspectiveWarpPerformanceProbeTest",
+            "skipped": "0",
+            "tests": "1",
+            "time": "6.72",
+            "timestamp": "2026-10-11T05:02:07.923Z"
+          },
+          "xml": {
+            "bytes": 1022,
+            "path": "docs/audits/math/reference/t13-warp-probe-after.xml",
+            "sha256": "2C38D3E0F832686372B995E576AB8A0235401BBBE057C329F99EC596B30CBEBB"
+          }
+        },
+        "before": {
+          "distributions": [
+            {
+              "allocation_order": "NOT_RUN: no allocation counter",
+              "literal_raw_line": "BITMAP_PROBE 2048_source_2047_quad n=9 median_ms=117.829500 p90_ms=146.133200 min_ms=82.409600 max_ms=223.775000 samples_ns=117829500,86021500,97333700,146133200,223775000,135976600,134688600,84119500,82409600 native_allocations=NOT_RUN",
+              "min_median_lowerP90_max_ms": [
+                82.4096,
+                117.8295,
+                146.1332,
+                223.775
+              ],
+              "n": 9,
+              "raw_bytes": null,
+              "raw_ns": [
+                117829500,
+                86021500,
+                97333700,
+                146133200,
+                223775000,
+                135976600,
+                134688600,
+                84119500,
+                82409600
+              ]
+            }
+          ],
+          "environment_lines": [
+            "PROBE_ENV java.version=21.0.7 java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium java.home=C:\\Users\\ikwos\\.gradle\\jdks\\eclipse_adoptium-21-amd64-windows.2 os.name=Windows 11 os.arch=amd64 host=ELIYAHUOST robolectric.sdk=34 graphics.mode.property=unset(default)"
+          ],
+          "suite": {
+            "errors": "0",
+            "failures": "0",
+            "hostname": "ELIYAHUOST",
+            "name": "com.eli.ballisticspec.data.scanner.PerspectiveWarpPerformanceProbeTest",
+            "skipped": "0",
+            "tests": "1",
+            "time": "10.345",
+            "timestamp": "2026-10-11T04:54:37.066Z"
+          },
+          "xml": {
+            "bytes": 1032,
+            "path": "docs/audits/math/reference/t13-warp-probe-before.xml",
+            "sha256": "5C111032299304A0DE5198195B39E6EF20C0DD41BED5E18318EEAFB57534981A"
+          }
+        },
+        "earlier_archives": [
+          {
+            "bytes": 757,
+            "path": "docs/audits/math/reference/performance-bitmap-baseline.xml",
+            "sha256": "12C8B266BB8E09135D8B835A8003EF1F973443669501B8A1E3BBD106252B1539"
+          },
+          {
+            "bytes": 2935,
+            "path": "docs/audits/math/reference/performance-bitmap-postrepair-firstfail.xml",
+            "sha256": "30BACE98DD0896D00B489CDA40B75336919FADCE4260A441C94A8B1B6D3A2F1F"
+          },
+          {
+            "bytes": 1027,
+            "path": "docs/audits/math/reference/performance-bitmap-postrepair.xml",
+            "sha256": "8C84B69F970F0CB0C9186F02C8A0856C3142C9EC38102A6B5302345E67659BA9"
+          }
+        ],
+        "earlier_qualification": "HistoricalSDK23/default renderer matrixBooleanfailure and SDK34NATIVE repair are distinct; unrecordedbaseline renderer prohibits controlled comparison of initial127.4422ms vs later88.4807ms. ReuseT13matched metadata pair instead; no rerun",
+        "environment_qualification": "BothactualAdoptium21.0.7/OpenJDK64bit,Windows11amd64/ELIYAHUOST,SDK34 NATIVE; unset(default) systemproperty does not override annotation. Process/JIT/scheduling and small9samples prevent causal reflectionorhardware speed claim",
+        "exit_pins": [
+          {
+            "bytes": 43,
+            "path": "docs/audits/math/reference/t13-warp-probe-before-exit.json",
+            "sha256": "6C6D3FA1FEB3C738B4BC87BF02D070EBD61FFDCB5B696EC13E5B337F7D78799A"
+          },
+          {
+            "bytes": 24,
+            "path": "docs/audits/math/reference/t13-warp-probe-after-exit.json",
+            "sha256": "F432F6F5610152ADF362A2DAF658BA462FE973DCC038DC35ABB5D10F3A4635A9"
+          }
+        ],
+        "group": "bitmap_warping",
+        "input_cohort": "Uniform2048x2048ARGB_8888 created and JPEGquality90 encoded outsideclock;quad(0,0),(2047,0),(2047,2047),(0,2047),canvas2048x2048,normalEXIF/manualrotation0,magicColorfalse;RobolectricSDK34 NATIVE annotation",
+        "missing_evidence": "ReflectedEXIFcost/nonuniformperspectivecost,offthreadIO/Default/native/retainedallocation,devicegraphics/faultinjection/fullGradlelogs NOT_RUN/UNAVAILABLE",
+        "native_exits": {
+          "after": 0,
+          "before": 0
+        },
+        "outcome": "PASS_REUSED_MATCHED_RECORDED_DESKTOP_NORMAL_PATH_TIMING; all allocation NOT_RUN",
+        "review_packet": {
+          "bytes": 21349,
+          "path": "docs/audits/math/reference/t13-final-source-review-packet.json",
+          "sha256": "B544FBF45311EDF9618353B6BEEA0E72737A0597A8A004FD76461403A0BD8470"
+        },
+        "runner_excerpt_pins": [
+          {
+            "bytes": 62,
+            "path": "docs/audits/math/reference/t13-warp-probe-before-helper-output.txt",
+            "sha256": "FABAB3313B5BA9ED6773C2A4DEC38B4E61B8A64EE8F425A41332D9FC9CD87955"
+          },
+          {
+            "bytes": 62,
+            "path": "docs/audits/math/reference/t13-warp-probe-after-helper-output.txt",
+            "sha256": "FABAB3313B5BA9ED6773C2A4DEC38B4E61B8A64EE8F425A41332D9FC9CD87955"
+          }
+        ],
+        "runner_qualification": "OnePASS helper excerpt per run, not completeGradlestdout/stderr; exits backed by rawJSON and XML1PASS",
+        "samples_per_case": 9,
+        "scope": "Wallclock fullapplyDocumentScan decode/IOdispatch/quadgeometry/Defaultdispatch/matrixwarp/JPEGquality85encode/outputEXIF/outputURI + outputfile deletion. Initialsourcecreation outside clock. Native/Java/perthreadallocation counter absent, so all allocationNOT_RUN",
+        "source_continuity": {
+          "call_graph": "applyDocumentScan->requireOrderedConvexQuad,withContextIO decode/readEXIF/optionalorientation,canvasToBitmapQuad->convexguard,createWarpPlan,withContextDefault Canvas/Matrix draw,encodeEXIF/output/finallycleanup; normalfixture omits reflected/rotated branch",
+          "current": {
+            "bytes": 13297,
+            "path": "core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt",
+            "sha256": "AA20D5FD8DBDAD6BC65A0E0CD8FA5089ACFAF2CCA47BFA3EF2206D1A85A3791E"
+          },
+          "finalarchive": {
+            "bytes": 13297,
+            "path": "docs/audits/math/reference/t13-repaired-PerspectiveWarpUtil.kt.snapshot",
+            "sha256": "AA20D5FD8DBDAD6BC65A0E0CD8FA5089ACFAF2CCA47BFA3EF2206D1A85A3791E"
+          },
+          "whole_bytes_exact": true
+        },
+        "summary": {
+          "bytes": 2131,
+          "path": "docs/audits/math/reference/t13-final-performance-summary.json",
+          "sha256": "4BC1A540D143F8624233F6B082B96174ED8A34A48DCC0AD3A9FAC9EB23EDEADE"
+        },
+        "warmups": 3
+      }
+    ],
+    "unchanged_statuses": "A04STOPPED3inactive;A06timingpolicyOPEN;DIvalidationunderhistoricKoinbypassNOT_RUN;fieldaccuracy/lifecycle/deviceparityTODO_AFTER_SOFTWARE;no appmathrepair",
+    "verification_this_task": {
+      "app_tests_benchmarks_gates_devices": "NOT_RUN as instructed",
+      "files_touched": "none",
+      "method": "Read rawXML/json/source, SHA256 pinning, exact in-memorybyte comparisons, sourcecallgraphreview only",
+      "writes": "none"
+    }
+  },
+  "sixGroups": [
+    {
+      "data": {
+        "distributions": [
+          {
+            "allocation_order": "independently sorted, unpaired with timing",
+            "literal_raw_line": "MATH_PROBE table_1500m n=21 median_ms=1.113300 p90_ms=1.392800 min_ms=1.006300 max_ms=1.557600 samples_ns=1160900,1303700,1410400,1171300,1080300,1128300,1058600,1017700,1122700,1113300,1039600,1071500,1072400,1392800,1557600,1067600,1229500,1179900,1042900,1011400,1006300 allocated_bytes=22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496,22496",
+            "min_median_lowerP90_max_ms": [
+              1.0063,
+              1.1133,
+              1.3928,
+              1.5576
+            ],
+            "n": 21,
+            "raw_bytes": [
+              22496,
+              22496,
+              22496,
+              22496,
+              22496,
+              22496,
+              22496,
+              22496,
+              22496,
+              22496,
+              22496,
+              22496,
+              22496,
+              22496,
+              22496,
+              22496,
+              22496,
+              22496,
+              22496,
+              22496,
+              22496
+            ],
+            "raw_ns": [
+              1160900,
+              1303700,
+              1410400,
+              1171300,
+              1080300,
+              1128300,
+              1058600,
+              1017700,
+              1122700,
+              1113300,
+              1039600,
+              1071500,
+              1072400,
+              1392800,
+              1557600,
+              1067600,
+              1229500,
+              1179900,
+              1042900,
+              1011400,
+              1006300
+            ]
+          }
+        ],
+        "environment_lines": [
+          "ENERGY_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64"
+        ],
+        "suite": {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "ELIYAHUOST",
+          "name": "com.eli.ballisticspec.domain.util.BallisticEnergyPerformanceProbeTest",
+          "skipped": "0",
+          "tests": "1",
+          "time": "0.173",
+          "timestamp": "2026-10-12T15:27:03.239Z"
+        },
+        "xml": {
+          "bytes": 1432,
+          "path": "docs/audits/math/reference/final-table-performance-v1-testDebugUnitTest.xml",
+          "sha256": "1FF346E3952419F1EEF4966FA7C52EBE5095BAA3ACF1204C5485323A43758947"
+        }
+      },
+      "group": "trajectory_table",
+      "historical_comparison": "Older B11 paired workload/old0DA-to9A source remains separate; no current nearzero causal comparison or unknown-old-JVM substitution",
+      "initial_infrastructure_attempt": {
+        "exit_pin": {
+          "bytes": 367,
+          "path": "docs/audits/math/reference/final-table-performance-v1-attempt1-exit.json",
+          "sha256": "C4ABEB9EB9B5EC7D19B1D9C975C3C7361E49DA23B5CF522CAE878595D2E37FE1"
+        },
+        "fresh_xml": false,
+        "log_pin": {
+          "bytes": 257,
+          "path": "docs/audits/math/reference/final-table-performance-v1-runner-attempt1.log",
+          "sha256": "9A548BA89E8C77E2405E9B59784F552855F5FA79979E52331597EEED66CFD765"
+        },
+        "native_exit": 1,
+        "reason": "wrong inherited GRADLE_USER_HOME/C:\\.gradle wrapper lock parent unavailable",
+        "test_executed": false
+      },
+      "input_cohort": "NATO_556_M855/default62gr;800m/s,G1BC0.5,sight1.5in,riser0,zero100m,METRIC,custom[500,1000,1500]m",
+      "missing_evidence": "matched current-source pre-nearzero comparator, device/native allocation/fullGradlestdout NOT_RUN/UNAVAILABLE",
+      "native_exit": 0,
+      "native_exit_pin": {
+        "bytes": 418,
+        "path": "docs/audits/math/reference/final-table-performance-v1-attempt2-exit.json",
+        "sha256": "0E21CE42AEFA85CF8E6E99084DD9BE08F8EAE46D964EF1C2CEFF457F816B578E"
+      },
+      "outcome": "PASS_REUSED_CURRENT_ONLY_DISTRIBUTION; no causal pre-nearzero comparison",
+      "review_packet": {
+        "bytes": 1359495,
+        "path": "docs/audits/math/reference/final-table-performance-v1-review-packet.json",
+        "sha256": "4414D017F3AF89505862C0A2FC58844B2A49CD5BE197E3E348C9E5416EB485AE"
+      },
+      "runner_log_qualification": "exactly one LF; full Gradle stdout/stderr unavailable, so native0 derives from exitJSON with freshXML1PASS",
+      "samples_per_case": 21,
+      "scope": "Entire calculateTrajectory plus points.size/Number.toDouble consumption timed; calling-thread allocation independently sorted",
+      "separate_historical_B11_packet": {
+        "bytes": 2979,
+        "path": "docs/audits/math/reference/b11-paired-performance-summary.json",
+        "sha256": "12A3DA08C0A8C0DF606DFEEF996FEF3211FF6E97AF3D6EB1F90C47B5B66D7772"
+      },
+      "source_qualification": "currentTrajectory9A917C1993D4E00792775358BFF004AF42530224CAA36DF129019D3956AEFA13 exactly matches executed source pin; VectorA710B34CA1A19A37B380A5CD25D19242231A7666486C0DBCD2957F7195616534 dependency unchanged",
+      "successful_runner_log": {
+        "bytes": 1,
+        "path": "docs/audits/math/reference/final-table-performance-v1-runner-attempt2.log",
+        "sha256": "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B"
+      },
+      "warmups": 20
+    },
+    {
+      "after": {
+        "distributions": [
+          {
+            "allocation_order": "iteration order, paired with timing",
+            "literal_raw_line": "B15_PROBE case=standard zero_T=15.0 zero_P=1013.25 warmups=20 samples=21 input_creation_outside_clock=true whole_zero_plus_live_solve_inside=true samples_ns=1942300,1886800,1865300,1879600,1876900,1865800,1874200,1888600,1859000,1860900,2053500,1954000,1920800,1911900,1906300,1930900,1912200,1913000,1915000,1913300,1916300 calling_thread_allocated_bytes=1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288 blackHole=7.181378",
+            "min_median_lowerP90_max_ms": [
+              1.859,
+              1.9119,
+              1.9423,
+              2.0535
+            ],
+            "n": 21,
+            "raw_bytes": [
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288
+            ],
+            "raw_ns": [
+              1942300,
+              1886800,
+              1865300,
+              1879600,
+              1876900,
+              1865800,
+              1874200,
+              1888600,
+              1859000,
+              1860900,
+              2053500,
+              1954000,
+              1920800,
+              1911900,
+              1906300,
+              1930900,
+              1912200,
+              1913000,
+              1915000,
+              1913300,
+              1916300
+            ]
+          },
+          {
+            "allocation_order": "iteration order, paired with timing",
+            "literal_raw_line": "B15_PROBE case=low_pressure zero_T=15.0 zero_P=650.0 warmups=20 samples=21 input_creation_outside_clock=true whole_zero_plus_live_solve_inside=true samples_ns=1875500,1853000,2300700,1890000,1873400,1945500,1955700,1920000,1819600,1703300,1749700,1946700,1794100,1752500,1792600,1701900,1698900,1675100,1691800,1798700,1806400 calling_thread_allocated_bytes=1288,1288,1288,1288,1288,1288,1288,1288,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232 blackHole=7.339577",
+            "min_median_lowerP90_max_ms": [
+              1.6751,
+              1.8064,
+              1.9467,
+              2.3007
+            ],
+            "n": 21,
+            "raw_bytes": [
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232
+            ],
+            "raw_ns": [
+              1875500,
+              1853000,
+              2300700,
+              1890000,
+              1873400,
+              1945500,
+              1955700,
+              1920000,
+              1819600,
+              1703300,
+              1749700,
+              1946700,
+              1794100,
+              1752500,
+              1792600,
+              1701900,
+              1698900,
+              1675100,
+              1691800,
+              1798700,
+              1806400
+            ]
+          },
+          {
+            "allocation_order": "iteration order, paired with timing",
+            "literal_raw_line": "B15_PROBE case=hot zero_T=40.0 zero_P=1013.25 warmups=20 samples=21 input_creation_outside_clock=true whole_zero_plus_live_solve_inside=true samples_ns=2021000,1820800,1770000,1763900,1744000,1741900,1704500,1703600,1745100,1775100,1716800,1713700,1705100,1705100,1704500,1704500,1703400,1999400,1898900,1870500,1798300 calling_thread_allocated_bytes=1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,2184,1232 blackHole=7.2104626",
+            "min_median_lowerP90_max_ms": [
+              1.7034,
+              1.744,
+              1.8989,
+              2.021
+            ],
+            "n": 21,
+            "raw_bytes": [
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              2184,
+              1232
+            ],
+            "raw_ns": [
+              2021000,
+              1820800,
+              1770000,
+              1763900,
+              1744000,
+              1741900,
+              1704500,
+              1703600,
+              1745100,
+              1775100,
+              1716800,
+              1713700,
+              1705100,
+              1705100,
+              1704500,
+              1704500,
+              1703400,
+              1999400,
+              1898900,
+              1870500,
+              1798300
+            ]
+          }
+        ],
+        "environment_lines": [
+          "B15_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64"
+        ],
+        "suite": {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "ELIYAHUOST",
+          "name": "com.eli.ballisticspec.domain.util.SniperZeroAtmospherePerformanceProbeTest",
+          "skipped": "0",
+          "tests": "1",
+          "time": "0.309",
+          "timestamp": "2026-10-07T13:28:56.996Z"
+        },
+        "xml": {
+          "bytes": 2119,
+          "path": "docs/audits/math/reference/b15-performance-after.xml",
+          "sha256": "F2813CA6AFC4B892F2C5C4ACE9DAA7A5DD3A29DDC6142E39A78221FCEF47FA4F"
+        }
+      },
+      "before": {
+        "distributions": [
+          {
+            "allocation_order": "iteration order, paired with timing",
+            "literal_raw_line": "B15_PROBE case=standard zero_T=15.0 zero_P=1013.25 warmups=20 samples=21 input_creation_outside_clock=true whole_zero_plus_live_solve_inside=true samples_ns=2012400,1922400,1791500,1816700,1796200,1811000,1768100,1783300,1814200,1777600,1776400,1815600,2001400,1827400,1811900,1814000,1847400,1870600,1806200,1820700,1905700 calling_thread_allocated_bytes=1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288 blackHole=7.181378",
+            "min_median_lowerP90_max_ms": [
+              1.7681,
+              1.8142,
+              1.9224,
+              2.0124
+            ],
+            "n": 21,
+            "raw_bytes": [
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1288
+            ],
+            "raw_ns": [
+              2012400,
+              1922400,
+              1791500,
+              1816700,
+              1796200,
+              1811000,
+              1768100,
+              1783300,
+              1814200,
+              1777600,
+              1776400,
+              1815600,
+              2001400,
+              1827400,
+              1811900,
+              1814000,
+              1847400,
+              1870600,
+              1806200,
+              1820700,
+              1905700
+            ]
+          },
+          {
+            "allocation_order": "iteration order, paired with timing",
+            "literal_raw_line": "B15_PROBE case=low_pressure zero_T=15.0 zero_P=650.0 warmups=20 samples=21 input_creation_outside_clock=true whole_zero_plus_live_solve_inside=true samples_ns=1893600,1893900,2045300,1846500,1928200,1889300,1762100,1764000,1719000,1762500,1770000,1796600,1762300,1727500,1740400,1841300,1847700,1860900,1878200,1885900,1837100 calling_thread_allocated_bytes=1288,1288,1288,1288,1288,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232 blackHole=7.181378",
+            "min_median_lowerP90_max_ms": [
+              1.719,
+              1.8413,
+              1.8939,
+              2.0453
+            ],
+            "n": 21,
+            "raw_bytes": [
+              1288,
+              1288,
+              1288,
+              1288,
+              1288,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232
+            ],
+            "raw_ns": [
+              1893600,
+              1893900,
+              2045300,
+              1846500,
+              1928200,
+              1889300,
+              1762100,
+              1764000,
+              1719000,
+              1762500,
+              1770000,
+              1796600,
+              1762300,
+              1727500,
+              1740400,
+              1841300,
+              1847700,
+              1860900,
+              1878200,
+              1885900,
+              1837100
+            ]
+          },
+          {
+            "allocation_order": "iteration order, paired with timing",
+            "literal_raw_line": "B15_PROBE case=hot zero_T=40.0 zero_P=1013.25 warmups=20 samples=21 input_creation_outside_clock=true whole_zero_plus_live_solve_inside=true samples_ns=1844000,2014200,1797200,1814900,1793900,1795800,1855400,1792300,1789400,1809900,1793900,1789900,1847200,1830100,1822900,1823500,1882400,1875500,1824800,1795400,1800200 calling_thread_allocated_bytes=1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232 blackHole=7.181378",
+            "min_median_lowerP90_max_ms": [
+              1.7894,
+              1.8149,
+              1.8755,
+              2.0142
+            ],
+            "n": 21,
+            "raw_bytes": [
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232,
+              1232
+            ],
+            "raw_ns": [
+              1844000,
+              2014200,
+              1797200,
+              1814900,
+              1793900,
+              1795800,
+              1855400,
+              1792300,
+              1789400,
+              1809900,
+              1793900,
+              1789900,
+              1847200,
+              1830100,
+              1822900,
+              1823500,
+              1882400,
+              1875500,
+              1824800,
+              1795400,
+              1800200
+            ]
+          }
+        ],
+        "environment_lines": [
+          "B15_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64"
+        ],
+        "suite": {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "ELIYAHUOST",
+          "name": "com.eli.ballisticspec.domain.util.SniperZeroAtmospherePerformanceProbeTest",
+          "skipped": "0",
+          "tests": "1",
+          "time": "0.298",
+          "timestamp": "2026-10-07T13:25:26.055Z"
+        },
+        "xml": {
+          "bytes": 2118,
+          "path": "docs/audits/math/reference/b15-performance-before.xml",
+          "sha256": "620086CFD861BDB681F0E04C63F6B11FCF03EAB10A02C0840BD50A2218E694F2"
+        }
+      },
+      "environment_qualification": "Both XML record EclipseAdoptium21.0.7+6-LTS/OpenJDK64bit/Win11amd64; matched recorded metadata does not control process/JIT/scheduling; no causal change claim",
+      "group": "sniper_solving",
+      "input_cohort": "Public complete zero+live solves: G1BC0.5,168gr,800m/s,powderSensitivity0,sight1.5in,zero300m at standard15C/1013.25hPa,lowpressure15C/650hPa,hot40C/1013.25hPa; live1013.25hPa/15C/RH0,target800m/latitude0/azimuth0/look0/cant0/speed0,windavg0/gust0,twist10in,length1.25in,caliber0.308in,remaining defaults from pinned probe",
+      "limits": "Calling-thread bytes only; no hardware responsiveness/retained heap/empirical accuracy/zeroRHorCOMPLEX broader performance claim",
+      "logs": "Raw system-out lives in pinned XML; complete Gradle stdout/stderr unavailable",
+      "native_exit": "UNAVAILABLE: no native process-exit artifact found; bothXML1PASS supports probe execution",
+      "outcome": "PASS_REUSED_MATCHED_RECORDED_HOST_OBSERVATIONS; measured-path continuity PASS",
+      "review_packet": {
+        "bytes": 21809,
+        "path": "docs/audits/math/reference/b15-application-review-packet.json",
+        "sha256": "38C18DAEE238C5B0D9AD7A4AD65D2C8D53910867C2C570F8802ABC669C84B656"
+      },
+      "samples_per_case": 21,
+      "scope": "Input objects outside clock; entire public zero+live solve and elevationMil consumption inside; calling-thread allocation iteration order",
+      "source_continuity": {
+        "archived_before": {
+          "bytes": 26915,
+          "path": "docs/audits/math/reference/b15-before-SniperBallisticsSolver.kt",
+          "sha256": "F86828BA65247E61250590743FD49D7469E621610436861FB8CD54EFFB6244CC"
+        },
+        "call_graph": "Public solve calls clockWindComponents,computeMoistAtmosphere/density,solveBoreVectorAtDryZeroAtmosphere->solveBoreElevationSimple->stepRk4->evaluateDerivativesArray/getDragCoefficient,computeCoriolisOmega,stability/spin/coriolis/AJ/lead helpers; calculateDragAcceleration called only from private solveBoreAngle; no solveBoreAngle caller found. B20 dormant helper not on measured solve path.",
+        "current_solver_sha256": "9D120408A659893E1E7D65399D3A732D4CD5CDF6A7DBD4A049278B2B368ECDDB",
+        "exact_after_reconstructed_in_memory_sha256": "F4A20E53DF5C91A76CDED7BA423A5230F314EE94416F082EFFC573B81197BA71",
+        "exact_measured_span": "private const val GRAIN_TO_KG through byte before fun calculateDragAcceleration;23362bytes",
+        "exceptions": "Outside that span: ?C comment bytes changed before it; dormant calculateDragAcceleration changed byB20; suffix private solveBoreAngle exact",
+        "scoped_diff": {
+          "bytes": 888,
+          "path": "docs/audits/math/reference/b15-scoped-SniperBallisticsSolver.diff",
+          "sha256": "77E6E516614215FD8403E504BE51F632B26A52D426CD04A688B4349721B90A84"
+        },
+        "span_sha256": "BAA09ADBEBDAB646B06AEC8FF5FF032419415E7181E9235A192AEE343E2A960B",
+        "vector_archive_exact_current": {
+          "bytes": 27713,
+          "path": "docs/audits/math/reference/b10-nearzero-before-VectorBallisticsEngine.kt.snapshot",
+          "sha256": "A710B34CA1A19A37B380A5CD25D19242231A7666486C0DBCD2957F7195616534"
+        }
+      },
+      "warmups": 20
+    },
+    {
+      "after_gong": {
+        "distributions": [
+          {
+            "allocation_order": "iteration order, paired with timing",
+            "literal_raw_line": "WEZ_PROBE seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 samples_ns=1133200,1117800,1109500,1141800,1169500,1270200,1123600,1113800,1128200,1109000,1113600,1195500,1117400,1108800,1106400,1130700,1221100,1160000,1119400,1107500,1105000 calling_thread_allocated_bytes=10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200 blackHole=3.8",
+            "min_median_lowerP90_max_ms": [
+              1.105,
+              1.1194,
+              1.1955,
+              1.2702
+            ],
+            "n": 21,
+            "raw_bytes": [
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200
+            ],
+            "raw_ns": [
+              1133200,
+              1117800,
+              1109500,
+              1141800,
+              1169500,
+              1270200,
+              1123600,
+              1113800,
+              1128200,
+              1109000,
+              1113600,
+              1195500,
+              1117400,
+              1108800,
+              1106400,
+              1130700,
+              1221100,
+              1160000,
+              1119400,
+              1107500,
+              1105000
+            ]
+          }
+        ],
+        "environment_lines": [
+          "WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64"
+        ],
+        "suite": {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "ELIYAHUOST",
+          "name": "com.eli.ballisticspec.domain.util.WezPerformanceProbeTest",
+          "skipped": "0",
+          "tests": "1",
+          "time": "0.123",
+          "timestamp": "2026-10-08T20:05:55.305Z"
+        },
+        "xml": {
+          "bytes": 1084,
+          "path": "docs/audits/math/reference/w08-probe-after-gong.xml",
+          "sha256": "A78B59FFB531D08AA25EBB2D24D2CF7134C83961A34D7D61D15E00AFA77CDAC2"
+        }
+      },
+      "after_summary_pin": {
+        "bytes": 4095,
+        "path": "docs/audits/math/reference/w08-after-probe-summary.json",
+        "sha256": "8F1FABC65823BEDF0793F3C46A2D330C3BB132D2437EDA5E20E089B670B659E8"
+      },
+      "after_targets": {
+        "distributions": [
+          {
+            "allocation_order": "iteration order, paired with timing",
+            "literal_raw_line": "WEZ_TARGET_PROBE type=IPSC_FULL seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 samples_ns=1178700,1137500,1130300,1141900,1135600,1258800,1178600,1126700,1133000,1110500,1088800,1103700,1096700,1124500,1164500,1164900,1124800,1393000,1191500,1339500,1475800 calling_thread_allocated_bytes=10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200,10200 blackHole=11.7 sinkCount=2117",
+            "min_median_lowerP90_max_ms": [
+              1.0888,
+              1.1375,
+              1.3395,
+              1.4758
+            ],
+            "n": 21,
+            "raw_bytes": [
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200,
+              10200
+            ],
+            "raw_ns": [
+              1178700,
+              1137500,
+              1130300,
+              1141900,
+              1135600,
+              1258800,
+              1178600,
+              1126700,
+              1133000,
+              1110500,
+              1088800,
+              1103700,
+              1096700,
+              1124500,
+              1164500,
+              1164900,
+              1124800,
+              1393000,
+              1191500,
+              1339500,
+              1475800
+            ]
+          },
+          {
+            "allocation_order": "iteration order, paired with timing",
+            "literal_raw_line": "WEZ_TARGET_PROBE type=NATO_E_TYPE seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 samples_ns=1171200,1147200,1314200,1368300,1172400,980800,1077500,1059900,1041800,895500,648600,640200,644700,637800,623300,625600,621800,626700,621900,622200,625400 calling_thread_allocated_bytes=10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920,10920 blackHole=17.3 sinkCount=2173",
+            "min_median_lowerP90_max_ms": [
+              0.6218,
+              0.6486,
+              1.1724,
+              1.3683
+            ],
+            "n": 21,
+            "raw_bytes": [
+              10920,
+              10920,
+              10920,
+              10920,
+              10920,
+              10920,
+              10920,
+              10920,
+              10920,
+              10920,
+              10920,
+              10920,
+              10920,
+              10920,
+              10920,
+              10920,
+              10920,
+              10920,
+              10920,
+              10920,
+              10920
+            ],
+            "raw_ns": [
+              1171200,
+              1147200,
+              1314200,
+              1368300,
+              1172400,
+              980800,
+              1077500,
+              1059900,
+              1041800,
+              895500,
+              648600,
+              640200,
+              644700,
+              637800,
+              623300,
+              625600,
+              621800,
+              626700,
+              621900,
+              622200,
+              625400
+            ]
+          }
+        ],
+        "environment_lines": [
+          "WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64"
+        ],
+        "suite": {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "ELIYAHUOST",
+          "name": "com.eli.ballisticspec.domain.util.WezTargetPerformanceProbeTest",
+          "skipped": "0",
+          "tests": "1",
+          "time": "0.172",
+          "timestamp": "2026-10-08T20:06:01.342Z"
+        },
+        "xml": {
+          "bytes": 1616,
+          "path": "docs/audits/math/reference/w08-probe-after-targets.xml",
+          "sha256": "B90F627DE6276A18C7E80CED6A6600EC50C9A5B757E3159913F0D2CB27E75AC0"
+        }
+      },
+      "before_gong": {
+        "distributions": [
+          {
+            "allocation_order": "iteration order, paired with timing",
+            "literal_raw_line": "WEZ_PROBE seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 samples_ns=1107200,1086000,1067400,1117500,1233300,1526500,1196000,1091400,1091000,1092700,1078400,1213200,1092300,1081500,1102100,1147300,1256500,1118100,1121700,1084200,1062500 calling_thread_allocated_bytes=10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016 blackHole=3.8",
+            "min_median_lowerP90_max_ms": [
+              1.0625,
+              1.1021,
+              1.2333,
+              1.5265
+            ],
+            "n": 21,
+            "raw_bytes": [
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016
+            ],
+            "raw_ns": [
+              1107200,
+              1086000,
+              1067400,
+              1117500,
+              1233300,
+              1526500,
+              1196000,
+              1091400,
+              1091000,
+              1092700,
+              1078400,
+              1213200,
+              1092300,
+              1081500,
+              1102100,
+              1147300,
+              1256500,
+              1118100,
+              1121700,
+              1084200,
+              1062500
+            ]
+          }
+        ],
+        "environment_lines": [
+          "WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64"
+        ],
+        "suite": {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "ELIYAHUOST",
+          "name": "com.eli.ballisticspec.domain.util.WezPerformanceProbeTest",
+          "skipped": "0",
+          "tests": "1",
+          "time": "0.127",
+          "timestamp": "2026-10-08T19:46:37.684Z"
+        },
+        "xml": {
+          "bytes": 1084,
+          "path": "docs/audits/math/reference/w08-probe-before-gong.xml",
+          "sha256": "808058624FC78EFD1B273FF604A2D5D208220DAA30B9306E362889631EFCCFC9"
+        }
+      },
+      "before_summary_pin": {
+        "bytes": 5644,
+        "path": "docs/audits/math/reference/w08-before-probe-summary.json",
+        "sha256": "382A4DD1D15D80361ADB9BC6CF879BA2C188AE178F4D5B1AA3F4AB67DD2AA475"
+      },
+      "before_targets": {
+        "distributions": [
+          {
+            "allocation_order": "iteration order, paired with timing",
+            "literal_raw_line": "WEZ_TARGET_PROBE type=IPSC_FULL seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 samples_ns=1133100,1395500,1218600,1110800,1110200,1176400,1111900,1112300,1183300,1145500,1116100,1119200,1108900,1129800,1106100,1115200,1119800,1111600,1106000,1101400,1100300 calling_thread_allocated_bytes=10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016,10016 blackHole=11.7 sinkCount=2117",
+            "min_median_lowerP90_max_ms": [
+              1.1003,
+              1.1152,
+              1.1833,
+              1.3955
+            ],
+            "n": 21,
+            "raw_bytes": [
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016,
+              10016
+            ],
+            "raw_ns": [
+              1133100,
+              1395500,
+              1218600,
+              1110800,
+              1110200,
+              1176400,
+              1111900,
+              1112300,
+              1183300,
+              1145500,
+              1116100,
+              1119200,
+              1108900,
+              1129800,
+              1106100,
+              1115200,
+              1119800,
+              1111600,
+              1106000,
+              1101400,
+              1100300
+            ]
+          },
+          {
+            "allocation_order": "iteration order, paired with timing",
+            "literal_raw_line": "WEZ_TARGET_PROBE type=NATO_E_TYPE seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 samples_ns=1343200,1119000,1581200,1145600,903500,914100,886500,925600,763500,624600,606100,790500,738000,700900,710200,636700,626700,622800,620700,619900,617700 calling_thread_allocated_bytes=10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736,10736 blackHole=17.3 sinkCount=2173",
+            "min_median_lowerP90_max_ms": [
+              0.6061,
+              0.738,
+              1.1456,
+              1.5812
+            ],
+            "n": 21,
+            "raw_bytes": [
+              10736,
+              10736,
+              10736,
+              10736,
+              10736,
+              10736,
+              10736,
+              10736,
+              10736,
+              10736,
+              10736,
+              10736,
+              10736,
+              10736,
+              10736,
+              10736,
+              10736,
+              10736,
+              10736,
+              10736,
+              10736
+            ],
+            "raw_ns": [
+              1343200,
+              1119000,
+              1581200,
+              1145600,
+              903500,
+              914100,
+              886500,
+              925600,
+              763500,
+              624600,
+              606100,
+              790500,
+              738000,
+              700900,
+              710200,
+              636700,
+              626700,
+              622800,
+              620700,
+              619900,
+              617700
+            ]
+          }
+        ],
+        "environment_lines": [
+          "WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64"
+        ],
+        "suite": {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "ELIYAHUOST",
+          "name": "com.eli.ballisticspec.domain.util.WezTargetPerformanceProbeTest",
+          "skipped": "0",
+          "tests": "1",
+          "time": "0.166",
+          "timestamp": "2026-10-08T19:47:40.023Z"
+        },
+        "xml": {
+          "bytes": 1612,
+          "path": "docs/audits/math/reference/w08-probe-before-target.xml",
+          "sha256": "3B506045E89FE3B197B0E4FBA4288FD08CD4E46EFE7B4FFE52F4709664C3BE4C"
+        }
+      },
+      "environment_qualification": "Adoptium21.0.7+6-LTS/Win11amd64 bothsides; same recorded protocol/tempnonincremental mode. Mixed timings/lateNATOJIT shifts; +184B all three median calling-thread allocation observations, no causal/stable latency/allocation-free claim",
+      "group": "WEZ",
+      "input_cohort": "GONG_12_INCH,IPSC_FULL,NATO_E_TYPE;target900m,1000draws,seed42,suppliednominalWind4.47m/s; SDmv12fps,range1.5percent,wind1m/s,precision0.6MOA; nominal G7BC0.243,175gr,800m/s,powder0,sight1.5in,zero100m,standardSeaLevel,target900m,windavg4m/s generated once outsideclock; otherdefaults from pinned probe",
+      "missing_evidence": "Process exits/fullGradlestdout unavailable; UI/off-thread/native allocation/retained heap/device and calibrated probability performance NOT_RUN",
+      "native_exit": "UNAVAILABLE: no native exit capture found; fourXML1PASS with actual compiler-doFirst incrementalfalse artifacts; selected metadata alone is not execution",
+      "outcome": "PASS_REUSED_MATCHED_RECORDED_HOST_OBSERVATIONS_WITH_EOL_QUALIFICATION",
+      "review_packet": {
+        "bytes": 39531,
+        "path": "docs/audits/math/reference/w08-final-source-review-packet.json",
+        "sha256": "DA703DCC691E5698C862DC6D626E0AB8DF270D9C09ADF67680501EDCAEB77198"
+      },
+      "samples_per_case": 21,
+      "scope": "Full simulator plus hitProbability/silhouette sink consumption timed; nominalsolve outside clock; calling-thread allocations iteration order",
+      "source_continuity": {
+        "actually_tested_archive": {
+          "bytes": 18671,
+          "path": "docs/audits/math/reference/w08-tested-simulator-before-eol-normalization.kt.snapshot",
+          "sha256": "A311C40C20B8029D29D1E4A80C7CDEF23C281CBA85539DC5EE38390E839F8140"
+        },
+        "call_graph": "simulate->uncertainty/target/finite guards,TargetContour.prepare/contains,Random(seed42),WezSampleMoments,calculateWezWilsonInterval,summarizeWezVariances,calculateDistanceCurve(empty). Current simulator and variancehelper exact final archived bytes.",
+        "final_archive_exact_current": {
+          "bytes": 18315,
+          "path": "docs/audits/math/reference/w08-final-simulator.kt.snapshot",
+          "sha256": "6921AFA81DD3D52858E6A7DE5CE183973D8F8B9793424A30571A1AC339B1FEA3"
+        },
+        "helper_archive_exact_current": {
+          "bytes": 2810,
+          "path": "docs/audits/math/reference/w08-final-helper.kt.snapshot",
+          "sha256": "587BD946C532CBB360E946A4E2C10FAAC25593C9AB5F2132A78A02D4FFB65862"
+        },
+        "tested_to_current": "Exact archived A311C40C20B8029D29D1E4A80C7CDEF23C281CBA85539DC5EE38390E839F8140 CRLF->LF replacement equals current6921AFA81DD3D52858E6A7DE5CE183973D8F8B9793424A30571A1AC339B1FEA3; executed whole-file rawSHA differs, so retain explicit EOL-only continuity"
+      },
+      "warmups": 20
+    },
+    {
+      "after": {
+        "distributions": [
+          {
+            "allocation_order": "independently sorted; unpaired with timing",
+            "literal_raw_line": "MATH_PROBE group_extreme_spread_25 n=21 median_ms=0.032000 p90_ms=0.034100 min_ms=0.028800 max_ms=0.037100 samples_ns=34100,33600,34300,32800,32500,33200,31700,31900,31600,31900,32000,32000,31800,31700,32400,31800,31400,32000,37100,28800,29200 allocated_bytes=48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48",
+            "min_median_lowerP90_max_ms": [
+              0.0288,
+              0.032,
+              0.0341,
+              0.0371
+            ],
+            "n": 21,
+            "raw_bytes": [
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48
+            ],
+            "raw_ns": [
+              34100,
+              33600,
+              34300,
+              32800,
+              32500,
+              33200,
+              31700,
+              31900,
+              31600,
+              31900,
+              32000,
+              32000,
+              31800,
+              31700,
+              32400,
+              31800,
+              31400,
+              32000,
+              37100,
+              28800,
+              29200
+            ]
+          },
+          {
+            "allocation_order": "independently sorted; unpaired with timing",
+            "literal_raw_line": "MATH_PROBE group_extreme_spread_100 n=21 median_ms=0.094800 p90_ms=0.096000 min_ms=0.093700 max_ms=0.100400 samples_ns=96000,95400,95100,94600,95000,95500,97700,100400,94800,94200,94900,94400,95200,94200,94500,93700,94700,95300,94500,94600,94200 allocated_bytes=48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48",
+            "min_median_lowerP90_max_ms": [
+              0.0937,
+              0.0948,
+              0.096,
+              0.1004
+            ],
+            "n": 21,
+            "raw_bytes": [
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48
+            ],
+            "raw_ns": [
+              96000,
+              95400,
+              95100,
+              94600,
+              95000,
+              95500,
+              97700,
+              100400,
+              94800,
+              94200,
+              94900,
+              94400,
+              95200,
+              94200,
+              94500,
+              93700,
+              94700,
+              95300,
+              94500,
+              94600,
+              94200
+            ]
+          },
+          {
+            "allocation_order": "independently sorted; unpaired with timing",
+            "literal_raw_line": "MATH_PROBE group_extreme_spread_400 n=21 median_ms=0.583600 p90_ms=0.588700 min_ms=0.562300 max_ms=0.650200 samples_ns=580000,583800,586900,562300,572800,586600,574100,563600,590000,583600,586800,588700,574100,571700,583700,573600,583900,581200,576500,585300,650200 allocated_bytes=48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48",
+            "min_median_lowerP90_max_ms": [
+              0.5623,
+              0.5836,
+              0.5887,
+              0.6502
+            ],
+            "n": 21,
+            "raw_bytes": [
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48
+            ],
+            "raw_ns": [
+              580000,
+              583800,
+              586900,
+              562300,
+              572800,
+              586600,
+              574100,
+              563600,
+              590000,
+              583600,
+              586800,
+              588700,
+              574100,
+              571700,
+              583700,
+              573600,
+              583900,
+              581200,
+              576500,
+              585300,
+              650200
+            ]
+          }
+        ],
+        "environment_lines": [
+          "PROBE_ENV java.version=21.0.7 java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium java.home=C:\\Users\\ikwos\\.gradle\\jdks\\eclipse_adoptium-21-amd64-windows.2 os.name=Windows 11 os.arch=amd64 host=ELIYAHUOST"
+        ],
+        "suite": {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "ELIYAHUOST",
+          "name": "com.eli.ballisticspec.domain.util.CalculationPerformanceProbeTest",
+          "skipped": "0",
+          "tests": "1",
+          "time": "0.288",
+          "timestamp": "2026-10-05T11:20:01.937Z"
+        },
+        "xml": {
+          "bytes": 2926,
+          "path": "docs/audits/math/reference/performance-postrepair.xml",
+          "sha256": "8C8E115C57C5045FED3F06A523B00CF11B8B7121C3C6DAA6CBB5E80C2FF185E4"
+        }
+      },
+      "before": {
+        "distributions": [
+          {
+            "allocation_order": "independently sorted; unpaired with timing",
+            "literal_raw_line": "MATH_PROBE group_extreme_spread_25 n=21 median_ms=0.070500 p90_ms=0.073000 min_ms=0.068800 max_ms=0.082800 samples_ns=72200,72300,73600,73000,71700,72200,71600,71600,82800,69000,68800,69200,70500,70500,70300,68800,68800,69100,68800,68800,69200 allocated_bytes=48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48",
+            "min_median_lowerP90_max_ms": [
+              0.0688,
+              0.0705,
+              0.073,
+              0.0828
+            ],
+            "n": 21,
+            "raw_bytes": [
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48
+            ],
+            "raw_ns": [
+              72200,
+              72300,
+              73600,
+              73000,
+              71700,
+              72200,
+              71600,
+              71600,
+              82800,
+              69000,
+              68800,
+              69200,
+              70500,
+              70500,
+              70300,
+              68800,
+              68800,
+              69100,
+              68800,
+              68800,
+              69200
+            ]
+          },
+          {
+            "allocation_order": "independently sorted; unpaired with timing",
+            "literal_raw_line": "MATH_PROBE group_extreme_spread_100 n=21 median_ms=0.099800 p90_ms=0.103500 min_ms=0.093200 max_ms=0.116600 samples_ns=94500,93800,94000,93200,93500,93500,104500,99000,102300,93500,116600,103500,102000,101200,99800,100600,99900,100500,97700,97700,102300 allocated_bytes=48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48",
+            "min_median_lowerP90_max_ms": [
+              0.0932,
+              0.0998,
+              0.1035,
+              0.1166
+            ],
+            "n": 21,
+            "raw_bytes": [
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48
+            ],
+            "raw_ns": [
+              94500,
+              93800,
+              94000,
+              93200,
+              93500,
+              93500,
+              104500,
+              99000,
+              102300,
+              93500,
+              116600,
+              103500,
+              102000,
+              101200,
+              99800,
+              100600,
+              99900,
+              100500,
+              97700,
+              97700,
+              102300
+            ]
+          },
+          {
+            "allocation_order": "independently sorted; unpaired with timing",
+            "literal_raw_line": "MATH_PROBE group_extreme_spread_400 n=21 median_ms=0.568200 p90_ms=0.589600 min_ms=0.553600 max_ms=0.651600 samples_ns=559200,589600,558100,565700,587400,561700,566400,566400,651600,586200,553600,586300,568200,581400,555000,564400,588900,600200,573500,584800,564000 allocated_bytes=48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48",
+            "min_median_lowerP90_max_ms": [
+              0.5536,
+              0.5682,
+              0.5896,
+              0.6516
+            ],
+            "n": 21,
+            "raw_bytes": [
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48
+            ],
+            "raw_ns": [
+              559200,
+              589600,
+              558100,
+              565700,
+              587400,
+              561700,
+              566400,
+              566400,
+              651600,
+              586200,
+              553600,
+              586300,
+              568200,
+              581400,
+              555000,
+              564400,
+              588900,
+              600200,
+              573500,
+              584800,
+              564000
+            ]
+          }
+        ],
+        "environment_lines": [],
+        "suite": {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "ELIYAHUOST",
+          "name": "com.eli.ballisticspec.domain.util.CalculationPerformanceProbeTest",
+          "skipped": "0",
+          "tests": "1",
+          "time": "0.304",
+          "timestamp": "2026-10-02T05:55:52.401Z"
+        },
+        "xml": {
+          "bytes": 2726,
+          "path": "docs/audits/math/reference/performance-warmed-baseline.xml",
+          "sha256": "60CB13A0656C8D821800CF399D3094DFBD7E64C299DB627C0A64D49D4DAE3010"
+        }
+      },
+      "environment_qualification": "BaselineXML has no actual JVM metadata; launcherJBR25 is not worker proof. AfterXML AdoptiumJava21.0.7/Windows11amd64/hostELIYAHUOST. Exact runtime/dependency equivalence unverified; early warmup/sample/JIT/order variation prevents causal scaling or speedup interpretation",
+      "group": "group_size_scaling",
+      "history": "Older3warmup/11sample baseline is historical and not the warmed comparator; no run for freshness",
+      "input_cohort": "25/100/400 BulletImpact objects built outsideclock; id=i.toString,offsetx=(i*73%997),offsety=(i*307%991);pixelsPerInch100,distance100yards;consumed extremeSpreadInches",
+      "missing_evidence": "BaselineworkerJVM/executed-sourcewholepin/nativeexit/fullGradlelogs unavailable; hardware/UI/fullgroupworkflow/allocationoutsidecallingthread NOT_RUN",
+      "native_exit": "UNAVAILABLE: raw process exits/log captures not found; each shareddomainXML1PASS. Both are reused historical execution, not fresh gates",
+      "outcome": "PASS_REUSED_OBSERVATIONAL_UNMATCHED_ENVIRONMENT; current measured algorithm continuity PASS; no causal scaling improvement",
+      "samples_per_case": 21,
+      "scope": "Full calculateExtremeSpread plus Number.toDouble/volatile consumption; independently sorted calling-thread allocation48B every measured size/sample, including probe overhead",
+      "source_continuity": {
+        "HEAD": "3550f35125667b7a87838c52bb5f1c2a674834af",
+        "HEAD_archive_source_sha256": "00F192EF5DFFF805F34D86A680A80412FA9AFAC49CB80A9833598872EF1E6074",
+        "call_graph": "calculateExtremeSpread->all i<j distances via hypot, inchesPerMOAAtDistance, inchesPerMILAtDistance, ExtremeSpreadResult; aliases use UnitConverterUtil constantsMOA1.04719755f/MIL3.6f; conversion/constants do not change during this measured path",
+        "current_BallisticMath": {
+          "bytes": 7140,
+          "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticMath.kt",
+          "sha256": "DC840040CF59AF3C1064F0B7D8D1CFB91EDDAB63CF0C20FBCF411257624B00F2"
+        },
+        "exact_span_current_equals_HEAD": true,
+        "qualification": "Whole-file hash differs due unrelated expected-trajectory helper; exact measured span equality supports algorithm continuity, but baselineXML lacks a directly archived executed whole-source hash. Preserve that provenance gap.",
+        "span": "fun inchesPerMOAAtDistance through before fun calculateMeanPointOfImpact, including inchesPerMILAtDistance and calculateExtremeSpread",
+        "span_bytes": 1790,
+        "span_sha256": "D41C59E2DA3ABE69F32B958DCC963EDE2E40DA439B4548FA0F98F16B98B78CF8"
+      },
+      "warmups": 20
+    },
+    {
+      "accepted_limits": "1024/48000=21.333333ms is input sample interval, not verified device processingdeadline; excludes confirmedshots,lockoutdecrement/release,subscribers,capturehardware/configstartup",
+      "baseline": {
+        "distributions": [
+          {
+            "allocation_order": "iteration order; paired with timing",
+            "literal_raw_line": "AUDIO_PROBE armed_1024samples_48k n=51 chunk_deadline_ms=21.333333 median_ms=0.074200 p90_ms=0.074700 max_ms=0.111500 samples_ns=85100,111500,74600,74200,74700,74100,70900,73800,74300,72400,74000,74100,74100,78800,73200,74200,74500,74600,74100,73800,74200,74300,73900,74100,74200,74200,74100,89800,74600,74600,74200,74100,74700,74500,74200,74000,74600,74300,74100,74000,81500,74500,74000,74000,74300,74200,74000,74100,74400,74200,74000 allocated_bytes=16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0",
+            "min_median_lowerP90_max_ms": [
+              0.0709,
+              0.0742,
+              0.0747,
+              0.1115
+            ],
+            "n": 51,
+            "raw_bytes": [
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0
+            ],
+            "raw_ns": [
+              85100,
+              111500,
+              74600,
+              74200,
+              74700,
+              74100,
+              70900,
+              73800,
+              74300,
+              72400,
+              74000,
+              74100,
+              74100,
+              78800,
+              73200,
+              74200,
+              74500,
+              74600,
+              74100,
+              73800,
+              74200,
+              74300,
+              73900,
+              74100,
+              74200,
+              74200,
+              74100,
+              89800,
+              74600,
+              74600,
+              74200,
+              74100,
+              74700,
+              74500,
+              74200,
+              74000,
+              74600,
+              74300,
+              74100,
+              74000,
+              81500,
+              74500,
+              74000,
+              74000,
+              74300,
+              74200,
+              74000,
+              74100,
+              74400,
+              74200,
+              74000
+            ]
+          }
+        ],
+        "environment_lines": [],
+        "suite": {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "ELIYAHUOST",
+          "name": "com.eli.ballisticspec.shottimer.audio.ShotDetectorPerformanceProbeTest",
+          "skipped": "0",
+          "tests": "1",
+          "time": "0.059",
+          "timestamp": "2026-10-02T06:03:46.401Z"
+        },
+        "xml": {
+          "bytes": 1074,
+          "path": "docs/audits/math/reference/performance-audio-baseline.xml",
+          "sha256": "07699EA4EC99754FFC9394141ABC9870B6AB47694E5FCE7349A65AFA059CC852"
+        }
+      },
+      "environment_qualification": "BaselineworkerJVM unrecorded; post/afterA08 actualAdoptium21.0.7,Windows11amd64/ELIYAHUOST. No exact baseline equivalence or causal performance comparison",
+      "group": "audio_chunks",
+      "input_cohort": "Armed1024Float PCM samples at48kHz,alternating+0.001/-0.001;threshold0.8,echo100ms,OUTDOOR_FAST,LIVE_FIRE;start1e9ns then sequence*1024*1e9/48000;no subscribers;configuration outside clock",
+      "intermediate_A04_probe_pin_only": {
+        "bytes": 1296,
+        "path": "docs/audits/math/reference/performance-audio-after-a04.xml",
+        "sha256": "D8C82BA7955E420A1928BF1F51726E75D7E3784EB29A198B2C3A351081AAD705"
+      },
+      "intermediate_qualification": "afterA04XML times an intermediate detector snapshot; remains separate, not finalA04 evidence; A04STOPPED3inactive,no fullShotDetectorTest/fourthhypothesis",
+      "latest_usable_pre_direct_guard_probe": {
+        "distributions": [
+          {
+            "allocation_order": "iteration order; paired with timing",
+            "literal_raw_line": "AUDIO_PROBE armed_1024samples_48k n=51 chunk_deadline_ms=21.333333 median_ms=0.094100 p90_ms=0.097400 max_ms=0.142000 samples_ns=102500,99800,96700,110900,97100,97400,93800,93600,94500,94200,93900,94000,94200,94200,93900,93900,94100,94000,94000,93900,94200,94100,93900,93900,94200,94100,94000,95200,94400,94400,93900,94200,142000,95800,94000,93900,95600,94100,93600,93800,94400,94000,93900,93900,130000,94600,93800,93900,94600,94000,94000 allocated_bytes=16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0",
+            "min_median_lowerP90_max_ms": [
+              0.0936,
+              0.0941,
+              0.0974,
+              0.142
+            ],
+            "n": 51,
+            "raw_bytes": [
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0
+            ],
+            "raw_ns": [
+              102500,
+              99800,
+              96700,
+              110900,
+              97100,
+              97400,
+              93800,
+              93600,
+              94500,
+              94200,
+              93900,
+              94000,
+              94200,
+              94200,
+              93900,
+              93900,
+              94100,
+              94000,
+              94000,
+              93900,
+              94200,
+              94100,
+              93900,
+              93900,
+              94200,
+              94100,
+              94000,
+              95200,
+              94400,
+              94400,
+              93900,
+              94200,
+              142000,
+              95800,
+              94000,
+              93900,
+              95600,
+              94100,
+              93600,
+              93800,
+              94400,
+              94000,
+              93900,
+              93900,
+              130000,
+              94600,
+              93800,
+              93900,
+              94600,
+              94000,
+              94000
+            ]
+          }
+        ],
+        "environment_lines": [
+          "PROBE_ENV java.version=21.0.7 java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium java.home=C:\\Users\\ikwos\\.gradle\\jdks\\eclipse_adoptium-21-amd64-windows.2 os.name=Windows 11 os.arch=amd64 host=ELIYAHUOST"
+        ],
+        "suite": {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "ELIYAHUOST",
+          "name": "com.eli.ballisticspec.shottimer.audio.ShotDetectorPerformanceProbeTest",
+          "skipped": "0",
+          "tests": "1",
+          "time": "0.101",
+          "timestamp": "2026-10-05T21:14:13.443Z"
+        },
+        "xml": {
+          "bytes": 1298,
+          "path": "docs/audits/math/reference/performance-audio-after-a08.xml",
+          "sha256": "73B480F881571CBD4C7817C2BB8C200416F16C46ACA296E0CABFDF0EDD04A029"
+        }
+      },
+      "missing_evidence": "Actual baselineJVM/historicalnativeexits/fullGradlelogs unavailable; activeLOCKOUT,shotload/subscribers/captureandhardware allocation/runtime NOT_RUN",
+      "native_exit": "UNAVAILABLE: no captured process exit/log found for chosen historicalaudioXML; eachXML1PASS",
+      "outcome": "PASS_REUSED_QUIET_ARMED_OBSERVATIONS_WITH_UNMATCHED_BASELINE_ENVIRONMENT; measured suffix continuity PASS",
+      "retained_early_postrepair": {
+        "distributions": [
+          {
+            "allocation_order": "iteration order; paired with timing",
+            "literal_raw_line": "AUDIO_PROBE armed_1024samples_48k n=51 chunk_deadline_ms=21.333333 median_ms=0.078100 p90_ms=0.094400 max_ms=0.239400 samples_ns=89700,79200,76400,76300,76400,76400,76300,76200,76500,76500,76300,76300,76500,76400,76200,76100,76400,76400,76200,76300,76700,239400,92500,96800,78000,77900,182000,95300,94400,94200,91800,92000,116300,80000,78200,78000,78900,78400,78100,78100,78500,78200,78200,78100,78300,83500,78200,78000,78500,77900,76600 allocated_bytes=16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0,0,16,0,0",
+            "min_median_lowerP90_max_ms": [
+              0.0761,
+              0.0781,
+              0.0944,
+              0.2394
+            ],
+            "n": 51,
+            "raw_bytes": [
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0
+            ],
+            "raw_ns": [
+              89700,
+              79200,
+              76400,
+              76300,
+              76400,
+              76400,
+              76300,
+              76200,
+              76500,
+              76500,
+              76300,
+              76300,
+              76500,
+              76400,
+              76200,
+              76100,
+              76400,
+              76400,
+              76200,
+              76300,
+              76700,
+              239400,
+              92500,
+              96800,
+              78000,
+              77900,
+              182000,
+              95300,
+              94400,
+              94200,
+              91800,
+              92000,
+              116300,
+              80000,
+              78200,
+              78000,
+              78900,
+              78400,
+              78100,
+              78100,
+              78500,
+              78200,
+              78200,
+              78100,
+              78300,
+              83500,
+              78200,
+              78000,
+              78500,
+              77900,
+              76600
+            ]
+          }
+        ],
+        "environment_lines": [
+          "PROBE_ENV java.version=21.0.7 java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium java.home=C:\\Users\\ikwos\\.gradle\\jdks\\eclipse_adoptium-21-amd64-windows.2 os.name=Windows 11 os.arch=amd64 host=ELIYAHUOST"
+        ],
+        "suite": {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "ELIYAHUOST",
+          "name": "com.eli.ballisticspec.shottimer.audio.ShotDetectorPerformanceProbeTest",
+          "skipped": "0",
+          "tests": "1",
+          "time": "0.073",
+          "timestamp": "2026-10-05T15:34:06.815Z"
+        },
+        "xml": {
+          "bytes": 1296,
+          "path": "docs/audits/math/reference/performance-audio-postrepair.xml",
+          "sha256": "B9F084716BE91A80054BBAAAF8132B8A4BF5F0B2E7F82F5AEF37A3512416B231"
+        }
+      },
+      "samples_per_case": 51,
+      "scope": "Timed local process() includes startNanos arithmetic, processChunk, sequence increment. Allocation iteration-paired:13samples16B and38samples0B afterA08; total208B/51calls. Counter cannot show capture/offthread/native or subscriber costs",
+      "source_continuity": {
+        "archived_before_direct_guards": {
+          "bytes": 18950,
+          "path": "docs/audits/math/reference/a08-direct-v1-before-feature_shottimer_impl_src_main_java_com_eli_ballisticspec_shottimer_audio_ShotDetector.kt.snapshot",
+          "sha256": "880D1732A62400961F5BEA021764970F31C3E4FD0263B3A2069F44141C62D4AF"
+        },
+        "call_graph": "processChunk->quiet DSP/state-machine loop/liveRmsFlow.tryEmit every4chunks; confirmed event emission/reset helpers exist in exactsuffix but no shots/activeLOCKOUT reached in this quietcohort",
+        "current": {
+          "bytes": 19102,
+          "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt",
+          "sha256": "AE96311D6329471BAD673A4A4226A78AB229291B2CF784CB4479C51A2CEEF4C0"
+        },
+        "exact_processChunk_to_EOF_suffix": true,
+        "exception": "Only two finite/nonnegative configsetters differ in fullfile;outside timed loop. Valid0.8/100 fixture configuration yields same stored state. Constructor/state and remaining measured code preserved. EarlierA04 timing snapshots are not promoted.",
+        "span_bytes": 14636,
+        "span_sha256": "88FF3A0A911DBD7EC2E1B0F48BB0CD2763D0AFD48501D681994DAF1DB61106AC"
+      },
+      "warmups": 100
+    },
+    {
+      "after": {
+        "distributions": [
+          {
+            "allocation_order": "NOT_RUN: no allocation counter",
+            "literal_raw_line": "BITMAP_PROBE 2048_source_2047_quad n=9 median_ms=46.708400 p90_ms=56.623500 min_ms=33.066500 max_ms=60.182400 samples_ns=46391300,33066500,51642700,56623500,39812100,33660900,46708400,60182400,50994100 native_allocations=NOT_RUN",
+            "min_median_lowerP90_max_ms": [
+              33.0665,
+              46.7084,
+              56.6235,
+              60.1824
+            ],
+            "n": 9,
+            "raw_bytes": null,
+            "raw_ns": [
+              46391300,
+              33066500,
+              51642700,
+              56623500,
+              39812100,
+              33660900,
+              46708400,
+              60182400,
+              50994100
+            ]
+          }
+        ],
+        "environment_lines": [
+          "PROBE_ENV java.version=21.0.7 java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium java.home=C:\\Users\\ikwos\\.gradle\\jdks\\eclipse_adoptium-21-amd64-windows.2 os.name=Windows 11 os.arch=amd64 host=ELIYAHUOST robolectric.sdk=34 graphics.mode.property=unset(default)"
+        ],
+        "suite": {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "ELIYAHUOST",
+          "name": "com.eli.ballisticspec.data.scanner.PerspectiveWarpPerformanceProbeTest",
+          "skipped": "0",
+          "tests": "1",
+          "time": "6.72",
+          "timestamp": "2026-10-11T05:02:07.923Z"
+        },
+        "xml": {
+          "bytes": 1022,
+          "path": "docs/audits/math/reference/t13-warp-probe-after.xml",
+          "sha256": "2C38D3E0F832686372B995E576AB8A0235401BBBE057C329F99EC596B30CBEBB"
+        }
+      },
+      "before": {
+        "distributions": [
+          {
+            "allocation_order": "NOT_RUN: no allocation counter",
+            "literal_raw_line": "BITMAP_PROBE 2048_source_2047_quad n=9 median_ms=117.829500 p90_ms=146.133200 min_ms=82.409600 max_ms=223.775000 samples_ns=117829500,86021500,97333700,146133200,223775000,135976600,134688600,84119500,82409600 native_allocations=NOT_RUN",
+            "min_median_lowerP90_max_ms": [
+              82.4096,
+              117.8295,
+              146.1332,
+              223.775
+            ],
+            "n": 9,
+            "raw_bytes": null,
+            "raw_ns": [
+              117829500,
+              86021500,
+              97333700,
+              146133200,
+              223775000,
+              135976600,
+              134688600,
+              84119500,
+              82409600
+            ]
+          }
+        ],
+        "environment_lines": [
+          "PROBE_ENV java.version=21.0.7 java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium java.home=C:\\Users\\ikwos\\.gradle\\jdks\\eclipse_adoptium-21-amd64-windows.2 os.name=Windows 11 os.arch=amd64 host=ELIYAHUOST robolectric.sdk=34 graphics.mode.property=unset(default)"
+        ],
+        "suite": {
+          "errors": "0",
+          "failures": "0",
+          "hostname": "ELIYAHUOST",
+          "name": "com.eli.ballisticspec.data.scanner.PerspectiveWarpPerformanceProbeTest",
+          "skipped": "0",
+          "tests": "1",
+          "time": "10.345",
+          "timestamp": "2026-10-11T04:54:37.066Z"
+        },
+        "xml": {
+          "bytes": 1032,
+          "path": "docs/audits/math/reference/t13-warp-probe-before.xml",
+          "sha256": "5C111032299304A0DE5198195B39E6EF20C0DD41BED5E18318EEAFB57534981A"
+        }
+      },
+      "earlier_archives": [
+        {
+          "bytes": 757,
+          "path": "docs/audits/math/reference/performance-bitmap-baseline.xml",
+          "sha256": "12C8B266BB8E09135D8B835A8003EF1F973443669501B8A1E3BBD106252B1539"
+        },
+        {
+          "bytes": 2935,
+          "path": "docs/audits/math/reference/performance-bitmap-postrepair-firstfail.xml",
+          "sha256": "30BACE98DD0896D00B489CDA40B75336919FADCE4260A441C94A8B1B6D3A2F1F"
+        },
+        {
+          "bytes": 1027,
+          "path": "docs/audits/math/reference/performance-bitmap-postrepair.xml",
+          "sha256": "8C84B69F970F0CB0C9186F02C8A0856C3142C9EC38102A6B5302345E67659BA9"
+        }
+      ],
+      "earlier_qualification": "HistoricalSDK23/default renderer matrixBooleanfailure and SDK34NATIVE repair are distinct; unrecordedbaseline renderer prohibits controlled comparison of initial127.4422ms vs later88.4807ms. ReuseT13matched metadata pair instead; no rerun",
+      "environment_qualification": "BothactualAdoptium21.0.7/OpenJDK64bit,Windows11amd64/ELIYAHUOST,SDK34 NATIVE; unset(default) systemproperty does not override annotation. Process/JIT/scheduling and small9samples prevent causal reflectionorhardware speed claim",
+      "exit_pins": [
+        {
+          "bytes": 43,
+          "path": "docs/audits/math/reference/t13-warp-probe-before-exit.json",
+          "sha256": "6C6D3FA1FEB3C738B4BC87BF02D070EBD61FFDCB5B696EC13E5B337F7D78799A"
+        },
+        {
+          "bytes": 24,
+          "path": "docs/audits/math/reference/t13-warp-probe-after-exit.json",
+          "sha256": "F432F6F5610152ADF362A2DAF658BA462FE973DCC038DC35ABB5D10F3A4635A9"
+        }
+      ],
+      "group": "bitmap_warping",
+      "input_cohort": "Uniform2048x2048ARGB_8888 created and JPEGquality90 encoded outsideclock;quad(0,0),(2047,0),(2047,2047),(0,2047),canvas2048x2048,normalEXIF/manualrotation0,magicColorfalse;RobolectricSDK34 NATIVE annotation",
+      "missing_evidence": "ReflectedEXIFcost/nonuniformperspectivecost,offthreadIO/Default/native/retainedallocation,devicegraphics/faultinjection/fullGradlelogs NOT_RUN/UNAVAILABLE",
+      "native_exits": {
+        "after": 0,
+        "before": 0
+      },
+      "outcome": "PASS_REUSED_MATCHED_RECORDED_DESKTOP_NORMAL_PATH_TIMING; all allocation NOT_RUN",
+      "review_packet": {
+        "bytes": 21349,
+        "path": "docs/audits/math/reference/t13-final-source-review-packet.json",
+        "sha256": "B544FBF45311EDF9618353B6BEEA0E72737A0597A8A004FD76461403A0BD8470"
+      },
+      "runner_excerpt_pins": [
+        {
+          "bytes": 62,
+          "path": "docs/audits/math/reference/t13-warp-probe-before-helper-output.txt",
+          "sha256": "FABAB3313B5BA9ED6773C2A4DEC38B4E61B8A64EE8F425A41332D9FC9CD87955"
+        },
+        {
+          "bytes": 62,
+          "path": "docs/audits/math/reference/t13-warp-probe-after-helper-output.txt",
+          "sha256": "FABAB3313B5BA9ED6773C2A4DEC38B4E61B8A64EE8F425A41332D9FC9CD87955"
+        }
+      ],
+      "runner_qualification": "OnePASS helper excerpt per run, not completeGradlestdout/stderr; exits backed by rawJSON and XML1PASS",
+      "samples_per_case": 9,
+      "scope": "Wallclock fullapplyDocumentScan decode/IOdispatch/quadgeometry/Defaultdispatch/matrixwarp/JPEGquality85encode/outputEXIF/outputURI + outputfile deletion. Initialsourcecreation outside clock. Native/Java/perthreadallocation counter absent, so all allocationNOT_RUN",
+      "source_continuity": {
+        "call_graph": "applyDocumentScan->requireOrderedConvexQuad,withContextIO decode/readEXIF/optionalorientation,canvasToBitmapQuad->convexguard,createWarpPlan,withContextDefault Canvas/Matrix draw,encodeEXIF/output/finallycleanup; normalfixture omits reflected/rotated branch",
+        "current": {
+          "bytes": 13297,
+          "path": "core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt",
+          "sha256": "AA20D5FD8DBDAD6BC65A0E0CD8FA5089ACFAF2CCA47BFA3EF2206D1A85A3791E"
+        },
+        "finalarchive": {
+          "bytes": 13297,
+          "path": "docs/audits/math/reference/t13-repaired-PerspectiveWarpUtil.kt.snapshot",
+          "sha256": "AA20D5FD8DBDAD6BC65A0E0CD8FA5089ACFAF2CCA47BFA3EF2206D1A85A3791E"
+        },
+        "whole_bytes_exact": true
+      },
+      "summary": {
+        "bytes": 2131,
+        "path": "docs/audits/math/reference/t13-final-performance-summary.json",
+        "sha256": "4BC1A540D143F8624233F6B082B96174ED8A34A48DCC0AD3A9FAC9EB23EDEADE"
+      },
+      "warmups": 3
+    }
+  ]
+}

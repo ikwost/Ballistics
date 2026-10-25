@@ -17,3 +17,5 @@ Route saves and selection through current use cases; preserve dirty-form confirm
 ## Verification
 
 Review APP-02/APP-03/APP-09; test concurrent title writes, direct domain calls, and profile selection failures.
+
+Optional supplements when installed (local OKF contracts take precedence): android-viewmodel-state-manager, android-data-layer.

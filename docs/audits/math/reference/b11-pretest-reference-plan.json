@@ -1,0 +1,91 @@
+{
+  "status": "PRETEST frozen before baseline outputs; no production changes",
+  "inputs": "Metric800mps G1BC.5 sight1.5in zero100m custom175m WIN_308_M118LR; independent energy ratio175/40=4.375",
+  "limits": "Double energy ratio absolute tolerance2e-6 fixed before outputs; all fallback energyFloat bit patterns exact; all nonenergy rows and dense points exactly equal for identical physical inputs",
+  "invalid_actual_requests": [
+    "+Infinity grain",
+    "1e38 grain"
+  ],
+  "finite_software_control": "1e30 grain is a representability control only, not physically valid ammunition",
+  "fallback_raw": [
+    "NaN",
+    "-Infinity",
+    "-1",
+    "-0",
+    "+0",
+    ".5",
+    "1"
+  ],
+  "preserved_policy": "raw>1?raw:preset;175WIN308 and40RIMFIRE fallback controls; original Float0.5f*mass*interpV*interpV unchanged",
+  "boundaries": "Real Calculate UseCase ordinary CalculationFailed then175Success; actual legacy profileInfinity Resolver -> real UseCaseError -> corrected175Success. Resolver and UseCase source remain unchanged.",
+  "sources": [
+    {
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+      "evidence": "grain kg6.479891E-05; root verified2026-10-08"
+    },
+    {
+      "url": "https://www.nist.gov/pml/special-publication-330/sp-330-section-2",
+      "evidence": "J=kg m^2 s^-2; root verified2026-10-08"
+    }
+  ],
+  "qualification": "Mass proportional energy at identical velocity is analytic inference, not an external trajectory accuracy fixture",
+  "probe": "NEW narrow table1500m metric800/BC.5/sight1.5/zero100/custom500,1000,1500/defaultpresetmass; entire actualcalculateTrajectory clock;20warm/21rawtimings and sortedallocations explicitly; medianindex10/P90index18; unchanged source beforeafter/no thresholds",
+  "pinned_files": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt",
+      "sha256": "13ACEC7F1D93267E3DBFA0BC01B3135FD466B286F059A07814A53A4C967B68CC"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-before-BallisticTrajectoryMath.kt.snapshot",
+      "sha256": "13ACEC7F1D93267E3DBFA0BC01B3135FD466B286F059A07814A53A4C967B68CC"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateBallisticTrajectoryUseCase.kt",
+      "sha256": "0ADACD7E05FDEB0CCF1167994C465A8E32A395AF19EC097C8EF130F8EF026480"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-before-CalculateBallisticTrajectoryUseCase.kt.snapshot",
+      "sha256": "0ADACD7E05FDEB0CCF1167994C465A8E32A395AF19EC097C8EF130F8EF026480"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResolveBallisticTrajectoryParamsUseCase.kt",
+      "sha256": "CB01164334918E01C5B5A432BBC4C0CB2D1B2A90C92A2B4F967D4A7ADCD5D37D"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-before-ResolveBallisticTrajectoryParamsUseCase.kt.snapshot",
+      "sha256": "CB01164334918E01C5B5A432BBC4C0CB2D1B2A90C92A2B4F967D4A7ADCD5D37D"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/CalculationPerformanceProbeTest.kt",
+      "sha256": "4BF0383F674C422C48169E86C89F7F46319F9B4370444814DC5F00086C52F4F8"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-before-CalculationPerformanceProbeTest.kt.snapshot",
+      "sha256": "4BF0383F674C422C48169E86C89F7F46319F9B4370444814DC5F00086C52F4F8"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMathTest.kt",
+      "sha256": "7D9A98CFDFAA3C9CA254B36909899FBDD8098DAE1DF5DC45B4837E199CF9F6B8"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-before-BallisticTrajectoryMathTest.kt.snapshot",
+      "sha256": "7D9A98CFDFAA3C9CA254B36909899FBDD8098DAE1DF5DC45B4837E199CF9F6B8"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryReferenceTest.kt",
+      "sha256": "5AC473C1607602DD14882D7C44D5F8799FFC40D7F2BD628F90F2410F5838331E"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-before-BallisticTrajectoryReferenceTest.kt.snapshot",
+      "sha256": "5AC473C1607602DD14882D7C44D5F8799FFC40D7F2BD628F90F2410F5838331E"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryUnreachableTest.kt",
+      "sha256": "01E335D33AC989B53DE6A968D4EAB2CF8F18CC3825C39C402E345A221E9B9C8D"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-before-BallisticTrajectoryUnreachableTest.kt.snapshot",
+      "sha256": "01E335D33AC989B53DE6A968D4EAB2CF8F18CC3825C39C402E345A221E9B9C8D"
+    }
+  ]
+}

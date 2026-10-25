@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.sniper.WezTranslatedSummaryRenderingTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-09T05:08:07.085Z" hostname="ELIYAHUOST" time="11.574">
+  <properties/>
+  <testcase name="persianAndroidResourcesRenderRtlSummary" classname="com.eli.ballisticspec.ui.sniper.WezTranslatedSummaryRenderingTest" time="10.264"/>
+  <testcase name="arabicAndroidResourcesRenderRtlSummary" classname="com.eli.ballisticspec.ui.sniper.WezTranslatedSummaryRenderingTest" time="0.306"/>
+  <testcase name="hebrewAndroidResourcesRenderRtlSummary" classname="com.eli.ballisticspec.ui.sniper.WezTranslatedSummaryRenderingTest" time="0.224"/>
+  <testcase name="germanAndroidResourcesShowTranslatedSummary" classname="com.eli.ballisticspec.ui.sniper.WezTranslatedSummaryRenderingTest" time="0.226"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

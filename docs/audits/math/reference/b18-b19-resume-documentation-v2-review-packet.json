@@ -1,0 +1,103 @@
+{
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-append-documentation.py",
+      "sha256": "EF6FED48665ED9D292A5810BADD9973F7A80100FA8BA328DDC58FA2E6E2661F1"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-correct-documentation.py",
+      "sha256": "D6C8E6A6DD6DBB189E293C16CC273EBA75671C972F03AFECDCF3B44306E7B0CD"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-doc-diff-check.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-doc-v2-diff-check.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-doc-v2-verify-exit.json",
+      "sha256": "70B10B29B4D5E236D356C4F186587C7B8F264B4C55B8627D6777C003F3C4059A"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-doc-v2-verify-output.txt",
+      "sha256": "1B2FB401332C6BE887DA2E339CF28BC208EB5390470CF560940615C01CD9CDAB"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-doc-v3-verify-exit.json",
+      "sha256": "8DB9BDA651CBB8EF295189F549B34D2DDC63FB1A4C331ACCA42D1922A3CF65DB"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-doc-v3-verify-output.txt",
+      "sha256": "875BB5A93A0394282332D567F3C1573017B052BDC51B4E6AA2CF0CC216AF4BF0"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-doc-verify-exit.json",
+      "sha256": "FA288721032B5279DBF15E9FB2E11FA008E2DEA5F321BA76B3748D98A5FCB6D9"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-doc-verify-output.txt",
+      "sha256": "87B94F3EF21AD854BADE54E5E51A4DB459C5BFEFEA3116E5A07E371036412C3B"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-documentation-append-proof.json",
+      "sha256": "58FE9A98C4FB3E1B212720E64130FF8E2A890FC7DFD469F71F11D8DA95D0C17C"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-documentation-results.json",
+      "sha256": "71787A1C792CF082A714C0BBF25BC43E8FF15FB0AF095E766E56473971A7B697"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-documentation-review-packet.json",
+      "sha256": "EB8D37809CD2707A6B788C51B1EA2ADECB5E24233212998E2CD845D24B39B3E0"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-documentation-v2-append-proof.json",
+      "sha256": "0206F469BBB631662C65FDEEC84B3A6D631301DBC1B3F1FDC84CEE4ED5C5E862"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-documentation-v2-results.json",
+      "sha256": "71787A1C792CF082A714C0BBF25BC43E8FF15FB0AF095E766E56473971A7B697"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-final-source-results.json",
+      "sha256": "DE2F0E89E3D8A2D1480CE3CF6F6EACD479ED34D4DAA643930581D736A73EF449"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-final-source-review-packet.json",
+      "sha256": "C2905A4150E5420E9DF7CE436325C7216761CDB53211037E07A2BC588EB95D6A"
+    },
+    {
+      "path": "docs/audits/math/reference/b18-b19-resume-freeze-documentation-v2.py",
+      "sha256": "492B09EEE33922E32F0D05B7DB0929526BF77A5C947F825A1AE08274393E47CD"
+    },
+    {
+      "path": "docs/audits/math/report.md",
+      "sha256": "4F0CAC8DD8DAEDC2660953F7BD5542E137F67E18170561E0199FACFBA28EF631"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "sha256": "81E2394193B3797C7D1927893292DDBBE8C7C7C149E24157EA7802EC2DB9A50A"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "sha256": "0BFAA17C1EDD3999979E8D4EECC9951AEF02EA09DE81FA315BD861762888873D"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "sha256": "07229D0EDD7C62194977DEF3502F9DE5CC57371A7EBA915E0C425877B49E398B"
+    },
+    {
+      "path": "docs/features/sniper-mode.md",
+      "sha256": "35B31829A772522BCD356AB1CBA8E13ACFE0553821190341DF9D2F1E7101A2BE"
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "sha256": "9FF6870FAA14321C42E12F89989FB0E362B93B931E6CED433365F6276FBA2D91"
+    }
+  ],
+  "source_high_pass": "C2905A4150E5420E9DF7CE436325C7216761CDB53211037E07A2BC588EB95D6A",
+  "prior_documentation_packet": "EB8D37809CD2707A6B788C51B1EA2ADECB5E24233212998E2CD845D24B39B3E0 retained; HIGH requested report plain-unit-route/parser complexity wording corrections only; no test/code changes.",
+  "qualification": "Six append-only docs; all source/test pins, old prefixes and non-doc old leaves exact after fresh verify_docs PASS; no next group started."
+}

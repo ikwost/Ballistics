@@ -1,0 +1,25 @@
+{
+  "scope": "Clarification of source-proof preparation_attempt wording only; no source/test/docs changes",
+  "early_green_status": "NOT_VERIFIED/unusable as either stable baseline compatibility or repaired GREEN",
+  "supersedes": "source-proof preparation_attempt phrase additional compatibility only must not be read as a verified baseline; overlap compiler source window unknown",
+  "accepted_evidence": [
+    "baseline2 stable prepatch10 PASS",
+    "green2 stable postpatch10 PASS",
+    "dialog-green stable postpatch20 PASS"
+  ],
+  "compiler_count_scope": {
+    "all_four_successful_graphs": {
+      "selected": 92,
+      "actual_doFirst_incremental_false": 88
+    },
+    "accepted_three_graphs": {
+      "selected": 69,
+      "actual_doFirst_incremental_false": 66
+    },
+    "final_two_graphs": {
+      "selected": 46,
+      "actual_doFirst_incremental_false": 44
+    }
+  },
+  "measured_cost": "structural coefficient precision/scale only; suite XML wall duration is not parser benchmark distribution"
+}

@@ -1,0 +1,56 @@
+--- core\domain\src\test\java\com\eli\ballisticspec\domain\util\BallisticTrajectoryApexOriginReachabilityTest.kt
++++ approved-candidate
+@@ -8,7 +8,7 @@
+ /** Bounded original full-path reachability evidence, not an all-input or accuracy proof. */
+ class BallisticTrajectoryApexOriginReachabilityTest {
+     private fun p(v: Float=800f, bc: Float=.5f, sight: Float=1.5f, zero: Float=100f) =
+-        BallisticTrajectoryParams(muzzleVelocityMps=v, ballisticCoefficientG1=bc, sightHeightInches=sight, zeroDistance=zero)
++        BallisticTrajectoryParams(muzzleVelocityMps=v, ballisticCoefficientG1=bc, sightHeightInches=sight, zeroDistance=zero, unitSystem=MeasurementUnitSystem.METRIC)
+     private fun verify(id: String, params: BallisticTrajectoryParams, guardAllowed: Boolean=false) {
+         val result = try { BallisticTrajectoryMath.calculateTrajectory(params) }
+         catch (e: IllegalStateException) {
+@@ -34,23 +34,29 @@
+     @Test fun imperialNormalRepresentations() {
+         for(z in listOf(100f,200f)) verify("imperial_$z",p(zero=(z/.9144).toFloat()).copy(unitSystem=MeasurementUnitSystem.IMPERIAL))
+     }
+-    @Test fun clampEquivalenceControls() {
+-        fun compare(a: BallisticTrajectoryParams,b: BallisticTrajectoryParams) {
+-            val x=BallisticTrajectoryMath.calculateTrajectory(a);val y=BallisticTrajectoryMath.calculateTrajectory(b)
+-            assertEquals(x.apexDistance.toRawBits(),y.apexDistance.toRawBits())
+-            assertEquals(x.apexHeightDeviation.toRawBits(),y.apexHeightDeviation.toRawBits())
+-            assertEquals(x.denseCurvePoints,y.denseCurvePoints);assertEquals(x.points,y.points)
+-        }
+-        compare(p(sight=0f),p(sight=.1f))
+-        compare(p(v=Float.MAX_VALUE,bc=Float.MAX_VALUE),p(v=2000f,bc=1.5f))
+-        compare(p(v=Float.MIN_VALUE,bc=Float.MIN_VALUE),p(v=50f,bc=.01f))
++    private fun compareSuccessful(a: BallisticTrajectoryParams,b: BallisticTrajectoryParams) {
++        val x=BallisticTrajectoryMath.calculateTrajectory(a);val y=BallisticTrajectoryMath.calculateTrajectory(b)
++        assertEquals(x.apexDistance.toRawBits(),y.apexDistance.toRawBits())
++        assertEquals(x.apexHeightDeviation.toRawBits(),y.apexHeightDeviation.toRawBits())
++        assertEquals(x.denseCurvePoints,y.denseCurvePoints);assertEquals(x.points,y.points)
+     }
+-    @Test fun unsupportedRequestsHaveNoPublishedApex() {
+-        for((id,params) in listOf("short_zero" to p(zero=.001f),"high_short" to p(sight=10f,zero=1f),"low_long" to p(50f,.01f,.1f,3000f),"unreachable_custom" to p().copy(customDistances=listOf(100000f)))) {
+-            try { BallisticTrajectoryMath.calculateTrajectory(params);fail("expected source guard $id") }
+-            catch(e: IllegalStateException) { println("APEX_CONTROL $id GUARDED ${e.message}") }
+-        }
++    private fun guarded(id: String,params: BallisticTrajectoryParams): IllegalStateException {
++        try { BallisticTrajectoryMath.calculateTrajectory(params) }
++        catch(e: IllegalStateException) { println("APEX_CONTROL $id GUARDED ${e.message}");return e }
++        throw AssertionError("expected source guard $id")
+     }
++    @Test fun rawZeroSightClampEquivalent()=compareSuccessful(p(sight=0f),p(sight=.1f))
++    @Test fun extremeHighFiniteClampEquivalent()=compareSuccessful(p(v=Float.MAX_VALUE,bc=Float.MAX_VALUE),p(v=2000f,bc=1.5f))
++    @Test fun extremeLowFiniteClampEquivalentGuard() {
++        val raw=guarded("extreme_low_raw",p(v=Float.MIN_VALUE,bc=Float.MIN_VALUE))
++        val clamped=guarded("extreme_low_clamped",p(v=50f,bc=.01f))
++        assertEquals(raw.javaClass,clamped.javaClass);assertEquals(raw.message,clamped.message)
++        assertEquals("Zero angle is outside supported bracket",raw.message)
++    }
++    @Test fun shortZeroGuard() { guarded("short_zero",p(zero=.001f)) }
++    @Test fun highSightShortZeroGuard() { guarded("high_short",p(sight=10f,zero=1f)) }
++    @Test fun lowVelocityBcLongZeroGuard() { guarded("low_long",p(50f,.01f,.1f,3000f)) }
++    @Test fun unreachableCustomGuard() { guarded("unreachable_custom",p().copy(customDistances=listOf(100000f))) }
+     @Test fun nonfiniteInputsAreRejected() {
+         for(params in listOf(p(v=Float.NaN),p(v=Float.POSITIVE_INFINITY),p(bc=Float.NaN),p(sight=Float.NaN),p(zero=Float.NaN),p().copy(customDistances=listOf(Float.POSITIVE_INFINITY)))) {
+             try { BallisticTrajectoryMath.calculateTrajectory(params);fail("nonfinite accepted") }

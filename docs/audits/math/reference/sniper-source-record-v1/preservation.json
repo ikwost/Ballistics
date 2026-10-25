@@ -1,0 +1,48 @@
+{
+  "all_historical_reference_bytes_preserved": true,
+  "application_configuration_tests_tooling_readonly": true,
+  "baseline_nonowned_pins": 7273,
+  "chronological_prefixes": [
+    {
+      "archive": "docs/audits/math/reference/sniper-source-record-v1/before-01-inventory.md.snapshot",
+      "bytes": 127981,
+      "path": "docs/audits/math/inventory.md",
+      "sha256": "fdbd032f6895fdceccb57b3d72caa0ee52b618e770c03123134e00ea3134a445"
+    },
+    {
+      "archive": "docs/audits/math/reference/sniper-source-record-v1/before-02-report.md.snapshot",
+      "bytes": 319679,
+      "path": "docs/audits/math/report.md",
+      "sha256": "9d5a36750d1e32fc6106cb4e7d40587c102f739b93e52302ca34f82c0a90aaab"
+    },
+    {
+      "archive": "docs/audits/math/reference/sniper-source-record-v1/before-03-evidence.md.snapshot",
+      "bytes": 177786,
+      "path": "docs/audits/math/evidence.md",
+      "sha256": "dbd567780d0db9b91134204ee3d3141296d128199904a068ac07ba7a97b414ee"
+    },
+    {
+      "archive": "docs/audits/math/reference/sniper-source-record-v1/before-04-sniper-mode.md.snapshot",
+      "bytes": 40074,
+      "path": "docs/features/sniper-mode.md",
+      "sha256": "c35e44a05ff762f069244f37da7ccbb5d0cbcd00a7d75e11896519932fee637e"
+    },
+    {
+      "archive": "docs/audits/math/reference/sniper-source-record-v1/before-05-audit-remediation.md.snapshot",
+      "bytes": 77999,
+      "path": "docs/audit-remediation.md",
+      "sha256": "c6e06cf27610f3f38b13226fc3605090e73d423391faf7fffb212035f4903594"
+    }
+  ],
+  "head_exact": true,
+  "index_exact": true,
+  "index_stage_exact": true,
+  "mismatches": [],
+  "other_406_routes_exact": true,
+  "outside_scope_status_exact": true,
+  "preservation_qualification": "All preexisting nonowned raw byte hashes/outside status exact; inherited application/test/config/helper/history edits preserved. Optimistic sole-writer protection, not arbitrary concurrent mutation protection.",
+  "protected_history_files": 6479,
+  "shared_index_baseline": null,
+  "shared_index_current": null,
+  "staged_diff_exact": true
+}

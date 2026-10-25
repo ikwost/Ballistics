@@ -1,0 +1,55 @@
+{
+  "utc": "2026-10-15T05:54:16.019575+00:00",
+  "implementation": "COMPLETE; bounded Target/format repair awaiting HIGH review",
+  "audit": "INCOMPLETE",
+  "gates": {
+    "helper": {
+      "utcEnd": "2026-10-15T05:51:24.3666745Z",
+      "command": "& ./scripts/agent/test_agent_tools.ps1",
+      "exitCode": 0,
+      "utcStart": "2026-10-15T05:51:04.2112304Z",
+      "capture": "All PowerShell streams; strict UTF-8 without BOM"
+    },
+    "okf_named_test": {
+      "utcEnd": "2026-10-15T05:52:29.2929262Z",
+      "command": "& ./.venv-docs/Scripts/python.exe -B scripts/okf/test_okf.py OKFTests.test_index_determinism_and_check_no_write",
+      "exitCode": 0,
+      "utcStart": "2026-10-15T05:52:26.6198863Z",
+      "capture": "All streams; UTF-8 without BOM"
+    },
+    "docs": {
+      "utcEnd": "2026-10-15T05:52:53.1021582Z",
+      "command": "& ./scripts/agent/verify_docs.ps1",
+      "exitCode": 1,
+      "utcStart": "2026-10-15T05:52:35.4993452Z",
+      "capture": "All streams; UTF-8 without BOM"
+    },
+    "okf": {
+      "utcEnd": "2026-10-15T05:53:32.4095034Z",
+      "command": "& ./scripts/agent/verify_okf.ps1",
+      "exitCode": 1,
+      "utcStart": "2026-10-15T05:53:02.4658673Z",
+      "capture": "All streams; UTF-8 without BOM"
+    }
+  },
+  "helper_assertions": 423,
+  "named_okf_tests": 1,
+  "preserved_baseline_failures": {
+    "docs": [
+      "timer-draft-wait-aware-reg-v1/frozen-protocol/index.md missing protocol.md"
+    ],
+    "okf": [
+      "timer-draft-wait-aware-reg-v1/frozen-protocol/index.md nested index frontmatter",
+      "timer-draft-wait-aware-reg-v1/index.md nested index frontmatter",
+      "timer-draft-wait-aware-reg-v2/index.md nested index frontmatter",
+      "h04-route-reentry-reg-v1/result-report.md invalid status",
+      "h04-route-reentry-reg-v1/result-report.md missing sources"
+    ]
+  },
+  "whitespace_check": {
+    "command": "git diff --check -- <eight authorized existing paths>",
+    "exitCode": 1,
+    "diagnostic": "Existing trailing whitespace in the parent-changed Favorites metadata fixture line of test_agent_tools.ps1; verified byte-identical to pre-task snapshot. No inherited whitespace repair."
+  },
+  "scope": "No application/native/runtime/scientific verification; no scan publication; no protected historical repair outside exact Target index."
+}

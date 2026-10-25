@@ -1,0 +1,24 @@
+--- docs/audits/math/reference/w06-doc-before-evidence.md.snapshot
++++ docs/audits/math/evidence.md
+@@ -406,3 +406,21 @@
+ The [new high initial audit](report.md#w21-dormant-target-size-helper-initial-high-audit-2026-10-08---source-fail-not_run) records source FAIL/NOT_RUN and case101 without altering original99/O05 history100. Retained Float targetSizePx multiplies Float.MAX_VALUE*10 before division; the intermediate is Infinity although the mathematical result at1000m is approximately3.4028235e36px and Float-representable. Predeclared relative tolerance2e-6 plus exact1px/5px ordinary MIL and3.43775px MOA(abs1e-5) belong to a future direct regression, not an executed measurement. Existing target-size tests remain dormant compatibility; W14 create/hold/lead and actual W03 Double Canvas mapping remain active. No live huge-target bug, hardware coverage, performance result or completed repair is claimed.
+ 
+ W21 retained-call precision: `ReticleCanvasGeometryTest.targetApparentSizeUsesPhysicalScaleBeforeArtisticFloor` contains the only two helper calls, 100cm/500m ->20px FFP and10px SFP5/10 within .001px. The other eight tests cover shared live geometry methods. Class9/9 execution does not execute the predeclared huge-finite W21 counterexample.
++
++## Rayleigh reference and actual Wilson endpoint presentation (W05/W06)
++
++Primary sources are [NIST Rayleigh CDF](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/raycdf.htm), [NIST binomial distribution](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm) and [NIST Wilson interval](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm). The Rayleigh scale here is the per-coordinate normal sigma, with location zero; alternate Weibull scale conventions must not be substituted. Integrating the specified iid normal joint density in polar coordinates gives1-exp(-r^2/(2sigma^2)). At r=sigma this gives.3934693402873666. Binomial N 1000 has mean 393.46934 and SD approximately 15.45 hits. The inclusive 343..445 software regression band was declared before observing seed 42; it is a fixed statistical smoke band, not a confidence interval on observed field probability.
++
++[Predeclared literals](reference/w05-w06-predeclared-primary-reference.json) and [preparation provenance](reference/w05-w06-primary-evidence-preparation.txt) preserve the independent formulas and fixed inputs. Actual W05 reference gives 393/1000 and identical repeated packed output. No simulation probability algorithm or conversion constant was repaired by W05.
++
++| Hits/N 1000 | Independent Wilson lower percent | Independent Wilson upper percent | Required one-decimal bound tokens |
++| :--- | :--- | :--- | :--- |
++| 0 | 0 | .3826898586390522 | 0.0%, 0.4% |
++| 1 | .01765418290572713 | .5642702960160471 | 0.0%, 0.6% |
++| 500 | 46.90690341793595 | 53.09309658206405 | 46.9%, 53.1% |
++| 999 | 99.43572970398398 | 99.98234581709428 | 99.4%, 100.0% |
++| 1000 | 99.61731014136095 | 100 | 99.6%, 100.0% |
++
++These z 1.96 literals are compared to the active extracted Float helper with 1e-5 percent tolerance. Half-width field consistency is a separate implementation check. The actual all-hit Float upper 99.99999 is preserved. No universal point-plus/minus-halfwidth reinterpretation or interval clamping was added. displayText uses Locale.US point plus the actual stored bounds.
++
++The [checkpoint](report.md#w05-statistical-reference-and-w06-interval-presentation-checkpoint-2026-10-08---bounded-pass) and [source packet](reference/w06-source-review-packet.json) retain isolated getter 6 RED -> 6 GREEN, native Run 2 RED -> 2 GREEN, new helper 5 PASS and fixed endpoint 2 PASS. Native German first-token failures combine locale/bounds visibility; five US getter cases isolate missing bounds and the German point case isolates punctuation. Grouped methods establish only their first failed assertion; zero-hit lower 0.0 already appeared under US, while upper 0.4 was missing. Superseded locale fixtures, compile-only omission and exact-upper fixture correction are retained honestly. These are software numerical/presentation checks, not calibrated interval coverage for real shots, truing, clutter or optics.

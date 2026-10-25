@@ -1,0 +1,66 @@
+{
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/w17-append-documentation.py",
+      "sha256": "91BCC3929BCA04273EED4CE362A62C6AE6B40306D9249A2E34DA0B1C8248E235"
+    },
+    {
+      "path": "docs/audits/math/reference/w17-doc-diff-check.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/w17-doc-verify-exit.json",
+      "sha256": "9C6F8E061953755102CFC1E6F23F44746AF731C0449BBB1695F9423F1C48A539"
+    },
+    {
+      "path": "docs/audits/math/reference/w17-doc-verify-output.txt",
+      "sha256": "E93E6618A1664AA68EBF12145965530C3784B86E6D4D6CB412C20BD11882288B"
+    },
+    {
+      "path": "docs/audits/math/reference/w17-documentation-append-proof.json",
+      "sha256": "2D6FDA357D70A0A87789E23E3723D339715DDCB7B577BF54B1CB222BDE5BA6CA"
+    },
+    {
+      "path": "docs/audits/math/reference/w17-documentation-results.json",
+      "sha256": "79B2BB593C31A0BFAFAA7E04EF540AC9D14AB2B5858C5A470BF373CFD258889C"
+    },
+    {
+      "path": "docs/audits/math/reference/w17-final-source-results.json",
+      "sha256": "8CDF5104361186A5FE467EC8C1E432408928F681721C77DE0202B5C12781B951"
+    },
+    {
+      "path": "docs/audits/math/reference/w17-final-source-review-packet.json",
+      "sha256": "93BB93229356CEF9AAD76DF41456DEC45555FC3680487DA741F9E3882AD3A81D"
+    },
+    {
+      "path": "docs/audits/math/reference/w17-freeze-documentation.py",
+      "sha256": "03639DFD36BE08DA8BCC510A6FAE54B060EB666867B16879B27FC343919E9CD9"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "sha256": "99CA0A58AB2A497B0D92D3C22C9607E49E9BCB65A741BB561D43F138E96C8DE9"
+    },
+    {
+      "path": "docs/audits/math/report.md",
+      "sha256": "7F9184CDD73B6DA92592D7781ECB41AF4E4F28B545A194DFCED2643A3825C91A"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "sha256": "AA8A1730B5F487D20A556620554AB498D5307E50DEC87B97E0223A22F533E919"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "sha256": "2C4928A7F880D770E2C47E94A439858748889A868EA559CDF580397499C64AEB"
+    },
+    {
+      "path": "docs/features/sniper-mode.md",
+      "sha256": "D2F18D9A7E5432ED6A5F36AAAE0EA9D8EEC7D20B87C2A263F676F981A4E16D43"
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "sha256": "7E2C920A79246830D2E904147CE3271140EAA3F4D07EE392068CFB342C880079"
+    }
+  ],
+  "source_review_sha256": "93BB93229356CEF9AAD76DF41456DEC45555FC3680487DA741F9E3882AD3A81D",
+  "qualification": "Six append-only docs, source/test pins and protected history exact after verify_docs PASS."
+}

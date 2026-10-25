@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.WezEigenPolicyReferenceTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-10-08T05:50:10.403Z" hostname="ELIYAHUOST" time="0.028">
+  <properties/>
+  <testcase name="overflowingDoubleIntermediateRejects" classname="com.eli.ballisticspec.domain.util.WezEigenPolicyReferenceTest" time="0.002"/>
+  <testcase name="negativeDeterminantAtSixtyFourUlpBoundaryClampsOnlyMinor" classname="com.eli.ballisticspec.domain.util.WezEigenPolicyReferenceTest" time="0.0"/>
+  <testcase name="internalCountMismatchRejects" classname="com.eli.ballisticspec.domain.util.WezEigenPolicyReferenceTest" time="0.001"/>
+  <testcase name="smallestFiniteFloatSpreadHasPositiveAxes" classname="com.eli.ballisticspec.domain.util.WezEigenPolicyReferenceTest" time="0.001"/>
+  <testcase name="indefiniteCovarianceRejects" classname="com.eli.ballisticspec.domain.util.WezEigenPolicyReferenceTest" time="0.0"/>
+  <testcase name="nonfiniteCovarianceRejects" classname="com.eli.ballisticspec.domain.util.WezEigenPolicyReferenceTest" time="0.017"/>
+  <testcase name="positiveTinyMinorIsRetained" classname="com.eli.ballisticspec.domain.util.WezEigenPolicyReferenceTest" time="0.0"/>
+  <testcase name="zeroCovarianceHasNoPositiveEigenvalue" classname="com.eli.ballisticspec.domain.util.WezEigenPolicyReferenceTest" time="0.0"/>
+  <testcase name="finalFloatEllipseOverflowRejects" classname="com.eli.ballisticspec.domain.util.WezEigenPolicyReferenceTest" time="0.001"/>
+  <testcase name="negativeVarianceRejects" classname="com.eli.ballisticspec.domain.util.WezEigenPolicyReferenceTest" time="0.0"/>
+  <testcase name="negativeDeterminantBeyondBoundaryRejects" classname="com.eli.ballisticspec.domain.util.WezEigenPolicyReferenceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

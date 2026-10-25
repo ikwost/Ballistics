@@ -1,0 +1,44 @@
+[
+  {
+    "leaf": "target-image-binding-red-v1",
+    "manifestPath": "docs/audits/math/reference/target-image-binding-red-v1/review-packet.json",
+    "manifestSha256": "5A59488BDE74E08707E6FCA503AB0D1A619BCC6C57BB2D6BDC443F1FEE69A655",
+    "records": 49,
+    "mismatchingHistoricalPins": [],
+    "missingHistoricalPaths": [],
+    "allExistingLeafArtifactsUnchangedFromTaskBaseline": true,
+    "note": "Shared reference index historical alias is expected to differ; original historical manifest and its archived test/source evidence remain unchanged. Baseline preservation independently checks all live existing bytes."
+  },
+  {
+    "leaf": "target-image-lifecycle-red-v1",
+    "manifestPath": "docs/audits/math/reference/target-image-lifecycle-red-v1/review-packet.json",
+    "manifestSha256": "C310EAC79AB53C213D97197B72562ACC6B92826F7826A537DEE49A69D02AD060",
+    "records": 72,
+    "mismatchingHistoricalPins": [],
+    "missingHistoricalPaths": [],
+    "allExistingLeafArtifactsUnchangedFromTaskBaseline": true,
+    "note": "Shared reference index historical alias is expected to differ; original historical manifest and its archived test/source evidence remain unchanged. Baseline preservation independently checks all live existing bytes."
+  },
+  {
+    "leaf": "target-async-repair-v1",
+    "manifestPath": "docs/audits/math/reference/target-async-repair-v1/review-packet.json",
+    "manifestSha256": "1D0AAFD48328A527D38065BFCDB5E2FB0502F740FDDAADD6D1EC9830A8111109",
+    "records": 24,
+    "mismatchingHistoricalPins": [],
+    "missingHistoricalPaths": [],
+    "allExistingLeafArtifactsUnchangedFromTaskBaseline": true,
+    "note": "Shared reference index historical alias is expected to differ; original historical manifest and its archived test/source evidence remain unchanged. Baseline preservation independently checks all live existing bytes."
+  },
+  {
+    "leaf": "target-async-red-v1",
+    "manifestPath": "docs/audits/math/reference/target-async-red-v1/review-packet.json",
+    "manifestSha256": "04B8D309870D46C286916A7F1607245BC65D0AAE768FD5B8DF755BCDF0781493",
+    "records": 130,
+    "mismatchingHistoricalPins": [
+      "docs/audits/math/reference/index.md"
+    ],
+    "missingHistoricalPaths": [],
+    "allExistingLeafArtifactsUnchangedFromTaskBaseline": true,
+    "note": "Shared reference index historical alias is expected to differ; original historical manifest and its archived test/source evidence remain unchanged. Baseline preservation independently checks all live existing bytes."
+  }
+]

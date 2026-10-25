@@ -1,0 +1,165 @@
+{
+  "scope": "H04 desktop fresh-owner Bundle/Nav restoration evidence and B13 documentation qualification; no OS process-death/full-App-DI/science claim",
+  "excludedLogicalFiles": [
+    "evidence-manifest.json",
+    "evidence-manifest.sha256",
+    "index.md"
+  ],
+  "nativeTests": 2,
+  "nativeExit": 0,
+  "documentationGates": "NOT_RUN, parent-owned",
+  "files": [
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/baseline-cached-diff.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/baseline-diff.patch",
+      "bytes": 5889330,
+      "sha256": "930ED8074331CAB5449A94066F1BF73922005A210E3FCDA37AC5805A408979D3"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/baseline-status.txt",
+      "bytes": 1329725,
+      "sha256": "4C0B90FE2020CC5C76864439DA1AEDE7E5A7A1073739C7D998947AED4B5C30E3"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/baseline.json",
+      "bytes": 4481955,
+      "sha256": "F2F4A41F81A398476D27269CE715E79BA94127668E7859D62B346CDAE47572C5"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/capture-direct.ps1",
+      "bytes": 5115,
+      "sha256": "0EA089080AFD8762D0B44E2A5FAACD30DE92895F42580A5F8A1AAA0A72C2F194"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/capture-native.ps1",
+      "bytes": 5318,
+      "sha256": "5E2C8F8229DB79F9787B8A3678298BA491E79C757D3BF6DA8C860CA5064FB479"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/documentation-baseline-diff.patch",
+      "bytes": 147547,
+      "sha256": "B55C557C5AFBDFF4E860510F41D59E126878965FC19F8054960CA47CD98BD446"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/documentation-baseline.json",
+      "bytes": 4993,
+      "sha256": "BAE65944AC6DF5F80583926839C8478B7401996DFCC8E95AB507275A2F107068"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/documentation-baseline.zip",
+      "bytes": 54321,
+      "sha256": "F572DFA889591D5921C90D9C11A84162A115830029D18E178181BA6592A395AD"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/freeze_evidence.py",
+      "bytes": 2724,
+      "sha256": "BF3AA5AA7B5EA7B40652DE60BE1E37B63F48A7C784EE21D994FC38E17EFFD822"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/native-outcome.json",
+      "bytes": 476,
+      "sha256": "61377E638D8BE0D4FE6977DFC75F3DE8B7A174D4B6E304EAFCB2681289921FF9"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/native-output-raw.zip",
+      "bytes": 220,
+      "sha256": "85A168463A9FA12AF1A0B1012DECFB541DBCDADAFCA23E448C1DCD21E720A5A8"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/native-output-view.txt",
+      "bytes": 50,
+      "sha256": "D21A354F5852A879FCD6D179A0CEB1AFF22FBDFBD409892AD7A8680E06545A3F"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/output-encoding.json",
+      "bytes": 417,
+      "sha256": "DD0EF43C59AB5E390DD2A694BDBCC497D02E01142BE8B293D4826E8EF5B23457"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/post-pins.json",
+      "bytes": 3871,
+      "sha256": "A5AEAD196186ECFBAA98C5D684BEA490E2CD0E36AFAE38515B89789F4F77504B"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/post-status.txt",
+      "bytes": 1331541,
+      "sha256": "4F27CC572BCB6622E1F5F3BE17D7BB61F959D1106B5B2EF653B46BDE9FFF4594"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/pre-pins.json",
+      "bytes": 3871,
+      "sha256": "A5AEAD196186ECFBAA98C5D684BEA490E2CD0E36AFAE38515B89789F4F77504B"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/pre-status.txt",
+      "bytes": 1330934,
+      "sha256": "0901193D0FC04E3FD92196FB11A2D1E23DB5382ECDD8081BEB2185493E179C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/test-result.xml",
+      "bytes": 254687,
+      "sha256": "BC456027C337A01572CDED05B81568D906FF63EE0D788F663CF2FE06E09373E6"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/prepared-preservation.json",
+      "bytes": 339,
+      "sha256": "9EBDF877CDA3E83BB000001E33E33495CA4A8D4200B567DAF258753A9BE33A76"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/prepared-status.txt",
+      "bytes": 1330711,
+      "sha256": "B66396683374131304AB0C146CDA5BEDC3CA8601BBE7A4A1CD84B26FBE81C366"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/report.md",
+      "bytes": 5224,
+      "sha256": "4FD65AC1EFA725B4A6B415C20149FD85D363882E0A9CD04BF35755EBA6697CC5"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/result-supplement.md",
+      "bytes": 3626,
+      "sha256": "963A54CFEFF03E3B833475D8100644A7017B10DA6E0E56F3179AD410322BF22A"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/source-manifest-invalid-attempt1.json",
+      "bytes": 4039,
+      "sha256": "A84CFD9DF7C9696029AF4F7E1892B842EEF7A204DF5E019F69348608AB3346A2"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/source-manifest.json",
+      "bytes": 4101,
+      "sha256": "17DC78CF409026A247036148FA99EFE83293B790418BC33B90C795ABB1D2B220"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/source-snapshot.zip",
+      "bytes": 28007,
+      "sha256": "8CA58145BD1C55ABD559E0DBB01506AEC067A44CBC55B37F7820BF896635C8E0"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/test-plan.json",
+      "bytes": 301,
+      "sha256": "F98EA21452A59BFC0C4A1E845E58E6AD0B15F077D5F39F8A90C900B3F7779CFA"
+    }
+  ],
+  "currentAuthorityDocuments": [
+    {
+      "path": "docs/features/sniper-mode.md",
+      "bytes": 43436,
+      "sha256": "B9AF719601D07208948296BCD9D6ACE64E5444B871A65E89C16FABB1F3C434A3"
+    },
+    {
+      "path": "docs/features/favorites-profiles.md",
+      "bytes": 10446,
+      "sha256": "BB65B7A062EC39CD04CFEA3E24C771D2EA91ED35B989816D5890BACF75E115B3"
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "bytes": 102791,
+      "sha256": "5B9E55DE6F843CFF95DF69A81B3265EF7192465EFB8F29676A84B78A5128AD48"
+    }
+  ]
+}

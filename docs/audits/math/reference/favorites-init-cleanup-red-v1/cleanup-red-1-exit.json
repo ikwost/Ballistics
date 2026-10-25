@@ -1,0 +1,10 @@
+{
+    "class":  "ProfileImageCleanupLivenessTest",
+    "module":  ":feature:favorites:impl",
+    "command":  "\u0026 ./scripts/agent/run_test.ps1 -Class ProfileImageCleanupLivenessTest -Module :feature:favorites:impl -q",
+    "native_exit":  1,
+    "started_utc":  "2026-10-13T11:50:10.4031174Z",
+    "ended_utc":  "2026-10-13T11:50:16.0752190Z",
+    "init_script":  false,
+    "di_bypass":  false
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-10-08T19:16:54.518Z" hostname="ELIYAHUOST" time="0.034">
+  <properties/>
+  <testcase name="g1HalfDensityReference" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.007"/>
+  <testcase name="g7BcFloorReference" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.001"/>
+  <testcase name="g1BcFloorReference" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.0"/>
+  <testcase name="zeroDensityWithExtremeValidOtherInputsIsPositiveZero" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.0"/>
+  <testcase name="g7HalfDensityReference" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.0"/>
+  <testcase name="invalidSpeedRejects" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.018"/>
+  <testcase name="invalidMachRejects" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.0"/>
+  <testcase name="signedNegativeZeroInputsAreSupportedPositiveZero" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.0"/>
+  <testcase name="zeroDensityCannotHideInvalidOtherInputs" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.0"/>
+  <testcase name="densityOverflowRejects" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.0"/>
+  <testcase name="zeroSpeedCannotHideInvalidOtherInputs" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.0"/>
+  <testcase name="g7ConventionalSiReference" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.001"/>
+  <testcase name="existingBcFloorEqualityControls" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.0"/>
+  <testcase name="velocityOverflowRejects" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.001"/>
+  <testcase name="zeroSpeedWithExtremeValidOtherInputsIsPositiveZero" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.0"/>
+  <testcase name="g1ConventionalSiReference" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.0"/>
+  <testcase name="invalidBcRejects" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.0"/>
+  <testcase name="invalidDensityRatioRejects" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.0"/>
+  <testcase name="supportedTinyUnderflowIsPositiveZero" classname="com.eli.ballisticspec.domain.util.SniperDragAccelerationReferenceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,288 @@
+[
+  {
+    "name": "focused-attempt1-manual",
+    "exit": 1,
+    "outcome": "FAIL",
+    "capture_kind": "tool-returned diagnostic transcription only",
+    "evidence": "attempt1-focused-tool-result.json",
+    "failure_class": "FIXTURE: assumed CR although frozen originals use LF; mutate an existing LF instead"
+  },
+  {
+    "name": "focused-attempt2",
+    "command": [
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\scripts\\agent\\test_wind_raw_diff_archival.ps1"
+    ],
+    "started_utc": "2026-10-17T16:47:38.138376+00:00",
+    "finished_utc": "2026-10-17T16:48:26.013801+00:00",
+    "exit": 1,
+    "outcome": "FAIL",
+    "stdout": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/focused-attempt2.stdout.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "stderr": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/focused-attempt2.stderr.txt",
+      "bytes": 494,
+      "sha256": "5BECFB226B72C1D56E42EC2BE2AA533BF35B06C1C333FDDC731877A5B3F52732"
+    },
+    "failure_class": "SETUP: file symlink host privilege unavailable; replaced with unprivileged directory junction ancestor"
+  },
+  {
+    "name": "focused-attempt3",
+    "command": [
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\scripts\\agent\\test_wind_raw_diff_archival.ps1"
+    ],
+    "started_utc": "2026-10-17T16:48:38.632931+00:00",
+    "finished_utc": "2026-10-17T16:51:17.855655+00:00",
+    "exit": 0,
+    "outcome": "PASS",
+    "stdout": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/focused-attempt3.stdout.txt",
+      "bytes": 35,
+      "sha256": "C89F2DB37E7E4D64417657E3F4134B02D5D1F67F6695FB5FB13E5B2409203C66"
+    },
+    "stderr": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/focused-attempt3.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "revision_scope": "INTERMEDIATE_NOT_FINAL_VALIDATION"
+  },
+  {
+    "name": "full-helper",
+    "command": [
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\scripts\\agent\\test_agent_tools.ps1"
+    ],
+    "started_utc": "2026-10-17T16:51:20.631267+00:00",
+    "finished_utc": "2026-10-17T16:55:52.739232+00:00",
+    "exit": 0,
+    "outcome": "PASS",
+    "stdout": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/full-helper.stdout.txt",
+      "bytes": 15698,
+      "sha256": "304C66B35D9A77B71F346285304A0CB5B64F479A696937DD45D86B1069E5F1EC"
+    },
+    "stderr": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/full-helper.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "revision_scope": "INTERMEDIATE_NOT_FINAL_VALIDATION"
+  },
+  {
+    "name": "focused-final",
+    "command": [
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\scripts\\agent\\test_wind_raw_diff_archival.ps1"
+    ],
+    "started_utc": "2026-10-17T16:55:59.439483+00:00",
+    "finished_utc": "2026-10-17T16:56:30.653055+00:00",
+    "exit": 0,
+    "outcome": "PASS",
+    "stdout": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/focused-final.stdout.txt",
+      "bytes": 35,
+      "sha256": "D197556ED07C72FF8F873216CD0D11DE0C00B740F3BBCDF320AB35447576C6F1"
+    },
+    "stderr": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/focused-final.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "source_revision": [
+      {
+        "path": "scripts/agent/common.ps1",
+        "bytes": 89948,
+        "sha256": "B27E350030AFA1588CFE91D55D0C3D409D34416A35C1180C30448A60E6B61D3D"
+      },
+      {
+        "path": "scripts/agent/documentation.psd1",
+        "bytes": 5814,
+        "sha256": "A3112645EB5A25F35136B4F4A6AFD1751093BD167A34A2B6EC364DA3D7C88235"
+      },
+      {
+        "path": "scripts/agent/verify_docs.ps1",
+        "bytes": 8026,
+        "sha256": "1984A45682743CAB847411E00BC27823EEC9FD19FC93A4DCC50AEE48CD4A0448"
+      },
+      {
+        "path": "scripts/agent/test_agent_tools.ps1",
+        "bytes": 94155,
+        "sha256": "D87EA18548D068E1E7795462017ADF871BA8403FC2DDC5A905378067EF75DCBC"
+      },
+      {
+        "path": "scripts/agent/test_wind_raw_diff_archival.ps1",
+        "bytes": 10157,
+        "sha256": "74359C663DB4890DA3018DE3F7B7CAEBD10CAF0430185B82583155CA19D80179"
+      },
+      {
+        "path": "docs/agent-workflows.md",
+        "bytes": 22777,
+        "sha256": "17D7C64217ABE6D7A7D0BBFA91C8D6FD399FDAE43679DF3A74A7F7EC641B1A63"
+      }
+    ],
+    "source_unchanged_after": true
+  },
+  {
+    "name": "full-helper-final",
+    "command": [
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\scripts\\agent\\test_agent_tools.ps1"
+    ],
+    "started_utc": "2026-10-17T16:56:50.742499+00:00",
+    "finished_utc": "2026-10-17T16:59:48.500340+00:00",
+    "exit": 0,
+    "outcome": "PASS",
+    "stdout": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/full-helper-final.stdout.txt",
+      "bytes": 15698,
+      "sha256": "B7AB7A897672DF851B5325000418EB381F41C5B0EBFBC3395839BCDEA0E11867"
+    },
+    "stderr": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/full-helper-final.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "source_revision": [
+      {
+        "path": "scripts/agent/common.ps1",
+        "bytes": 89948,
+        "sha256": "B27E350030AFA1588CFE91D55D0C3D409D34416A35C1180C30448A60E6B61D3D"
+      },
+      {
+        "path": "scripts/agent/documentation.psd1",
+        "bytes": 5814,
+        "sha256": "A3112645EB5A25F35136B4F4A6AFD1751093BD167A34A2B6EC364DA3D7C88235"
+      },
+      {
+        "path": "scripts/agent/verify_docs.ps1",
+        "bytes": 8026,
+        "sha256": "1984A45682743CAB847411E00BC27823EEC9FD19FC93A4DCC50AEE48CD4A0448"
+      },
+      {
+        "path": "scripts/agent/test_agent_tools.ps1",
+        "bytes": 94155,
+        "sha256": "D87EA18548D068E1E7795462017ADF871BA8403FC2DDC5A905378067EF75DCBC"
+      },
+      {
+        "path": "scripts/agent/test_wind_raw_diff_archival.ps1",
+        "bytes": 10157,
+        "sha256": "74359C663DB4890DA3018DE3F7B7CAEBD10CAF0430185B82583155CA19D80179"
+      },
+      {
+        "path": "docs/agent-workflows.md",
+        "bytes": 22777,
+        "sha256": "17D7C64217ABE6D7A7D0BBFA91C8D6FD399FDAE43679DF3A74A7F7EC641B1A63"
+      }
+    ],
+    "source_unchanged_after": true
+  },
+  {
+    "name": "docs-final",
+    "command": [
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\scripts\\agent\\verify_docs.ps1"
+    ],
+    "started_utc": "2026-10-17T16:59:54.155419+00:00",
+    "finished_utc": "2026-10-17T17:00:46.285230+00:00",
+    "exit": 1,
+    "outcome": "FAIL",
+    "stdout": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/docs-final.stdout.txt",
+      "bytes": 360,
+      "sha256": "56606CCE2A6878AEAEE100EF807D5403728A168C6A405F80601924DFA97A5120"
+    },
+    "stderr": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/docs-final.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "source_revision": [
+      {
+        "path": "scripts/agent/common.ps1",
+        "bytes": 89948,
+        "sha256": "B27E350030AFA1588CFE91D55D0C3D409D34416A35C1180C30448A60E6B61D3D"
+      },
+      {
+        "path": "scripts/agent/documentation.psd1",
+        "bytes": 5814,
+        "sha256": "A3112645EB5A25F35136B4F4A6AFD1751093BD167A34A2B6EC364DA3D7C88235"
+      },
+      {
+        "path": "scripts/agent/verify_docs.ps1",
+        "bytes": 8026,
+        "sha256": "1984A45682743CAB847411E00BC27823EEC9FD19FC93A4DCC50AEE48CD4A0448"
+      },
+      {
+        "path": "scripts/agent/test_agent_tools.ps1",
+        "bytes": 94155,
+        "sha256": "D87EA18548D068E1E7795462017ADF871BA8403FC2DDC5A905378067EF75DCBC"
+      },
+      {
+        "path": "scripts/agent/test_wind_raw_diff_archival.ps1",
+        "bytes": 10157,
+        "sha256": "74359C663DB4890DA3018DE3F7B7CAEBD10CAF0430185B82583155CA19D80179"
+      },
+      {
+        "path": "docs/agent-workflows.md",
+        "bytes": 22777,
+        "sha256": "17D7C64217ABE6D7A7D0BBFA91C8D6FD399FDAE43679DF3A74A7F7EC641B1A63"
+      }
+    ],
+    "source_unchanged_after": true
+  },
+  {
+    "name": "indexes-standalone",
+    "command": [
+      "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\.venv-docs\\Scripts\\python.exe",
+      "-B",
+      "scripts/okf/okf.py",
+      "indexes",
+      "--bundle",
+      "docs",
+      "--check"
+    ],
+    "finished_utc": "2026-10-17T17:01:56.265156+00:00",
+    "exit": 0,
+    "outcome": "PASS",
+    "scope": "Read-only standalone freshness check because embedded OKF project failed before index phase",
+    "stdout": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/indexes-standalone.stdout.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "stderr": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/indexes-standalone.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    }
+  }
+]

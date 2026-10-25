@@ -1,0 +1,7 @@
+{
+  "reason": "New report initially omitted project-required sources. First docs/OKF native1 captures retained; only source frontmatter added before repeated gates.",
+  "before_archive": "report-before-source-metadata-v1.md.snapshot",
+  "qualification": "Byte reconstruction by reversing the exact known insertion, not a pre-correction tool-captured source pin.",
+  "before_sha256": "26614B7636FFB75993355F4F1FD6D0EB0CDFC754D2DC68D67788F5870C73E559",
+  "corrected_sha256": "63C26F12B3EDB075EEF4EA692315866AE85EB229DB97C83905287BBDDFB6AE34"
+}

@@ -1,0 +1,386 @@
+{
+  "utc": "2026-10-15T16:59:29.526548+00:00",
+  "scope": "Bounded Timer/Target discovery and H04 historical metadata docgate extension; not overall math audit completion",
+  "implementation": "COMPLETE; awaiting independent HIGH review",
+  "ownedChangedExistingPaths": [
+    "scripts/agent/common.ps1",
+    "scripts/agent/documentation.psd1",
+    "scripts/agent/verify_docs.ps1",
+    "scripts/agent/test_agent_tools.ps1",
+    "docs/agent-workflows.md",
+    "docs/okf-profile.md",
+    "docs/audits/math/reference/index.md",
+    "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/index.md",
+    "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/frozen-protocol/index.md",
+    "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/index.md",
+    "docs/audits/math/reference/h04-route-reentry-reg-v1/result-report.md"
+  ],
+  "newOrdinaryOrNavigationPaths": [
+    "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/frozen-protocol/archival-view.md",
+    "docs/audits/math/reference/h04-route-reentry-reg-v2/index.md",
+    "docs/audits/math/reference/h04-route-reentry-repair-v1/index.md"
+  ],
+  "sourcePins": [
+    {
+      "path": "docs/agent-workflows.md",
+      "bytes": 21158,
+      "sha256": "9DAA145B23AA1F0CBE8BF38D3A67AB7300960149D947499367C27F37A08E3E8D"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/frozen-HitFactorRouteReentryFixture.kt",
+      "bytes": 10863,
+      "sha256": "98F8F0A2F13844A6E148D51EB588FB5F1C54FB7DB3BD4B42942DA070990851D5"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/frozen-HitFactorRouteReentryTest.kt",
+      "bytes": 6111,
+      "sha256": "39258A016BF212BBE9699A30677DC04C88A4FC805C3FC1CFD16C3E99286DE86A"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/index.md",
+      "bytes": 213,
+      "sha256": "B5A7D02A4A8F24DF798208F52ACB15A2B627192FB62046EC6B3D007897385106"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/manifest.json",
+      "bytes": 4786,
+      "sha256": "654D14784AEAE997026BF8A922F4C2B354440E78D65210B80ECF9DB9B4D140E7"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/result-report.md",
+      "bytes": 4596,
+      "sha256": "9EC346DF08F355C11C2EA0CFED5A9C2D720146A670146FDEC990AD3957D7E47C"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-reg-v2/index.md",
+      "bytes": 335,
+      "sha256": "1A469E23CB1A7D0B3B19A3F0CE90754DDB116BA395DF37D790FBA5356FD915E2"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-repair-v1/index.md",
+      "bytes": 196,
+      "sha256": "A816E5F667FF5583AE5A9A8B18BDCD3B65C9373F63A60DA26392BAF1E74CFB3E"
+    },
+    {
+      "path": "docs/audits/math/reference/index.md",
+      "bytes": 3702,
+      "sha256": "1CDA2856984517FD0B924D2251D0D78935CEE6776080A3E37651BC99478CA171"
+    },
+    {
+      "path": "docs/audits/math/reference/target-async-repair-v1/index.md",
+      "bytes": 236,
+      "sha256": "10F6BA691B94E909C7C51AC9A4B57CE9F1848BF4B082CFE0A58D862494ABB8BE"
+    },
+    {
+      "path": "docs/audits/math/reference/target-stopped-index-resolution-v1/resolution-manifest.json",
+      "bytes": 1611,
+      "sha256": "9417C9FDBF90AD4287F3A6B170C07CA7B618690E233C87C09CE52BEFD73D4946"
+    },
+    {
+      "path": "docs/audits/math/reference/target-stopped-index-resolution-v1/review-manifest.json",
+      "bytes": 11334,
+      "sha256": "028B045ECE0BD90E03405A8DA1771B8A679BFDC7223E7921A2F0367F9C9BA5C6"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/frozen-protocol/archival-view.md",
+      "bytes": 637,
+      "sha256": "006514A05F30DB9A45BE9C91149329311BB7C28CE6469CDA864DC179B111F2EC"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/frozen-protocol/index.md",
+      "bytes": 170,
+      "sha256": "6B851F93CC25F99A565547D05383CB6B204939661EE019D7075067B4C7757331"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/index.md",
+      "bytes": 485,
+      "sha256": "88256AF25C64C21EB4C31E34C8923275E927C162A89614A66FB1BECD0334F2AF"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/preservation.json",
+      "bytes": 62260,
+      "sha256": "E85274E920238E4CDAD3B45E36A9F51A02B1494A86B0CA93E8A8DA6075943C3B"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/protocol-manifest.json",
+      "bytes": 42317,
+      "sha256": "D80A222FEF05903744C9AF8C244E2356EE7788425E5CED55190A2BCD67FC4D22"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/review-manifest.json",
+      "bytes": 33489,
+      "sha256": "F778B8A8C6048FCEDF567463FBB428CAB086CDE2950FBDBE47CE7FB8BD9A4C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/index.md",
+      "bytes": 388,
+      "sha256": "D8975B73584725EAD9E22C7FF38D4E368498BD03BC9CE1CE60F68E82B9AA1CA9"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/preservation.json",
+      "bytes": 109684,
+      "sha256": "64DB589AA1073D2C35BAE6D5A8246AA0B80A434E69334633B1C9F4B59E20F557"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/protocol-manifest.json",
+      "bytes": 76173,
+      "sha256": "F47CF69DF8A1834B3C338F2C0165542A55FC953C60964096C2EF0179B604150D"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/review-manifest.json",
+      "bytes": 34235,
+      "sha256": "C6693AE7297F8A923EC73E98051DE4A25855D48968D4FF5365A64F1213416FB1"
+    },
+    {
+      "path": "docs/audits/math/source-scan-current.manifest.json",
+      "bytes": 2726281,
+      "sha256": "DF217E843DEB0192F2691F1C85B674D46C5BBDD464CB8C50F892DE68E560F366"
+    },
+    {
+      "path": "docs/audits/math/source-scan-current.md",
+      "bytes": 249975,
+      "sha256": "BD6F56001DE8C516E52F509FBA2872B1F2BCC36EF3FD3067A2BC4D1E058962C3"
+    },
+    {
+      "path": "docs/okf-profile.md",
+      "bytes": 3972,
+      "sha256": "B87BB064B240FCEF6B3672DDB9699C3FD43033969A972BF1B3998DB0CFF0A37D"
+    },
+    {
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
+      "bytes": 14031,
+      "sha256": "A1B503AA8D1261A610371DD323A190CF8DC0E744F2C032783D2F5B2FA4587734"
+    },
+    {
+      "path": "scripts/agent/common.ps1",
+      "bytes": 76132,
+      "sha256": "ACCDB6E17857A9BED89082131516E9B33C5198F8927FD75854CD21C8A0EA42FC"
+    },
+    {
+      "path": "scripts/agent/documentation.psd1",
+      "bytes": 5386,
+      "sha256": "172A8E7B1487D646359E12588978FED522BFC654881263D3D567D421653716B5"
+    },
+    {
+      "path": "scripts/agent/test_agent_tools.ps1",
+      "bytes": 93669,
+      "sha256": "373E4EB6A68617C21EA5771F468B4CF60CD34B729A3824EFEB02A28981144D49"
+    },
+    {
+      "path": "scripts/agent/verify_docs.ps1",
+      "bytes": 7676,
+      "sha256": "06497CF028B1A0E1B50DDB5ACD74085141E2398E703566FA6E3B2D87D8E19EBC"
+    },
+    {
+      "path": "scripts/agent/verify_okf.ps1",
+      "bytes": 1178,
+      "sha256": "58ACB4934E2427359DB5DB2945B6843B854F08F3AE847E20D7E30787AC3F1E37"
+    },
+    {
+      "path": "scripts/okf/okf.py",
+      "bytes": 15594,
+      "sha256": "C917A67D4F9AE4D10D5C17888EAF7EBA0D2885D45A7E303A0633DFEFDF9D9A9D"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/baseline.json",
+      "bytes": 3738,
+      "sha256": "4365AE0786BC0E97A755D6838A26D958CAB4A918BF867219D7E4D646DD2B2D7A"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/docs-gate-post-fixture.json",
+      "bytes": 326,
+      "sha256": "1BBECC48668F4C8B4178CB467A228620EA7757F0FFC1E5B94B13C8834726E0E3"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/docs-gate-post-fixture.log",
+      "bytes": 269,
+      "sha256": "C852852A19FA24C6E74BEA5B9C9D9B131DB75DEFD83F90E6B03331695DBA8C19"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/gate-outcomes.json",
+      "bytes": 3102,
+      "sha256": "ECE23F2E7B653BD9E0D2CC1979F5F877C85D47AFF6B7648AE134BF405A262B0D"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/helper-gate-final.json",
+      "bytes": 414,
+      "sha256": "F2C4651CFC51E607C5CCBA24EA06B8DF732BF5DF611FE57929CC7CDC28C131B0"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/helper-gate-final.log",
+      "bytes": 15653,
+      "sha256": "A2F2E4337F6D2FADCDB3217B278F3254A9818EED73B22A2C9E40D7F73CB845A3"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/index.md",
+      "bytes": 230,
+      "sha256": "4A92B1ECC432F521252C9085C5D0AFEBDF97DC5F00B5B2D7044BE98BD2DF981F"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/metadata-prefix.txt",
+      "bytes": 544,
+      "sha256": "A247E85115C6E3CEB451FCA0874B01C57AB34CF0DE38B85F54D8BE49F1E0D153"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/metadata-view-manifest.json",
+      "bytes": 2868,
+      "sha256": "A0A03345FA96CD56CD8C567F859E4A9DAF67D8DE41AA3FA5FB4E696E91C3B9D5"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/okf-gate-final.json",
+      "bytes": 230,
+      "sha256": "43EFFB06D9F2E9871B9651C937010BBD83389DAE1D1C7A31150999769765E16A"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/okf-gate-final.log",
+      "bytes": 38,
+      "sha256": "9D1E57EC70D4EFE45EF167C8A996730F6F5E2F24742D9F45B9CFF531587D66CC"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/okf-named-test.json",
+      "bytes": 309,
+      "sha256": "7CC64577C5416A13DE6C7BCC776C58AF60B09F3A18E0635F72D4B6443D0CB8BE"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/okf-named-test.log",
+      "bytes": 423,
+      "sha256": "8598969C70AC308C0A314A3544C9573E5758D9EB73009460D5018E0821B2FC29"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/preservation.json",
+      "bytes": 3385,
+      "sha256": "381CB8BBDCFD05F291E404FB493341A14C40D60E4DF5528CDC9B516555962F72"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/regression-freeze-final.json",
+      "bytes": 627,
+      "sha256": "5B42AEC8E7970330DDD764F1A8A6AA0B07A5C6FD92EEE5C5AFC116B3A32C08F1"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/regression-freeze.json",
+      "bytes": 560,
+      "sha256": "F2F7C2A3B22A1818A13D386207A2D062249C91806D290F4D465C2245F98535B9"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/resolution-report.md",
+      "bytes": 1327,
+      "sha256": "ECB1DA482FC95870570CB5BF51EB65074298B6E87049A174383AEED9031AEF92"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/result-report.original.snapshot",
+      "bytes": 4052,
+      "sha256": "8A94A16590651259A8FD66C5DF29C51324D5CB13F85EF5BF7AF3E974E41148EB"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/same-size-body-regression-freeze.json",
+      "bytes": 621,
+      "sha256": "E27AC8BF2422A9AB502E7F9BF9940F49C5494AA62486A401F9A4824BA97C35B7"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/same-size-body-regression.json",
+      "bytes": 258,
+      "sha256": "6C91C7C39A75B199DD742A967D06C316C7BF5B3B25BDC555A366BC3B48011BC9"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/same-size-body-regression.log",
+      "bytes": 201,
+      "sha256": "39DB458A82E5E191DE2858DAE9FE91305566F5A3584CE5590CF0A2C5AD4D663E"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-route-reentry-metadata-v1/same-size-body-regression.ps1.snapshot",
+      "bytes": 2312,
+      "sha256": "172F927897853685811D4ABFE890D7FF5237CD7AEA22631C82D5D15ADAC53C7B"
+    }
+  ],
+  "selfExclusions": [
+    "review-manifest.json",
+    "review-manifest-sha256.txt"
+  ],
+  "requirements": {
+    "collection": "Exactly4 registrations: unchanged Target inner plus3 Timer views; all validation before any qualification; duplicate V1 source allowed only for exact pair",
+    "timer": "Schema2, exactly2 array source descriptors123/126,3 exact views,9 exact container/section/path/rawhash contexts; old review uppercase and protocol/preservation lowercase hashes retained; selected historical unchanged:true rows checked without comparing historical production to current app",
+    "H04": "Separate exactly1 metadata registration, source exact4 fields/22 lowercase records;19 retained including2 frozen-copy rows,2 exact historical original-test aliases,1 report; prefix plus ENTIRE4052 bytes; no strip/reflow/line-ending/trailing/unicode/finalblank normalization",
+    "pathsAndJSON": "Exact field/type/count/duplicate JSON key defense; safe exact-case paths with no reparse components; UTF8/BOM strict checks; raw/live/container pins; no partial qualification on late sibling/retained/alias failure",
+    "ordinaryGates": "No hygiene/metadata/link/fence/freshness exemption; unchanged OKF source and wrapper; canonical170-byte leaf linked to disclosed new archival-view concept",
+    "historicalEvidence": "Original Target supplement and all prior packet files/manifests/reports immutable except exactly3 approved Timer current logical indexes and exact H04 derived report; current tests and frozen V1 copies read-only",
+    "testChronology": "Original independent oracle and strict fixtures freeze before new helper code; actual explicit missing-validator RED; v2/v3 fixture retained paths bounded after captured Windows failures; v4/v5 PS5.1 fixture-only fixes; v6 guarantees actual line-ending mutation; focused same-size archived body case is post-implementation coverage"
+  },
+  "gateSummary": {
+    "helper": "PASS573 assertions exit0",
+    "namedOKF": "PASS1 test exit0",
+    "documentation": "PASS exit0;823 docs/2038 refs",
+    "OKF": "PASS exit0;72 concepts/0 failures/fresh indexes",
+    "focusedH04SameSizeBody": "PASS1 assertion exit0;post-implementation"
+  },
+  "preservationSummary": {
+    "Shared": {
+      "originalRecords": 223,
+      "unchangedLive": 223,
+      "packetBreakdown": [
+        {
+          "path": "docs/audits/math/reference/shared-unit-regression-v1/review-manifest.json",
+          "unchangedLive": 146
+        },
+        {
+          "path": "docs/audits/math/reference/shared-unit-repair-v1/review-manifest.json",
+          "unchangedLive": 77
+        }
+      ]
+    },
+    "historicalTargetSupplement": {
+      "unchangedArtifacts": 37,
+      "reviewManifestUnchanged": true,
+      "historicalSourcePinsNotRepublished": true
+    },
+    "Target": {
+      "originalRecords": 24,
+      "unchangedLive": 23,
+      "archivedOriginalIndexes": 1,
+      "currentIndex": {
+        "path": "docs/audits/math/reference/target-async-repair-v1/index.md",
+        "bytes": 236,
+        "sha256": "10F6BA691B94E909C7C51AC9A4B57CE9F1848BF4B082CFE0A58D862494ABB8BE"
+      }
+    },
+    "timer-draft-wait-aware-reg-v1": {
+      "originalRecords": 123,
+      "unchangedLive": 121,
+      "archivedOriginalIndexes": 2,
+      "sourceContainer": {
+        "path": "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/review-manifest.json",
+        "bytes": 33489,
+        "sha256": "F778B8A8C6048FCEDF567463FBB428CAB086CDE2950FBDBE47CE7FB8BD9A4C2C"
+      }
+    },
+    "timer-draft-wait-aware-reg-v2": {
+      "originalRecords": 126,
+      "unchangedLive": 125,
+      "archivedOriginalIndexes": 1,
+      "sourceContainer": {
+        "path": "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/review-manifest.json",
+        "bytes": 34235,
+        "sha256": "C6693AE7297F8A923EC73E98051DE4A25855D48968D4FF5365A64F1213416FB1"
+      }
+    },
+    "H04": {
+      "originalRecords": 22,
+      "unchangedRecordedLive": 19,
+      "historicalTestAliases": 2,
+      "archivedOriginalReport": 1,
+      "frozenCopyRecordsIncludedIn19": true,
+      "sourceContainer": {
+        "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/manifest.json",
+        "bytes": 4786,
+        "sha256": "654D14784AEAE997026BF8A922F4C2B354440E78D65210B80ECF9DB9B4D140E7"
+      },
+      "currentLiveTestsClaimedUnchanged": false
+    }
+  },
+  "limitations": [
+    "HIGH review pending; fresh child attempt will occur after writer release and may be thread-limited.",
+    "No app/native/scientific/hardware validation or current scan publication.",
+    "Initial ad-hoc renderer import and first manually transcribed protected-hash probe lacked UTC/all-stream receipts; preparation.json discloses those tooling limitations."
+  ]
+}

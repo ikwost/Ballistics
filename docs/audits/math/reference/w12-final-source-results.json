@@ -1,0 +1,106 @@
+{
+  "results": [
+    {
+      "stage": "w12-vm-green",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest",
+      "tests": "18",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-11T21:36:05.494Z",
+      "hostname": "ELIYAHUOST",
+      "time": "2.459",
+      "native_exit": 0,
+      "actual_doFirst_false": 9
+    },
+    {
+      "stage": "w12-display-green",
+      "name": "com.eli.ballisticspec.ui.sniper.MovingTargetSpeedDisplayTest",
+      "tests": "7",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-11T21:37:17.982Z",
+      "hostname": "ELIYAHUOST",
+      "time": "21.458",
+      "native_exit": 0,
+      "actual_doFirst_false": 22
+    },
+    {
+      "stage": "w12-large-green",
+      "name": "com.eli.ballisticspec.ui.sniper.MovingTargetSpeedLargeDisplayTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-11T21:38:53.059Z",
+      "hostname": "ELIYAHUOST",
+      "time": "16.009",
+      "native_exit": 0,
+      "actual_doFirst_false": 22
+    },
+    {
+      "stage": "w12-vm-compat",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.SniperViewModelTest",
+      "tests": "33",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-11T21:39:46.166Z",
+      "hostname": "ELIYAHUOST",
+      "time": "2.154",
+      "native_exit": 0,
+      "actual_doFirst_false": 9
+    },
+    {
+      "stage": "w12-async-compat",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest",
+      "tests": "20",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-11T21:40:47.406Z",
+      "hostname": "ELIYAHUOST",
+      "time": "2.326",
+      "native_exit": 0,
+      "actual_doFirst_false": 9
+    }
+  ],
+  "total_selected_final": 79,
+  "compiler_false_records": 71,
+  "source_proof": [
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+      "original_sha256": "298E39ABC9971D01957224D5DC1B4870DACC97A0D11D1D0DBA334FF2293F4679",
+      "final_sha256": "F4BB77A83A8B2B3DB70FBDCFEE9959D3AEE06D61539ECA61E06B318A7223C617",
+      "full_inverse_original_exact": true
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MovingTargetSpeedDialog.kt",
+      "original_sha256": "A089F778C79EB13ED2795FD3306AA3E446E7CAEB9235CEA88E8FE008B7A99674",
+      "final_sha256": "C1EEF9FAE5E8AFA1B9F55DD1953F09F932C99DB8824A3F75E8CC0781F09D0569",
+      "full_inverse_original_exact": true
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperHudScreen.kt",
+      "original_sha256": "9FE4B570E8EB91E43A40D155D0AF36E215B6A6942033EA27D134D2AA70A0B8FC",
+      "final_sha256": "0F217307F780B7280BCFA7D01EFD95BA9D4E219A2764F5C533CE43EBE6EC0EFE",
+      "full_inverse_original_exact": true
+    }
+  ],
+  "fixtures_exact": true,
+  "protected_history_checked": 4085,
+  "protected_W11_current": [
+    "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TargetMillingDialog.kt",
+    "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/EngagementRangeCard.kt",
+    "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/components/TargetMillingRangeBoundaryTest.kt",
+    "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperMillingDisplayTest.kt",
+    "app/src/test/java/com/eli/ballisticspec/ui/sniper/TargetMillingBoundaryTest.kt"
+  ],
+  "qualification": {
+    "baseline": "VM18/15genuinefirstassertionfail3controls; initialnative7fail includes6outerhostdiagnosticblocked productNOT_RUN +1unitRED; correctednative7/5genuinefail2controls. NaNSlider .5/noemit/invalidcanonical compatibility passes beforecaptionRED. Laterassertionsafterfirstfailure areGREEN-only; no claimallindividualvariantsRED. Fresh metricFloatMAX1genuineauxInfinityRED.",
+    "green": "Unchanged VM18/native7/large1 + existingVM33/Async20 =79 actualPASS; no oracle/tolerance/source adjustment after approvedapplication. Actualnativeordinarydialog560x456 density1/HUD720x1200; largefirst560x484 ->green560x540 duefiniteformattedtext,displaynodeassertIsDisplayed. Layoutcodeunchanged; imperiallargeconversion sourceinspectiononly.",
+    "preserved": "Publicconstructor/wrapper/state/actions/schema/persistedunits/solver/rounded1000/3437.75/50ms/>.1Apply/broadside90/RESET0; originalSlider.value/callback retained. Existinghardcodedtitle/prose remainslocalizationgap; no newresource. W11othercurrent sources/fixtures exact; HUDW11baselineexact andoutsideownedmovingtransformsfullinverse. All4085inheritedreferenceleavesimmutable.",
+    "limits": "Boundedsoftwaremodelconformance,notfieldmeasurement/angleoptics/solverleadaccuracy. LongcarrykeepsobservedmswhilepublicFloatsecondsstillloseslongdurationdetail. Deviceprecision/lifecycle/startstop/background/actualBLETODOaftersoftware;noADB/emulator/device. DIundernativeKoinbypass, timing/allocationNOT_RUN;O(1)estimate/tickerinspection doesnotmeasurecost/lockcontention/CAS/list/formattingwork."
+  }
+}

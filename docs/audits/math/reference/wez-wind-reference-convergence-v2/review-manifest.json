@@ -1,0 +1,110 @@
+{
+  "schema": "ballisticspec.s1.precision-review.v2",
+  "frozen_utc": "2026-10-16T09:03:59.408411+00:00",
+  "status": "NUMERICAL_CONVERGENCE_PASS_PENDING_HIGH_READINESS_REVIEW",
+  "execution_attempts": "One generation pair, one exact reproduction process; no tuning",
+  "records": [
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/artifact-checks.json",
+      "bytes": 1726,
+      "sha256": "F1322DE65DC248BE93C3942BC6470112FC8E2464C10F33A064C3E0758C22F3C9"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/baseline-status.txt",
+      "bytes": 959130,
+      "sha256": "EBD41BCA77BA3A386E9CD176EEF9D1850A44DC3119E411059F3F9606FD341EC0"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/capture_run.py",
+      "bytes": 1878,
+      "sha256": "0B4B25C42B4DC3023519280360BD25F009527C2AEA86B0A05F158F073892F676"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/comparison.json",
+      "bytes": 34407,
+      "sha256": "3EFAAB9409204F60F64F974AD5BBDBAC1EC5DBBA173DA4B363107E6CA3C6FF75"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/finalize_packet.py",
+      "bytes": 8750,
+      "sha256": "0D19C58DB7808DE6473F44626BB00F1241ED122CF9C34CBAA642351BCB54EBA6"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/freeze_protocol.py",
+      "bytes": 9067,
+      "sha256": "156941A75BFE968F0F4C5556383A0DB3DFF465569543BEE27E13A02FD80E96EE"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/generate-execution.json",
+      "bytes": 1238,
+      "sha256": "DED274072EE4E7AC01137581DE9C47EF9BDFD16995F178AF091FDB0979D09C5C"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/generate-stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/generate-stdout.txt",
+      "bytes": 4684,
+      "sha256": "BE04C54242994C6410F33D1341086FAF1226E36F5CF4115189CC36D4984F27B3"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/independent_reference.py",
+      "bytes": 13997,
+      "sha256": "8910705DC62A05D5139AA2D4C25CA402C5F89A1331FAE2848994E714A0F3C6A7"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/index.md",
+      "bytes": 261,
+      "sha256": "A56D86926B805F7C43BE6537FD5B7A8A1B7EF1AFC421889E643D3A84AE00B829"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/local-validation.json",
+      "bytes": 295,
+      "sha256": "75A3A33857EC2E66CCE173B473FECB6F072A1C60BB86EF12017290A08C5632DB"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/preservation.json",
+      "bytes": 707,
+      "sha256": "75CFC9A439DA3128A684048ED7BB7E7AC95D0BA6F51E9E09CF56D03F74A18E49"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/protocol.json",
+      "bytes": 11471,
+      "sha256": "F49F4EFF8D1DB1CD1E9A674CC98F61BC858C07B032F363A246039168C9940DAB"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/reference-raw.json",
+      "bytes": 42015442,
+      "sha256": "59321B374ED95FA71FA0BDAEC6529DE89CABE33E60EE7EFD4CD07513924808B0"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/report.md",
+      "bytes": 10911,
+      "sha256": "35ACCF94695E89B4FFB1F30D758BB2A3C389309506E0C1A06FAF19C4713246BC"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/source-register.json",
+      "bytes": 24043,
+      "sha256": "A8001F05A85D11CBC9485F660FE562F27EC5021A63DF11280317EE1C9DC56920"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/verify-execution.json",
+      "bytes": 1236,
+      "sha256": "60511D78DDA931E328BDA304514D1225A8066B5AC7D25E375E4995D4103C8851"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/verify-stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-convergence-v2/verify-stdout.txt",
+      "bytes": 4672,
+      "sha256": "A61AA51DCA8AFEACD715BC57C1367FE36F722E04430B6384B0D11EE5E1B0234A"
+    }
+  ],
+  "limits": "No app/native/field correctness; required fresh-context HIGH remains open; old S1 failure and old checker STOPPED3 unchanged",
+  "self_hash_policy": "Manifest and digest sidecar excluded; sidecar hashes complete manifest bytes."
+}

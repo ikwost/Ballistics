@@ -1,0 +1,62 @@
+[
+  {
+    "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+    "sha256": "96d540a10a67978cb66610f31812e89f91d1c3ab0247fa17af839fce870813cf",
+    "bytes": 52493
+  },
+  {
+    "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/WindClockBoundaryTest.kt",
+    "sha256": "45e4e85e89b1d159b83e121049e35d82d329221224daefb0771ab45484a16371",
+    "bytes": 4865
+  },
+  {
+    "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModelTest.kt",
+    "sha256": "fd7dc798ae86b531d9239b7fb7aab1d35b28ab80a50f3cc765a2d126d7c8a463",
+    "bytes": 31791
+  },
+  {
+    "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperAsyncPublicationTest.kt",
+    "sha256": "9ee9d7a665e282086be41f028cf3402d2897eb99dea1ffee758ab6cb9dce2ba0",
+    "bytes": 27811
+  },
+  {
+    "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
+    "sha256": "9d120408a659893e1e7d65399d3a732d4cd5cdf6a7dbd4a049278b2b368ecddb",
+    "bytes": 27486
+  },
+  {
+    "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt",
+    "sha256": "eb0a399957c0faab60d2025d6291761657c60ca84f8a9fb7863a7df7f1b5d0c0",
+    "bytes": 4920
+  },
+  {
+    "path": "docs/audits/math/inventory.md",
+    "sha256": "aa1608b4c6579534ba4ae7a5b9c8c35b95410e7b8fdaa3c85a8f6a7572939668",
+    "bytes": 87135
+  },
+  {
+    "path": "docs/audits/math/report.md",
+    "sha256": "816e44bdd7e22589aa220cbc05a2438e6de87b80300df98716c70d4bd85e4f92",
+    "bytes": 260758
+  },
+  {
+    "path": "docs/audits/math/evidence.md",
+    "sha256": "38a7d3f2dfc02cba3362d9843756f68d687b37c21933e5b37159e9fa9d838ca7",
+    "bytes": 125968
+  },
+  {
+    "path": "docs/audit-remediation.md",
+    "sha256": "6f2a6aa86e6befc35b0bb621ceb1a39920dd355600bbbef1b90a19db5f5227aa",
+    "bytes": 40260
+  },
+  {
+    "path": "docs/features/sniper-mode.md",
+    "sha256": "943567273c7d3091066759e10b349bf4dff4c2efc084514de400825b89236b55",
+    "bytes": 28803
+  },
+  {
+    "path": "docs/architecture/implementation-status.md",
+    "sha256": "156827288ccbe4379bc6c2852653b4a2db1b895de05bb8ae147af2e34d4ef2bc",
+    "bytes": 58928
+  }
+]

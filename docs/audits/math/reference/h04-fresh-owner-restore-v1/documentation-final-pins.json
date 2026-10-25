@@ -1,0 +1,21 @@
+{
+  "qualification": "Final documentation pins after correcting a PowerShell stdin ASCII replacement of an en dash and removing one leading paragraph space. Original evidence-manifest is preserved; its currentAuthorityDocuments entries describe the earlier snapshot, not these final document bytes. Native/preparation/evidence bytes remain unchanged. No gates or native execution.",
+  "priorEvidenceManifestSha256": "77387554E548D269C40967EC83D39D0B6EB3EDF091E91372F0C1266D622F0E09",
+  "documents": [
+    {
+      "path": "docs/features/sniper-mode.md",
+      "sha256": "E71D0BC25D9C9A9E19EA8B5A48CD10BD170D6D07D3F5079B88ECF3F217610A78",
+      "bytes": 43436
+    },
+    {
+      "path": "docs/features/favorites-profiles.md",
+      "sha256": "37754DE91351156C35086B2CBBE8AB5A5A1EAAF56D2BCBC4CB99C5D87C041F02",
+      "bytes": 10446
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "sha256": "6BE29076AF98976D0C71B2DFA973A61BA99FD12E156CF1AF98E7ABFF555CBCFA",
+      "bytes": 102790
+    }
+  ]
+}

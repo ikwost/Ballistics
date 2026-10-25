@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.core.model.WilsonIntervalPresentationReferenceTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-08T05:14:23.965Z" hostname="ELIYAHUOST" time="0.025">
+  <properties/>
+  <testcase name="halfHitsDisplaysActualBounds" classname="com.eli.ballisticspec.core.model.WilsonIntervalPresentationReferenceTest" time="0.019"/>
+  <testcase name="allButOneHitDisplaysActualBounds" classname="com.eli.ballisticspec.core.model.WilsonIntervalPresentationReferenceTest" time="0.001"/>
+  <testcase name="allHitsDisplaysActualBounds" classname="com.eli.ballisticspec.core.model.WilsonIntervalPresentationReferenceTest" time="0.001"/>
+  <testcase name="decimalPunctuationRemainsUsUnderGermanLocale" classname="com.eli.ballisticspec.core.model.WilsonIntervalPresentationReferenceTest" time="0.0"/>
+  <testcase name="zeroHitsDisplaysActualBounds" classname="com.eli.ballisticspec.core.model.WilsonIntervalPresentationReferenceTest" time="0.0"/>
+  <testcase name="oneHitDisplaysActualBounds" classname="com.eli.ballisticspec.core.model.WilsonIntervalPresentationReferenceTest" time="0.001"/>
+  <system-out><![CDATA[W06_DISPLAY point=50.0 lower=46.906902 upper=53.093098 actual=50.0% (46.9%–53.1%) expected=46.9%/53.1% locale=US
+W06_DISPLAY point=99.9 lower=99.43573 upper=99.982346 actual=99.9% (99.4%–100.0%) expected=99.4%/100.0% locale=US
+W06_DISPLAY point=100.0 lower=99.61731 upper=100.0 actual=100.0% (99.6%–100.0%) expected=99.6%/100.0% locale=US
+W06_DISPLAY point=0.0 lower=0.0 upper=0.38268986 actual=0.0% (0.0%–0.4%) expected=0.0%/0.4% locale=US
+W06_DISPLAY point=0.1 lower=0.017654182 upper=0.5642703 actual=0.1% (0.0%–0.6%) expected=0.0%/0.6% locale=US
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

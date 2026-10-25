@@ -1,0 +1,162 @@
+{
+    "schema_version":  1,
+    "scope":  "Prepare2 corrected tooling for HIGH re-review; no canonical publication",
+    "historical_qualification":  "review-manifest.json and completion.json remain exact prepare1 history; old live-tool hashes bind prepare1 snapshots through prepare1-preservation.json",
+    "artifacts":  [
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/baseline-pins.json",
+                          "sha256":  "3e53957f055810e27a09b3c559c0f20fe057302c08fc432e6280997bf6f700b1",
+                          "bytes":  706
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/completion.json",
+                          "sha256":  "dc9136402d4dbf1ebba1d6ed9acea37d85739a1b5c1bd348d4c3986e7d417b10",
+                          "bytes":  2239
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/contract.json",
+                          "sha256":  "f73ac4de43b2794adda86acbc7a08ea271c2e3fb8f95676b9e34b9943944ba74",
+                          "bytes":  3379
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/focused-tests-attempt1-exit.json",
+                          "sha256":  "db872494c2547465e02c995cd9758a7b3188a6ccab212b9df7ec43b7a9ce4028",
+                          "bytes":  274
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/focused-tests-attempt1.snapshot",
+                          "sha256":  "54c388f9fa7641e878e7830f3f6855113c5e8084af3df41633afa73bcb4ef9e4",
+                          "bytes":  3981
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/focused-tests-final-exit.json",
+                          "sha256":  "db872494c2547465e02c995cd9758a7b3188a6ccab212b9df7ec43b7a9ce4028",
+                          "bytes":  274
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/focused-tests-final.snapshot",
+                          "sha256":  "bcdda046eb253d059f510f3f758bc76b44c0be88bc9a6fd2f51a76b3d0a2a397",
+                          "bytes":  3654
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/math_case_matrix.py.baseline.snapshot",
+                          "sha256":  "0c8269f67cc3e761e41ca46ef1a1a29f28e605b1093071b2137d179e58d22991",
+                          "bytes":  14185
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/math_case_matrix.py.diff",
+                          "sha256":  "9da37c30cf1ee52665d51e11731745deca92d031dfe9dca1bc2abe1f024b311b",
+                          "bytes":  15297
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/prepare1-math_case_matrix.py.snapshot",
+                          "sha256":  "84451e682a854dd42f8cbcd133884bc97c24e5efa6f7366e77d59e3ec06a5995",
+                          "bytes":  25240
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/prepare1-preservation.json",
+                          "sha256":  "524438806bc6297ea4f2dae2074a7ead3a0ebdc1777e58c3085f040627961c9c",
+                          "bytes":  7210
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/prepare1-test_math_case_matrix.py.snapshot",
+                          "sha256":  "1eb52b2b87d3f4247f2e552457029ad668f6aa2a961f399ed343f443d8efd636",
+                          "bytes":  24838
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/prepare2-baseline-math_case_matrix.py.diff",
+                          "sha256":  "5bc8d4f7dc11278b3989532270876557ec37c2632adda36cccb4277ecee050ed",
+                          "bytes":  15317
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/prepare2-baseline-test_math_case_matrix.py.diff",
+                          "sha256":  "c951dec493f28f6d96c52e2d21802a8c5f76f5306f0e6e89c9490e055beb10d4",
+                          "bytes":  19051
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/prepare2-completion.json",
+                          "sha256":  "03234bf2c992c9f8ad05cd1077332eed278375eb2c5443f3a697e183baa3300c",
+                          "bytes":  2663
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/prepare2-focused-tests-attempt2-exit.json",
+                          "sha256":  "59c3cdd64717f7f4b125026d2073444cb528d4fb470c4b9f8fcb171165e624f1",
+                          "bytes":  378
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/prepare2-focused-tests-attempt2.stderr.snapshot",
+                          "sha256":  "de3cb69e4fb29531586d6229189f0ba306f3ffb2b621cef11b3615a17d8b9c34",
+                          "bytes":  3761
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/prepare2-focused-tests-attempt2.stdout.snapshot",
+                          "sha256":  "86d3e15eb2bcd8c3722cf65a6275cbb770aee6b6a95e5d0b392c33ec41a1c6cf",
+                          "bytes":  155
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/prepare2-focused-tests-exit.json",
+                          "sha256":  "6c83b08bc45426483c730da60e3225cd6b5d995127d03d16c3c94786927a9da8",
+                          "bytes":  378
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/prepare2-focused-tests.stderr.snapshot",
+                          "sha256":  "294988002c6363272032a74e5c6b44471ad4d23b52ed15e3bb138745740496ab",
+                          "bytes":  5200
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/prepare2-focused-tests.stdout.snapshot",
+                          "sha256":  "86d3e15eb2bcd8c3722cf65a6275cbb770aee6b6a95e5d0b392c33ec41a1c6cf",
+                          "bytes":  155
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/prepare2-prepare1-math_case_matrix.py.diff",
+                          "sha256":  "1298103fb9bf65dd5931bcb2a3ac53e083ab046dc848cc6afce326a14718fc1a",
+                          "bytes":  1050
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/prepare2-prepare1-test_math_case_matrix.py.diff",
+                          "sha256":  "5b6ce2037a7973d20b475af0f3b15e71177b969bea848166ec61d3108d78f72b",
+                          "bytes":  6148
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/prepare2-real-integration-inputs.json",
+                          "sha256":  "fefe6f1ac0610496cbf860172074c37ee968f888d61d0803295b53ae36e169aa",
+                          "bytes":  6682
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/review-manifest.json",
+                          "sha256":  "3971006bf9535adf8ed12bbb1ef3ce2526634a6a185ac8e8300c57e7847e227f",
+                          "bytes":  4791
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/reviewed-performance-table.json",
+                          "sha256":  "330cdc4fa980933443750c2430bbbc06c94602e70ad0bb2166bb0edcfc61543b",
+                          "bytes":  5128
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/source-continuity-observation.json",
+                          "sha256":  "0d910718f4ee5f7254cdc0972122e96a0d3dd0f725f8bfae3b7639d9f1c63b74",
+                          "bytes":  8604
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/test_math_case_matrix.py.baseline.snapshot",
+                          "sha256":  "6c80201f98d0c997e26d3001d592eb05357b5c2ca39a7a12f56b91d0eb2ca03f",
+                          "bytes":  11909
+                      },
+                      {
+                          "path":  "docs/audits/math/reference/matrix-v2-tooling-v1/test_math_case_matrix.py.diff",
+                          "sha256":  "ee211fdd476568f1925eb0e857a7ee3a5d1f4a645fe414ad763a49410a14af41",
+                          "bytes":  13587
+                      },
+                      {
+                          "path":  "scripts/agent/math_case_matrix.py",
+                          "sha256":  "ed1242860a6ca7c6d68eb7c4e76f443a05fd58444a1e56a098e4f2eaaa33ae3f",
+                          "bytes":  25260
+                      },
+                      {
+                          "path":  "scripts/agent/test_math_case_matrix.py",
+                          "sha256":  "fc287b58d7d42c18f5f84bbddb5675345f34407468a2108ed55ca5bdbb1adaa6",
+                          "bytes":  30242
+                      }
+                  ]
+}

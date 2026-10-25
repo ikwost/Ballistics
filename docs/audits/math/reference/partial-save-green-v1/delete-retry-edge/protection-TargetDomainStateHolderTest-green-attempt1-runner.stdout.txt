@@ -1,0 +1,1 @@
+PASS: com.eli.ballisticspec.ui.target.TargetDomainStateHolderTest (unit, :feature:target:impl)

@@ -1,0 +1,426 @@
+{
+  "status": "O05 corrected baseline frozen; high adequacy review PENDING; production remains old extracted behavior.",
+  "assessment": "o05-corrected-controls-assessment.json",
+  "protected": [
+    {
+      "packet": "o05-stage1-extraction-review-packet.json",
+      "sha256": "5963C895AC718DAB32065CEDFB172D93D5F4577F279C3AA08C14DEFBD2D3E3EB",
+      "pins_checked": 14,
+      "authorized_exceptions": []
+    },
+    {
+      "packet": "o05-stage2-baseline-review-packet.json",
+      "sha256": "B8D4E0AA173134B94B763385D999959F0593D8F0BF93E296DF14898ACAF7153D",
+      "pins_checked": 73,
+      "authorized_exceptions": [
+        {
+          "path": "app/src/test/java/com/eli/ballisticspec/ui/picker/BallisticWheelPickerBoundaryTest.kt",
+          "reason": "Authorized test-only Modal selectors/public dialog routing; exact old bytes archived",
+          "archive": "docs/audits/math/reference/o05-modal-controls-before-diagnostic.kt.snapshot"
+        }
+      ]
+    },
+    {
+      "packet": "w08-ui-final-review-packet.json",
+      "sha256": "9BBD1196D2D5D9508C59A186A2A81FBC3ED3BFD7783D3BD8CC770982ABEB4D72",
+      "pins_checked": 636,
+      "authorized_exceptions": []
+    },
+    {
+      "packet": "w08-documentation-corrected-review-packet.json",
+      "sha256": "B69CA7D5C4FE8C63E024CBA6A74B1285457462B7B18A6142A6DCBCE97054BB00",
+      "pins_checked": 32,
+      "authorized_exceptions": []
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/picker/BallisticPickerModalDiagnosticTest.kt",
+      "sha256": "9BC253CC69C6A9F9C26315C92EF16C00924AA13F9E31B3966176175083DCA353"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/picker/BallisticWheelPickerBoundaryTest.kt",
+      "sha256": "119F8B38DA99B3DEE632BA425BAC8282EE1D560A431EBD4E90F3F8B6637B6A4E"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-controls-freeze.py",
+      "sha256": "7BFFB47F811B716431509F657C7F70CF3AC004757FF756F21A4C7B6F6E08E399"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-controls3-launch-only-outcome.json",
+      "sha256": "1552A8A99357792641722DAC985933AB9EE58B3017AFD17A09534212F02B0ADA"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-corrected-controls-assessment.json",
+      "sha256": "D21BC631B5E774DD637B8308DAF4D3C65867121C4B9DEA341B79FF513FB0F3E9"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-corrected-controls-diff-check.txt",
+      "sha256": "03FA1D0B8FEF2B8B33A0498183AEC843602490B0CEE4402911078CE68E7AA100"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-corrected-controls-owned.diff",
+      "sha256": "4C6CF272C1BBFBC075FC4B71A7AB6A21E31853A6D01A3296D5B03956420AAC05"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-actual-semantics.txt",
+      "sha256": "F413B9B80682D120D7A1AD8DDAF6D33D792A03FD612C0BC84355C36B5B885C1E"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-controls-before-diagnostic.kt.snapshot",
+      "sha256": "D349388E28E115AC051F115143693B1A1D624E8F19536D0523CE95C0CAEA2898"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-helper-output.txt",
+      "sha256": "9AB4B74711358BB581B3CD20F7A0B16B91CFC3F4C3F6E5CF0B80CFFE4E12AC82"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic.init.gradle",
+      "sha256": "3C134C07B1DFBD01FF9B872B763DB137942637FE54925746C103132B08A403D8"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic.xml",
+      "sha256": "927D73A035BD94DC22289F3D52D011D79977DEEED33212E5417A32281965BC11"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-corrected-test.kt.snapshot",
+      "sha256": "9CBDA46DFC35246E56813177D3B5A6FD5AC896FAD434984F1367FAD6BFC334E2"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-only.diff",
+      "sha256": "504C5F86D939F76E150AB2A3A004ACB8A1E55E130164007E6421ACDF9FE521F1"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-preexecution.json",
+      "sha256": "3BAFB3B1675DDF9CA5E2A32CCF98A51F2A6A607156A5861FF1172354A11E6ED5"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-prerepair.xml",
+      "sha256": "4F013AC9A76BF04467C5F5975EBDEBA3359C892AA76E631A1EAC7A9FBF7298CA"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-helper-output.txt",
+      "sha256": "91D872471AC24DE1C9C2A4340971E2F57B6E4284194AC01BFA280E918C9FD975"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red.init.gradle",
+      "sha256": "74404AABC44F77F38D95CD0CBCF3A7F050A08142B628DF6395AD1063D0D46ADB"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls2-before-semantics.kt.snapshot",
+      "sha256": "9CBDA46DFC35246E56813177D3B5A6FD5AC896FAD434984F1367FAD6BFC334E2"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-helper-output.txt",
+      "sha256": "505BB5B038C8C7882E5545D3B6D192B374034B8FC335413A496E795F48CE295E"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-pretest.kt.snapshot",
+      "sha256": "119F8B38DA99B3DEE632BA425BAC8282EE1D560A431EBD4E90F3F8B6637B6A4E"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual.init.gradle",
+      "sha256": "8FF9A7DD0DB1B3CA267667C60102EE40A891FE4ACB2BF4BC11A7B6D5A81E9014"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual.xml",
+      "sha256": "AE7984D6D19CC9E6FA6420DAED73CE2F57BD91648094CB6E5AB2A1E44AFF7559"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-prerepair.xml",
+      "sha256": "4F013AC9A76BF04467C5F5975EBDEBA3359C892AA76E631A1EAC7A9FBF7298CA"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-red-helper-output.txt",
+      "sha256": "0958CE71128E23C9CC40585FF79B414E5FAF26104B911A20D1676F501D4152A7"
+    }
+  ]
+}

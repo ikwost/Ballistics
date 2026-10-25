@@ -1,0 +1,78 @@
+{
+  "phase": "FROZEN BEFORE FIRST NATIVE RUN; literal policy oracles, no production repair",
+  "tests": [
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileInitializationSaveEligibilityTest.kt",
+      "sha256": "788e4ae87bca1c3c6c919bb210e8fccb05edeb20d35260780d7f5d48a4452615",
+      "bytes": 11099
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileImageCleanupLivenessTest.kt",
+      "sha256": "0a350d3ef071b10f7a3e2b2bf2bdaba86e0684435b5ba5bd3f2793e332cc5f05",
+      "bytes": 6952
+    }
+  ],
+  "unchanged_original_test_support": [
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+      "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb",
+      "bytes": 6440
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileAsyncPublicationTest.kt",
+      "sha256": "d7b770c1a486cbeb5a495663781ffe83242315a2d5fd494cbf79f0afb1d71350",
+      "bytes": 11116
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileDraftStabilityCoherenceTest.kt",
+      "sha256": "33a7002b067ff152290b4838e39453aae6e9ad037386268b0c9527bdefe39893",
+      "bytes": 4085
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt",
+      "sha256": "1ee80b0789ec605bf68da035b17e8fa246eeb686f1e3442d124ffac71e0476ac",
+      "bytes": 64177
+    }
+  ],
+  "candidate_sources": [
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "sha256": "986f527e8527c7242c54f4fdb8c624cf940b073c1ad0bcc1017ef9fbaaa646e7",
+      "bytes": 63324
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+      "sha256": "8cc00ccb0b3ccefca965b8e34da793c258a0436eb35fcb48a58111817cebf6e2",
+      "bytes": 4460
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticAmmunitionBallisticsSection.kt",
+      "sha256": "82afeb910f188512b7aa59badf679dfe70fe2d6671284919609f14b919614be4",
+      "bytes": 11364
+    }
+  ],
+  "policies": [
+    "Reject pre-Init/pending Init/post-Reset Save, no writes/activation/cleanup/draft clear/success or autoqueue",
+    "Preserve early title/twist/zero and existing ID/untouched metadata after hydration and explicit Save",
+    "Second busy Save benign; no synchronous exception, coherent busy state",
+    "Old A cleanup preserves current selected or authorized B URI and unresolved B hydration conservatively",
+    "Already-started deletion call and completion are distinct cancellable repository proxies; no actual disk claim"
+  ],
+  "report_and_discovery": [
+    {
+      "path": "docs/audits/math/reference/favorites-init-cleanup-red-v1/regression-report.md",
+      "sha256": "d415a14a441748e6db5d1a710f5e9097617badf08435959e0f911582846c9731",
+      "bytes": 2857
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-init-cleanup-red-v1/index.md",
+      "sha256": "c8976dfd76e9e1b2d4987c06b7d1a8670a3f647c1d8cdb915cfa3e0dde13ad54",
+      "bytes": 229
+    },
+    {
+      "path": "docs/audits/math/reference/index.md",
+      "sha256": "4f8fe7ad2309da420d38e9c6ca4821d71269574f5dbc3aa549521cce4016c9f2",
+      "bytes": 960
+    }
+  ]
+}

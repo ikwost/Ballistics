@@ -1,0 +1,11 @@
+{
+  "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ParTimeDialog.kt",
+  "before_sha256": "472EE9B8E5BC3B2DB9F031F8243ADB5F1550029F5471AE26B6F1A731C83F7B76",
+  "after_sha256": "0FAC595F112CC01B14741959B329E15E57F79205BD9469575FEC9FBD8427C6DC",
+  "old_span": "    val millis = BigDecimal(raw.trim().replace(',', '.')).movePointRight(3)\n    if (millis < BigDecimal.ONE || millis > BigDecimal.valueOf(Long.MAX_VALUE)) null\n    else millis.setScale(0, RoundingMode.DOWN).longValueExact()",
+  "new_span": "    val seconds = BigDecimal(raw.trim().replace(',', '.'))\n    if (seconds < BigDecimal.valueOf(1L, 3) || seconds > BigDecimal.valueOf(Long.MAX_VALUE, 3)) null\n    else seconds.movePointRight(3).setScale(0, RoundingMode.DOWN).longValueExact()",
+  "one_exact_replacement": true,
+  "outside_span_byte_identical": true,
+  "source_cost": "seconds bounds dominate movePointRight; no out-of-range positive-exponent coefficient expansion by this conversion; arbitrary precision parse/compare cost not certified linear",
+  "preparation_attempt": "First literal expected CRLF but actual source LF; assertion stopped before write. Misnamed green launch preceded successful patch, retained as additional compatibility only, not repaired GREEN."
+}

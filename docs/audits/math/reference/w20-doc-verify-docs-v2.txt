@@ -1,0 +1,4 @@
+Docs: 301; references: 1505; explicit resources: 223; referenced test files: 18; modules: 22; roles: 7
+FAIL: docs/audits/math/reference/w20-apply-baseline-diff-v1.txt : Possible mojibake
+FAIL: docs/audits/math/reference/w20-apply-baseline-diff-v1.txt : Unclosed fenced code block
+Documentation checks failed: 2

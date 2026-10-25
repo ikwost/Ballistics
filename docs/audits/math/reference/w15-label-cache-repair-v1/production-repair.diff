@@ -1,0 +1,12 @@
+--- approved-baseline-chart
++++ candidate-chart
+@@ -168,8 +168,8 @@
+                 fontSize = 10.sp,
+                 fontWeight = FontWeight.Medium
+             )
+-            val labelLayoutCache = remember(textStyle) { mutableMapOf<String, androidx.compose.ui.text.TextLayoutResult>() }
+             val losText = stringResource(R.string.line_of_sight_label)
++            val labelLayoutCache = remember(result, textStyle, textMeasurer, losText, androidx.compose.ui.text.intl.LocaleList.current, java.util.Locale.getDefault(java.util.Locale.Category.FORMAT)) { mutableMapOf<String, androidx.compose.ui.text.TextLayoutResult>() }
+ 
+             Canvas(
+                 modifier = Modifier

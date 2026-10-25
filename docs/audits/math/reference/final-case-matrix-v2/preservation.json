@@ -1,0 +1,41 @@
+{
+  "archive_errors": [],
+  "changed": [
+    "docs/architecture/data-layer.md",
+    "docs/architecture/design-system.md",
+    "docs/architecture/implementation-status.md",
+    "docs/architecture/mvi-architecture.md",
+    "docs/architecture/ui-navigation.md",
+    "docs/audit-remediation.md",
+    "docs/audits/math/evidence.md",
+    "docs/audits/math/final-case-matrix.json",
+    "docs/audits/math/final-case-matrix.md",
+    "docs/audits/math/inventory.md",
+    "docs/audits/math/reference/index.md",
+    "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+    "docs/audits/math/reference/nondevice-review-checkpoint-v2/remaining-task-handoffs.md",
+    "docs/audits/math/report.md",
+    "docs/audits/math/source-scan-routing.json",
+    "docs/features/favorites-profiles.md",
+    "docs/features/hit-factor.md",
+    "docs/features/settings-prefs.md",
+    "docs/features/sniper-mode.md"
+  ],
+  "checks": {
+    "all_current_production_sources_exact": true,
+    "application_diff_unchanged": true,
+    "application_status_unchanged": true,
+    "head_unchanged": true,
+    "inherited_archive_payloads_exact": true,
+    "no_inherited_missing": true,
+    "no_matrix_publication_output_cycle": true,
+    "only_authorized_inherited_changes": true,
+    "publication_pair_unchanged": true,
+    "staged_diff_unchanged": true
+  },
+  "inherited_records": 13903,
+  "missing": [],
+  "new_source_count": 452,
+  "qualification": "Only authorized inherited documentation changes; HEAD/staged/application diff and source-pair preservation checked. Baseline raw Git-index identity was not captured and is NOT_ESTABLISHED; no raw-index immutability inferred. Old frozen packet pins stay historical; current archive is not a generic alias registration.",
+  "status": "PASS"
+}

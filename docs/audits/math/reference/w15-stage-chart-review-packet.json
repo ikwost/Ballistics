@@ -1,0 +1,175 @@
+{
+  "review": "PENDING: W15 bounded source/presentation/test high review; no documentation phase yet. B15 final doc high PASS SHA91DB8DBC historical retained, pending field to refresh in later docs only.",
+  "source_test_hashes": {
+    "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt": "7FA7F70AB0383D8B955B411A01D9070186443AA51447BA2C3149CF7EA335D330",
+    "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/chart/BallisticTrajectoryChart.kt": "5D988E7B785301961496DEC7F8BFE59F262434B14921F61C95D273773389672E",
+    "app/src/test/java/com/eli/ballisticspec/ui/sniper/ReticleStageOverlayWithdrawalTest.kt": "6B98C22BDDC37FA7B8558E6A6F1B593E51543FDD0C193A4E239CE522A27C0262",
+    "app/src/test/java/com/eli/ballisticspec/ui/ballistics/BallisticTrajectoryChartEpochTest.kt": "03952B32CD2D532279AD3C0F6854246B15E821AF3B01AEB242DB5806A4425763"
+  },
+  "protected_current_hashes": {
+    "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometry.kt": "72A11F57E9F6CDB9284B5CF0DEB23C78018EE69151F0FA4DED0957EFA5E78C0A",
+    "app/src/test/java/com/eli/ballisticspec/ui/sniper/ReticleCanvasViewTest.kt": "B1720F094027EEE6174BBEF6D4E81D2BA5DC50C1368259B108BC072D9D2D7BA2",
+    "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometryTest.kt": "0280B67E8A9616F36A54D3B080C3352BA108AC889EF4C3D30EBF3E21FDFD69D3",
+    "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleScopeOrCardContent.kt": "A2DD1CCE98A32D40466E46E0BD904898C5407CDC2B333666E9747EDFF6F00DDC",
+    "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/StickyTacticalHudHeader.kt": "B229917E396B04CA2C2C795532E1FC051D1FEF64C9F23BB21912998B943A1353",
+    "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MultiTargetRangeCardView.kt": "C3ADC42673F04D932344E91C7ABFC139CC578D3FE6295690AE6B17FD8D97CF6C",
+    "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt": "1AA1AB87163D49DCFBA3663D8377629C83BCD952EBAB81E4C96D7B14563162C9"
+  },
+  "archived_before": {
+    "w15-before-BallisticTrajectoryChart.kt": "28671BECEEA288290113522EB545F30F3BD3946266F035A5D6F8251E3B51EBC8",
+    "w15-before-ReticleCanvasGeometry.kt": "72A11F57E9F6CDB9284B5CF0DEB23C78018EE69151F0FA4DED0957EFA5E78C0A",
+    "w15-before-ReticleCanvasView.kt": "183ACB25AE49FADA767D342CAD038C51B48B9374B2C31585A41DF068F1858049",
+    "w15-before-ReticleCanvasViewTest.kt": "B1720F094027EEE6174BBEF6D4E81D2BA5DC50C1368259B108BC072D9D2D7BA2"
+  },
+  "scoped_diffs": {
+    "w15-scoped-ReticleCanvasView.diff": "FA7F73E3B044F0868464529F09FEC5A41DD7225E1B7B6F9420168565A8FB86ED",
+    "w15-scoped-BallisticTrajectoryChart.diff": "F4AA2B778694C819C563B97BD7F6886B1B690918463C59C5D6DB9637238B5073"
+  },
+  "diagnostic_source_artifacts": {
+    "w15-chart-tagged-prerepair.kt": "48B767B487304F3B3143530D1E25F5B4FD4199454A00B9177E775987A32E73E0",
+    "w15-chart-fixed-before-clock-diagnostic.kt": "5D988E7B785301961496DEC7F8BFE59F262434B14921F61C95D273773389672E",
+    "w15-chart-epoch-latch-diagnostic.kt": "9D67C06A2081B33C109DAB40C69807B323D21917DDFAB8F9D4ADF4289EE689AE"
+  },
+  "xml": {
+    "w15-chart-corrected-prerepair.xml": {
+      "sha256": "7E39D42E61B70EFAEB64E9FE4A58B060FCC57D6E978CF651AAC40AE6F5DC3935",
+      "tests": "5",
+      "failures": "4",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T18:00:40.796Z",
+      "failures_detail": [
+        "java.lang.AssertionError: Failed: assertDoesNotExist.\nReason: Did not expect any node but found '1' node that satisfies: (Text + InputText + EditableText contains '4.2 MOA' (ignoreCase: false))\nNode found:\nNode #32 at (l=219.0, t=146.0, r=227.0, b=182.0)px\nText = '[4.2 MOA]'\nActions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]\n",
+        "java.lang.AssertionError: Failed: assertDoesNotExist.\nReason: Did not expect any node but found '1' node that satisfies: (Text + InputText + EditableText contains '4.2 MOA' (ignoreCase: false))\nNode found:\nNode #67 at (l=220.0, t=146.0, r=228.0, b=182.0)px\nText = '[4.2 MOA]'\nActions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]\n",
+        "java.lang.AssertionError: Failed: assertDoesNotExist.\nReason: Did not expect any node but found '1' node that satisfies: (Text + InputText + EditableText contains '8.4 MOA' (ignoreCase: false))\nNode found:\nNode #137 at (l=220.0, t=146.0, r=228.0, b=182.0)px\nText = '[8.4 MOA]'\nActions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]\n",
+        "java.lang.AssertionError: Failed: assertDoesNotExist.\nReason: Did not expect any node but found '1' node that satisfies: (Text + InputText + EditableText contains '4.2 MOA' (ignoreCase: false))\nNode found:\nNode #172 at (l=220.0, t=146.0, r=228.0, b=182.0)px\nText = '[4.2 MOA]'\nActions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]\n"
+      ]
+    },
+    "w15-chart-epoch-latch-diagnostic.xml": {
+      "sha256": "37444F1B9E34E778CDDA1E8B4C322EC2D34A7B7A829A6075A294BFA3864010EE",
+      "tests": "1",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T17:57:46.577Z",
+      "failures_detail": [
+        "java.lang.AssertionError: Replacement epoch must actually compose before checking tooltip expected:<BallisticTrajectoryResult(params=BallisticTrajectoryParams(ammoPreset=NATO_556_M855, zeroDistance=100.0, muzzleVelocityMps=930.0, ballisticCoefficientG1=0.304, sightHeightInches=2.6, riserHeightInches=0.0, bulletWeightGrains=62.0, unitSystem=METRIC, customDistances=[]), points=[], denseCurvePoints=[DenseTrajectoryPoint(distance=0.0, deviationCm=-27.5, deviationInches=-10.8, remainingVelocityMps=444.0, remainingVelocityFps=1457.0, flightTimeMs=765.0, elevationMOA=8.4, elevationMIL=2.4), DenseTrajectoryPoint(distance=100.0, deviationCm=-27.5, deviationInches=-10.8, remainingVelocityMps=444.0, remainingVelocityFps=1457.0, flightTimeMs=765.0, elevationMOA=8.4, elevationMIL=2.4), DenseTrajectoryPoint(distance=200.0, deviationCm=-27.5, deviationInches=-10.8, remainingVelocityMps=444.0, remainingVelocityFps=1457.0, flightTimeMs=765.0, elevationMOA=8.4, elevationMIL=2.4)], nearZeroDistance=null, farZeroDistance=100.0, apexDistance=50.0, apexHeightDeviation=0.0)> but was:<BallisticTrajectoryResult(params=BallisticTrajectoryParams(ammoPreset=NATO_556_M855, zeroDistance=100.0, muzzleVelocityMps=930.0, ballisticCoefficientG1=0.304, sightHeightInches=2.6, riserHeightInches=0.0, bulletWeightGrains=62.0, unitSystem=METRIC, customDistances=[]), points=[], denseCurvePoints=[DenseTrajectoryPoint(distance=0.0, deviationCm=-12.5, deviationInches=-4.9, remainingVelocityMps=555.0, remainingVelocityFps=1821.0, flightTimeMs=432.0, elevationMOA=4.2, elevationMIL=1.2), DenseTrajectoryPoint(distance=100.0, deviationCm=-12.5, deviationInches=-4.9, remainingVelocityMps=555.0, remainingVelocityFps=1821.0, flightTimeMs=432.0, elevationMOA=4.2, elevationMIL=1.2), DenseTrajectoryPoint(distance=200.0, deviationCm=-12.5, deviationInches=-4.9, remainingVelocityMps=555.0, remainingVelocityFps=1821.0, flightTimeMs=432.0, elevationMOA=4.2, elevationMIL=1.2)], nearZeroDistance=null, farZeroDistance=100.0, apexDistance=50.0, apexHeightDeviation=0.0)>"
+      ]
+    },
+    "w15-chart-first-postrepair.xml": {
+      "sha256": "16593F21A34C7E8D2107ED6C7A2C664AB98D52353C3626A2E5D1F100697049B5",
+      "tests": "5",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T17:53:55.684Z",
+      "failures_detail": [
+        "java.lang.AssertionError: Failed: assertDoesNotExist.\nReason: Did not expect any node but found '1' node that satisfies: (Text + InputText + EditableText contains '4.2 MOA' (ignoreCase: false))\nNode found:\nNode #187 at (l=220.0, t=146.0, r=228.0, b=182.0)px\nText = '[4.2 MOA]'\nActions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]\n"
+      ]
+    },
+    "w15-chart-keyed-exit-first-postrepair.xml": {
+      "sha256": "726683E5FAFC5FEEE9A134864DDA9E2372E10C7978EB18815BA4F51D883402C6",
+      "tests": "5",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T17:56:24.800Z",
+      "failures_detail": [
+        "java.lang.AssertionError: Failed: assertDoesNotExist.\nReason: Did not expect any node but found '1' node that satisfies: (Text + InputText + EditableText contains '4.2 MOA' (ignoreCase: false))\nNode found:\nNode #187 at (l=220.0, t=146.0, r=228.0, b=182.0)px\nText = '[4.2 MOA]'\nActions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]\n"
+      ]
+    },
+    "w15-chart-postrepair.xml": {
+      "sha256": "51FBB41E0FD12985A6DFA3A70C075E90A86C7F1E1FFAFED702D38781B7D9B6C6",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T18:01:11.134Z",
+      "failures_detail": []
+    },
+    "w15-chart-prerepair.xml": {
+      "sha256": "E0B50B10F28EBA361501FCE680100FEF3AABA9A0E97BD0FEBAE2F96548AEF5A4",
+      "tests": "5",
+      "failures": "4",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T17:52:20.270Z",
+      "failures_detail": [
+        "java.lang.AssertionError: Failed: assertDoesNotExist.\nReason: Did not expect any node but found '1' node that satisfies: (Text + InputText + EditableText contains '4.2 MOA' (ignoreCase: false))\nNode found:\nNode #32 at (l=219.0, t=146.0, r=227.0, b=182.0)px\nText = '[4.2 MOA]'\nActions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]\n",
+        "java.lang.AssertionError: Failed: assertDoesNotExist.\nReason: Did not expect any node but found '1' node that satisfies: (Text + InputText + EditableText contains '4.2 MOA' (ignoreCase: false))\nNode found:\nNode #67 at (l=220.0, t=146.0, r=228.0, b=182.0)px\nText = '[4.2 MOA]'\nActions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]\n",
+        "java.lang.AssertionError: Failed: assertDoesNotExist.\nReason: Did not expect any node but found '1' node that satisfies: (Text + InputText + EditableText contains '8.4 MOA' (ignoreCase: false))\nNode found:\nNode #137 at (l=220.0, t=146.0, r=228.0, b=182.0)px\nText = '[8.4 MOA]'\nActions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]\n",
+        "java.lang.AssertionError: Failed: assertDoesNotExist.\nReason: Did not expect any node but found '1' node that satisfies: (Text + InputText + EditableText contains '4.2 MOA' (ignoreCase: false))\nNode found:\nNode #172 at (l=220.0, t=146.0, r=228.0, b=182.0)px\nText = '[4.2 MOA]'\nActions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]\n"
+      ]
+    },
+    "w15-ReticleCanvasGeometryTest-postrepair.xml": {
+      "sha256": "A60E6405BDF7C3EF965B3E1B8B00501B9A214473A68348F2987255B80E532498",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T17:56:05.330Z",
+      "failures_detail": []
+    },
+    "w15-ReticleCanvasViewTest-postrepair.xml": {
+      "sha256": "F4B33E1EB5C19CA4FF0D8416175923B0D412FC0DBB22F5CFFC8C1ACB8E99ECAD",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T17:55:23.233Z",
+      "failures_detail": []
+    },
+    "w15-stage-initial-prerepair.xml": {
+      "sha256": "4BD8F749D8EA8680959A5E0D7C2AB9CBFFC609E3C6E7018D19F137163B7EB570",
+      "tests": "6",
+      "failures": "5",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T17:51:23.846Z",
+      "failures_detail": [
+        "java.lang.AssertionError: stage pixel (160,161) MIL active=false solution=true expected:<Color(1.0, 1.0, 1.0, 1.0, sRGB IEC61966-2.1)> but was:<Color(0.9098039, 0.9098039, 0.9137255, 1.0, sRGB IEC61966-2.1)>",
+        "java.lang.AssertionError: Failed to inject touch input.\nReason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Delete Target' (ignoreCase: false))\n",
+        "java.lang.AssertionError: stage pixel (146,152) MIL active=true solution=true expected:<Color(1.0, 1.0, 1.0, 1.0, sRGB IEC61966-2.1)> but was:<Color(0.9764706, 0.99607843, 1.0, 1.0, sRGB IEC61966-2.1)>",
+        "java.lang.AssertionError: stage pixel (146,154) MOA active=true solution=true expected:<Color(1.0, 1.0, 1.0, 1.0, sRGB IEC61966-2.1)> but was:<Color(0.93333334, 0.99215686, 1.0, 1.0, sRGB IEC61966-2.1)>",
+        "java.lang.AssertionError: stage pixel (160,163) MOA active=false solution=true expected:<Color(1.0, 1.0, 1.0, 1.0, sRGB IEC61966-2.1)> but was:<Color(0.9098039, 0.9098039, 0.9137255, 1.0, sRGB IEC61966-2.1)>"
+      ]
+    },
+    "w15-stage-postrepair.xml": {
+      "sha256": "154D18DAF752C289EC378BE0AE74443D36A064010C775BB67BE2D6A3B93715E0",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T17:54:47.273Z",
+      "failures_detail": []
+    },
+    "w15-stage-prerepair.xml": {
+      "sha256": "111640B4B8231E1C8F66635EDF63A785ABCFBAB496ABDB90EDEC038AC02C02B4",
+      "tests": "6",
+      "failures": "4",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T17:52:56.401Z",
+      "failures_detail": [
+        "java.lang.AssertionError: stage pixel (160,161) MIL active=false solution=true expected:<Color(1.0, 1.0, 1.0, 1.0, sRGB IEC61966-2.1)> but was:<Color(0.9098039, 0.9098039, 0.9137255, 1.0, sRGB IEC61966-2.1)>",
+        "java.lang.AssertionError: stage pixel (146,152) MIL active=true solution=true expected:<Color(1.0, 1.0, 1.0, 1.0, sRGB IEC61966-2.1)> but was:<Color(0.9764706, 0.99607843, 1.0, 1.0, sRGB IEC61966-2.1)>",
+        "java.lang.AssertionError: stage pixel (146,154) MOA active=true solution=true expected:<Color(1.0, 1.0, 1.0, 1.0, sRGB IEC61966-2.1)> but was:<Color(0.93333334, 0.99215686, 1.0, 1.0, sRGB IEC61966-2.1)>",
+        "java.lang.AssertionError: stage pixel (160,163) MOA active=false solution=true expected:<Color(1.0, 1.0, 1.0, 1.0, sRGB IEC61966-2.1)> but was:<Color(0.9098039, 0.9098039, 0.9137255, 1.0, sRGB IEC61966-2.1)>"
+      ]
+    }
+  },
+  "withdrawal": "Reticle stage distance-squared surrogate,name,cyanring and exclusive infiniteanimation/imports removed. Public stage props/state/models remain. Main computed solution dot/silhouette/lead/dial mapping and W14geometry unchanged. No stage/card solution join. Actualstage300m withmain500m nonnull solution; MIL/MOA active/inactive compare every nativepixel on frozenclock, nonuniform base assertion. Null and independent headerstage/card select/delete callbacks remain. No emulator/device.",
+  "chart": "inspectPoint,retainedInspectPoint,lastHapticDist remember(result); both pointerInput(result); high-approved key(result) inspector AnimatedVisibility disposes exiting epoch. Biasanimation and closest-point math unchanged. Same-result correction-unit changes retain inspector. Only optional Canvas testTag added for measured bounds; baseline archived tag-only stage.",
+  "fixture": "A/B distances0/100/200 same; A=-12.5cm,-4.9in,4.2MOA,1.2MIL,555mps,1821FPS,432ms; B=-27.5cm,-10.8in,8.4MOA,2.4MIL,444mps,1457FPS,765ms. Actualplotbounds and30dp/8dp horizontalinsets map center100. Locale.US restored in @After. Nonuniform stagepixel comparisons prove active/inactive deletion; null/callbacksmoke already pass correctedbaseline.",
+  "chronology": "Nativeinitial6/5 has4realpixel failures+1wrong-case DeleteTarget fixture selector; corrected baseline6/4->final6/6. Chartinitial5/4 includes retained-exit scheduling qualification; firstresultkeys5/1, keyedexit5/1. Test-only SideEffect diagnostic1/1 proves requestedB had not composed afteronefrozenframe. High-approved correction: afterclose firstframe assertA exists; exactB write, exactlytwoframes32ms, assertSame(B,composedResult), then unchangedold4.2 absence. Genuine corrected oldbehaviorRED5/4->sameprotocolGREEN5/5; no150msfadewait/no extraframes/no relaxedassertion. Ownbehaviorhunks exclusively reversed/reapplied, correctedoldsource byte-identical taggedbaseline (no wholefile restore). No compile-only failure in this phase.",
+  "gates": {
+    "stage_native": "PASS6/6",
+    "chart": "PASS5/5 correctedcommittedepochprotocol",
+    "existing_reticle_native": "PASS5/5",
+    "existing_geometry": "PASS9/9 unchangedsource/tests",
+    "perf": "NOT_RUN: sourcecostonly, no speed/allocation claim",
+    "emulator_device": "NOT_RUN: user policy",
+    "strings": "NOT_RUN: no resources changed"
+  },
+  "remaining": "Supported per-stage physical solution ownership/context remains unavailable. No field accuracy,optical calibration/devicegestures claim. O01/O05/U23/T17 future queue not edited."
+}

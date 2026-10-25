@@ -1,0 +1,21 @@
+{
+  "application_tests": "NOT_RUN documentation registration only",
+  "benchmarks_performance_allocation_hardware": "NOT_RUN",
+  "crucial_device": "TODO_AFTER_SOFTWARE",
+  "gates": {
+    "docs": {
+      "command": "& ./scripts/agent/verify_docs.ps1",
+      "native_exit_code": 0,
+      "outcome": "PASS",
+      "provenance": "Native exec_command and write_stdin completion observed by sole recorder; output transcribed exactly from returned chunks."
+    },
+    "okf": {
+      "command": "& ./scripts/agent/verify_okf.ps1 -Python ./.venv-docs/Scripts/python.exe",
+      "native_exit_code": 0,
+      "outcome": "PASS",
+      "provenance": "Native exec_command and write_stdin completion observed by sole recorder; output transcribed exactly from returned chunks."
+    }
+  },
+  "helper_tests": "NOT_RUN unchanged tools",
+  "runtime_device_ui_di": "NOT_RUN"
+}

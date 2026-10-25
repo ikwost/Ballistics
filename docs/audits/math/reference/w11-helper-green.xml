@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" tests="26" skipped="0" failures="0" errors="0" timestamp="2026-10-11T17:07:54.088Z" hostname="ELIYAHUOST" time="0.017">
+  <properties/>
+  <testcase name="earlierThreeE37ControlDidNotOverflowFloatNumerator" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.007"/>
+  <testcase name="greaterThanTenIsPreservedForExistingConfirmThreshold" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="doubleNumeratorOverflowIsUnavailable" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="infiniteAngleIsUnavailable" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="negativeAngleIsUnavailable" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="positiveInfinityIsUnavailable" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.001"/>
+  <testcase name="nanAngleIsUnavailable" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="milFiftyCentimeterReferenceIsFiveHundredMeters" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.001"/>
+  <testcase name="finalFloatOverflowIsUnavailable" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="nanIsUnavailable" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="largeFiniteRangeAboveIntIsSupported" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="negativeHeightIsUnavailable" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.001"/>
+  <testcase name="oneMoaRetainsRoundedConstant" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="equalLegacyAngleThresholdIsUnavailable" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="promotedNumeratorPreservesFiniteFinalFloat" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="analyticMoaRelationUsesDeclaredConstant" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="negativeInfinityIsUnavailable" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="blankDoesNotSubstituteDefault" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="malformedDoesNotSubstituteDefault" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="zeroHeightIsUnavailable" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="validTextRecoversAfterInvalidHelperCall" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="promotedTextBelowFloatMinimumCanProduceRepresentableResult" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.001"/>
+  <testcase name="nominalPresetStillIgnoresCustomText" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="finalFloatZeroUnderflowIsUnavailable" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="exactlyTenRangeIsPreservedForExistingConfirmThreshold" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <testcase name="zeroAngleIsUnavailable" classname="com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

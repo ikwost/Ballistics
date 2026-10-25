@@ -1,0 +1,8 @@
+{
+  "checked_utc": "2026-10-16T14:12:47.248027+00:00",
+  "status": "PASS",
+  "errors": [],
+  "scope": "This new leaf only: UTF8/noBOM/JSON/frontmatter/local links/deterministic index and native-output extraction; no native rerun or broad gate",
+  "preservation": "PASS",
+  "native_diagnostic_status": "PASS"
+}

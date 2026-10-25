@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.shottimer.ui.ShotTimerViewModelTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-10-19T04:59:05.929Z" hostname="ELIYAHUOST" time="2.035">
+  <properties/>
+  <testcase name="testSetCustomRifleSetsDisplayRifle" classname="com.eli.ballisticspec.shottimer.ui.ShotTimerViewModelTest" time="1.669"/>
+  <testcase name="testActionChangesSettingsState" classname="com.eli.ballisticspec.shottimer.ui.ShotTimerViewModelTest" time="0.034"/>
+  <testcase name="restoredDraftWithNegativeParIsNotMarkedLate" classname="com.eli.ballisticspec.shottimer.ui.ShotTimerViewModelTest" time="0.023"/>
+  <testcase name="testSelectDrillPresetUpdatesPresetAndParTime" classname="com.eli.ballisticspec.shottimer.ui.ShotTimerViewModelTest" time="0.02"/>
+  <testcase name="testInitialUiState" classname="com.eli.ballisticspec.shottimer.ui.ShotTimerViewModelTest" time="0.019"/>
+  <testcase name="testResetTimerResetsServiceState" classname="com.eli.ballisticspec.shottimer.ui.ShotTimerViewModelTest" time="0.012"/>
+  <testcase name="testSaveSessionInvokesUseCase" classname="com.eli.ballisticspec.shottimer.ui.ShotTimerViewModelTest" time="0.028"/>
+  <testcase name="testGenerateFormattedShareTextProducesCleanReport" classname="com.eli.ballisticspec.shottimer.ui.ShotTimerViewModelTest" time="0.02"/>
+  <testcase name="testStartTimerPassesCorrectDelayForFixedAndInstantModes" classname="com.eli.ballisticspec.shottimer.ui.ShotTimerViewModelTest" time="0.118"/>
+  <testcase name="testFreePracticeClearsParTimeInUiState" classname="com.eli.ballisticspec.shottimer.ui.ShotTimerViewModelTest" time="0.017"/>
+  <testcase name="invalidSensitivityActionDoesNotReachLiveMonitor" classname="com.eli.ballisticspec.shottimer.ui.ShotTimerViewModelTest" time="0.017"/>
+  <testcase name="testSelectGunTypePresetSetsDisplayRifle" classname="com.eli.ballisticspec.shottimer.ui.ShotTimerViewModelTest" time="0.022"/>
+  <testcase name="testSelectProfileInvokesUseCase" classname="com.eli.ballisticspec.shottimer.ui.ShotTimerViewModelTest" time="0.012"/>
+  <testcase name="testBindControllerConnectsFlows" classname="com.eli.ballisticspec.shottimer.ui.ShotTimerViewModelTest" time="0.018"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (C:\Users\ikwos\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.18.2\62f38a6faf7f069d661b79a07d566f504b0b20c4\byte-buddy-agent-1.18.2.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

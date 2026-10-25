@@ -1,0 +1,90 @@
+{
+  "outcome": "PASS",
+  "cases": 12,
+  "results": [
+    {
+      "key": "edge",
+      "attempt": "edge-green-attempt1",
+      "capture_exit": 0,
+      "runner_exit": 0,
+      "outcome": "PASS",
+      "fresh_xml": true,
+      "suite": {
+        "name": "com.eli.ballisticspec.domain.usecase.DeleteFavoriteProfileRetryEdgeTest",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-19T04:27:29.512Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.176"
+      },
+      "source_pins_unchanged": true,
+      "preservation_pass": true,
+      "accepted": true
+    },
+    {
+      "key": "selection",
+      "attempt": "selection-green-attempt2",
+      "capture_exit": 0,
+      "runner_exit": 0,
+      "outcome": "PASS",
+      "fresh_xml": true,
+      "suite": {
+        "name": "com.eli.ballisticspec.ui.favorites.ProfileSelectionFailurePolicyTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-19T04:27:42.540Z",
+        "hostname": "ELIYAHUOST",
+        "time": "5.128"
+      },
+      "source_pins_unchanged": true,
+      "preservation_pass": true,
+      "accepted": true
+    },
+    {
+      "key": "delete",
+      "attempt": "delete-green-attempt2",
+      "capture_exit": 0,
+      "runner_exit": 0,
+      "outcome": "PASS",
+      "fresh_xml": true,
+      "suite": {
+        "name": "com.eli.ballisticspec.ui.favorites.ProfileDeleteRetryFailurePolicyTest",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-19T04:27:56.655Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.228"
+      },
+      "source_pins_unchanged": true,
+      "preservation_pass": true,
+      "accepted": true
+    },
+    {
+      "key": "delete-pending",
+      "attempt": "delete-pending-green-attempt2",
+      "capture_exit": 0,
+      "runner_exit": 0,
+      "outcome": "PASS",
+      "fresh_xml": true,
+      "suite": {
+        "name": "com.eli.ballisticspec.ui.favorites.ProfileDeletePendingFailurePolicyTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-19T04:28:05.723Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.217"
+      },
+      "source_pins_unchanged": true,
+      "preservation_pass": true,
+      "accepted": true
+    }
+  ]
+}

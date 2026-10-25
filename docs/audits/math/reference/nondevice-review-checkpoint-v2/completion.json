@@ -1,0 +1,36 @@
+{
+  "agent": "doc-maintainer",
+  "status": "COMPLETED",
+  "verification_attempts": 2,
+  "gate": {
+    "command": "& ./scripts/agent/verify_docs.ps1",
+    "status": "FAIL",
+    "exit_code": 1,
+    "failures": 38,
+    "baseline_path": "docs/audits/math/reference/u06-saved-image-discard-reg-v1/historical-reference-index.md.txt",
+    "diagnosis": "Historical snapshot links resolve relative to the wrong live leaf. Existing packet preserved. No new resolver/exemption or old packet repair attempted."
+  },
+  "okf": "NOT_RUN: verify_docs exits before embedded OKF on the 38 baseline link failures",
+  "indexes": {
+    "status": "RENDERED",
+    "command": ".venv-docs/Scripts/python.exe -B scripts/okf/okf.py indexes --bundle docs",
+    "actual_exit_codes": [
+      0,
+      0
+    ],
+    "changed": [
+      "docs/audits/math/reference/index.md",
+      "docs/audits/math/reference/nondevice-review-checkpoint-v2/index.md"
+    ]
+  },
+  "preservation": "PASS: prior progress exact prefix; 14 exact historical container/field aliases; 10489 other preexisting reference files byte-exact; unchanged tracked HEAD/staged/unstaged binary diffs",
+  "application_tests": "NOT_RUN: documentation-only checkpoint",
+  "helper_regressions": "NOT_RUN: helpers unchanged",
+  "strings": "NOT_RUN: no resource changes",
+  "science_execution": "NOT_RUN",
+  "physical": "DEFERRED",
+  "source_pair": "STALE_PENDING_FINAL_CHANGES",
+  "routing_matrix": "NOT_PUBLISHED",
+  "remaining": "Nonphysical queue preserved prospectively in remaining-task-handoffs.md; baseline docs repair outside writer scope; physical work excluded; no approval request needed for this checkpoint",
+  "permission": "CLI review path retracted after earlier auto-review private external payload rejection; safer fresh in-session reviews completed; no CLI execution or request"
+}

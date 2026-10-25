@@ -1,0 +1,8 @@
+{
+  "scope": "Post-freeze root authorization for one diagnostic retry, no numerical/test oracle change",
+  "prior_attempt": "cancellation-red-attempt1: runner5, gradlew.bat Access is denied, no fresh XML",
+  "root_authorization": "One exact packet_tools run command retry with sandbox_permissions=require_escalated, unique cancellation-red-attempt2 label. If accepted and named native tests execute, same scope covers the named duration class; no automatic escalation beyond this scope.",
+  "tool_review": "Scoped cancellation retry accepted by automatic tool approval review",
+  "forbidden": ["dependency installation", "init/DI bypass", "unfiltered tests", "shell workaround", "production bug repair before actual RED and HIGH review"],
+  "capture_qualification": "Complete runner stdout/stderr only; full suppressed Gradle streams UNAVAILABLE"
+}

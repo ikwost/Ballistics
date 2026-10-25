@@ -1,0 +1,18 @@
+{
+  "observed_utc": "2026-10-16T14:07:41.854839+00:00",
+  "source": "core\\domain\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.domain.util.WezGaussianAcceptanceTest.xml",
+  "exists": true,
+  "runner_outcome": "PENDING_CAPTURE_SESSION4399",
+  "native_suite": {
+    "name": "com.eli.ballisticspec.domain.util.WezGaussianAcceptanceTest",
+    "tests": "3",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-10-16T13:56:47.689Z",
+    "hostname": "ELIYAHUOST",
+    "time": "0.227"
+  },
+  "system_out_gaussian_rows": 64,
+  "source_modified_utc": "2026-10-16T13:56:48.723539+00:00"
+}

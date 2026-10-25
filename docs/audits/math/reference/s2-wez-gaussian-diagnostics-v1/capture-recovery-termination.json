@@ -1,0 +1,8 @@
+{
+    "checked_utc":  "2026-10-16T14:11:33.2373401Z",
+    "pid":  23132,
+    "parent_pid":  42148,
+    "created_utc":  "2026-10-16T13:56:23.7513390Z",
+    "exact_owned_command_match":  true,
+    "action":  "Terminate only inner capture Python after validated identity; original runner exit remains UNKNOWN"
+}

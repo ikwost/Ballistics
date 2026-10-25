@@ -1,0 +1,21 @@
+--- before/feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperHudScreen.kt
++++ after/feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperHudScreen.kt
+@@ -81,8 +81,16 @@
+ 
+     val isMetric = uiState.isMetric
+     val targetDistM = uiState.targetInput.distanceMeters
+-    val targetDistYards = UnitConverterUtil.convertMetersToYards(targetDistM).roundToInt()
+-    val targetDistDisplay = if (isMetric) targetDistM.roundToInt() else targetDistYards
++    val targetDistYardsValue = UnitConverterUtil.convertMetersToYards(targetDistM)
++    // Existing Int props are transit values only; the card formats unsafe values from canonical metres.
++    val targetDistYards = if (targetDistYardsValue.isFinite() &&
++        targetDistYardsValue.toDouble() in Int.MIN_VALUE.toDouble()..Int.MAX_VALUE.toDouble()
++    ) targetDistYardsValue.roundToInt() else 0
++    val targetDistDisplay = if (isMetric) {
++        if (targetDistM.isFinite() && targetDistM.toDouble() in Int.MIN_VALUE.toDouble()..Int.MAX_VALUE.toDouble()) {
++            targetDistM.roundToInt()
++        } else 0
++    } else targetDistYards
+     val unitSymbol = if (isMetric) "m" else "yd"
+ 
+     val view = LocalView.current

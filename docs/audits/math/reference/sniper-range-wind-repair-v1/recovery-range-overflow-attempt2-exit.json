@@ -1,0 +1,20 @@
+{
+    "class":  "com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest.floatOverflowYardsStillShowFiniteScientific",
+    "startUtc":  "2026-10-13T22:53:35.9771584Z",
+    "endUtc":  "2026-10-13T22:53:51.5179063Z",
+    "nativeExit":  0,
+    "xml":  [
+                {
+                    "archive":  "recovery-range-overflow-attempt2-TEST-com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest.xml",
+                    "failures":  0,
+                    "suiteTimestampUtc":  "2026-10-13T22:53:41.7220000Z",
+                    "errors":  0,
+                    "mtimeUtc":  "2026-10-13T22:53:51.3834545Z",
+                    "tests":  1,
+                    "sha256":  "C0ABE47AD200D66275219D2325E01132E1506B31D0F96957178F898EDBCB465A",
+                    "suite":  "com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest",
+                    "fresh":  true
+                }
+            ],
+    "module":  ":app"
+}

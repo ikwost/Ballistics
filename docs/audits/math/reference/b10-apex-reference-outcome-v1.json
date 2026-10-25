@@ -1,0 +1,149 @@
+{
+  "status": "PASS_AVAILABLE_CONVERGENCE",
+  "comparisons": [
+    {
+      "id": "normal100",
+      "status": "CONVERGED",
+      "maximum_kind": "interior",
+      "strict_maximum": {
+        "kind": "interior",
+        "t": 0.09417828933445624,
+        "x": 73.25863457494908,
+        "y": 0.006214452964708703
+      },
+      "absolute_differences": {
+        "angle_rad": 1.0147915494029824e-14,
+        "normal_zero_residual_m": 9.57193888360226e-13,
+        "strict_zero_residual_m": 6.774176488852368e-14,
+        "zero_residual_difference_m": 1.0249356532487496e-12,
+        "apex_x_m": 1.3348966376725002e-09,
+        "apex_y_m": 1.8873444473932466e-13,
+        "apex_t_s": 4.629491234808825e-13
+      }
+    },
+    {
+      "id": "normal200",
+      "status": "CONVERGED",
+      "maximum_kind": "interior",
+      "strict_maximum": {
+        "kind": "interior",
+        "t": 0.1477257103783787,
+        "x": 113.13592705890942,
+        "y": 0.07208196919615474
+      },
+      "absolute_differences": {
+        "angle_rad": 2.4259023609363162e-14,
+        "normal_zero_residual_m": 1.0089377250332987e-12,
+        "strict_zero_residual_m": 1.9258813294120714e-13,
+        "zero_residual_difference_m": 8.163495920920916e-13,
+        "apex_x_m": 6.95479229761986e-11,
+        "apex_y_m": 1.514829928161987e-12,
+        "apex_t_s": 8.960610031749638e-13
+      }
+    },
+    {
+      "id": "slow_high_bc",
+      "status": "CONVERGED",
+      "maximum_kind": "interior",
+      "strict_maximum": {
+        "kind": "interior",
+        "t": 0.10135982013207091,
+        "x": 5.065573596831158,
+        "y": 0.04784522716450207
+      },
+      "absolute_differences": {
+        "angle_rad": 4.163336342344337e-17,
+        "normal_zero_residual_m": 2.0223081022285871e-16,
+        "strict_zero_residual_m": 2.2605615296322767e-17,
+        "zero_residual_difference_m": 2.248364255191815e-16,
+        "apex_x_m": 1.509903313490213e-14,
+        "apex_y_m": 2.42861286636753e-16,
+        "apex_t_s": 3.3306690738754696e-16
+      }
+    },
+    {
+      "id": "fast_high_bc",
+      "status": "CONVERGED",
+      "maximum_kind": "interior",
+      "strict_maximum": {
+        "kind": "interior",
+        "t": 0.022721414098923105,
+        "x": 45.209507469443,
+        "y": 1.0559768754464035e-07
+      },
+      "absolute_differences": {
+        "angle_rad": 0.0,
+        "normal_zero_residual_m": 1.163484456348507e-17,
+        "strict_zero_residual_m": 1.0749059858893885e-17,
+        "zero_residual_difference_m": 8.857847045911846e-19,
+        "apex_x_m": 1.4210854715202004e-14,
+        "apex_y_m": 8.773143751186416e-19,
+        "apex_t_s": 0.0
+      }
+    },
+    {
+      "id": "fast_low_bc",
+      "status": "CONVERGED",
+      "maximum_kind": "interior",
+      "strict_maximum": {
+        "kind": "interior",
+        "t": 0.028800596772842853,
+        "x": 31.640263844531457,
+        "y": 0.003505798103989559
+      },
+      "absolute_differences": {
+        "angle_rad": 1.5229381341089199e-13,
+        "normal_zero_residual_m": 1.478995617416759e-12,
+        "strict_zero_residual_m": 5.046920319813283e-13,
+        "zero_residual_difference_m": 9.743035854354308e-13,
+        "apex_x_m": 2.568274481973276e-09,
+        "apex_y_m": 3.643806610609257e-12,
+        "apex_t_s": 4.855473662024323e-12
+      }
+    },
+    {
+      "id": "slow_low_bc",
+      "status": "CONVERGED",
+      "maximum_kind": "interior",
+      "strict_maximum": {
+        "kind": "interior",
+        "t": 0.022738536940550554,
+        "x": 1.1263511452206194,
+        "y": 1.1052013600715057e-05
+      },
+      "absolute_differences": {
+        "angle_rad": 8.673617379884035e-19,
+        "normal_zero_residual_m": 4.3029273720518457e-19,
+        "strict_zero_residual_m": 4.446922973085077e-19,
+        "zero_residual_difference_m": 8.749850345136923e-19,
+        "apex_x_m": 4.440892098500626e-16,
+        "apex_y_m": 7.369186641112413e-19,
+        "apex_t_s": 3.469446951953614e-18
+      }
+    },
+    {
+      "id": "high_sight",
+      "status": "CONVERGED",
+      "maximum_kind": "boundary",
+      "strict_maximum": {
+        "kind": "boundary",
+        "t": 0.12990289456656617,
+        "x": 100.0,
+        "y": -5.760561298806532e-14
+      },
+      "absolute_differences": {
+        "angle_rad": 5.296544453026186e-15,
+        "normal_zero_residual_m": 2.5740813560520825e-13,
+        "strict_zero_residual_m": 5.760561298806532e-14,
+        "zero_residual_difference_m": 1.9980252261714293e-13,
+        "apex_x_m": 1.4210854715202004e-14,
+        "apex_y_m": 1.9980252261714293e-13,
+        "apex_t_s": 2.464140003155535e-13
+      }
+    }
+  ],
+  "unavailable_cases": [],
+  "violations": [],
+  "qualification": "Origin-to-zero maximum classification, not whole-table apex accuracy or all-input application proof",
+  "exit_code": 0
+}

@@ -1,0 +1,52 @@
+{
+  "class": "ProfileInitializationSaveEligibilityTest.*",
+  "module": ":feature:favorites:impl",
+  "command": "& ./scripts/agent/run_test.ps1 -Class ProfileInitializationSaveEligibilityTest.* -Module :feature:favorites:impl -q",
+  "native_exit": 0,
+  "started_utc": "2026-10-13T16:24:46.4234007Z",
+  "ended_utc": "2026-10-13T16:25:32.9310073Z",
+  "init_script": false,
+  "di_bypass": false,
+  "tests": 8,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "timestamp": "2026-10-13T16:25:26.897Z",
+  "xml_source": "feature\\favorites\\impl\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.ui.favorites.ProfileInitializationSaveEligibilityTest.xml",
+  "xml_sha256": "19f93d7cb0adee00b72475871e16c124b5b0f037b106da32b13dbcd715c2a585",
+  "xml_snapshot": "readiness-2.xml.snapshot",
+  "testcases": [
+    {
+      "name": "readyHeldSaveSecondClickBenignlyRejectsAndKeepsFullBusyState",
+      "outcome": "PASS"
+    },
+    {
+      "name": "predispatchInitThenEditsThenSaveRejectsAndLaterExplicitSaveKeepsExistingMetadata",
+      "outcome": "PASS"
+    },
+    {
+      "name": "saveBeforeAnyAcceptedInitializationRejectsWithoutDefaultProfileEffects",
+      "outcome": "PASS"
+    },
+    {
+      "name": "newProfileInitializerPendingAlsoRejectsUntilExplicitReadySave",
+      "outcome": "PASS"
+    },
+    {
+      "name": "settingsReadPendingSaveRejectsAndHydratedExplicitSaveUsesExistingId",
+      "outcome": "PASS"
+    },
+    {
+      "name": "initializerPublishingDuringHistoricallyAcceptedSaveCannotLoseBusyOrThrowOnSecondClick",
+      "outcome": "PASS"
+    },
+    {
+      "name": "profileReadPendingSaveRejectsAndHydratedExplicitSaveUsesExistingId",
+      "outcome": "PASS"
+    },
+    {
+      "name": "saveAfterResetWithoutReentryRejectsWithoutDefaultProfileEffects",
+      "outcome": "PASS"
+    }
+  ]
+}

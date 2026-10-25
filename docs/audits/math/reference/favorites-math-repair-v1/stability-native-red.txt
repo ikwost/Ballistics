@@ -1,0 +1,8 @@
+Command: & ./scripts/agent/run_test.ps1 -Class ProfileDraftStabilityCoherenceTest -Module :feature:favorites:impl -q
+Native exit: 1
+7 tests completed, 3 failed
+Execution failed for task ':feature:favorites:impl:testDebugUnitTest'.
+There were failing tests.
+BUILD FAILED in 20s
+FAIL: ProfileDraftStabilityCoherenceTest (unit)
+Runner failure excerpt transcribed from actual tool output; complete test details retained in XML snapshot.

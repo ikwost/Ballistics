@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.WezTargetPerformanceProbeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-07T23:27:24.439Z" hostname="ELIYAHUOST" time="0.172">
+  <properties/>
+  <testcase name="recordFixedSilhouetteInputs" classname="com.eli.ballisticspec.domain.util.WezTargetPerformanceProbeTest" time="0.168"/>
+  <system-out><![CDATA[WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64
+WEZ_TARGET_PROBE type=IPSC_FULL seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 samples_ns=1276200,1262200,1189400,1181300,1182800,1211900,1131100,1117800,1157600,1140500,1148600,1153000,1184300,1126500,1119500,1144700,1160200,1129000,1122400,1143300,1157000 calling_thread_allocated_bytes=9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832 blackHole=11.7 sinkCount=2117
+WEZ_TARGET_PROBE type=NATO_E_TYPE seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 samples_ns=1142800,1142900,1207400,1176400,1202400,1207400,1227500,1059500,1062500,1080300,1088600,1063200,778500,639200,599800,600500,598900,597900,598600,605200,598200 calling_thread_allocated_bytes=10552,10552,10552,10552,10552,10552,10552,10552,10552,10552,10552,10552,10552,10552,10552,10552,10552,10552,10552,10552,10552 blackHole=17.3 sinkCount=2173
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

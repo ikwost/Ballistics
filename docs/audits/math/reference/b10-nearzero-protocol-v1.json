@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "frozen_before_outputs": true,
+  "model": "Independent four-state point mass, x forward/y up, level LOS; no wind or Omega",
+  "inputs": {
+    "rho_kg_m3": 1.225,
+    "sound_m_s": 340.29,
+    "g_m_s2": 9.80665,
+    "bc_g1": 0.5,
+    "velocity_m_s": 800.0,
+    "sight_m": 0.0381,
+    "far_zero_m": [
+      100.0,
+      200.0
+    ]
+  },
+  "initial_state": "[0, -sight, velocity*cos(theta), velocity*sin(theta)]",
+  "drag": "-pi*rho*Cd(speed/sound)*speed*v/(8*(0.45359237/0.0254**2)*BC)",
+  "table": {
+    "file": "jbm_mcg1.txt",
+    "sha256": "0E40F44240ABC62427065D5BF2DB67FE4522A093E8A9A6C839F2ACC930074635",
+    "interpolation": "linear Mach/Cd; constant endpoints"
+  },
+  "brent": {
+    "bracket_rad": [
+      -0.05,
+      0.15
+    ],
+    "xtol": 1e-14,
+    "rtol": 9e-16
+  },
+  "normal": {
+    "method": "DOP853",
+    "rtol": 1e-12,
+    "atol": 1e-13,
+    "max_step": 0.0025
+  },
+  "strict": {
+    "method": "DOP853",
+    "rtol": 1e-13,
+    "atol": 1e-14,
+    "max_step": 0.00125
+  },
+  "events": {
+    "near": "ascending y=0",
+    "apex": "descending vy=0",
+    "far": "terminal ascending x=far_zero",
+    "time_span_s": [
+      0,
+      30
+    ],
+    "require": "successful integration and exactly one of each event at solved angle"
+  },
+  "absolute_convergence_limits": {
+    "angle_rad": 1e-10,
+    "near_x_m": 1e-06,
+    "near_t_s": 1e-09,
+    "near_vy_m_s": 1e-06,
+    "apex_x_m": 1e-06,
+    "apex_y_m": 1e-08,
+    "apex_t_s": 1e-09,
+    "normal_zero_residual_m": 1e-10,
+    "strict_zero_residual_m": 1e-10,
+    "zero_residual_difference_m": 1e-10
+  },
+  "future_app_bounds": {
+    "near_x_m": {
+      "100": 1.0,
+      "200": 0.25
+    },
+    "apex_x_m": 1.0,
+    "apex_y_m": 0.002,
+    "far_ordinate_m": 0.002,
+    "far_zero": "exact tagged Float identity",
+    "imperial": "distance/bounds divide by 0.9144; height/bounds divide by 0.0254",
+    "scope": "fixture-specific engineering bounds, not universal accuracy"
+  },
+  "future_analytical_crossing": {
+    "previous": [
+      10.0,
+      -0.2
+    ],
+    "current": [
+      12.0,
+      0.3
+    ],
+    "expected_m": 10.8,
+    "absolute_tolerance_m": 1e-06
+  },
+  "failure_policy": "Preserve all outputs, environment, stdout, exit, counts, residuals and violations; never retune; failed/unavailable reference blocks numerical patch",
+  "provenance_packets": [
+    "point_mass_fixture.json",
+    "b15_zero_atmosphere_review_manifest.json",
+    "b20-predeclared-reference-policy.json"
+  ]
+}

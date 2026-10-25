@@ -1,0 +1,33 @@
+{
+  "status": "PARENT_OWNED_NEXT_TASK_NOT_EXECUTED",
+  "original_manifest": {
+    "path": "docs/audits/math/reference/s2-wind-execution-v1/review-manifest.json",
+    "bytes": 9868,
+    "sha256": "B865F7CF1B813905294565B312ED9A08974D43C306D92D346308DAEAE764D429"
+  },
+  "original_records": [
+    {
+      "path": "docs/audits/math/reference/s2-wind-execution-v1/attempt2-baseline-worktree.diff.txt",
+      "bytes": 5736699,
+      "sha256": "8692E27CEFCA8E5F540E54112A3564B70445B30C0DB4B4A336162C6E9266C86F"
+    },
+    {
+      "path": "docs/audits/math/reference/s2-wind-execution-v1/baseline-worktree.diff.txt",
+      "bytes": 5736699,
+      "sha256": "8692E27CEFCA8E5F540E54112A3564B70445B30C0DB4B4A336162C6E9266C86F"
+    }
+  ],
+  "diagnosis": {
+    "hygiene_errors": 2,
+    "missing_relative_references": 44,
+    "total": 46,
+    "removed_text_codepoints": [
+      "U+00C2",
+      "U+00B0"
+    ],
+    "full_helper_failure": "1 across575: generated dossier hygiene",
+    "u06_snapshot_links": "all38 pass"
+  },
+  "next_plan": "Separate append-only pinned raw ZIP plus explicitly derived ASCII-escaped literal live views; exact byte reconstruction and narrowly registered original-pin resolution; retain ordinary hygiene/reference checks. No frozen edit or archival work in this packet.",
+  "diagnostic_interruption": "Slow owned dossier provenance scan interrupted before publishing; faster per-source scan completed separately"
+}

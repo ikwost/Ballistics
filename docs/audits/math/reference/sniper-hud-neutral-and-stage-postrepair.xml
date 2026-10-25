@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="3" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-10-04T17:49:37" hostname="localhost">
+  <testsuite name="com.eli.ballisticspec.ui.sniper.SniperUnavailablePresentationTest" tests="3" failures="0" errors="0" skipped="0" time="9.362" timestamp="2026-10-04T17:49:37" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="noSolutionCardShowsUnavailableStateInsteadOfZeroDialInstructions" classname="com.eli.ballisticspec.ui.sniper.SniperUnavailablePresentationTest" time="4.919" />
+    <testcase name="noSolutionReticleDoesNotPlaceStageTargetsAtZeroDrop" classname="com.eli.ballisticspec.ui.sniper.SniperUnavailablePresentationTest" time="2.874" />
+    <testcase name="noSolutionLargeDialShowsUnavailableStateInsteadOfZeroTurrets" classname="com.eli.ballisticspec.ui.sniper.SniperUnavailablePresentationTest" time="1.569" />
+  </testsuite>
+</testsuites>

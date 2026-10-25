@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorViewModelTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-05T20:50:27.469Z" hostname="ELIYAHUOST" time="0.243">
+  <properties/>
+  <testcase name="reset scores clears all hits and penalties to zero" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorViewModelTest" time="0.223"/>
+  <testcase name="increment and decrement actions update points and hit factor dynamically" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorViewModelTest" time="0.002"/>
+  <testcase name="incrementing a hit counter at Int limit keeps its maximum value" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorViewModelTest" time="0.001"/>
+  <testcase name="time update modifies hit factor and recalculates break-even analysis" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorViewModelTest" time="0.002"/>
+  <testcase name="initialize correctly sets initial time and shots count" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorViewModelTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

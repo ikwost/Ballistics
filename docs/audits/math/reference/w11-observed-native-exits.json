@@ -1,0 +1,21 @@
+{
+  "provenance": "Transcribed from observed actual tool stdout NATIVE_EXIT for each named helper invocation; wrapper outerexit0 is distinct. Logs preserve helper status/excerpts, not completeGradlestdout/stderr. AbortednativeDialog helper1/executor-1 qualifiedseparately.",
+  "native_exit_by_invocation": {
+    "w11-dialog-red": 5,
+    "w11-dialog-red-approved": 1,
+    "w11-dialog-red-import": 1,
+    "w11-dialog-red-native": 1,
+    "w11-display-red-native": 1,
+    "w11-slider-extension-red": 1,
+    "w11-dialog-red-fixed": 1,
+    "w11-helper-red": 1,
+    "w11-preset-native-before": 0,
+    "w11-helper-green": 0,
+    "w11-display-green": 1,
+    "w11-viewmodel-compat": 0,
+    "w11-preset-fallback-first": 0,
+    "w11-helper-final-green": 0,
+    "w11-display-final-green": 0,
+    "w11-viewmodel-final-compat": 0
+  }
+}

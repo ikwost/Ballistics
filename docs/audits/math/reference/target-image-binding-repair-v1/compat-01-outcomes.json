@@ -1,0 +1,127 @@
+{
+  "suite": {
+    "name": "com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest",
+    "tests": "27",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-10-14T14:29:34.499Z",
+    "hostname": "ELIYAHUOST",
+    "time": "3.168"
+  },
+  "expectedCases": 27,
+  "suiteTimestampStrictlyAfterStart": true,
+  "xmlPath": "feature/target/impl/build/test-results/testDebugUnitTest/TEST-com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest.xml",
+  "xmlSha256": "93EB93FEDFAA30F9FA161BC8877D6A7896B372991E3E8CD7B8EFE7E6D47FAA8A",
+  "exit": 0,
+  "cases": [
+    {
+      "name": "T05 exact binary image-space tie keeps P1 preference",
+      "outcome": "PASS"
+    },
+    {
+      "name": "initial state starts as Loading then transitions to Success",
+      "outcome": "PASS"
+    },
+    {
+      "name": "SetImageAspectRatio action updates aspect ratio in UI state",
+      "outcome": "PASS"
+    },
+    {
+      "name": "editing calibration after settings unit change uses visible units",
+      "outcome": "PASS"
+    },
+    {
+      "name": "ApproveScanner executes cropTargetDocument and sets new target image URI",
+      "outcome": "PASS"
+    },
+    {
+      "name": "T05 normalized initial taps place P1 then P2",
+      "outcome": "PASS"
+    },
+    {
+      "name": "SaveSession action saves current target session and emits confirmation message",
+      "outcome": "PASS"
+    },
+    {
+      "name": "ActiveProfile emission updates domain calibration units and profiles synchronously",
+      "outcome": "PASS"
+    },
+    {
+      "name": "AddGroup creates second group and activates it",
+      "outcome": "PASS"
+    },
+    {
+      "name": "SelectDistanceUnit updates distance unit across calibration and user settings",
+      "outcome": "PASS"
+    },
+    {
+      "name": "SetMode with MARK_IMPACTS without calibrated scale emits warning message and keeps CALIBRATE_SCALE",
+      "outcome": "PASS"
+    },
+    {
+      "name": "SelectTurretIncrement updates turret increment across calibration and user settings",
+      "outcome": "PASS"
+    },
+    {
+      "name": "CanvasTap in CALIBRATE_SCALE mode sets P1 then P2",
+      "outcome": "PASS"
+    },
+    {
+      "name": "ApproveScanner failure keeps original image and clears processing",
+      "outcome": "PASS"
+    },
+    {
+      "name": "ToggleStatsCard updates showStatsCard toggle",
+      "outcome": "PASS"
+    },
+    {
+      "name": "SetMode with valid calibrated scale transitions to SET_AIM_POINT successfully",
+      "outcome": "PASS"
+    },
+    {
+      "name": "T05 landscape chooses nearest image-space P2",
+      "outcome": "PASS"
+    },
+    {
+      "name": "AddImpact adds bullet impact to active group and triggers calculation",
+      "outcome": "PASS"
+    },
+    {
+      "name": "UpdateSightHeight calculates riser height via use case",
+      "outcome": "PASS"
+    },
+    {
+      "name": "T05 portrait chooses nearest image-space P1",
+      "outcome": "PASS"
+    },
+    {
+      "name": "T05 square image keeps nearest normalized pin",
+      "outcome": "PASS"
+    },
+    {
+      "name": "UserSettings update in Settings screen updates target screen calibration units when active profile is present",
+      "outcome": "PASS"
+    },
+    {
+      "name": "SelectUnit updates unit across calibration and user settings",
+      "outcome": "PASS"
+    },
+    {
+      "name": "ResetCalibration clears reference points and impacts",
+      "outcome": "PASS"
+    },
+    {
+      "name": "SetReferenceP1 and SetReferenceP2 update calibration state",
+      "outcome": "PASS"
+    },
+    {
+      "name": "UserSettings update in Settings screen updates target screen calibration units",
+      "outcome": "PASS"
+    },
+    {
+      "name": "SetAimPoint action synchronizes aim point with ActiveSessionRepository",
+      "outcome": "PASS"
+    }
+  ]
+}

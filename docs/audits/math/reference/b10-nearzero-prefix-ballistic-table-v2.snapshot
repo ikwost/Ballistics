@@ -1,0 +1,57 @@
+---
+type: Feature Contract
+title: Ballistic trajectory table
+description: Describes the shipped G1-scaled trajectory table and its unit boundaries.
+tags: [ballistics, trajectory, units]
+sources:
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt
+  - resource: ../../feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableViewModel.kt
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt
+status: stable
+---
+
+# Ballistic trajectory table
+
+The table computes optical offset, drop, velocity, and flight time with `Float`
+state and Euler-style trajectory integration with Mach-dependent G1 drag-table
+lookup from `VectorBallisticsEngine`. Bore zeroing delegates to that engine's
+Double/RK4 search. It is
+distinct from [Sniper Mode's solver](sniper-mode.md). The
+[trajectory decision](../architecture/ADR-006-ballistics-engine.md) records the
+model tradeoff.
+
+Inputs are normalized according to declared units: m/s enters directly, while
+fps is converted through `UnitConverterUtil`. Domain and saved-profile boundaries
+still contain named non-SI units. Local table distance/unit overrides do not write
+global [settings](settings-prefs.md). Numeric validation and fallback behavior
+come from the actual use cases and input components, not a documentation schema.
+
+Zero search now has bounded finite-progress, bracket and residual guards; unsupported
+zero requests fail. Requested distances not visited within the supported integration
+window fail instead of receiving terminal state. The domain use case maps ordinary
+failure to the existing CalculationFailed result and propagates cancellation. These
+are prior bounded repairs recorded in the [2026-10-02 checkpoint](../audits/math/report.md#repair-checkpoint-2026-10-02-supersedes-the-active-work-paragraph-above),
+not newly measured behavior in the formatting batch. The main trajectory loop has not migrated to RK4/Double and does not expose G7
+selection. Universal accuracy claims are not established. APP-06 in the
+[requirements register](../architecture/implementation-status.md) requires
+benchmark provenance, input units, and tolerances before numerical claims.
+
+## CSV and hold formatting boundaries
+
+The [U19 repair](../audits/math/report.md#u19-live-csv-and-hold-quantum-formatting-checkpoint-2026-10-07---bounded-pass) makes live CSV headers identify the actual stored fields. Distance is labelled metres/yards from the result calculation's params, with round-trip Float text; other fields keep their existing MOA, quarter-MOA click, inches, FPS, seconds, joules, percent and yards sources/formats. Selected column enum order, CRLF, UTF-8 and Locale.US decimals remain. A newer selected unit cannot relabel an older result snapshot. The compatibility two-argument CSV encoder retains unit-unknown headers and integer-rounded distance. Exporter desktop tests pass 7/7; this does not test platform share-sheet behavior or validate predictions.
+
+The dormant `BallisticFormatter` retains public signatures and Float rounding/sign conventions, derives ROUNDED display precision from a valid used step, rejects unsupported numeric values and keeps PRECISE two-decimal formatting with unused step ignored. Tests pass 11/11; it has no production callers and supplies no hardware or sub-ULP precision guarantee. Bounded source/math/test review passed independently; public models, resources and storage are unchanged.
+
+## Chart inspection lifecycle
+
+The [W15 repair](../audits/math/report.md#w15-stage-overlay-withdrawal-and-chart-result-epoch-checkpoint-2026-10-07---bounded-pass) binds current/retained inspection and haptic-distance memory, both pointer-input handlers and the exiting tooltip subtree to the result epoch. A changed result, including unit-only replacement, clears old inspection and cancels an old held gesture; changing MIL/MOA selection for the same result retains inspection. Closest-point/plot arithmetic and public signatures are unchanged. Corrected desktop5/4 RED ->5/5 GREEN proves replacement composition after32 ms rather than waiting out fade. Structural result equality may traverse data; runtime/allocation and Android interaction behavior were not measured.
+
+## Latest calculations and distance command identity
+
+The [O01 repair](../audits/math/report.md#o01-latest-attempt-and-exact-distance-identity-checkpoint-2026-10-07---bounded-pass) publishes the latest emitted effective-parameter attempt, preserving attempted params for ordinary failure and later recovery. A newer attempt cancels the old transform; noncooperative work can hold cancel-and-join until completion. No immediate CPU interruption or measured latency claim follows; existing Default calculation dispatch remains.
+
+Custom removal follows exact boxed Float identity consistent with distinct distances, preserving100 versus100.02 and allowing represented NaN/signed-zero Error rows to be removed. CURRENT displayed result/error units must match coordinator units; Loading removal is ignored. An old metric raw100 command cannot delete a converted imperial station before display catches up; a normal action then uses the actual row Float100.00001. Float-only actions still do not identify arbitrary obsolete callbacks in matching units. Exact custom membership no longer labels nearby default rows as custom; zero tolerance and numeric integration remain unchanged. Desktop34/34 ViewModel,7/7 Math and the existing screen/reference gates pass; device evidence remains separate; B11 represented mass/energy publication is now guarded as described below.
+
+## Energy representability boundary
+
+The [B11 repair](../audits/math/report.md#b11-energy-representability-checkpoint-2026-10-08---bounded-pass) retains the existing raw-grain > 1 / preset fallback and exact Float energy expression, adding finite positive effective mass and finite nonnegative row energy guards. Unrepresentable +Infinity/large finite values fail through the existing CalculationFailed use-case result; corrected valid requests recover. NaN, negative and <=1 fallback behavior remains compatible; no blanket raw-grain rejection or mass cap is introduced. Actual boundary 10 / 10 and scoped reference/use-case tests pass. These guards prevent unsupported numeric publication; they do not certify physical ammunition or trajectory accuracy. Raw performance is observational, with no causal latency/device claim.

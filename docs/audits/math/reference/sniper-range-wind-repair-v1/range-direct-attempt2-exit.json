@@ -1,0 +1,20 @@
+{
+    "class":  "com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest.*DirectProp*",
+    "startUtc":  "2026-10-13T17:28:01.9499155Z",
+    "endUtc":  "2026-10-13T17:28:19.0874859Z",
+    "nativeExit":  0,
+    "xml":  [
+                {
+                    "archive":  "range-direct-attempt2-TEST-com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest.xml",
+                    "failures":  0,
+                    "suiteTimestampUtc":  "2026-10-13T17:28:07.6700000Z",
+                    "errors":  0,
+                    "mtimeUtc":  "2026-10-13T17:28:18.9601411Z",
+                    "tests":  5,
+                    "sha256":  "BF87501F38B803D54AC613014F4EB0E8B5A89FA4766053924DE869815C2335BE",
+                    "suite":  "com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest",
+                    "fresh":  true
+                }
+            ],
+    "module":  ":app"
+}

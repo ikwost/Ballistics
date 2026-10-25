@@ -1,0 +1,110 @@
+{
+  "xml": {
+    "name": "com.eli.ballisticspec.ui.sniper.WezVarianceSummaryPresentationTest",
+    "tests": "19",
+    "skipped": "0",
+    "failures": "18",
+    "errors": "0",
+    "timestamp": "2026-10-08T20:13:15.570Z",
+    "hostname": "ELIYAHUOST",
+    "time": "16.424"
+  },
+  "cases": [
+    {
+      "name": "pressureTokenShowsLabel",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Pressure' (ignoreCase: false))\n"
+    },
+    {
+      "name": "legacyPrecisionShowsLabel",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Rifle precision' (ignoreCase: false))\n"
+    },
+    {
+      "name": "azimuthTokenShowsLabel",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Azimuth' (ignoreCase: false))\n"
+    },
+    {
+      "name": "horizontalCaptionAndUnsampledAngleNote",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Horizontal modeled variance' (ignoreCase: false))\n"
+    },
+    {
+      "name": "unknownLegacyTextRemainsVisible",
+      "status": "PASS",
+      "first_failure": null
+    },
+    {
+      "name": "cantTokenShowsLabel",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Cant' (ignoreCase: false))\n"
+    },
+    {
+      "name": "rangeTokenShowsLabel",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Range' (ignoreCase: false))\n"
+    },
+    {
+      "name": "windTokenShowsLabel",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Wind' (ignoreCase: false))\n"
+    },
+    {
+      "name": "verticalCaptionAndMissingCantComponentNote",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Shown vertical variance components' (ignoreCase: false))\n"
+    },
+    {
+      "name": "muzzle_velocityTokenShowsLabel",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Muzzle velocity' (ignoreCase: false))\n"
+    },
+    {
+      "name": "temperatureTokenShowsLabel",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Temperature' (ignoreCase: false))\n"
+    },
+    {
+      "name": "legacyWindShowsLabel",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Wind' (ignoreCase: false))\n"
+    },
+    {
+      "name": "precisionTokenShowsLabel",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Rifle precision' (ignoreCase: false))\n"
+    },
+    {
+      "name": "legacyVelocityShowsLabel",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Muzzle velocity' (ignoreCase: false))\n"
+    },
+    {
+      "name": "dragTokenShowsLabel",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Drag' (ignoreCase: false))\n"
+    },
+    {
+      "name": "noneTokenShowsLabel",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'None' (ignoreCase: false))\n"
+    },
+    {
+      "name": "legacyRangeShowsLabel",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Range' (ignoreCase: false))\n"
+    },
+    {
+      "name": "inclinationTokenShowsLabel",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Inclination' (ignoreCase: false))\n"
+    },
+    {
+      "name": "fixedClickBiasExclusionNote",
+      "status": "ASSERTION_RED",
+      "first_failure": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Fixed click bias is excluded from variance.' (ignoreCase: false))\n"
+    }
+  ],
+  "qualification": "Each actual Run callback count=1 precedes first assertion. Factor tests fail at expected localized/default label, captions fail before subsequent note assertion; no independent later-note RED claimed. Unknown legacy text passes. German JVM/default English Android resources; RTL caption/note methods are structural semantics, not translated-resource quality."
+}

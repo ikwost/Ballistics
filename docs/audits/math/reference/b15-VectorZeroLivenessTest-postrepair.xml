@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.VectorZeroLivenessTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-07T13:29:25.899Z" hostname="ELIYAHUOST" time="0.017">
+  <properties/>
+  <testcase name="negativeMuzzleVelocityIsRejectedWithoutIntegration" classname="com.eli.ballisticspec.domain.util.VectorZeroLivenessTest" time="0.011"/>
+  <testcase name="zeroMuzzleVelocityIsRejectedWithoutIntegration" classname="com.eli.ballisticspec.domain.util.VectorZeroLivenessTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

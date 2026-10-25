@@ -1,0 +1,98 @@
+{
+    "provenance":  [
+                       "final_plan_high_fresh",
+                       "prior_consolidation_high_preflight"
+                   ],
+    "scope":  "historically tracked 12 dependencies; not full transitive certification or native performance",
+    "groups":  [
+                   {
+                       "ids":  [
+                                   "B09",
+                                   "B10",
+                                   "B11",
+                                   "B23",
+                                   "B24",
+                                   "B25",
+                                   "B26",
+                                   "O01"
+                               ],
+                       "group":  "trajectory_table",
+                       "dependencies":  [
+                                            "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt",
+                                            "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt",
+                                            "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt"
+                                        ]
+                   },
+                   {
+                       "ids":  [
+                                   "B14",
+                                   "B15",
+                                   "B16",
+                                   "B18",
+                                   "B19",
+                                   "O02"
+                               ],
+                       "group":  "sniper_solving",
+                       "dependencies":  [
+                                            "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
+                                            "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt",
+                                            "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt"
+                                        ]
+                   },
+                   {
+                       "ids":  [
+                                   "O03",
+                                   "W03",
+                                   "W04",
+                                   "W05",
+                                   "W06",
+                                   "W07",
+                                   "W08"
+                               ],
+                       "group":  "WEZ",
+                       "dependencies":  [
+                                            "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+                                            "core/domain/src/main/java/com/eli/ballisticspec/domain/util/WezSampleMoments.kt",
+                                            "core/domain/src/main/java/com/eli/ballisticspec/domain/util/WezVarianceSummary.kt",
+                                            "core/domain/src/main/java/com/eli/ballisticspec/domain/util/WezWilsonInterval.kt",
+                                            "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt"
+                                        ]
+                   },
+                   {
+                       "ids":  [
+                                   "T08",
+                                   "T09",
+                                   "T10"
+                               ],
+                       "group":  "group_size_scaling",
+                       "dependencies":  [
+                                            "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticMath.kt",
+                                            "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt"
+                                        ]
+                   },
+                   {
+                       "ids":  [
+                                   "A01",
+                                   "A02",
+                                   "A03",
+                                   "A04",
+                                   "A05"
+                               ],
+                       "group":  "audio_chunks",
+                       "dependencies":  [
+                                            "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt"
+                                        ]
+                   },
+                   {
+                       "ids":  [
+                                   "O04",
+                                   "T13",
+                                   "T14"
+                               ],
+                       "group":  "bitmap_warping",
+                       "dependencies":  [
+                                            "core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt"
+                                        ]
+                   }
+               ]
+}

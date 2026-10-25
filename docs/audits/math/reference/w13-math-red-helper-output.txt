@@ -1,0 +1,30 @@
+W03_COMPILER_HARNESS executed=:core:navigation:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:core:designsystem:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:core:model:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:feature:sniper:api:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:core:domain:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:core:ui:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:core:data:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:feature:sniper:impl:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:feature:sniper:impl:compileDebugUnitTestKotlin incremental=false
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/WindClockBoundaryTest.kt:35:40 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/WindClockBoundaryTest.kt:35:40 Argument type mismatch: actual type is 'Flow<uninferred T (of fun <T> emptyFlow)>', but 'StateFlow<BlePeripheralData?>' was expected.
+System.Management.Automation.RemoteException
+FAILURE: Build failed with an exception.
+System.Management.Automation.RemoteException
+* What went wrong:
+Execution failed for task ':feature:sniper:impl:compileDebugUnitTestKotlin' (registered by plugin 'com.android.internal.library').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: CANNOT_INFER_PARAMETER_TYPE
+       Kotlin compiler error
+         Cannot infer type for type parameter 'T'. Specify it explicitly.
+         Location: C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/WindClockBoundaryTest.kt line 35
+System.Management.Automation.RemoteException
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+System.Management.Automation.RemoteException
+BUILD FAILED in 33s
+FAIL: WindClockMathTest (unit)

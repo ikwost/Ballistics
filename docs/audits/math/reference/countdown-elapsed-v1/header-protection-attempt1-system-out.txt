@@ -1,0 +1,8 @@
+COUNTDOWN_HEADER seconds=15 running=false text=00:15 color=Color(0.40392157, 0.3137255, 0.6431373, 1.0, sRGB IEC61966-2.1)
+COUNTDOWN_HEADER seconds=0 running=false text=00:00 color=Color(0.40392157, 0.3137255, 0.6431373, 1.0, sRGB IEC61966-2.1)
+COUNTDOWN_HEADER seconds=0 running=true text=00:00 color=Color(0.7019608, 0.14901961, 0.11764706, 1.0, sRGB IEC61966-2.1)
+COUNTDOWN_HEADER seconds=16 running=true text=00:16 color=Color(0.40392157, 0.3137255, 0.6431373, 1.0, sRGB IEC61966-2.1)
+COUNTDOWN_HEADER seconds=90 running=true text=01:30 color=Color(0.40392157, 0.3137255, 0.6431373, 1.0, sRGB IEC61966-2.1)
+COUNTDOWN_HEADER seconds=15 running=true text=00:15 color=Color(0.7019608, 0.14901961, 0.11764706, 1.0, sRGB IEC61966-2.1)
+COUNTDOWN_HEADER seconds=null running=false text=01:30 color=Color(0.40392157, 0.3137255, 0.6431373, 1.0, sRGB IEC61966-2.1)
+COUNTDOWN_HEADER seconds=60 running=true text=01:00 color=Color(0.40392157, 0.3137255, 0.6431373, 1.0, sRGB IEC61966-2.1)

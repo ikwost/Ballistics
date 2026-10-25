@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.BallisticMathTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-12T10:17:46.308Z" hostname="ELIYAHUOST" time="0.061">
+  <properties/>
+  <testcase name="calculateExtremeSpread_withTwoImpacts_calculatesCorrectDistanceAndAngularSpread" classname="com.eli.ballisticspec.domain.util.BallisticMathTest" time="0.02"/>
+  <testcase name="calculateRefPixelsPerInch_withValidPoints_returnsCorrectRatio" classname="com.eli.ballisticspec.domain.util.BallisticMathTest" time="0.001"/>
+  <testcase name="calculateTurretClicks_withQuarterMOA_calculatesCorrectClicks" classname="com.eli.ballisticspec.domain.util.BallisticMathTest" time="0.001"/>
+  <testcase name="trajectoryOffsetUsesTheExactCustomDistanceRow" classname="com.eli.ballisticspec.domain.util.BallisticMathTest" time="0.027"/>
+  <testcase name="inchesPerMILAtDistance_at100Yards_returns3Point6Inches" classname="com.eli.ballisticspec.domain.util.BallisticMathTest" time="0.0"/>
+  <testcase name="calculateMeanPointOfImpact_withMultipleImpacts_calculatesCenterOffset" classname="com.eli.ballisticspec.domain.util.BallisticMathTest" time="0.002"/>
+  <testcase name="calculateRefPixelsPerInch_withZeroLength_returnsZero" classname="com.eli.ballisticspec.domain.util.BallisticMathTest" time="0.0"/>
+  <testcase name="calculateExpectedTrajectoryOffset_atNearDistance_calculatesRiseBelowSightLine" classname="com.eli.ballisticspec.domain.util.BallisticMathTest" time="0.003"/>
+  <testcase name="calculateMeanRadius_withEquidistantImpacts_returnsAccurateAverageRadius" classname="com.eli.ballisticspec.domain.util.BallisticMathTest" time="0.0"/>
+  <testcase name="inchesPerMOAAtDistance_at200Yards_doublesMOAFactor" classname="com.eli.ballisticspec.domain.util.BallisticMathTest" time="0.0"/>
+  <testcase name="calculateSpreadDimensions_withRectangularGroup_returnsCorrectWidthAndHeight" classname="com.eli.ballisticspec.domain.util.BallisticMathTest" time="0.001"/>
+  <testcase name="inchesPerMOAAtDistance_at100Yards_returnsStandardMOAFactor" classname="com.eli.ballisticspec.domain.util.BallisticMathTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

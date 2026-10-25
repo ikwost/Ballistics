@@ -1,0 +1,4 @@
+Docs: 548; references: 1929; explicit resources: 205; referenced test files: 18; modules: 22; roles: 7
+project: audits/math/reference/target-async-red-v1/regression-report.md: project requires sources
+project: audits/math/reference/target-async-red-v1/regression-report.md: stable project concept needs a source
+OKF project: 49 concepts, 2 failures

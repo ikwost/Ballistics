@@ -1,0 +1,66 @@
+{
+  "files": [
+    {
+      "path": "docs/audits/math/report.md",
+      "before_sha256": "BEC6D580765AF726551E6947714C651FDC1217C9D8048677A137727A7B3FCC78",
+      "after_sha256": "CEAD0B1DF1A49A251ABB2500038C881C254535DEBA7275AC7E9A7A884F677CAD",
+      "before_bytes": 251949,
+      "exact_previous_prefix": true,
+      "appended_bytes": 4594
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "before_sha256": "C130374CC3DB07A222DE9FDA37A9F252796E7F3655E49AEEDD967A6CFC41DCE5",
+      "after_sha256": "49D0E3415FEBCDD68E7C58386F1D51B579EBCF81C59221D18889F1FD3D374CCB",
+      "before_bytes": 119078,
+      "exact_previous_prefix": true,
+      "appended_bytes": 3767
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "before_sha256": "DFAC2D3DAA8CDDB554FFB9F4B726510809B1930D2A568202A35BEDFF879DDEE7",
+      "after_sha256": "FFC2FF1AD0077317AE77E2962E61F22E73DED844369FB88F49C56211D8AE2401",
+      "before_bytes": 84012,
+      "exact_previous_prefix": true,
+      "appended_bytes": 1406
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "before_sha256": "A82B8B30D041308BC5225536A3D3608CCAE751E06EC123BC7F1A3FD76F880E9D",
+      "after_sha256": "08DCCB0D5289FA22DD3E2387C9437FD98B54991B1DAD1DB4B8CB3D6D95A861EC",
+      "before_bytes": 36361,
+      "exact_previous_prefix": true,
+      "appended_bytes": 2115
+    },
+    {
+      "path": "docs/features/sniper-mode.md",
+      "before_sha256": "3AF1C00B05E245752BCAB4ED9A2E9846E629130620578EE92355777724F62953",
+      "after_sha256": "6ABB75AF620BC0510BB32A91B515E05E53C2EA959B0C1B03B85829570081B22A",
+      "before_bytes": 24662,
+      "exact_previous_prefix": true,
+      "appended_bytes": 2113
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "before_sha256": "94D3082380D46870635AD19A910E1698C03A4CCFB4541EC00D0E22A10D72CD24",
+      "after_sha256": "775346036BC793EB05AB36F919363F3B227C3CE1BB11D891C9D52DC7FD33B133",
+      "before_bytes": 55443,
+      "exact_previous_prefix": true,
+      "appended_bytes": 1756
+    }
+  ],
+  "source_high": "E2CF1C779B2DD37609F3F5542A38D354FF9B2F4FA97E839AC5E84522E75EF3A7",
+  "preserved_source_pins": 264,
+  "protected_history": 4085,
+  "verify_docs": {
+    "native_exit": 0,
+    "docs": 259,
+    "references": 1447,
+    "explicit_resources": 205,
+    "referenced_test_files": 18,
+    "concepts": 33,
+    "failures": 0
+  },
+  "scoped_diff_exit": 0,
+  "qualification": "Sixexactprefixappends;source/testsunchangedafterHIGH;no further tests;nativebypassDI/timeallocation/device/imperiallargepaintNOT_RUN,deviceTODOaftersoftware;resource/localizationfilesandagenthelperAPIsnotchanged,parity/helperregressionsNOT_RUNnotrequired;widergroupsandfinalsource reconciliationopen."
+}

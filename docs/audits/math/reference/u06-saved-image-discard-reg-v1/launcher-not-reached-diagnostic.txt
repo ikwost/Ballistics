@@ -1,0 +1,1 @@
+Wrapper NOT_REACHED: powershell was not recognized on PATH. No native process started; blank native-exit artifact is not exit 0. Outer shell tool exit 0 is not a native result. Observed shell executable: C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe. No fresh test XML exists.

@@ -1,0 +1,7 @@
+Tool-observed extraction attempt1: native Python exit1; no resource was published.
+Transcribed final traceback frames (not a raw stderr capture):
+extract_strict_fixture.py:108 <module> -> main()
+extract_strict_fixture.py:73 main -> assert raw['strict']['zero_status'] == 'CONVERGED'
+AssertionError
+The retained failed source is reconstructed from the exact tool edit history,
+not an original pre-edit filesystem snapshot. No numerical model was run.

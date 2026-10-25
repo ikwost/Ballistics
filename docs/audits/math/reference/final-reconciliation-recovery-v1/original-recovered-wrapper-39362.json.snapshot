@@ -1,0 +1,33 @@
+{
+  "provenance": {
+    "session_path": "C:\\Users\\ikwos\\.codex\\sessions\\2026\\10\\01\\rollout-2026-10-01T16-20-42-01a0f79f-d0f2-7240-b4cb-6a0353597ef9.jsonl",
+    "physical_line_1based": 39363,
+    "json_ordinal": 39362,
+    "raw_line_sha256": "67885e670160d32b9e81d2aedb1cbfe1ab706dc8edbc179b62afa1d2303ef931"
+  },
+  "record": {
+    "timestamp": "2026-10-14T15:39:58.090Z",
+    "ordinal": 39362,
+    "type": "response_item",
+    "payload": {
+      "type": "agent_message",
+      "id": "amsg_01a13b12-010a-7a13-a216-154ee2091bd4",
+      "author": "/root/final_case_matrix_plan",
+      "recipient": "/root",
+      "content": [
+        {
+          "type": "input_text",
+          "text": "Message Type: FINAL_ANSWER\nTask name: /root\nSender: /root/final_case_matrix_plan\nPayload:\nRecovered from my retained original completed HIGH planning response. This is transport only: no fresh review, writes, runs, or current approval. The original plan-time hash/counts are historical.\n\n```text\nFINAL110_MATRIX_RECORD_V1\nOwner: fresh Sol 6.1 MEDIUM doc-maintainer; sole writer only after H01 ownership release.\nScope: new docs/audits/math/final-case-matrix.json and .md, bounded validator/generator under scripts/agent/, necessary chronological doc/index links and evidence packet. Application sources/resources/config/tests/schemas are read-only. No app tests/probe reruns/ADB/emulator/ARTEMIS/commit.\n\nRead AGENTS,llms,workflows,doc-maintainer. Preserve baseline dirty diff.\nAuthoritative inputs:\n inventory.md; report.md initial99 and dated repairs; evidence.md; audit-remediation.md;\n source-scan-routing.json; source-scan-current.manifest.json;\n reference/{model-data-w23-v1,domain-registration-recovery-v1,reset-mapping-record-v1,target-table-record-v1,favorites-settings-record-v1,sniper-source-record-v1,timer-scoring-source-record-v1,shared-source-record-v1,resource-source-record-v1}/review-packet.json and attached proofs.\n Lead authorities: target-table/favorites-settings/sniper-source/timer-scoring/shared-source record directories/open-source-leads.json.\n Resource authorities: physical-resource-review-table.json,serbian-sentinel-findings.json,wording-findings-and-audit-limits.json.\n New initial audits: O05,W21,W22,W23,B23-B26,T19,W24,U24 dated report rows and attached initial-case audits.\n Later HIGH actual-RED promotions, seven/eight registration PASS outcomes, six-group performance review and LV findings require exact parent DIRECT completed-review payload; preserve that payload as recorder-authored transport. Do not infer them from older source-lead artifacts.\n\nTop-level: schema_version,recorded_at,recorder,origin_payloads,input_pins,source_pins,git_snapshot,cases,findings,hardware_todos,historical_packet_resolution,validation.\ncase: id,initial_review{reviewer,model,effort,scope,evidence,qualification},routes[],reachability{LIVE|DORMANT|WITHDRAWN|DIRECT_API_ONLY|UNVERIFIED,caller_evidence},correctness,science,performance,repairs[],regressions[],independent_reviews[],finding_refs[],hardware_refs[],unresolved_reason,disposition,allowed_next_action.\naxis: status,scope,bounds,assumptions,evidence_refs,qualification.\nfinding: key,ids[],classification,trigger,expected,actual,source_vs_executed,provenance,dependencies,next_action,attempt_count,stop_rule.\nregression: class,module,kind,command,native_exit,xml_pin,result,execution_time,tested_source_pins,current_equivalence.\nreview: author,model,effort,exact_packet_pin,scope,status.\nhardware: key,ids[],observation,reason_desktop_insufficient,software_dependencies,status=TODO_AFTER_SOFTWARE.\n\nValidation: exact unique inventory-ID equality; all inverse routes represented; no unknown IDs; every status has bounded provenance; changed source=>STALE/REVIEW, never refreshed PASS; failures/STOPPED3 retained; hardware links complete; renderer equality; no self-hash cycle. Validate 75 physical resources independently as AUDITED_OPEN, distinct from generator REVIEW. Preserve 166 historic packets/57 unresolved raw references separately from defects.\n\nRetain A04 inactive STOPPED3/no fourth/full ShotDetectorTest, W11 IME STOPPED3,W20 inverse STOPPED3,BryanLitz5/2FAIL,B13 context OPEN,APP02 atomicity. No causal performance claims/native-exit invention; bitmap allocations NOT_RUN.\nAfter each repair: fresh HIGH whole changed-file/all-attached-ID re-audit, then separate MEDIUM route recording.\nRun applicable docs/helper gates; publish current scan last after HIGH review and ownership handoff.\n```\n\nThe retained plan specified a new chronological artifact preserving the original 99-case matrices. Derive IDs dynamically through `build_source_scan.parse_inventory`; the observed set was 110. JSON is authoritative; Markdown is rendered from it. Whole-file routing APPROVE never becomes scientific PASS or entire-case correctness PASS.\n\nRetained repair groups: H01 share arithmetic; Favorites restored-draft Sg and late initialization/save ownership; truthful dormant MV badge; Sniper gust/nonfinite/range-ID/cache; controlled Target copy/crop supersession; U24 educational withdrawal/U23 validator replacement; Serbian sentinels/quarter-MOA/accuracy promise/Latvian MIL, with Slovak grain labels dormant. Additional explicit leads: timer draft-write ordering, HF Ready-VM re-entry, A05 nonpreset duration/cancellation and synchronous O02/O03 cancellation limits. Scientific policies require declared assumptions/bounds; software leads require reproduction/repair/review dispositions.\n\nThe workflow constraint remains coordinated one-writer optimistic publication, **not atomic compare-and-swap**. Subsequent status/input/source changes invalidate current-pair freshness. Publish the pair last; historical measurements and approvals remain tied to their tested/reviewed bytes.\n\nHistorical plan-time inventory SHA: `8EAE6D549DC6C05B45AE4DF545CDA52B1D82EEDDF5FA606C4657B7E825D25079`; observed counts 443 paths/251 MAPPED/192 EXCLUDED. Full-status freshness was NOT_RUN during concurrent H01 work.\n\nTransport complete; files touched none; read-only ownership released."
+        }
+      ],
+      "internal_chat_message_metadata_passthrough": {
+        "turn_id": "01a13ac2-69fb-7bf3-85fb-84c77e11463d",
+        "create_time": 1791992398.0908089
+      }
+    },
+    "metadata": {
+      "client_authored": false,
+      "user_input_order": 6651
+    }
+  }
+}

@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Exact raw pre-edit snapshot of every discovered centralized strings.xml for bounded U19/U24 educational copy changes; inherited resource bytes preserved.",
+  "createdAtUtc": "2026-10-19T05:55:23.106Z",
+  "fileCount": 75,
+  "archive": "baseline-strings.zip",
+  "archiveSha256": "4103139f75fbb3d66e01dd8b35c0558c3901e6b75623a8cce2e5dbda0eaecf56",
+  "archiveFormat": "ZIP stored entries; raw bytes unchanged",
+  "ownedKeys": [
+    "exp_gun_type_influence",
+    "exp_caliber_influence",
+    "exp_caliber_preset_specs"
+  ],
+  "files": [
+    {
+      "path": "core/common/src/main/res/values/strings.xml",
+      "bytes": 59373,
+      "sha256": "d13ad2f0ebc61240623c235152ba33ea34d3a3b13355d72856411eaf6070bca6"
+    },
+    {
+      "path": "core/common/src/main/res/values-af/strings.xml",
+      "bytes": 59400,
+      "sha256": "5e38e4ba1ad78bcc3d010259825616ff87ed8008b72c5022979d521cc96315d9"
+    },
+    {
+      "path": "core/common/src/main/res/values-am/strings.xml",
+      "bytes": 74791,
+      "sha256": "33a994f45b7400bf6e7f14ade14a163d01d140d3534001d34b311ce8565bece5"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar/strings.xml",
+      "bytes": 72297,
+      "sha256": "0f6faf2c2d49481bc81fdb999d24d51b8eb757d36cca298f83c299a9ed75ec05"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rEG/strings.xml",
+      "bytes": 72297,
+      "sha256": "0f6faf2c2d49481bc81fdb999d24d51b8eb757d36cca298f83c299a9ed75ec05"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rIL/strings.xml",
+      "bytes": 72297,
+      "sha256": "0f6faf2c2d49481bc81fdb999d24d51b8eb757d36cca298f83c299a9ed75ec05"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rIQ/strings.xml",
+      "bytes": 72297,
+      "sha256": "0f6faf2c2d49481bc81fdb999d24d51b8eb757d36cca298f83c299a9ed75ec05"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rLB/strings.xml",
+      "bytes": 72297,
+      "sha256": "0f6faf2c2d49481bc81fdb999d24d51b8eb757d36cca298f83c299a9ed75ec05"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rMA/strings.xml",
+      "bytes": 72297,
+      "sha256": "0f6faf2c2d49481bc81fdb999d24d51b8eb757d36cca298f83c299a9ed75ec05"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rSD/strings.xml",
+      "bytes": 72297,
+      "sha256": "0f6faf2c2d49481bc81fdb999d24d51b8eb757d36cca298f83c299a9ed75ec05"
+    },
+    {
+      "path": "core/common/src/main/res/values-az/strings.xml",
+      "bytes": 64594,
+      "sha256": "2b330554713cbe6ed329e60f327ce987367e5e58c3ee4b52aec186089a4f3578"
+    },
+    {
+      "path": "core/common/src/main/res/values-be/strings.xml",
+      "bytes": 79379,
+      "sha256": "040787588cc1c4be3c07222ab952765245300d4cf874b7018cab8831c17b1ab8"
+    },
+    {
+      "path": "core/common/src/main/res/values-bg/strings.xml",
+      "bytes": 79003,
+      "sha256": "e65b8571e53f2dae9ec5e0445192e8857d7cfe844c4eb7bde96517c88fa2c9fb"
+    },
+    {
+      "path": "core/common/src/main/res/values-bn/strings.xml",
+      "bytes": 88321,
+      "sha256": "eee2f759910ea8553fcf89f7b4cda443769179edf23d8688b0ddf4a9ca87350e"
+    },
+    {
+      "path": "core/common/src/main/res/values-ca/strings.xml",
+      "bytes": 63114,
+      "sha256": "ec032a6af992ff0f0b4da0301759caa49efbc96350b96d19ee1605da7b5834b4"
+    },
+    {
+      "path": "core/common/src/main/res/values-cs/strings.xml",
+      "bytes": 62427,
+      "sha256": "6388d5c7caa594edfad8a611dd6a596e93999a1f28bfe5f00ca50672e90b99f6"
+    },
+    {
+      "path": "core/common/src/main/res/values-da/strings.xml",
+      "bytes": 60112,
+      "sha256": "1bb9474e4c50949d943dc0624632c178973b2fe9454795c7497209348c35053e"
+    },
+    {
+      "path": "core/common/src/main/res/values-de/strings.xml",
+      "bytes": 62099,
+      "sha256": "a5a08b1f97862e8e3a673f91f3f668173c7e74383b019b58efec089cd0b07871"
+    },
+    {
+      "path": "core/common/src/main/res/values-el/strings.xml",
+      "bytes": 78980,
+      "sha256": "c543fa0d754e734c8ef6127c7da04bcf32f0927036d5c01e89bc53bfad44ee1a"
+    },
+    {
+      "path": "core/common/src/main/res/values-en-rGB/strings.xml",
+      "bytes": 59378,
+      "sha256": "10f477ee9612dc48e5d5033cb5150570f8d84b7789e346b95915b0304684c729"
+    },
+    {
+      "path": "core/common/src/main/res/values-en-rUS/strings.xml",
+      "bytes": 59373,
+      "sha256": "d13ad2f0ebc61240623c235152ba33ea34d3a3b13355d72856411eaf6070bca6"
+    },
+    {
+      "path": "core/common/src/main/res/values-es/strings.xml",
+      "bytes": 61942,
+      "sha256": "c57d14c1a200510e6b469c01a524c56169e529a0f9f3a7f6f6fb4c5373f34f3d"
+    },
+    {
+      "path": "core/common/src/main/res/values-et/strings.xml",
+      "bytes": 60303,
+      "sha256": "e71bae9749f58a8c5685067140ab049611fed7141f72a465acb9de10edba7c42"
+    },
+    {
+      "path": "core/common/src/main/res/values-fa/strings.xml",
+      "bytes": 72790,
+      "sha256": "627615e28842d90debc67a47a2f73c61ba9db5f91c2ac2d2f77154a6e6353510"
+    },
+    {
+      "path": "core/common/src/main/res/values-fi/strings.xml",
+      "bytes": 61881,
+      "sha256": "53f0502dbff677ec6956f13861c00ff13ade90206b9bea3772e30f84683bad13"
+    },
+    {
+      "path": "core/common/src/main/res/values-fil/strings.xml",
+      "bytes": 59698,
+      "sha256": "d003e4d35fd884322db27fbb98a18ca75dd374f32ce371c4a7a5ca3cab184943"
+    },
+    {
+      "path": "core/common/src/main/res/values-fr/strings.xml",
+      "bytes": 64443,
+      "sha256": "77cd6b650794e3040bde06f73218d11c1fe9ba4d9c4593e825f3423838666687"
+    },
+    {
+      "path": "core/common/src/main/res/values-gu/strings.xml",
+      "bytes": 84451,
+      "sha256": "c58e1eed34186a350bfbcdc0aeb975e06257b0b73f406553dd1d855d96b1d369"
+    },
+    {
+      "path": "core/common/src/main/res/values-he/strings.xml",
+      "bytes": 67156,
+      "sha256": "6a8ad3ccb137f8ee5095bf1c50f75bc89c5f0ce2a796bf2668cbc25169c67071"
+    },
+    {
+      "path": "core/common/src/main/res/values-hi/strings.xml",
+      "bytes": 64622,
+      "sha256": "eaa61cb75b09a11506495627274e24ae8a571c724e93826a6aa6541c989c0f31"
+    },
+    {
+      "path": "core/common/src/main/res/values-hr/strings.xml",
+      "bytes": 60978,
+      "sha256": "8815be30bd27f3a24bf95a603c3894636ed22f66a01a2efabcf938bf011ea5c7"
+    },
+    {
+      "path": "core/common/src/main/res/values-hu/strings.xml",
+      "bytes": 64858,
+      "sha256": "64907f2a3d455cd5a1aac189e6f8233dbf5f3e9bd2fdbabfb66b421c5d9d3859"
+    },
+    {
+      "path": "core/common/src/main/res/values-hy/strings.xml",
+      "bytes": 80237,
+      "sha256": "8b8894b0bf58e29317dfbc16791f88085d5f79e61584f9d4b31e83626bf42533"
+    },
+    {
+      "path": "core/common/src/main/res/values-id/strings.xml",
+      "bytes": 59323,
+      "sha256": "1ced0f19f09abafd8141be658b205c54a0b1a8171aee57ab6ce324de19495524"
+    },
+    {
+      "path": "core/common/src/main/res/values-in/strings.xml",
+      "bytes": 59323,
+      "sha256": "1ced0f19f09abafd8141be658b205c54a0b1a8171aee57ab6ce324de19495524"
+    },
+    {
+      "path": "core/common/src/main/res/values-it/strings.xml",
+      "bytes": 63224,
+      "sha256": "ab2c1eb2822e01ce244b1abee17c49cf8c55eca41e8474de113e8a55ad29ea7a"
+    },
+    {
+      "path": "core/common/src/main/res/values-iw/strings.xml",
+      "bytes": 67156,
+      "sha256": "6a8ad3ccb137f8ee5095bf1c50f75bc89c5f0ce2a796bf2668cbc25169c67071"
+    },
+    {
+      "path": "core/common/src/main/res/values-ja/strings.xml",
+      "bytes": 67627,
+      "sha256": "3c2e96dd8178825f22f9a734fa6a0f5783a77a800b26b12cc66ad034a0e05471"
+    },
+    {
+      "path": "core/common/src/main/res/values-ka/strings.xml",
+      "bytes": 96824,
+      "sha256": "a8658f406d87a7b82c4d5dd6958a26624bad8e2c87d90472d5c09caba4d7b503"
+    },
+    {
+      "path": "core/common/src/main/res/values-kk/strings.xml",
+      "bytes": 76903,
+      "sha256": "03cc17e063d55d4af0d0d6d48406bdcc4cd1579484c9db2e6a201c25755c7071"
+    },
+    {
+      "path": "core/common/src/main/res/values-km/strings.xml",
+      "bytes": 91574,
+      "sha256": "59a1a0fadc121af634d18e8308fd898323bc59663ae314201705070e4a61beb4"
+    },
+    {
+      "path": "core/common/src/main/res/values-kn/strings.xml",
+      "bytes": 92882,
+      "sha256": "d89694d44268fb4de9aa80eb7210ccc9b30ec40ede8661ba694aff2af32c7391"
+    },
+    {
+      "path": "core/common/src/main/res/values-ko/strings.xml",
+      "bytes": 59740,
+      "sha256": "7adb77994d4c418cad6e95f73824d63f3fedc3e164ad3e30fabf009290181934"
+    },
+    {
+      "path": "core/common/src/main/res/values-lt/strings.xml",
+      "bytes": 63027,
+      "sha256": "9ffeca0312892027a44b1f811de619a43b234b022505fcffb7d2072f9c35fa45"
+    },
+    {
+      "path": "core/common/src/main/res/values-lv/strings.xml",
+      "bytes": 62789,
+      "sha256": "945923098e29d035a9eb9e048bcab7316a77c536e2979183105ba7d6261423bd"
+    },
+    {
+      "path": "core/common/src/main/res/values-ml/strings.xml",
+      "bytes": 97881,
+      "sha256": "c9863a07c09e077977b6b41d3da0fbd3f96de72590dc3dbf35f4c510931a6721"
+    },
+    {
+      "path": "core/common/src/main/res/values-mr/strings.xml",
+      "bytes": 85022,
+      "sha256": "5610d02859b8c264738667c1be58a7315ae5a397f8584a39feffb49dacd1c493"
+    },
+    {
+      "path": "core/common/src/main/res/values-ms/strings.xml",
+      "bytes": 61130,
+      "sha256": "fd02d719288a1a672a85b19c49536771559294068b7d4fa381cc81e08b60a406"
+    },
+    {
+      "path": "core/common/src/main/res/values-my/strings.xml",
+      "bytes": 98688,
+      "sha256": "77668d3fb22d9197a329935dc398e99907d6f8a1c8d9f7baebf13c2d1bb74ed7"
+    },
+    {
+      "path": "core/common/src/main/res/values-nb/strings.xml",
+      "bytes": 59894,
+      "sha256": "14250e6749043a38005e18d3873a6bd90ef0575f3dce840b303c05d987fdc15d"
+    },
+    {
+      "path": "core/common/src/main/res/values-ne/strings.xml",
+      "bytes": 91544,
+      "sha256": "0ea2711739781b6ccf50c853d01d93505aacc27cc350126205755d3017cf7fa9"
+    },
+    {
+      "path": "core/common/src/main/res/values-nl/strings.xml",
+      "bytes": 60759,
+      "sha256": "f35bc46f8d1adf37fc8bd3d11f6192b19368762fbb4b07c52279256d31500f41"
+    },
+    {
+      "path": "core/common/src/main/res/values-no/strings.xml",
+      "bytes": 59894,
+      "sha256": "14250e6749043a38005e18d3873a6bd90ef0575f3dce840b303c05d987fdc15d"
+    },
+    {
+      "path": "core/common/src/main/res/values-pa/strings.xml",
+      "bytes": 85439,
+      "sha256": "7c7ed7c26d52a90491a023c185146ecae3ac0b40d9c80b4ef97712f1af0f400b"
+    },
+    {
+      "path": "core/common/src/main/res/values-pl/strings.xml",
+      "bytes": 62298,
+      "sha256": "7ef6eaea54265c8a397d85bf2334744601b8e18c4d9ba5575fe83330a6546f07"
+    },
+    {
+      "path": "core/common/src/main/res/values-pt/strings.xml",
+      "bytes": 62779,
+      "sha256": "79a604e3d927b043fa87226d3aced5fd534e2c37282adc567df13d26e64eb9e2"
+    },
+    {
+      "path": "core/common/src/main/res/values-ro/strings.xml",
+      "bytes": 63768,
+      "sha256": "ff7c1e09ddbe6447cf2fcd636fd1aa665ca330d5c739c8298b79468fff32d386"
+    },
+    {
+      "path": "core/common/src/main/res/values-ru/strings.xml",
+      "bytes": 76341,
+      "sha256": "567fac4c3fdf11786394952e32d81a861de40c7f9debae12a5796a52584633b8"
+    },
+    {
+      "path": "core/common/src/main/res/values-si/strings.xml",
+      "bytes": 88725,
+      "sha256": "630b44188ed0dcd2eafb84c9467246bba734b1d54106d1d549ee2bdfc18abdd7"
+    },
+    {
+      "path": "core/common/src/main/res/values-sk/strings.xml",
+      "bytes": 61912,
+      "sha256": "13f950f56bb04b46f181c82e6174e1f00479fa5d884a7687cb1216f64f95be3c"
+    },
+    {
+      "path": "core/common/src/main/res/values-sl/strings.xml",
+      "bytes": 60668,
+      "sha256": "1cf5a10a43b96d298ef2ce04b1371f7200828fd9b1f34b5ffeeaa610f02c8224"
+    },
+    {
+      "path": "core/common/src/main/res/values-sr/strings.xml",
+      "bytes": 76732,
+      "sha256": "b890cd3310b72dbea15d722534bf80fcebb81fd38488744170ed9318f4c056e9"
+    },
+    {
+      "path": "core/common/src/main/res/values-sv/strings.xml",
+      "bytes": 60421,
+      "sha256": "754ba7045cdc70825e61dbf86cc646ccc18af3010418b8ca336b60d3838dcf45"
+    },
+    {
+      "path": "core/common/src/main/res/values-sw/strings.xml",
+      "bytes": 61124,
+      "sha256": "b97c7df3615a292588c308fe0b87a73cf733d484ab16baac128e29db3cac350f"
+    },
+    {
+      "path": "core/common/src/main/res/values-ta/strings.xml",
+      "bytes": 97441,
+      "sha256": "f2ee9f35a97a23a458b8af54e78c91ac47d9dbc4193bb1f824cf8c6f932c536d"
+    },
+    {
+      "path": "core/common/src/main/res/values-te/strings.xml",
+      "bytes": 93473,
+      "sha256": "c65ea29cded78e08e1f1cd515db3e2dadd4e689285ca503f314254451ac52ed9"
+    },
+    {
+      "path": "core/common/src/main/res/values-th/strings.xml",
+      "bytes": 85738,
+      "sha256": "11acf78ae52fcd954dc623837ffafb6f08277439c7cad47e590f443ffe912466"
+    },
+    {
+      "path": "core/common/src/main/res/values-tl/strings.xml",
+      "bytes": 59698,
+      "sha256": "d003e4d35fd884322db27fbb98a18ca75dd374f32ce371c4a7a5ca3cab184943"
+    },
+    {
+      "path": "core/common/src/main/res/values-tr/strings.xml",
+      "bytes": 62551,
+      "sha256": "0cf6b25ee49a864d01569fe65ba86adc3a2a3baf38b1e6a690627f3fe39d3dbe"
+    },
+    {
+      "path": "core/common/src/main/res/values-uk/strings.xml",
+      "bytes": 77040,
+      "sha256": "5df2510c5fc5a8aaa5795ebd42836084c2e7aa0267352f0682fe7aabe5131f6f"
+    },
+    {
+      "path": "core/common/src/main/res/values-ur/strings.xml",
+      "bytes": 72554,
+      "sha256": "054d0e89228b94aa6ae20950ff0b89fe994a33c924c7244e0f3be6ba3bffc5eb"
+    },
+    {
+      "path": "core/common/src/main/res/values-uz/strings.xml",
+      "bytes": 63602,
+      "sha256": "9e2d3f5b666e79ce46da06786c668197887bc92550bce8a0ee34756e5f9ea81d"
+    },
+    {
+      "path": "core/common/src/main/res/values-vi/strings.xml",
+      "bytes": 60000,
+      "sha256": "e3f8f0df0237d97869749e775636787d4f9758bdae10605388720ed0ce269e99"
+    },
+    {
+      "path": "core/common/src/main/res/values-zh-rCN/strings.xml",
+      "bytes": 59151,
+      "sha256": "92ebc17c65f3a04cc1e86dfa6f9d24831349daa0871156edc9996955f15a67de"
+    },
+    {
+      "path": "core/common/src/main/res/values-zh-rTW/strings.xml",
+      "bytes": 59446,
+      "sha256": "d72ac80f962723913292ce53ba76475ef298c00e4766a52b41867112cf6b2199"
+    }
+  ],
+  "nativeFluency": "UNVERIFIED",
+  "nativeCommands": "NOT_RUN"
+}

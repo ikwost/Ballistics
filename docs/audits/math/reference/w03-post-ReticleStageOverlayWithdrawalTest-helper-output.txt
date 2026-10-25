@@ -1,0 +1,4 @@
+PASS: ReticleStageOverlayWithdrawalTest (unit, :app)
+
+HELPER_EXIT=0
+OUTPUT_SCOPE=runner emitted excerpt/status; not complete Gradle output

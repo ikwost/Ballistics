@@ -1,0 +1,14 @@
+[
+    {
+        "sha256":  "D1555685476A1A7396618E3DA992DA3A14413823519E4C0FFEAD27E477878A30",
+        "path":  "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt"
+    },
+    {
+        "sha256":  "CEE68A2F9734460F55425F51B2710F3AA5DA91CCF00C9F9431E2F9CFB34EBD85",
+        "path":  "app/src/test/java/com/eli/ballisticspec/ui/navigation/HitFactorRouteReentryFixture.kt"
+    },
+    {
+        "sha256":  "7912EE6BD88C2B8A4B7BC1216AE551CD12B7C6DDABE0DD1183E390B4FE0218B5",
+        "path":  "app/src/test/java/com/eli/ballisticspec/ui/navigation/HitFactorRouteReentryTest.kt"
+    }
+]

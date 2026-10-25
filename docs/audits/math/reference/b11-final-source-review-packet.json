@@ -1,0 +1,533 @@
+{
+  "status": "B11 finalsource/tests/observationalperformance frozen for highreview; no documentation update yet",
+  "preparation_high_pass_sha": "CF819F9503A66DD67258BAFFEB19EF6AB43701113B546F0EADE5007E244F68F5",
+  "source_scope": "Only2require guards: effectivebulletMassKg finitepositive immediatelyafterunchangedgrains*GRAIN_TO_KG; energyfinite>=0 immediatelyafterEXACTold0.5f*bulletMassKg*interpV*interpV andbeforerowpublication. Originalraw>1?raw:preset fallback/constants/formulaorder/solver/integration/units/presets/publicAPI unchanged. No graincap/physicsclaims.",
+  "history": "Original9/4RED@13:51:12.109Z preserved; expanded10/5 adds planned actualfinite1e38UseCasecase beforeguards. Five genuineREDs+fivealreadyPASScontrols; fallbackbits exact/ratio2e-6 fixed pretest. Recovery assertions following firstbadfailure wereunreachedinRED; final10/10 nowexecutesactualrecovery.",
+  "gates": [
+    {
+      "class": "b11-final-BallisticEnergyBoundaryTest.xml",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "timestamp_utc": "2026-10-08T13:56:37.928Z"
+    },
+    {
+      "class": "b11-final-BallisticEnergyPerformanceProbeTest.xml",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "timestamp_utc": "2026-10-08T13:58:14.793Z"
+    },
+    {
+      "class": "b11-final-BallisticTrajectoryMathTest.xml",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "timestamp_utc": "2026-10-08T13:56:55.354Z"
+    },
+    {
+      "class": "b11-final-BallisticTrajectoryReferenceTest.xml",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "timestamp_utc": "2026-10-08T13:57:44.441Z"
+    },
+    {
+      "class": "b11-final-BallisticTrajectoryUnreachableTest.xml",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "timestamp_utc": "2026-10-08T13:57:59.958Z"
+    },
+    {
+      "class": "b11-final-CalculateBallisticTrajectoryUseCaseTest.xml",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "timestamp_utc": "2026-10-08T13:57:11.345Z"
+    },
+    {
+      "class": "b11-final-ResolveBallisticTrajectoryParamsUseCaseTest.xml",
+      "tests": "11",
+      "failures": "0",
+      "errors": "0",
+      "timestamp_utc": "2026-10-08T13:57:28.708Z"
+    }
+  ],
+  "performance": "Defaultprobe62gr distinctfrom175grboundary;samebyteprobebeforeafter onlypaired;rawtimingsandsortedcallingthreadallocations retained. No causal/stablelatency claim.",
+  "resources_canvas": "No writes/native retries/build/schema changes. W07domain/docs protectedsets unchanged; oldCanvasbaselineBLOCKEDNOTEXECUTED andresourceownershippending.",
+  "xml": [
+    {
+      "path": "docs/audits/math/reference/b11-boundary-expanded-prerepair.xml",
+      "name": "com.eli.ballisticspec.domain.util.BallisticEnergyBoundaryTest",
+      "tests": "10",
+      "skipped": "0",
+      "failures": "5",
+      "errors": "0",
+      "timestamp": "2026-10-08T13:52:37.955Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.2"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-boundary-prerepair.xml",
+      "name": "com.eli.ballisticspec.domain.util.BallisticEnergyBoundaryTest",
+      "tests": "9",
+      "skipped": "0",
+      "failures": "4",
+      "errors": "0",
+      "timestamp": "2026-10-08T13:51:12.109Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.198"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticEnergyBoundaryTest.xml",
+      "name": "com.eli.ballisticspec.domain.util.BallisticEnergyBoundaryTest",
+      "tests": "10",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T13:56:37.928Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.192"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticEnergyPerformanceProbeTest.xml",
+      "name": "com.eli.ballisticspec.domain.util.BallisticEnergyPerformanceProbeTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T13:58:14.793Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.135"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryMathTest.xml",
+      "name": "com.eli.ballisticspec.domain.util.BallisticTrajectoryMathTest",
+      "tests": "7",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T13:56:55.354Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.06"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryReferenceTest.xml",
+      "name": "com.eli.ballisticspec.domain.util.BallisticTrajectoryReferenceTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T13:57:44.441Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.057"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryUnreachableTest.xml",
+      "name": "com.eli.ballisticspec.domain.util.BallisticTrajectoryUnreachableTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T13:57:59.958Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.05"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-CalculateBallisticTrajectoryUseCaseTest.xml",
+      "name": "com.eli.ballisticspec.domain.usecase.CalculateBallisticTrajectoryUseCaseTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T13:57:11.345Z",
+      "hostname": "ELIYAHUOST",
+      "time": "1.185"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-ResolveBallisticTrajectoryParamsUseCaseTest.xml",
+      "name": "com.eli.ballisticspec.domain.usecase.ResolveBallisticTrajectoryParamsUseCaseTest",
+      "tests": "11",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T13:57:28.708Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.068"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-probe-before.xml",
+      "name": "com.eli.ballisticspec.domain.util.BallisticEnergyPerformanceProbeTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T13:51:55.016Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.138"
+    }
+  ],
+  "protected_reviewed_packets": [
+    {
+      "packet": "docs/audits/math/reference/w07-final-domain-source-review-packet.json",
+      "sha256": "EC022C2434B1AE584ACC20F898E35E1F3EC476C2D43E75B007B8F422592F479B",
+      "pins_verified": 242
+    },
+    {
+      "packet": "docs/audits/math/reference/w07-partial-domain-documentation-review-packet.json",
+      "sha256": "02AFE585CC3FA22AAF1FAE9F76768BDCE494EFC37D3C2D4870FDB2680C530CC1",
+      "pins_verified": 23
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateBallisticTrajectoryUseCase.kt",
+      "sha256": "0ADACD7E05FDEB0CCF1167994C465A8E32A395AF19EC097C8EF130F8EF026480"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResolveBallisticTrajectoryParamsUseCase.kt",
+      "sha256": "CB01164334918E01C5B5A432BBC4C0CB2D1B2A90C92A2B4F967D4A7ADCD5D37D"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt",
+      "sha256": "0DA48688D87186688E8AFA72D3C3CAAA1ECD3787FA0FD49899F39731D9F48D9E"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticEnergyBoundaryTest.kt",
+      "sha256": "DEE6E43AF77E2FBB8CD61EF88180ADFB08956323F73F19958E9FE33AF57DE6E6"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticEnergyPerformanceProbeTest.kt",
+      "sha256": "13A7206A58FF726F44EB9CD38E7664F6059CE0E780E338866FB12FF108EFD2B5"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMathTest.kt",
+      "sha256": "7D9A98CFDFAA3C9CA254B36909899FBDD8098DAE1DF5DC45B4837E199CF9F6B8"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryReferenceTest.kt",
+      "sha256": "5AC473C1607602DD14882D7C44D5F8799FFC40D7F2BD628F90F2410F5838331E"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryUnreachableTest.kt",
+      "sha256": "01E335D33AC989B53DE6A968D4EAB2CF8F18CC3825C39C402E345A221E9B9C8D"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/CalculationPerformanceProbeTest.kt",
+      "sha256": "4BF0383F674C422C48169E86C89F7F46319F9B4370444814DC5F00086C52F4F8"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-before-BallisticTrajectoryMath.kt.snapshot",
+      "sha256": "13ACEC7F1D93267E3DBFA0BC01B3135FD466B286F059A07814A53A4C967B68CC"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-before-BallisticTrajectoryMathTest.kt.snapshot",
+      "sha256": "7D9A98CFDFAA3C9CA254B36909899FBDD8098DAE1DF5DC45B4837E199CF9F6B8"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-before-BallisticTrajectoryReferenceTest.kt.snapshot",
+      "sha256": "5AC473C1607602DD14882D7C44D5F8799FFC40D7F2BD628F90F2410F5838331E"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-before-BallisticTrajectoryUnreachableTest.kt.snapshot",
+      "sha256": "01E335D33AC989B53DE6A968D4EAB2CF8F18CC3825C39C402E345A221E9B9C8D"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-before-CalculateBallisticTrajectoryUseCase.kt.snapshot",
+      "sha256": "0ADACD7E05FDEB0CCF1167994C465A8E32A395AF19EC097C8EF130F8EF026480"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-before-CalculationPerformanceProbeTest.kt.snapshot",
+      "sha256": "4BF0383F674C422C48169E86C89F7F46319F9B4370444814DC5F00086C52F4F8"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-before-performance-summary.json",
+      "sha256": "BD6AECEA636D3372ACC1820EE3F9D8685BE6735C3E8C7820989A6B0D21871958"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-before-ResolveBallisticTrajectoryParamsUseCase.kt.snapshot",
+      "sha256": "CB01164334918E01C5B5A432BBC4C0CB2D1B2A90C92A2B4F967D4A7ADCD5D37D"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-boundary-expanded-prerepair.xml",
+      "sha256": "A3D18BAB894A0F63107A16B6E73FDD9F8CE79A9763FC3BC6EACFA97EEF5D2AB7"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-boundary-expanded-red-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-boundary-expanded-red-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-boundary-expanded-red-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-boundary-expanded-red-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-boundary-expanded-red.init.gradle",
+      "sha256": "FE06C2422FD36DD6D080D8830DBD9DA3C4E717D8FC0A96C32FCC14C053D742D4"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-boundary-expanded10.kt.snapshot",
+      "sha256": "DEE6E43AF77E2FBB8CD61EF88180ADFB08956323F73F19958E9FE33AF57DE6E6"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-boundary-initial9.kt.snapshot",
+      "sha256": "B2C6800650EE361006EE21B11195FE8729A55EA2CBBE1264B503A8FB5FBE5F32"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-boundary-prerepair.xml",
+      "sha256": "FA57184085EF90C48FCEAA8D46FC055DE0C4611C589E19842EECF5EC205D633D"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-boundary-red-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-boundary-red-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-boundary-red-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-boundary-red-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-boundary-red.init.gradle",
+      "sha256": "8C886912A5B7E607DD6694635DAC99EFD0D0572144001FA98ACAABD0EE4BF463"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-current-inherited-diff.snapshot",
+      "sha256": "6E5E95A0728D03384DDD07FB798748707CFFF01CE2D3B004D84C117C434CC2C3"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticEnergyBoundaryTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticEnergyBoundaryTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticEnergyBoundaryTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticEnergyBoundaryTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticEnergyBoundaryTest.init.gradle",
+      "sha256": "266F07EBB67C3F99E8C80A905EB5E8F4117E8775AA3D971F5B8ADF8E0CE4272E"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticEnergyBoundaryTest.xml",
+      "sha256": "1BA60509A426CA2274805527EE6CEC09E198AE721A2CE990DD2B9E15CC139ACB"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticEnergyPerformanceProbeTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticEnergyPerformanceProbeTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticEnergyPerformanceProbeTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticEnergyPerformanceProbeTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticEnergyPerformanceProbeTest.init.gradle",
+      "sha256": "14F310171418B5439C207D9708CEAF7E264D6BEF7A9C55BDB83D31EA87192B75"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticEnergyPerformanceProbeTest.xml",
+      "sha256": "2BFB1ED34E2D3192A025612F7C2746B962709357E829EE6C7FC702FF3CF0F135"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryMathTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryMathTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryMathTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryMathTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryMathTest.init.gradle",
+      "sha256": "52EBAE69C079E54401F21E33B328E087B3FF717D6B26E4F74F71EEF206533591"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryMathTest.xml",
+      "sha256": "3112D094530D548AFB875E3BD4E1C51CA3F1BF32E74E5B9E6E14B3B5DF866F46"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryReferenceTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryReferenceTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryReferenceTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryReferenceTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryReferenceTest.init.gradle",
+      "sha256": "7875D29AF9E7FFF12296A0D621B933E29F8FC064F0A14F9FF863DBC4C85EB628"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryReferenceTest.xml",
+      "sha256": "D1011F35E34D763D751BA31D330621A92171FA59F98B5CCF46BA3DD7596B0E2A"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryUnreachableTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryUnreachableTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryUnreachableTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryUnreachableTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryUnreachableTest.init.gradle",
+      "sha256": "9799CAC3FAFC6093E09C2027B6A8D6F2CF1E853E182C03CBB047DC2C316011A1"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-BallisticTrajectoryUnreachableTest.xml",
+      "sha256": "3EEBB5CA4447F2B9CCD2EEB94113A85A87ECB360DD3F3FB166D6FC12724FD01D"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-CalculateBallisticTrajectoryUseCaseTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-CalculateBallisticTrajectoryUseCaseTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-CalculateBallisticTrajectoryUseCaseTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-CalculateBallisticTrajectoryUseCaseTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-CalculateBallisticTrajectoryUseCaseTest.init.gradle",
+      "sha256": "4E3226B29CE45199B1B4849F0D10B7A160BAFCC06D5965FBD4FC439CFE72352C"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-CalculateBallisticTrajectoryUseCaseTest.xml",
+      "sha256": "EACF9C9D191BDE1D53B36CC5BAFC542F63304DD8F67BC842B0F37943AE51260E"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-ResolveBallisticTrajectoryParamsUseCaseTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-ResolveBallisticTrajectoryParamsUseCaseTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-ResolveBallisticTrajectoryParamsUseCaseTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-ResolveBallisticTrajectoryParamsUseCaseTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-ResolveBallisticTrajectoryParamsUseCaseTest.init.gradle",
+      "sha256": "596DEFD507D64DAA072E476ABFD6D5A1FC85A8F88A89CB138CB28234E48C8331"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-ResolveBallisticTrajectoryParamsUseCaseTest.xml",
+      "sha256": "D18038641C1D444FFEAAD3A7D02D84E5A9488241E9DA17A994AB5B79092AA450"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-paired-performance-summary.json",
+      "sha256": "12A3DA08C0A8C0DF606DFEEF996FEF3211FF6E97AF3D6EB1F90C47B5B66D7772"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-preparation-review-packet.json",
+      "sha256": "CF819F9503A66DD67258BAFFEB19EF6AB43701113B546F0EADE5007E244F68F5"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-pretest-BallisticEnergyBoundaryTest.kt.snapshot",
+      "sha256": "B2C6800650EE361006EE21B11195FE8729A55EA2CBBE1264B503A8FB5FBE5F32"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-pretest-BallisticEnergyPerformanceProbeTest.kt.snapshot",
+      "sha256": "13A7206A58FF726F44EB9CD38E7664F6059CE0E780E338866FB12FF108EFD2B5"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-pretest-fixture-pins.json",
+      "sha256": "A3D388460ED832CB376EA62BD2A25A7D6892E0E9D1DA3882C6F821347C4BFD0D"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-pretest-reference-plan.json",
+      "sha256": "E48D5D0D0CB134765C8BE2280B7F8B0B70D25A30E5B6DBD3ACDB0297BF002020"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-probe-before-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-probe-before-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-probe-before-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-probe-before-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-probe-before.init.gradle",
+      "sha256": "6CEEE8DD86E7DF7860592B2461B13FF2C3E46F858D58F5D7FF8807F282868F22"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-probe-before.xml",
+      "sha256": "02800C56AEFA891B7677D5431493EA89817DAC18822CA12277E0D96E0C9450EB"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-production-guards-own.diff",
+      "sha256": "8B9B1EF5680C8A919FC7B11DB2790A98B9CDB2DCA3E0CBBBD755517050E64781"
+    }
+  ]
+}

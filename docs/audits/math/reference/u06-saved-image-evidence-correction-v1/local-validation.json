@@ -1,0 +1,9 @@
+{
+  "utf8_no_bom": "PASS",
+  "json_parse": "PASS",
+  "markdown_metadata_local_links": "PASS",
+  "owned_reference_indexes": "PASS",
+  "historical_aliases_and_stream_derivations": "PASS",
+  "checked_files": 18,
+  "scope": "local only; full repository gates deferred"
+}

@@ -1,0 +1,77 @@
+{
+  "status": "T17 tag-only mechanical preparation; equivalence review pending; tests NOT_RUN",
+  "changes": "Only two testTag modifiers plus their imports. No glyph, layout, callback or numeric behavior repair.",
+  "proof": [
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TurretDialTile.kt",
+      "original_sha": "422A8FDB66675371B44677AD7BEFAC479A320A9BC8FB4D07CEF1C96FC879F24F",
+      "tagged_sha": "1505FDB19C979DDE0A27F69117BB9DF4355EDECD93F0CD7569151790D1F27AD1",
+      "inverse_bytes_exact": true,
+      "snapshot": "t17-turret-tagged.kt.txt"
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+      "original_sha": "25C1A322C54E29E7BA4BC45AD5C3DAE20DE29A1F2EF5E2D3D13C0F6875534698",
+      "tagged_sha": "D85439F74AAEAD074B742C1DF1C0719BBF1D8878FFB6C8A73225F1B7C5DBDF23",
+      "inverse_bytes_exact": true,
+      "snapshot": "t17-compact-tagged.kt.txt"
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasActionSidebar.kt",
+      "original_sha": "43B16B69DD56DBA2C363C06606390D496C1452CBD682EB9334AD28239DA691C1",
+      "tagged_sha": "43B16B69DD56DBA2C363C06606390D496C1452CBD682EB9334AD28239DA691C1",
+      "inverse_bytes_exact": true,
+      "snapshot": "t17-sidebar-tagged.kt.txt"
+    }
+  ],
+  "pins": [
+    {
+      "path": "docs/audits/math/reference/t17-baseline-source-pins.json",
+      "sha256": "8514DEB4BED5A80540700BB8D9B9BEE1B4B764D1BC95DE12C38CA182D66A75EC"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-baseline-status.txt",
+      "sha256": "A0F4FA1371D952E899073A80CB6E113EC45C870B5DF7BD933C5B51FAAB75C2C3"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-baseline-owned-files.diff",
+      "sha256": "FD387CD70E70D32C330D9D4781D17478359BCDA91C19706C555A6409C0F50EAB"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-turret-tagged.kt.txt",
+      "sha256": "1505FDB19C979DDE0A27F69117BB9DF4355EDECD93F0CD7569151790D1F27AD1"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-compact-tagged.kt.txt",
+      "sha256": "D85439F74AAEAD074B742C1DF1C0719BBF1D8878FFB6C8A73225F1B7C5DBDF23"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-sidebar-tagged.kt.txt",
+      "sha256": "43B16B69DD56DBA2C363C06606390D496C1452CBD682EB9334AD28239DA691C1"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-turret-tagged.kt.txt.diff",
+      "sha256": "EDF4513F7534B724CB4C4F7299CD9A419A6AF19FCF09E3032FB3DC14651130B8"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-compact-tagged.kt.txt.diff",
+      "sha256": "E7F19AC76F4CA73EC151745427F8A62F7AC81EE421D103CC2D690821928DBA4D"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-sidebar-tagged.kt.txt.diff",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-turret-before.kt.txt",
+      "sha256": "422A8FDB66675371B44677AD7BEFAC479A320A9BC8FB4D07CEF1C96FC879F24F"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-compact-before.kt.txt",
+      "sha256": "25C1A322C54E29E7BA4BC45AD5C3DAE20DE29A1F2EF5E2D3D13C0F6875534698"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-sidebar-before.kt.txt",
+      "sha256": "43B16B69DD56DBA2C363C06606390D496C1452CBD682EB9334AD28239DA691C1"
+    }
+  ]
+}

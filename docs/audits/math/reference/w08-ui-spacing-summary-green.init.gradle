@@ -1,0 +1,78 @@
+// Invocation-only compiler harness. No source/config edits or manual cache deletion.
+// Verified KGP2.4.20 property precedence: project extraProperties before first lookup.
+def records = []
+def prefix = 'w08-ui-spacing-summary-green'
+def writeNew = { name, fields ->
+    def artifact = new File(gradle.rootProject.rootDir, "docs/audits/math/reference/${name}.json")
+    def json = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(fields)) + '\n'
+    java.nio.file.Files.write(artifact.toPath(), json.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+        java.nio.file.StandardOpenOption.CREATE_NEW, java.nio.file.StandardOpenOption.WRITE)
+}
+gradle.beforeProject { project ->
+    def properties = project.extensions.extraProperties
+    def prior = properties.has('kotlin.incremental') ? properties.get('kotlin.incremental') : project.providers.gradleProperty('kotlin.incremental').getOrNull()
+    properties.set('kotlin.incremental', 'false')
+    records.add([project: project.path, prior: prior, effective_project_property: properties.get('kotlin.incremental')])
+}
+gradle.taskGraph.whenReady { graph ->
+    def selected = graph.allTasks.findAll { task ->
+        def type = task.getClass()
+        while (type != null) {
+            if (type.simpleName == 'KotlinCompile') return true
+            type = type.superclass
+        }
+        return false
+    }
+    def modes = selected.collect { task -> [task: task.path, class_name: task.getClass().name, incremental: task.incremental] }
+    writeNew(prefix + '-selected', [project_properties: records, selected_compilers: modes,
+        qualification: 'Selected task mode is not execution; doFirst artifacts separately prove execution'])
+    if (selected.isEmpty()) throw new GradleException('W03 harness: no selected KotlinCompile task recognized; STOP')
+    if (modes.any { it.incremental != false }) throw new GradleException('W03 harness: selected KotlinCompile incremental mode is not false; STOP')
+    selected.each { task ->
+        task.doFirst {
+            def mode = task.incremental
+            writeNew(prefix + '-executed' + task.path.replace(':', '_'), [task: task.path, incremental: mode, compiler_execution: 'doFirst reached'])
+            task.logger.quiet("W03_COMPILER_HARNESS executed=${task.path} incremental=${mode}")
+            if (mode != false) throw new GradleException('W03 harness: actual compiler task mode changed; STOP')
+        }
+    }
+}
+
+// Temporary desktop-test harness only; no production DI correctness claim.
+// Never applies a plugin. Stop if the expected application plugin/extension is absent.
+gradle.beforeProject { project ->
+    if (project.path == ':app') {
+        def observed = false
+        def record = { fields ->
+            def artifact = new File(project.rootDir, 'docs/audits/math/reference/w08-ui-spacing-summary-green-koin-diagnostic.json')
+            def json = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(fields)) + '\n'
+            java.nio.file.Files.write(artifact.toPath(), json.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                java.nio.file.StandardOpenOption.CREATE_NEW, java.nio.file.StandardOpenOption.WRITE)
+        }
+        project.pluginManager.withPlugin('io.insert-koin.compiler.plugin') {
+            def extension = project.extensions.findByName('koinCompiler')
+            project.logger.quiet("W03_KOIN_HARNESS project=:app plugin_present=true extension_present=${extension != null}")
+            if (extension == null) {
+                record([project: ':app', plugin_present: true, extension_present: false, di_validation: 'NOT_RUN', outcome: 'STOP: missing extension'])
+                throw new GradleException('W03 harness: koinCompiler extension absent')
+            }
+            def safety = extension.getCompileSafety()
+            def prior = safety.getOrNull()
+            safety.set(false)
+            observed = true
+            record([project: ':app', plugin_present: true, extension_present: true,
+                compileSafety_prior: prior, compileSafety_effective: safety.get(), di_validation: 'NOT_RUN',
+                outcome: 'temporary invocation-only DSL override'])
+            project.logger.quiet("W03_KOIN_HARNESS compileSafety prior=${prior} effective=${safety.get()}; DI validation NOT_RUN")
+        }
+        project.afterEvaluate {
+            if (!observed) {
+                project.logger.quiet("W03_KOIN_HARNESS project=:app plugin_present=${project.pluginManager.hasPlugin('io.insert-koin.compiler.plugin')} extension_present=${project.extensions.findByName('koinCompiler') != null}")
+                record([project: ':app', plugin_present: project.pluginManager.hasPlugin('io.insert-koin.compiler.plugin'),
+                    extension_present: project.extensions.findByName('koinCompiler') != null,
+                    di_validation: 'NOT_RUN', outcome: 'STOP: plugin callback absent; compiler classpath not yet inspected'])
+                throw new GradleException('W03 harness: expected Koin plugin callback absent; stop and inspect compiler classpath')
+            }
+        }
+    }
+}

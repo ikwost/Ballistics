@@ -1,0 +1,1 @@
+FAIL: com.eli.ballisticspec.domain.usecase.GlobalVelocityOverflowFailurePolicyTest (unit)

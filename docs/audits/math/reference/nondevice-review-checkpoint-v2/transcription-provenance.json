@@ -1,0 +1,45 @@
+{
+  "kind": "MAILBOX_TEXT_TRANSCRIPTION",
+  "transport": "/root/review_w15_cache_repair/science_s1_reference_executor",
+  "recorder": "/root/record_nondevice_checkpoint",
+  "original_message_byte_identity": "UNAVAILABLE",
+  "historical_message_sha256": null,
+  "normalization": "Retained content transcribed into UTF-8 without BOM, LF line endings, one terminal LF. Local file hashes identify only these local transcription bytes.",
+  "row_policy": "Row reasons, anchors, provenance and historical fresh-open wording retained. Later receipts supersede review-open status chronologically only. No routing publication.",
+  "records": [
+    {
+      "path": "w15-relayed-whole-chart-row.json",
+      "sha256": "A3A022AE3B3CA286FAD17B512DFC5E57F633443BAD655FE8FAF3449D93A09029"
+    },
+    {
+      "path": "a05-relayed-whole-source-row.json",
+      "sha256": "5957AB19B89FFFB895B3D2A139397F63062356463FCFDC70BEBD05541AD7640F"
+    },
+    {
+      "path": "u06-correction-relayed-receipt.txt",
+      "sha256": "ED61206379CEDAB64FA38D74E7ADB156FABB8AD25F8BF54E4AE9D599A9B633F5"
+    },
+    {
+      "path": "s1-old-high-relayed-receipt.txt",
+      "sha256": "167937B19F817088AE09A95F3E56EA0B69EA8C9B28A0B0BE6EA57125EC0472D2"
+    },
+    {
+      "path": "v2-old-high-relayed-receipt.txt",
+      "sha256": "FD3874466C167D39FDF0F5FE48D00B002A585C7370D33F09ECE3B9B7CA771E50"
+    },
+    {
+      "path": "fresh-reference-high-relayed-receipt.txt",
+      "sha256": "4884A7AB3189B856F038D6A207548B38570C69BFE5213819DBCA00E44CA8D50D"
+    },
+    {
+      "path": "future-wind-hold-plan-relayed.txt",
+      "sha256": "5F1DF1E4A8059647DE7FB90BE7551A225B9400B760B8864971BAE555F2B276F2"
+    },
+    {
+      "path": "future-wind-hold-supplements-relayed.txt",
+      "sha256": "F0FB2D4ECD414BDF0E125D1982623297683592811ED99DEA3EEB2B804BFE2B76"
+    }
+  ],
+  "fresh_reference_origin": "/root/fresh_reference_final_review",
+  "reused_receipts_origin": "/root/plan_remaining_physical_claims/u06_fresh_none_review"
+}

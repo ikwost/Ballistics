@@ -1,0 +1,17 @@
+{
+  "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/MovingTargetSpeedDisplayTest.kt",
+  "before_sha256": "2BA944C95F020ED0E77CC947B4AA87F11742E6774FF2DDE6AA42E5AAEF1ED286",
+  "after_sha256": "CBABB21AC84E77E7C739886934BC9273BB0FF69E5E97D7B6E50936532B17858E",
+  "full_inverse_exact": true,
+  "replacements": [
+    {
+      "before": "        rule.runOnIdle {\n            val view = requireNotNull(host)",
+      "after": "        val roots = rule.onAllNodes(isRoot(), useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot }\n        val dialogs = rule.onAllNodes(isDialog(), useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot }\n        rule.runOnIdle {\n            val view = requireNotNull(host)"
+    },
+    {
+      "before": "            assertTrue(\"measured host width\", view.width > 0)\n            assertTrue(\"measured host height\", view.height > 0)",
+      "after": "            println(\"W12_NATIVE_ROOTS $roots; DIALOGS $dialogs\")\n            assertTrue(\"measured positive Compose root\", roots.any { it.width.isFinite() && it.height.isFinite() && it.width > 0f && it.height > 0f })\n            assertTrue(\"measured positive dialog window\", dialogs.any { it.width.isFinite() && it.height.isFinite() && it.width > 0f && it.height > 0f })"
+    }
+  ],
+  "qualification": "Preserves prior failing diagnostic in immutable XML; six product assertions previouslyNOT_RUN; HUDunit genuineRED. Same7methods/allproductassertions/input/layout, replaceszeroouterhostpreconditionwithactualdialogandrootbounds,retainsdensitypositiveandouterhostlogs."
+}

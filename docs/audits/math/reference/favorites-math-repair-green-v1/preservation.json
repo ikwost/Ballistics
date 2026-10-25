@@ -1,0 +1,23 @@
+{
+  "baseline_files": 7680,
+  "authorized_existing_source_deltas": [
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "before_sha256": "83d96d6d2fa19514e3157cdb51536ce0f5dcdec919e8ca093de299af3b052da7",
+      "after_sha256": "986f527e8527c7242c54f4fdb8c624cf940b073c1ad0bcc1017ef9fbaaa646e7"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticAmmunitionBallisticsSection.kt",
+      "before_sha256": "e2413c59b1eb6b82768b99de5972fc0bd2e6293b210ef5b059b98a867fcbe086",
+      "after_sha256": "82afeb910f188512b7aa59badf679dfe70fe2d6671284919609f14b919614be4"
+    }
+  ],
+  "authorized_new_source": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+  "unexpected_baseline_changes": [],
+  "original_red_packet_sha256": "bdf67f68dae96c419d29b9060c1c40a1ac6b8c5b0dfd9ed584637150339be18d",
+  "original_red_artifact_pins": 343,
+  "original_red_artifact_mismatches": [],
+  "frozen_test_mismatches": [],
+  "pass": true,
+  "h01_qualification": "Fresh baseline pins current H01 views and helper files. Old Favorites baseline pins remain historical captures; seven original H01 raw logs resolve through native-log-resolution-v1/resolution-manifest.json to exact original-h01.zip entries. No all-old-7315-current hash assertion."
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-10-07T23:19:41.921Z" hostname="ELIYAHUOST" time="19.79">
+  <properties/>
+  <testcase name="scatterIpscHasHeadAndBody" classname="com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest" time="14.965"/>
+  <testcase name="reticleNatoShouldersAndHead" classname="com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest" time="0.288"/>
+  <testcase name="reticleNonfiniteAspectSuppressesOverlay" classname="com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest" time="0.182"/>
+  <testcase name="scatterNatoHasHeadAndTaper" classname="com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest" time="1.267"/>
+  <testcase name="reticleRectangleIgnoresLegacyTrueFlag" classname="com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest" time="0.816"/>
+  <testcase name="reticlePositiveNinetySuppressesOverlay" classname="com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest" time="0.357"/>
+  <testcase name="reticleIpscNormalizedHead" classname="com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest" time="0.175"/>
+  <testcase name="reticleEllipseIgnoresLegacyFalseFlag" classname="com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest" time="0.596"/>
+  <testcase name="reticleNegativeNinetySuppressesOverlay" classname="com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest" time="0.219"/>
+  <testcase name="reticleAspectProjectsWidth" classname="com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest" time="0.141"/>
+  <testcase name="reticleEllipseUsesHeight" classname="com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest" time="0.111"/>
+  <system-out><![CDATA[W03_SCATTER type=IPSC_FULL width=536 height=440 density=2.0 cm_scale=2.6666667
+W03_RETICLE outer=276x276 density=1 padding=8 lens=260 center=138 range_m=100 cm_scale=1 target=TargetDimensions(type=NATO_E_TYPE, widthCm=80.0, heightCm=160.0, isCircular=false, aspectAngleDegrees=0.0, isHuntingVital=false)
+W03_RETICLE outer=276x276 density=1 padding=8 lens=260 center=138 range_m=100 cm_scale=1 target=TargetDimensions(type=CIRCULAR_GONG, widthCm=80.0, heightCm=80.0, isCircular=true, aspectAngleDegrees=NaN, isHuntingVital=false)
+W03_SCATTER type=NATO_E_TYPE width=536 height=440 density=2.0 cm_scale=2.0
+W03_RETICLE outer=276x276 density=1 padding=8 lens=260 center=138 range_m=100 cm_scale=1 target=TargetDimensions(type=IPSC_A_ZONE, widthCm=80.0, heightCm=80.0, isCircular=true, aspectAngleDegrees=0.0, isHuntingVital=false)
+W03_RETICLE outer=276x276 density=1 padding=8 lens=260 center=138 range_m=100 cm_scale=1 target=TargetDimensions(type=CIRCULAR_GONG, widthCm=80.0, heightCm=80.0, isCircular=true, aspectAngleDegrees=90.0, isHuntingVital=false)
+W03_RETICLE outer=276x276 density=1 padding=8 lens=260 center=138 range_m=100 cm_scale=1 target=TargetDimensions(type=IPSC_FULL_SILHOUETTE, widthCm=100.0, heightCm=160.0, isCircular=false, aspectAngleDegrees=0.0, isHuntingVital=false)
+W03_RETICLE outer=276x276 density=1 padding=8 lens=260 center=138 range_m=100 cm_scale=1 target=TargetDimensions(type=CIRCULAR_GONG, widthCm=40.0, heightCm=80.0, isCircular=false, aspectAngleDegrees=0.0, isHuntingVital=false)
+W03_RETICLE outer=276x276 density=1 padding=8 lens=260 center=138 range_m=100 cm_scale=1 target=TargetDimensions(type=CIRCULAR_GONG, widthCm=80.0, heightCm=80.0, isCircular=true, aspectAngleDegrees=-90.0, isHuntingVital=false)
+W03_RETICLE outer=276x276 density=1 padding=8 lens=260 center=138 range_m=100 cm_scale=1 target=TargetDimensions(type=CIRCULAR_GONG, widthCm=80.0, heightCm=80.0, isCircular=true, aspectAngleDegrees=60.0, isHuntingVital=false)
+W03_RETICLE outer=276x276 density=1 padding=8 lens=260 center=138 range_m=100 cm_scale=1 target=TargetDimensions(type=CIRCULAR_GONG, widthCm=40.0, heightCm=80.0, isCircular=true, aspectAngleDegrees=0.0, isHuntingVital=false)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

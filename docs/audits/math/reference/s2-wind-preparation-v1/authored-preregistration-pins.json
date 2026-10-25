@@ -1,0 +1,12 @@
+[
+  {
+    "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperWindAcceptanceTest.kt",
+    "bytes": 12129,
+    "sha256": "8676F73CAB39958554C2FA889C1F81F3AFF3E8674668C85A771DB0C3EEEE28FC"
+  },
+  {
+    "path": "core/domain/src/test/resources/wez-wind-reference-convergence-v2-strict-derived.json",
+    "bytes": 155092,
+    "sha256": "8434233630CAB71EEDBFE99E6A03E24182176926A47EF3D98B337FDF989FA155"
+  }
+]

@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "provenance": "Documentation-only Favorites GREEN historical metadata-view checkpoint completion; no new application execution, candidate approval or scientific claim",
+  "phase": "Documentation tooling and preservation COMPLETE; fresh HIGH review PENDING; sole writer released after packet verification",
+  "gateOutcomes": {
+    "helper-tests": {
+      "nativeExit": 0,
+      "capture": "helper-tests.txt",
+      "exit": "helper-tests.exit.txt"
+    },
+    "verify-docs": {
+      "nativeExit": 0,
+      "capture": "verify-docs.txt",
+      "exit": "verify-docs.exit.txt"
+    },
+    "verify-okf": {
+      "nativeExit": 0,
+      "capture": "verify-okf.txt",
+      "exit": "verify-okf.exit.txt"
+    },
+    "verify-indexes": {
+      "nativeExit": 0,
+      "capture": "verify-indexes.txt",
+      "exit": "verify-indexes.exit.txt"
+    }
+  },
+  "historicalAttempts": {
+    "helper-tests-attempt-1": 1,
+    "verify-docs-attempt-1": 1,
+    "verify-okf-attempt-1": 1
+  },
+  "baselineCount": 8287,
+  "unchangedBaselineCount": 8279,
+  "authorizedExistingModifiedCount": 8,
+  "originalRedArtifactCount": 343,
+  "originalGreenArtifactCount": 95,
+  "greenUnchangedLiveCount": 94,
+  "greenExplicitReportAliasCount": 1,
+  "newInitializationCleanupRed": "Preserved unchanged; HIGH review and subsequent production repair remain separately gated",
+  "applicationTests": "NOT_RUN in this metadata phase; historical captured tests are preserved evidence",
+  "scannerPublication": "NOT_RUN",
+  "files": [
+    {
+      "path": "baseline-pins.json",
+      "bytes": 1730874,
+      "sha256": "96D92180A55CA9468630BDE0955C70983F6F2455A46D87C5F36374EDF4BE44C7"
+    },
+    {
+      "path": "baseline-status.txt",
+      "bytes": 651962,
+      "sha256": "EC7C847B6A981734C8D5E032A8488A220CCB4533D56DDCE2A62C0BE761B5D367"
+    },
+    {
+      "path": "baseline.diff",
+      "bytes": 5564021,
+      "sha256": "C6E2FBA2851660B087666325E97A94510C714FCCC5E90136C3AE6F1C8E2F5384"
+    },
+    {
+      "path": "final-owned-pins.json",
+      "bytes": 3142,
+      "sha256": "C4E893330FDD6FD51781F8B50B028F1232814EF1A85A7ECBAF1FE8AFA672F80C"
+    },
+    {
+      "path": "final-status.txt",
+      "bytes": 654115,
+      "sha256": "91BEB715B6F9F2EC57E447ECB24B0C53A18F68AB871D9046602AE971562E1D3D"
+    },
+    {
+      "path": "fixture-protocol.txt",
+      "bytes": 897,
+      "sha256": "A2B8701CE61DB5CAC1BD43AF7551112731E189DDAA51DA9E82D47EF66A3B1A5B"
+    },
+    {
+      "path": "helper-tests-attempt-1.exit.txt",
+      "bytes": 2,
+      "sha256": "4355A46B19D348DC2F57C046F8EF63D4538EBB936000F3C9EE954A27460DD865"
+    },
+    {
+      "path": "helper-tests-attempt-1.txt",
+      "bytes": 15705,
+      "sha256": "589F11B3D84266E09EFB13184F5D1D52935B15E0F89AE4920907049A51842451"
+    },
+    {
+      "path": "helper-tests.exit.txt",
+      "bytes": 2,
+      "sha256": "9A271F2A916B0B6EE6CECB2426F0B3206EF074578BE55D9BC94F6F3FE3AB86AA"
+    },
+    {
+      "path": "helper-tests.txt",
+      "bytes": 15528,
+      "sha256": "0CC89D9B3360B598F7DE4E4C3787FBE05FF7BAFD2B1B76D92B7BCE8B13737531"
+    },
+    {
+      "path": "index.md",
+      "bytes": 278,
+      "sha256": "EBB986E8964BCE9C4CFB38276E991FD9A2464CEF51D3B8BD187997CED615727D"
+    },
+    {
+      "path": "metadata-prefix.txt",
+      "bytes": 1012,
+      "sha256": "EA29AA270BE71BC1091307989D39E4E3A1936585D7CC7179D1419C8BD8B34900"
+    },
+    {
+      "path": "metadata-view-manifest.json",
+      "bytes": 1380,
+      "sha256": "FBA985DEF7753D15717BE29C71830E2A14764D367DE138099BABBF2918F0D435"
+    },
+    {
+      "path": "preservation.json",
+      "bytes": 1779375,
+      "sha256": "03C694931E5B880260E6433637367243B4DB23DACE70312C6202100E65432522"
+    },
+    {
+      "path": "repair-report.original.snapshot",
+      "bytes": 3038,
+      "sha256": "B15017E99F7679FBCFC5F97E0135C513AC7F35C476739EF32DE03555072AFA58"
+    },
+    {
+      "path": "resolution-report.md",
+      "bytes": 6986,
+      "sha256": "72256FC9B5E3E75AFF2AF2A4AAF2CF2C464CA36446AEB60B820C8C7ADEDEAB04"
+    },
+    {
+      "path": "verify-docs-attempt-1.exit.txt",
+      "bytes": 2,
+      "sha256": "4355A46B19D348DC2F57C046F8EF63D4538EBB936000F3C9EE954A27460DD865"
+    },
+    {
+      "path": "verify-docs-attempt-1.txt",
+      "bytes": 500,
+      "sha256": "1B0A15C4ED58296A565D9D6C741A2A7738DD3853652866EB86068035DF8B5631"
+    },
+    {
+      "path": "verify-docs.exit.txt",
+      "bytes": 2,
+      "sha256": "9A271F2A916B0B6EE6CECB2426F0B3206EF074578BE55D9BC94F6F3FE3AB86AA"
+    },
+    {
+      "path": "verify-docs.txt",
+      "bytes": 271,
+      "sha256": "EADBD6BDC05464621976189E226B922257E75935EBE82A24B437D67EFE1C61A8"
+    },
+    {
+      "path": "verify-indexes.exit.txt",
+      "bytes": 2,
+      "sha256": "9A271F2A916B0B6EE6CECB2426F0B3206EF074578BE55D9BC94F6F3FE3AB86AA"
+    },
+    {
+      "path": "verify-indexes.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "verify-okf-attempt-1.exit.txt",
+      "bytes": 2,
+      "sha256": "4355A46B19D348DC2F57C046F8EF63D4538EBB936000F3C9EE954A27460DD865"
+    },
+    {
+      "path": "verify-okf-attempt-1.txt",
+      "bytes": 273,
+      "sha256": "6A138B65AB9F89F5825F00B2CCEE904BA7BCDBA0C7A0655D0FA35017F2BFB4C2"
+    },
+    {
+      "path": "verify-okf.exit.txt",
+      "bytes": 2,
+      "sha256": "9A271F2A916B0B6EE6CECB2426F0B3206EF074578BE55D9BC94F6F3FE3AB86AA"
+    },
+    {
+      "path": "verify-okf.txt",
+      "bytes": 38,
+      "sha256": "52A1185D7E53EF25D04D5A929B14159197401936ECEEBEE175F928698D90897D"
+    }
+  ]
+}

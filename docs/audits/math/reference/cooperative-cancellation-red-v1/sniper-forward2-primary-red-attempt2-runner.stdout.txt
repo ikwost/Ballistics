@@ -1,0 +1,1 @@
+FAIL: com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest.velocityForward2PrimaryStopsAtRealStep32 (unit)

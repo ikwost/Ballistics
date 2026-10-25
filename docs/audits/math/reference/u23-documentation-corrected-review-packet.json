@@ -1,0 +1,106 @@
+{
+  "status": "Corrected U23 documentation frozen; high review pending.",
+  "proof": "u23-doc-corrected-final-proof.json",
+  "protected": [
+    {
+      "packet": "u23-final-source-review-packet.json",
+      "sha256": "5A09ABC22599B8E0117AEC54705AFFBA71EE88660F272B33165B3E3915763522",
+      "pins_checked": 66,
+      "approved_exceptions": [],
+      "other_mismatches": 0
+    },
+    {
+      "packet": "o05-final-source-review-packet.json",
+      "sha256": "23094A4EB9340CC02869BC6621298F51D7AAC3296372E8ECA40A476F9088FB50",
+      "pins_checked": 50,
+      "approved_exceptions": [
+        {
+          "path": "docs/audits/math/reference/o05-index-green-helper-output.txt",
+          "reason": "Previously approved UTF8 hygiene; exact historical raw archive retained"
+        },
+        {
+          "path": "docs/audits/math/reference/o05-native-green-helper-output.txt",
+          "reason": "Previously approved UTF8 hygiene; exact historical raw archive retained"
+        }
+      ],
+      "other_mismatches": 0
+    },
+    {
+      "packet": "o05-documentation-corrected-review-packet.json",
+      "sha256": "3B13657200996B88908B2AA1D11B25E8CD7CFC4330B8A502E0AA9A96715E3603",
+      "pins_checked": 8,
+      "approved_exceptions": [
+        {
+          "path": "docs/audits/math/report.md",
+          "reason": "Authorized append; exact prior prefix retained"
+        }
+      ],
+      "other_mismatches": 0
+    },
+    {
+      "packet": "w08-ui-final-review-packet.json",
+      "sha256": "9BBD1196D2D5D9508C59A186A2A81FBC3ED3BFD7783D3BD8CC770982ABEB4D72",
+      "pins_checked": 636,
+      "approved_exceptions": [],
+      "other_mismatches": 0
+    },
+    {
+      "packet": "w08-final-source-review-packet.json",
+      "sha256": "DA703DCC691E5698C862DC6D626E0AB8DF270D9C09ADF67680501EDCAEB77198",
+      "pins_checked": 127,
+      "approved_exceptions": [
+        {
+          "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+          "reason": "Previously approved W08 UI source counterpart"
+        }
+      ],
+      "other_mismatches": 0
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/u23-doc-correction-stage.py",
+      "sha256": "2ABB9E968C3441F33FAA47E7536D650B084F67C92858105D7A1A52898B68F27B"
+    },
+    {
+      "path": "docs/audits/math/reference/u23-doc-correction-proof.json",
+      "sha256": "AF5C7114C11DCE46193076357DAEBA712E885E0F901FF3FFC947EC00080DF94A"
+    },
+    {
+      "path": "docs/audits/math/reference/u23-doc-stage1-evidence.md.snapshot",
+      "sha256": "C1E36B9A854C702EB34A99823B5B31555D5E5E7B7A3FD05F88C9D8CC0E2BD899"
+    },
+    {
+      "path": "docs/audits/math/reference/u23-doc-corrected-evidence.diff",
+      "sha256": "C1CF82B7EE8B3BBE33F26FB9D16E4154E91A92680F2E3E62E1CC78290690C5B9"
+    },
+    {
+      "path": "docs/audits/math/reference/u23-doc-corrected-verify-output.txt",
+      "sha256": "C0DD26ACFF8C7E134FC1AC228D03F97F6CB50A00F09193F21B0E2A1E54C82E93"
+    },
+    {
+      "path": "docs/audits/math/reference/u23-doc-corrected-diff-output.txt",
+      "sha256": "265EA3F5CF01E86AB27B93EA38D11C82BF87320675C7661C10CD35820AAF16EB"
+    },
+    {
+      "path": "docs/audits/math/reference/u23-doc-corrected-gates.json",
+      "sha256": "791D9B5F464F0A05CCA3693D1DF4B9674161A4609B67B0E0DDA120B3599A34B6"
+    },
+    {
+      "path": "docs/audits/math/reference/u23-doc-corrected-final-proof.json",
+      "sha256": "F9AD0460E39D5CBCCB23FA3AC9DF92159F0388147413444E631E5BFDA89D5CC9"
+    },
+    {
+      "path": "docs/audits/math/reference/u23-freeze-corrected-documentation.py",
+      "sha256": "BD5978BCF34F279D669CEEDAA6066A42053D4CDF70AE20F5AAEE0BEF886D7488"
+    },
+    {
+      "path": "docs/audits/math/reference/u23-documentation-review-packet.json",
+      "sha256": "3E48CE4596859A4959970CF1946B038F75C14FE553EE4CC29327E831DDF1CF1B"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "sha256": "4EC252E0A7514567385B2223B05B7A6E99C044CABE18A92FC901FC240FC91A85"
+    }
+  ]
+}

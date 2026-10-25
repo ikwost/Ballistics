@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.WezDistanceCurveWithdrawalTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-08T05:50:56.704Z" hostname="ELIYAHUOST" time="0.166">
+  <properties/>
+  <testcase name="simulationAndPublicUseCaseKeepScatterAndStatisticsWithoutCurve" classname="com.eli.ballisticspec.domain.util.WezDistanceCurveWithdrawalTest" time="0.152"/>
+  <testcase name="publicCurveDoesNotPublishUnsupportedPhysicalPredictions" classname="com.eli.ballisticspec.domain.util.WezDistanceCurveWithdrawalTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

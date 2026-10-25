@@ -1,0 +1,23 @@
+{
+  "baseline_pin_count": 6992,
+  "unchanged_count": 6992,
+  "changes": [],
+  "production_configuration_pin_count": 762,
+  "existing_test_pin_count": 221,
+  "historical_reference_pin_count": 6191,
+  "initial_diff_sha256": "08F3445BAB4BA1B9511065C7931D99B905F791F58482093FDC5092FCFAA3DED0",
+  "current_diff_sha256": "08F3445BAB4BA1B9511065C7931D99B905F791F58482093FDC5092FCFAA3DED0",
+  "diff_unchanged": true,
+  "staged_diff_unchanged": true,
+  "status_unchanged_except_exact_owned_prefix": true,
+  "head_unchanged": true,
+  "history_preserved": true,
+  "source_config_tests_preserved": true,
+  "external_doc_changes": "none",
+  "not_run": [
+    "device/emulator/ADB/ARTEMIS",
+    "install/reset/clean/cache deletion/process kill",
+    "other six expensive benchmark reruns",
+    "docs/inventory appends or current-source scan regeneration"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCaseTest.kt": "d4e987a807d674cf67918560187f0850a20447d8cebfeea8910642715d3b94b0",
+  "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/MvTemperatureDormancyBoundaryTest.kt": "d0f24bc63a0a31ad06855ea046b5ee1600c37f56238dbb036d42968b09f122b4"
+}

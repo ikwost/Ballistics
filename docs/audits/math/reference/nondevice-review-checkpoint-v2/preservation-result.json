@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "whole_source_row_checks": [
+    {
+      "file": "w15-relayed-whole-chart-row.json",
+      "source_hash_matches": true,
+      "anchor_count": 61,
+      "missing_anchors": []
+    },
+    {
+      "file": "a05-relayed-whole-source-row.json",
+      "source_hash_matches": true,
+      "anchor_count": 65,
+      "missing_anchors": []
+    },
+    {
+      "file": "u06-existing-relayed-whole-holder-row.json",
+      "source_hash_matches": true,
+      "anchor_count": 40,
+      "missing_anchors": []
+    }
+  ],
+  "progress_prefix_byte_exact": true,
+  "preexisting_reference_file_count": 10491,
+  "only_changed_preexisting_reference_files": [
+    {
+      "path": "docs/audits/math/reference/index.md",
+      "old_sha256": "C3CA0BC51CB44C236CB7DA1E116BBCC20F7746F4E8B3C49D92E4CAB8B00A2110",
+      "current_sha256": "5D962FC1FEF2AAC1197381DB437922899E39AA53F2DF09DBECD81EFD0F0CE560"
+    },
+    {
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+      "old_sha256": "223EF15CD92D82C182F5A53200E778FBE5B1F0BD46A058F7D96C814531573039",
+      "current_sha256": "4B47F556571D63E22A6D3EFD2AD0CC017FE0809D4F0F07BAC65DB195AE6B2C95"
+    }
+  ],
+  "all_other_preexisting_reference_files_byte_exact": true,
+  "old_manifests_repinned": false
+}

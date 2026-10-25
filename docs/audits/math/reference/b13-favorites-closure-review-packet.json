@@ -1,0 +1,177 @@
+{
+  "scope": "B13 Favorites documentation contradiction only; append-only successor, no application retest",
+  "utc": "2026-10-12T06:20:28.956016+00:00",
+  "attempts": 1,
+  "previous_combined_packet": {
+    "path": "docs/audits/math/reference/b13-recovery-combined-review-packet.json",
+    "sha256": "9858DD2C4063662F3CD500FCBE25B0493F7D4C5FEA40748EA3B97338A583AFFB"
+  },
+  "previous_HIGH_verdict": "Source/regression PASS; documentation FAIL only because Favorites older paragraph still said implemented guards were open. This successor supplies that missing supersession for fresh HIGH review; prior verdict remains historical.",
+  "previous_packet_unique_pins_reverified": 56,
+  "source_test_freeze": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MvTempInterpolator.kt",
+      "sha256": "AB20C0EB110193F8EF59775520195084367221DAD0C06541E2CAF749D3547E97"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCase.kt",
+      "sha256": "728A1A56918A199F17FA7E1F3C1E91E9DEF86C80E3A152F404DC3BEB86456E01"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCase.kt",
+      "sha256": "1EF720FDB779114B1776B17A6E39A9C3EBEBEFC0C76FD73D9C230AFBF4E9A69F"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "sha256": "83D96D6D2FA19514E3157CDB51536CE0F5DCDEC919E8CA093DE299AF3B052DA7"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/MvTempInterpolatorTest.kt",
+      "sha256": "820EADDCC6A9C7CF7BEF82316021A607AD12E6EB8781A82B9490EA1D4804978E"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCaseTest.kt",
+      "sha256": "D4E987A807D674CF67918560187F0850A20447D8CEBFEEA8910642715D3B94B0"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCaseTest.kt",
+      "sha256": "2967AB0FF4F9DFD2A7C3ED4AC9A9C69B097D039D9CECDC9D37502C6C4CEE29CA"
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt",
+      "sha256": "1EE80B0789EC605BF68DA035B17E8FA246EEB686F1E3442D124FFAC71E0476AC"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/MvTemperatureDormancyBoundaryTest.kt",
+      "sha256": "D0F24BC63A0A31AD06855EA046B5EE1600C37F56238DBB036D42968B09F122B4"
+    }
+  ],
+  "six_prior_docs_exact": [
+    {
+      "path": "docs/audits/math/report.md",
+      "sha256": "0BCF9549CC729D296B6CCA1708C327D3A262367D1E980886BEE65857552CA267"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "sha256": "60F8AFA198AE07591B7100ECBC385D7FC177BA6326BEE360415B25AB6908A5A6"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "sha256": "653C3EEEA42D9A283582A38BAEAFBF725984CC608BBCADC35DF4903609E9AAA5"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "sha256": "D1BD929A09AE5E3716436B50931B70F54052BFD57B3BC3D89ADB7C8E67A5194B"
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "sha256": "ED5C85673C26FF5CDD8E775C1779CFA3A905A8CD0308169E35C2D0FA59BE0688"
+    },
+    {
+      "path": "docs/features/sniper-mode.md",
+      "sha256": "A541E7BE008DBE67C1FC1679D166E4488545393E5A2A0FD63F8DBD8CA99003D2"
+    }
+  ],
+  "favorites_prefix": {
+    "bytes": 5863,
+    "sha256": "82B42F7DEF085F3D6CDF907A1279B868384E615F3E4F08D09AD94CAE0FF2BFB4",
+    "exact": true,
+    "snapshot": {
+      "path": "docs/audits/math/reference/b13-favorites-closure-favorites-before.snapshot",
+      "sha256": "82B42F7DEF085F3D6CDF907A1279B868384E615F3E4F08D09AD94CAE0FF2BFB4"
+    }
+  },
+  "favorites_current": {
+    "path": "docs/features/favorites-profiles.md",
+    "sha256": "0D49D95DEE17F6386B82D6BBD7EDD638098E655FEC4D26B72957B98E95D1341A"
+  },
+  "preservation": {
+    "baseline_leaves": 6109,
+    "unchanged_baseline_leaves": 6108,
+    "only_changed_baseline_path": [
+      "docs/features/favorites-profiles.md"
+    ],
+    "historical_artifacts_reverified": 5208,
+    "historical_manifest": {
+      "path": "docs/audits/math/reference/b13-recovery-start-freeze.json",
+      "sha256": "1B01C3D913E86A0844F7C47E2325923B214BC922244821F42E88470D12E5EF7A"
+    },
+    "previous_HIGH_unrelated_preservation": "5869 unrelated baseline leaves verified HIGH before this task; current task independently checks all its 6109 captured Git-inventory leaves.",
+    "all_old_packets_and_original_FAILED_fixtures": "Preserved; original RED and first ViewModel GREEN FAIL81/2 remain qualified counter-fixture evidence.",
+    "W20": "Historical source38 live+archive and documentation66 live+archive; no claim that all old live documentation pins match current files."
+  },
+  "gates": {
+    "verify_docs": {
+      "native_exit": 0,
+      "documents": 315,
+      "OKF_concepts": 34
+    },
+    "verify_okf_explicit_python": {
+      "native_exit": 0,
+      "concepts": 34
+    },
+    "index_freshness": {
+      "native_exit": 0
+    },
+    "application_tests": "NOT_RUN, documentation-only task; prior selected159 PASS remains 78 prior +81 final ViewModel, separate from original failures",
+    "helper_and_string_tests": "NOT_RUN, no helper/resource changes",
+    "current_102_case_source_reconciliation": "NOT_RUN",
+    "device_hardware_lifecycle_empirical_accuracy_runtime_allocation_DI": "NOT_RUN"
+  },
+  "guard_contract": "Finite node Celsius, positive finite FPS, exact duplicate temperatures rejected including +/-0, empty/single valid. Shared internal domain predicate; internal validator delegate; save guard independent of enabled flag before profile/write/activate. Feature private equivalent guards Add, JSON persistence and save entry. No new error/validator public API.",
+  "interpolation_contract": "Require finite query/sensitivity and positive finite fallback plus all valid nodes. Sort copy, represented equality instead of .001 snap, Double differences/ratio/result with one final Float conversion requiring finite positive. Celsius/FPS/FPS per F; empty baseline15C, single node own baseline, signed sensitivity permitted, multi enclosing/endpair extrapolation. No caps/clamp/discard/dedupe/fallback-on-invalid.",
+  "open": "Live node consumption, ambient-versus-powder context/full zero-temperature handoff, node-specific user feedback, empirical thermal calibration and atomic title/save/selection remain open.",
+  "api_schema_UI_resources": "No changes; no title/name or node-specific validator error claimed.",
+  "fresh_artifact_pins": [
+    {
+      "path": "docs/audits/math/reference/b13-favorites-closure-baseline-hashes.json",
+      "sha256": "5648F29FD54F5E1B99357487849CC789A977F8D9F04E593087839C2D9CAF3FC3"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-favorites-closure-baseline-rawdiff.diff",
+      "sha256": "E0DC77C93BF781D3CE1003B842221B44516424B4D626F95093D5D2C62130A725"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-favorites-closure-baseline-status.txt",
+      "sha256": "224E0882D9F3C4D2EC3E9311302334FA599EDCADC97E5A3673BB2C62B2C8026F"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-favorites-closure-favorites-before.snapshot",
+      "sha256": "82B42F7DEF085F3D6CDF907A1279B868384E615F3E4F08D09AD94CAE0FF2BFB4"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-favorites-closure-favorites-rawdiff.diff",
+      "sha256": "65970D42D3CA8C5F034A67ED0BE43509DADF446E8E81AC3B5C9F5E7219AE7F7D"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-favorites-closure-index-freshness-exit.json",
+      "sha256": "D2404256A6D3A46F8C7FA0BCB4AA9654DC6485FB5D365213AD2BE28E5E62A823"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-favorites-closure-index-freshness.log",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-favorites-closure-scoped-gitdiff.diff",
+      "sha256": "F880C40207E71B5A3D36D9ED80E4B3AC80CDEA9C0DE469CD07AD4C3588D48F97"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-favorites-closure-verify-docs-exit.json",
+      "sha256": "9C6F8E061953755102CFC1E6F23F44746AF731C0449BBB1695F9423F1C48A539"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-favorites-closure-verify-docs.log",
+      "sha256": "DF45123F4E14B1032E9401A9109C8B942314C7000FE7B02B118135DD4EE1A65B"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-favorites-closure-verify-okf-exit.json",
+      "sha256": "9C6F8E061953755102CFC1E6F23F44746AF731C0449BBB1695F9423F1C48A539"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-favorites-closure-verify-okf.log",
+      "sha256": "DF45123F4E14B1032E9401A9109C8B942314C7000FE7B02B118135DD4EE1A65B"
+    }
+  ],
+  "review_status": "PENDING fresh HIGH final documentation review",
+  "writer_lease": "RELEASE; FINISH. No further writes."
+}

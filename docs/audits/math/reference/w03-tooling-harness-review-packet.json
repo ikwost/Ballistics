@@ -1,0 +1,191 @@
+{
+  "status": "TOOLING/TEST HARNESS SOURCE FROZEN FOR HIGH REVIEW; native retry NOT_RUN",
+  "bounded_scope": "Only optional InitScript workspace leaf and NoConfigurationCache; fixed named task/class retained; no arbitrary flags, plugin application, source/build/catalog/DI changes",
+  "gates": {
+    "test_agent_tools": "PASS85 hermetic assertions; actual default/augmented -Plan without Gradle; no real wrapper launch in these fixtures",
+    "verify_docs": "PASS76 docs1147 references18 referenced test files22 modules7 roles; OKF33 concepts0 failures",
+    "diff_check": "PASS0 whitespace errors; inherited EOL warnings only",
+    "chronology": "Initial docs gate failed5 relocated links in exact .md baseline archive; renamed own archive .md.snapshot preserving bytes; subsequent docs gate PASS",
+    "actual_native_retry": "NOT_RUN pending high review",
+    "DI_correctness": "NOT_RUN; compileSafety harness intentionally invocation-only validation bypass; no application correctness claim"
+  },
+  "diagnostic_protocol": "Conditional app plugin callback + extension presence; prior/effective compileSafety; workspace diagnostic JSON CREATE_NEW UTF8 noBOM never overwrite; absence fails. Runner output remains its original failure tail/success status, not full Gradle stdout/stderr. No blind compiler option fallback.",
+  "primary_sources": [
+    "https://insert-koin.io/docs/reference/koin-annotations/options/",
+    "https://insert-koin.io/docs/setup/compiler-plugin/",
+    "https://docs.gradle.org/current/userguide/configuration_cache_enabling.html"
+  ],
+  "cached_jar_source_pins_from_high": {
+    "gradle_plugin_1_2_1": "6BD03C49BCD9AC19B04FFEC731B4C609590DD08C95414998423050AFDA664266",
+    "compiler_1_2_1": "59B8D7FAC35F23306EF693CFCF60D680531E83724CA7B7B39E8C406A2AECBE34",
+    "qualification": "Supplied by high read-only source review, not independently executed by medium here"
+  },
+  "production_checks": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+      "matches_archived_baseline_or_tag_only": true
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
+      "matches_archived_baseline_or_tag_only": true
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt",
+      "matches_archived_baseline_or_tag_only": true
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometry.kt",
+      "matches_archived_baseline_or_tag_only": true
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+      "matches_archived_baseline_or_tag_only": true
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "scripts/agent/common.ps1",
+      "sha256": "BEE11C4ED8859B46177F676E8A52A5F192B3E64264D30416614468E445EF83DF"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-before-common.ps1",
+      "sha256": "DA6EB9A9B66A40E5826545324D56FB183AD9C4E03091CC8796B54DFFEAC9BEAD"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-common.ps1.diff",
+      "sha256": "6448E72A413E6912E2BF7B7450C613B27F258213427C62FD221C295B4DE9170D"
+    },
+    {
+      "path": "scripts/agent/run_test.ps1",
+      "sha256": "60082B91CA38F1BDF6CE35D75304E3F88B9755D5C8267673DB664B9B7E14EDD1"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-before-run_test.ps1",
+      "sha256": "4C8449199730F52DA704C06DCCF67ECC9B9FD88AC5CD096EF53284877E51B23B"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-run_test.ps1.diff",
+      "sha256": "F445AB499BC0BAF679EF01989FB48A4926AD4F81B87048D35332E507115D102A"
+    },
+    {
+      "path": "scripts/agent/test_agent_tools.ps1",
+      "sha256": "0B92F8AC55D506A08A549E63873D6923FFD45B3C64BE271B9173511A17569D96"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-before-test_agent_tools.ps1",
+      "sha256": "568507530227AC05B1F1F3FE40C06A3A3447D3104AE5871F64CBB2B756069BC0"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-test_agent_tools.ps1.diff",
+      "sha256": "B480675A7A552C213BDC17A7930BFFD5AB9D2E57A338DE5127338D9D2C9FD768"
+    },
+    {
+      "path": "docs/agent-workflows.md",
+      "sha256": "DA365163DE48FF2E2D58E2E55C46914B0D24B49531D83FC098238567A1B255F7"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-before-agent-workflows.md.snapshot",
+      "sha256": "2BA90AFC1CB224C3FF805D2FB312D5DCE6FAAFA1C07E936341C5392ED817C159"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-agent-workflows.md.diff",
+      "sha256": "B92409B7785D36AD394A17421D79299BB7E911D195BC90E375259B26B1B3009D"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-koin-compile-safety.init.gradle",
+      "sha256": "206A4A5C5B0E8DAD732939847B868C33D7368F35786F42CE3DE0263588327441"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-native-harness-plan.json",
+      "sha256": "BDEC6B2E2007FA7BFB70767BDECCC789ECDB438294D54F7EDEE6C49CB2591B92"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-prerepair-preparation-packet.json",
+      "sha256": "232EDD0F34E3CF80BA8F73C0B4D7F911564BAE72F0FFB3D6BC4EB8DAFF266F6A"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-target-model-prerepair.xml",
+      "sha256": "2A29033C2F0B541F10255787A65D54709E7BDE2AB0B1FB11F84EFB4694B1D75F"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-wez-probe-prerepair.xml",
+      "sha256": "7DADF9FFE916FC2B2DFE4F3F80FD1D196C313A00556447CE0E17489785547236"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-target-probe-prerepair.xml",
+      "sha256": "423283373C409653FAFAC52BF3A4B082165D6C57DA99C66CE5670CA079FAEDF1"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-simulator-target-prerepair.xml",
+      "sha256": "ED55BBB6764FFA0DFE31F5CE08C8D580E8DF82C1240E9F02B1CC7C79EBC247F7"
+    },
+    {
+      "path": "core/model/src/test/java/com/eli/ballisticspec/core/model/TargetDimensionsBoundaryTest.kt",
+      "sha256": "B1B00399361F5CF47A2ACA15052D9F143D51191CA92D2494B407B03E8A97C185"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezTargetPerformanceProbeTest.kt",
+      "sha256": "D702DFFEB437AFC3004D5F6AF13AA1B7F575A895FB3EE9B8A9D0A2A59389AC39"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezTargetBoundaryTest.kt",
+      "sha256": "5031BDCA7A3BEF8D172226A8F70FB414091AF24DAAA40CA6C8B2A52310D61F33"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/WezTargetContourRenderingTest.kt",
+      "sha256": "2CA0E256375AB733A997B19BD3C5942D7B3C43C0B508397D140A31DA8F9A6B89"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezPerformanceProbeTest.kt",
+      "sha256": "E81EE79CCF943076DCEBE3D8ACE3E6C01F1F3D4567A1233B53C199208093926E"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+      "sha256": "92AB2C55F1FD98F7EE7DCC759ED146440F47DC5BCC953CF3B7E4CCBE6853E602"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-MonteCarloWezSimulator.kt",
+      "sha256": "92AB2C55F1FD98F7EE7DCC759ED146440F47DC5BCC953CF3B7E4CCBE6853E602"
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
+      "sha256": "2C9AEE51CD0F3D37EFFDDD9B038974BBE93EE31F898CE9C6F8ADC1F6031FA33C"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezModels.kt",
+      "sha256": "2C9AEE51CD0F3D37EFFDDD9B038974BBE93EE31F898CE9C6F8ADC1F6031FA33C"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt",
+      "sha256": "7FA7F70AB0383D8B955B411A01D9070186443AA51447BA2C3149CF7EA335D330"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-ReticleCanvasView.kt",
+      "sha256": "7FA7F70AB0383D8B955B411A01D9070186443AA51447BA2C3149CF7EA335D330"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometry.kt",
+      "sha256": "72A11F57E9F6CDB9284B5CF0DEB23C78018EE69151F0FA4DED0957EFA5E78C0A"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-ReticleCanvasGeometry.kt",
+      "sha256": "72A11F57E9F6CDB9284B5CF0DEB23C78018EE69151F0FA4DED0957EFA5E78C0A"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+      "sha256": "C34786E5439310007EB58C352D3339C493DAE8602F6D2D80D9F9B6876253E5B9"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tag-only-WezSimulationSheet.kt",
+      "sha256": "C34786E5439310007EB58C352D3339C493DAE8602F6D2D80D9F9B6876253E5B9"
+    },
+    {
+      "path": "build.gradle.kts",
+      "sha256": "5C965A583D176615CAEBC8D8B7915207319ABC17EF5BA3D243539256BD28BF03"
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "sha256": "4AC36AE9574BC2A99A540E60409A8A283FFC92E97F3DC7912795C777F6799FE9"
+    }
+  ]
+}

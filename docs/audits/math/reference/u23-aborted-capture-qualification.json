@@ -1,0 +1,6 @@
+{
+  "status": "FIRST suite actual12/10 failures, zero errors; helper native exit UNAVAILABLE/aborted capture, not manufactured test-exit status",
+  "archive": "Original XML timestamp09:58:49.528 retained before wrapper teardown/new run. Initial Python after-return XML archive never executed; this is delayed evidence recovery, not an immediate archive claim.",
+  "source": "Original predeclared fixtures and capture wrapper snapshots saved before any InputText correction; production unchanged",
+  "scope": "Root/high confirmed exact ownedPython33292 teardown only; no Java/service/user process termination"
+}

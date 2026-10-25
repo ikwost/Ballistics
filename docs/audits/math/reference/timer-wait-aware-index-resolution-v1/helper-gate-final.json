@@ -1,0 +1,9 @@
+{
+    "utcEnd":  "2026-10-15T16:57:41.6138752Z",
+    "exitCode":  0,
+    "utcStart":  "2026-10-15T16:50:17.1766436Z",
+    "testSha256":  "373E4EB6A68617C21EA5771F468B4CF60CD34B729A3824EFEB02A28981144D49",
+    "command":  "\u0026 ./scripts/agent/test_agent_tools.ps1",
+    "commonSha256":  "ACCDB6E17857A9BED89082131516E9B33C5198F8927FD75854CD21C8A0EA42FC",
+    "capture":  "All streams UTF-8 without BOM"
+}

@@ -1,0 +1,12 @@
+{
+  "captured_utc": "2026-10-15T05:41:42.833542+00:00",
+  "head": "3550f35125667b7a87838c52bb5f1c2a674834af",
+  "status_records": 10080,
+  "modified_tracked": 241,
+  "untracked_files_expanded": 9839,
+  "staged_records": 0,
+  "status_sha256": "054578b92a9fd8047f69fe113db4ff3ac56ac6681f37f6bb5ce3d255be225f7a",
+  "unstaged_diff_sha256": "a49af491a11c5f1a8105a6cd1df296ed0cf1da9334fd72d76cdb57d2fa61ef26",
+  "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "preservation": "All pre-existing edits are user/prior-work owned. No restoration, reset or commit authorized."
+}

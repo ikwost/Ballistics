@@ -1,0 +1,20 @@
+{
+  "verify_docs": {
+    "exit": 0,
+    "docs": 106,
+    "references": 1224,
+    "test_files": 18,
+    "modules": 22,
+    "roles": 7,
+    "OKF_concepts": 33,
+    "OKF_failures": 0
+  },
+  "diff_check": {
+    "exit": 0,
+    "status": "PASS",
+    "command": "git -c core.safecrlf=false diff --check"
+  },
+  "application_tests": "NOT_RUN in documentation phase; linked frozen actual prior results only",
+  "resources_and_build": "No edits or string parity gate needed",
+  "inventory": "102 current; original99 rows byte-preserved, O05/W21 100/101 historical checkpoints preserved"
+}

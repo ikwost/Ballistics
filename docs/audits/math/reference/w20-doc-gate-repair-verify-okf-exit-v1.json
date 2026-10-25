@@ -1,0 +1,4 @@
+{
+    "exit_code":  0,
+    "command":  "\u0026 ./scripts/agent/verify_okf.ps1 -Python ./.venv-docs/Scripts/python.exe"
+}

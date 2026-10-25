@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-15T02:06:27.173Z" hostname="ELIYAHUOST" time="0.187">
+  <properties/>
+  <testcase name="enteredAClearSettlesNull" classname="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test" time="0.133"/>
+  <testcase name="noncooperativeEnteredAClearSettlesNull" classname="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test" time="0.005"/>
+  <testcase name="unrelatedSavedSessionDoesNotSkipDelayedClear" classname="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test" time="0.019"/>
+  <testcase name="noncooperativeEnteredABReplacementSettlesBOnly" classname="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test" time="0.003"/>
+  <testcase name="resetClearIsNotSkippedWhenNewerReplacementFails" classname="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test" time="0.005"/>
+  <testcase name="delayedOldClearCannotDeleteLaterSuccessfulB" classname="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test" time="0.002"/>
+  <testcase name="unrelatedSavedSessionDoesNotSkipPendingDraft" classname="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test" time="0.006"/>
+  <testcase name="savedStagePromotionRejectsDelayedSameStageDraft" classname="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test" time="0.004"/>
+  <testcase name="preIoClearCompletesImmediatelyAndRejectsEarlierSubmission" classname="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test" time="0.003"/>
+  <testcase name="enteredABReplacementSettlesBOnly" classname="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test" time="0.002"/>
+  <system-out><![CDATA[wait-aware entered noncooperative=false replacement=false trace=[clear-enter, clear-complete, upsert-enter:A, upsert-complete:A, shots-delete:A, shots-upsert:[A-1, A-2], clear-enter, clear-complete]; rows=[]
+wait-aware entered noncooperative=true replacement=false trace=[clear-enter, clear-complete, upsert-enter:A, upsert-complete:A, shots-delete:A, shots-upsert:[A-1, A-2], clear-enter, clear-complete]; rows=[]
+wait-aware entered noncooperative=true replacement=true trace=[clear-enter, clear-complete, upsert-enter:A, upsert-complete:A, shots-delete:A, shots-upsert:[A-1, A-2], clear-enter, clear-complete, upsert-enter:B, upsert-complete:B, shots-delete:B, shots-upsert:[B-1, B-2]]; rows=[B]
+wait-aware entered noncooperative=false replacement=true trace=[clear-enter, clear-complete, upsert-enter:A, upsert-complete:A, shots-delete:A, shots-upsert:[A-1, A-2], clear-enter, clear-complete, upsert-enter:B, upsert-complete:B, shots-delete:B, shots-upsert:[B-1, B-2]]; rows=[B]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

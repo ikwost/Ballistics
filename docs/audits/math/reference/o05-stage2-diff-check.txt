@@ -1,0 +1,1 @@
+git diff --check: PASS exit 0; Git line-ending notices do not change files.

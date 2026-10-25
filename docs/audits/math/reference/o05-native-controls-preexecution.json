@@ -1,0 +1,10 @@
+{
+  "basis": "o05-modal-actual-semantics.txt actual scrim Close sheet OnClick; actual ComponentDialog owner; first duplicate sameCustomentry explicitly displayed",
+  "expectations": "Exact Float bits/order, genuine3RED, controls unchanged; no production fixes",
+  "hypothesis_attempts": "Each modal/control runtime hypothesis had1 failure; diagnostic observation1PASS; corrected control invocation is attempt2, no third/fourth tuning",
+  "sources": [
+    "https://developer.android.com/reference/androidx/activity/OnBackPressedDispatcherOwner",
+    "https://robolectric.org/javadoc/4.17/org/robolectric/shadows/ShadowDialog.html"
+  ],
+  "configured_Robolectric": "4.17"
+}

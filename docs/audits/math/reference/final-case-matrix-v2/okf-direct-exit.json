@@ -1,0 +1,15 @@
+{
+    "status":  "PASS",
+    "native_exit":  0,
+    "started_at":  "2026-10-19T11:16:00.2621313Z",
+    "ended_at":  "2026-10-19T11:16:27.6190462Z",
+    "command":  "\u0026 ./scripts/agent/verify_okf.ps1",
+    "launch_surface":  "exec_command PowerShell invokes this script, which directly invokes the gate with \u0026, without a child PowerShell process",
+    "raw_entry":  "merged.raw",
+    "raw_bytes":  80,
+    "raw_sha256":  "74a2b198216df1ab97a000fa6dac8d6b40c70c04d21d032cf5c3faa0131ac2a5",
+    "archive_sha256":  "149978cd44a952109cf9612acffd39776965e19708d5e079b0ffad187387d46d",
+    "decoded_encoding":  "utf-16",
+    "view_sha256":  "56fd7e2ac3d651f313ed442887ad815cf583085265cf4a757ea0cd26729582e2",
+    "qualification":  "Closed direct PowerShell merged streams; raw ZIP is authority and UTF-8 view is decoded, not raw-byte identical."
+}

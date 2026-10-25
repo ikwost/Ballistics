@@ -1,0 +1,46 @@
+{
+  "utc": "2026-10-14T04:56:35.467414+00:00",
+  "scope": "Exactly original/resume manifest cohorts; no universal claim for uncaptured paths.",
+  "original": {
+    "capturedCount": 9031,
+    "matchedCount": 9030,
+    "authorizedChangedRecords": [
+      {
+        "path": "docs/audits/math/reference/index.md",
+        "before": "593AE84421FE92223F0EE9BA446D74A19D907067CA392F0A6276CDF958250CC3",
+        "after": "706217251823DF379349FEFA57E46FB3B733704E13D999D11A7D319D3F1E2CAF"
+      }
+    ],
+    "mismatches": []
+  },
+  "resume": {
+    "capturedCount": 9152,
+    "matchedCount": 9150,
+    "authorizedChangedRecords": [
+      {
+        "path": "docs/audits/math/reference/shared-unit-regression-v1/final-status.txt",
+        "before": "4C7F798A5EE2B352DD3D8B84113E3A8BA50218CFA8330E94F4F339B0BC697206",
+        "after": "5F8E267CD9E1F96C822F5E819AAE282AE9C976F1A04E453B13911759EA24B6C8"
+      },
+      {
+        "path": "docs/audits/math/reference/shared-unit-regression-v1/regression-report.md",
+        "before": "297046E350AD9EE95D6C3BEAD7F8EED1EED0E023FE6622CD329359D33F1B4926",
+        "after": "390BD3D4F44E0072662DA7EBB00111D3A7CF58DF70902D040DB9D8E45CDC5BE7"
+      }
+    ],
+    "mismatches": []
+  },
+  "head": "3550f35125667b7a87838c52bb5f1c2a674834af",
+  "headUnchanged": true,
+  "filteredStatusStableOriginalNormalMode": true,
+  "filteredStatusStableResumeAllUntrackedMode": true,
+  "originalStatusLimitation": "Original status used normal untracked directory aggregation; comparing it to --untracked-files=all is invalid. Matched normal-mode status does not prove untracked leaf preservation; raw file cohorts supply byte proof. Resume status is full all-untracked inventory.",
+  "statusFilter": "Exact three authorized new test paths, authorized reference index, owned REG leaf only.",
+  "protectedIdentities": [
+    {
+      "path": "docs/audits/math/reference/target-async-repair-v1/review-packet.json",
+      "sha256": "1D0AAFD48328A527D38065BFCDB5E2FB0502F740FDDAADD6D1EC9830A8111109"
+    }
+  ],
+  "sourceCurrentPair": "Existing files original pins preserved; check-current native1 changed filtered Git status; no regeneration."
+}

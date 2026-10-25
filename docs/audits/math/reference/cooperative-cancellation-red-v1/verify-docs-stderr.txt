@@ -1,0 +1,9 @@
+Exception calling "ReadAllBytes" with "1" argument(s): "The process cannot access the file 'C:\Users\ikwos\AndroidStudi
+oProjects\BallisticSpec\docs\audits\math\reference\cooperative-cancellation-red-v1\capture-attempt1-runner.stderr.txt' 
+because it is being used by another process."
+At C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\scripts\agent\common.ps1:35 char:5
++     $bytes = [System.IO.File]::ReadAllBytes($Path)
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : IOException
+ 

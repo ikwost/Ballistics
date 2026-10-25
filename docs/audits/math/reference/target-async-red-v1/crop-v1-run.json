@@ -1,0 +1,7 @@
+{
+    "native_exit":  5,
+    "start_utc":  "2026-10-13T23:06:14.8651032Z",
+    "command":  "run_test.ps1 -Module :feature:target:impl -Class com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest -q",
+    "end_utc":  "2026-10-13T23:06:15.2115827Z",
+    "capture":  "runner summaries/emitted excerpts, not complete Gradle stdout/stderr"
+}

@@ -1,0 +1,14 @@
+{
+  "application_tests": "NOT_RUN unchanged source/test/config",
+  "benchmarks": "NOT_RUN source registration only",
+  "gates": {
+    "docs": {
+      "native_exit_code": 0
+    },
+    "okf": {
+      "native_exit_code": 0
+    }
+  },
+  "runtime_device_ui_di": "NOT_RUN no emulator/ADB/ARTEMIS",
+  "tool_tests": "NOT_RUN unchanged tool/helper behavior"
+}

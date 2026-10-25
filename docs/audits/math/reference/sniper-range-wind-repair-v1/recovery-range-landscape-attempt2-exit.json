@@ -1,0 +1,20 @@
+{
+    "class":  "com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest.landscape*",
+    "startUtc":  "2026-10-13T22:55:07.4784942Z",
+    "endUtc":  "2026-10-13T22:55:26.3662495Z",
+    "nativeExit":  0,
+    "xml":  [
+                {
+                    "archive":  "recovery-range-landscape-attempt2-TEST-com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest.xml",
+                    "failures":  0,
+                    "suiteTimestampUtc":  "2026-10-13T22:55:11.9120000Z",
+                    "errors":  0,
+                    "mtimeUtc":  "2026-10-13T22:55:26.2182695Z",
+                    "tests":  4,
+                    "sha256":  "FFD722932EA1FA8885CAFF85BBEE27F34B828BE7C7DB3D4448D52EE60B14BCA0",
+                    "suite":  "com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest",
+                    "fresh":  true
+                }
+            ],
+    "module":  ":app"
+}

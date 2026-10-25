@@ -1,0 +1,12 @@
+{
+  "command": [
+    "./.venv-docs/Scripts/python.exe",
+    "-B",
+    "scripts/agent/test_math_source_scan.py"
+  ],
+  "startedUtc": "2026-10-15T17:18:05.158567+00:00",
+  "endedUtc": "2026-10-15T17:18:06.494363+00:00",
+  "exitCode": 0,
+  "stdout": "scanner-green.stdout.log",
+  "stderr": "scanner-green.stderr.log"
+}

@@ -1,0 +1,79 @@
+{
+  "status": "Pretest3 frozen; high review pending before execution",
+  "policy": {
+    "status": "Third/final bounded render-oracle hypothesis frozen BEFORE execution; old tagged application glyphs unchanged",
+    "density": "xhdpi: Compose density2 and actual capture dimensions asserted",
+    "dp_glyphs_unchanged": true,
+    "capture_pixels": {
+      "full18dp": 36,
+      "badge11dp": 22,
+      "compact12dp": 24,
+      "sidebar48dp": 96
+    },
+    "backgrounds": {
+      "full": "source Surface(surfaceContainerHigh,tonalElevation2dp) then centered28dp Box Red.alpha.18",
+      "badge": "same elevated outer Surface then Surface(surfaceContainerHighest.alpha.5)",
+      "compact": "Surface(surfaceContainerHigh,0dp) then Surface(secondary.alpha.12)",
+      "sidebar": "48/24dp black unchanged"
+    },
+    "oracle": "Fixed Filled forcedLTR; CW direct, CCW explicit horizontal mirror; widths measured from actual captures; expected asymmetric glyph versus its mirror must differ by >2 pixels BEFORE product comparisons",
+    "mask": "unchanged red>.65/green<.25/blue<.25; minimum8 pixels; maximum2 mismatches",
+    "chronology": "First mdpi12/7 then capture-before-click mdpi12/7 have fixture limitations. Compact reference6 belowmin8, spin mirror difference2 false-negative; full source background differs from prior black reference. No seven-defect baseline claim.",
+    "stop": "If third oracle fails independent controls, stop this hypothesis; no fourth attempt and no source glyph repair",
+    "callbacks": "Actual full confirms; sidebar invokes existing public rotate with positive100x100. All numerical literals/expectations unchanged.",
+    "primary": {
+      "cached_not_new_download": true,
+      "extended_jar": "C:\\Users\\ikwos\\.gradle\\caches\\modules-2\\files-2.1\\androidx.compose.material\\material-icons-extended-android\\1.7.8\\fd5e20a9a49831a8c9ce04b7012d1ea5ff755a7c\\material-icons-extended-android-1.7.8-sources.jar",
+      "extended_sha": "77B7E782A519A3E074FC91E09D59334AC1B815EDD87D2E89C0C9CA7C95678E93",
+      "core_jar": "C:\\Users\\ikwos\\.gradle\\caches\\modules-2\\files-2.1\\androidx.compose.material\\material-icons-core-android\\1.7.8\\1a531b2b075ae0d42a724108153e0021ebd69f52\\material-icons-core-android-1.7.8-sources.jar",
+      "core_sha": "14DB888D2F698178799A4C18A58BB134B3E98063C6748C443B339044E0145432",
+      "material_path_bytes_exact": true,
+      "auto_flag": "autoMirror=true",
+      "fixed_flag": "omitted; materialIcon default false forwarded to ImageVector.Builder",
+      "official_api": "https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/vector/ImageVector",
+      "accessed": "2026-10-10"
+    }
+  },
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/t17-capture-diagnostic-review-packet.json",
+      "sha256": "02BEF6D045387FB2BF81F73E92BA02720D27FFABE257746D1481B49B5B646886"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-native-capture3-pretest.kt.txt",
+      "sha256": "1192E7B23D3F94C435B3D77EE5E859595F90DA6EA62768BAF14C2A831A6BE91E"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-native-capture3-test.diff",
+      "sha256": "3899B89390E0A4EF4622F5B04BB009ABE32490A645ABF02B78DDD3F967FF5DCF"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-native-capture3.init.gradle",
+      "sha256": "141FB1A22E5D0E9E8C6B2989A9335727DFA4B6CF310980393C9D9E68874C66D6"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-native-capture3-predeclared-policy.json",
+      "sha256": "AF4A8200FBB3A2FE928BF418D44CC483B737CF8CBDC4D05F712B46DA8F3DC322"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-cached-auto-rotate-right.kt.txt",
+      "sha256": "4ECD2709B8B7AB2569C3A7ED2320BAEE55F2A66E74876412B6F01A0FE13F4282"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-cached-fixed-rotate-right.kt.txt",
+      "sha256": "106F5BB0E4EE285404350F99BDC64B3139975E728DB2A754CFE6564E9327FF35"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-cached-icons-builder.kt.txt",
+      "sha256": "14B1A6E6D508FC2C50C0CA241D0FE25A559F5143A3364760E48C0EF8A068A2E5"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-cached-icon-primary-proof.json",
+      "sha256": "3DFF1B69F559B5DC5F1D3FC44CEB360D47EC808AB323DB0787D44EAA0743A914"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetPhysicalDirectionRtlTest.kt",
+      "sha256": "1192E7B23D3F94C435B3D77EE5E859595F90DA6EA62768BAF14C2A831A6BE91E"
+    }
+  ]
+}

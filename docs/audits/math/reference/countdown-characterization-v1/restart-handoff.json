@@ -1,0 +1,37 @@
+{
+  "status": "COMPLETE_BOUNDED_COUNTDOWN_BASELINE",
+  "native_baseline": "16 PASS, zero failures/errors/skips; no elapsed-policy implementation yet",
+  "native_records": [
+    "vm-attempt1-execution.json",
+    "header-attempt1-execution.json",
+    "native-archive-verification.json"
+  ],
+  "historical_test_archive": "historical-tests.zip",
+  "external_test_pins": "Freeze-time historical identities only; VM old-behavior characterization may later be archived/removed ONLY in the separately granted elapsed phase. Header stays unchanged. No forever-live VM contract.",
+  "policy_decisions": "policy-decisions.json; actual user choices accepted",
+  "immediate_next": "Separately reviewed regression-first elapsed countdown implementation: monotonic action-time deadline, running/background elapsed time, preserved paused milliseconds, ceiling displayed seconds; bounded state-holder/lifetime design; native evidence then independent review.",
+  "scope_limits": [
+    "W18 stopwatch unchanged",
+    "Stage.timeLimitSeconds wiring unchanged",
+    "Current production/tests unchanged in documentation phase"
+  ],
+  "remaining": [
+    "APP02/U07 safe retry/error reporting plus global velocity overflow",
+    "H04 fresh-owner restore",
+    "B13 documentation",
+    "U19/U24 educational copy",
+    "Final consolidation and source publication LAST"
+  ],
+  "physical": "DEFERRED",
+  "scientific_accuracy": "NOT_ASSESSED",
+  "performance": "NOT_ASSESSED",
+  "source_publication": "STALE; LAST after remaining software writes",
+  "protected": "A04/W11/W20 unchanged; historical packets immutable",
+  "documentation_gate": "documentation-gates.json",
+  "preservation": "final-preservation.json",
+  "helper_gate": "NOT_RUN: no shared helper changes",
+  "strings_gate": "NOT_RUN: no resource changes",
+  "application_reruns": "NOT_RUN during documentation phase",
+  "prohibited": "No commit/install/ARTEMIS/devices/ADB/cache delete/reset",
+  "writer_lock": "HAND BACK after immutable freeze; no repository writes after freeze"
+}

@@ -1,0 +1,190 @@
+{
+  "scope": "W20 artifact packaging and metadata only",
+  "attempts": 1,
+  "historical_source_HIGH_packet_sha256": "7CEDB6FF903EA3552A30450F84D0F729DAA16A9BC7088A3464FBA3250BD1B4F6",
+  "historical_documentation_HIGH_packet_sha256": "C71535180C2E37847F2A3417B5FDDD3E4993EB521F435C7EA0841309DC3CABA9",
+  "historical_pin_resolution": "The shared raw .txt pin resolves to its exact archive in both sets; every unaffected pin was verified at its original live path. No claim that all 39/67 historical pins remain valid at their old live paths.",
+  "supersessions": [
+    {
+      "old_live_path": "docs/audits/math/reference/w20-apply-baseline-diff-v1.txt",
+      "old_sha256": "503AC909A5948EF86977D58794C6D9AB0BEF2013731F2E2984D21472FECAE256",
+      "archive_path": "docs/audits/math/reference/w20-apply-baseline-diff-v1.original.diff",
+      "archive_sha256": "503AC909A5948EF86977D58794C6D9AB0BEF2013731F2E2984D21472FECAE256",
+      "current_live_path": "docs/audits/math/reference/w20-apply-baseline-diff-v1.txt",
+      "current_live_sha256": "1B1AECFB7198C27A963788A796F76B25484BEFED534505B4B87A288AFCB90F67",
+      "historical_pin_membership": [
+        "source_HIGH_39",
+        "documentation_HIGH_67"
+      ]
+    },
+    {
+      "old_live_path": "docs/audits/math/reference/w20-native-plan-v1.md",
+      "old_sha256": "94A27BD099EA676593667D89B3036DF8AF4E042F79FB3DE953FA5FD8F184BEBE",
+      "archive_path": "docs/audits/math/reference/w20-native-plan-v1.original.snapshot",
+      "archive_sha256": "94A27BD099EA676593667D89B3036DF8AF4E042F79FB3DE953FA5FD8F184BEBE",
+      "current_live_path": "docs/audits/math/reference/w20-native-plan-v1.md",
+      "current_live_sha256": "7DCB733D30FD0145E9EA8234EB3FD167DBB1E06C16B20F507279ACA4E873247A",
+      "historical_pin_membership": []
+    }
+  ],
+  "preservation": {
+    "old_leaf_count": 5855,
+    "unaffected_old_leaves_byte_exact": true,
+    "unrelated_diff_byte_exact": true,
+    "source_test_six_docs_unchanged": true,
+    "all_old_packets_unchanged": true,
+    "plan_original_body_exact_suffix": true,
+    "unexpected_new_files": []
+  },
+  "gates": {
+    "index_freshness": {
+      "outcome": "PASS",
+      "exit_code": 0,
+      "command": "./.venv-docs/Scripts/python.exe -B scripts/okf/okf.py indexes --bundle docs --check",
+      "log": "docs\\audits\\math\\reference\\w20-doc-gate-repair-index-freshness-v1.txt"
+    },
+    "verify_okf": {
+      "exit_code": 0,
+      "command": "& ./scripts/agent/verify_okf.ps1 -Python ./.venv-docs/Scripts/python.exe",
+      "outcome": "PASS"
+    },
+    "verify_docs": {
+      "exit_code": 0,
+      "command": "& ./scripts/agent/verify_docs.ps1",
+      "outcome": "PASS"
+    },
+    "verify_docs_initial_capture": {
+      "outcome": "FAIL_EXCEPTION",
+      "native_exit_code": null,
+      "reason": "CREATE_NEW log stream denied checker read; no native exit available; preserved v1 log and null exit metadata; v2 buffered capture resolves capture-only failure"
+    }
+  },
+  "diffs": [
+    "docs/audits/math/reference/w20-doc-gate-repair-own-reference-w20-apply-baseline-diff-v1.txt-v1.diff",
+    "docs/audits/math/reference/w20-doc-gate-repair-own-reference-w20-native-plan-v1.md-v1.diff",
+    "docs/audits/math/reference/w20-doc-gate-repair-own-reference-index.md-v1.diff",
+    "docs/audits/math/reference/w20-doc-gate-repair-own-math-index.md-v1.diff"
+  ],
+  "test_agent_tools": "NOT_RUN: helper scripts unchanged",
+  "application_tests": "NOT_RUN: source/test/oracle unchanged; prior native evidence retained",
+  "device_DI_runtime": "NOT_RUN: no emulator/ADB; no new DI/runtime claim",
+  "writer_lease": "RELEASED; FINISH; fresh HIGH final gate closure required",
+  "current_pins": [
+    {
+      "path": "docs/audits/math/index.md",
+      "sha256": "CE2277D99CCF8EDDE30BF45A8BA1FD8832A0F27CE761EBF0EB13F6E455B9179B"
+    },
+    {
+      "path": "docs/audits/math/reference/index.md",
+      "sha256": "370F8134CBB782B93D54B0E2C9C6D3FE0462C6E311BC449EE91D82E8E7B62BC8"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-apply-baseline-diff-v1.original.diff",
+      "sha256": "503AC909A5948EF86977D58794C6D9AB0BEF2013731F2E2984D21472FECAE256"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-apply-baseline-diff-v1.txt",
+      "sha256": "1B1AECFB7198C27A963788A796F76B25484BEFED534505B4B87A288AFCB90F67"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-apply-v1.json",
+      "sha256": "4C249ECB434EC6C838DFE7BB9F67F69F443A938A6AA9E4AA1E417652FA5556D4"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-archive-before-mutation-v1.json",
+      "sha256": "B22094068567FF8A698F523878FA466C1A75E21A2A88115293B2B762ED0EB13C"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-before-math-index-v1.snapshot",
+      "sha256": "CF1C09E68B9E566250F533CBB92C2F42FA6E1556686AD71583911B48FDBC6506"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-final-pin-resolution-v1.json",
+      "sha256": "18A3900C0977F07217F8A0BC56DEE24E078D960FB47C0E125FB6999BAD5AAE7E"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-gate-results-v1.json",
+      "sha256": "8B585485E4B78DE87675B3A0384D46C9DCA59E475E2BBED0C945D3B74747D923"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-index-freshness-v1.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-own-math-index.md-v1.diff",
+      "sha256": "F7DD35D08302A0FD954AEDBF5A4CDDA8FF968D7972895BF422F3D42C9D129445"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-own-reference-index.md-v1.diff",
+      "sha256": "370F8134CBB782B93D54B0E2C9C6D3FE0462C6E311BC449EE91D82E8E7B62BC8"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-own-reference-w20-apply-baseline-diff-v1.txt-v1.diff",
+      "sha256": "6E7FBD63869A7B072124D198DBF4680E15EE96E2373A4912B6EAB210F7C1C746"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-own-reference-w20-native-plan-v1.md-v1.diff",
+      "sha256": "3D7C53C3B6D04B4AEEE1BA8141A9171C35BF8E9253EDB2E52553AD367A91FA14"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-post-status-v1.txt",
+      "sha256": "E30FDF093B06DAFE9DA6360E229F252BB9BDBD78144051914CED02C99D1EE4C2"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-post-unrelated-v1.diff",
+      "sha256": "88F0DDE62CC79DCB50EE20F3BC41BA625DE0EFC2467A150C6D2E5B0F57A74A48"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-pre-hashes-v1.json",
+      "sha256": "11D55E97EFF249D6D6D788937782364D5CA952FB243FC1B13170D07C63959E29"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-pre-pins-v1.json",
+      "sha256": "77396E7FED4A3A5FC8918C858B336134ECC4E098E3920C065AA2DAF42AA7F340"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-pre-status-v1.txt",
+      "sha256": "E30FDF093B06DAFE9DA6360E229F252BB9BDBD78144051914CED02C99D1EE4C2"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-pre-unrelated-v1.diff",
+      "sha256": "88F0DDE62CC79DCB50EE20F3BC41BA625DE0EFC2467A150C6D2E5B0F57A74A48"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-v1.py",
+      "sha256": "EC2F9686ABF89BF7E50CC8D4751563190F013F28189614D5037891C82180C7D3"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-verify-docs-exit-v1.json",
+      "sha256": "A52E147A83EE1607499A2720F7DC14685CD6E9259F13F67277F529FEF5CF6397"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-verify-docs-exit-v2.json",
+      "sha256": "C2B3C30886C700563E17FFBEB19DACC95BC50C4433ED07F7901E509F37EDBAC2"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-verify-docs-v1.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-verify-docs-v2.txt",
+      "sha256": "C521ECD0D6859C2CACB78673A34BBF60D0D18A812498FB3EDA4B5B312FEA36B5"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-verify-okf-exit-v1.json",
+      "sha256": "EB0A792B5F9FE0D69EB12266659C4136F008BCAC96C843DBF6E2DD368B2636C3"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-repair-verify-okf-v1.txt",
+      "sha256": "DF45123F4E14B1032E9401A9109C8B942314C7000FE7B02B118135DD4EE1A65B"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-native-plan-v1.md",
+      "sha256": "7DCB733D30FD0145E9EA8234EB3FD167DBB1E06C16B20F507279ACA4E873247A"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-native-plan-v1.original.snapshot",
+      "sha256": "94A27BD099EA676593667D89B3036DF8AF4E042F79FB3DE953FA5FD8F184BEBE"
+    }
+  ]
+}

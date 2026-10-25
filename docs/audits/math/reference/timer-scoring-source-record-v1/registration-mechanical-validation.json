@@ -1,0 +1,316 @@
+{
+  "added_anchors": 37,
+  "anchors": 244,
+  "base_anchors": 207,
+  "caller": 19,
+  "cosmetic": 3,
+  "errors": [],
+  "implementation": 18,
+  "inventory_after": 109,
+  "inventory_before": 109,
+  "known_id_union": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "U19"
+  ],
+  "lines": 6746,
+  "math": 37,
+  "native_exit_code": 0,
+  "new_cases": [],
+  "per_row": [
+    {
+      "anchor_count": 2,
+      "index": 0,
+      "line_count": 9,
+      "path": "feature/shottimer/api/src/main/java/com/eli/ballisticspec/feature/shottimer/api/ShotTimerRoute.kt",
+      "source_sha256": "4bd3b17a58d3733e2ea7d2eab5894457a47b9e1904ab27b15e62fc14c3cbe37f"
+    },
+    {
+      "anchor_count": 6,
+      "index": 1,
+      "line_count": 233,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/AudioCaptureManager.kt",
+      "source_sha256": "2de5735aef7075996d1e511b1d64c7875018f4e0337e57ff94ffbb174badacb2"
+    },
+    {
+      "anchor_count": 10,
+      "index": 2,
+      "line_count": 256,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayer.kt",
+      "source_sha256": "ff6c292840fb731c2088a615870511cbc7a9c3481bf9b44be43e5c67ec4a1d1f"
+    },
+    {
+      "anchor_count": 10,
+      "index": 3,
+      "line_count": 390,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt",
+      "source_sha256": "ae96311d6329471bad673a4a4226a78ab229291b2cf784cb4479c51a2ceef4c0"
+    },
+    {
+      "anchor_count": 1,
+      "index": 4,
+      "line_count": 29,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/di/ShotTimerFeatureModule.kt",
+      "source_sha256": "460cb70406a6b8cdaafef040f892e62802f781f830ccec8fa54131e539eb4e82"
+    },
+    {
+      "anchor_count": 5,
+      "index": 5,
+      "line_count": 33,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerController.kt",
+      "source_sha256": "9fa7de37c0475b7ca8ff7bc7962cbd94fdf9b0e736238038f9f0ab302650cdba"
+    },
+    {
+      "anchor_count": 27,
+      "index": 6,
+      "line_count": 522,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerService.kt",
+      "source_sha256": "f463f0d1340cf1fa42bb09550b0ad7243459a9b51252085ab92f48cec625d2b3"
+    },
+    {
+      "anchor_count": 8,
+      "index": 7,
+      "line_count": 527,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerScreen.kt",
+      "source_sha256": "8187f1184409f96d04624348759aa70d1c1779317ca5169abb56dcae2f5379c3"
+    },
+    {
+      "anchor_count": 1,
+      "index": 8,
+      "line_count": 31,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerUseCases.kt",
+      "source_sha256": "6d2b76c46d49bded80db69364454681ed37747c93be7c88635f95bbe0081bebd"
+    },
+    {
+      "anchor_count": 26,
+      "index": 9,
+      "line_count": 352,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerViewModel.kt",
+      "source_sha256": "74344eaac32d91773da2b8d0a5db501fcdaebb9cc3a21fb5312254bd64486011"
+    },
+    {
+      "anchor_count": 3,
+      "index": 10,
+      "line_count": 84,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/DelayModeDialog.kt",
+      "source_sha256": "358c3f1e97827241dce53683b0ce882d123076d6366af6f14d138cd7f0a0bec1"
+    },
+    {
+      "anchor_count": 4,
+      "index": 11,
+      "line_count": 80,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/DrillPresetsDialog.kt",
+      "source_sha256": "f9c626bfbe8660851683cc9ce7399d8aef4135b805624ddb838d6a05c8ad4bcd"
+    },
+    {
+      "anchor_count": 4,
+      "index": 12,
+      "line_count": 70,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/LockoutDialog.kt",
+      "source_sha256": "bbf49b2dd66f974e615a9011ad763fa4678feb7ed64729b57921a66a01dbb236"
+    },
+    {
+      "anchor_count": 3,
+      "index": 13,
+      "line_count": 78,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/OperatingModeDialog.kt",
+      "source_sha256": "7b7873cdc9a7bd1bf08ce983e265cc5ed04fac7c2eca6ab7531dd5f9d2aeb99c"
+    },
+    {
+      "anchor_count": 5,
+      "index": 14,
+      "line_count": 130,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ParTimeDialog.kt",
+      "source_sha256": "0fac595f112cc01b14741959b329e15e57f79205bd9469575fec9fbd8427c6dc"
+    },
+    {
+      "anchor_count": 4,
+      "index": 15,
+      "line_count": 409,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ProfileSelectionDialog.kt",
+      "source_sha256": "21148e640effb0a2a7adbaf9ed8def45c82d2c936beb9680c3a7d271324459a6"
+    },
+    {
+      "anchor_count": 3,
+      "index": 16,
+      "line_count": 80,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/RangeEnvDialog.kt",
+      "source_sha256": "2ce01f413ce554652b980c74396171af6fe6fdbe592f80b42e731cc5c8c893ee"
+    },
+    {
+      "anchor_count": 3,
+      "index": 17,
+      "line_count": 91,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/SaveSessionDialog.kt",
+      "source_sha256": "a50ae45c4152ec1a117be1dc4ee12792717e802094a37ac94f9f6cad0f520aa1"
+    },
+    {
+      "anchor_count": 5,
+      "index": 18,
+      "line_count": 176,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/SensitivityDialog.kt",
+      "source_sha256": "64044a464f995a1f38c113be73d003485ff3e0da7f66d846af8c427d1922d200"
+    },
+    {
+      "anchor_count": 6,
+      "index": 19,
+      "line_count": 362,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotSplitTable.kt",
+      "source_sha256": "c4c60cb27ef169f268c8efcd3d1ebe2477bb38cd605bab4b837ee5b60b444516"
+    },
+    {
+      "anchor_count": 4,
+      "index": 20,
+      "line_count": 150,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerControlsBar.kt",
+      "source_sha256": "32a2a6a23af20653307a25eb39a942f5180c1c0f3f6105e4892ba4a6b432b9ed"
+    },
+    {
+      "anchor_count": 1,
+      "index": 21,
+      "line_count": 119,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerDialogs.kt",
+      "source_sha256": "576b98798b1ac6abf3be22b47c0cd9c28970d6f6d298f1618ddd67176cf3690e"
+    },
+    {
+      "anchor_count": 7,
+      "index": 22,
+      "line_count": 272,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerLiveDisplay.kt",
+      "source_sha256": "3fcb9b8596db56675a2a1c8ea585b43ea2925689003760f31e6d960d67345704"
+    },
+    {
+      "anchor_count": 3,
+      "index": 23,
+      "line_count": 135,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerRifleCard.kt",
+      "source_sha256": "0ff3b982dc44f7daca0a932a79975bcf2b01ea1e196599881d7b08b7a03cbcfc"
+    },
+    {
+      "anchor_count": 4,
+      "index": 24,
+      "line_count": 127,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerSetupBar.kt",
+      "source_sha256": "c22ac0f9685bab30907b71eb89f1c9c0c4a61153e591040bb10d9b973943b1e5"
+    },
+    {
+      "anchor_count": 7,
+      "index": 25,
+      "line_count": 526,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryScreen.kt",
+      "source_sha256": "4856d6aead75e3b5159d425132051dae18e87fb02be8b6e533f713e8e23678c5"
+    },
+    {
+      "anchor_count": 5,
+      "index": 26,
+      "line_count": 59,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryViewModel.kt",
+      "source_sha256": "71517c41255cf976c0445852f10faef4f3c34d6f6a7f866476003c1e3afc8600"
+    },
+    {
+      "anchor_count": 14,
+      "index": 27,
+      "line_count": 116,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/state/ShotTimerConfigManager.kt",
+      "source_sha256": "b8a3c6716c26a131a0e31a624ae13aa200b48ae0d0aedce114f51878267b51d0"
+    },
+    {
+      "anchor_count": 11,
+      "index": 28,
+      "line_count": 121,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/state/ShotTimerServiceCoordinator.kt",
+      "source_sha256": "7b44c6571c89221259480d19b3a8c8c022ddbda0cc5bf1934df3cddbf06fc596"
+    },
+    {
+      "anchor_count": 1,
+      "index": 29,
+      "line_count": 10,
+      "path": "feature/hitfactor/api/src/main/java/com/eli/ballisticspec/feature/hitfactor/api/HitFactorRoute.kt",
+      "source_sha256": "7389bf0ed8230fa4da4dd36dbea9116f051914e69e70366fbab24595da87b4ad"
+    },
+    {
+      "anchor_count": 1,
+      "index": 30,
+      "line_count": 12,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/di/HitFactorFeatureModule.kt",
+      "source_sha256": "9b991372ce5325250a86d5300aa7c255869c222a16859753827b8c80a5d369c2"
+    },
+    {
+      "anchor_count": 8,
+      "index": 31,
+      "line_count": 241,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
+      "source_sha256": "332bffacb66fef3338ff6e34842febb030a23744070e7bffe4838c01aaa1d7f1"
+    },
+    {
+      "anchor_count": 20,
+      "index": 32,
+      "line_count": 40,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorUiState.kt",
+      "source_sha256": "cab58412d9ffe7bba0364e2cc3265640addc0ab9be3ae75097106e780b5eb1ee"
+    },
+    {
+      "anchor_count": 1,
+      "index": 33,
+      "line_count": 9,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorUseCases.kt",
+      "source_sha256": "ef36d47a87d900d1ea80b2b9b342ac3c56fd6939372e43a9ccc7eaf4389f8ca1"
+    },
+    {
+      "anchor_count": 9,
+      "index": 34,
+      "line_count": 185,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorViewModel.kt",
+      "source_sha256": "6061795fe5d234434e06e143507842ee6f6f80db34464f17f8170367b9afa226"
+    },
+    {
+      "anchor_count": 1,
+      "index": 35,
+      "line_count": 102,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorHeroCard.kt",
+      "source_sha256": "b03298adda1615227099d6ca8595cb3305ad46ddca338e97bdfc4236454d3ee2"
+    },
+    {
+      "anchor_count": 1,
+      "index": 36,
+      "line_count": 70,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorPenaltiesCard.kt",
+      "source_sha256": "e167040dad4f5ec22622d5ffcc5d3d463f37df4903702130b9c983e89d1ef48c"
+    },
+    {
+      "anchor_count": 4,
+      "index": 37,
+      "line_count": 213,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorScoringCard.kt",
+      "source_sha256": "aeadbb090cd3ddbfbde02d3a854a66cad74ae84b96e4b5db1d84d9bc4d4affce"
+    },
+    {
+      "anchor_count": 4,
+      "index": 38,
+      "line_count": 202,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorStageTimeCard.kt",
+      "source_sha256": "c15e2d676f841053bff03230798b0fd7d71391f7e3b90f57cbc1ead14a867d74"
+    },
+    {
+      "anchor_count": 2,
+      "index": 39,
+      "line_count": 95,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorTacticalCard.kt",
+      "source_sha256": "fbca29eda2dfa9907c253717d1f0627cb9e0df65391b298b11dc92196204a291"
+    }
+  ],
+  "removed_anchors": 0,
+  "replaced_anchors": 0,
+  "reserved_untouched": "U24",
+  "rows": 40
+}

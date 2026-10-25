@@ -1,0 +1,4 @@
+{
+    "exit_code":  null,
+    "command":  "\u0026 ./scripts/agent/verify_docs.ps1"
+}

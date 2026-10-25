@@ -1,0 +1,45 @@
+{
+  "started_utc": "2026-10-16T14:12:10.622055+00:00",
+  "ended_utc": "2026-10-16T14:12:12.179890+00:00",
+  "command_argv": [
+    "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\scripts\\agent\\run_test.ps1",
+    "-Module",
+    ":core:domain",
+    "-Class",
+    "WezGaussianAcceptanceTest",
+    "-q"
+  ],
+  "runner_exit": 0,
+  "preexecution_all_pins_match": true,
+  "postexecution_all_pins_unchanged": true,
+  "xml_before": {
+    "bytes": 15828,
+    "sha256": "7CF714762B52DFE33A416D5F9E4C545EFA61C2BAE0A5E7EF7FFC5A6686AFCE86"
+  },
+  "xml_after": {
+    "bytes": 15828,
+    "sha256": "7CF714762B52DFE33A416D5F9E4C545EFA61C2BAE0A5E7EF7FFC5A6686AFCE86"
+  },
+  "fresh_xml": false,
+  "native_status": "NO_NEW_NATIVE_EXECUTION_ESTABLISHED",
+  "observed_suite": {
+    "name": "com.eli.ballisticspec.domain.util.WezGaussianAcceptanceTest",
+    "tests": "3",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-10-16T13:56:47.689Z",
+    "hostname": "ELIYAHUOST",
+    "time": "0.227"
+  },
+  "live_temp_paths": [
+    "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec-s2-recovery-wjoue7fu-stdout.live",
+    "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec-s2-recovery-4ba5n1mj-stderr.live"
+  ],
+  "capture_scope": "Complete runner stream bytes snapshotted at runner exit; later descendant writes remain outside frozen artifacts. Full Gradle streams suppressed by existing runner: UNAVAILABLE. Live temp files retained; no cleanup."
+}

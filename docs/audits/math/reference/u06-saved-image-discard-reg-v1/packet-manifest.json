@@ -1,0 +1,221 @@
+{
+    "contract":  "u06-saved-image-discard-reg-v1",
+    "frozen_utc":  "2026-10-16T03:37:18.0005143Z",
+    "native_exit":  1,
+    "tests":  19,
+    "passed":  16,
+    "failed":  3,
+    "product":  "unauthorized saved baseline cleanup request",
+    "files":  [
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/baseline-head.txt",
+                      "sha256":  "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3",
+                      "bytes":  41
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/baseline-index.diff",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                      "bytes":  0
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/baseline-status.txt",
+                      "sha256":  "453634DA317E516CE12BE1AF261A58A5AD3FD4116D153DA18958747799416734",
+                      "bytes":  938563
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/baseline-tracked-pins.json",
+                      "sha256":  "9D36F39B151449E3DE12E0537366AC30FAFC231945F4A1701CFAD16B97EFEAC2",
+                      "bytes":  135119
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/baseline-worktree.diff",
+                      "sha256":  "0B9FD59BCF5A594CE918FC77B4BDF5155D422B7924E43F9661313190319899D0",
+                      "bytes":  5731215
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/execution-report.md",
+                      "sha256":  "870CF07A81CD75847F3D03981E002EE55A43DF5BF6101E7D42B454B3DC0BC0BE",
+                      "bytes":  5339
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/frozen-AddEditProfileUiState.kt",
+                      "sha256":  "6C8F8C33AF257E847F05BE52F948A5A3EADE25ED0796C8CE28D1D02EFDCB4231",
+                      "bytes":  10882
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/frozen-AddEditProfileViewModel.kt",
+                      "sha256":  "86E09A213905FC066164714D3D09CF6C63DC74EE41F2B8B6E7F30B0C33E507BD",
+                      "bytes":  63465
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/frozen-CleanUpTempImageUseCase.kt",
+                      "sha256":  "8C954C549D0A84FB4B2D625A5E1FC518A96971C9EC8E6265FB556C261C1B507C",
+                      "bytes":  409
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/frozen-common.ps1",
+                      "sha256":  "DD50D99639FD4152C14140ED6B49EE1DFFB6719A0F7957F07FD7B857372EBD4D",
+                      "bytes":  78093
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/frozen-ImageFileRepository.kt",
+                      "sha256":  "9F93EC6EB54192480483B26191B48257A535E00F74004808862A79A168C1ECBD",
+                      "bytes":  483
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/frozen-ProfileAsyncPublicationTest.kt",
+                      "sha256":  "A8518A69481F0594DF71C0D842CB61D8D1B7777B9AFD1F7FB8F8009B4A561705",
+                      "bytes":  14239
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/frozen-ProfileFormOperationOwnership.kt",
+                      "sha256":  "2F19484E4E7A4528383DEAB71FAD74A17D84BA0AA0D8931667801A9E8E19CE05",
+                      "bytes":  5059
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/frozen-ProfilePublicationFixture.kt",
+                      "sha256":  "D3B8850E14BEB63838F2820C85F6C998514AE4C9442D3547D2E5106E149701BB",
+                      "bytes":  6440
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/frozen-run_test.ps1",
+                      "sha256":  "60082B91CA38F1BDF6CE35D75304E3F88B9755D5C8267673DB664B9B7E14EDD1",
+                      "bytes":  1167
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/historical-ProfileAsyncPublicationTest.kt",
+                      "sha256":  "D7B770C1A486CBEB5A495663781FFE83242315A2D5FD494CBF79F0AFB1D71350",
+                      "bytes":  11116
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/historical-progress-checklist.md.txt",
+                      "sha256":  "730CD2449A78769E24E0D10D395BD802A48CF8ADABDC71FC736D1F2F63FA10F7",
+                      "bytes":  3661
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/historical-reference-index.md.txt",
+                      "sha256":  "5C85A2CA232A1EF5E5DBC639F70A667D6C12395CA298D43CC552AAF715CA9A89",
+                      "bytes":  4686
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/index.md",
+                      "sha256":  "FF7674E85508431BD1616D79C6B0EFA2524ACC9F8865361EA318828BFFF867E4",
+                      "bytes":  385
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/launcher-not-reached-diagnostic.txt",
+                      "sha256":  "C393053D4769281A87E9049AFCA397A0C8BC731102EB7C680748F59F4A5A2C9D",
+                      "bytes":  289
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/launcher-not-reached-native-end-utc.txt",
+                      "sha256":  "DAE4A698F57A48385727BE4D18CF52869760A12C32E221A063B1360C4B087AF9",
+                      "bytes":  29
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/launcher-not-reached-native-exit.txt",
+                      "sha256":  "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B",
+                      "bytes":  1
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/launcher-not-reached-native-runner-summary.txt",
+                      "sha256":  "01BA4719C80B6FE911B091A7C05124B64EEECE964E09C058EF8F9805DACA546B",
+                      "bytes":  1
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/launcher-not-reached-native-start-utc.txt",
+                      "sha256":  "B7F872E315D1149E01D44790491050031D2A477E0968152132C8D264336D9EEB",
+                      "bytes":  29
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/local-validation.json",
+                      "sha256":  "BD923B7E53526889055FD0FD1155F94629743B38297E01B03D3AB387787FBA87",
+                      "bytes":  419
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/native-end-utc.txt",
+                      "sha256":  "5ACDB49F31DDE716E515443539679C42807A4CB636FC80C0938FFF1D3DD39837",
+                      "bytes":  29
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/native-exit.txt",
+                      "sha256":  "4355A46B19D348DC2F57C046F8EF63D4538EBB936000F3C9EE954A27460DD865",
+                      "bytes":  2
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/native-runner-summary.txt",
+                      "sha256":  "D95771CD91ECA9AD869264B968C770E544532D05414AB88BEC2365ED96467278",
+                      "bytes":  830
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/native-start-utc.txt",
+                      "sha256":  "E22C8CF0624BFBC25505614B2732090636825231F575767B073A3E6A36FC86CD",
+                      "bytes":  29
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/native-system-err.txt",
+                      "sha256":  "65B8BFFF00C4AE6807873C9032A79FD8C42AF4911F6A10DC5989FB9F1A86DF6F",
+                      "bytes":  21
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/native-system-out.txt",
+                      "sha256":  "65B8BFFF00C4AE6807873C9032A79FD8C42AF4911F6A10DC5989FB9F1A86DF6F",
+                      "bytes":  21
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/native-tests.xml",
+                      "sha256":  "F25E2E1B295899CF9E02E5396E94C09E6980CAC6CA25378968A311DFF5F11E89",
+                      "bytes":  11897
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/preexecution-pins.json",
+                      "sha256":  "1B91FF1EAB80387738575BAD1D9588B36F827407E375DDC04B6D4BCD9DD1DE88",
+                      "bytes":  7854
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/preservation-checks.json",
+                      "sha256":  "3D25127E18285B2D615AE599F15D52F801DF3E1CB066C7B571B3604D83A34471",
+                      "bytes":  3707
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/protocol.md",
+                      "sha256":  "D7338C15496C9E5E73DA2A974540DC6B8ED8E3E183ABBE42A22E085CCD9DA8FF",
+                      "bytes":  3677
+                  },
+                  {
+                      "path":  "docs/audits/math/reference/u06-saved-image-discard-reg-v1/result-summary.json",
+                      "sha256":  "E54C2E4764D45CC54292F231DDDC117FE92AF9AB001A5C6270816BB30FDC7595",
+                      "bytes":  4701
+                  }
+              ],
+    "external_at_freeze":  [
+                               {
+                                   "path":  "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileAsyncPublicationTest.kt",
+                                   "sha256":  "A8518A69481F0594DF71C0D842CB61D8D1B7777B9AFD1F7FB8F8009B4A561705"
+                               },
+                               {
+                                   "path":  "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+                                   "sha256":  "D3B8850E14BEB63838F2820C85F6C998514AE4C9442D3547D2E5106E149701BB"
+                               },
+                               {
+                                   "path":  "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+                                   "sha256":  "2F19484E4E7A4528383DEAB71FAD74A17D84BA0AA0D8931667801A9E8E19CE05"
+                               },
+                               {
+                                   "path":  "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+                                   "sha256":  "86E09A213905FC066164714D3D09CF6C63DC74EE41F2B8B6E7F30B0C33E507BD"
+                               },
+                               {
+                                   "path":  "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+                                   "sha256":  "E8CF68BFA1D22A2E5E02125972FD441E658971D44865406F03BDDBC5BEA061EC"
+                               },
+                               {
+                                   "path":  "docs/audits/math/reference/index.md",
+                                   "sha256":  "CDFF15B75B3F4FE82E544DD962FEDE537065C4F45315AD5B4039506795434E78"
+                               }
+                           ],
+    "exclusions":  [
+                       "packet-manifest.json",
+                       "packet-sha256.txt"
+                   ]
+}

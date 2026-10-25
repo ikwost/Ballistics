@@ -1,0 +1,94 @@
+{
+  "xml": {
+    "name": "com.eli.ballisticspec.ui.target.TargetPhysicalGridRenderingTest",
+    "tests": "15",
+    "skipped": "0",
+    "failures": "11",
+    "errors": "0",
+    "timestamp": "2026-10-11T05:45:53.932Z",
+    "hostname": "ELIYAHUOST",
+    "time": "8.819"
+  },
+  "cases": [
+    {
+      "name": "coincidentReferencesHaveNoPhysicalGrid",
+      "status": "GENUINE first rendered assertion RED",
+      "first_failure": "java.lang.AssertionError: red pixels must be absent expected:<0> but was:<57600>"
+    },
+    {
+      "name": "disabledGridRemainsAbsent",
+      "status": "FIRST coverage control PASS",
+      "first_failure": null
+    },
+    {
+      "name": "storedFloatNearThresholdRemainsHiddenAtZoomFive",
+      "status": "GENUINE first rendered assertion RED",
+      "first_failure": "java.lang.AssertionError: red pixels must be absent expected:<0> but was:<14076>"
+    },
+    {
+      "name": "ordinaryTwentyPixelCalibrationKeepsPhysicalPeriod",
+      "status": "FIRST coverage control PASS",
+      "first_failure": null
+    },
+    {
+      "name": "exactTenScreenPixelSpacingIsVisibleAtZoomFive",
+      "status": "GENUINE first rendered assertion RED",
+      "first_failure": "java.lang.AssertionError: red line near literal 10,213"
+    },
+    {
+      "name": "infiniteLengthHasNoPhysicalGrid",
+      "status": "GENUINE first rendered assertion RED",
+      "first_failure": "java.lang.AssertionError: red pixels must be absent expected:<0> but was:<57600>"
+    },
+    {
+      "name": "centimeterUnitUsesEightLocalPixelPeriod",
+      "status": "GENUINE first rendered assertion RED",
+      "first_failure": "java.lang.AssertionError: red line near literal 12,213"
+    },
+    {
+      "name": "missingBothReferencesHasNoPhysicalGrid",
+      "status": "GENUINE first rendered assertion RED",
+      "first_failure": "java.lang.AssertionError: red pixels must be absent expected:<0> but was:<6336>"
+    },
+    {
+      "name": "inchUnitUsesTwentyPointThreeTwoLocalPixelPeriod",
+      "status": "FIRST coverage control PASS",
+      "first_failure": null
+    },
+    {
+      "name": "absentBitmapHasNoPhysicalGrid",
+      "status": "GENUINE first rendered assertion RED",
+      "first_failure": "java.lang.AssertionError: red pixels must be absent expected:<0> but was:<30400>"
+    },
+    {
+      "name": "oneReferenceHasNoPhysicalGrid",
+      "status": "GENUINE first rendered assertion RED",
+      "first_failure": "java.lang.AssertionError: red pixels must be absent expected:<0> but was:<6336>"
+    },
+    {
+      "name": "nanLengthHasNoPhysicalGrid",
+      "status": "GENUINE first rendered assertion RED",
+      "first_failure": "java.lang.AssertionError: red pixels must be absent expected:<0> but was:<6336>"
+    },
+    {
+      "name": "zeroLengthHasNoPhysicalGrid",
+      "status": "GENUINE first rendered assertion RED",
+      "first_failure": "java.lang.AssertionError: red pixels must be absent expected:<0> but was:<6336>"
+    },
+    {
+      "name": "nonfiniteReferenceAlreadySuppressesDrawing",
+      "status": "FIRST coverage control PASS",
+      "first_failure": null
+    },
+    {
+      "name": "finePhysicalSpacingIsHiddenAtZoomOne",
+      "status": "GENUINE first rendered assertion RED",
+      "first_failure": "java.lang.AssertionError: red pixels must be absent expected:<0> but was:<57600>"
+    }
+  ],
+  "native_exit": 1,
+  "actual_doFirst_false": 22,
+  "captures": 15,
+  "attribution": "Eight absence first assertions fail for missing/one/no bitmap/coincident/zero/NaN/Inf length and finezoom1; nearbelowzoom5 absence also fails. Equalityzoom5 and cm-period first line assertions fail. Eleven rendering cases one physical-grid capability; later line/gap probes not independently RED. Four controls disabled/nonfinite-reference/ordinary20px/inch20.32px PASS. All400px/density1 preconditions execute before captures/assertions.",
+  "limitations": "Actual scaled public drawer; no injected Overlay lifecycle/gesture or instrumentation/device execution. Conditional Koin compileSafety bypass means DI correctness NOT_RUN. Helper failure excerpt not full Gradle stdout. Timing/allocation NOT_RUN."
+}

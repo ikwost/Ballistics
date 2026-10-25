@@ -1,0 +1,105 @@
+--- docs\audits\math\reference\w15-before-ReticleCanvasView.kt
++++ feature\sniper\impl\src\main\java\com\eli\ballisticspec\feature\sniper\ui\components\ReticleCanvasView.kt
+@@ -1,12 +1,6 @@
+ package com.eli.ballisticspec.feature.sniper.ui.components
+ 
+ import android.graphics.Paint
+-import androidx.compose.animation.core.FastOutSlowInEasing
+-import androidx.compose.animation.core.RepeatMode
+-import androidx.compose.animation.core.animateFloat
+-import androidx.compose.animation.core.infiniteRepeatable
+-import androidx.compose.animation.core.rememberInfiniteTransition
+-import androidx.compose.animation.core.tween
+ import androidx.compose.foundation.Canvas
+ import androidx.compose.foundation.layout.Box
+ import androidx.compose.foundation.layout.fillMaxSize
+@@ -31,7 +25,6 @@
+ import androidx.compose.ui.graphics.nativeCanvas
+ import androidx.compose.ui.graphics.toArgb
+ import androidx.compose.ui.unit.dp
+-import com.eli.ballisticspec.core.model.AngularCorrectionUnit
+ import com.eli.ballisticspec.core.model.ReticleDefinition
+ import com.eli.ballisticspec.core.model.ReticleElement
+ import com.eli.ballisticspec.core.model.ReticleIlluminationMode
+@@ -48,7 +41,6 @@
+  * - MIL and MOA optical subtensions.
+  * - Turret Dial Interlock (re-indexes reticle origin when elevation/windage is dialed).
+  * - Angular stadia marks; unsupported inferred range labels are omitted.
+- * - Multi-Target Reticle Overlay with pulsing cyan active target indicator.
+  * - Variable tactical reticle illumination (Off/Red/Green) mapped to theme tokens.
+  * - Proportional scaled target silhouettes and dynamic Point of Aim (POA) holdover dots.
+  * - 100% semantic Material 3 colors with zero Night Vision leakage.
+@@ -73,17 +65,6 @@
+     var zoomScale by remember { mutableFloatStateOf(1.0f) }
+     var panOffset by remember { mutableStateOf(Offset.Zero) }
+ 
+-    val infiniteTransition = rememberInfiniteTransition(label = "pulseTransition")
+-    val pulseAlpha by infiniteTransition.animateFloat(
+-        initialValue = 0.35f,
+-        targetValue = 0.95f,
+-        animationSpec = infiniteRepeatable(
+-            animation = tween(800, easing = FastOutSlowInEasing),
+-            repeatMode = RepeatMode.Reverse
+-        ),
+-        label = "pulseAlpha"
+-    )
+-
+     val effectiveReticleColor = when (illuminationMode) {
+         ReticleIlluminationMode.OFF -> reticleColor
+         ReticleIlluminationMode.RED -> MaterialTheme.colorScheme.error
+@@ -138,7 +119,6 @@
+                 )
+ 
+                 // Scale factor: MOA reticles span ~80 MOA across lens; MIL reticles span 26 MILs
+-                val isMoa = reticle.unit == AngularCorrectionUnit.MOA
+                 val geometry = ReticleCanvasGeometry.create(reticle, size.minDimension, zoomScale, center) ?: return@Canvas
+ 
+                 // Render Vector Elements centered at optical axis with pan offset
+@@ -181,7 +161,6 @@
+                 // marks cannot imply range without a supported target/trajectory inverse.
+ 
+                 // Turret Dial Interlock Readout at Center
+-                val dialedElevUnits = if (isMoa) dialedElevationMil * 3.43775f else dialedElevationMil
+ 
+                 if (abs(dialedElevationMil) > 0.05f || abs(dialedWindageMil) > 0.05f) {
+                     val dialText = String.format(
+@@ -198,37 +177,8 @@
+                     )
+                 }
+ 
+-                // Multi-Target Reticle Overlay
+-                if (solution != null && stageTargets.isNotEmpty()) {
+-                    for (target in stageTargets) {
+-                        val distRatio = target.distanceMeters / targetDistanceMeters.coerceAtLeast(10f)
+-                        val baseElev = if (isMoa) solution.elevationMoa else solution.elevationMil
+-                        val targetDropUnits = baseElev * distRatio * distRatio - dialedElevUnits
+-
+-                        val targetX = center.x
+-                        val targetY = geometry.physical(0f, targetDropUnits).y
+-
+-                        if (hypot(targetX - size.width / 2f, targetY - size.height / 2f) < ocularRadius - 10.dp.toPx()) {
+-                            // Target Label
+-                            drawContext.canvas.nativeCanvas.drawText(
+-                                target.name,
+-                                targetX + 10.dp.toPx(),
+-                                targetY + 3.dp.toPx(),
+-                                textPaint
+-                            )
+-
+-                            // Active target pulsing indicator
+-                            if (target.id == activeStageTargetId) {
+-                                drawCircle(
+-                                    color = Color(0xFF00E5FF).copy(alpha = pulseAlpha),
+-                                    radius = 12.dp.toPx(),
+-                                    center = Offset(targetX, targetY),
+-                                    style = Stroke(width = 2.dp.toPx())
+-                                )
+-                            }
+-                        }
+-                    }
+-                }
++                // Stage props remain for API compatibility. Stage records have no
++                // computed solution; they cannot supply a physical reticle hold.
+ 
+                 // Render Dynamic Point-of-Aim (POA) Holdover Dot & Scaled Target Silhouette
+                 if (solution != null) {

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.shottimer.service.ShotTimerDraftRoomIntegrationTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-10-15T01:53:18.643Z" hostname="ELIYAHUOST" time="8.61">
+  <properties/>
+  <testcase name="admittedClearSurvivesDestroyingItsViewModel" classname="com.eli.ballisticspec.shottimer.service.ShotTimerDraftRoomIntegrationTest" time="8.081">
+    <failure message="java.lang.AssertionError: expected null, but was:&lt;ShotTimerSession(id=d585c0dd-f285-49ce-a971-6be1737f81a5, title=Free Practice (2 shots), timestampEpochMillis=1792029206830, totalTimeMillis=902, shotCount=2, firstShotMillis=602, averageSplitMillis=300, bestSplitMillis=300, worstSplitMillis=300, parTimeMillis=800, sensitivityThreshold=0.8, echoLockoutMs=100, rangeEnvironment=OUTDOOR_FAST, operatingMode=LIVE_FIRE, drillPreset=FREE_PRACTICE, fkProfileId=null, profileName=null, fkTargetAnalysisId=null, isDraft=true, notes=, shots=[ShotRecord(id=8409beea-3b9a-40f6-a10d-88b2f5a19282, sessionId=d585c0dd-f285-49ce-a971-6be1737f81a5, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198), ShotRecord(id=c0892c0e-a37e-43e7-844c-364697c47ebb, sessionId=d585c0dd-f285-49ce-a971-6be1737f81a5, shotNumber=2, splitTimeMillis=300, absoluteTimeMillis=902, peakRms=1.0, isLate=true, deltaToParMillis=102)])&gt;" type="java.lang.AssertionError">java.lang.AssertionError: expected null, but was:&lt;ShotTimerSession(id=d585c0dd-f285-49ce-a971-6be1737f81a5, title=Free Practice (2 shots), timestampEpochMillis=1792029206830, totalTimeMillis=902, shotCount=2, firstShotMillis=602, averageSplitMillis=300, bestSplitMillis=300, worstSplitMillis=300, parTimeMillis=800, sensitivityThreshold=0.8, echoLockoutMs=100, rangeEnvironment=OUTDOOR_FAST, operatingMode=LIVE_FIRE, drillPreset=FREE_PRACTICE, fkProfileId=null, profileName=null, fkTargetAnalysisId=null, isDraft=true, notes=, shots=[ShotRecord(id=8409beea-3b9a-40f6-a10d-88b2f5a19282, sessionId=d585c0dd-f285-49ce-a971-6be1737f81a5, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198), ShotRecord(id=c0892c0e-a37e-43e7-844c-364697c47ebb, sessionId=d585c0dd-f285-49ce-a971-6be1737f81a5, shotNumber=2, splitTimeMillis=300, absoluteTimeMillis=902, peakRms=1.0, isLate=true, deltaToParMillis=102)])&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotNull(Assert.java:756)
+	at org.junit.Assert.assertNull(Assert.java:738)
+	at org.junit.Assert.assertNull(Assert.java:748)
+	at com.eli.ballisticspec.shottimer.service.ShotTimerDraftRoomIntegrationTest.admittedClearSurvivesDestroyingItsViewModel(ShotTimerDraftRoomIntegrationTest.kt:52)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <system-out><![CDATA[ownership trace=[draft-enter:d585c0dd-f285-49ce-a971-6be1737f81a5:d585c0dd-f285-49ce-a971-6be1737f81a5, draft-complete:d585c0dd-f285-49ce-a971-6be1737f81a5:Success(data=kotlin.Unit), draft-enter:d585c0dd-f285-49ce-a971-6be1737f81a5:d585c0dd-f285-49ce-a971-6be1737f81a5, clear-enter, draft-complete:d585c0dd-f285-49ce-a971-6be1737f81a5:Success(data=kotlin.Unit)]; entries=[(d585c0dd-f285-49ce-a971-6be1737f81a5, [d585c0dd-f285-49ce-a971-6be1737f81a5, d585c0dd-f285-49ce-a971-6be1737f81a5]), (d585c0dd-f285-49ce-a971-6be1737f81a5, [d585c0dd-f285-49ce-a971-6be1737f81a5, d585c0dd-f285-49ce-a971-6be1737f81a5])]; commits=[d585c0dd-f285-49ce-a971-6be1737f81a5, d585c0dd-f285-49ce-a971-6be1737f81a5]; UI=[Idle, Idle, Beep, Recording(elapsedMillis=0, shotCount=0, currentSplits=[]), Recording(elapsedMillis=600, shotCount=0, currentSplits=[]), Recording(elapsedMillis=600, shotCount=1, currentSplits=[ShotRecord(id=8409beea-3b9a-40f6-a10d-88b2f5a19282, sessionId=d585c0dd-f285-49ce-a971-6be1737f81a5, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198)]), Recording(elapsedMillis=900, shotCount=1, currentSplits=[ShotRecord(id=8409beea-3b9a-40f6-a10d-88b2f5a19282, sessionId=d585c0dd-f285-49ce-a971-6be1737f81a5, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198)]), Recording(elapsedMillis=900, shotCount=2, currentSplits=[ShotRecord(id=8409beea-3b9a-40f6-a10d-88b2f5a19282, sessionId=d585c0dd-f285-49ce-a971-6be1737f81a5, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198), ShotRecord(id=c0892c0e-a37e-43e7-844c-364697c47ebb, sessionId=d585c0dd-f285-49ce-a971-6be1737f81a5, shotNumber=2, splitTimeMillis=300, absoluteTimeMillis=902, peakRms=1.0, isLate=true, deltaToParMillis=102)]), Stopped(totalTimeMillis=902, shotCount=2, splits=[ShotRecord(id=8409beea-3b9a-40f6-a10d-88b2f5a19282, sessionId=d585c0dd-f285-49ce-a971-6be1737f81a5, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198), ShotRecord(id=c0892c0e-a37e-43e7-844c-364697c47ebb, sessionId=d585c0dd-f285-49ce-a971-6be1737f81a5, shotNumber=2, splitTimeMillis=300, absoluteTimeMillis=902, peakRms=1.0, isLate=true, deltaToParMillis=102)], isParExceeded=true), Idle]
+]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (C:\Users\ikwos\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.18.2\62f38a6faf7f069d661b79a07d566f504b0b20c4\byte-buddy-agent-1.18.2.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

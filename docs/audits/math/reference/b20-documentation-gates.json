@@ -1,0 +1,19 @@
+{
+  "verify_docs": {
+    "exit": 0,
+    "docs": 106,
+    "references": 1245,
+    "test_files": 18,
+    "modules": 22,
+    "roles": 7,
+    "OKF_concepts": 33,
+    "OKF_failures": 0
+  },
+  "diff_check": {
+    "exit": 0,
+    "status": "PASS"
+  },
+  "application_tests": "NOT_RUN during docs; linked frozen actual source-phase evidence only",
+  "inventory_count": 102,
+  "resources_build_schema": "No edits; strings parity NOT_RUN/not required"
+}

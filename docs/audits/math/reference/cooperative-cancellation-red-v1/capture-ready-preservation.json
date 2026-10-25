@@ -1,0 +1,45 @@
+{
+  "state": {
+    "head": {
+      "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/capture-ready-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    "status": {
+      "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/capture-ready-status.txt",
+      "bytes": 30015,
+      "sha256": "45EDA2384B5E387AB8355FD120C9514D6420A30B1C660D8767901457DF3104E4"
+    },
+    "status-all": {
+      "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/capture-ready-status-all.txt",
+      "bytes": 1004451,
+      "sha256": "58CEB6A10EBD6601B12616B1C34FCBC2097B6F8BCB4691DBFF768B9833433A6A"
+    },
+    "staged": {
+      "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/capture-ready-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "unstaged": {
+      "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/capture-ready-unstaged.patch",
+      "bytes": 5762138,
+      "sha256": "EECF2878F022E66CCF6D9B1791D71741647988F96E6455155B8DE5BDA57C6A7E"
+    },
+    "index": {
+      "path": ".git/index",
+      "bytes": 112704,
+      "sha256": "250A6A2A60D5B9754AD9FBCC6C3E1E8966124ED9CC01A6E4CF2F3ACBC4F63EE4"
+    },
+    "shared_indexes": []
+  },
+  "inherited_count": 11787,
+  "current_count": 11787,
+  "unchanged": true,
+  "changed": [],
+  "added": [],
+  "head_unchanged": true,
+  "index_unchanged": true,
+  "shared_indexes_unchanged": true,
+  "staged_unchanged": true,
+  "unstaged_unchanged": true
+}

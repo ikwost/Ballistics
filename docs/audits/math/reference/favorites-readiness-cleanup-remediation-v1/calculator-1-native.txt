@@ -1,0 +1,1 @@
+PASS: StabilityCalculatorTest.* (unit, :core:domain)

@@ -1,0 +1,25 @@
+{
+  "source_changes": [
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasBitmapDecoder.kt",
+      "before_sha": "B65E106B6F0575F08C09BF3905FC758EFDA1E41637FBBC2976C30395813C5030",
+      "after_sha": "9AAEBC005307A7558599E917452BE993815B79237C58C71D2806F1D3968F99F8",
+      "prefix_bytes": 8309,
+      "suffix_bytes": 523,
+      "inverse_whole_file_exact": true,
+      "span": "Only BitmapFactory reflection/rotation matrix assembly"
+    },
+    {
+      "path": "core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt",
+      "before_sha": "3F05304C9C6978D097EF09E4BE288E8DC26C05DD1054824B2FDCF380B33AFB40",
+      "after_sha": "AA20D5FD8DBDAD6BC65A0E0CD8FA5089ACFAF2CCA47BFA3EF2206D1A85A3791E",
+      "prefix_bytes": 8469,
+      "suffix_bytes": 3602,
+      "inverse_whole_file_exact": true,
+      "span": "Only BitmapFactory reflection/rotation matrix assembly"
+    }
+  ],
+  "fixtures_unchanged": true,
+  "modern_decoder_prefix_exact": true,
+  "ownership_sampling_warp_geometry_suffix_exact": true
+}

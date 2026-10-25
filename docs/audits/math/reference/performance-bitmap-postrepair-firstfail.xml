@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.data.scanner.PerspectiveWarpPerformanceProbeTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-10-05T15:35:01.199Z" hostname="ELIYAHUOST" time="2.119">
+  <properties/>
+  <testcase name="record2048PixelPerspectiveWarpCost" classname="com.eli.ballisticspec.data.scanner.PerspectiveWarpPerformanceProbeTest" time="1.478">
+    <failure message="java.lang.IllegalArgumentException: Crop perspective transform could not be constructed" type="java.lang.IllegalArgumentException">java.lang.IllegalArgumentException: Crop perspective transform could not be constructed
+	at com.eli.ballisticspec.data.scanner.PerspectiveWarpUtil.createWarpPlan$data(PerspectiveWarpUtil.kt:74)
+	at com.eli.ballisticspec.data.scanner.PerspectiveWarpUtil$applyDocumentScan$result$1.invokeSuspend(PerspectiveWarpUtil.kt:210)
+	at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+	at com.eli.ballisticspec.data.scanner.PerspectiveWarpUtil.applyDocumentScan(PerspectiveWarpUtil.kt:133)
+	at com.eli.ballisticspec.data.scanner.PerspectiveWarpPerformanceProbeTest$record2048PixelPerspectiveWarpCost$1.invokeSuspend$warp(PerspectiveWarpPerformanceProbeTest.kt:32)
+	at com.eli.ballisticspec.data.scanner.PerspectiveWarpPerformanceProbeTest$record2048PixelPerspectiveWarpCost$1.invokeSuspend(PerspectiveWarpPerformanceProbeTest.kt:43)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+Caused by: java.lang.IllegalArgumentException: Crop perspective transform could not be constructed
+	at com.eli.ballisticspec.data.scanner.PerspectiveWarpUtil.createWarpPlan$data(PerspectiveWarpUtil.kt:74)
+	at com.eli.ballisticspec.data.scanner.PerspectiveWarpUtil$applyDocumentScan$result$1.invokeSuspend(PerspectiveWarpUtil.kt:210)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+</failure>
+  </testcase>
+  <system-out><![CDATA[PROBE_ENV java.version=21.0.7 java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium java.home=C:\Users\ikwos\.gradle\jdks\eclipse_adoptium-21-amd64-windows.2 os.name=Windows 11 os.arch=amd64 host=ELIYAHUOST robolectric.sdk=23 graphics.mode.property=unset(default)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

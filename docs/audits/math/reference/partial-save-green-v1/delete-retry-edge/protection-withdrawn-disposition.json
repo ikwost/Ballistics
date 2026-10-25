@@ -1,0 +1,264 @@
+{
+  "raw_outcome": "NOT_PASS",
+  "disposition": "WITHDRAWN_POLICY_ORACLE",
+  "failed_method": "saveBeforeAnyAcceptedInitializationRejectsWithoutDefaultProfileEffects",
+  "retained_classes": 6,
+  "retained_total_cases": 137,
+  "retained_pass": 136,
+  "retained_withdrawn_failure": 1,
+  "errors": 0,
+  "skipped": 0,
+  "policy": "constructor default ready true; Init pending false; Reset false; owned completion true",
+  "existing_records": [
+    {
+      "key": "protection-SettingsViewModelTest",
+      "execution": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-SettingsViewModelTest-green-attempt1-execution.json",
+        "bytes": 212157,
+        "sha256": "E34F366269F8752271A46D4172E95071CC8B1320122327EBF1163F23E0A6F1E8"
+      },
+      "prelaunch": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-SettingsViewModelTest-green-attempt1-prelaunch.json",
+        "bytes": 206316,
+        "sha256": "57E2C8CC4340341D6F6332B4AF4D1B734FA0AB96FDDF9D5623444BF192A244FA"
+      },
+      "source_archive": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-SettingsViewModelTest-green-attempt1-sources.zip",
+        "bytes": 3466525,
+        "sha256": "6EACCF9EA731342AEB3100C39B4693E9397682B8DC9FEAF86D51EEBA55B1B996"
+      },
+      "native_xml": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-SettingsViewModelTest-green-attempt1-native.xml",
+        "bytes": 3799,
+        "sha256": "F87CD3BFD5FD93B008AFA0B0714AB3AF9D5E7A6A3B36ECAB8936ED8370B887F0"
+      },
+      "runner_exit": 0,
+      "raw_outcome": "PASS",
+      "suite": {
+        "name": "com.eli.ballisticspec.ui.settings.SettingsViewModelTest",
+        "tests": "23",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-19T04:29:54.883Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.358"
+      },
+      "passing_cases": 23,
+      "failures": [],
+      "disposition": "PASS"
+    },
+    {
+      "key": "protection-SettingsScreenTest",
+      "execution": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-SettingsScreenTest-green-attempt1-execution.json",
+        "bytes": 208234,
+        "sha256": "A60E87B0EEE00030795803D840CE37A4D3B9AF93C71E15CBFAFB184582DC3EE0"
+      },
+      "prelaunch": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-SettingsScreenTest-green-attempt1-prelaunch.json",
+        "bytes": 206310,
+        "sha256": "E3AB739E5C3FE972ACA59D7EDA5DBDF4270E46C74C0A597F538AF5E97C2C36D8"
+      },
+      "source_archive": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-SettingsScreenTest-green-attempt1-sources.zip",
+        "bytes": 3466525,
+        "sha256": "6EACCF9EA731342AEB3100C39B4693E9397682B8DC9FEAF86D51EEBA55B1B996"
+      },
+      "native_xml": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-SettingsScreenTest-green-attempt1-native.xml",
+        "bytes": 666,
+        "sha256": "1DCC4904A1A4E3992ED8A3E9CCA817DB83FE961104049DC4DE4B80E44B64C2E3"
+      },
+      "runner_exit": 0,
+      "raw_outcome": "PASS",
+      "suite": {
+        "name": "com.eli.ballisticspec.ui.settings.SettingsScreenTest",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-19T04:30:05.234Z",
+        "hostname": "ELIYAHUOST",
+        "time": "5.179"
+      },
+      "passing_cases": 2,
+      "failures": [],
+      "disposition": "PASS"
+    },
+    {
+      "key": "protection-FavoritesViewModelTest",
+      "execution": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-FavoritesViewModelTest-green-attempt1-execution.json",
+        "bytes": 208233,
+        "sha256": "AA2EA9BDCBF4388B01629E38EF5650F9C59DB5D26355E2376063B49B4535A311"
+      },
+      "prelaunch": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-FavoritesViewModelTest-green-attempt1-prelaunch.json",
+        "bytes": 206320,
+        "sha256": "904982465C628EFA2F20BBB02ED85D531168CB85476757D434FFA8B4092A9996"
+      },
+      "source_archive": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-FavoritesViewModelTest-green-attempt1-sources.zip",
+        "bytes": 3466525,
+        "sha256": "6EACCF9EA731342AEB3100C39B4693E9397682B8DC9FEAF86D51EEBA55B1B996"
+      },
+      "native_xml": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-FavoritesViewModelTest-green-attempt1-native.xml",
+        "bytes": 647,
+        "sha256": "A401FA9E2AD4921E99A1DF9C0ACA1BDC8A368A395F4B52852D43EE4E0A6ABD7B"
+      },
+      "runner_exit": 0,
+      "raw_outcome": "PASS",
+      "suite": {
+        "name": "com.eli.ballisticspec.ui.favorites.FavoritesViewModelTest",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-19T04:30:20.592Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.212"
+      },
+      "passing_cases": 2,
+      "failures": [],
+      "disposition": "PASS"
+    },
+    {
+      "key": "protection-AddEditProfileViewModelTest",
+      "execution": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-AddEditProfileViewModelTest-green-attempt1-execution.json",
+        "bytes": 224462,
+        "sha256": "2F8A8FC1D5FA3FAE7DC4BD799316A8BC65011BFAF9D27EA0A7D637CC3ED3BF47"
+      },
+      "prelaunch": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-AddEditProfileViewModelTest-green-attempt1-prelaunch.json",
+        "bytes": 206330,
+        "sha256": "2526E8AEBFFDA413B200CA7A522FE65180084C186212BD8A1278CBF03CEEED6A"
+      },
+      "source_archive": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-AddEditProfileViewModelTest-green-attempt1-sources.zip",
+        "bytes": 3466525,
+        "sha256": "6EACCF9EA731342AEB3100C39B4693E9397682B8DC9FEAF86D51EEBA55B1B996"
+      },
+      "native_xml": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-AddEditProfileViewModelTest-green-attempt1-native.xml",
+        "bytes": 13930,
+        "sha256": "1E12C031020824BF4BFB5A6975A301418B97DE8AB47BBFA2B6060137C9CA1273"
+      },
+      "runner_exit": 0,
+      "raw_outcome": "PASS",
+      "suite": {
+        "name": "com.eli.ballisticspec.ui.favorites.AddEditProfileViewModelTest",
+        "tests": "81",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-19T04:30:30.860Z",
+        "hostname": "ELIYAHUOST",
+        "time": "3.479"
+      },
+      "passing_cases": 81,
+      "failures": [],
+      "disposition": "PASS"
+    },
+    {
+      "key": "protection-ProfileAsyncPublicationTest",
+      "execution": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-ProfileAsyncPublicationTest-green-attempt1-execution.json",
+        "bytes": 212040,
+        "sha256": "DE535DA2C9190D361F6D7DCDDFA90C06ABFB3DE6A8D7BB6FD5CC2777B8F53801"
+      },
+      "prelaunch": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-ProfileAsyncPublicationTest-green-attempt1-prelaunch.json",
+        "bytes": 206330,
+        "sha256": "D5EEFC93AD261FA34851587BD017C2F5FD4E2785CAD23176CEAAE98DF35E1CF6"
+      },
+      "source_archive": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-ProfileAsyncPublicationTest-green-attempt1-sources.zip",
+        "bytes": 3466525,
+        "sha256": "6EACCF9EA731342AEB3100C39B4693E9397682B8DC9FEAF86D51EEBA55B1B996"
+      },
+      "native_xml": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-ProfileAsyncPublicationTest-green-attempt1-native.xml",
+        "bytes": 3729,
+        "sha256": "D22873A70D3F9283CAF0A22358C7AC9A34D3769C0B0617ACE093CFB2FA247E07"
+      },
+      "runner_exit": 0,
+      "raw_outcome": "PASS",
+      "suite": {
+        "name": "com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest",
+        "tests": "21",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-19T04:30:44.372Z",
+        "hostname": "ELIYAHUOST",
+        "time": "2.765"
+      },
+      "passing_cases": 21,
+      "failures": [],
+      "disposition": "PASS"
+    },
+    {
+      "key": "protection-ProfileInitializationSaveEligibilityTest",
+      "execution": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-ProfileInitializationSaveEligibilityTest-green-attempt1-execution.json",
+        "bytes": 209797,
+        "sha256": "6E73D2BC3340616540C2CCFBE65152C317CFB29F168D66473877EFAECC5275A8"
+      },
+      "prelaunch": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-ProfileInitializationSaveEligibilityTest-green-attempt1-prelaunch.json",
+        "bytes": 206356,
+        "sha256": "3327ED2439375E8EC74B4BA240F290171C8ED5F417C1CB6CF1A6B445BBA58A17"
+      },
+      "source_archive": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-ProfileInitializationSaveEligibilityTest-green-attempt1-sources.zip",
+        "bytes": 3466525,
+        "sha256": "6EACCF9EA731342AEB3100C39B4693E9397682B8DC9FEAF86D51EEBA55B1B996"
+      },
+      "native_xml": {
+        "path": "docs/audits/math/reference/partial-save-green-v1/delete-retry-edge/protection-ProfileInitializationSaveEligibilityTest-green-attempt1-native.xml",
+        "bytes": 9542,
+        "sha256": "083C14A86C9DCB43731BC2DA63A30A71E51D879FCED50FA35B192E96DF73C8F9"
+      },
+      "runner_exit": 1,
+      "raw_outcome": "NOT_PASS",
+      "suite": {
+        "name": "com.eli.ballisticspec.ui.favorites.ProfileInitializationSaveEligibilityTest",
+        "tests": "8",
+        "skipped": "0",
+        "failures": "1",
+        "errors": "0",
+        "timestamp": "2026-10-19T04:30:57.397Z",
+        "hostname": "ELIYAHUOST",
+        "time": "2.516"
+      },
+      "passing_cases": 7,
+      "failures": [
+        "saveBeforeAnyAcceptedInitializationRejectsWithoutDefaultProfileEffects"
+      ],
+      "disposition": "WITHDRAWN_POLICY_ORACLE"
+    }
+  ],
+  "remaining_selectors": [
+    "protection-ProfileConstructorDefaultSaveCompatibilityTest",
+    "protection-ProfileImageCleanupLivenessTest",
+    "protection-ProfileDraftStabilityCoherenceTest",
+    "protection-SelectActiveProfileUseCaseTest",
+    "protection-SaveFavoriteProfileUseCaseTest",
+    "protection-DeleteFavoriteProfileUseCaseTest",
+    "protection-ResetUserSettingsUseCaseTest",
+    "protection-ChangeTargetMeasurementUnitUseCaseTest",
+    "protection-ChangeTargetDistanceUnitUseCaseTest",
+    "protection-ChangeTargetTurretIncrementUseCaseTest",
+    "protection-TargetAnalysisViewModelTest",
+    "protection-TargetDomainStateHolderTest",
+    "protection-TargetCalibrationMappersTest",
+    "protection-ShotTimerViewModelTest",
+    "protection-UnitSystemInvariantsIntegrationTest",
+    "protection-VelocityStringBoundaryTest"
+  ],
+  "native_continuation": "NOT_RUN",
+  "limits": "No earlier raw outcome changed; no full GREEN claim; no test/source/oracle edits."
+}

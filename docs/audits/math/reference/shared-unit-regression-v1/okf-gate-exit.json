@@ -1,0 +1,8 @@
+{
+    "startUtc":  "2026-10-14T04:53:42.3671781Z",
+    "endUtc":  "2026-10-14T04:54:18.9992616Z",
+    "nativeExit":  1,
+    "captureEncoding":  "UTF-8 without BOM, all PowerShell streams",
+    "command":  "\u0026 ./scripts/agent/verify_okf.ps1",
+    "rawEqualsReadableBytes":  true
+}

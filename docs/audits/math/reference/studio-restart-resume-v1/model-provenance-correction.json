@@ -1,0 +1,24 @@
+{
+  "recordedUtc": "2026-10-15T01:58:05.581845+00:00",
+  "scope": "Current continuation workers; no alteration to frozen historical packets",
+  "correction": "Parent earlier supplied model/reasoning overrides together with fork_turns=all. Tool instructions state full-history forks inherit parent settings, so actual model/effort of those workers is unverified; their planning/HIGH/MEDIUM labels are intended roles, not established runtime configuration. Native commands and archived source/XML remain factual evidence. Fresh bounded forks now explicitly request the user model and effort; runtime model introspection is still unavailable.",
+  "affected_workers": [
+    "/root/recovery_review",
+    "/root/timer_design_review",
+    "/root/timer_protocol_writer"
+  ],
+  "fresh_review_request": {
+    "agent": "/root/timer_review_sol61",
+    "fork_turns": "none",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "implementation_policy": {
+    "fork_turns": "none",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium"
+  },
+  "authority": "Active collaboration tool instructions; explicit user preference in STUDIO_RESTART_HANDOFF.md",
+  "official_general_configuration_reference": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+  "source_qualification": "Official docs explain general model inheritance/configuration; exact full-history fork limitation is provided by this session tool instructions."
+}

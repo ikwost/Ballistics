@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" tests="30" skipped="0" failures="0" errors="0" timestamp="2026-10-05T15:55:20.785Z" hostname="ELIYAHUOST" time="0.283">
+  <properties/>
+  <testcase name="testWeaponCockingClickIsRejectedInLiveFireMode" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.134"/>
+  <testcase name="testReverberationEchoWithinLockoutIsDropped" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.006"/>
+  <testcase name="testCFARAutoCalibrationAdaptsToNoisyEnvironment" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.003"/>
+  <testcase name="testLiveRmsFlowEmitsEvenWhenDisarmed" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.003"/>
+  <testcase name="dryClickAtNextChunkStartKeepsPreviousSampleTimestamp" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.004"/>
+  <testcase name="testParToneBuzzerSineWaveIsDiscriminatedWithoutBlanking" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.005"/>
+  <testcase name="dryClickTimestampMatchesUnsplitAndSplitWaveform" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.006"/>
+  <testcase name="shotAfterGateInsideChunkKeepsItsSampleTimestamp" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.004"/>
+  <testcase name="testAdjacentBaySlowRiseTransientIsRejected" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.004"/>
+  <testcase name="dryClickAfterDiscontinuousAnchorDoesNotBorrowOldSampleTime" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.004"/>
+  <testcase name="testDryFireMetallicClickTriggersInDryMode" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.005"/>
+  <testcase name="testPauseDetectionUntilBlanksParBuzzer" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.004"/>
+  <testcase name="nonfiniteNanChunkDoesNotPoisonFollowingShotOrLiveRms" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.009"/>
+  <testcase name="pendingCandidateBeforeGateDoesNotConfirmAtNextChunkBoundary" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.005"/>
+  <testcase name="testFingerSnapIsRejectedInLiveFireMode" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.004"/>
+  <testcase name="burstStartingBeforeBlankGateIsNotRestartedAtGate" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.007"/>
+  <testcase name="testAudioChunkBeforeMinShotNanoTimeIsIgnored" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.007"/>
+  <testcase name="gateBoundaryAcceptsOnsetAtExactSampleAndRejectsEarlierBurst" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.005"/>
+  <testcase name="burstStartingBeforeArmGateIsNotRestartedAtGate" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.003"/>
+  <testcase name="testTableTapAndModerateClapRejectedInLiveFireMode" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.005"/>
+  <testcase name="pauseGateInsideChunkAllowsLaterShot" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.005"/>
+  <testcase name="testSubSamplePeakOffsetCalculatesExactNanoseconds" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.006"/>
+  <testcase name="blankingAbortsPendingCandidateBeforeFollowingChunk" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.006"/>
+  <testcase name="positiveAndNegativeInfinityDoNotCreateFalseShots" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.007"/>
+  <testcase name="liveCandidateSpanningChunksMatchesUnsplitSampleTimestamp" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.006"/>
+  <testcase name="testRapidSplitsAfterLockoutTriggerSeparately" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.004"/>
+  <testcase name="testSlideRackingMechanicalScrapeIsRejected" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.004"/>
+  <testcase name="testGunshotShockwaveTriggersDetection" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.005"/>
+  <testcase name="invalidChunkClearsDryHistoryBeforeNextValidAnchor" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.003"/>
+  <testcase name="testHumanVoiceRangeCommandsAreRejected" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

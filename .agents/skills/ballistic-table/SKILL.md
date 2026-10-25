@@ -17,3 +17,5 @@ Keep table overrides local and normalize velocity by declared unit. Read paramet
 ## Verification
 
 Review APP-06; numerical changes require pinned benchmark inputs, units, and tolerances with math-auditor review.
+
+Optional supplements when installed (local OKF contracts take precedence): compose-performance, android-viewmodel-state-manager.

@@ -1,0 +1,63 @@
+---
+type: Architecture Guide
+title: Design system and numeric fields
+description: Describes shared Material3 components, numeric text editing, and Canvas presentation.
+tags: [architecture, design, text-input]
+sources:
+  - resource: ../../core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/components/BallisticUnitTextField.kt
+  - resource: ../../core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/components/BallisticSpecTextField.kt
+status: stable
+---
+
+# Design system and numeric fields
+
+`BallisticSpecTextField` uses a String `value`/`onValueChange` API.
+`BallisticUnitTextField` wraps it with canonical value, conversion/formatting,
+unit mode, display validation, and `externalResetKey`. There is no `BaseTextField`
+component. Shared Material3/theme tokens and centralized `core/common` strings
+serve the screens.
+
+## Numeric text synchronization
+
+The wrapper initializes a local String with `remember(externalResetKey)` and
+tracks the last canonical value emitted from typing. It can preserve an echoed
+edit such as a trailing decimal while reconciling changed units, external values,
+and explicit reset keys. Formatting must remain parseable with `Locale.US`.
+Display validation supplies error text, but a finite parsed value may still emit;
+domain validation is a separate boundary. A String API does not establish perfect
+cursor/selection preservation. A `TextFieldState` migration remains APP-05 in the
+[requirements register](implementation-status.md); test typing, cursor,
+incomplete decimals, locale, unit toggles, and external resets when changing it.
+
+Canvas image/domain positions are physical coordinates and do not mirror for RTL.
+Distinguish image coordinates, displayed pixels, and dp; see
+[Target Analysis](../features/target-analysis.md). Automation tap offsets do not
+define product spacing or hit-test rules.
+
+## Converted canonical finite boundary
+
+`BallisticUnitTextField` checks that the supplied conversion result is finite
+before updating `lastEmittedCanonical` or calling `onCanonicalValueChange`. A
+rejected conversion leaves the raw edit for display validation, and a later valid
+edit recovers. Finite zero/negative values remain supported; no domain range rule
+is introduced. Evidence, test counts and limits are in the
+[U23 checkpoint](../audits/math/report.md#u23-converted-canonical-finite-boundary-checkpoint-2026-10-09);
+cursor/IME/device lifecycle behavior and the APP-05 migration remain open.
+
+## Components, tokens and strings
+
+`core/designsystem` holds the theme (`Theme`, `Color`, `Type`, `Shape`, `Spacing`,
+`BallisticMotion`, dynamic color support) and `BallisticSpec*` base components.
+`core/ui` holds composite components: pickers, wheel picker, bottom sheets,
+trajectory chart and data grid. Feature code still uses many raw `dp` and some
+`Color(0x…)` literals; `SniperHudTheme` is a deliberate feature palette.
+User-visible literals remain in `DensityAltitudeDialog` and the
+`BallisticTableExporter` PDF labels (APP-19). No screenshot-test tooling is
+configured.
+
+
+## Shared education unit contract discovery, 2026-10-13
+
+The [completed shared source registration](../audits/math/report.md#shared-whole-file-registration-and-u24-discovery-2026-10-13) records U24 after its [full initial HIGH audit](../audits/math/reference/shared-source-record-v1/u24-initial-high-audit.json). ParameterExplanation callbacks receive an active Any? item without range-unit context. TARGET_DISTANCE uses a yard-based MOA inch coefficient and metre-based MRAD centimetre coefficient on the same narrowed input; numeric preset 100 therefore yields incorrect metre MOA or yard MRAD education. ZERO_DISTANCE can label metre 100 as `100 yd Zero`. These confirmed source output failures leave solver/input state separate; static trajectory/catalogue accuracy remains unverified. This chronologically supersedes earlier educational exclusion while preserving history. No repair/withdrawal/unit-aware design is implemented.
+
+[W15 chart cache and U23 shared editor leads](../audits/math/reference/shared-source-record-v1/open-source-leads.json) remain source leads: label cache storage across distinct result labels has no explicit cap, while prop-only replacement can retain remembered draft/validation in the generic editor. Runtime heap impact and changed production validator acceptance are unverified; existing inspection-epoch and transformed-finite boundary repairs remain intact. Tests/runtime/IME/device/allocation NOT_RUN in this registration.

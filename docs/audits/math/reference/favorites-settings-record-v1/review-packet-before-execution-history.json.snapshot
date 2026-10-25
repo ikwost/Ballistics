@@ -1,0 +1,439 @@
+{
+  "anchors": 249,
+  "archived_review_pair": {
+    "EXCLUDED": 130,
+    "MAPPED": 159,
+    "REVIEW": 154,
+    "check_native_exit_code": 0,
+    "generation_native_exit_code": 0,
+    "inventory_ids": 108,
+    "qualification": "Exact archived review pair was current at native check; later packet/status bytes intentionally expire live freshness. Final live pair regenerated and checked separately after all names exist.",
+    "sources": 443
+  },
+  "artifacts": {
+    "baseline.json": {
+      "bytes": 1121081,
+      "sha256": "bcd65f7c3ce8d10b798ff2c1a56c8156a3512d0456a7ca7ad7c96750d54fcd5e"
+    },
+    "before-00-source-scan-routing.json.snapshot": {
+      "bytes": 564358,
+      "sha256": "b6a7630521be58dde6a47418005104e670f3437bfb766ebc5e187ee7e9292139"
+    },
+    "before-01-inventory.md.snapshot": {
+      "bytes": 126561,
+      "sha256": "abc99307c22f408756f59cb3b2513cfc027bc2608661388bf7a70b2d245fe0a7"
+    },
+    "before-02-report.md.snapshot": {
+      "bytes": 315647,
+      "sha256": "f142fd9fc00231afa4339f6a48584dd9a1da70f0ce8214755040b3e55cbf3717"
+    },
+    "before-03-evidence.md.snapshot": {
+      "bytes": 176175,
+      "sha256": "6e280bc208c0f2ccb9d357efd3aa01bfbd2f523cfa31227dd14b5a679f601e94"
+    },
+    "before-04-favorites-profiles.md.snapshot": {
+      "bytes": 8339,
+      "sha256": "0d49d95dee17f6386b82d6bbd7edd638098e655fec4d26b72957b98e95d1341a"
+    },
+    "before-05-audit-remediation.md.snapshot": {
+      "bytes": 76176,
+      "sha256": "b7e801067e44d5e721fdaf6f11baee223d3dc43ca752e3c55ecab2569416244b"
+    },
+    "before-06-source-scan-current.md.snapshot": {
+      "bytes": 194642,
+      "sha256": "5f4e85053b8ec8d6ba44be1c984d836da8d5489743839014a81be3bb4a29f538"
+    },
+    "before-07-source-scan-current.manifest.json.snapshot": {
+      "bytes": 2027254,
+      "sha256": "8c8349405a3a7afdf705ba0f9eb28c675a13438739badb14414e724e4c19541e"
+    },
+    "capture-baseline.py": {
+      "bytes": 1981,
+      "sha256": "cbaa3372a0abf777b0f6809f14dd8fd4cb4a23a132e267d783d6fadb4f718ad8"
+    },
+    "diff.diff": {
+      "bytes": 5387940,
+      "sha256": "a31b0f55307832ecb810615a8900997589670c8b30b79ad094cad32f328c7a3f"
+    },
+    "existing-case-authority.json": {
+      "bytes": 4831,
+      "sha256": "99794cddef942a0930f0b8295b95c7cbd2724c3fa128026f8b7a4ed77b3857f1"
+    },
+    "expand-proof.py": {
+      "bytes": 5516,
+      "sha256": "66132a343abf3964da7941c345087d009581c3e7cd1d9d26364810f05d84cbe1"
+    },
+    "freeze-packet.py": {
+      "bytes": 5703,
+      "sha256": "f32bffd2eaeff8f0472f8af22bb49a16218ed6482b705c9471028f200ab71e4b"
+    },
+    "gate-outcomes.json": {
+      "bytes": 351,
+      "sha256": "b38b688be05da84f743a873b79463b90655b29a351d67302f0230e7a597f952b"
+    },
+    "head.snapshot": {
+      "bytes": 41,
+      "sha256": "90fd4a74df20806abcf1eb2670f48831910e181a37a015555716f71454411aa3"
+    },
+    "index.snapshot": {
+      "bytes": 112704,
+      "sha256": "250a6a2a60d5b9754ad9fbcc6c3e1e8966124ed9cc01a6e4cf2f3acbc4f63ee4"
+    },
+    "input-00-AGENTS.md.snapshot": {
+      "bytes": 10175,
+      "sha256": "69a66f0e167574e68d0cf48de119d7d0b94919447bb1ca1e6377b411de3452c4"
+    },
+    "input-01-agent-workflows.md.snapshot": {
+      "bytes": 15023,
+      "sha256": "9da67bb77f548899c99de230d015e4ca1883e00c7779168db0516f5ebbe77340"
+    },
+    "input-02-implementation-status.md.snapshot": {
+      "bytes": 99392,
+      "sha256": "15b842574aa6ef0486d1f649716d844bd8e122733111ad3e92459f7454eb35a8"
+    },
+    "input-03-build_source_scan.py.snapshot": {
+      "bytes": 22910,
+      "sha256": "bdace1a10773356fcf0397f92b3ef3424958af3ea536b9faef916f45b83f2d6e"
+    },
+    "input-04-evidence.md.snapshot": {
+      "bytes": 176175,
+      "sha256": "6e280bc208c0f2ccb9d357efd3aa01bfbd2f523cfa31227dd14b5a679f601e94"
+    },
+    "input-05-index.md.snapshot": {
+      "bytes": 987,
+      "sha256": "52f1c1999fa34e7fe642f4bd983c15b4a6da6fd5eade227c8b0892d369a318ab"
+    },
+    "input-06-inventory.md.snapshot": {
+      "bytes": 126561,
+      "sha256": "abc99307c22f408756f59cb3b2513cfc027bc2608661388bf7a70b2d245fe0a7"
+    },
+    "input-07-parent-transcribed-whole-file-attestation.json.snapshot": {
+      "bytes": 34594,
+      "sha256": "f78d19c8f2313de0b1d812120ea659cb23bd2da316625875c0845a95277d3efd"
+    },
+    "input-08-build_source_scan-3550f351.py.snapshot.snapshot": {
+      "bytes": 9898,
+      "sha256": "1f0917b5aa978fbddceb11750664fa0aff3e4275c691cc0f3c2e63f359e523bb"
+    },
+    "input-09-parent-transcribed-whole-file-attestation.json.snapshot": {
+      "bytes": 60252,
+      "sha256": "49a34f9bf74921b3a116d493faefffc21974982abe2f94483fd44d2e5d650162"
+    },
+    "input-10-parent-transcribed-fresh-high-attestation.json.snapshot": {
+      "bytes": 1645,
+      "sha256": "79491ba17ccf5c21f9e8038ca0f7531eabce57b0f7efecdf364836a7e85d8f11"
+    },
+    "input-11-parent-transcribed-whole-file-attestation.json.snapshot": {
+      "bytes": 112265,
+      "sha256": "d3e96bc76a928733089aedcf5c0932bfac39e5faf3eec06e89696063359955da"
+    },
+    "input-12-report.md.snapshot": {
+      "bytes": 315647,
+      "sha256": "f142fd9fc00231afa4339f6a48584dd9a1da70f0ce8214755040b3e55cbf3717"
+    },
+    "input-13-source-scan-routing.json.snapshot": {
+      "bytes": 564358,
+      "sha256": "b6a7630521be58dde6a47418005104e670f3437bfb766ebc5e187ee7e9292139"
+    },
+    "input-14-source-scan.md.snapshot": {
+      "bytes": 60947,
+      "sha256": "f5adf3d8a52d45d5bb69087df32af07885cb72ccac7b05da922215677ed2d196"
+    },
+    "input-15-test_math_source_scan.py.snapshot": {
+      "bytes": 27371,
+      "sha256": "e4a57a850215929ed994288f853314de8a7ab961f1174121fd69bdd524a60640"
+    },
+    "open-source-leads.json": {
+      "bytes": 10220,
+      "sha256": "cba7431efc97cdfaa6e4c6b13fde2471b2995a5c2e88e6fed4f1906ca568a4b4"
+    },
+    "parent-transcribed-whole-file-attestation.json": {
+      "bytes": 68299,
+      "sha256": "2086c84eeada1bbe10d0bed61642418f12f4ab3aa4dff1c311d21aee8a3d4afb"
+    },
+    "preappend-input-pins.json": {
+      "bytes": 5053,
+      "sha256": "463af1e0806da216b7628f55ecccce25d85a787a6925a2596cb19c2413db513e"
+    },
+    "preservation.json": {
+      "bytes": 2073,
+      "sha256": "8ed805b1c9fef603a725e68a0a45aff55be00699a2b21caab75804efb6570c59"
+    },
+    "register.py": {
+      "bytes": 12203,
+      "sha256": "ea50899625543348fe0f2b8ce1ac181bb105a9a51366a1d3adf00bff22c27073"
+    },
+    "registration-mechanical-validation.json": {
+      "bytes": 13717,
+      "sha256": "c116fcdebd51f05a2953add3a3de0a1d8d786d4fa4b3ef8e76b22b02b6abe8cf"
+    },
+    "review-scan-outcome.json": {
+      "bytes": 193,
+      "sha256": "b288885d8172edc2c6be6bf2995840d139b7d90e77dfd1699ec89e22befdbd38"
+    },
+    "review-scan.manifest.json.snapshot": {
+      "bytes": 2163606,
+      "sha256": "50371ae8dc3a5c857dc98ab6fa123afb4ebd90fc22421e79a4c11a0864ce1751"
+    },
+    "review-scan.md.snapshot": {
+      "bytes": 204758,
+      "sha256": "2c794076a5d46185bebd4c48e3a94d65d67d84d7e72c5facc3a67aa9aba2724b"
+    },
+    "stage.snapshot": {
+      "bytes": 86059,
+      "sha256": "ed09c04dffcfe4cd6d84bf7965193f47646c6cb13d6970abbaae866d9dab43bf"
+    },
+    "staged.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "status.snapshot": {
+      "bytes": 561862,
+      "sha256": "1c05f27d47aabbeda4443ff7552c4ae2b2461e1d288867dfa4129ce2637f279b"
+    },
+    "transport-part1.snapshot": {
+      "bytes": 1419,
+      "sha256": "174fd60830f61ba5df1cdcb47535220b45572c016d61868e04b5cdce90d9e079"
+    },
+    "transport-part2.json": {
+      "bytes": 4184,
+      "sha256": "fdfdf79273827bde12970a1dc7d03f08c41c7ce7d1210862d9ce384eaf613f11"
+    },
+    "transport-part3.json": {
+      "bytes": 3962,
+      "sha256": "2d59b27ff3352457956009b14fa6df9d58fa4ab73e2642192924549c4cac08f9"
+    },
+    "transport-part4.json": {
+      "bytes": 3496,
+      "sha256": "f0d2719c1b168932b40d8c11f5cdc200b73f27a23439a65f224947022176c986"
+    },
+    "transport-part5.json": {
+      "bytes": 3297,
+      "sha256": "e9f77fd96ba06618e3422fef9cc7f8b55452050380b63b05c34e7e0d1955aeb2"
+    },
+    "transport-part6-attribution.snapshot": {
+      "bytes": 296,
+      "sha256": "d4c03b794c7712a5449acba64e99b9208d4c86f5c55936165a4dfd8cef790951"
+    },
+    "transport-part6.json": {
+      "bytes": 8044,
+      "sha256": "b7913dda0fc07cf785e4ef71da64c3d6b2620b0149ffa87ec2462a817fdcde54"
+    },
+    "transport-part7-completion.snapshot": {
+      "bytes": 561,
+      "sha256": "77a35ba0a999b3621b19621642d49bf2dbc178e047a732536b4180085cc91a11"
+    },
+    "transport-part7.json": {
+      "bytes": 3207,
+      "sha256": "b4b8ca5473ba6a9d85b16a427c5274ada3154ed06a1197fe95383aad1eb31ac9"
+    },
+    "verify-docs-exit.json": {
+      "bytes": 22,
+      "sha256": "50fd4a3af2b6c2cbbd80daace0fa7ddf747442a1919f856a596ab185d28edb7e"
+    },
+    "verify-docs-output.snapshot": {
+      "bytes": 269,
+      "sha256": "97cbcf6176e547a4fac23c0ef85ca71a5161bc988bf974f760952d71cc5c0cdf"
+    },
+    "verify-okf-exit.json": {
+      "bytes": 22,
+      "sha256": "50fd4a3af2b6c2cbbd80daace0fa7ddf747442a1919f856a596ab185d28edb7e"
+    },
+    "verify-okf-output.snapshot": {
+      "bytes": 38,
+      "sha256": "9f33232e7246fb704de3d5500de193f6b224aa0f2a97fd4e45e4932f5e0f07ed"
+    }
+  },
+  "explicit_nonmath": 14,
+  "gates": {
+    "docs": {
+      "native_exit_code": 0
+    },
+    "okf": {
+      "native_exit_code": 0
+    }
+  },
+  "inventory_count": 108,
+  "limitations": "Completed source audit and mechanical source registration only. No scientific PASS, runtime reproduction, app test, numerical benchmark, UI/device/DI/ARTEMIS or repair; historical physical/live-context/partial-write limits remain unchanged.",
+  "math": 22,
+  "new_cases": [],
+  "open_source_leads": [
+    {
+      "affected_output": "The published stabilityFactor/classification are calculated for persisted10in while current form displays draft20in; the badge receives both stale values via AddProfileScreen/BallisticSniperZeroSection. This is displayed-input/result incoherence regardless of empirical Miller accuracy. Subsequent relevant field edit recalculates using displayed fields; save itself uses draft20in, so this lead does not assert stored twist is lost.",
+      "analytical_regression_shape": "Use independently frozen B17 finite fixture and t^-2 identity: holding other inputs fixed, twist20 versus10 yields Sg_new=Sg_old/4, with old approximately2.5958573528 and new approximately0.6489643382, classification OPTIMAL versus UNSTABLE. Assert restored displayed20 string, analytical Sg/category, then recovery on field edit. Add length-only and combined edited-profile drafts; new-profile draft is control. No oracle/tolerance or test was created/run here.",
+      "anchors": [
+        "val editingTwist = editingProfile?.barrelTwistInches?.toString()",
+        "val editingLength = editingProfile?.bulletLengthInches?.toString()",
+        "barrelTwistInches = editingTwist,",
+        "bulletLengthInches = editingLength,",
+        "barrelTwistInches = savedDraft?.barrelTwistInches ?: editingTwist",
+        "bulletLengthInches = savedDraft?.bulletLengthInches ?: editingLength"
+      ],
+      "cases": [
+        "B17",
+        "U06"
+      ],
+      "existing_coverage": "Existing new-profile/preset/grain/velocity stability tests and basic restored-draft test inspected; basic restoration has no existing profile in its fake and asserts title/grain/velocity/BC only. No existing delayed/restored existing-profile geometry-to-Sg coherence regression found.",
+      "key": "FAV_B17_RESTORED_EXISTING_DRAFT_SG",
+      "performance_status": "NOT_RUN",
+      "repair": "Deferred until all initial audits complete and separately authorized HIGH-reviewed proposal/MEDIUM execution.",
+      "science_status": "UNVERIFIED empirical accuracy; test shape is algebraic input-coherence only",
+      "selected_branch": "When editingProfile!=null, editingTwist and editingLength prioritize persisted profile values before savedDraft. calculateStability uses those editing variables. initialState then prioritizes savedDraft barrelTwistInches/bulletLengthInches for displayed strings and validators.",
+      "source_index": 4,
+      "source_path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "source_sha256": "83d96d6d2fa19514e3157cdb51536ce0f5dcdec919e8ca093de299af3b052da7",
+      "status": "CONFIRMED_SOURCE_FIELD_MISMATCH_RUNTIME_NOT_RUN",
+      "trigger": "Create an existing saved .308 profile with168gr,1.2in bullet length,10in twist,2800FPS. Edit twist to20in (valid5..35 range), thereby persist a draft, then recreate this ViewModel with the same SavedStateHandle and existing profile ID. Length-only draft edits exercise a separate affected operand branch."
+    },
+    {
+      "affected_output": "Older initialization can replace current edited/reset form values, validation, displayed Sg and dirty baseline. Save then can consume that overwritten physical state. The exception fallback likewise publishes default/baseline without epoch qualification. Device occurrence and precise interleaving NOT_RUN.",
+      "anchors": [
+        "if (isInitialized && currentLoadedProfileId == profileId) return",
+        "viewModelScope.launch {",
+        "val userSettings = useCases.observeUserSettings().firstOrNull()",
+        "uiState.update { initialState }",
+        "fun resetForm() {"
+      ],
+      "caller_evidence": "AddProfileScreen keyed Koin VM and immediate form rendering; Discard confirmation dispatches DiscardDraft->resetForm and navigates back. AppScreenNavigation NavDisplay lacks per-entry decorators; contract records Activity lifetime/re-entry. No disposal cancellation/reset is registered in AddProfileScreen.",
+      "cases": [
+        "U06",
+        "B17"
+      ],
+      "existing_coverage": "Existing switch/reset tests advance initialization to completion before later actions; no controlled suspended-read/edit/reset/re-entry fixture found.",
+      "key": "FAV_U06_LATE_INIT_OVERWRITES_CURRENT_FORM",
+      "meaningful_regression": "Delayed Flow/repository fake: start init, publish a real form edit or reset/reinitialize same key, release old emission and assert chosen current-attempt/initial-loading policy preserves current form and baseline. Separate successful/failed older reads; release newer before older where public direct-init contract allows. Regression must verify form values and subsequent saved profile, not merely job cancellation count.",
+      "performance_status": "NOT_RUN",
+      "repair": "Deferred; this source lead is not an executed race or automatic production repair.",
+      "science_status": "Not an empirical-physics claim",
+      "source_index": 4,
+      "source_path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "source_sha256": "83d96d6d2fa19514e3157cdb51536ce0f5dcdec919e8ca093de299af3b052da7",
+      "status": "UNVERIFIED_SOURCE_SCHEDULING_LEAD",
+      "suspension_and_guard": "getProfileById uses repository.getShootingProfiles().first(), and observeUserSettings().firstOrNull() may suspend. isInitialized/currentLoadedProfileId only guard entry; resetForm clears them but retains no Job/cancellation/epoch. No post-suspension current-ID/generation check precedes initialSnapshot/initialZeroFingerprint and uiState.update { initialState }. Different UI profile IDs use different keys; direct different-ID invocation is not required for this lead.",
+      "trigger": "AddProfileScreen starts initWithProfile through LaunchedEffect(profileId) while rendering immediately editable default/current state. Suspend getProfileById or first settings emission, then edit a form field; alternatively edit then DiscardDraft/reset and re-enter the same profile-ID/new_profile keyed ViewModel before releasing the older read."
+    },
+    {
+      "affected_output": "Save A remains a user-authorized write; this lead does not claim its completion is forbidden. Its completion clears the shared draft including newer B, consumes shared pending image deletions, and copies saveSuccess=true/isModified=false/errors-cleared into whichever state is current. A re-entered AddProfileScreen consumes that success, shows current title B, sends SaveSuccessConsumed->resetForm, and onProfileSaved pops the current entry, potentially presenting unsaved B as saved and losing B.",
+      "anchors": [
+        "val currentState = uiState.value",
+        "val saveResult = useCases.saveFavoriteProfile(input)",
+        "clearSavedDraft()",
+        "saveSuccess = true",
+        "isModified = false"
+      ],
+      "caller_anchor_source_index": 5,
+      "caller_anchors": [
+        "LaunchedEffect(uiState.saveSuccess)",
+        "viewModel.onAction(AddEditProfileUiAction.SaveSuccessConsumed)",
+        "onProfileSaved()"
+      ],
+      "caller_path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddProfileScreen.kt",
+      "caller_source_sha256": "3c1045a475fa6c56227efa77fdf958c2152d4467ed8416fa40776ec676c69276",
+      "cases": [
+        "U06"
+      ],
+      "existing_coverage": "Existing save success/failure and Discard/Reset tests execute sequentially with immediate fakes. No delayed-save/reset/reentry/new-draft regression found. APP-02 non-atomic stores remain inherited separate issue.",
+      "key": "FAV_U06_LATE_SAVE_PUBLISHES_IN_NEW_FORM",
+      "meaningful_regression": "Delayed repository save fake driven through real SaveFavoriteProfileUseCase: capture persisted A, reset/reenter/edit B and retain serialized B, release A, assert B form/draft/dirty state and absence of B success remain. UI callback consumption can be separately covered without emulator. Preserve explicit A write/activation policy and test source error/finally paths without relabeling an older success as current.",
+      "performance_status": "NOT_RUN",
+      "repair": "Deferred; this source lead is not an executed race or automatic production repair.",
+      "science_status": "Not an empirical-physics claim",
+      "source_index": 4,
+      "source_path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "source_sha256": "83d96d6d2fa19514e3157cdb51536ce0f5dcdec919e8ca093de299af3b052da7",
+      "status": "UNVERIFIED_SOURCE_SCHEDULING_LEAD",
+      "suspension_and_guard": "isSaving prevents another initial Save while true, but resetForm installs fresh state with isSaving=false and does not cancel/epoch the old Job. Captured ProfileInput A is already independent of subsequent form B; SaveFavoriteProfileUseCase persists A and then performs SelectActiveProfileUseCase's second save/activation (NonCancellable) across stores. No post-return attempt/identity guard exists before cleanup, clearSavedDraft or uiState.update.",
+      "trigger": "Initialize a valid modified form A and invoke SaveProfile; suspend real save after input A is captured (repository first/upsert or downstream selection/settings). While saving, edit/discard via the still-enabled form/BackHandler discard dialog and re-enter the same key, creating modified form B/draft B. Release old save A successfully."
+    }
+  ],
+  "original_completion": {
+    "cohort_sha256": "e4d6edd0138ddca10c78fe23ef95223f6e6395ec9de1e7cbd160aa09ce9712e2",
+    "correctness": {
+      "description": "Tagged distances and legacy velocity metadata remain unchanged,editable decimal filters/parsing retain Locale.US-compatible semantics,meter/cm offsets compose correctly,finite node guards and U04 failed-conversion raw/tag retention match documented repaired scope. Physical display precision and defaults remain implemented policies,not canonical exact round trips. Restored existing-profile draft Sg reads inconsistent fields;async epoch/re-entry leads remain below. No universal PASS.",
+      "status": "SOURCE_ROUTING_APPROVED_WITH_EXPLICIT_LEADS"
+    },
+    "independent_branches": "Both target and zero custom-distance truncation/limits reviewed separately;both dormant chrono last/average bounds/rounding reviewed separately;custom riser rounding/snap and dormant UiState base-plus-riser sum are independent B21 branches. Feature-private node validator is a separate B13 implementation equivalent to domain predicate,not an alias. B17/B22 remain separate. No new case including T19 is reused.",
+    "performance": {
+      "description": "B17 and node default arithmetic O(1),string work depends on length. Node validation O(n) space/time and Add sorts O(n log n);every form update also copies/fingerprints/snapshots and serializes dirty drafts O(text+nodes). Init does two draft resolutions and profile lookup scans repository lists;Favorites maps observed profiles O(n). Settings transforms/callbacks delegate persistence;coroutine scheduling/cancellation and allocation/latency unmeasured. Language filter/sort and six-action reorder geometry are nonphysical UI arithmetic,not new cases.",
+      "status": "RUNTIME_NOT_RUN_SOURCE_COMPLEXITY_REVIEWED"
+    },
+    "preservation": "No files touched;initial and final checks match36/36 frozen hashes. Concurrent sole writer was outside this source cohort. Original report/evidence/inventory/repair ledger/scientific failures/STOPPED3 tests not recertified.",
+    "purpose": "Fresh Sol6.1 HIGH whole-file source routing and boundary reconciliation only. All production,configuration,tests and evidence artifacts remain immutable. This audit ran no tests,benchmarks,gates,UI,ADB,ARTEMIS or commits.",
+    "science": {
+      "description": "B17 Favorites Miller rule is independent from B22 sniper estimate. This audit did not recertify the historical B17 analytical fixture,empirical projectile-shape/atmosphere limits,preset provenance or riser/optical calibration. B13's previously159 selected PASS is chronological repaired dormant interpolation/node-validation evidence;live ambient versus powder nodes,live consumption and full zero-context handoff remain OPEN. Historical failed matrices,repair ledger,scientific statuses and STOPPED3 entries remain unchanged.",
+      "status": "UNVERIFIED"
+    },
+    "scope": "36 production Kotlin files; entire5938 lines read; exactly22 mathematical mappings and14 explicit nonmathematical exclusions;215 original anchors+34 added=249,zero removed/replaced;12 distinct registered IDs;no new case candidate",
+    "verification": "Application tests/numerical benchmarks/gates/UI/DI/runtime-allocation NOT_RUN by assigned scope. Read-only path/hash/anchor/known-ID checks completed with0 errors."
+  },
+  "preservation": {
+    "all_historical_reference_bytes_preserved": true,
+    "application_configuration_tests_tooling_readonly": true,
+    "baseline_nonowned_pins": 7212,
+    "chronological_prefixes": [
+      {
+        "archive": "docs/audits/math/reference/favorites-settings-record-v1/before-01-inventory.md.snapshot",
+        "bytes": 126561,
+        "path": "docs/audits/math/inventory.md",
+        "sha256": "abc99307c22f408756f59cb3b2513cfc027bc2608661388bf7a70b2d245fe0a7"
+      },
+      {
+        "archive": "docs/audits/math/reference/favorites-settings-record-v1/before-02-report.md.snapshot",
+        "bytes": 315647,
+        "path": "docs/audits/math/report.md",
+        "sha256": "f142fd9fc00231afa4339f6a48584dd9a1da70f0ce8214755040b3e55cbf3717"
+      },
+      {
+        "archive": "docs/audits/math/reference/favorites-settings-record-v1/before-03-evidence.md.snapshot",
+        "bytes": 176175,
+        "path": "docs/audits/math/evidence.md",
+        "sha256": "6e280bc208c0f2ccb9d357efd3aa01bfbd2f523cfa31227dd14b5a679f601e94"
+      },
+      {
+        "archive": "docs/audits/math/reference/favorites-settings-record-v1/before-04-favorites-profiles.md.snapshot",
+        "bytes": 8339,
+        "path": "docs/features/favorites-profiles.md",
+        "sha256": "0d49d95dee17f6386b82d6bbd7edd638098e655fec4d26b72957b98e95d1341a"
+      },
+      {
+        "archive": "docs/audits/math/reference/favorites-settings-record-v1/before-05-audit-remediation.md.snapshot",
+        "bytes": 76176,
+        "path": "docs/audit-remediation.md",
+        "sha256": "b7e801067e44d5e721fdaf6f11baee223d3dc43ca752e3c55ecab2569416244b"
+      }
+    ],
+    "head_exact": true,
+    "index_exact": true,
+    "index_stage_exact": true,
+    "mismatches": [],
+    "other_407_routes_exact": true,
+    "outside_scope_status_exact": true,
+    "preservation_qualification": "All preexisting nonowned raw file hashes and outside-scope status exact; source/test/config/history bytes and inherited edits preserved. Optimistic coordinated sole-writer check, not arbitrary concurrency protection.",
+    "shared_index_baseline": null,
+    "shared_index_current": null,
+    "staged_diff_exact": true
+  },
+  "proof_sha256": "2086c84eeada1bbe10d0bed61642418f12f4ab3aa4dff1c311d21aee8a3d4afb",
+  "provenance": "Parent-authorized MEDIUM sole-writer transcription of completed fresh Sol 6.1 HIGH reviewer /root/favorites_settings_review_resume; direct immutable transport preserves exact original roles, reasons, decisions, flags and lead payload. Frozen base supplies only paths, source hashes and original anchors. Recorder mechanical registration checks are not a fresh whole-file or scientific audit. Recorder-authored proof.",
+  "reviewed_ids": [
+    "B13",
+    "B17",
+    "B21",
+    "U03",
+    "U04",
+    "U06",
+    "U07",
+    "U11",
+    "U19",
+    "U20",
+    "U22",
+    "U23"
+  ],
+  "reviewed_lines": 5938,
+  "reviewed_rows": 36,
+  "schema_version": 1,
+  "science_pass_claimed": false,
+  "scope": "Only36 favorites/settings routes, five chronological document appends, new recording artifacts and generated current pair. Other407 routes and application/configuration/tests/tooling/settings contract/other docs remain immutable.",
+  "source_routing_only": true,
+  "status": "REGISTERED_PENDING_FRESH_INDEPENDENT_HIGH_REVIEW"
+}

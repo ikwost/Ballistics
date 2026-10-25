@@ -1,0 +1,6 @@
+{
+  "only_delta": "Initial expected existing validation resource conditional on source unit. Behavior assertions unchanged.",
+  "before_sha256": "74B4CF3B8351FF3D00B5D014817845DFD9447C3FB35AEC750A69A23646B70C32",
+  "after_sha256": "5F26CC387D00884E4FAF212FDC00F45DA7A65C9D54E6DE155BF2C8FF2A7DFF42",
+  "prior77_16": "Eight FPS genuine runtime/assertion failures; eight mps first assertion fixture error. New actual baseline required; no production change."
+}

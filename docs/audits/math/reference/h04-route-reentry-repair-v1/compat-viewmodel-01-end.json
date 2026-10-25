@@ -1,0 +1,16 @@
+{
+    "utc":  "2026-10-15T05:58:02.6670548Z",
+    "nativeExit":  0,
+    "freshXml":  [
+                     {
+                         "skipped":  "0",
+                         "errors":  "0",
+                         "tests":  "5",
+                         "mtimeUtc":  "2026-10-15T05:58:01.3850129Z",
+                         "failures":  "0",
+                         "suiteTimestamp":  "2026-10-15T05:58:01.105Z",
+                         "file":  "TEST-com.eli.ballisticspec.feature.hitfactor.ui.HitFactorViewModelTest.xml"
+                     }
+                 ],
+    "qualification":  "Runner summary/tail, not full Gradle stdout/stderr"
+}

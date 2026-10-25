@@ -1,0 +1,279 @@
+{
+  "utc": "2026-10-13T17:18:26.751974+00:00",
+  "contract": "Sniper range/wind regression-only v1",
+  "selfHash": "excluded",
+  "artifacts": {
+    "baseline-head.snapshot": {
+      "bytes": 41,
+      "sha256": "90fd4a74df20806abcf1eb2670f48831910e181a37a015555716f71454411aa3"
+    },
+    "baseline-index.snapshot": {
+      "bytes": 86059,
+      "sha256": "ed09c04dffcfe4cd6d84bf7965193f47646c6cb13d6970abbaae866d9dab43bf"
+    },
+    "baseline-pins.json": {
+      "bytes": 1751274,
+      "sha256": "a5fa9c3904fa2b6e909dbcd144f6d070aba24d7343d862b32bbf738f029b22d8"
+    },
+    "baseline-staged.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline-status.snapshot": {
+      "bytes": 678929,
+      "sha256": "a1c84e72f40fa356358016506ff1d9725477afc89aa737e44779cfb9563d56a1"
+    },
+    "baseline.diff": {
+      "bytes": 5586245,
+      "sha256": "ac151da22ee4e03d85102fa82ec265316015547ccb2dbd371e73158cbef8c8e7"
+    },
+    "capture-baseline.py": {
+      "bytes": 1173,
+      "sha256": "3d29626db8bf2735ecf3cd4e851314567f5eadb911bfce06efd26c8eb5977f88"
+    },
+    "capture-run.ps1": {
+      "bytes": 3072,
+      "sha256": "dbdae361f717a326a84101b5f11bb4a59f2f9c286a059703446d96cb58d27d97"
+    },
+    "case-outcomes.json": {
+      "bytes": 15555140,
+      "sha256": "cf64e67e2f679c50387fb3568649ba943262ff8734ab1015c69206e209f2d35d"
+    },
+    "check-preservation.py": {
+      "bytes": 849,
+      "sha256": "a9fc333477177b07d333919e902136e54d645b3f600b96e2f4432ad9b7c97bf5"
+    },
+    "execution-report.md": {
+      "bytes": 8898,
+      "sha256": "6ec3332033ce59687867ae4ea3559a3f69099bb853463e6854a4ca1e4fc7373f"
+    },
+    "freeze-filenames.py": {
+      "bytes": 1259,
+      "sha256": "0d0f24f0e746a942ca0702f8ff2a97929c1a7b7314fb82ce2de64e09ac07cb44"
+    },
+    "freeze-packet.py": {
+      "bytes": 827,
+      "sha256": "6be785522e18b24cd962f34b2780b29ec30ee5ef3e8a7b0b5638a27accb73525"
+    },
+    "frozen-filenames.json": {
+      "bytes": 3329,
+      "sha256": "b9034423a6ee2e00a9838d538e126dd6e6baf2a0dbbc9b7116bd03cfe95eca48"
+    },
+    "index.md": {
+      "bytes": 346,
+      "sha256": "ac910e1ba8f3d96b8288f7f9795a19867fd788b7ba2e6be048f163d725da1d60"
+    },
+    "oracle-pre-execution.snapshot": {
+      "bytes": 3683,
+      "sha256": "58cba8ae957aed7298d80be123f0a406b46cd92b7252f1f5260635e177c0f5a8"
+    },
+    "oracle.md": {
+      "bytes": 3731,
+      "sha256": "e7acf286844f6738538c53bbb8108dc8e308a70e3b74376072a25e1b3c8be161"
+    },
+    "preservation.json": {
+      "bytes": 182,
+      "sha256": "d8b1e657daacefb37e28539e7099d8c2729f8fb8a345af668533543fdfae5e2a"
+    },
+    "range-ui-attempt1-exit.json": {
+      "bytes": 264,
+      "sha256": "78f0f2cc62ebd107b78775ddd9247731a20431f6f96560f4c4956b29da3e1610"
+    },
+    "range-ui-attempt1-pins.json": {
+      "bytes": 41516,
+      "sha256": "43a1bfca213fdfc726fbf5b46a7f8f9442302c8e5d314a8f0b530dff0b229972"
+    },
+    "range-ui-attempt1-runner.snapshot": {
+      "bytes": 1296,
+      "sha256": "2ee1fd8276847ccf1d61831943eb47818915937a9c86ac893d01dd6f13824456"
+    },
+    "range-ui-attempt1-wind-source.snapshot": {
+      "bytes": 4931,
+      "sha256": "6aa08bdb1914c13d63b54ba40eee9cf30ad9edddbbce27f36b49098bbdffb09d"
+    },
+    "range-ui-attempt2-exit.json": {
+      "bytes": 910,
+      "sha256": "c939eee52a8351998c39324303970df872b47e57869ed757b72c8224cc47bc45"
+    },
+    "range-ui-attempt2-pins.json": {
+      "bytes": 41516,
+      "sha256": "bf51330b42180311bc85b711587f6660e1ef2cbfba6d6cbbf209aec8ef7601bf"
+    },
+    "range-ui-attempt2-runner.snapshot": {
+      "bytes": 846,
+      "sha256": "f9f3ea548a0b99493ddc274827e240c585d45a238fb3f2af4700bfce3c0ccf42"
+    },
+    "range-ui-attempt2-source.snapshot": {
+      "bytes": 9913,
+      "sha256": "7193e003a0918d64cea9f29206d9fd1e45d3b4be581c4a8835c35c0baf8c8a2b"
+    },
+    "range-ui-attempt2-TEST-com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest.xml": {
+      "bytes": 168131,
+      "sha256": "5d303709e0dc1023439318a635aaa5565993ddc2191da7b1de8379e2bdee37b3"
+    },
+    "range-ui-attempt2-thread-diagnostic.snapshot": {
+      "bytes": 63329,
+      "sha256": "2c0d3b3107b4e294976a351dd882d644123c78bb2bea147d4f2ade939f2b9c22"
+    },
+    "range-ui-attempt2-thread-diagnostic2.snapshot": {
+      "bytes": 63218,
+      "sha256": "f543df0aafe2925aec800bd299f4aef3888804830079825fed8a804e6211a40e"
+    },
+    "range-ui-attempt2-wind-source.snapshot": {
+      "bytes": 4968,
+      "sha256": "caf8cc46276db6fe11c14ad69bd8c85a27f63dd7d8f1e0c04a96286d52c95952"
+    },
+    "range-ui-attempt3-exit.json": {
+      "bytes": 918,
+      "sha256": "19d07655ccee966f5cd2adabea56d82b6b4d1202987c662cc998cefdc185a9d3"
+    },
+    "range-ui-attempt3-pins.json": {
+      "bytes": 41527,
+      "sha256": "fca922ef40b9fac53d601333743c834477369b6daa194ffd28406f5d1140183e"
+    },
+    "range-ui-attempt3-runner.snapshot": {
+      "bytes": 850,
+      "sha256": "04d4876508860bb7fba4e7d99c2bbdefcdb1a9ee13d81abffa8f62e0b0a6b330"
+    },
+    "range-ui-attempt3-source.snapshot": {
+      "bytes": 10548,
+      "sha256": "d8217705eb950d082b63eb01236e1973d1c8004a20fd2f6e0719bef7a562f278"
+    },
+    "range-ui-attempt3-TEST-com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest.xml": {
+      "bytes": 15211,
+      "sha256": "f85bcc6a5f1e3ded0c40b8e7cfd38f2bfc20e2e08b389f3ad338fa6ab2aaef88"
+    },
+    "source-version-preservation.json": {
+      "bytes": 1799,
+      "sha256": "58a6135cd7bdbaa576fe3141ffbf8044964a3caad4895e257aafe7cef0f91e74"
+    },
+    "summarize.py": {
+      "bytes": 1263,
+      "sha256": "6bef5967fa42f9c72cbf3acd25b8593208c4a6f1a2d9e7f9d5d67bd1ae903690"
+    },
+    "verify-docs-exit.json": {
+      "bytes": 27,
+      "sha256": "4076591657c9c3b3600bd2dc91f0f9548ed4f44d1b3d94dce3cce16f08f8c1fe"
+    },
+    "verify-docs-final-exit.json": {
+      "bytes": 27,
+      "sha256": "4076591657c9c3b3600bd2dc91f0f9548ed4f44d1b3d94dce3cce16f08f8c1fe"
+    },
+    "verify-docs-final-output.snapshot": {
+      "bytes": 266,
+      "sha256": "2dca22f39ee72462be6abb0c6df59aec14152486f92b3ca9250256500eac698d"
+    },
+    "verify-docs-output.snapshot": {
+      "bytes": 266,
+      "sha256": "258bacea139f3528f432b3400364fd0448bf491ba14a447101d511a7ba3d3b2c"
+    },
+    "verify-okf-exit.json": {
+      "bytes": 27,
+      "sha256": "4076591657c9c3b3600bd2dc91f0f9548ed4f44d1b3d94dce3cce16f08f8c1fe"
+    },
+    "verify-okf-final-exit.json": {
+      "bytes": 27,
+      "sha256": "4076591657c9c3b3600bd2dc91f0f9548ed4f44d1b3d94dce3cce16f08f8c1fe"
+    },
+    "verify-okf-final-output.snapshot": {
+      "bytes": 37,
+      "sha256": "05ec8e1e94ce7ed5963d231b49d3139cac72d132885dd9c258c1d78f346171d7"
+    },
+    "verify-okf-output.snapshot": {
+      "bytes": 37,
+      "sha256": "05ec8e1e94ce7ed5963d231b49d3139cac72d132885dd9c258c1d78f346171d7"
+    },
+    "vm-attempt1-exit.json": {
+      "bytes": 284,
+      "sha256": "ceb61ed3769d7e09550719d40413d2cf62c28cacf0c7c6f3f8a1a11b6a9a7a32"
+    },
+    "vm-attempt1-pins.json": {
+      "bytes": 41536,
+      "sha256": "fd510410f8c9666ff42053956ba4b73c7506fa6750478dd0b365e3bf5aebc2a2"
+    },
+    "vm-attempt1-runner.snapshot": {
+      "bytes": 99,
+      "sha256": "7a4e0d54cd0990ba89ef2ef36e552922c860a8770f69ca6513af5f8a1e38969e"
+    },
+    "vm-attempt2-exit.json": {
+      "bytes": 933,
+      "sha256": "408bb2fbe6252d7c939c8320881c46f292364e1e0539e4cefe3ddfbb9201bffa"
+    },
+    "vm-attempt2-pins.json": {
+      "bytes": 41536,
+      "sha256": "febcb5c959b2dd897dc23f212c3636535522cb3d763c58351916d0feb85b4be2"
+    },
+    "vm-attempt2-runner.snapshot": {
+      "bytes": 879,
+      "sha256": "a88018dbcf38aa02f4126738ee936fe6f1dfbf9b2ae5e9ede74b6413c26e6037"
+    },
+    "vm-attempt2-source.snapshot": {
+      "bytes": 11931,
+      "sha256": "4be80be95d8e9cbf02245afc2cc02364386377d1c2d05e36efc3309214a26897"
+    },
+    "vm-attempt2-TEST-com.eli.ballisticspec.feature.sniper.ui.SniperRangeCardBoundaryTest.xml": {
+      "bytes": 7629303,
+      "sha256": "8a40f2002686c46b4af03bd0c25ce90d2b80ce0fa8749b20b78825a9fd8bcc56"
+    },
+    "vm-attempt3-exit.json": {
+      "bytes": 933,
+      "sha256": "e30f89701776566c70c4d86ae81f97431582d8e638ef5123e89e5e777a3941c0"
+    },
+    "vm-attempt3-pins.json": {
+      "bytes": 41536,
+      "sha256": "aaed98627d63f52de239f5e5068f631e92df7864d04888d59f6367c052c67a82"
+    },
+    "vm-attempt3-runner.snapshot": {
+      "bytes": 879,
+      "sha256": "aafd76a0a12f1655b787ee3224a8a51b94d0334e5fd69a1c2b0355dc9a91d3a6"
+    },
+    "vm-attempt3-source.snapshot": {
+      "bytes": 12509,
+      "sha256": "9e8958517352359c3d05e837207921c2afa83bf30be9ec98d10bcc748f844d4b"
+    },
+    "vm-attempt3-TEST-com.eli.ballisticspec.feature.sniper.ui.SniperRangeCardBoundaryTest.xml": {
+      "bytes": 7629704,
+      "sha256": "647372373c373e6de215c363e37b59dbaa6215de3bd238752b43b970a25e695e"
+    },
+    "wind-ui-attempt1-exit.json": {
+      "bytes": 905,
+      "sha256": "5b0c5caf86119bc3ba9411bb7359a656dfd127b9d1ed8f9674ff966dd4b0dd19"
+    },
+    "wind-ui-attempt1-pins.json": {
+      "bytes": 41515,
+      "sha256": "65a9460bac94fe597f05589365b714b4614fad03f1caf29b14966a4953e74c7c"
+    },
+    "wind-ui-attempt1-runner.snapshot": {
+      "bytes": 710,
+      "sha256": "5ae24766d5eafabf4a79660ba12e57f4e627c48faa892484923e6e9f35bf6f89"
+    },
+    "wind-ui-attempt1-source.snapshot": {
+      "bytes": 4972,
+      "sha256": "887302e88b6a55703380275ae956ca32dee5a5f7f4977880211833e234506b39"
+    },
+    "wind-ui-attempt1-TEST-com.eli.ballisticspec.ui.sniper.WindStoredGustPresentationTest.xml": {
+      "bytes": 45357,
+      "sha256": "3175b43c5fd29beabbb20162d4809e527c620bbb5aea760cb8d85550e20e9310"
+    },
+    "wind-ui-attempt2-exit.json": {
+      "bytes": 905,
+      "sha256": "3b8ab170412115426afa5bd3e6dfcd07a7ded041676df2f870879807a44cb24d"
+    },
+    "wind-ui-attempt2-pins.json": {
+      "bytes": 41516,
+      "sha256": "c9071eb1fb6c3119d73040df6a90a6720b3cc1d4307dcdb1a35523f0ad206b98"
+    },
+    "wind-ui-attempt2-runner.snapshot": {
+      "bytes": 710,
+      "sha256": "ab5f4fd82d70ba3edd3d14ca7d4b0420da3b2bb88e808383bfa6718f41a267cd"
+    },
+    "wind-ui-attempt2-source.snapshot": {
+      "bytes": 5574,
+      "sha256": "4d0acd1e4d54fac15a0bc832411e4a31dec14e8a549aed1367c28b84b0931822"
+    },
+    "wind-ui-attempt2-TEST-com.eli.ballisticspec.ui.sniper.WindStoredGustPresentationTest.xml": {
+      "bytes": 45878,
+      "sha256": "390e0212c5236c5f229618f3390afc9040ec7378e98da0cfe7cd5298952263ca"
+    }
+  }
+}

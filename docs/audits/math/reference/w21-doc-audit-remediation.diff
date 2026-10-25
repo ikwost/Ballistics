@@ -1,0 +1,12 @@
+--- docs/audits/math/reference/w21-doc-before-audit-remediation.md.snapshot
++++ docs/audit-remediation.md
+@@ -158,3 +158,9 @@
+ The [B20 checkpoint](audits/math/report.md#b20-dormant-scalar-drag-checkpoint-2026-10-08---bounded-pass) has high public-scalar source/test PASS at 557DC10A81F056AEBD71F5C6DA63D8AC4AC49B909C5AFD737CB951DC62CC69E2. Actual fixed 19 / 16 RED -> 19 / 19 GREEN and unchanged solver 17 / 17 / point-mass 3 / 3 pass with immediately archived XML. Only scalar normalization/finite/zero/final-representability handling changed; outside-body source bytes match. Original DEAD/LATENT audit status remains historical, not rewritten as explicit initial FAIL.
+ 
+ No live caller or private zeroing completion is claimed. Existing O(log table) lookup plus O(1) scalar has no measured runtime/allocation evidence; public/API/schema/resources/build remain compatible. W02 docs 63F8 have final high PASS with frozen history retained. Current 102 and initial matrices are intact; W08/W21/current-source reconciliation, private zeroing capability and field evidence remain open. This B20 documentation awaits high review; no emulator or commits.
++
++## W21 dormant helper representability, 2026-10-08
++
++The [W21 checkpoint](audits/math/report.md#w21-dormant-target-size-checkpoint-2026-10-08---bounded-pass) has high bounded source/test PASS at B89575FB0361D0120E291DCC042C36C3A5AA6DC1F673E5CF6538BA256F703591. Actual 14 / 8 RED -> unchanged 14 / 14 GREEN and geometry 9 / 9 pass; six baseline controls and grouped-first-failure limits are retained. Only dormant targetSizePx consumed-field guards/Double chain/final Float representability changed. Positive subnormal output is supported; final zero underflow/overflow reject without caps/artistic floors or unrelated guards.
++
++Initial W21 case 101 SOURCE FAIL and earlier snapshots remain, current 102 unchanged. Actual Canvas and eight other live geometry test methods are unaffected; two dormant target calls are compatibility, not paint proof. O(1) source cost is separate from timing/allocation/optics/field NOT_RUN. B20 docs 57215 have final high PASS; W08, private/artistic geometry policy, current-source reconciliation and empirical/device evidence remain open. This W21 documentation awaits high review; no full-audit completion or emulator claim.

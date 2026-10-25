@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-10-08T19:01:58.822Z" hostname="ELIYAHUOST" time="0.024">
+  <properties/>
+  <testcase name="invalidAngleControlsReject" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.018"/>
+  <testcase name="principalBranchPoleRejects" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.001"/>
+  <testcase name="reciprocalOverflowRejects" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.0"/>
+  <testcase name="invalidObservationControlsReject" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.0"/>
+  <testcase name="supportedSubnormalDoesNotNeedBlanketRejection" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.0"/>
+  <testcase name="beyondPrincipalBranchRejects" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.0"/>
+  <testcase name="independentNormalReference" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.001"/>
+  <testcase name="invalidRangeControlsReject" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.0"/>
+  <testcase name="scaleFactorOverflowRejects" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.0"/>
+  <testcase name="infiniteRangeRejects" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.0"/>
+  <testcase name="independentObservedTwoReference" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.0"/>
+  <testcase name="scalingRangeAndObservationRetainsRatios" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.0"/>
+  <testcase name="expectedShiftUnderflowRejects" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.001"/>
+  <testcase name="infiniteAngleRejects" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.0"/>
+  <testcase name="infiniteObservationRejects" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.0"/>
+  <testcase name="scaleFactorUnderflowRejects" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.0"/>
+  <testcase name="expectedShiftOverflowRejects" classname="com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

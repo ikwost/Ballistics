@@ -1,0 +1,13 @@
+{
+  "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetGridDrawer.kt",
+  "before_sha": "51F170B6AEEACEF4273A87D44A95876446AAFE5FD8CEF2D0076F147FC7A2CAE2",
+  "after_sha": "2AB3EA930246FD0D97B6B0EFE62158AB096659B8246FD09378C453B406672F72",
+  "inverse_whole_file_exact": true,
+  "fixture": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetPhysicalGridRenderingTest.kt",
+  "fixture_before_sha": "ED7B0204AECE40A7CA94FB930AF69E159125EA39D2EE668278740FB1484C475C",
+  "fixture_after_sha": "66C8511D6D0A6D0C34B8AECB777D32ECD40189FA736A3496C8F5B0D7098ED3CD",
+  "fixture_inverse_exact": true,
+  "scope": "Only calibration validity/spacing/visibility span; public signature/default zoom/Overlay/projection order/modulo/strokes/colors/major pattern/loops/source ownership unchanged. No helper or new schema/API.",
+  "cost": "Constant calibration setup and inherited O(width/spacing+height/spacing) draw work; max400pxzoom5 permits804 calls. No runtime allocation or timing measurement.",
+  "eof": "Only owned final LF restored before execution if needed"
+}

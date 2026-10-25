@@ -1,0 +1,6 @@
+{
+  "status": "First integration all named semantic/pixel tests PASS; additional desktop note-capture observation before final freeze",
+  "observation": "Unchanged Pareto cumulative dots at the baseline are drawn with radius2.5dp beyond Canvas bottom. New immediately-adjacent note capture includes those red marks at its top edge. This is a presentation spacing issue, not covariance/variance math or a failed semantic assertion.",
+  "proposed": "6dp Spacer before each new note only; Canvas geometry/function/viewport and old fixtures unchanged. Parent decision pending.",
+  "scope": "Desktop German/Hebrew/Arabic/Persian actual note captures, not hardware/all-language quality certification."
+}

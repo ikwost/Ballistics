@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.sniper.SniperMillingDisplayTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-11T17:05:48.487Z" hostname="ELIYAHUOST" time="11.259">
+  <properties/>
+  <testcase name="hudExistingPresetPublishesFiveHundredEightMetersAndDismisses" classname="com.eli.ballisticspec.ui.sniper.SniperMillingDisplayTest" time="10.695"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

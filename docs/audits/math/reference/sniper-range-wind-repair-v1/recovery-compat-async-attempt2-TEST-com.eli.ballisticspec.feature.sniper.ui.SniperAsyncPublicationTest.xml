@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-10-13T22:56:24.702Z" hostname="ELIYAHUOST" time="2.771">
+  <properties/>
+  <testcase name="old noncooperative solver failure cannot clear newer success" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="2.241"/>
+  <testcase name="WEZ cancellation cannot publish a result and later request recovers" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.141"/>
+  <testcase name="range card solve uses its stored azimuth and wind" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.024"/>
+  <testcase name="loading and switching cards retains global wind for a card without override" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.018"/>
+  <testcase name="invalid actual WEZ request retains trajectory and valid request recovers" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.068"/>
+  <testcase name="BLE auto advance applies next card wind override" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.02"/>
+  <testcase name="selected card gust and its row use one global gust policy" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.021"/>
+  <testcase name="clearing stage cards restores global wind at the retained heading" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.016"/>
+  <testcase name="older noncooperative WEZ completion cannot replace a newer result" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.021"/>
+  <testcase name="compass wind direction is relative to each range card heading" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.021"/>
+  <testcase name="old noncooperative WEZ failure cannot clear newer success" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.023"/>
+  <testcase name="unsupported range card retains valid primary solution" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.015"/>
+  <testcase name="WEZ launch keeps solution and range from one state snapshot" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.015"/>
+  <testcase name="stored north azimuth zero is not inherited from an earlier heading" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.014"/>
+  <testcase name="deleting a card during its solve cannot resurrect it" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.016"/>
+  <testcase name="deleting an inactive card during its actual row solve cannot republish it" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.017"/>
+  <testcase name="ordinary WEZ rejection remains unavailable and later request recovers" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.016"/>
+  <testcase name="editing a card with the same id rejects its older noncooperative answer" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.015"/>
+  <testcase name="new WEZ request clears the previous result while it is pending" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.029"/>
+  <testcase name="deselecting card preserves global direct clock direction" classname="com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (C:\Users\ikwos\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.18.2\62f38a6faf7f069d661b79a07d566f504b0b20c4\byte-buddy-agent-1.18.2.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

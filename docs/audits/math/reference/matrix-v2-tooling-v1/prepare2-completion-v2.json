@@ -1,0 +1,34 @@
+{
+    "fixes":  [
+                  "Renderer prints actual validated performance.status for current_status NOT_RUN; no invented HISTORICAL status",
+                  "Positive integration regression validates exact real historical W20/native XML/exit/tested source/frozen test and literal performance authority with all twelve actual source files through full validate"
+              ],
+    "schema_version":  1,
+    "contract":  "Original contract.json and reviewed-performance-table.json unchanged",
+    "verification":  {
+                         "stderr":  "prepare2-focused-tests-attempt2.stderr.snapshot",
+                         "prepare1_artifact_pin_check":  "PASS: every prepare1 artifact and two tool snapshots byte-exact; original historical manifests remain historical and live-tool references resolve via prepare1-preservation aliases",
+                         "prepare2_new_tests":  2,
+                         "devices":  "NOT_RUN",
+                         "original_15_tests_exact_text":  "PASS",
+                         "test_agent_tools":  "NOT_RUN: focused-only tooling assignment",
+                         "original_v1_tests":  15,
+                         "verify_okf":  "NOT_RUN: separate parent integration",
+                         "canonical_publication":  "NOT_RUN: separate parent integration",
+                         "native_application_Gradle":  "NOT_RUN",
+                         "prepare1_v2_tests":  12,
+                         "verify_docs":  "NOT_RUN: focused-only tooling assignment",
+                         "stdout":  "prepare2-focused-tests-attempt2.stdout.snapshot",
+                         "exit":  "prepare2-focused-tests-attempt2-exit.json",
+                         "native_exit_code":  0,
+                         "test_count":  29,
+                         "focused_tests":  "PASS",
+                         "first_prepare2_attempt":  "FAIL exit1: temporary route.reason differed from its temporary review proof; corrected only harness join. First-run logs/exit retained unchanged."
+                     },
+    "writer_status":  "STOPPED for HIGH re-review",
+    "scope":  "Only two authorized tooling files and new evidence in this leaf",
+    "limitations":  "Real receipt validation is documentation tooling verification; it reruns no historical native test and establishes no numerical/scientific/field/performance accuracy.",
+    "real_integration":  "prepare2-real-integration-inputs-v2.json",
+    "preservation":  "prepare1-preservation.json binds all prior artifacts and exact old-tool snapshots; old prepare1 receipt hashes are historical, not current live claims",
+    "collection_correction":  "Original prepare2 evidence collector reported a missing table-path diagnostic due to PowerShell array concatenation. Its22-record manifest and completion/review manifest remain unchanged historical artifacts. Corrected v2 collection pins all23 actual integration inputs. This is metadata collection only; no test rerun or changed PASS claim."
+}

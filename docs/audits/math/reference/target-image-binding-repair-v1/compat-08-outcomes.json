@@ -1,0 +1,83 @@
+{
+  "suite": {
+    "name": "com.eli.ballisticspec.ui.target.TargetImageRegistrationRestorationTest",
+    "tests": "16",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-10-14T14:30:54.064Z",
+    "hostname": "ELIYAHUOST",
+    "time": "15.423"
+  },
+  "expectedCases": 16,
+  "suiteTimestampStrictlyAfterStart": true,
+  "xmlPath": "app/build/test-results/testDebugUnitTest/TEST-com.eli.ballisticspec.ui.target.TargetImageRegistrationRestorationTest.xml",
+  "xmlSha256": "AD107DE8CC2FC0D980C7AACFDCA136243F4D0139EB41329A52BBB9F0168DEA18",
+  "exit": 0,
+  "cases": [
+    {
+      "name": "galleryClearBeforeConfigurationPreservesFullState",
+      "outcome": "PASS"
+    },
+    {
+      "name": "ordinaryScreenExitCancelsActualCopyAndPreservesNewSelection",
+      "outcome": "PASS"
+    },
+    {
+      "name": "ordinaryScreenExitInvalidatesOldScannerTaskWithRetainedVm",
+      "outcome": "PASS"
+    },
+    {
+      "name": "scannerClearBeforeConfigurationPreservesFullState",
+      "outcome": "PASS"
+    },
+    {
+      "name": "galleryRestoredRegistrationControl",
+      "outcome": "PASS"
+    },
+    {
+      "name": "permissionGrantedAcrossConfigurationCreatesAndLaunchesOneCamera",
+      "outcome": "PASS"
+    },
+    {
+      "name": "scannerDataPendingAcrossConfigurationSelectsResetsNotifiesAndCachesOnce",
+      "outcome": "PASS"
+    },
+    {
+      "name": "permissionClearBeforeConfigurationCannotCreateNotifyOrMutate",
+      "outcome": "PASS"
+    },
+    {
+      "name": "cameraRestoredRegistrationRawDeliveryControlRecoveryPolicyOpen",
+      "outcome": "PASS"
+    },
+    {
+      "name": "permissionDeniedAcrossConfigurationNotifiesOnceWithoutFile",
+      "outcome": "PASS"
+    },
+    {
+      "name": "scannerReplacementAfterConfigurationPreservesFullState",
+      "outcome": "PASS"
+    },
+    {
+      "name": "scannerClipPendingAcrossConfigurationSelectsResetsNotifiesAndCachesOnce",
+      "outcome": "PASS"
+    },
+    {
+      "name": "fallbackPendingAcrossConfigurationSelectsAndCachesOnce",
+      "outcome": "PASS"
+    },
+    {
+      "name": "permissionReplacementAfterConfigurationCannotCreateNotifyOrMutate",
+      "outcome": "PASS"
+    },
+    {
+      "name": "galleryReplacementAfterConfigurationPreservesFullState",
+      "outcome": "PASS"
+    },
+    {
+      "name": "galleryPendingAcrossConfigurationSelectsAndCachesOnce",
+      "outcome": "PASS"
+    }
+  ]
+}

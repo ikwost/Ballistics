@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-10-18T19:28:16.094Z" hostname="ELIYAHUOST" time="1.639">
+  <properties/>
+  <testcase name="ninetyDistinctOneSecondTicksCompleteAtZeroAndStayThere" classname="com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest" time="1.502"/>
+  <testcase name="toggleAtCompletedZeroDoesNotReloadOrGoNegative" classname="com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest" time="0.024"/>
+  <testcase name="clearingViewModelStoreCancelsPendingCountdownWrites" classname="com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest" time="0.031"/>
+  <testcase name="fractionalPausePreserves750MillisAndResumeUsesRemaining250Millis" classname="com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest" time="0.012"/>
+  <testcase name="pauseBeforeLaunchDispatchPreventsAnyLateTick" classname="com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest" time="0.009"/>
+  <testcase name="repeatedQuarterSecondRunsPreserveFractionsAcrossLongPauses" classname="com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest" time="0.01"/>
+  <testcase name="resetCancelsOldTickAndRestartHasOnlyOneNewCadence" classname="com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest" time="0.006"/>
+  <testcase name="resetAndRestartWhileOldWakeHeldCannotPublishStaleRemaining" classname="com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest" time="0.007"/>
+  <testcase name="delayedInitialLaunchCountsFromSynchronousActionTime" classname="com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest" time="0.005"/>
+  <testcase name="clearingOwnerWhileWakeHeldPreventsLatePublication" classname="com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest" time="0.004"/>
+  <testcase name="twoHalfSecondsAcrossPauseConsumeOneSecond" classname="com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest" time="0.006"/>
+  <testcase name="singleDelayedWakeAt5100MillisPublishes85AndAlignsNextBoundary" classname="com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest" time="0.006"/>
+  <testcase name="resetBeforeLaunchDispatchPreventsAnyLateTick" classname="com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest" time="0.005"/>
+  <testcase name="pauseAfterDeadlineStopsAtZeroWithoutWaitingForHeldWake" classname="com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (C:\Users\ikwos\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.18.2\62f38a6faf7f069d661b79a07d566f504b0b20c4\byte-buddy-agent-1.18.2.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

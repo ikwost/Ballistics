@@ -1,0 +1,9 @@
+{
+  "original_audit_start_path": "docs/audits/math/source-scan-current.manifest.json",
+  "retained_raw_source": "docs/audits/math/reference/sniper-source-record-v1/before-07-source-scan-current.manifest.json.snapshot",
+  "sha256": "3ee1a027a888938f1960373393ca18cd7da31f316d6ff5ac922a3482e168ebd9",
+  "cohort_sha256": "509101ae065a95f1dc0df9438002bda2f80a743026b2d050994ab8b85aa9dbe8",
+  "cohort_count": 98,
+  "status": "EXACT_RAW_BYTES_RECOVERED_FROM_IMMUTABLE_HISTORICAL_PACKET",
+  "qualification": "Historical filename is a retained raw byte location, not a claim that the resource reviewer used this later packet."
+}

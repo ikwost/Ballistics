@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.target.TargetUnitFailurePolicyTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-18T20:21:25.970Z" hostname="ELIYAHUOST" time="4.731">
+  <properties/>
+  <testcase name="initialSelectionFailure_reportsExistingLocalizedFailure" classname="com.eli.ballisticspec.ui.target.TargetUnitFailurePolicyTest" time="3.872"/>
+  <testcase name="distanceFailure_preservesLocalCalibration" classname="com.eli.ballisticspec.ui.target.TargetUnitFailurePolicyTest" time="0.135"/>
+  <testcase name="turretFailure_preservesLocalCalibration" classname="com.eli.ballisticspec.ui.target.TargetUnitFailurePolicyTest" time="0.065"/>
+  <testcase name="scaleFailure_preservesLocalCalibration" classname="com.eli.ballisticspec.ui.target.TargetUnitFailurePolicyTest" time="0.056"/>
+  <testcase name="cancelledUnitAction_doesNotPublishFailureOrSuccess" classname="com.eli.ballisticspec.ui.target.TargetUnitFailurePolicyTest" time="0.035"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (C:\Users\ikwos\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.18.2\62f38a6faf7f069d661b79a07d566f504b0b20c4\byte-buddy-agent-1.18.2.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

@@ -1,0 +1,180 @@
+{
+  "status": "High-approved supplemental W07 reference/UI policy frozen before regression observations; no numeric repair yet",
+  "covariance_policy": "First stored finite Float pair as origin; Double centered deviations and Welford mean/M2/cross recurrence; restore origin means, population M2/count. No per-sample allocation. Empty rejects/singleton zero/nonfinite rejects. Existing sumAbs/spread averages remain unchanged.",
+  "fixed_fixtures": [
+    {
+      "points": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -2,
+          -1
+        ]
+      ],
+      "mean": [
+        0,
+        0
+      ],
+      "covariance": [
+        4,
+        1,
+        0
+      ],
+      "eigen": [
+        4,
+        1
+      ],
+      "tilt_deg": 0
+    },
+    {
+      "points": [
+        [
+          3,
+          3
+        ],
+        [
+          -3,
+          -3
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "mean": [
+        0,
+        0
+      ],
+      "covariance": [
+        5,
+        5,
+        4
+      ],
+      "eigen": [
+        9,
+        1
+      ],
+      "tilt_deg": 45,
+      "translated_copy": [
+        10,
+        -20
+      ]
+    },
+    {
+      "points": [
+        [
+          -2,
+          -4
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "mean": [
+        0,
+        0
+      ],
+      "covariance": [
+        2.5,
+        10,
+        5
+      ],
+      "eigen": [
+        12.5,
+        0
+      ],
+      "tilt_deg": 63.4349488,
+      "minor_axis_exact_zero": true
+    },
+    {
+      "repeated": [
+        7,
+        -3
+      ],
+      "count": 4,
+      "axes_exact_zero": true
+    },
+    {
+      "repeated_actual_Float": 1e+20,
+      "count": 4,
+      "axes_exact_zero": true
+    },
+    {
+      "Float_base": 100000000.0,
+      "corners_X_offsets": [
+        -16,
+        16
+      ],
+      "corners_Y_offsets": [
+        -8,
+        8
+      ],
+      "covariance": [
+        256,
+        64,
+        0
+      ]
+    }
+  ],
+  "frozen_tolerances": {
+    "ordinary_mean_cov_abs": 1e-08,
+    "large_translation_mean_cov_abs": 0.0001,
+    "axes_cm_abs": 0.002,
+    "nondegenerate_tilt_mod180_deg_abs": 0.001,
+    "rank0_axes": "exact zero",
+    "rank1_minor": "exact zero"
+  },
+  "eigen_policy": "Finite nonnegative Double variances and finite covariance. major=(trace+hypot(vx-vy,2cov))/2; minor=det/major. productScale=max(abs(vx*vy),cov^2); only negative determinant magnitude<=64*Math.ulp(productScale) clamps0; larger negative rejects. Positive tiny minor retained. major0 only for allzero covariance. Validate intermediates and final Float axes/tilt; engineering roundoff allowance not universal proof.",
+  "multipliers": {
+    "50": 1.1774,
+    "90": 2.146,
+    "qualification": "Compatibility drawing factors retained for rank1; rank-specific/nonGaussian clutter coverage unverified"
+  },
+  "Canvas_policy": "Double centroid once per packed-array identity via remember; in-place mutation unsupported. Empty/odd/nonfinite packed suppress both ellipses only. Independent ellipse validity/ownnegativephysicaltilt; finite nonnegative orderedaxes, rank1diameterline/rank0omit, no.1cmhide. Validate positivefiniteviewportscale, representable center/fullsize/endpoints. Existing target/crosshair/impact order and presets/artistic viewport/private invalidtarget policy retained.",
+  "geometry_literal": {
+    "mean_cm": [
+      10,
+      -20
+    ],
+    "canvas_center_px": [
+      100,
+      100
+    ],
+    "scale_px_cm": 2,
+    "ellipse_center_px": [
+      120,
+      140
+    ],
+    "ninety_major_endpoint_px": [
+      126.0698046,
+      133.9301954
+    ],
+    "endpoint_tolerance_px": 0.01
+  },
+  "native_policy": "ActualRun supplied literal packed and independentlargeraxes; controlled colors; measured density2/min440 and100cm target/view220 ->2px/cm precondition. All probes fixed before productionrepair >=3pxfromunrelatedstrokes/dots/borders; tiny subpixel onlyactivegeometry coverage, not pixelclaim. Concrete native coordinates pending finalfixture freeze.",
+  "public_controls": "Existing allSD0 centerhold and .04MIL/.1MIL -4cm turret endpoint samples/hits unchanged; resultingaxeszero",
+  "cost_protocol": "Two existing probes unchanged; actual before captured with approvednonincremental mode; after identicalsame mode/20warm21/rawenv/threadallocation, no thresholds or causalclaim."
+}

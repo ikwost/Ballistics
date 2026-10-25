@@ -1,0 +1,28 @@
+{
+  "oracle": "Independent STRICT output, frozen before app behavioral tests",
+  "cases": [
+    {
+      "far_zero_m": 100.0,
+      "angle_rad": 0.0011876185525524293,
+      "near_t_s": 0.05870183689368959,
+      "near_x_m": 46.14285850860951,
+      "near_vy_m_s": 0.35157473653864657,
+      "apex_t_s": 0.09417828933445624,
+      "apex_x_m": 73.25863457494908,
+      "apex_y_m": 0.006214452964708696,
+      "zero_residual_m": -6.774870378242759e-14
+    },
+    {
+      "far_zero_m": 200.0,
+      "angle_rad": 0.0018928083243800217,
+      "near_t_s": 0.027901203112860446,
+      "near_x_m": 22.134197351498173,
+      "near_vy_m_s": 1.2176867390352635,
+      "apex_t_s": 0.1477257103783787,
+      "apex_x_m": 113.13592705890942,
+      "apex_y_m": 0.07208196919615474,
+      "zero_residual_m": 1.9258813294120714e-13
+    }
+  ],
+  "bounds": "b10-nearzero-protocol-v1.json"
+}

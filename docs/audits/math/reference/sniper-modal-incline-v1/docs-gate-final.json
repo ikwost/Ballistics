@@ -1,0 +1,27 @@
+{
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\scripts\\agent\\verify_docs.ps1"
+  ],
+  "started_utc": "2026-10-18T06:27:37.099102+00:00",
+  "finished_utc": "2026-10-18T06:28:24.972389+00:00",
+  "native_exit": 0,
+  "outcome": "PASS",
+  "stdout": {
+    "path": "docs/audits/math/reference/sniper-modal-incline-v1/docs-gate-final.stdout.txt",
+    "bytes": 269,
+    "sha256": "016CE3CB876104FA16A38EF1857B006016B1C2B2FF92C1E35B0A1528FE330B7C"
+  },
+  "stderr": {
+    "path": "docs/audits/math/reference/sniper-modal-incline-v1/docs-gate-final.stderr.txt",
+    "bytes": 0,
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  "helper_regression": "NOT_RUN; scripts/agent unchanged since prior 577 PASS",
+  "strings": "NOT_RUN; resources unchanged",
+  "device": "NOT_RUN; deferred"
+}

@@ -1,0 +1,1013 @@
+{
+  "schema": "ballisticspec.s1.precision-comparison.v2",
+  "protocol_sha256": "F49F4EFF8D1DB1CD1E9A674CC98F61BC858C07B032F363A246039168C9940DAB",
+  "reference_convergence": "PASS",
+  "normal_cases": 21,
+  "strict_cases": 21,
+  "zero_residual_m": {
+    "normal": -1.0221508426992709e-13,
+    "strict": 1.3812965646910506e-14
+  },
+  "maximum_absolute_channel_differences": {
+    "drop_m": 6.021778631293273e-10,
+    "lateral_m": 1.4503811485155893e-09,
+    "speed_mps": 2.858729430954554e-08,
+    "air_relative_speed_mps": 2.858729430954554e-08,
+    "time_s": 6.583089628975358e-11,
+    "mach": 8.389422490040488e-11,
+    "energy_j": 1.2618534128705505e-07
+  },
+  "per_case_channel_residuals": [
+    {
+      "name": "r100_calm_control",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": 1.8307503137169473e-13,
+          "absolute_difference": 1.8307503137169473e-13,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": -1.87437803315536e-18,
+          "absolute_difference": 1.87437803315536e-18,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -7.673861546209082e-11,
+          "absolute_difference": 7.673861546209082e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -7.673861546209082e-11,
+          "absolute_difference": 7.673861546209082e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 2.6117996654306808e-14,
+          "absolute_difference": 2.6117996654306808e-14,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -2.2515322939398175e-13,
+          "absolute_difference": 2.2515322939398175e-13,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -6.189111445564777e-10,
+          "absolute_difference": 6.189111445564777e-10,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r100_u4.47_clock0",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": 2.727853343599887e-13,
+          "absolute_difference": 2.727853343599887e-13,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": -2.107100335413479e-18,
+          "absolute_difference": 2.107100335413479e-18,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": 2.870592652470805e-10,
+          "absolute_difference": 2.870592652470805e-10,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": 2.870592652470805e-10,
+          "absolute_difference": 2.870592652470805e-10,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": -6.247780071078068e-14,
+          "absolute_difference": 6.247780071078068e-14,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": 8.424372310855688e-13,
+          "absolute_difference": 8.424372310855688e-13,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": 2.314209268661216e-09,
+          "absolute_difference": 2.314209268661216e-09,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r100_u4.47_clock3",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": 2.0734144110835795e-13,
+          "absolute_difference": 2.0734144110835795e-13,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": -1.8041124150158794e-16,
+          "absolute_difference": 1.8041124150158794e-16,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -4.376943252282217e-11,
+          "absolute_difference": 4.376943252282217e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -4.388311936054379e-11,
+          "absolute_difference": 4.388311936054379e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 2.7755575615628914e-17,
+          "absolute_difference": 2.7755575615628914e-17,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -1.2878587085651816e-13,
+          "absolute_difference": 1.2878587085651816e-13,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -3.5288394428789616e-10,
+          "absolute_difference": 3.5288394428789616e-10,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r100_u4.47_clock9",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": 2.1424002979650303e-13,
+          "absolute_difference": 2.1424002979650303e-13,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": -3.35530214723434e-14,
+          "absolute_difference": 3.35530214723434e-14,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": 1.659827830735594e-11,
+          "absolute_difference": 1.659827830735594e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": 1.659827830735594e-11,
+          "absolute_difference": 1.659827830735594e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": -7.605027718682322e-15,
+          "absolute_difference": 7.605027718682322e-15,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": 4.8405723873656825e-14,
+          "absolute_difference": 4.8405723873656825e-14,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": 1.3415046851150692e-10,
+          "absolute_difference": 1.3415046851150692e-10,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r100_u30_clock0",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": 2.7488002650975785e-13,
+          "absolute_difference": 2.7488002650975785e-13,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": -2.097994731230495e-18,
+          "absolute_difference": 2.097994731230495e-18,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": 1.5338628145400435e-09,
+          "absolute_difference": 1.5338628145400435e-09,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": 1.5338628145400435e-09,
+          "absolute_difference": 1.5338628145400435e-09,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": -1.1696199564426024e-13,
+          "absolute_difference": 1.1696199564426024e-13,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": 4.501288231040235e-12,
+          "absolute_difference": 4.501288231040235e-12,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": 1.2312284525251016e-08,
+          "absolute_difference": 1.2312284525251016e-08,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r100_u30_clock3",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": 2.0533546380135242e-13,
+          "absolute_difference": 2.0533546380135242e-13,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": -7.333023077649159e-14,
+          "absolute_difference": 7.333023077649159e-14,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -2.9899638320785016e-11,
+          "absolute_difference": 2.9899638320785016e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -3.001332515850663e-11,
+          "absolute_difference": 3.001332515850663e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 2.4147350785597155e-15,
+          "absolute_difference": 2.4147350785597155e-15,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -8.79296635503124e-14,
+          "absolute_difference": 8.79296635503124e-14,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -2.41016095969826e-10,
+          "absolute_difference": 2.41016095969826e-10,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r100_u30_clock9",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": 2.0616292689939336e-13,
+          "absolute_difference": 2.0616292689939336e-13,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": 3.907985046680551e-14,
+          "absolute_difference": 3.907985046680551e-14,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -1.9895196601282805e-11,
+          "absolute_difference": 1.9895196601282805e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -1.9895196601282805e-11,
+          "absolute_difference": 1.9895196601282805e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 1.1657341758564144e-15,
+          "absolute_difference": 1.1657341758564144e-15,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -5.81756864903582e-14,
+          "absolute_difference": 5.81756864903582e-14,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -1.6052581486292183e-10,
+          "absolute_difference": 1.6052581486292183e-10,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r800_calm_control",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": -1.5651302476271667e-10,
+          "absolute_difference": 1.5651302476271667e-10,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": 1.304322318554374e-14,
+          "absolute_difference": 1.304322318554374e-14,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -2.858729430954554e-08,
+          "absolute_difference": 2.858729430954554e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -2.858729430954554e-08,
+          "absolute_difference": 2.858729430954554e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 3.08699732443074e-11,
+          "absolute_difference": 3.08699732443074e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -8.389422490040488e-11,
+          "absolute_difference": 8.389422490040488e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -1.2618534128705505e-07,
+          "absolute_difference": 1.2618534128705505e-07,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r800_u4.47_clock0",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": -1.5307222156479838e-10,
+          "absolute_difference": 1.5307222156479838e-10,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": 1.2811474971174963e-14,
+          "absolute_difference": 1.2811474971174963e-14,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -2.8210536129336106e-08,
+          "absolute_difference": 2.8210536129336106e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -2.8210649816173827e-08,
+          "absolute_difference": 2.8210649816173827e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 3.027356143547877e-11,
+          "absolute_difference": 3.027356143547877e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -8.278888685708807e-11,
+          "absolute_difference": 8.278888685708807e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -1.2326097476034192e-07,
+          "absolute_difference": 1.2326097476034192e-07,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r800_u4.47_clock3",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": -6.475087133139823e-11,
+          "absolute_difference": 6.475087133139823e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": -9.34134991581459e-11,
+          "absolute_difference": 9.34134991581459e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -2.5059023300855188e-08,
+          "absolute_difference": 2.5059023300855188e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -2.506055807316443e-08,
+          "absolute_difference": 2.506055807316443e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 2.0898394126334097e-11,
+          "absolute_difference": 2.0898394126334097e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -7.354450382024424e-11,
+          "absolute_difference": 7.354450382024424e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -1.1061217719543492e-07,
+          "absolute_difference": 1.1061217719543492e-07,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r800_u4.47_clock9",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": -6.323563894738982e-11,
+          "absolute_difference": 6.323563894738982e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": 9.267542289137509e-11,
+          "absolute_difference": 9.267542289137509e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -2.4951702926045982e-08,
+          "absolute_difference": 2.4951702926045982e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -2.4953180854936363e-08,
+          "absolute_difference": 2.4953180854936363e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 2.0728752048171373e-11,
+          "absolute_difference": 2.0728752048171373e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -7.32292004812507e-11,
+          "absolute_difference": 7.32292004812507e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -1.1013844414264895e-07,
+          "absolute_difference": 1.1013844414264895e-07,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r800_u30_clock0",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": -8.552980546028266e-11,
+          "absolute_difference": 8.552980546028266e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": 7.146139149177833e-15,
+          "absolute_difference": 7.146139149177833e-15,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -2.5820497739914572e-08,
+          "absolute_difference": 2.5820497739914572e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -2.5821350391197484e-08,
+          "absolute_difference": 2.5821350391197484e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 2.2322810266928172e-11,
+          "absolute_difference": 2.2322810266928172e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -7.577716232276543e-11,
+          "absolute_difference": 7.577716232276543e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -1.0605936040519737e-07,
+          "absolute_difference": 1.0605936040519737e-07,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r800_u30_clock3",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": -5.5848659030743875e-11,
+          "absolute_difference": 5.5848659030743875e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": -6.056275481114426e-10,
+          "absolute_difference": 6.056275481114426e-10,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -2.509847263354459e-08,
+          "absolute_difference": 2.509847263354459e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -2.5167310013785027e-08,
+          "absolute_difference": 2.5167310013785027e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 2.018807343517892e-11,
+          "absolute_difference": 2.018807343517892e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -7.385758671318854e-11,
+          "absolute_difference": 7.385758671318854e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -1.10817154563847e-07,
+          "absolute_difference": 1.10817154563847e-07,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r800_u30_clock9",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": -5.432276850569906e-11,
+          "absolute_difference": 5.432276850569906e-11,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": 5.973053163188524e-10,
+          "absolute_difference": 5.973053163188524e-10,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -2.4809310161799658e-08,
+          "absolute_difference": 2.4809310161799658e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -2.4877408577594906e-08,
+          "absolute_difference": 2.4877408577594906e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 1.9909185411393082e-11,
+          "absolute_difference": 1.9909185411393082e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -7.300693383172074e-11,
+          "absolute_difference": 7.300693383172074e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -1.0954045137623325e-07,
+          "absolute_difference": 1.0954045137623325e-07,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r1000_calm_control",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": -6.021778631293273e-10,
+          "absolute_difference": 6.021778631293273e-10,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": 6.882233498373136e-14,
+          "absolute_difference": 6.882233498373136e-14,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -2.0085337837372208e-08,
+          "absolute_difference": 2.0085337837372208e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -2.0085337837372208e-08,
+          "absolute_difference": 2.0085337837372208e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 6.583089628975358e-11,
+          "absolute_difference": 6.583089628975358e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -5.894373877879389e-11,
+          "absolute_difference": 5.894373877879389e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -7.573737548227655e-08,
+          "absolute_difference": 7.573737548227655e-08,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r1000_u4.47_clock0",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": -5.755289578246447e-10,
+          "absolute_difference": 5.755289578246447e-10,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": 6.642646502297289e-14,
+          "absolute_difference": 6.642646502297289e-14,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -1.3250939900899539e-08,
+          "absolute_difference": 1.3250939900899539e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -1.3251451491669286e-08,
+          "absolute_difference": 1.3251451491669286e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 5.802469615900918e-11,
+          "absolute_difference": 5.802469615900918e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -3.8888448017360133e-11,
+          "absolute_difference": 3.8888448017360133e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -4.9274603952653706e-08,
+          "absolute_difference": 4.9274603952653706e-08,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r1000_u4.47_clock3",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": -4.0391689992702595e-10,
+          "absolute_difference": 4.0391689992702595e-10,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": -2.1762636137623304e-10,
+          "absolute_difference": 2.1762636137623304e-10,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -1.382784375891788e-08,
+          "absolute_difference": 1.382784375891788e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -1.3828980627295095e-08,
+          "absolute_difference": 1.3828980627295095e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 4.8694825949269216e-11,
+          "absolute_difference": 4.8694825949269216e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -4.05833144867529e-11,
+          "absolute_difference": 4.05833144867529e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -5.2142581807856914e-08,
+          "absolute_difference": 5.2142581807856914e-08,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r1000_u4.47_clock9",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": -4.0193626205109467e-10,
+          "absolute_difference": 4.0193626205109467e-10,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": 2.1833601593357344e-10,
+          "absolute_difference": 2.1833601593357344e-10,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -1.414582584402524e-08,
+          "absolute_difference": 1.414582584402524e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -1.4147076399240177e-08,
+          "absolute_difference": 1.4147076399240177e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 4.882916293524886e-11,
+          "absolute_difference": 4.882916293524886e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -4.1517012050462654e-11,
+          "absolute_difference": 4.1517012050462654e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -5.33416368853068e-08,
+          "absolute_difference": 5.33416368853068e-08,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r1000_u30_clock0",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": -5.313260942330089e-10,
+          "absolute_difference": 5.313260942330089e-10,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": 6.278744885124254e-14,
+          "absolute_difference": 6.278744885124254e-14,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -1.794330728444038e-08,
+          "absolute_difference": 1.794330728444038e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -1.7947229480341775e-08,
+          "absolute_difference": 1.7947229480341775e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 5.971756422695762e-11,
+          "absolute_difference": 5.971756422695762e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -5.266920233282235e-11,
+          "absolute_difference": 5.266920233282235e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -6.124548690422671e-08,
+          "absolute_difference": 6.124548690422671e-08,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r1000_u30_clock3",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": -3.914948365491e-10,
+          "absolute_difference": 3.914948365491e-10,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": -1.4503811485155893e-09,
+          "absolute_difference": 1.4503811485155893e-09,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -1.414520056641777e-08,
+          "absolute_difference": 1.414520056641777e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -1.4198519693309208e-08,
+          "absolute_difference": 1.4198519693309208e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 4.8344439562697517e-11,
+          "absolute_difference": 4.8344439562697517e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -4.1668002381811675e-11,
+          "absolute_difference": 4.1668002381811675e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -5.3373810260382015e-08,
+          "absolute_difference": 5.3373810260382015e-08,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "name": "r1000_u30_clock9",
+      "channels": {
+        "drop_m": {
+          "signed_normal_minus_strict": -3.8675018743106193e-10,
+          "absolute_difference": 3.8675018743106193e-10,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "lateral_m": {
+          "signed_normal_minus_strict": 1.4413110704936116e-09,
+          "absolute_difference": 1.4413110704936116e-09,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "speed_mps": {
+          "signed_normal_minus_strict": -1.429572193956119e-08,
+          "absolute_difference": 1.429572193956119e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "air_relative_speed_mps": {
+          "signed_normal_minus_strict": -1.4349609500641236e-08,
+          "absolute_difference": 1.4349609500641236e-08,
+          "absolute_limit": 1e-06,
+          "status": "PASS"
+        },
+        "time_s": {
+          "signed_normal_minus_strict": 4.804223685539455e-11,
+          "absolute_difference": 4.804223685539455e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "mach": {
+          "signed_normal_minus_strict": -4.211120341324204e-11,
+          "absolute_difference": 4.211120341324204e-11,
+          "absolute_limit": 1e-08,
+          "status": "PASS"
+        },
+        "energy_j": {
+          "signed_normal_minus_strict": -5.394190338847693e-08,
+          "absolute_difference": 5.394190338847693e-08,
+          "absolute_limit": 0.0001,
+          "status": "PASS"
+        }
+      }
+    }
+  ],
+  "application_comparison": "NOT_RUN",
+  "native_tests": "NOT_RUN",
+  "analytical_controls": "NOT_RERUN",
+  "limits": "Conditional numerical model conformance only; old S1 failure unchanged; no causal diagnosis, empirical or app correctness claim; HIGH readiness review pending."
+}

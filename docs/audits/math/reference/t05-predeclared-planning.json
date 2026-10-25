@@ -1,0 +1,105 @@
+{
+  "status": "T05 planning/pretest reference freeze; no new tests executed or production changed",
+  "cases": [
+    {
+      "name": "landscape",
+      "aspect": 2,
+      "p1": [
+        0.7,
+        0.5
+      ],
+      "p2": [
+        0.5,
+        0.8
+      ],
+      "tap": [
+        0.5,
+        0.5
+      ],
+      "expected": "P2",
+      "squared_distances_exact_stored_float": [
+        "11258997726249/70368744177664",
+        "25332749917225/281474976710656"
+      ]
+    },
+    {
+      "name": "portrait",
+      "aspect": 0.5,
+      "p1": [
+        0.8,
+        0.5
+      ],
+      "p2": [
+        0.5,
+        0.7
+      ],
+      "tap": [
+        0.5,
+        0.5
+      ],
+      "expected": "P1",
+      "squared_distances_exact_stored_float": [
+        "25332749917225/1125899906842624",
+        "11258997726249/281474976710656"
+      ]
+    },
+    {
+      "name": "binary_tie",
+      "aspect": 2,
+      "p1": [
+        0.75,
+        0.5
+      ],
+      "p2": [
+        0.5,
+        1
+      ],
+      "tap": [
+        0.5,
+        0.5
+      ],
+      "expected": "P1",
+      "squared_distances_exact_stored_float": [
+        "1/4",
+        "1/4"
+      ]
+    }
+  ],
+  "baseline": "Actual existing VM CALIBRATE_SCALE route uses old 2-argument use case. Add landscape/portrait assertions against actual action/state; intended baseline failures are nearest-pin identity, not nonexistent overload compilation.",
+  "compatibility": "Keep existing two-argument invoke body and ABI byte-exact; existing domain4 and VM21 methods preserved. Initial P1/P2 placement, square and exact binary tie controls. New 3-argument image-aware references are FIRST coverage after addition.",
+  "repair": "Explicit overload accepts positive finite aspect, including 0.005 (no 0.01 floor); convert coordinates to Double BEFORE subtraction, squared image metric (aspect*dx)^2+dy^2; <= ties select P1. Actual VM passes currentDomain.aspectRatio.",
+  "exclusions": [
+    "No new nonfinite-point policy",
+    "No 5px hit threshold",
+    "No rotation or reinitialization change",
+    "No resource/schema/API removal",
+    "No physical-device or accuracy certification"
+  ],
+  "reference": "Exact Fraction arithmetic over stored IEEE Float coordinates; literal expectations fixed before observations",
+  "sources": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/PlaceCalibrationPointUseCase.kt",
+      "sha256": "C454828B87D27FF2CF055FB6B36648DC8934258D288F49D6A5A6417F4D9FDBB3",
+      "snapshot": "t05-before-PlaceCalibrationPointUseCase.kt.snapshot",
+      "test_methods": null
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/PlaceCalibrationPointUseCaseTest.kt",
+      "sha256": "074FFA538F30E45E70262B747B236425879F216FD12DACD87DA42513C7AA5C19",
+      "snapshot": "t05-before-PlaceCalibrationPointUseCaseTest.kt.snapshot",
+      "test_methods": 4
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModel.kt",
+      "sha256": "FAB532C8035B7DB038131F0F273AD21F7AD3472EDD375AA7AA929A918D1F8FE1",
+      "snapshot": "t05-before-TargetAnalysisViewModel.kt.snapshot",
+      "test_methods": null
+    },
+    {
+      "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModelTest.kt",
+      "sha256": "7C4B9224938760662C5C7E67923F0D9485618098CA261239F7A23169A9EC898F",
+      "snapshot": "t05-before-TargetAnalysisViewModelTest.kt.snapshot",
+      "test_methods": 22
+    }
+  ]
+}

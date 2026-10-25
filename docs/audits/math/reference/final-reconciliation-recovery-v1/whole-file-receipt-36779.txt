@@ -1,0 +1,197 @@
+Message Type: FINAL_ANSWER
+Task name: /root
+Sender: /root/sniper_range_wind_final_review_sol61_v2
+Payload:
+APPROVE the bounded four-file repair and whole-file source-routing proofs below. No blocking source defect found within the approved design. This approval does not certify universal numerical, scientific, performance, hardware, or modal interaction correctness.
+
+Binding: `docs/audits/math/reference/sniper-range-wind-repair-v1/packet-manifest.json`, SHA256 `26906182C53CE8DABF11F146DAD53970D81B0CA7D350739F139CC976D1249A35`. Reviewed after root’s authoritative writer release. All 223 artifact byte lengths/hashes match. Entry and exit hashes of all four production files match the literal proof rows.
+
+The frozen RED manifest remains `DE5C4C57368AFD2F69AAA237AD184645A22D2ECE428E36FD10D1339A46DDB721`; all 68 artifacts match. The original ViewModel snapshot remains `15870EE6B9E31DEA73088CF18DA8C29205D2A0E019CB5ED128467AFFF3891A2D`.
+
+```json
+[
+  {
+    "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+    "source_sha256": "67BBB0708F05A368E615810FFE9BFF5CB5F1E964141BD08112607CE04D169601",
+    "ids": ["O02", "O03", "U01", "U06", "U19", "B02", "B13", "B15", "B16", "B18", "B19", "W01", "W04", "W05", "W10", "W11", "W12", "W13", "W14", "W15", "W16", "W17", "W18", "W20", "W23", "W24"],
+    "anchors": [
+      "fun wallTimeMillis(): Long",
+      "fun elapsedRealtimeMillis(): Long",
+      "private object AndroidMovingTargetClock : MovingTargetClock {",
+      "override fun wallTimeMillis() = System.currentTimeMillis()",
+      "override fun elapsedRealtimeMillis() = android.os.SystemClock.elapsedRealtime()",
+      "class SniperViewModel(",
+      "if (!newPitch.isFinite() || !newAzimuth.isFinite()) return@collect",
+      "if (!validRange(rangeMeters)) return@collect",
+      "if (!validTarget(nextTarget.distanceMeters, nextTarget.lookAngleDegrees, nextTarget.azimuthDegrees)) return@collect",
+      "private fun validRange(distanceMeters: Float): Boolean = distanceMeters.isFinite() && distanceMeters > 0f",
+      "private fun validTarget(distanceMeters: Float, incline: Float, azimuth: Float): Boolean =",
+      "private fun elapsedStopwatchMillis(now: Long): Long {",
+      "private fun representedStopwatchSeconds(elapsedMillis: Long): Float =",
+      "private fun movingTargetSpeed(state: SniperUiState, elapsedMillis: Long): Float {",
+      "private inline fun updateStopwatchInputs(transform: (SniperUiState) -> SniperUiState) {",
+      "fun onAction(action: SniperUiAction) {",
+      "is SniperUiAction.UpdateDistance -> {",
+      "is SniperUiAction.UpdateLookAngle -> {",
+      "is SniperUiAction.UpdateAzimuthHeading -> {",
+      "is SniperUiAction.AddRangeCardTarget -> {",
+      "is SniperUiAction.SelectRangeCardTarget -> {",
+      "is SniperUiAction.LoadMatchStageTargets -> {",
+      "is SniperUiAction.AdjustDistanceStep -> {",
+      "val newDist = (current + action.deltaMeters).coerceIn(10.0f, 3000.0f)",
+      "is SniperUiAction.SelectStageTarget -> {",
+      "is SniperUiAction.AddStageTarget -> {",
+      "is SniperUiAction.ApplyTruedVelocity -> {",
+      "is SniperUiAction.ApplyDensityAltitude -> {",
+      "is SniperUiAction.UpdateScopeMagnification -> {",
+      "is SniperUiAction.UpdateDialedTurret -> {",
+      "private fun updateRelativeWindAndAerodynamicJump() {",
+      "private fun windClockForHeading(state: SniperUiState, azimuthDegrees: Float): Float {",
+      "private fun windForCard(",
+      "private fun globalWindForHeading(state: SniperUiState) = globalWindBracket.copy(",
+      "private fun fetchOnlineWeather() {",
+      "private fun hasSameCalculationInputs(current: SniperUiState, requested: SniperUiState): Boolean {",
+      "private fun recalculateSolution() {",
+      "is SniperUiAction.ToggleStageTimer -> {",
+      "delay(1000)",
+      "remaining--",
+      "is SniperUiAction.ResetStageTimer -> {"
+    ],
+    "role": "implementation",
+    "reviewer_role": "implementation+integration",
+    "reason": "Whole-file review covers initialization/profile and unit-tagged zero transport, sensors and BLE, every action branch, stopwatch and stage countdown, guarded moist-model inversion, wind/card/shared-gust transport, truing Apply, solution/WEZ scheduling and generation-guarded publication. The repair rejects invalid ranges and consumed nonfinite incline/azimuth before identity, state, wind or recalculation effects; match preflight rejects any invalid entry atomically; finite step operands retain Float addition followed by the existing clamp, including overflow. W17 currently transports solution-derived aerodynamic jump rather than implementing the historical independent hardcoded preview. Existing solver, temperature, truing, countdown, magnification and turret responsibilities remain unchanged. Whole-file routing and bounded software repair approval only; broader physical support, scientific accuracy, shared-gust policy and runtime limits remain qualified.",
+    "decision": "APPROVE",
+    "whole_file_branches_reviewed": true
+  },
+  {
+    "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MultiTargetRangeCardView.kt",
+    "source_sha256": "C23E46A2C77E6C687D57605DD896D87202035DCD3C8AA11FF4BCDB4F3BD83B01",
+    "ids": ["W15", "U01", "U19", "B19", "W20"],
+    "anchors": [
+      "fun MultiTargetRangeCardView(",
+      "enabled = targets.size < 10,",
+      "val isActive = target.id == activeTargetId",
+      "val distLabel = rangeLabel(target.distanceMeters, isMetric)",
+      "val rawDist = distInput.toFloatOrNull() ?: 500f",
+      "val distMeters = if (isMetric) rawDist else UnitConverterUtil.convertYardsToMeters(rawDist)",
+      "val angle = angleInput.toFloatOrNull() ?: 0f",
+      "if (!rawDist.isFinite() || rawDist <= 0f || !distMeters.isFinite() || distMeters <= 0f || !angle.isFinite()) return@BallisticSpecDialog",
+      "onAddTarget(nameInput, distMeters, angle)",
+      "private fun rangeLabel(distanceMeters: Float, isMetric: Boolean): String {",
+      "if (!distanceMeters.isFinite() || distanceMeters <= 0f) return \"\\u2014$suffix\"",
+      "val converted = if (isMetric) distanceMeters else UnitConverterUtil.convertMetersToYards(distanceMeters)",
+      "if (converted.isFinite() && converted.toDouble() < Int.MAX_VALUE.toDouble()) {",
+      "return \"${converted.roundToInt()}$suffix\"",
+      "val wide = if (isMetric) distanceMeters.toDouble() else distanceMeters.toDouble() / 0.9144",
+      "return String.format(Locale.US, \"%.3e%s\", wide, suffix)"
+    ],
+    "role": "implementation",
+    "reviewer_role": "implementation+presentation+integration",
+    "reason": "Whole-file review covers empty/populated cards, stored-ID highlight, selection/delete callbacks, solution MIL/click presentation, incline presentation, ten-card UI cap and all Add-dialog confirm/dismiss paths. Invalid direct ranges now produce an unavailable label without rounding NaN; ordinary Float conversion/nearest rounding remains; huge finite ranges use finite Double scientific formatting with Locale.US. Confirm preserves malformed parsing fallbacks and raw name while guarding parsed and canonical range/incline before callback and dismissal. Native range presentation covers the nonmodal subset; twelve modal behaviors and direct nonfinite-incline presentation remain unexecuted. Existing literals, other formatting and physical solution correctness are not approved universally.",
+    "decision": "APPROVE",
+    "whole_file_branches_reviewed": true
+  },
+  {
+    "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperHudLayouts.kt",
+    "source_sha256": "FCEB66C522A92BB99DD6D9D4400A028288C77131B9E5F44A1BFA27CCF71B9713",
+    "ids": ["B19", "U19", "W13", "W14", "W15", "W20"],
+    "anchors": [
+      "fun SniperHudLandscapeLayout(",
+      "fun SniperHudPortraitLayout(",
+      "ReticleDisplayMode.RANGE_CARD_VIEW -> {",
+      "activeTargetId = uiState.activeTargetId,",
+      "onSelectTarget = { targetId: String -> onAction(SniperUiAction.SelectRangeCardTarget(targetId)) }",
+      "onDeleteTarget = { targetId: String -> onAction(SniperUiAction.DeleteRangeCardTarget(targetId)) }",
+      "WindRoseDial(",
+      "SniperInputDeck("
+    ],
+    "role": "caller",
+    "reviewer_role": "integration+presentation-caller",
+    "reason": "Whole-file review covers both orientations, every display-mode branch, solution/transonic/turret/reticle/card routing, range actions, wind callbacks and controller-deck composition. The sole change routes portrait range-card highlight through activeTargetId, matching SelectRangeCardTarget and the existing landscape caller. Independent activeStageTargetId/header behavior remains unchanged. Actual portrait and landscape HUD native fixtures verify selection, reselect, deletion and loaded-first paint. Caller routing approval does not certify downstream trajectory, optics, physical overlays, localization or runtime performance.",
+    "decision": "APPROVE",
+    "whole_file_branches_reviewed": true
+  },
+  {
+    "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WindRoseDial.kt",
+    "source_sha256": "271795CB8B111285FEA2961276FA27472485FC590A0DC91BDD25FDD220250963",
+    "ids": ["W13", "U05", "U16", "U19"],
+    "anchors": [
+      "fun WindRoseDial(",
+      "val currentClock = WindClockMath.normalizeClockHour(windBracket.directionClockHour)",
+      "val initialHour = WindClockMath.clockHourFromPoint(",
+      "if (currentAngleDeg != null) {",
+      "if (onWindSpeedChanged != null) {",
+      "String.format(Locale.US, \"%.1f m/s (Gust: %.1f)\", avgSpeedMps, windBracket.speedGustMps)",
+      "String.format(Locale.US, \"%.1f mph (Gust: %.1f)\", windBracket.speedAverageMph, windBracket.speedGustMph)",
+      "onWindSpeedChanged(it, it * 1.5f)",
+      "valueRange = 0f..20f,"
+    ],
+    "role": "implementation",
+    "reviewer_role": "implementation+presentation",
+    "reason": "Whole-file review covers clock normalization, direction labels, physical pointer and Canvas geometry, reference/lock callbacks, AJ visibility, top labels, nullable speed callback, metric/imperial footer and slider. The sole repair makes the metric footer display stored gust consistently with the top and imperial labels. Stored pairs including gust below average remain unchanged; null callback still hides the footer; slider1.5 and the external Mirage1.4 callback policies remain unchanged. Native nineteen-case presentation/callback evidence supports the bounded repair. Gust-policy science, empirical wind interpretation, arbitrary malformed speed props and runtime/device behavior remain unverified.",
+    "decision": "APPROVE",
+    "whole_file_branches_reviewed": true
+  }
+]
+```
+
+Every literal anchor above was checked against its pinned current source. IDs preserve all four existing route attachments; this is a fresh whole-file review, not an inferred approval from old mappings.
+
+Evidence qualification:
+
+- Eleven executed native0 runs contain **248 distinct selected cases**: regression157 + nonmodal range19 + wind19 + compatibility33 + async20. No failures/errors. Each XML hash matches its archive and its suite timestamp follows invocation start.
+- All source ZIP entries in those eleven runs match their pins; all four production sources match current exit bytes. Frozen final RED test sources remain unchanged: VM `9E8958517352359C3D05E837207921C2AFA83BF30BE9EC98D10BCC748F844D4B`, range `D8217705EB950D082B63EB01236E1973D1C8004A20FD2F6E0719BEF7A562F278`, wind `4D0ACD1E4D54FAC15A0BC832411E4A31DEC14E8A549AED1367C28B84B0931822`.
+- True portrait XML records root400×1400/density1 and selected blue37494 versus inactive0. Landscape records root1400×900/density1 and blue66094 versus0. These are actual HUD caller fixtures.
+- Native5 attempts with absent/stale XML contribute no executed coverage.
+- The original87 VM failures stopped at whole-state assertions. Zero-call/post-debounce assertions first executed after repair; they are not retrospective RED evidence.
+- Synthetic overflow/legacy-stage/current-input fixtures do not establish production ingress or hydration provenance. Tiny/huge accepted-range tests use a fake solver and do not establish physical solver support.
+- Twelve modal checks remain **UI_HARNESS_BLOCKED**, without a fresh rerun or callback/validation/cancel acceptance. Malformed legacy range-card selection, BLE next-card consumption and direct nonfinite-incline presentation remain source-only.
+- Writer’s final native documentation/OKF gates are0. Frozen preservation records original8649 with only four production paths plus permitted reference index changed; recovery8789 with only the index changed, no missing/unexpected files. Subsequent authorized Target work is outside this frozen checkpoint; no whole-worktree unchanged claim follows.
+
+Per-ID statuses below explicitly cover every attached ID. `G157`, `R19`, `W19`, `C33`, `A20` denote the five current evidence groups above. “Source PASS” means the represented branch/composition or approved policy, not scientific calibration. Every ID’s scientific/empirical accuracy remains **UNVERIFIED**.
+
+| ID | Correctness and current downstream evidence | Performance status and reason |
+|---|---|---|
+| O02 | Bounded source/compatibility PASS. Guards precede scheduling;30ms debounce, per-card solves and publication checks remain. G157/C33/A20 cover represented rejection and publication behavior. | SOURCE_ONLY: O(n) clearing/comparison/card solves, plus solver cost. Added preflight scans remain O(n); invalid requests avoid scheduling. Runtime/allocation NOT_RUN. |
+| O03 | Bounded source/compatibility PASS. WEZ snapshot/generation/cancellation paths preserved; C33/A20 cover recovery/stale publication. Full truing cancellation remains unexecuted here. | SOURCE_ONLY: inherited dispatcher/job control and simulation/inverse cost. Inner synchronous cancellation latency/runtime/allocation NOT_RUN. |
+| U01 | Source PASS for metres/yard boundaries and retained0.9144 conversion. R19 covers ordinary and huge labels; G157 canonical-state transport. Imperial Add modal conversion is UNEXECUTED. | SOURCE_ONLY: O(1) conversion per value, O(n) card rendering. Runtime/allocation NOT_RUN. |
+| U05 | Source/presentation PASS for unchanged wind getters and represented stored values; W19 exercises metric/imperial callouts. Arbitrary malformed model inputs remain unverified. | SOURCE_ONLY: O(1) getters/labels. Runtime/allocation NOT_RUN. |
+| U06 | Bounded unchanged integration PASS. Tagged profile zero/velocity handling retained; C33 includes metric zero and trued-velocity tags. Complete advanced-zero/node/persistence context remains open. | SOURCE_ONLY: retained observation/copy/recalculation; saves remain sequential. Runtime/allocation NOT_RUN. |
+| U16 | Bounded unchanged source/presentation PASS. m/s callbacks and mph display conversion retained; W19 exercises slider, Mirage and labels. | SOURCE_ONLY: O(1) conversion/callback; downstream card update/solve inherited. Runtime/allocation NOT_RUN. |
+| U19 | **Repaired-subset PASS; broader baseline OPEN.** R19/W19 verify Locale.US range/gust labels and current selection presentation. Existing literal localization, other formatters and incline truncation are unchanged. | SOURCE_ONLY: O(1) formatting per displayed value, O(n) cards; Double fallback does not change order. Runtime/allocation NOT_RUN. |
+| B02 | Bounded unchanged composition/compatibility PASS. Sensor/manual/weather atmosphere calls preserved; C33 includes moist-DA expectations. Hardware acquisition and broader model accuracy unverified. | SOURCE_ONLY: O(1) atmosphere calls; acquisition/network outside measurement. Runtime/allocation NOT_RUN. |
+| B13 | Unchanged profile/temperature solve transport source PASS; ordinary integration exercised by C33. Full live powder/nodes handoff and physical accuracy remain open. | SOURCE_ONLY: inherited interpolation/solver cost. Runtime/allocation NOT_RUN. |
+| B15 | Approved ingress policy PASS: finite positive range and finite consumed incline/azimuth; G157 tests represented actions/sensors/stages. Broader cant/angle extremes and physical support are not established. | SOURCE_ONLY: O(1) guards, O(n) active-card update; inherited solver work. Runtime/allocation NOT_RUN. |
+| B16 | Unchanged source/compatibility PASS for wind transport; C33/A20 exercise card/heading/shared-gust behavior, W19 stored display. Shared gust below an inactive card average remains POLICY_OPEN. | SOURCE_ONLY: O(1) wind composition, O(n) update and per-card solves. Runtime/allocation NOT_RUN. |
+| B18 | Unchanged correction/lead transport source PASS; ordinary moving/AJ behavior in C33. No fresh independent spin/AJ/Coriolis/lead calibration. | SOURCE_ONLY: delegated solver cost and O(1) transport. Runtime/allocation NOT_RUN. |
+| B19 | Unchanged solution/click display routing source PASS; C33 integration and R19 caller/presentation controls. No fresh independent terminal-state/turret numerical oracle. | SOURCE_ONLY: delegated solve and O(n) card presentation. Runtime/allocation NOT_RUN. |
+| W01 | Unchanged truing-use-case/Apply boundary source PASS; C33 covers represented velocity tags/nonfinite Apply. Full inverse-context/cancellation accuracy not rerun. | SOURCE_ONLY: retained inverse cost and sequential save/activation. Runtime/allocation NOT_RUN. |
+| W04 | Unchanged WEZ request/failure/publication source PASS; C33/A20 include represented simulation/recovery. Nominal wind/context and uncertainty-policy gaps remain open. | SOURCE_ONLY: simulation delegated; no new sampling loop. Runtime/allocation NOT_RUN. |
+| W05 | Unchanged simulation-result transport source PASS; C33/A20 demonstrate represented execution/publication, not probability calibration or universal sampling correctness. | SOURCE_ONLY: inherited fixed-sample simulation cost. Runtime/allocation NOT_RUN. |
+| W10 | Unchanged dialog-action/atmosphere integration source PASS; C33 supplies bounded model inversion compatibility. This repair does not execute DA dialog acceptance. | SOURCE_ONLY: O(1) model work per attempt, possible CAS retries in W16. Runtime/allocation NOT_RUN. |
+| W11 | Guarded downstream range-action composition PASS in G157; milling inverse/dialog unchanged. Existing W11 IME STOPPED3 remains; no fresh milling/IME claim. | SOURCE_ONLY: O(1) ingress checks then inherited refresh. Runtime/allocation NOT_RUN. |
+| W12 | Unchanged speed-estimation source/compatibility PASS; range changes still refresh represented stopwatch inputs; C33 tests ordinary estimator/lead behavior. Physical estimation accuracy unverified. | SOURCE_ONLY: O(1) estimator with50ms scheduled ticks. Runtime/allocation NOT_RUN. |
+| W13 | **Bounded repair PASS.** G157 guards consumed headings; W19 verifies stored metric gust, imperial/null controls and slider pairs; A20 verifies shared-wind transport. Arbitrary geographic/speed extremes and gust-policy science remain open. | SOURCE_ONLY: O(1) dial/trig/formatting, fixed12 ticks; O(n) card update inherited. Runtime/allocation NOT_RUN. |
+| W14 | Unchanged magnification/reticle routing source PASS; C33 ordinary SFP state control. This repair supplies no fresh optics/Canvas numerical benchmark. | SOURCE_ONLY: caller/state work O(1), downstream rendering inherited. Runtime/allocation NOT_RUN. |
+| W15 | **Bounded repair PASS with explicit gaps.** G157/R19 verify represented ingress, direct labels and actual portrait selection. Match invalid entries reject before mutation. Modal12 BLOCKED; malformed legacy selection/BLE-next source-only; chart cache OPEN; per-stage physical overlays remain unavailable. | SOURCE_ONLY: preflight/render/update O(n), solver refresh per card inherited. No new cap/cache loop. Chart heap growth and runtime/allocation NOT_RUN. |
+| W16 | Unchanged humidity-aware Double inverse/CAS source PASS; C33 tests bounded reference/endpoints/rejection. Historical duplicate lapse description is not current implementation. Forced contention/deeper acceptance remain unexecuted. | SOURCE_ONLY: O(1) inversion per attempt; retry count not bounded by this review. Runtime/allocation NOT_RUN. |
+| W17 | Current source composition PASS: clock update schedules solver; published AJ comes from solution. Historical independent hardcoded preview is absent. C33 verifies represented wind/AJ behavior; no fresh AJ science. | SOURCE_ONLY: O(1) state/clock work plus inherited refresh. Runtime/allocation NOT_RUN. |
+| W18 | Unchanged monotonic stopwatch source PASS with compatibility coverage in C33; separate from stage countdown. Drift/overflow/hardware clock accuracy not newly certified. | SOURCE_ONLY: O(1)50ms tick/estimation; generation/lock retained. Runtime/allocation NOT_RUN. |
+| W20 | Unchanged turret/state/display routing source PASS; C33 state compatibility, R19 solution-field presentation. Existing withdrawals remain; no new universal click-family/geometry claim. | SOURCE_ONLY: O(1) caller/state transport; delegated turret rendering. Runtime/allocation NOT_RUN. |
+| W23 | Bounded unchanged callback PASS: W19 executes all five actual Mirage-to-HUD averages and1.4 gusts within frozen one-ULP limits. Qualitative cue calibration remains UNVERIFIED. | SOURCE_ONLY: fixed five-card lookup/callback O(1); downstream O(n) update/solve inherited. Runtime/allocation NOT_RUN. |
+| W24 | Unchanged bounded countdown source PASS; C33 start/pause/reset compatibility. delay1000 then decrement preserves nominal semantics; elapsed-time accuracy UNVERIFIED and time-limit handoff unconnected. | SOURCE_ONLY: O(1) per nominal tick, bounded default/reset90 count. Real scheduling drift/runtime/allocation NOT_RUN. |
+
+No new public seam, solver formula, model/schema, resource, dependency edge or ViewModel responsibility was introduced. The private range predicates validate existing entry branches. Formula/unit/sign policies outside this repair, APP-11/16, W19/W20 withdrawals, unsupported stage Canvas, truing/temperature and device/scientific acceptance retain their prior boundaries.
+
+```text
+### [AGENT_HANDSHAKE_RESPONSE]
+Agent: ballistics-math-auditor + test-engineer, fresh READ-ONLY HIGH final review
+Status: COMPLETED
+Attempts: 0 execution attempts; source/artifact inspections only
+Files Touched: none
+Verification: own application tests/build/documentation/OKF gates -> NOT_RUN (read-only assignment)
+Verification: frozen writer application evidence -> PASS (eleven native0 runs;248 distinct selected cases)
+Verification: frozen writer verify_docs.ps1 / verify_okf.ps1 -> PASS (native0 each)
+Verification: frozen packet/raw sources/XML/RED/preservation reconciliation -> PASS
+Summary: APPROVE bounded four-file repair and exact whole-file routing rows. Twelve modal cases remain BLOCKED; named focused legacy/direct-incline gaps remain UNEXECUTED; every ID retains science UNVERIFIED and runtime/allocation NOT_RUN. Approval binds repair packet26906182C53CE8DABF11F146DAD53970D81B0CA7D350739F139CC976D1249A35 and the four literal source hashes, not subsequent Target work or universal audit closure.
+```

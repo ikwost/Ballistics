@@ -1,0 +1,8 @@
+gradlew.bat : Access is denied.
+At C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\scripts\agent\run_test.ps1:20 char:17
++         $output=& $launch.Executable @arguments 2>&1
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Access is denied.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+FAIL: com.eli.ballisticspec.ui.fields.BallisticSetupUnitBoundaryTest (unit)

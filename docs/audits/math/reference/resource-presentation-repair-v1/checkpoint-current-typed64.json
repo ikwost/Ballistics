@@ -1,0 +1,463 @@
+[
+  {
+    "key": "scale_inches_format",
+    "expected": "1,1\"",
+    "arguments": [
+      1.125
+    ]
+  },
+  {
+    "key": "inches_format",
+    "expected": "2,1 инча",
+    "arguments": [
+      2.125
+    ]
+  },
+  {
+    "key": "scale_cm_format",
+    "expected": "3,1 cm",
+    "arguments": [
+      3.125
+    ]
+  },
+  {
+    "key": "cm_format",
+    "expected": "4,1 cm",
+    "arguments": [
+      4.125
+    ]
+  },
+  {
+    "key": "format_inches_val",
+    "expected": "5,125 in",
+    "arguments": [
+      5.125
+    ]
+  },
+  {
+    "key": "format_cm_val",
+    "expected": "6,13 cm",
+    "arguments": [
+      6.125
+    ]
+  },
+  {
+    "key": "format_moa_val",
+    "expected": "7,13 MOA",
+    "arguments": [
+      7.125
+    ]
+  },
+  {
+    "key": "format_mil_val",
+    "expected": "8,13 MIL",
+    "arguments": [
+      8.125
+    ]
+  },
+  {
+    "key": "label_shots_count",
+    "expected": "Хици: 63",
+    "arguments": [
+      63
+    ]
+  },
+  {
+    "key": "ballistic_arc_factored_format",
+    "expected": "Балистички лук је урачунат: мета на 300 yd при упуцавању на 100 yd. Очекивани пад од 4.25 in је компензован.",
+    "arguments": [
+      "300 yd",
+      "100 yd",
+      "4.25 in"
+    ]
+  },
+  {
+    "key": "coach_vertical_stringing",
+    "expected": "Откривено је вертикално низање (висина 8.25 cm наспрам ширине 2.50 cm). Проверите варијацију брзине на устима цеви (ES/SD), ритам дисања или стабилност ослонца.",
+    "arguments": [
+      "8.25 cm",
+      "2.50 cm"
+    ]
+  },
+  {
+    "key": "coach_horizontal_stringing",
+    "expected": "Откривено је хоризонтално низање (ширина 9.75 cm наспрам висине 3.25 cm). Проверите ударе ветра, бочно повлачење/гурање окидача или нагиб пушке.",
+    "arguments": [
+      "9.75 cm",
+      "3.25 cm"
+    ]
+  },
+  {
+    "key": "offset_low",
+    "expected": "1.25 MOA НИСКО",
+    "arguments": [
+      "1.25 MOA"
+    ]
+  },
+  {
+    "key": "offset_high",
+    "expected": "2.75 MIL ВИСОКО",
+    "arguments": [
+      "2.75 MIL"
+    ]
+  },
+  {
+    "key": "offset_left",
+    "expected": "3.50 cm ЛЕВО",
+    "arguments": [
+      "3.50 cm"
+    ]
+  },
+  {
+    "key": "offset_right",
+    "expected": "4.25 in ДЕСНО",
+    "arguments": [
+      "4.25 in"
+    ]
+  },
+  {
+    "key": "label_group_name_format",
+    "expected": "Група Браво",
+    "arguments": [
+      "Браво"
+    ]
+  },
+  {
+    "key": "label_length_format",
+    "expected": "Дужина (in)",
+    "arguments": [
+      "in"
+    ]
+  },
+  {
+    "key": "calibrated_success_title",
+    "expected": "Размера је подешена: 5.50 cm",
+    "arguments": [
+      "5.50 cm"
+    ]
+  },
+  {
+    "key": "delete_profile_confirm_msg",
+    "expected": "Да ли сте сигурни да желите да избришете „Профил Браво“?",
+    "arguments": [
+      "Профил Браво"
+    ]
+  },
+  {
+    "key": "msg_profile_applied",
+    "expected": "Профил „Профил Чарли“ је примењен на сесију",
+    "arguments": [
+      "Профил Чарли"
+    ]
+  },
+  {
+    "key": "msg_profile_saved",
+    "expected": "Профил „Профил Делта“ је сачуван у фаворите",
+    "arguments": [
+      "Профил Делта"
+    ]
+  },
+  {
+    "key": "msg_err_document_scanner",
+    "expected": "Није могуће покренути скенер докумената: Camera unavailable",
+    "arguments": [
+      "Camera unavailable"
+    ]
+  },
+  {
+    "key": "zero_distance_format",
+    "expected": "Даљина упуцавања (yd)",
+    "arguments": [
+      "yd"
+    ]
+  },
+  {
+    "key": "distance_label_format",
+    "expected": "Даљина (m)",
+    "arguments": [
+      "m"
+    ]
+  },
+  {
+    "key": "col_scope_header_format",
+    "expected": "НИШАН [MIL]",
+    "arguments": [
+      "MIL"
+    ]
+  },
+  {
+    "key": "col_elevation_header_format",
+    "expected": "ПАД [cm]",
+    "arguments": [
+      "cm"
+    ]
+  },
+  {
+    "key": "col_speed_header_format",
+    "expected": "БРЗИНА (fps)",
+    "arguments": [
+      "fps"
+    ]
+  },
+  {
+    "key": "col_energy_header_format",
+    "expected": "ЕНЕРГИЈА (J)",
+    "arguments": [
+      "J"
+    ]
+  },
+  {
+    "key": "chart_subtitle_format",
+    "expected": "Уста цеви (0 yd) до 347 yd",
+    "arguments": [
+      "yd",
+      347,
+      "yd"
+    ]
+  },
+  {
+    "key": "custom_title_format",
+    "expected": "Прилагођено: 275 m",
+    "arguments": [
+      "275 m"
+    ]
+  },
+  {
+    "key": "info_title_format",
+    "expected": "Информације: MOA",
+    "arguments": [
+      "MOA"
+    ]
+  },
+  {
+    "key": "err_generic_prefix",
+    "expected": "Грешка: Invalid image",
+    "arguments": [
+      "Invalid image"
+    ]
+  },
+  {
+    "key": "top_bar_badge_main",
+    "expected": "Горња трака (#238)",
+    "arguments": [
+      238
+    ]
+  },
+  {
+    "key": "top_bar_badge_overflow",
+    "expected": "Преливни мени (#245)",
+    "arguments": [
+      245
+    ]
+  },
+  {
+    "key": "configure_count_format",
+    "expected": "Конфигуришите (252)",
+    "arguments": [
+      252
+    ]
+  },
+  {
+    "key": "label_influence_prefix",
+    "expected": "Утицај: MOA / MRAD",
+    "arguments": [
+      "MOA / MRAD"
+    ]
+  },
+  {
+    "key": "notes_counter_format",
+    "expected": "266/300",
+    "arguments": [
+      266
+    ]
+  },
+  {
+    "key": "shot_timer_rifle_prefix",
+    "expected": "Пушка: Пушка Ехо",
+    "arguments": [
+      "Пушка Ехо"
+    ]
+  },
+  {
+    "key": "shot_timer_tap_to_change_detail",
+    "expected": "Indoor • Додирните да бисте променили",
+    "arguments": [
+      "Indoor"
+    ]
+  },
+  {
+    "key": "shot_timer_delete_dialog_msg",
+    "expected": "Да ли сте сигурни да желите да избришете 'Вежба Фокстрот'? Ова радња се не може опозвати.",
+    "arguments": [
+      "Вежба Фокстрот"
+    ]
+  },
+  {
+    "key": "shot_timer_notes_label",
+    "expected": "Напомене: First shot from holster",
+    "arguments": [
+      "First shot from holster"
+    ]
+  },
+  {
+    "key": "shot_timer_tab_profiles",
+    "expected": "Профили (301)",
+    "arguments": [
+      301
+    ]
+  },
+  {
+    "key": "shot_timer_trigger_threshold",
+    "expected": "Праг окидања: 0,41",
+    "arguments": [
+      0.41
+    ]
+  },
+  {
+    "key": "shot_timer_live_rms",
+    "expected": "УЖИВО: 0,27",
+    "arguments": [
+      0.27
+    ]
+  },
+  {
+    "key": "shot_timer_default_caliber_format",
+    "expected": "Подразумевано: 9 mm",
+    "arguments": [
+      "9 mm"
+    ]
+  },
+  {
+    "key": "shot_timer_shot_num_format",
+    "expected": "Хитац #329",
+    "arguments": [
+      329
+    ]
+  },
+  {
+    "key": "shot_timer_hf_a_hits",
+    "expected": "A зона (5 поена)",
+    "arguments": [
+      5
+    ]
+  },
+  {
+    "key": "shot_timer_hf_c_hits",
+    "expected": "C зона (3 поена)",
+    "arguments": [
+      3
+    ]
+  },
+  {
+    "key": "shot_timer_hf_d_hits",
+    "expected": "D зона (1 поена)",
+    "arguments": [
+      1
+    ]
+  },
+  {
+    "key": "shot_timer_hf_points_summary",
+    "expected": "Поени: 7 / 20 (35,0%)",
+    "arguments": [
+      7,
+      20,
+      35.0
+    ]
+  },
+  {
+    "key": "shot_timer_hf_time_summary",
+    "expected": "Време: 52,13 s",
+    "arguments": [
+      52.125
+    ]
+  },
+  {
+    "key": "shot_timer_hf_accuracy_summary",
+    "expected": "Тачност: 53,1%",
+    "arguments": [
+      53.125
+    ]
+  },
+  {
+    "key": "shot_timer_hf_shots_accounted_format",
+    "expected": "Урачунато: 9 / 12 хитаца",
+    "arguments": [
+      9,
+      12
+    ]
+  },
+  {
+    "key": "shot_timer_hf_shots_uncounted",
+    "expected": "Урачунато: 7 / 10 (3 неурачунато)",
+    "arguments": [
+      7,
+      10,
+      3
+    ]
+  },
+  {
+    "key": "shot_timer_hf_shots_extra",
+    "expected": "Урачунато: 12 / 10 (+2 додатно)",
+    "arguments": [
+      12,
+      10,
+      2
+    ]
+  },
+  {
+    "key": "shot_timer_hf_shots_total_format",
+    "expected": "Укупно погодака: 15",
+    "arguments": [
+      15
+    ]
+  },
+  {
+    "key": "shot_timer_hf_reset_to_timer",
+    "expected": "Тајмер (58,13 s)",
+    "arguments": [
+      58.125
+    ]
+  },
+  {
+    "key": "shot_timer_hf_break_even_ca",
+    "expected": "Побољшање C→A: највише +59,13 s",
+    "arguments": [
+      59.125
+    ]
+  },
+  {
+    "key": "shot_timer_hf_break_even_miss",
+    "expected": "Надокнада промашаја: највише +60,13 s",
+    "arguments": [
+      60.125
+    ]
+  },
+  {
+    "key": "shot_timer_hf_inc_cd",
+    "expected": "Повећајте број: A",
+    "arguments": [
+      "A"
+    ]
+  },
+  {
+    "key": "shot_timer_hf_dec_cd",
+    "expected": "Смањите број: C",
+    "arguments": [
+      "C"
+    ]
+  },
+  {
+    "key": "shot_timer_hf_add_time_cd",
+    "expected": "Додајте 0.25 секунди времену стазе",
+    "arguments": [
+      "0.25"
+    ]
+  },
+  {
+    "key": "shot_timer_hf_sub_time_cd",
+    "expected": "Одузмите 0.50 секунди од времена стазе",
+    "arguments": [
+      "0.50"
+    ]
+  }
+]

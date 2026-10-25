@@ -1,0 +1,45 @@
+--- before-repair/BallisticWheelPicker.kt
++++ core\ui\src\main\java\com\eli\ballisticspec\core\ui\components\picker\BallisticWheelPicker.kt
+@@ -18,6 +18,7 @@
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
++import androidx.compose.runtime.rememberUpdatedState
+ import androidx.compose.runtime.setValue
+ import androidx.compose.runtime.snapshotFlow
+ import androidx.compose.ui.Alignment
+@@ -39,7 +40,7 @@
+ import kotlin.math.abs
+ 
+ /**
+- * Authentic iOS-style 3D Wheel Drum Carousel with endless circular looping.
++ * 3D wheel with bounded repeated virtual cycles; very large option lists use one cycle.
+  * Fully phase-deferred graphics layer transformations for jitter-free 120Hz scrolling.
+  */
+ @Composable
+@@ -59,7 +60,7 @@
+     val haptic = LocalHapticFeedback.current
+     val safeInitialIndex = initialSelectedIndex.coerceIn(0, (items.size - 1).coerceAtLeast(0))
+ 
+-    // Endless circular scroll bounds
++    // Complete virtual cycles bounded by the framework's Int item count.
+     val count = WheelPickerIndexMath.virtualCount(items.size, isInfinite)
+     val startIndex = WheelPickerIndexMath.initialVirtualIndex(items.size, isInfinite, safeInitialIndex)
+ 
+@@ -70,6 +71,7 @@
+     val verticalPadding = itemHeight * ((visibleItemsCount - 1) / 2)
+ 
+     var isInitialMount by remember { mutableStateOf(true) }
++    val latestOnSelectedIndexChanged by rememberUpdatedState(onSelectedIndexChanged)
+ 
+     // Decoupled snapshotFlow selection listener (Zero composition churn during scrolls)
+     LaunchedEffect(listState, items.size) {
+@@ -94,7 +96,7 @@
+                 if (isInitialMount) {
+                     isInitialMount = false
+                 } else {
+-                    onSelectedIndexChanged(newIndex)
++                    latestOnSelectedIndexChanged(newIndex)
+                     haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                 }
+             }

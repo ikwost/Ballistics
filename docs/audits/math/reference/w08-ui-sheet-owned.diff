@@ -1,0 +1,95 @@
+--- before/Sheet
++++ feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt
+@@ -1,5 +1,7 @@
+ package com.eli.ballisticspec.feature.sniper.ui.components
+ 
++import androidx.compose.ui.res.stringResource
++import com.eli.ballisticspec.core.common.R
+ import androidx.compose.ui.platform.testTag
+ import androidx.compose.foundation.Canvas
+ import androidx.compose.foundation.background
+@@ -251,12 +253,12 @@
+ 
+                             Column(horizontalAlignment = Alignment.End) {
+                                 Text(
+-                                    text = "Primary Miss Driver",
++                                    text = stringResource(R.string.wez_variance_primary_caption),
+                                     style = MaterialTheme.typography.labelSmall,
+                                     color = MaterialTheme.colorScheme.outline
+                                 )
+                                 Text(
+-                                    text = simulationResult.primaryMissFactor,
++                                    text = wezVarianceDriverLabel(simulationResult.primaryMissFactor),
+                                     style = MaterialTheme.typography.labelMedium,
+                                     fontWeight = FontWeight.Bold,
+                                     color = MaterialTheme.colorScheme.error
+@@ -286,7 +288,7 @@
+                             }
+                             1 -> {
+                                 Text(
+-                                    text = "Horizontal Miss Budget (Pareto Attribution)",
++                                    text = stringResource(R.string.wez_variance_horizontal_caption),
+                                     style = MaterialTheme.typography.labelMedium,
+                                     fontWeight = FontWeight.Bold,
+                                     color = MaterialTheme.colorScheme.onSurface
+@@ -298,10 +300,15 @@
+                                         .fillMaxWidth()
+                                         .height(180.dp)
+                                 )
++                                Text(
++                                    text = stringResource(R.string.wez_variance_wind_angle_note),
++                                    style = MaterialTheme.typography.bodySmall,
++                                    color = MaterialTheme.colorScheme.onSurfaceVariant
++                                )
+                             }
+                             2 -> {
+                                 Text(
+-                                    text = "Vertical Miss Budget (Pareto Attribution)",
++                                    text = stringResource(R.string.wez_variance_vertical_caption),
+                                     style = MaterialTheme.typography.labelMedium,
+                                     fontWeight = FontWeight.Bold,
+                                     color = MaterialTheme.colorScheme.onSurface
+@@ -313,9 +320,19 @@
+                                         .fillMaxWidth()
+                                         .height(200.dp)
+                                 )
++                                Text(
++                                    text = stringResource(R.string.wez_variance_vertical_cant_note),
++                                    style = MaterialTheme.typography.bodySmall,
++                                    color = MaterialTheme.colorScheme.onSurfaceVariant
++                                )
+                             }
+ 
+                         }
++                        Text(
++                            text = stringResource(R.string.wez_variance_fixed_bias_note),
++                            style = MaterialTheme.typography.bodySmall,
++                            color = MaterialTheme.colorScheme.onSurfaceVariant
++                        )
+                     }
+                 }
+             }
+@@ -793,3 +810,23 @@
+         drawPath(cumPath, cumLineColor, style = Stroke(2.dp.toPx()))
+     }
+ }
++
++/** Stable summary tokens plus historical labels; preserve unknown stored text. */
++@Composable
++private fun wezVarianceDriverLabel(value: String): String {
++    val resource = when (value) {
++        "wez_variance_wind", "Wind Speed & Direction Estimation" -> R.string.wez_variance_wind
++        "wez_variance_cant" -> R.string.wez_variance_cant
++        "wez_variance_precision", "Rifle Mechanical Cone of Fire" -> R.string.wez_variance_precision
++        "wez_variance_azimuth" -> R.string.wez_variance_azimuth
++        "wez_variance_range", "Target Distance Uncertainty" -> R.string.wez_variance_range
++        "wez_variance_muzzle_velocity", "Muzzle Velocity Variation (ES/SD)" -> R.string.wez_variance_muzzle_velocity
++        "wez_variance_drag" -> R.string.wez_variance_drag
++        "wez_variance_temperature" -> R.string.wez_variance_temperature
++        "wez_variance_pressure" -> R.string.wez_variance_pressure
++        "wez_variance_inclination" -> R.string.wez_variance_inclination
++        "wez_variance_none" -> R.string.wez_variance_none
++        else -> null
++    }
++    return resource?.let { stringResource(it) } ?: value
++}

@@ -1,0 +1,6 @@
+{
+  "attempt1": "v1 final-archives helper failed decoding UTF-8 prior report using Windows cp1252 default; UnicodeDecodeError byte0x81 position5304. Only immutable final-report-v1.snapshot created; no source/doc mutation",
+  "preliminary_packet": "v1 packet D9403A8CBE29A197C98B2983AEF0FF654246E372B6D73A429EDE80460AD97B13 created prematurely after archive helper failure; preservation PASS but final archive/outcome summary incomplete; v2 supersedes final handoff",
+  "correction": "Fresh CREATE_NEW v2 archives with explicit UTF-8 reads; no overwrite, deletion, restoration or oracle change",
+  "hypothesis_attempts": 2
+}

@@ -1,0 +1,18 @@
+[
+    {
+        "sha256":  "EB0A399957C0FAAB60D2025D6291761657C60CA84F8A9FB7863A7DF7F1B5D0C0",
+        "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt"
+    },
+    {
+        "sha256":  "C0A1166F31B80D959097C7371FC3DBBC97C18E31170BA71D945B5A563CB121C4",
+        "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/ShootingProfile.kt"
+    },
+    {
+        "sha256":  "0974C7D106C2B4C59CBD600BE2A66D06AAC483CC4AB769D70C07A2AF823C6B1B",
+        "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt"
+    },
+    {
+        "sha256":  "9D120408A659893E1E7D65399D3A732D4CD5CDF6A7DBD4A049278B2B368ECDDB",
+        "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt"
+    }
+]

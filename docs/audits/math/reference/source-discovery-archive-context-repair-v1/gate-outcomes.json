@@ -1,0 +1,51 @@
+{
+  "assertionChronology": "Two named tests on unchanged implementation:48 genuine assertion failures, no setup errors; same frozen fixtures then47 full scanner tests PASS.",
+  "baselineRED": {
+    "command": [
+      "./.venv-docs/Scripts/python.exe",
+      "-B",
+      "scripts/agent/test_math_source_scan.py",
+      "MathSourceScanTests.test_historical_archive_contexts_not_production",
+      "MathSourceScanTests.test_archive_context_discovery_sources_and_renames"
+    ],
+    "endedUtc": "2026-10-15T17:17:51.792672+00:00",
+    "exitCode": 1,
+    "startedUtc": "2026-10-15T17:17:51.374231+00:00",
+    "stderr": "baseline-red.stderr.log",
+    "stdout": "baseline-red.stdout.log"
+  },
+  "benchmarks": "NOT_RUN by scope",
+  "currentPairPublication": "NOT_RUN; pair byte-identical baseline",
+  "documentation": {
+    "captureQualification": "Exact exception text transcribed from tool result; original all-stream capture was interrupted. Subsequent read-only bounded target diagnostic is docs-gate-diagnostic.json.",
+    "command": "& ./scripts/agent/verify_docs.ps1",
+    "endedUtc": null,
+    "exitCode": 1,
+    "exitCodeAuthority": "Native execution tool result exit1 after terminating PowerShell exception; script did not reach its own explicit exit.",
+    "failureScope": "Preserved prior recovery TXT absolute Markdown target; no scanner or new-scope report failure detected. Frozen packet left unchanged.",
+    "log": "docs-gate.failure-transcription.log",
+    "recordedUtc": "2026-10-15T17:21:07.382512+00:00",
+    "startedUtc": null,
+    "status": "FAIL",
+    "timestampQualification": "Original capture assignment terminated before receipt write; exact UTC boundaries unavailable. No fabricated timestamps."
+  },
+  "generalHelperGate": {
+    "reason": "Parent explicitly deferred unchanged573 helper gate to final combined verification after remaining Python tooling changes.",
+    "status": "NOT_RUN"
+  },
+  "nativeApplicationTests": "NOT_RUN by scope",
+  "priorRegressionBodies": "41 unchanged AST; all47 fixture methods preimplementation frozen",
+  "repairAttempts": 1,
+  "scannerGREEN": {
+    "command": [
+      "./.venv-docs/Scripts/python.exe",
+      "-B",
+      "scripts/agent/test_math_source_scan.py"
+    ],
+    "endedUtc": "2026-10-15T17:18:06.494363+00:00",
+    "exitCode": 0,
+    "startedUtc": "2026-10-15T17:18:05.158567+00:00",
+    "stderr": "scanner-green.stderr.log",
+    "stdout": "scanner-green.stdout.log"
+  }
+}

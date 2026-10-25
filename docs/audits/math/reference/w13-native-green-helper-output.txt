@@ -1,0 +1,1 @@
+PASS: WindRoseDialTest (unit, :app)

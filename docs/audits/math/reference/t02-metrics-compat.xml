@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.target.util.TargetZoomMetricsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-11T05:18:56.944Z" hostname="ELIYAHUOST" time="0.01">
+  <properties/>
+  <testcase name="dotScale_atMaxZoom_growsNaturallyOnScreen" classname="com.eli.ballisticspec.ui.target.util.TargetZoomMetricsTest" time="0.003"/>
+  <testcase name="handleHitRadius_scalesInverselyAndClamps" classname="com.eli.ballisticspec.ui.target.util.TargetZoomMetricsTest" time="0.0"/>
+  <testcase name="dotScale_monotonicallyDecreasesAsZoomIncreases" classname="com.eli.ballisticspec.ui.target.util.TargetZoomMetricsTest" time="0.0"/>
+  <testcase name="unscaled_whenZoomIsOneOrLess_returnsDefaultMetrics" classname="com.eli.ballisticspec.ui.target.util.TargetZoomMetricsTest" time="0.0"/>
+  <testcase name="strokeWidth_enforcesMinimumVisibleThickness" classname="com.eli.ballisticspec.ui.target.util.TargetZoomMetricsTest" time="0.001"/>
+  <testcase name="badgeFontSize_maintainsConstantScreenSp" classname="com.eli.ballisticspec.ui.target.util.TargetZoomMetricsTest" time="0.001"/>
+  <testcase name="screenPxToCanvas_scalesInverselyWithZoom" classname="com.eli.ballisticspec.ui.target.util.TargetZoomMetricsTest" time="0.0"/>
+  <testcase name="badgeFontSize_defaultMatchesMaterial3LabelSmallToken" classname="com.eli.ballisticspec.ui.target.util.TargetZoomMetricsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

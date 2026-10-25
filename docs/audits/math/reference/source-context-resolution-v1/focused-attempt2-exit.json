@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-Command",
+    "[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false); & ./scripts/agent/test_document_source_contexts.ps1"
+  ],
+  "cwd": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec",
+  "exit": 1,
+  "elapsed_seconds": 6.009616136550903,
+  "scope": "documentation/helper only; no application/native numerical execution"
+}

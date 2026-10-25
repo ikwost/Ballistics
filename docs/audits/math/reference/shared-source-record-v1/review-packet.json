@@ -1,0 +1,410 @@
+{
+  "added_anchors": 14,
+  "anchors": 287,
+  "archived_review_pair": {
+    "EXCLUDED": 182,
+    "MAPPED": 251,
+    "REVIEW": 10,
+    "check_native_exit_code": 0,
+    "generation_native_exit_code": 0,
+    "inventory_ids": 110,
+    "qualification": "Pair archived at native coherent check; all final leaves/packet bytes precede separate final live publication. No self-hash cycle.",
+    "sources": 443
+  },
+  "artifacts": {
+    "baseline.json": {
+      "bytes": 1152445,
+      "sha256": "015d08901dbbf97d84671a7d3ad8c72b6192657fdccb1a6c511d3806978a46d4"
+    },
+    "before-00-source-scan-routing.json.snapshot": {
+      "bytes": 718969,
+      "sha256": "c9ff6b3832b04735c77af770cad1a2b6854869f9d6cea3b8eff79051d9e66a91"
+    },
+    "before-01-inventory.md.snapshot": {
+      "bytes": 131584,
+      "sha256": "ee129cd159f508748ec600503c9154053a969a6be2ab002327bdb14dec2e2262"
+    },
+    "before-02-report.md.snapshot": {
+      "bytes": 334937,
+      "sha256": "1feaaee980a2dbb300abf122180189e551188bd3b13500b59c01913570f3822f"
+    },
+    "before-03-evidence.md.snapshot": {
+      "bytes": 182486,
+      "sha256": "e42bc488850af645b58a728b25017adce072d7ebb033b8513990a2c1ecc7155f"
+    },
+    "before-04-design-system.md.snapshot": {
+      "bytes": 3062,
+      "sha256": "e155466336a31e431a5268fc9bb49e87cdb99b88c3ea4ed2e74694484841aacc"
+    },
+    "before-05-audit-remediation.md.snapshot": {
+      "bytes": 81703,
+      "sha256": "0924da30de5cfdea4a00d0f35e9c98a01e9d5c0c9161b384c874650d8d765770"
+    },
+    "before-06-source-scan-current.md.snapshot": {
+      "bytes": 241232,
+      "sha256": "6b8a1af132752acdc6c3400723211d82af15af46a50a19dc92e110d7b1616ae3"
+    },
+    "before-07-source-scan-current.manifest.json.snapshot": {
+      "bytes": 2491008,
+      "sha256": "f418531d24bfebb49b414a7b8e72b8466a17065c7e7f1ca63056e25c10ddb11a"
+    },
+    "diff.diff": {
+      "bytes": 5399645,
+      "sha256": "540692d81703cd6504fee474121c61a1e359a5d0f414cc2f25c958ef14ca00e7"
+    },
+    "execution-attempts.json": {
+      "bytes": 2361,
+      "sha256": "9e24d6c03f2477f4898baeeecd664045a98f703a52c4cc587499a2914eab54c0"
+    },
+    "existing-case-authority.json": {
+      "bytes": 5855,
+      "sha256": "3999b482afe47100e1d7a607cc41bf31c67e5b4810e0ee1558c51d0a976ac9a4"
+    },
+    "expand-proof.py": {
+      "bytes": 6035,
+      "sha256": "3047f8c120ecbb710aaba0a5b32fc6b4e80f6139436faad8b478e199970b02e2"
+    },
+    "freeze-packet.py": {
+      "bytes": 6610,
+      "sha256": "b4f1c6fb3a3d1d8f943797ae3fcaa4a9438b8556aeeaec452c5ce7da1024afa1"
+    },
+    "gate-outcomes.json": {
+      "bytes": 394,
+      "sha256": "b86799f89b85372cd04c7a7f59380eba953e3b88b6bfef215bfff9bf484fe38e"
+    },
+    "head.snapshot": {
+      "bytes": 41,
+      "sha256": "90fd4a74df20806abcf1eb2670f48831910e181a37a015555716f71454411aa3"
+    },
+    "index.snapshot": {
+      "bytes": 112704,
+      "sha256": "250a6a2a60d5b9754ad9fbcc6c3e1e8966124ed9cc01a6e4cf2f3acbc4f63ee4"
+    },
+    "input-00-AGENTS.md.snapshot": {
+      "bytes": 10175,
+      "sha256": "69a66f0e167574e68d0cf48de119d7d0b94919447bb1ca1e6377b411de3452c4"
+    },
+    "input-01-agent-workflows.md.snapshot": {
+      "bytes": 15023,
+      "sha256": "9da67bb77f548899c99de230d015e4ca1883e00c7779168db0516f5ebbe77340"
+    },
+    "input-02-implementation-status.md.snapshot": {
+      "bytes": 99392,
+      "sha256": "15b842574aa6ef0486d1f649716d844bd8e122733111ad3e92459f7454eb35a8"
+    },
+    "input-03-build_source_scan.py.snapshot": {
+      "bytes": 22910,
+      "sha256": "bdace1a10773356fcf0397f92b3ef3424958af3ea536b9faef916f45b83f2d6e"
+    },
+    "input-04-evidence.md.snapshot": {
+      "bytes": 182486,
+      "sha256": "e42bc488850af645b58a728b25017adce072d7ebb033b8513990a2c1ecc7155f"
+    },
+    "input-05-index.md.snapshot": {
+      "bytes": 987,
+      "sha256": "52f1c1999fa34e7fe642f4bd983c15b4a6da6fd5eade227c8b0892d369a318ab"
+    },
+    "input-06-inventory.md.snapshot": {
+      "bytes": 131584,
+      "sha256": "ee129cd159f508748ec600503c9154053a969a6be2ab002327bdb14dec2e2262"
+    },
+    "input-07-parent-transcribed-whole-file-attestation.json.snapshot": {
+      "bytes": 34594,
+      "sha256": "f78d19c8f2313de0b1d812120ea659cb23bd2da316625875c0845a95277d3efd"
+    },
+    "input-08-build_source_scan-3550f351.py.snapshot.snapshot": {
+      "bytes": 9898,
+      "sha256": "1f0917b5aa978fbddceb11750664fa0aff3e4275c691cc0f3c2e63f359e523bb"
+    },
+    "input-09-parent-transcribed-whole-file-attestation.json.snapshot": {
+      "bytes": 60252,
+      "sha256": "49a34f9bf74921b3a116d493faefffc21974982abe2f94483fd44d2e5d650162"
+    },
+    "input-10-parent-transcribed-whole-file-attestation.json.snapshot": {
+      "bytes": 68299,
+      "sha256": "2086c84eeada1bbe10d0bed61642418f12f4ab3aa4dff1c311d21aee8a3d4afb"
+    },
+    "input-11-parent-transcribed-fresh-high-attestation.json.snapshot": {
+      "bytes": 1645,
+      "sha256": "79491ba17ccf5c21f9e8038ca0f7531eabce57b0f7efecdf364836a7e85d8f11"
+    },
+    "input-12-parent-transcribed-whole-file-attestation.json.snapshot": {
+      "bytes": 72744,
+      "sha256": "812def61e1a8f6ebc9ef5aa757efb7e4ae9bafc977ad8ecccd8274d81e8c6fd5"
+    },
+    "input-13-parent-transcribed-whole-file-attestation.json.snapshot": {
+      "bytes": 112265,
+      "sha256": "d3e96bc76a928733089aedcf5c0932bfac39e5faf3eec06e89696063359955da"
+    },
+    "input-14-parent-transcribed-whole-file-attestation.json.snapshot": {
+      "bytes": 80000,
+      "sha256": "9d46c24a4d1e1e49bd2466ccd14fc7ab1599f9440fd43f8365d4c05830ee97e7"
+    },
+    "input-15-report.md.snapshot": {
+      "bytes": 334937,
+      "sha256": "1feaaee980a2dbb300abf122180189e551188bd3b13500b59c01913570f3822f"
+    },
+    "input-16-source-scan-routing.json.snapshot": {
+      "bytes": 718969,
+      "sha256": "c9ff6b3832b04735c77af770cad1a2b6854869f9d6cea3b8eff79051d9e66a91"
+    },
+    "input-17-source-scan.md.snapshot": {
+      "bytes": 60947,
+      "sha256": "f5adf3d8a52d45d5bb69087df32af07885cb72ccac7b05da922215677ed2d196"
+    },
+    "input-18-test_math_source_scan.py.snapshot": {
+      "bytes": 27371,
+      "sha256": "e4a57a850215929ed994288f853314de8a7ab961f1174121fd69bdd524a60640"
+    },
+    "open-source-leads.json": {
+      "bytes": 8820,
+      "sha256": "f8e1a3d72e3662d059b38a30e93ee773dcebb9a57b1abfd6567e92bd888e425c"
+    },
+    "parent-transcribed-whole-file-attestation.json": {
+      "bytes": 127036,
+      "sha256": "ac37ba040302cc1e915a7cbefad989176b953129f81f0bcc239f03da4108f222"
+    },
+    "preappend-input-pins.json": {
+      "bytes": 5691,
+      "sha256": "65bfc5be8cd00261893a317449b3dba097fe7c10a411ba11ae5503d8cb77192a"
+    },
+    "preservation.json": {
+      "bytes": 1955,
+      "sha256": "a020c7447cb93fc5bbeb90265da1b6780bd6337772e0f84104d5554497346727"
+    },
+    "register.py": {
+      "bytes": 17422,
+      "sha256": "9f70883b2b61f5eedb7ff71bc74c655b37e465f1cf2339827a0af159c925f595"
+    },
+    "registration-mechanical-validation.json": {
+      "bytes": 19682,
+      "sha256": "db0d59cf887cf7a1cc2e420ea15187e9ea87b0a27788c5b04faca73235729aed"
+    },
+    "review-scan-outcome.json": {
+      "bytes": 364,
+      "sha256": "7c4795787e911f3dc1e17725fadceb9f31537710969efcd918670729362cbc65"
+    },
+    "review-scan.manifest.json.snapshot": {
+      "bytes": 2593527,
+      "sha256": "5fcf13b59faeef3eb391ef8731c652e59f9fc51ee99520936db8a1bb47966d35"
+    },
+    "review-scan.md.snapshot": {
+      "bytes": 244416,
+      "sha256": "da8f7fc86025c11189e3272636df1a629b020369e0f7c20239f73d7ddb659545"
+    },
+    "stage.snapshot": {
+      "bytes": 86059,
+      "sha256": "ed09c04dffcfe4cd6d84bf7965193f47646c6cb13d6970abbaae866d9dab43bf"
+    },
+    "staged.diff": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "status.snapshot": {
+      "bytes": 579131,
+      "sha256": "8a360ab62ad177d98824789753914f9180731c219123c727683f68e6013b6455"
+    },
+    "transport-part0.snapshot": {
+      "bytes": 1676,
+      "sha256": "f029c93b12b33e347799fa4a032537e68d82355041da369046159b1e8ed306e5"
+    },
+    "transport-part1.snapshot": {
+      "bytes": 2494,
+      "sha256": "c05779875381c64158b056a87b53042acb1b874903d9657780a41b4f4a14120c"
+    },
+    "transport-part10.snapshot": {
+      "bytes": 2238,
+      "sha256": "4e5d1dc22f4d0addc8106564e76193548a31883a1ea4a5ba40e6857c4249cab0"
+    },
+    "transport-part11.snapshot": {
+      "bytes": 1597,
+      "sha256": "6b669871d1890e0aa0122eb53ff5fcfbf474d10d984bf67b6b25a69919dcefe6"
+    },
+    "transport-part12.snapshot": {
+      "bytes": 1686,
+      "sha256": "472b151ff11c0817f37a836e38ea897f5b1702cf4991fca19b227c86506a917d"
+    },
+    "transport-part13.snapshot": {
+      "bytes": 1798,
+      "sha256": "cfc8a8401bb106d27e83dc358430b3c3d60404e03132030f4c56810cfa8d6499"
+    },
+    "transport-part2.snapshot": {
+      "bytes": 2399,
+      "sha256": "2782bde5c6ad2748330f2f1edd75178190077f34274e07c07f2e4501b16fd1d7"
+    },
+    "transport-part3.snapshot": {
+      "bytes": 2334,
+      "sha256": "bb49fd76030f342af924c3bb8a213ddb123cb588e0fb1945f37b760585e82e03"
+    },
+    "transport-part4.snapshot": {
+      "bytes": 2317,
+      "sha256": "68d2be3ace1e48ce0dfe1d1a8f755e725d450d13ba239a5f18d4fb84437a996d"
+    },
+    "transport-part5.snapshot": {
+      "bytes": 1855,
+      "sha256": "06008e4aedd8b318377a99a672244893964f3f19af9f23fbb58e634df57e9dfe"
+    },
+    "transport-part6.snapshot": {
+      "bytes": 1218,
+      "sha256": "a7e82d5ef3f4ed04711e820db4b85a77e7d0fe754d1a2ea8a807087efc102297"
+    },
+    "transport-part7.snapshot": {
+      "bytes": 2640,
+      "sha256": "d80af467c0d40d4a62636998d817c7a083d581f2d84d8f2547cf633aae3db5ff"
+    },
+    "transport-part8.snapshot": {
+      "bytes": 2815,
+      "sha256": "db75711cf6f1e6f2b37fa5c0830de6d582cc2eb96bee9cdfd53210fb84a7ab76"
+    },
+    "transport-part9.snapshot": {
+      "bytes": 3027,
+      "sha256": "d2a0ae10e3b6f60eefd49a02ad1ad26ffe82b0a30e8757310d97696f6c9cda8c"
+    },
+    "u24-initial-high-audit.json": {
+      "bytes": 13960,
+      "sha256": "016d51589305a6f575eeaa96eb779c2044081b5ed2926765845f3a64a541fc85"
+    },
+    "verify-docs-exit.json": {
+      "bytes": 69,
+      "sha256": "6a4de3a9a7696b295c405e7a43657a95ba1c8821bf263fc6499e84ff2e8d9d0d"
+    },
+    "verify-docs-output.snapshot": {
+      "bytes": 37,
+      "sha256": "a676016b7d2b9d4093c52c6dbd2388b7309d8e1af1ed1fdcffc6e41880e059bc"
+    },
+    "verify-okf-exit.json": {
+      "bytes": 68,
+      "sha256": "0c769a5c7f3e8a5c09e1ec67e31e39d7106e726464ded4c981ba38f0d963a561"
+    },
+    "verify-okf-output.snapshot": {
+      "bytes": 37,
+      "sha256": "a676016b7d2b9d4093c52c6dbd2388b7309d8e1af1ed1fdcffc6e41880e059bc"
+    }
+  },
+  "base_anchors": 273,
+  "caller": 13,
+  "cosmetic": 44,
+  "distinct_anchors": 278,
+  "files": 67,
+  "full_lossless_final_accounting": "FINAL67 FINAL ACCOUNTING / TRANSPORT COMPLETE. 67 unique full production files,11,334 ReadAllLines lines; DS34/UI24/app8/navigation1. Mathematical/integration23, explicit exclusions44. Every row APPROVE/full_file_read=true; no universal scientific PASS. Frozen cohort SHA unchanged e4d6edd0138ddca10c78fe23ef95223f6e6395ec9de1e7cbd160aa09ce9712e2. Initial source hashes67/67 and end source hashes67/67 match pinned64-hex hashes; invalid hashes0; missing literal anchors0. Base273+14additions-no removals=287entries/278distinct per-file;9inheritedduplicates preserved. Existing IDs mechanically found in inventory; reservedU24 FULL_INITIAL_HIGH completed and delivered. No extra new case beyondU24. Expectedinventory110 afterW24/U24.\nChronology: prior interrupted initial usage error remains NOT_EXECUTED (no automatic account retry). During final mechanical verification a read-only response serialization attempt executed but JSON parse failed on a leading PowerShell Warning; it was NOT counted as PASS. Corrected serialization/endcheck completed and supplied successful final counts. This was not an account retry or test/gate. Transport follow-up found functions.store absent; ONLY frozen JSON mechanical bases recovered, reviewed literals copied from visible completed-task payload. No re-audit or app source reads in transport.\nHIGH reviewer writes/artifacts=NONE. Tests/gates/emulator/ADB/ARTEMIS/commits=NOT_RUN. Runtime/scientific benchmark limits retained. Full U24 partsA-D,67rowparts1-5,exact14adds part6,manifestpart0,andW15/U23leads are all directly delivered. Mechanically expand pinned bases and preserve reviewed values; no source repair. Lead evidence anchors outside14adds do not change coverage counts. Ready soleMEDIUM recording; no acknowledgement needed for reviewer release.",
+  "gates": {
+    "docs": {
+      "command": "& ./scripts/agent/verify_docs.ps1",
+      "native_exit_code": 0
+    },
+    "okf": {
+      "command": "& ./scripts/agent/verify_okf.ps1",
+      "native_exit_code": 0
+    }
+  },
+  "implementation": 10,
+  "inherited_duplicate_entries": 9,
+  "inventory_after": 110,
+  "inventory_before": 109,
+  "known_id_union": [
+    "A03",
+    "A08",
+    "H04",
+    "O01",
+    "O05",
+    "T01",
+    "T12",
+    "T15",
+    "T17",
+    "U08",
+    "U19",
+    "U20",
+    "U21",
+    "U23",
+    "U24",
+    "W15"
+  ],
+  "leads_sha256": "f8e1a3d72e3662d059b38a30e93ee773dcebb9a57b1abfd6567e92bd888e425c",
+  "limitations": "U24 reachable source output FAIL remains OPEN; broader physical guidance UNVERIFIED. W15 cache/U23 generic editor source leads only; runtime/live changed validator acceptance unverified. All app tests/runtime/science/field/performance/device/DI NOT_RUN; no repair or commit.",
+  "lines": 11334,
+  "math": 23,
+  "new_cases": [
+    "U24"
+  ],
+  "preservation": {
+    "all_historical_reference_bytes_preserved": true,
+    "application_configuration_tests_tooling_readonly": true,
+    "chronological_prefixes": [
+      {
+        "archive": "docs/audits/math/reference/shared-source-record-v1/before-01-inventory.md.snapshot",
+        "bytes": 131584,
+        "path": "docs/audits/math/inventory.md",
+        "sha256": "ee129cd159f508748ec600503c9154053a969a6be2ab002327bdb14dec2e2262"
+      },
+      {
+        "archive": "docs/audits/math/reference/shared-source-record-v1/before-02-report.md.snapshot",
+        "bytes": 334937,
+        "path": "docs/audits/math/report.md",
+        "sha256": "1feaaee980a2dbb300abf122180189e551188bd3b13500b59c01913570f3822f"
+      },
+      {
+        "archive": "docs/audits/math/reference/shared-source-record-v1/before-03-evidence.md.snapshot",
+        "bytes": 182486,
+        "path": "docs/audits/math/evidence.md",
+        "sha256": "e42bc488850af645b58a728b25017adce072d7ebb033b8513990a2c1ecc7155f"
+      },
+      {
+        "archive": "docs/audits/math/reference/shared-source-record-v1/before-04-design-system.md.snapshot",
+        "bytes": 3062,
+        "path": "docs/architecture/design-system.md",
+        "sha256": "e155466336a31e431a5268fc9bb49e87cdb99b88c3ea4ed2e74694484841aacc"
+      },
+      {
+        "archive": "docs/audits/math/reference/shared-source-record-v1/before-05-audit-remediation.md.snapshot",
+        "bytes": 81703,
+        "path": "docs/audit-remediation.md",
+        "sha256": "0924da30de5cfdea4a00d0f35e9c98a01e9d5c0c9161b384c874650d8d765770"
+      }
+    ],
+    "head_exact": true,
+    "index_exact": true,
+    "index_stage_exact": true,
+    "mismatches": [],
+    "other_376_routes_exact": true,
+    "outside_scope_status_exact": true,
+    "protected_history_files": 6613,
+    "protected_nonowned_pins": 7407,
+    "qualification": "Exact raw preservation under coordinated sole-writer ownership; no arbitrary concurrent-editor protection.",
+    "shared_index_baseline": null,
+    "shared_index_current": null,
+    "staged_diff_exact": true
+  },
+  "proof_sha256": "ac37ba040302cc1e915a7cbefad989176b953129f81f0bcc239f03da4108f222",
+  "provenance": "Parent-authorized MEDIUM sole-writer recording of completed HIGH /root/shared_source_reconciliation, directly received FINAL67 parts0..13. Lost functions.store recovery used only pinned frozen bases and visible completed-task reviewer literals, without re-audit. Exact replacement IDs, reviewer and normalized roles, reasons, universal APPROVE/full_file_read=true and explicit fourteen additions are retained. Source routing only, not scientific/runtime/release approval.",
+  "removed_anchors": 0,
+  "replaced_anchors": 0,
+  "retained_completion": {
+    "added_anchors": 14,
+    "anchors": 287,
+    "authority": "transport-part13.snapshot",
+    "base_anchors": 273,
+    "caller": 13,
+    "cosmetic": 44,
+    "distinct_anchors": 278,
+    "end_hash_matches": 67,
+    "files": 67,
+    "implementation": 10,
+    "inherited_duplicate_entries": 9,
+    "initial_hash_matches": 67,
+    "lines": 11334,
+    "math": 23,
+    "new_cases": [
+      "U24"
+    ],
+    "removed_anchors": 0,
+    "replaced_anchors": 0,
+    "unique": 67
+  },
+  "schema_version": 1,
+  "science_pass_claimed": false,
+  "scope": "67 shared production routes,five chronological document appends,owned artifacts,current output pair only;376 other routes and all nonowned bytes preserved.",
+  "source_routing_only": true,
+  "status": "REGISTERED_PENDING_FRESH_INDEPENDENT_HIGH_REVIEW",
+  "u24_initial_audit_sha256": "016d51589305a6f575eeaa96eb779c2044081b5ed2926765845f3a64a541fc85",
+  "unique": 67
+}

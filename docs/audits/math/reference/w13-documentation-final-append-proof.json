@@ -1,0 +1,53 @@
+{
+  "proofs": [
+    {
+      "path": "docs/audits/math/report.md",
+      "original_bytes": 256543,
+      "appended_bytes": 4232,
+      "old_sha256": "CEAD0B1DF1A49A251ABB2500038C881C254535DEBA7275AC7E9A7A884F677CAD",
+      "new_sha256": "9CE56DF2C8EB3CE67A8B10341BAB56E6D03594F836EB75AE9934D686434B3612",
+      "prefix_exact": true
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "original_bytes": 122845,
+      "appended_bytes": 3128,
+      "old_sha256": "49D0E3415FEBCDD68E7C58386F1D51B579EBCF81C59221D18889F1FD3D374CCB",
+      "new_sha256": "2495DAF873CC0B8445F10FBBAB246DE7721ABD2143D1E4BE6B329DAC8D0315DA",
+      "prefix_exact": true
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "original_bytes": 85418,
+      "appended_bytes": 1721,
+      "old_sha256": "FFC2FF1AD0077317AE77E2962E61F22E73DED844369FB88F49C56211D8AE2401",
+      "new_sha256": "7B8717606AB43CD0FFE999B01B5BA12911549C6DAEA37263774BC51812281B4F",
+      "prefix_exact": true
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "original_bytes": 38476,
+      "appended_bytes": 1750,
+      "old_sha256": "08DCCB0D5289FA22DD3E2387C9437FD98B54991B1DAD1DB4B8CB3D6D95A861EC",
+      "new_sha256": "DDFE745F574F9FB5EF978244125D66534AACEED52D237F17BF16617315572B47",
+      "prefix_exact": true
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "original_bytes": 57199,
+      "appended_bytes": 1697,
+      "old_sha256": "775346036BC793EB05AB36F919363F3B227C3CE1BB11D891C9D52DC7FD33B133",
+      "new_sha256": "1FE955453AFBBB10D4F1DA9C8EEB8EA8A2C982CEFA9841F814562FED62A25CC4",
+      "prefix_exact": true
+    },
+    {
+      "path": "docs/features/sniper-mode.md",
+      "original_bytes": 26775,
+      "appended_bytes": 1994,
+      "old_sha256": "6ABB75AF620BC0510BB32A91B515E05E53C2EA959B0C1B03B85829570081B22A",
+      "new_sha256": "864842BEB26C028151277B36119AD35906A6C224F5C56A7BDE793E67A83CDCE7",
+      "prefix_exact": true
+    }
+  ],
+  "qualification": "Six append-only UTF-8/no-BOM edits; original prefixes exact. Final owned append adds ordinary spaces before counts only; original append proof/diffs retained."
+}

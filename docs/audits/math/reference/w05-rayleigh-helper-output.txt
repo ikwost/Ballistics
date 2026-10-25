@@ -1,0 +1,2 @@
+PASS: WezRayleighReferenceTest (unit, :core:domain)
+Native helper exit0; status only, not full Gradle output.

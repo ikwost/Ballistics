@@ -1,0 +1,16 @@
+---
+type: Reference
+title: Timer draft ownership and Room repair evidence
+description: Records reviewed timer ownership, persistence order, parent identity and actual SQL atomic replacement evidence.
+tags: [timer, persistence, repair]
+sources:
+  - resource: protocol.md
+  - resource: v2-pre-run-report-alias.json
+status: stable
+---
+
+# Timer draft ownership and Room repair evidence
+
+Integration baseline and production repair pending. Original/V1/V2 evidence is
+preserved. The V2 pre-run report snapshot alias distinguishes frozen historical
+bytes from its separately pinned final execution report.

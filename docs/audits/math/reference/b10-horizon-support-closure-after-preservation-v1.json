@@ -1,0 +1,60 @@
+{
+  "production": {
+    "count": 750,
+    "failures": []
+  },
+  "tests": {
+    "count": 215,
+    "failures": []
+  },
+  "history": {
+    "count": 6032,
+    "failures": []
+  },
+  "inherited_artifacts": {
+    "count": 6072,
+    "failures": []
+  },
+  "prefixes": {
+    "docs/audits/math/report.md": {
+      "prefix_bytes": 294284,
+      "exact_prefix": true,
+      "added_bytes": 4656
+    },
+    "docs/audits/math/evidence.md": {
+      "prefix_bytes": 152445,
+      "exact_prefix": true,
+      "added_bytes": 4656
+    },
+    "docs/audits/math/inventory.md": {
+      "prefix_bytes": 108453,
+      "exact_prefix": true,
+      "added_bytes": 4656
+    },
+    "docs/features/ballistic-table.md": {
+      "prefix_bytes": 17004,
+      "exact_prefix": true,
+      "added_bytes": 4701
+    },
+    "docs/architecture/implementation-status.md": {
+      "prefix_bytes": 81288,
+      "exact_prefix": true,
+      "added_bytes": 4701
+    },
+    "docs/audit-remediation.md": {
+      "prefix_bytes": 62401,
+      "exact_prefix": true,
+      "added_bytes": 4692
+    }
+  },
+  "execution_freeze": {
+    "generator": true,
+    "protocol": true,
+    "tests": {
+      "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryTableHorizonBoundaryTest.kt": true
+    },
+    "frozen_test_bytes": true
+  },
+  "unrelated_dirty_diff_exact": true,
+  "status": "PASS"
+}

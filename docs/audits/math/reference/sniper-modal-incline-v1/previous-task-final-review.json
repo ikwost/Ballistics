@@ -1,0 +1,14 @@
+{
+  "reviewer": "/root/gaussian_final_review",
+  "mode": "Independent read-only final frozen integrity review",
+  "transport": "Parent records returned agent receipt; original mailbox byte identity unavailable",
+  "decision": "PASS_NO_BLOCKING_FINDINGS",
+  "packet": "docs/audits/math/reference/gaussian-sources-metadata-v1/review-manifest.json",
+  "sha256": "7DE8C199504F27DBF8F8FCB62C4103C888F8FFB39102EFAD4E9A1559B7D915AD",
+  "verified": "Matching sidecar, exact own-leaf inventory/all45 record pins, source ZIP exact9 paths/payload/live hashes,11566baseline=>11558unchanged+exact8expected/0missing, HEAD/stage unchanged, closed gates focused87/helper577/docs1129refs2294/OKF109zero failures",
+  "fresh_readonly_validators": "Gaussian2 aliases, Wind2 aliases, SourceContext1 all PASS",
+  "reviewer_initial_fixture_correction": "First integrity assertion assumed LF-only final sidecar; corrected for valid Windows CRLF then whole check PASS without packet edits",
+  "nonblocking_limit": "Minimal duplicate-key fixtures lack diagnostic specificity; shared unchanged parser enforces rejection",
+  "reviewer_files_touched": [],
+  "native_application_ui_device": "NOT_RUN"
+}

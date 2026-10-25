@@ -1,0 +1,1 @@
+PASS: MvTemperatureNodeButtonTest.* (unit, :app)

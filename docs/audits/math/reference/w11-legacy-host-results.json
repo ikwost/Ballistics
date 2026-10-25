@@ -1,0 +1,136 @@
+{
+  "xml": {
+    "name": "com.eli.ballisticspec.ui.sniper.TargetMillingBoundaryTest",
+    "tests": "20",
+    "skipped": "0",
+    "failures": "20",
+    "errors": "0",
+    "timestamp": "2026-10-11T16:34:17.251Z",
+    "hostname": "ELIYAHUOST",
+    "time": "263.298"
+  },
+  "cases": [
+    {
+      "name": "doubleIntermediateAllowsFiniteFinalFloat",
+      "type": "androidx.test.espresso.AppNotIdleException",
+      "first": "androidx.test.espresso.AppNotIdleException: Compose did not get idle after 57535 attempts in 60 SECONDS.",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "exactlyTenMetersDismissesWithoutApplying",
+      "type": "androidx.test.espresso.AppNotIdleException",
+      "first": "androidx.test.espresso.AppNotIdleException: Compose did not get idle after 67999 attempts in 60 SECONDS.",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "nanCustomHeightDoesNotCrashOrEmit",
+      "type": "androidx.test.espresso.AppNotIdleException",
+      "first": "androidx.test.espresso.AppNotIdleException: Compose did not get idle after 25605 attempts in 60 SECONDS.",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "greaterThanTenMetersAppliesAndDismisses",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "imperialReadoutRetainsDialogYardFactor",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "validMetersAboveIntRangeAreNotCapped",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "finalFloatOverflowIsUnavailable",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "invalidDraftRecoversWithoutReopening",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "moaReferenceRetainsDeclaredRoundedConstant",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "negativeHeightIsUnavailable",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "blankCustomHeightDoesNotFabricateDefaultRange",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "positiveInfinityDoesNotEmit",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "malformedCustomHeightDoesNotFabricateDefaultRange",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "cancelDismissesWithoutApplying",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "milReferenceUsesCanonicalMeters",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "negativeInfinityDoesNotEmit",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "zeroHeightIsUnavailable",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "actualSliderQuantizesMoaInsteadOfClaimingAnalyticAngle",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "defaultPresetAndAngleRemainCompatible",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    },
+    {
+      "name": "finalFloatZeroUnderflowIsUnavailable",
+      "type": "java.lang.OutOfMemoryError",
+      "first": "java.lang.OutOfMemoryError: Java heap space",
+      "qualification": "Legacy graphics fixture/host failure, not calculationRED"
+    }
+  ],
+  "source": "All production still planning snapshot exact; no usable numericalRED. First3 legacy idling errors then OOM. Annotation was omitted despite planning native; explicit native rendering matches existing U23/O05 fixtures. Exactinverse graphicsimport+annotation only; originalassertions/tolerances/qualifiers unchanged. Runtimecausality remains hypothesis until native retry.",
+  "limitations": "No clean/cachedelete/heapincrease/plugin/build config modification."
+}

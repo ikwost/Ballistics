@@ -1,0 +1,87 @@
+{
+  "application_gradle_device_science_performance": {
+    "reason": "Outside final nondevice integration scope; physical work DEFERRED.",
+    "status": "NOT_RUN"
+  },
+  "gates": {
+    "documentation": {
+      "capture": {
+        "bytes": 866,
+        "path": "docs/audits/math/reference/final-case-matrix-v2/docs-final-direct-exit.json",
+        "sha256": "a2d00373979cd4fb56e8a785e6a5ebd2c6ee5d62feeea7cbf34cadf3ee42eabc"
+      },
+      "native_exit": 0,
+      "status": "PASS"
+    },
+    "helpers": {
+      "capture": {
+        "bytes": 873,
+        "path": "docs/audits/math/reference/final-case-matrix-v2/helpers-direct-exit.json",
+        "sha256": "29547dd0a174d064417cb531253765ea6b43ed1690d7ae20863d0e3fc58324f6"
+      },
+      "native_exit": 0,
+      "status": "PASS"
+    },
+    "matrix_current_check": {
+      "capture": {
+        "bytes": 1639,
+        "path": "docs/audits/math/reference/final-case-matrix-v2/matrix-check-final-exit.json",
+        "sha256": "ebcd84dbd18189bef98f4aa1c128fd351182f14ae9dfb880d5538a5b126f868b"
+      },
+      "native_exit": 0,
+      "status": "PASS"
+    },
+    "matrix_regression": {
+      "capture": {
+        "bytes": 1635,
+        "path": "docs/audits/math/reference/final-case-matrix-v2/matrix-regression-exit.json",
+        "sha256": "88f9c6c83621a03e0eb454067ba3d8b28690b9eebea1ad6385bce9a7b5f3f29d"
+      },
+      "native_exit": 0,
+      "status": "PASS"
+    },
+    "okf": {
+      "capture": {
+        "bytes": 864,
+        "path": "docs/audits/math/reference/final-case-matrix-v2/okf-direct-exit.json",
+        "sha256": "274e7440a490d9dd339a0658c0c8c3362f2e57f08b0f6792c8d31f4e1cbba77f"
+      },
+      "native_exit": 0,
+      "status": "PASS"
+    },
+    "source_regression": {
+      "capture": {
+        "bytes": 1631,
+        "path": "docs/audits/math/reference/final-case-matrix-v2/source-regression-exit.json",
+        "sha256": "4479944ce4d58cd23ab1b77a3422521258444430a284304ccd150566d4269748"
+      },
+      "native_exit": 0,
+      "status": "PASS"
+    }
+  },
+  "history": [
+    {
+      "actual_native_exit": 1,
+      "capture": {
+        "bytes": 1611,
+        "path": "docs/audits/math/reference/final-case-matrix-v2/docs-exit.json",
+        "sha256": "711c94e66c9fd0fb224efaaf7c5d2a116e91d39f44c7fb98a623c2862d6261b6"
+      },
+      "qualification": "Workflow-nonconformant nested PowerShell ancestry from exec_command PowerShell -> Python -> PowerShell -File; raw evidence preserved, not counted as conformant final gate."
+    },
+    {
+      "actual_native_exit": 0,
+      "capture": {
+        "bytes": 1630,
+        "path": "docs/audits/math/reference/final-case-matrix-v2/helpers-exit.json",
+        "sha256": "536ae668d201c27ca5ecf21cd18c9d4cce5f358c7b109a69f7a5246894523b78"
+      },
+      "qualification": "Workflow-nonconformant nested PowerShell ancestry from exec_command PowerShell -> Python -> PowerShell -File; raw evidence preserved, not counted as conformant final gate."
+    }
+  ],
+  "qualification": "Every outcome is the actual recorded native exit; no all-gates-zero assumption. Quiet application runner limitations in older packets remain unchanged.",
+  "strings": {
+    "reason": "No additional resource changes in this phase; retained75-file/761-key PASS and five named194 PASS are pinned in educational integration evidence.",
+    "status": "NOT_RUN"
+  }
+}

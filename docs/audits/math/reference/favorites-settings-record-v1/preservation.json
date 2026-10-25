@@ -1,0 +1,47 @@
+{
+  "all_historical_reference_bytes_preserved": true,
+  "application_configuration_tests_tooling_readonly": true,
+  "baseline_nonowned_pins": 7212,
+  "chronological_prefixes": [
+    {
+      "archive": "docs/audits/math/reference/favorites-settings-record-v1/before-01-inventory.md.snapshot",
+      "bytes": 126561,
+      "path": "docs/audits/math/inventory.md",
+      "sha256": "abc99307c22f408756f59cb3b2513cfc027bc2608661388bf7a70b2d245fe0a7"
+    },
+    {
+      "archive": "docs/audits/math/reference/favorites-settings-record-v1/before-02-report.md.snapshot",
+      "bytes": 315647,
+      "path": "docs/audits/math/report.md",
+      "sha256": "f142fd9fc00231afa4339f6a48584dd9a1da70f0ce8214755040b3e55cbf3717"
+    },
+    {
+      "archive": "docs/audits/math/reference/favorites-settings-record-v1/before-03-evidence.md.snapshot",
+      "bytes": 176175,
+      "path": "docs/audits/math/evidence.md",
+      "sha256": "6e280bc208c0f2ccb9d357efd3aa01bfbd2f523cfa31227dd14b5a679f601e94"
+    },
+    {
+      "archive": "docs/audits/math/reference/favorites-settings-record-v1/before-04-favorites-profiles.md.snapshot",
+      "bytes": 8339,
+      "path": "docs/features/favorites-profiles.md",
+      "sha256": "0d49d95dee17f6386b82d6bbd7edd638098e655fec4d26b72957b98e95d1341a"
+    },
+    {
+      "archive": "docs/audits/math/reference/favorites-settings-record-v1/before-05-audit-remediation.md.snapshot",
+      "bytes": 76176,
+      "path": "docs/audit-remediation.md",
+      "sha256": "b7e801067e44d5e721fdaf6f11baee223d3dc43ca752e3c55ecab2569416244b"
+    }
+  ],
+  "head_exact": true,
+  "index_exact": true,
+  "index_stage_exact": true,
+  "mismatches": [],
+  "other_407_routes_exact": true,
+  "outside_scope_status_exact": true,
+  "preservation_qualification": "All preexisting nonowned raw file hashes and outside-scope status exact; source/test/config/history bytes and inherited edits preserved. Optimistic coordinated sole-writer check, not arbitrary concurrency protection.",
+  "shared_index_baseline": null,
+  "shared_index_current": null,
+  "staged_diff_exact": true
+}

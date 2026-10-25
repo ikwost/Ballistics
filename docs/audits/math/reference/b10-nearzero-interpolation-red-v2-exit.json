@@ -1,0 +1,11 @@
+{
+    "completed_utc":  "2026-10-12T10:14:06.5499600Z",
+    "started_utc":  "2026-10-12T10:14:06.3619563Z",
+    "fresh_xml":  [
+
+                  ],
+    "class":  "BallisticTrajectoryNearZeroInterpolationTest",
+    "native_exit":  5,
+    "di_correctness":  "NOT_RUN no DI validation gate",
+    "module":  ":core:domain"
+}

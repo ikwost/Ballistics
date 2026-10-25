@@ -1,0 +1,97 @@
+{
+  "utc": "2026-10-15T16:37:57.709906+00:00",
+  "verified": {
+    "Shared": {
+      "originalRecords": 223,
+      "unchangedLive": 223,
+      "packetBreakdown": [
+        {
+          "path": "docs/audits/math/reference/shared-unit-regression-v1/review-manifest.json",
+          "unchangedLive": 146
+        },
+        {
+          "path": "docs/audits/math/reference/shared-unit-repair-v1/review-manifest.json",
+          "unchangedLive": 77
+        }
+      ]
+    },
+    "historicalTargetSupplement": {
+      "unchangedArtifacts": 37,
+      "reviewManifestUnchanged": true,
+      "historicalSourcePinsNotRepublished": true
+    },
+    "Target": {
+      "originalRecords": 24,
+      "unchangedLive": 23,
+      "archivedOriginalIndexes": 1,
+      "currentIndex": {
+        "path": "docs/audits/math/reference/target-async-repair-v1/index.md",
+        "bytes": 236,
+        "sha256": "10F6BA691B94E909C7C51AC9A4B57CE9F1848BF4B082CFE0A58D862494ABB8BE"
+      }
+    },
+    "timer-draft-wait-aware-reg-v1": {
+      "originalRecords": 123,
+      "unchangedLive": 121,
+      "archivedOriginalIndexes": 2,
+      "sourceContainer": {
+        "path": "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/review-manifest.json",
+        "bytes": 33489,
+        "sha256": "F778B8A8C6048FCEDF567463FBB428CAB086CDE2950FBDBE47CE7FB8BD9A4C2C"
+      }
+    },
+    "timer-draft-wait-aware-reg-v2": {
+      "originalRecords": 126,
+      "unchangedLive": 125,
+      "archivedOriginalIndexes": 1,
+      "sourceContainer": {
+        "path": "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/review-manifest.json",
+        "bytes": 34235,
+        "sha256": "C6693AE7297F8A923EC73E98051DE4A25855D48968D4FF5365A64F1213416FB1"
+      }
+    },
+    "H04": {
+      "originalRecords": 22,
+      "unchangedRecordedLive": 19,
+      "historicalTestAliases": 2,
+      "archivedOriginalReport": 1,
+      "frozenCopyRecordsIncludedIn19": true,
+      "sourceContainer": {
+        "path": "docs/audits/math/reference/h04-route-reentry-reg-v1/manifest.json",
+        "bytes": 4786,
+        "sha256": "654D14784AEAE997026BF8A922F4C2B354440E78D65210B80ECF9DB9B4D140E7"
+      },
+      "currentLiveTestsClaimedUnchanged": false
+    }
+  },
+  "protectedPins": [
+    {
+      "path": "scripts/agent/verify_okf.ps1",
+      "bytes": 1178,
+      "sha256": "58ACB4934E2427359DB5DB2945B6843B854F08F3AE847E20D7E30787AC3F1E37"
+    },
+    {
+      "path": "scripts/okf/okf.py",
+      "bytes": 15594,
+      "sha256": "C917A67D4F9AE4D10D5C17888EAF7EBA0D2885D45A7E303A0633DFEFDF9D9A9D"
+    },
+    {
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
+      "bytes": 14031,
+      "sha256": "A1B503AA8D1261A610371DD323A190CF8DC0E744F2C032783D2F5B2FA4587734"
+    }
+  ],
+  "currentScanPair": [
+    {
+      "path": "docs/audits/math/source-scan-current.md",
+      "bytes": 249975,
+      "sha256": "BD6F56001DE8C516E52F509FBA2872B1F2BCC36EF3FD3067A2BC4D1E058962C3"
+    },
+    {
+      "path": "docs/audits/math/source-scan-current.manifest.json",
+      "bytes": 2726281,
+      "sha256": "DF217E843DEB0192F2691F1C85B674D46C5BBDD464CB8C50F892DE68E560F366"
+    }
+  ],
+  "scope": "Application tests, frozen copies, original source manifests and Target supplement remain immutable. Baseline diff/status captured; targeted byte evidence does not assert a new universal source audit."
+}

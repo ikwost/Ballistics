@@ -1,0 +1,37 @@
+{
+  "class": "BallisticAmmunitionTemperaturePresentationTest",
+  "module": "app",
+  "native_exit": 1,
+  "tests": "4",
+  "failures": "2",
+  "errors": "0",
+  "timestamp": "2026-10-13T11:02:00.572Z",
+  "xml_sha256": "1848d296b2f3cb70982b6eef08c651e362287f832a51fc19c274bd6cf431e030",
+  "xml_snapshot": "presentation-red.xml.snapshot",
+  "testcases": [
+    {
+      "name": "enabledTableKeepsManualMetricVelocityEditableWithoutControlledBadge",
+      "outcome": "FAIL",
+      "type": "java.lang.AssertionError",
+      "message": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: ((SetText is defined) && (Text + InputText + EditableText contains '800' (ignoreCase: false)))\n"
+    },
+    {
+      "name": "disabledTableKeepsManualVelocityEditableControl",
+      "outcome": "PASS",
+      "type": null,
+      "message": null
+    },
+    {
+      "name": "enabledTableKeepsManualFpsVelocityEditableWithoutControlledBadge",
+      "outcome": "FAIL",
+      "type": "java.lang.AssertionError",
+      "message": "java.lang.AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: ((SetText is defined) && (Text + InputText + EditableText contains '2800' (ignoreCase: false)))\n"
+    },
+    {
+      "name": "enabledTableRetainsToggleAddAndRemoveCallbacks",
+      "outcome": "PASS",
+      "type": null,
+      "message": null
+    }
+  ]
+}

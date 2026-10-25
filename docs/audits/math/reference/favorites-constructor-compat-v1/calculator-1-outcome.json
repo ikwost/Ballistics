@@ -1,0 +1,56 @@
+{
+  "class": "StabilityCalculatorTest",
+  "module": ":core:domain",
+  "command": "& ./scripts/agent/run_test.ps1 -Class StabilityCalculatorTest -Module :core:domain -q",
+  "native_exit": 0,
+  "started_utc": "2026-10-13T16:41:58.1175054Z",
+  "ended_utc": "2026-10-13T16:41:59.0331561Z",
+  "init_script": false,
+  "di_bypass": false,
+  "tests": 4,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "timestamp": "2026-10-13T11:27:46.733Z",
+  "xml_source": "core\\domain\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.domain.util.StabilityCalculatorTest.xml",
+  "xml_sha256": "60cdcb88951a1718395ce2363ab364ead94736735a72587b218bd22f8427f341",
+  "xml_snapshot": "calculator-1.xml.snapshot",
+  "testcases": [
+    {
+      "name": "slowTwist_isUnstable",
+      "outcome": "PASS"
+    },
+    {
+      "name": "zeroOrNegativeInputs_returnsZero",
+      "outcome": "PASS"
+    },
+    {
+      "name": "standard65Creedmoor_isOptimal",
+      "outcome": "PASS"
+    },
+    {
+      "name": "marginalTwist_isMarginal",
+      "outcome": "PASS"
+    }
+  ],
+  "tested_source_pins": [
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+      "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+      "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/StabilityCalculatorTest.kt",
+      "sha256": "b854ddcd2339069e13d664f288ec876729ac8be1ccaccaf9590d7defd0257eba"
+    }
+  ],
+  "xml_file_modified_utc": "2026-10-13T16:41:58.975688+00:00",
+  "fresh_xml": true
+}

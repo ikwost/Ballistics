@@ -1,0 +1,11 @@
+{
+  "attempt": 1,
+  "native_status": "NOT_EXECUTED",
+  "wrapper_exit": 1,
+  "tool_capture": "5ff85d",
+  "reason": "subprocess.Popen failed before child creation: FileNotFoundError WinError 2. powershell.exe was absent from executable PATH. Absolute installed executable is used in attempt2.",
+  "original_capture_script_preserved": true,
+  "original_prelaunch_preserved": true,
+  "full_original_tool_trace_bytes": "UNAVAILABLE in repository; tool transcript retained",
+  "application_sources_tests_fixture_tolerances_changed": false
+}

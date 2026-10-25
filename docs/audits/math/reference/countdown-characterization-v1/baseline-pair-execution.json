@@ -1,0 +1,37 @@
+{
+  "outcome": "PASS",
+  "results": [
+    {
+      "attempt": "vm-attempt1",
+      "helper_exit": 0,
+      "native_exit": 0,
+      "outcome": "PASS",
+      "suite": {
+        "name": "com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownCharacterizationTest",
+        "tests": "8",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-18T15:41:48.314Z",
+        "hostname": "ELIYAHUOST",
+        "time": "2.167"
+      }
+    },
+    {
+      "attempt": "header-attempt1",
+      "helper_exit": 0,
+      "native_exit": 0,
+      "outcome": "PASS",
+      "suite": {
+        "name": "com.eli.ballisticspec.ui.sniper.SniperStageCountdownHeaderCharacterizationTest",
+        "tests": "8",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-18T15:42:12.646Z",
+        "hostname": "ELIYAHUOST",
+        "time": "14.555"
+      }
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "status": "O05 append-only documentation frozen; final high doc review PENDING.",
+  "proof": "o05-doc-final-proof.json",
+  "protected": [
+    {
+      "packet": "o05-final-source-review-packet.json",
+      "sha256": "23094A4EB9340CC02869BC6621298F51D7AAC3296372E8ECA40A476F9088FB50",
+      "pins_checked": 50,
+      "authorized_exceptions": [
+        {
+          "path": "docs/audits/math/reference/o05-index-green-helper-output.txt",
+          "reason": "Approved UTF16 log hygiene; exact original bytes preserved",
+          "historical_archive": "docs/audits/math/reference/o05-index-green-helper-output.txt.utf16.raw",
+          "historical_sha256": "F98FF49A12EA3935947655996F63107028B9A156C0239A04ABF837CFA061B5C6",
+          "current_sha256": "9BB26036232ACE673BD9549FF1AB411C2CD6F24681035BFF4A4865002F23B4E2"
+        },
+        {
+          "path": "docs/audits/math/reference/o05-native-green-helper-output.txt",
+          "reason": "Approved UTF16 log hygiene; exact original bytes preserved",
+          "historical_archive": "docs/audits/math/reference/o05-native-green-helper-output.txt.utf16.raw",
+          "historical_sha256": "0063F149474CBBD7C30B9E78E202957470D07284C691155D8992E1EB17C4EC6E",
+          "current_sha256": "A8DA61F91AC43665D183012D5E932BC613F7F577D77D02D02E8FE718E25EA7A5"
+        }
+      ],
+      "unapproved_mismatches": 0
+    },
+    {
+      "packet": "o05-corrected-controls-review-packet.json",
+      "sha256": "8537F4F3178B02269ACCBD3C023D7C1EB6F586A5148FD02F37855D538D595756",
+      "pins_checked": 97,
+      "authorized_exceptions": [
+        {
+          "path": "docs/audits/math/reference/o05-modal-diagnostic-helper-output.txt",
+          "reason": "Approved UTF16 log hygiene; exact original bytes preserved",
+          "historical_archive": "docs/audits/math/reference/o05-modal-diagnostic-helper-output.txt.utf16.raw",
+          "historical_sha256": "9AB4B74711358BB581B3CD20F7A0B16B91CFC3F4C3F6E5CF0B80CFFE4E12AC82",
+          "current_sha256": "36E43BA4043BA7BA931FBCBA91BEC6701EB7C375546ED4510CBF009194BE6235"
+        },
+        {
+          "path": "docs/audits/math/reference/o05-native-controls-red-helper-output.txt",
+          "reason": "Approved UTF16 log hygiene; exact original bytes preserved",
+          "historical_archive": "docs/audits/math/reference/o05-native-controls-red-helper-output.txt.utf16.raw",
+          "historical_sha256": "91D872471AC24DE1C9C2A4340971E2F57B6E4284194AC01BFA280E918C9FD975",
+          "current_sha256": "1350B4F913D9CE2AAC7573F7642A2D3A92C5E5CD504CFEE8B970558C9413BB16"
+        },
+        {
+          "path": "docs/audits/math/reference/o05-native-controls3-actual-helper-output.txt",
+          "reason": "Approved UTF16 log hygiene; exact original bytes preserved",
+          "historical_archive": "docs/audits/math/reference/o05-native-controls3-actual-helper-output.txt.utf16.raw",
+          "historical_sha256": "505BB5B038C8C7882E5545D3B6D192B374034B8FC335413A496E795F48CE295E",
+          "current_sha256": "F18AE078374ED50DAF0550C56001AC464569FE6DDFD9FF2CCCF545966E604D49"
+        },
+        {
+          "path": "docs/audits/math/reference/o05-native-controls3-red-helper-output.txt",
+          "reason": "Approved UTF16 log hygiene; exact original bytes preserved",
+          "historical_archive": "docs/audits/math/reference/o05-native-controls3-red-helper-output.txt.utf16.raw",
+          "historical_sha256": "0958CE71128E23C9CC40585FF79B414E5FAF26104B911A20D1676F501D4152A7",
+          "current_sha256": "F198360E15DF5A9689F955B027D239F31E31A66235480D973113D1C8B67DF5D2"
+        }
+      ],
+      "unapproved_mismatches": 0
+    },
+    {
+      "packet": "o05-stage2-baseline-review-packet.json",
+      "sha256": "B8D4E0AA173134B94B763385D999959F0593D8F0BF93E296DF14898ACAF7153D",
+      "pins_checked": 73,
+      "authorized_exceptions": [
+        {
+          "path": "app/src/test/java/com/eli/ballisticspec/ui/picker/BallisticWheelPickerBoundaryTest.kt",
+          "reason": "Previously approved test-control selectors/routing; old bytes archived",
+          "historical_archive": "docs/audits/math/reference/o05-modal-controls-before-diagnostic.kt.snapshot"
+        },
+        {
+          "path": "docs/audits/math/reference/o05-index-red-helper-output.txt",
+          "reason": "Approved UTF16 log hygiene; exact original bytes preserved",
+          "historical_archive": "docs/audits/math/reference/o05-index-red-helper-output.txt.utf16.raw",
+          "historical_sha256": "DED72F162039E01C1951C54F0230E1BDF91BB81F15825C05867EC8F8A4FDF9EB",
+          "current_sha256": "E6030DD6D6CAF9D71D466AE6A7000CC9767A33EA9382383609518EA64DD10797"
+        },
+        {
+          "path": "docs/audits/math/reference/o05-native-red-helper-output.txt",
+          "reason": "Approved UTF16 log hygiene; exact original bytes preserved",
+          "historical_archive": "docs/audits/math/reference/o05-native-red-helper-output.txt.utf16.raw",
+          "historical_sha256": "97318C814A37712516439048FCF942BB992D0F6C8B4576A970B8914E1E455977",
+          "current_sha256": "8DED516E9E8FBA26A10FE86C2DC8E79F246BC729815579C8E7750C0ED3115B02"
+        },
+        {
+          "path": "docs/audits/math/reference/o05-native-red2-helper-output.txt",
+          "reason": "Approved UTF16 log hygiene; exact original bytes preserved",
+          "historical_archive": "docs/audits/math/reference/o05-native-red2-helper-output.txt.utf16.raw",
+          "historical_sha256": "F918F40B40D20BD930B682A20A32864A6612D1C95ABD6D25DB4389201DDBDA8C",
+          "current_sha256": "FEF923A9AC66952C2490C56902E734804D6A6DF0BA8C2631EDCCE086840BCC51"
+        }
+      ],
+      "unapproved_mismatches": 0
+    },
+    {
+      "packet": "w08-ui-final-review-packet.json",
+      "sha256": "9BBD1196D2D5D9508C59A186A2A81FBC3ED3BFD7783D3BD8CC770982ABEB4D72",
+      "pins_checked": 636,
+      "authorized_exceptions": [],
+      "unapproved_mismatches": 0
+    },
+    {
+      "packet": "w08-documentation-corrected-review-packet.json",
+      "sha256": "B69CA7D5C4FE8C63E024CBA6A74B1285457462B7B18A6142A6DCBCE97054BB00",
+      "pins_checked": 32,
+      "authorized_exceptions": [
+        {
+          "path": "docs/architecture/implementation-status.md",
+          "reason": "Parent-authorized append-only O05 checkpoint; old prefix byte-exact",
+          "prefix_snapshot": "docs/audits/math/reference/o05-doc-before-docs-architecture-implementation-status.md.snapshot"
+        },
+        {
+          "path": "docs/audit-remediation.md",
+          "reason": "Parent-authorized append-only O05 checkpoint; old prefix byte-exact",
+          "prefix_snapshot": "docs/audits/math/reference/o05-doc-before-docs-audit-remediation.md.snapshot"
+        },
+        {
+          "path": "docs/audits/math/evidence.md",
+          "reason": "Parent-authorized append-only O05 checkpoint; old prefix byte-exact",
+          "prefix_snapshot": "docs/audits/math/reference/o05-doc-before-docs-audits-math-evidence.md.snapshot"
+        },
+        {
+          "path": "docs/audits/math/inventory.md",
+          "reason": "Parent-authorized append-only O05 checkpoint; old prefix byte-exact",
+          "prefix_snapshot": "docs/audits/math/reference/o05-doc-before-docs-audits-math-inventory.md.snapshot"
+        },
+        {
+          "path": "docs/audits/math/report.md",
+          "reason": "Parent-authorized append-only O05 checkpoint; old prefix byte-exact",
+          "prefix_snapshot": "docs/audits/math/reference/o05-doc-before-docs-audits-math-report.md.snapshot"
+        },
+        {
+          "path": "docs/features/sniper-mode.md",
+          "reason": "Parent-authorized append-only O05 checkpoint; old prefix byte-exact",
+          "prefix_snapshot": "docs/audits/math/reference/o05-doc-before-docs-features-sniper-mode.md.snapshot"
+        }
+      ],
+      "unapproved_mismatches": 0
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "sha256": "FECD186493D2DCF2DC0796EC64321B4CB2E1EE74AD46DBE7747B2BC8A569B5B9"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "sha256": "09F38BA3868C607CD82BB3EC83E1F3474F77B2778233B1351772479B44F89AAA"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "sha256": "2D75106DF430C1224AC0FF8BB99323E5F303C4E4C7CCF188BE57A7CADF8E8654"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "sha256": "E037FBE76FA9ACFBE5C3625BBE4F7D4E84C1EC4DBD30F952ACEFBA617D1B2597"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-append-proof.json",
+      "sha256": "61C8D65DB0FE02A291325BA7139695F14AA2DAF4BDB3D4D69BCFF83B718839C4"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-before-docs-architecture-implementation-status.md.snapshot",
+      "sha256": "545AFB2CD293DC7B29C23F93FF27340EB9AEB6C55C31C61BA656716C0F7F9A35"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-before-docs-audit-remediation.md.snapshot",
+      "sha256": "37CF770A9F959345075940739DB91117012D539D12FCFD56EA6FEDA85E291D6E"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-before-docs-audits-math-evidence.md.snapshot",
+      "sha256": "D5736C7BBB88894926E2BE1973E323E2A629D691DDF3F823025C26E9853FD86C"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-before-docs-audits-math-inventory.md.snapshot",
+      "sha256": "5BD980BE59120E02F27D0C786DEC277E1C32E8664B674FEEB6E1373C3DA66AD4"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-before-docs-audits-math-report.md.snapshot",
+      "sha256": "A743B29896E843436906966B09FB5FE766C6D0BA283C4EB4FCE1CFAF4756B782"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-before-docs-features-sniper-mode.md.snapshot",
+      "sha256": "24213EC1686903463B78B0FE8809A2681058541C2C3487A22DB870757F8EA7B1"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-diff-final-output.txt",
+      "sha256": "8562F97D6076F00AE2D3C18F9A46F75D4C66D4949FFC01FBD3F96F81B1227C87"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-diff-hygiene-green.txt",
+      "sha256": "8562F97D6076F00AE2D3C18F9A46F75D4C66D4949FFC01FBD3F96F81B1227C87"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-docs-architecture-implementation-status.md.diff",
+      "sha256": "D083C579B3C560E84B5DCEBF7AC156E329AE17DAF2D1108E54EEE627B3795020"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-docs-audit-remediation.md.diff",
+      "sha256": "5D5D6AD1E74742CD69F7EA0451EFBDA550F5FA89AABCE6F541D08BE629A024E3"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-docs-audits-math-evidence.md.diff",
+      "sha256": "2BB0B010A47EE85D3A2F901529E74CBAE8593C55764D0CEC207EF0FA90B70979"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-docs-audits-math-inventory.md.diff",
+      "sha256": "B61EF96D20EEBE322C7444001F8B5407093124A4F2D5C9644201A4C2F71B2A36"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-docs-audits-math-report.md.diff",
+      "sha256": "53059CAB74AD8FE41544D4B7BC5925021DAF88DD1EBD9AC819B64F115B2FC8D7"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-docs-features-sniper-mode.md.diff",
+      "sha256": "9726D566EF50C994CC10645A567FCCFA04999FA1C0BEB0A70DC31FE1061BA4D5"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-final-freeze.py",
+      "sha256": "B1D38C55241232E41827D9C097CF3888CBE72AA9CAAFDAF5430AEE293578961D"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-final-gates.json",
+      "sha256": "C5450AF2122D33163A2726D1B70C7A2FE9AFCBE0AEFC2F1AABD06B5248684D5F"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-final-proof.json",
+      "sha256": "24103FF6E6BAFDF503F5DC290269F6A3422980B62A43FA6711824DE8A837BA74"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-gate-outcomes.json",
+      "sha256": "79FEC40512C3A2C97C60B0181F6C9A9E2C8DE7C10B557DCEDA9C51244F282CC3"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-verify-final-output.txt",
+      "sha256": "D255ACA1C3458F62A165443536206113E09680F44162121A879CA8B1E5F528EF"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-verify-hygiene-green.txt",
+      "sha256": "08E2C6189CE87991B20C2AB0713B1F241549E78F5FFEDC5A54E6F30F5F575329"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-doc-verify-output.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-documentation-append.py",
+      "sha256": "65B3826667D6EC4D1DFAD443B2F6A4099A17ABF2AD3FB9F991D4A1545E8A013C"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-index-green-helper-output.txt",
+      "sha256": "9BB26036232ACE673BD9549FF1AB411C2CD6F24681035BFF4A4865002F23B4E2"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-index-green-helper-output.txt.utf16.raw",
+      "sha256": "F98FF49A12EA3935947655996F63107028B9A156C0239A04ABF837CFA061B5C6"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-index-red-helper-output.txt",
+      "sha256": "E6030DD6D6CAF9D71D466AE6A7000CC9767A33EA9382383609518EA64DD10797"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-index-red-helper-output.txt.utf16.raw",
+      "sha256": "DED72F162039E01C1951C54F0230E1BDF91BB81F15825C05867EC8F8A4FDF9EB"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-log-hygiene-final-proof.json",
+      "sha256": "EC621FB917E20D830BD40535795B9BC19C5B1F46184758AB73C2A6BB5EBED2E0"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-log-hygiene-predeclared-plan.json",
+      "sha256": "B7B54EAE8B3A5E5844B75BD20CF48442ABF262BDDDC6D0AB5426C4B94836E190"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-log-hygiene-repair.py",
+      "sha256": "32B34AF14456F256EEA9DBB5AC8FF0BC4AF26D9831F9E07EEBE213DFF1455C0D"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-helper-output.txt",
+      "sha256": "36E43BA4043BA7BA931FBCBA91BEC6701EB7C375546ED4510CBF009194BE6235"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-helper-output.txt.utf16.raw",
+      "sha256": "9AB4B74711358BB581B3CD20F7A0B16B91CFC3F4C3F6E5CF0B80CFFE4E12AC82"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-helper-output.txt",
+      "sha256": "1350B4F913D9CE2AAC7573F7642A2D3A92C5E5CD504CFEE8B970558C9413BB16"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-helper-output.txt.utf16.raw",
+      "sha256": "91D872471AC24DE1C9C2A4340971E2F57B6E4284194AC01BFA280E918C9FD975"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-helper-output.txt",
+      "sha256": "F18AE078374ED50DAF0550C56001AC464569FE6DDFD9FF2CCCF545966E604D49"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-helper-output.txt.utf16.raw",
+      "sha256": "505BB5B038C8C7882E5545D3B6D192B374034B8FC335413A496E795F48CE295E"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-red-helper-output.txt",
+      "sha256": "F198360E15DF5A9689F955B027D239F31E31A66235480D973113D1C8B67DF5D2"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-red-helper-output.txt.utf16.raw",
+      "sha256": "0958CE71128E23C9CC40585FF79B414E5FAF26104B911A20D1676F501D4152A7"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-green-helper-output.txt",
+      "sha256": "A8DA61F91AC43665D183012D5E932BC613F7F577D77D02D02E8FE718E25EA7A5"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-green-helper-output.txt.utf16.raw",
+      "sha256": "0063F149474CBBD7C30B9E78E202957470D07284C691155D8992E1EB17C4EC6E"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-red-helper-output.txt",
+      "sha256": "8DED516E9E8FBA26A10FE86C2DC8E79F246BC729815579C8E7750C0ED3115B02"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-red-helper-output.txt.utf16.raw",
+      "sha256": "97318C814A37712516439048FCF942BB992D0F6C8B4576A970B8914E1E455977"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-red2-helper-output.txt",
+      "sha256": "FEF923A9AC66952C2490C56902E734804D6A6DF0BA8C2631EDCCE086840BCC51"
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-red2-helper-output.txt.utf16.raw",
+      "sha256": "F918F40B40D20BD930B682A20A32864A6612D1C95ABD6D25DB4389201DDBDA8C"
+    },
+    {
+      "path": "docs/audits/math/report.md",
+      "sha256": "FF6222773AE3F0A434F6955F0F6CD61251380D9AE214A7FD34AF2C2B208E821E"
+    },
+    {
+      "path": "docs/features/sniper-mode.md",
+      "sha256": "E407B7B8D814C67E680C39024B3E5C916D388E0754ABBBCD96742D6F22F9FF4F"
+    }
+  ]
+}

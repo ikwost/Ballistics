@@ -1,0 +1,232 @@
+{
+  "checkpoint": "2026-10-07",
+  "scope": "W14/W19 bounded optical mapping and unsupported range suppression; final source preserving packet awaiting high review",
+  "baseline": {
+    "Canvas": "61291B4A4B3275EE06817C36872887FEA804E65BCAB35D4E6AF92053050C95F0",
+    "scopeContent": "69666870B8288AFDFE77D2D963966B309F5805DD170E04938EF277AF88FEC916",
+    "model": "411E484BC531706BE55DAA3399A030C2207DF472C4E1B10BFFE11C1FC6843DEE"
+  },
+  "files": [
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometry.kt",
+      "sha256": "72A11F57E9F6CDB9284B5CF0DEB23C78018EE69151F0FA4DED0957EFA5E78C0A"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt",
+      "sha256": "183ACB25AE49FADA767D342CAD038C51B48B9374B2C31585A41DF068F1858049"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleScopeOrCardContent.kt",
+      "sha256": "A2DD1CCE98A32D40466E46E0BD904898C5407CDC2B333666E9747EDFF6F00DDC"
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
+      "sha256": "1AA1AB87163D49DCFBA3663D8377629C83BCD952EBAB81E4C96D7B14563162C9"
+    },
+    {
+      "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometryTest.kt",
+      "sha256": "0280B67E8A9616F36A54D3B080C3352BA108AC889EF4C3D30EBF3E21FDFD69D3"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/ReticleCanvasViewTest.kt",
+      "sha256": "B1720F094027EEE6174BBEF6D4E81D2BA5DC50C1368259B108BC072D9D2D7BA2"
+    }
+  ],
+  "evidence": [
+    {
+      "file": "w14-geometry-build-failure-stale-prerepair.xml",
+      "sha256": "EB6887D89D9B6E226E2D221D45DE5A3C32A386BC7518EB4825653A2A57A4CEA6",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.components.ReticleCanvasGeometryTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "5",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:04:43.575Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.041"
+    },
+    {
+      "file": "w14-geometry-canvas-integrated-prerepair.xml",
+      "sha256": "EB6887D89D9B6E226E2D221D45DE5A3C32A386BC7518EB4825653A2A57A4CEA6",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.components.ReticleCanvasGeometryTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "5",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:04:43.575Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.041"
+    },
+    {
+      "file": "w14-geometry-extraction-prerepair.xml",
+      "sha256": "07CDEBEB6367C4ADFBE5BBD0B98ED0FFA6CC4BBC3E07F8E3B26016514C8D1562",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.components.ReticleCanvasGeometryTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "5",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:03:18.167Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.049"
+    },
+    {
+      "file": "w14-geometry-mixed-source-superseded-green.xml",
+      "sha256": "0A57A9A0B3DD136B7C9E3241A7FCE9C98FBC3562FFE6E725360018A54B4F564D",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.components.ReticleCanvasGeometryTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:08:31.130Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.025"
+    },
+    {
+      "file": "w14-geometry-source-preserving-postrepair.xml",
+      "sha256": "093C06A71A13E9BA4005B282D2C4E188AED8CDF100440C4913482CB3A9B31051",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.components.ReticleCanvasGeometryTest",
+      "tests": "9",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:11:47.481Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.026"
+    },
+    {
+      "file": "w14-geometry-source-preserving-prerepair.xml",
+      "sha256": "6B66C4C590522750C4035246460EAEC42B6F14C4B99552CD779B8F16B50AAA8F",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.components.ReticleCanvasGeometryTest",
+      "tests": "9",
+      "skipped": "0",
+      "failures": "5",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:11:20.353Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.043"
+    },
+    {
+      "file": "w14-viewmodel-magnification-postrepair.xml",
+      "sha256": "B5B1A4BE17540A90A4E3E0CA4E18F65931455978F12F49AD79051E4402D62832",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.SniperViewModelTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:12:49.417Z",
+      "hostname": "ELIYAHUOST",
+      "time": "1.5"
+    },
+    {
+      "file": "w14-viewmodel-selection-postrepair.xml",
+      "sha256": "955F28F33D9BF353A2845BD567B03ACFA1E537D9231DB6B00C6F0D9C38A0AD23",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.SniperViewModelTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:12:55.377Z",
+      "hostname": "ELIYAHUOST",
+      "time": "1.253"
+    },
+    {
+      "file": "w19-native-canvas-frozen-clock-prerepair.xml",
+      "sha256": "268A9C363596DE3B62FC1D3ECA5AEBB16F9BF8ADD615F855795280A0955C1B7B",
+      "name": "com.eli.ballisticspec.ui.sniper.ReticleCanvasViewTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "5",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:07:00.420Z",
+      "hostname": "ELIYAHUOST",
+      "time": "10.518"
+    },
+    {
+      "file": "w19-native-canvas-postrepair.xml",
+      "sha256": "79F2E3E53D90FAED1C01FE7ECBAD28A963E45FA39C22398918A6B7D528B2AC7E",
+      "name": "com.eli.ballisticspec.ui.sniper.ReticleCanvasViewTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:11:49.921Z",
+      "hostname": "ELIYAHUOST",
+      "time": "10.193"
+    },
+    {
+      "file": "w19-native-canvas-prerepair.xml",
+      "sha256": "4A64D557F93CB7B390F65E465B02E481145F289712DE2B3A2E85E6B40C6780E8",
+      "name": "com.eli.ballisticspec.ui.sniper.ReticleCanvasViewTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "5",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:04:15.561Z",
+      "hostname": "ELIYAHUOST",
+      "time": "15.005"
+    }
+  ],
+  "sourceArchives": [
+    {
+      "file": "w14-canvas-helper-integrated-prerepair.kt",
+      "sha256": "DF12A623948539F647045397F5FCFBB8CD15C10750878B084FD4FECA5DA01D42"
+    },
+    {
+      "file": "w14-canvas-mixed-source-superseded-green.kt",
+      "sha256": "14C0F70C3FED5164626D00F91AB7EF267A82103209B8E6F8703E6927737D9C3B"
+    },
+    {
+      "file": "w14-canvas-original.kt",
+      "sha256": "61291B4A4B3275EE06817C36872887FEA804E65BCAB35D4E6AF92053050C95F0"
+    },
+    {
+      "file": "w14-canvas-source-preserving-prerepair.kt",
+      "sha256": "7927BE017E2E9384A6D0F87B9599C8C05EFE9988CD7127BD61EF364CD5DB3BBD"
+    },
+    {
+      "file": "w14-geometry-helper-mixed-source-superseded-green.kt",
+      "sha256": "4BB267F58B33D4506367F7867B12A997784218B9724A73820E640663807C45C7"
+    },
+    {
+      "file": "w14-geometry-helper-prerepair.kt",
+      "sha256": "B20B50D00D3CD8BC3F48EAF109D0560003CA4561250C24CEF6A3BFD8C7F1C2B3"
+    },
+    {
+      "file": "w14-geometry-helper-source-preserving-prerepair.kt",
+      "sha256": "ACA5D9A6B11EAEB0E7B43D784B1D9757A18F8DBC7C0C9F12B25C1965136A7472"
+    }
+  ],
+  "geometry": {
+    "marks": "base(lens/26MIL or/80MOA)*gesture",
+    "physical": "marks*existing zoomStadiaScale; FFP1 or SFPcurrent/calibrated",
+    "hold": "existing stored elevationMoa/windageMoa fields for MOA, existing MIL fields for MIL; convert dialMIL once before projection",
+    "lead": "signed hold component -lead; abs(lead)>.05 threshold; convertMIL once for MOA",
+    "target": "sizeCm*10/rangeMIL, existing conversion toMOA once, physical mapping before4dp artistic floor",
+    "tolerances": "0.001px and ratio1e-5; independent storedMOA8/6 vs MIL99/-99 fixture preserved"
+  },
+  "nativeEvidence": {
+    "mode": "Robolectric SDK34 NATIVE; frozen Compose clock",
+    "RED": "w19-native-canvas-frozen-clock-prerepair.xml 5cases/5failures; 4 actual pixel differences and existingchip",
+    "GREEN": "w19-native-canvas-postrepair.xml5/5 zeroerrors/skips; flagfalse/true identical every actualnativepixel for MIL/MOA and null/non-nullsolution; nonuniform renderedcontent required; chip absent"
+  },
+  "stageQualifications": [
+    "Initial extracted+integrated8/5RED and8/8GREEN supersededmixedsource: MOA overlays wrongly canonicalized fromMIL; retained but not source-equivalent evidence",
+    "Corrected source-preserving9/5RED keeps oldscale/sign while independentstoredMOAfieldtest passes; final9/9GREEN changes onlyapprovedscale/sign/finiteopticalguards",
+    "One mechanicaldotvariablecompilefailure generated no new test XML; staleRED copy retained with explicitbuild-failure-stale-prerepair filename, not countedasnewtest",
+    "OriginalCanvas archive reconstructed by reversing only own extraction in an artifact and exactSHAverified; productionneverwholefilerestored",
+    "FinalunuseddialedWindUnits declaration removed afterGREEN; no executable behavior changed"
+  ],
+  "primaryProvenance": {
+    "focalPlane": "https://www.leupold.com/blog/post/front-focal-plane-optics-vs-rear-focal-plane-optics",
+    "existingPacket": "docs/audits/math/evidence.md W14 manufacturer fixture; no field optical calibration claim"
+  },
+  "remaining": [
+    "Built-in reticle catalog FFP only; SFP tested supported model/directCanvaspath, not pickerreachability",
+    "Calibration getter below1x floor preserved/unverified; positiveFloatoverflowscales suppress unsupportedmapping",
+    "Stage distance-squared placement heuristic W15 unchanged; physical scaling repair doesnotfix trajectorycontext",
+    "Target sizing/ocular artistic floors preserved, not precisionmetrology",
+    "W19 public prop/state/toggle action retained forcompatibility; controlandfabricatedlabels removed; no replacementrangeinverse",
+    "Hardwareopticalcalibration, distortion, devicegestures and performance timing NOT_RUN; O(elements+stageTargets) sourceonly, no speedclaim",
+    "No emulator/device/ARTEMIS/resources/API/storage changes"
+  ]
+}

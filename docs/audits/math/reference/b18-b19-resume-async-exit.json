@@ -1,0 +1,10 @@
+{
+    "failures":  "0",
+    "errors":  "0",
+    "module":  ":feature:sniper:impl",
+    "native_exit_code":  0,
+    "source_sha256":  "1C4ACADCC7B316E6F35922046AE3EB487B2235689A8F59B5555ADE6564D36DDC",
+    "tests":  "20",
+    "started_utc":  "2026-10-12T04:43:09.4687322Z",
+    "class":  "SniperAsyncPublicationTest"
+}

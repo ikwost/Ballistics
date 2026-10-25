@@ -1,0 +1,103 @@
+{
+  "status": "W22 new-helper cancellation regression frozen before any compensated-sum repair",
+  "baseline": {
+    "name": "com.eli.ballisticspec.feature.sniper.ui.components.WezCentroidCancellationTest",
+    "tests": "4",
+    "skipped": "0",
+    "failures": "3",
+    "errors": "0",
+    "timestamp": "2026-10-08T14:46:52.490Z",
+    "hostname": "ELIYAHUOST",
+    "time": "0.009"
+  },
+  "cases": [
+    {
+      "name": "pairedPermutationHasSameExactMean",
+      "first_failure": null
+    },
+    {
+      "name": "yCancellationRetainsBothUnitContributions",
+      "first_failure": "java.lang.AssertionError: expected:<0.5> but was:<0.25>"
+    },
+    {
+      "name": "reversedXSequenceHasSameExactMean",
+      "first_failure": "java.lang.AssertionError: expected:<0.5> but was:<0.0>"
+    },
+    {
+      "name": "xCancellationRetainsBothUnitContributions",
+      "first_failure": "java.lang.AssertionError: expected:<0.5> but was:<0.25>"
+    }
+  ],
+  "reference": "Exact actual storedFloat1e20 integer100000002004087734272; Fraction exactmean1/2, absolute1e-8cm predeclared; explicit sequentialDouble comparison not PythonbuiltinFloat sum.",
+  "attribution": "Current newly introduced helper484FC, not original-app baseline. X/Y/reversal genuineRED; pairedHuge cancellation permutation alreadyPASS. Moderate nativepixels unrelated; no helperpatch.",
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/w22-centroid-cancellation-predeclared.json",
+      "sha256": "9C50402AE68779FDBC428454E91A07AB2CE45B1803A648A3584B220413EA5220"
+    },
+    {
+      "path": "docs/audits/math/reference/w22-centroid-cancellation-prerepair.xml",
+      "sha256": "97AA68D330D45F9735BC2AAF2CCAE11A9BE62EF3C9C9AE4F3B9A017AE78C9733"
+    },
+    {
+      "path": "docs/audits/math/reference/w22-centroid-cancellation-pretest.kt.snapshot",
+      "sha256": "318197D1FD7FB641E3D32609D1060E266DA7F4FD67F6B265893F34CCED68B54D"
+    },
+    {
+      "path": "docs/audits/math/reference/w22-centroid-cancellation-red-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w22-centroid-cancellation-red-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w22-centroid-cancellation-red-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w22-centroid-cancellation-red-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w22-centroid-cancellation-red-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w22-centroid-cancellation-red-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w22-centroid-cancellation-red-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w22-centroid-cancellation-red-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w22-centroid-cancellation-red-executed_feature_sniper_impl_compileDebugUnitTestKotlin.json",
+      "sha256": "9779BE01A42CF3203BA6780614434BA1BDB037F903C398C14470EB4474B3E696"
+    },
+    {
+      "path": "docs/audits/math/reference/w22-centroid-cancellation-red-selected.json",
+      "sha256": "F2A3278DCB05DF4033CBBFDE887CB52B7C7CD02F2BDF499D9DC32DC31B577B36"
+    },
+    {
+      "path": "docs/audits/math/reference/w22-centroid-cancellation-red.init.gradle",
+      "sha256": "5021C414BACEF4857D78881C938245D872C06763FD53DA4FBCF9CFB68A58ED1F"
+    },
+    {
+      "path": "docs/audits/math/reference/w22-first-naive-centroid-helper.kt.snapshot",
+      "sha256": "484FCFD1DBA9E4237FD80F9D8D174354F18FC0A225068661B35F751532BA2B9F"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezEllipseGeometry.kt",
+      "sha256": "484FCFD1DBA9E4237FD80F9D8D174354F18FC0A225068661B35F751532BA2B9F"
+    },
+    {
+      "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/components/WezCentroidCancellationTest.kt",
+      "sha256": "318197D1FD7FB641E3D32609D1060E266DA7F4FD67F6B265893F34CCED68B54D"
+    }
+  ]
+}

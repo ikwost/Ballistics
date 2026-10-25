@@ -1,0 +1,13 @@
+--- before/docs/audit-remediation.md
++++ after/docs/audit-remediation.md
+@@ -186,3 +186,10 @@
+ [U23 checkpoint](audits/math/report.md#u23-converted-canonical-finite-boundary-checkpoint-2026-10-09) has high source/test PASS at 5A09ABC2...5763522: three genuine converted nonfinite callback REDs -> unchanged field 12 GREEN; Setup first coverage and compatibility each pass three. Only the canonical finite guard changes production, before tracking/callback; raw/validation and existing finite behavior remain. Fixture suffix mismatch and aborted capture history are qualified independently, not additional application defects.
+ 
+ O05 corrected documentation 3B136572...715E3603 has final high PASS; historical frozen pending metadata remains. Current 102/history and wider queue remain open. Device TODO: keyboard/IME/cursor and physical process recreation need device evidence because desktop semantics do not reproduce those input/lifecycle paths; no emulator is used. DI correctness under temporary compile-safety bypass, timing/allocation and final current-source scan are NOT_RUN. This documentation batch awaits its separate high gate.
++
++
++## U04 bounded velocity formatting closure, 2026-10-09
++
++[U04 checkpoint](audits/math/report.md#u04-bounded-velocity-string-and-form-unit-checkpoint-2026-10-09) has high source/test PASS at 7A3AE5D6...00CA27D: converter 14 / 10 and final VM 77 / 16 RED -> unchanged 14 / 14 and 77 / 77 GREEN, with PrepareDraft 4 and validator 13 compatibility PASS. Nonfinite/exact-Int guards preserve existing rounding; numeric conversion failure retains raw/source tag/error while other local form-system units still update. Malformed/blank and finite negative/zero policy remain. Historical compile/fixture resource errors are not extra application defects; later no-write/recovery checks are GREEN coverage rather than independently baseline RED.
++
++U23 corrected docs 16C859E1...74309BA4 have final high PASS. Original 102/history and wider queue remain preserved. U04 distance parsing/storage meaning, final current-source reconciliation and broader audit work remain open. Device TODO: real keyboard/IME/cursor and physical process recreation need evidence beyond desktop form/semantics tests; no emulator is used. Timing/allocation, DI graph validation and field calibration are NOT_RUN. This append-only documentation closure awaits its separate high gate.

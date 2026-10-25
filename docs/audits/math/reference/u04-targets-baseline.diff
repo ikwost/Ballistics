@@ -1,0 +1,172 @@
+diff --git a/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/PrepareProfileDraftUseCase.kt b/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/PrepareProfileDraftUseCase.kt
+index 7e6d646..3ddd7e4 100644
+--- a/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/PrepareProfileDraftUseCase.kt
++++ b/core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/PrepareProfileDraftUseCase.kt
+@@ -173,12 +173,12 @@ class PrepareProfileDraftUseCase {
+ 
+         val rawDistanceYards = when {
+             editingProfile != null -> editingProfile.distanceYards
+-            activeCalibration != null -> activeCalibration.distanceYards
++            activeCalibration != null -> activeCalibration.distanceValue
+             else -> 100f
+         }
+         val rawZeroDistanceYards = when {
+             editingProfile != null -> editingProfile.zeroDistanceYards
+-            activeCalibration != null -> activeCalibration.zeroDistanceYards
++            activeCalibration != null -> activeCalibration.zeroDistanceValue
+             else -> 100f
+         }
+ 
+diff --git a/core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/PrepareProfileDraftUseCaseTest.kt b/core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/PrepareProfileDraftUseCaseTest.kt
+index 849185f..7b08dc2 100644
+--- a/core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/PrepareProfileDraftUseCaseTest.kt
++++ b/core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/PrepareProfileDraftUseCaseTest.kt
+@@ -104,4 +104,24 @@ class PrepareProfileDraftUseCaseTest {
+         assertEquals(DistanceUnit.METERS, resolved.selectedDistanceUnit)
+         assertEquals(MeasurementUnit.CENTIMETERS, resolved.selectedUnit)
+     }
++
++    @Test
++    fun `metric calibration distance remains metric when preparing profile draft`() {
++        val calibration = TargetCalibration(
++            distanceUnit = DistanceUnit.METERS,
++            distanceValue = 100f,
++            zeroDistanceValue = 100f
++        )
++
++        val resolved = useCase(
++            editingProfile = null,
++            activeCalibration = calibration,
++            userSettings = null,
++            draft = null
++        )
++
++        assertEquals(DistanceUnit.METERS, resolved.selectedDistanceUnit)
++        assertEquals("100", resolved.distanceValue)
++        assertEquals("100", resolved.zeroDistanceValue)
++    }
+ }
+diff --git a/feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt b/feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt
+index 808da63..48baf2f 100644
+--- a/feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt
++++ b/feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt
+@@ -79,6 +79,7 @@ class AddEditProfileViewModel(
+         field = MutableStateFlow(AddEditProfileUiState())
+ 
+     private var initialSnapshot: ProfileFormSnapshot? = null
++    private var initialZeroFingerprint: List<Any>? = null
+     private var isInitialized = false
+     private var currentLoadedProfileId: String? = null
+     private val pendingImageDeletions = Collections.synchronizedList(mutableListOf<String>())
+@@ -324,6 +325,7 @@ class AddEditProfileViewModel(
+         isInitialized = false
+         currentLoadedProfileId = null
+         initialSnapshot = null
++        initialZeroFingerprint = null
+         clearSavedDraft()
+         uiState.update { AddEditProfileUiState() }
+     }
+@@ -455,6 +457,7 @@ class AddEditProfileViewModel(
+                     zeroDistanceValue = baseline.zeroDistanceValue,
+                     selectedUnit = baseline.selectedUnit,
+                     notes = baseline.notes,
++                    zeroLatitudeDegrees = editingProfile?.zeroLatitudeDegrees?.toString() ?: "0.0",
+                     selectedImageUri = baseline.selectedImageUri,
+                     mvTempTable = editingProfile?.mvTempTable ?: emptyList(),
+                     isMvTempTableEnabled = editingProfile?.isMvTempTableEnabled ?: false,
+@@ -469,9 +472,10 @@ class AddEditProfileViewModel(
+                     ssfWindage = editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfWindage) } ?: "1.0000",
+                     stabilityFactor = baselineSg,
+                     stabilityClassification = baselineClassification
+-                )
++                ).withStoredZeroFields(editingProfile).withZeroFieldValidation()
+ 
+                 initialSnapshot = ProfileFormSnapshotMapper.fromState(baselineState)
++                initialZeroFingerprint = zeroFingerprint(baselineState)
+ 
+                 val initialState = AddEditProfileUiState(
+                     id = editingProfile?.id,
+@@ -492,6 +496,7 @@ class AddEditProfileViewModel(
+                     zeroDistanceValue = initial.zeroDistanceValue,
+                     selectedUnit = initial.selectedUnit,
+                     notes = initial.notes,
++                    zeroLatitudeDegrees = editingProfile?.zeroLatitudeDegrees?.toString() ?: "0.0",
+                     selectedImageUri = initial.selectedImageUri,
+                     mvTempTable = savedDraft?.mvTempTable ?: editingProfile?.mvTempTable ?: emptyList(),
+                     isMvTempTableEnabled = savedDraft?.isMvTempTableEnabled ?: editingProfile?.isMvTempTableEnabled ?: false,
+@@ -520,18 +525,56 @@ class AddEditProfileViewModel(
+                     ssfElevationErrorResId = useCases.validateProfileInput.validateSsfElevation(savedDraft?.ssfElevation ?: editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfElevation) } ?: "1.0000").asStringRes(),
+                     ssfWindageErrorResId = useCases.validateProfileInput.validateSsfWindage(savedDraft?.ssfWindage ?: editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfWindage) } ?: "1.0000").asStringRes(),
+                     isModified = savedDraft?.isModified ?: false
+-                )
++                ).withStoredZeroFields(editingProfile).withZeroFieldValidation()
+ 
+                 uiState.update { initialState }
+             } catch (e: Exception) {
+                 // Fallback state on error
+                 val fallbackState = AddEditProfileUiState()
+                 initialSnapshot = ProfileFormSnapshotMapper.fromState(fallbackState)
++                initialZeroFingerprint = zeroFingerprint(fallbackState)
+                 uiState.update { fallbackState }
+             }
+         }
+     }
+ 
++    private fun AddEditProfileUiState.withStoredZeroFields(
++        profile: com.eli.ballisticspec.core.model.ShootingProfile?
++    ): AddEditProfileUiState {
++        if (profile == null) return this
++        return copy(
++            zeroingLevel = runCatching { com.eli.ballisticspec.core.model.ZeroingLevel.valueOf(profile.zeroingLevelName) }
++                .getOrDefault(com.eli.ballisticspec.core.model.ZeroingLevel.SIMPLE),
++            zeroTemperatureCelsius = profile.zeroTemperatureCelsius.toString(),
++            zeroPressureHpa = profile.zeroPressureHpa.toString(),
++            zeroRelativeHumidityPercent = profile.zeroRelativeHumidityPercent.toString(),
++            zeroPowderTempCelsius = profile.zeroPowderTempCelsius.toString(),
++            zeroLookAngleDegrees = profile.zeroLookAngleDegrees.toString(),
++            zeroAzimuthDegrees = profile.zeroAzimuthDegrees.toString(),
++            zeroCrosswindMps = profile.zeroCrosswindMps.toString(),
++            zeroOffsetElevationCm = (profile.zeroOffsetElevationMeters * 100f).toString(),
++            zeroOffsetWindageCm = (profile.zeroOffsetWindageMeters * 100f).toString()
++        )
++    }
++
++    private fun AddEditProfileUiState.withZeroFieldValidation(): AddEditProfileUiState = copy(
++        zeroTemperatureErrorResId = useCases.validateProfileInput.validateZeroTemperature(zeroTemperatureCelsius).asStringRes(),
++        zeroPressureErrorResId = useCases.validateProfileInput.validateZeroPressure(zeroPressureHpa).asStringRes(),
++        zeroHumidityErrorResId = useCases.validateProfileInput.validateZeroHumidity(zeroRelativeHumidityPercent).asStringRes(),
++        zeroPowderTempErrorResId = useCases.validateProfileInput.validateZeroPowderTemp(zeroPowderTempCelsius).asStringRes(),
++        zeroLookAngleErrorResId = useCases.validateProfileInput.validateZeroLookAngle(zeroLookAngleDegrees).asStringRes(),
++        zeroAzimuthErrorResId = useCases.validateProfileInput.validateZeroAzimuth(zeroAzimuthDegrees).asStringRes(),
++        zeroCrosswindErrorResId = useCases.validateProfileInput.validateZeroCrosswind(zeroCrosswindMps).asStringRes(),
++        zeroOffsetElevationErrorResId = useCases.validateProfileInput.validateZeroOffsetElevation(zeroOffsetElevationCm).asStringRes(),
++        zeroOffsetWindageErrorResId = useCases.validateProfileInput.validateZeroOffsetWindage(zeroOffsetWindageCm).asStringRes()
++    )
++
++    private fun zeroFingerprint(state: AddEditProfileUiState): List<Any> = listOf(
++        state.zeroingLevel, state.zeroTemperatureCelsius, state.zeroPressureHpa,
++        state.zeroRelativeHumidityPercent, state.zeroPowderTempCelsius, state.zeroLookAngleDegrees,
++        state.zeroAzimuthDegrees, state.zeroCrosswindMps, state.zeroOffsetElevationCm, state.zeroOffsetWindageCm
++    )
++
+     private fun persistDraft(state: AddEditProfileUiState) {
+         if (state.isModified) {
+             val draft = ProfileFormDraft(
+@@ -578,7 +621,8 @@ class AddEditProfileViewModel(
+     private inline fun updateFormState(crossinline block: (AddEditProfileUiState) -> AddEditProfileUiState) {
+         uiState.update { currentState ->
+             val updated = block(currentState)
+-            val isModified = ProfileFormSnapshotMapper.isModified(initialSnapshot, updated)
++            val isModified = ProfileFormSnapshotMapper.isModified(initialSnapshot, updated) ||
++                (initialZeroFingerprint?.let { it != zeroFingerprint(updated) } ?: false)
+             val result = updated.copy(isModified = isModified)
+             persistDraft(result)
+             result
+@@ -981,6 +1025,7 @@ class AddEditProfileViewModel(
+                     zeroDistanceYards = finalZeroDistanceYards,
+                     ballisticCoefficient = bc,
+                     distanceUnitName = currentState.selectedDistanceUnit.name,
++                    velocityUnitName = if (currentState.isVelocityMps) VelocityUnit.METERS_PER_SECOND.name else VelocityUnit.FEET_PER_SECOND.name,
+                     notes = currentState.notes,
+                     imageUri = currentState.selectedImageUri,
+                     zeroRelativeHumidityPercent = currentState.zeroRelativeHumidityPercent.toFloatOrNull() ?: 50.0f,

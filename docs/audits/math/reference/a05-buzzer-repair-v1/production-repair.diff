@@ -1,0 +1,74 @@
+--- before
++++ after
+@@ -8,6 +8,7 @@
+ import android.os.VibrationEffect
+ import android.os.Vibrator
+ import android.os.VibratorManager
++import kotlinx.coroutines.CancellationException
+ import kotlinx.coroutines.CoroutineDispatcher
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.delay
+@@ -68,8 +69,17 @@
+         } catch (_: Exception) {}
+     }
+ 
++    private fun checkedSampleCount(durationMs: Int): Int {
++        require(durationMs > 0) { "Buzzer duration must be positive" }
++        val samples = durationMs.toLong() * sampleRate.toLong() / 1000L
++        require(samples > 0L && samples <= Int.MAX_VALUE.toLong()) { "Buzzer sample count is unrepresentable" }
++        val bytes = samples * 2L
++        require(bytes > 0L && bytes <= Int.MAX_VALUE.toLong()) { "Buzzer PCM byte count is unrepresentable" }
++        return samples.toInt()
++    }
++
+     private fun generateDualTone(freq1: Double, freq2: Double, durationMs: Int, attackSec: Double, decaySec: Double, amplitude: Double): ShortArray {
+-        val numSamples = (durationMs * sampleRate) / 1000
++        val numSamples = checkedSampleCount(durationMs)
+         val buffer = ShortArray(numSamples)
+         val attackSamples = (attackSec * sampleRate).toInt().coerceAtLeast(1)
+         val decaySamples = (decaySec * sampleRate).toInt().coerceAtLeast(1)
+@@ -89,7 +99,7 @@
+     }
+ 
+     private fun generateSingleTone(freq: Double, durationMs: Int, attackSec: Double, decaySec: Double, amplitude: Double): ShortArray {
+-        val numSamples = (durationMs * sampleRate) / 1000
++        val numSamples = checkedSampleCount(durationMs)
+         val buffer = ShortArray(numSamples)
+         val attackSamples = (attackSec * sampleRate).toInt().coerceAtLeast(1)
+         val decaySamples = (decaySec * sampleRate).toInt().coerceAtLeast(1)
+@@ -139,6 +149,8 @@
+             try {
+                 track.stop()
+             } catch (_: Exception) {}
++        } catch (cancelled: CancellationException) {
++            throw cancelled
+         } catch (_: Exception) {
+             triggerHapticBurst(120)
+             playToneGeneratorFallback(durationMs)
+@@ -179,6 +191,8 @@
+             try {
+                 track.stop()
+             } catch (_: Exception) {}
++        } catch (cancelled: CancellationException) {
++            throw cancelled
+         } catch (_: Exception) {
+             triggerHapticBurst(80)
+             playToneGeneratorFallback(durationMs)
+@@ -219,6 +233,8 @@
+                 try {
+                     track.stop()
+                 } catch (_: Exception) {}
++            } catch (cancelled: CancellationException) {
++                throw cancelled
+             } catch (_: Exception) {
+             } finally {
+                 try {
+@@ -235,6 +251,8 @@
+             tg = android.media.ToneGenerator(android.media.AudioManager.STREAM_ALARM, 100)
+             tg.startTone(android.media.ToneGenerator.TONE_CDMA_ALERT_NETWORK_LITE, durationMs)
+             delay(durationMs.toLong())
++        } catch (cancelled: CancellationException) {
++            throw cancelled
+         } catch (_: Exception) {
+         } finally {
+             try {

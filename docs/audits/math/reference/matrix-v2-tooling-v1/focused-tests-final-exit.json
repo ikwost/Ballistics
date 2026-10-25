@@ -1,0 +1,6 @@
+{
+    "outcome":  "PASS",
+    "command":  "./.venv-docs/Scripts/python.exe -B scripts/agent/test_math_case_matrix.py",
+    "scope":  "Focused standard-library tooling regressions only; no application/native/Gradle/performance/device runs",
+    "native_exit_code":  0
+}

@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "status": "PASS_SOURCE_ROUTING_PROOF_CHECKS",
+  "reviewer": "/root/failure_routes_high_fresh",
+  "context": "Fresh bounded HIGH reviewer context",
+  "recorded_utc": "2026-10-19T10:48:46.900104+00:00",
+  "source_count": 25,
+  "whole_file_line_count": 3905,
+  "checks": {
+    "all_current_source_hashes_match": true,
+    "all_anchors_present": true,
+    "all_ids_known": true,
+    "all_inherited_ids_retained": true,
+    "unique_source_rows": true,
+    "archive_exact_inventory_and_uncompressed_payloads": true,
+    "post_archive_source_hashes_stable": true,
+    "routing_and_inventory_inputs_unchanged": true,
+    "proof_utf8_no_bom": true
+  },
+  "inputs": [
+    {
+      "path": "docs/audits/math/inventory.md",
+      "bytes": 134654,
+      "sha256": "8eae6d549dc6c05b45ae4df545cda52b1d82eeddf5fa606c4657b7e825d25079"
+    },
+    {
+      "path": "docs/audits/math/source-scan-routing.json",
+      "bytes": 933651,
+      "sha256": "7a0060d9e077a1a78d97be685aa494a595099c93d366594b7a022415fb9fea70"
+    }
+  ],
+  "source_pins": [
+    {
+      "path": "core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstTargetRepository.kt",
+      "bytes": 5386,
+      "sha256": "01fd47057f5946adb848d6fd5a9b234fdbb197377941a7c5939bca19e55dc342"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/mapper/TargetCalibrationMappers.kt",
+      "bytes": 3734,
+      "sha256": "bd0b6b6d49c94f28e35c8cd7655f41a4bf26db19259295689d3ad7e0e8de4050"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ApplyUnitSystemPresetUseCase.kt",
+      "bytes": 687,
+      "sha256": "d66249e6d49e7f6d75488988bad20ab6b3e6aa674400729023dd2b1047d3a0a0"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetDistanceUnitUseCase.kt",
+      "bytes": 487,
+      "sha256": "50c1428a82502522de34d866fb3c3ad3e3e0b2dce4d7596536e9f081c58f846f"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetMeasurementUnitUseCase.kt",
+      "bytes": 486,
+      "sha256": "3e40ddfd6dd2ea6b11787beeca11742d0f32bdfb8ca05fc0929d753f729a4c36"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetTurretIncrementUseCase.kt",
+      "bytes": 527,
+      "sha256": "9cc4feee1d52c01682c27291a2d39af87752e9e8dc15cc1e47446970c8083a19"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetVelocityUnitUseCase.kt",
+      "bytes": 437,
+      "sha256": "344ca492fe4016ac3616684f60fbb79084d1c6dc0c97bcee8af1342788b31f8b"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/DeleteFavoriteProfileUseCase.kt",
+      "bytes": 3300,
+      "sha256": "0fe2a197a510995c6315f4588af646426e070caaaadda2a5377174b97e4ed388"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResetUserSettingsUseCase.kt",
+      "bytes": 1077,
+      "sha256": "7b8e1e299f792c028d4f1da76fedfc5f054606d377615c776c104ec397af056b"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCase.kt",
+      "bytes": 7990,
+      "sha256": "ed2169726208c5eab8e02e0d454d9351c2eca03ba9118776a87f41dc3774a23a"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt",
+      "bytes": 2668,
+      "sha256": "5a999e779458dca1b18380379f422bb3eb9e7d83f6c4e1ef80adc5ad3fdbb68f"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt",
+      "bytes": 5832,
+      "sha256": "c416bf379a274318ba661bb80de7911934d5bdfea61e06f1aa755b1bb4f14d4a"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileUiState.kt",
+      "bytes": 10971,
+      "sha256": "c54f1bef3216acfa0938d201e83444ca7d17b5971354b21020d70ba58d192371"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "bytes": 63578,
+      "sha256": "a7955c2cec0af84cb3d006c06dbc0e079d2f0693a36e25a8965da0fd029f38c0"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesScreen.kt",
+      "bytes": 18995,
+      "sha256": "1c498e964b748d9d847d3b7d6b01c611e23013b09915d8774a5efa785e2b1f7d"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesState.kt",
+      "bytes": 1350,
+      "sha256": "abcdb18ed4a5aa14a8d21e43da8dc31602d2b30f87fcdfb52b2c332ed1a4be9e"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesViewModel.kt",
+      "bytes": 5305,
+      "sha256": "46e050e9614d4249c0612350190a6fdd1bb52e992c5a0dda55829b9ec7a632a7"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+      "bytes": 5397,
+      "sha256": "01ff4f66fb47466e226aea3f4d672369bceff42e7d0fb5d9db5d5e23de6f98da"
+    },
+    {
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsViewModel.kt",
+      "bytes": 8541,
+      "sha256": "b8e6b127c2644b7e6c58a8aa624b8087ff91d26c05eef8b5ac3d791b0c3087b5"
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerViewModel.kt",
+      "bytes": 16860,
+      "sha256": "d7b2e99ad2950973689a41b1898755d2c8f26a9c00e4b1c41bf2fb62bf7fcbee"
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModel.kt",
+      "bytes": 25627,
+      "sha256": "93f3082e2fb6867fe1141a915530fe970c52bfde01c2405fcb802f5a89526f2f"
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitSynchronizationError.kt",
+      "bytes": 309,
+      "sha256": "81fa2035a61cdbbee2973deb2ed8c3c0dbbb160cf50f6e5a0fd2cee614bb0ec8"
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/ProfileDeleteFailure.kt",
+      "bytes": 501,
+      "sha256": "52250316f0a6e45c550030f9ffd53d03e10b0150fadc5afb8e7e30b631e7bb25"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/mapper/VelocityDisplayConversion.kt",
+      "bytes": 665,
+      "sha256": "27fe9c09ecefb9ef524c0263f41305029ac628015eaad3ea6a0dbd98f82a2074"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileDeleteRetryOwnership.kt",
+      "bytes": 1782,
+      "sha256": "dbfeca1521e96de74319975405075e2482c2c5f83e3ebca3499cd2c7f7fe10a7"
+    }
+  ],
+  "review": {
+    "path": "docs/audits/math/reference/final-source-routing-v2/failure-policy-whole-file-review.json",
+    "bytes": 33438,
+    "sha256": "57c82258f4686684c8fd947668c0853421ffef93d679a7685c1385fd65697455"
+  },
+  "source_archive": {
+    "path": "docs/audits/math/reference/final-source-routing-v2/failure-policy-sources.zip",
+    "bytes": 43801,
+    "sha256": "0bf1c807a0222b59a1b0ec62d2344d44477cfa20dafc608e3c205be04ffdb4fa"
+  },
+  "route_delta": [
+    {
+      "path": "core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstTargetRepository.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/mapper/TargetCalibrationMappers.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ApplyUnitSystemPresetUseCase.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetDistanceUnitUseCase.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetMeasurementUnitUseCase.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetTurretIncrementUseCase.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetVelocityUnitUseCase.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/DeleteFavoriteProfileUseCase.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResetUserSettingsUseCase.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCase.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [
+        "U03",
+        "U04",
+        "U06"
+      ],
+      "removed_ids": []
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileUiState.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesScreen.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesState.kt",
+      "classification": "reviewed_exclusion_to_mapping",
+      "added_ids": [
+        "U06",
+        "U07"
+      ],
+      "removed_ids": []
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesViewModel.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsViewModel.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerViewModel.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [
+        "U06",
+        "U07"
+      ],
+      "removed_ids": []
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModel.kt",
+      "classification": "reviewed_replacement",
+      "added_ids": [],
+      "removed_ids": []
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitSynchronizationError.kt",
+      "classification": "new",
+      "added_ids": [
+        "U06",
+        "U07"
+      ],
+      "removed_ids": []
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/ProfileDeleteFailure.kt",
+      "classification": "new",
+      "added_ids": [
+        "U06",
+        "U07"
+      ],
+      "removed_ids": []
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/mapper/VelocityDisplayConversion.kt",
+      "classification": "new",
+      "added_ids": [
+        "U04",
+        "U06",
+        "U07",
+        "U11"
+      ],
+      "removed_ids": []
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileDeleteRetryOwnership.kt",
+      "classification": "new",
+      "added_ids": [
+        "U06",
+        "U07"
+      ],
+      "removed_ids": []
+    }
+  ],
+  "transcription": {
+    "origin": "Rows newly authored by this fresh reviewer from direct complete source reads, held in this reviewer session and serialized without a parent reconstruction",
+    "original_message_byte_identity": "UNAVAILABLE",
+    "artifact_byte_identity": "SHA256 pins identify newly authored physical artifacts only; no historical mailbox byte identity asserted"
+  },
+  "limits": [
+    "Mapping approval is source routing evidence only; no scientific PASS, physical model accuracy, universal correctness or release approval",
+    "Sequential cross-store partial completion is accepted with reported failure and retry; rollback and atomicity are not claimed",
+    "Retry context and ownership are process-local; process-death or durable recovery evidence is NOT_RUN",
+    "Constructor-ready true remains approved; withdrawn before-Init oracle is separate from the known inability to revoke an already-started image-delete API call",
+    "No OS or physical file deletion proof, device behavior, Android lifecycle, performance, empirical calibration or native rerun is claimed",
+    "Focused45 unique/raw52 and protection248 total246PASS/raw2FAIL/full_greenfalse were supplied as parent context, not independently executed or verified by this source-routing review",
+    "The current source pair remains stale; parent owns final routing and publication after all inputs settle"
+  ],
+  "native_execution": "NOT_RUN",
+  "device_execution": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "index_generation": "NOT_RUN",
+  "writer_scope": "CREATE_NEW only these four failure-policy proof artifacts; no source/routing/matrix/authority/index changes"
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.util.ResourcePresentationSemanticTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-13T10:49:17.521Z" hostname="ELIYAHUOST" time="3.029">
+  <properties/>
+  <testcase name="signedPrecisionAndTacticalAxesRetainUnits" classname="com.eli.ballisticspec.util.ResourcePresentationSemanticTest" time="2.134"/>
+  <testcase name="all155ApprovedCopyNodesMatchCompiledLocaleResources" classname="com.eli.ballisticspec.util.ResourcePresentationSemanticTest" time="0.223"/>
+  <testcase name="all99SentinelsAreAbsentIncludingResourceOnlyKeys" classname="com.eli.ballisticspec.util.ResourcePresentationSemanticTest" time="0.028"/>
+  <testcase name="ordinaryRealShareFormatterUsesCompiledSerbianSummaries" classname="com.eli.ballisticspec.util.ResourcePresentationSemanticTest" time="0.027"/>
+  <testcase name="literalHumidityDescriptionIsReadWithoutFormatting" classname="com.eli.ballisticspec.util.ResourcePresentationSemanticTest" time="0.021"/>
+  <testcase name="quarterMoaIndependentAngleReferenceRoundsTo026Inches" classname="com.eli.ballisticspec.util.ResourcePresentationSemanticTest" time="0.017"/>
+  <testcase name="all64ReachableValuesRetainMeaningUnitsAndPlaceholderPositions" classname="com.eli.ballisticspec.util.ResourcePresentationSemanticTest" time="0.02"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

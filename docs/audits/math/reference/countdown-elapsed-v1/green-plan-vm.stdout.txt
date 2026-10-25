@@ -1,0 +1,11 @@
+{
+    "Module":  ":feature:sniper:impl",
+    "Kind":  "unit",
+    "Task":  ":feature:sniper:impl:testDebugUnitTest",
+    "Arguments":  [
+                      ":feature:sniper:impl:testDebugUnitTest",
+                      "--tests",
+                      "com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest",
+                      "-q"
+                  ]
+}

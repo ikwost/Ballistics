@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-05T21:08:24.822Z" hostname="ELIYAHUOST" time="0.14">
+  <properties/>
+  <testcase name="testReverberationEchoWithinLockoutIsDropped" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.136"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

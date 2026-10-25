@@ -1,0 +1,70 @@
+{
+  "source_path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+  "before_sha256": "298E39ABC9971D01957224D5DC1B4870DACC97A0D11D1D0DBA334FF2293F4679",
+  "proposal_sha256": "CF88D3EB9C8210119A9A6F39B7343A73DF8E10704ADA685E61050E37B0AA2318",
+  "full_inverse_exact": true,
+  "mechanical": "Only internal dual-clock interface/property and two wall clock substitutions; unchanged queued anchor/Float resume/formula/ticker/STOP algorithm and public constructor.",
+  "baseline": [
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+      "sha256": "298E39ABC9971D01957224D5DC1B4870DACC97A0D11D1D0DBA334FF2293F4679",
+      "snapshot": "w12-baseline-SniperViewModel.kt.snapshot"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MovingTargetSpeedDialog.kt",
+      "sha256": "A089F778C79EB13ED2795FD3306AA3E446E7CAEB9235CEA88E8FE008B7A99674",
+      "snapshot": "w12-baseline-MovingTargetSpeedDialog.kt.snapshot"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperHudScreen.kt",
+      "sha256": "9FE4B570E8EB91E43A40D155D0AF36E215B6A6942033EA27D134D2AA70A0B8FC",
+      "snapshot": "w12-baseline-SniperHudScreen.kt.snapshot"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "sha256": "DFAC2D3DAA8CDDB554FFB9F4B726510809B1930D2A568202A35BEDFF879DDEE7",
+      "snapshot": "w12-baseline-inventory.md.snapshot"
+    },
+    {
+      "path": "docs/audits/math/report.md",
+      "sha256": "BEC6D580765AF726551E6947714C651FDC1217C9D8048677A137727A7B3FCC78",
+      "snapshot": "w12-baseline-report.md.snapshot"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "sha256": "C130374CC3DB07A222DE9FDA37A9F252796E7F3655E49AEEDD967A6CFC41DCE5",
+      "snapshot": "w12-baseline-evidence.md.snapshot"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "sha256": "A82B8B30D041308BC5225536A3D3608CCAE751E06EC123BC7F1A3FD76F880E9D",
+      "snapshot": "w12-baseline-audit-remediation.md.snapshot"
+    },
+    {
+      "path": "docs/features/sniper-mode.md",
+      "sha256": "3AF1C00B05E245752BCAB4ED9A2E9846E629130620578EE92355777724F62953",
+      "snapshot": "w12-baseline-sniper-mode.md.snapshot"
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "sha256": "94D3082380D46870635AD19A910E1698C03A4CCFB4541EC00D0E22A10D72CD24",
+      "snapshot": "w12-baseline-implementation-status.md.snapshot"
+    }
+  ],
+  "policy": "Invalid state retained; finite presentation-only slider fallback .5; unavailable speed emdash; stopped valid finite >.1 Apply; RESET0 preserved.",
+  "references": {
+    "500m2MIL2s": 0.5,
+    "500m4MIL2s": 1,
+    "1000m4MIL2s": 2,
+    "1000m13.751MOA2s": 2,
+    "1000m4MOA2s": 0.5817758708457567,
+    "500m2MIL2037ms": 0.49091801669121254
+  },
+  "tolerances": {
+    "short_elapsed_seconds": 2e-07,
+    "ordinary_speed_mps": 1e-06,
+    "2037ms_speed_mps": 6e-08,
+    "4MOA_speed_mps": 1e-07
+  },
+  "clock_reference": "https://developer.android.com/reference/android/os/SystemClock"
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.shottimer.service.ShotTimerSaveSnapshotTest" tests="2" skipped="0" failures="1" errors="0" timestamp="2026-10-15T02:05:14.451Z" hostname="ELIYAHUOST" time="9.688">
+  <properties/>
+  <testcase name="saveCapturesCurrentControllerBeforeUiCollectorRuns" classname="com.eli.ballisticspec.shottimer.service.ShotTimerSaveSnapshotTest" time="9.085">
+    <failure message="java.lang.IllegalStateException: Operation quiescence timeout: [saved-enter:current-B, saved-complete:current-B, clear-enter, clear-complete]" type="java.lang.IllegalStateException">java.lang.IllegalStateException: Operation quiescence timeout: [saved-enter:current-B, saved-complete:current-B, clear-enter, clear-complete]
+	at com.eli.ballisticspec.shottimer.service.ShotTimerDraftOwnershipWaitAwareV2Fixture.settle(ShotTimerDraftOwnershipWaitAwareV2Fixture.kt:193)
+	at com.eli.ballisticspec.shottimer.service.ShotTimerSaveSnapshotTest.saveCapturesCurrentControllerBeforeUiCollectorRuns(ShotTimerSaveSnapshotTest.kt:33)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="unboundRestoredSessionUsesRetainedSnapshot" classname="com.eli.ballisticspec.shottimer.service.ShotTimerSaveSnapshotTest" time="0.083"/>
+  <system-out><![CDATA[ownership trace=[saved-enter:current-B, saved-complete:current-B, clear-enter, clear-complete, draft-enter:b81a614c-6cbd-4326-b48f-be2f3f100662:b81a614c-6cbd-4326-b48f-be2f3f100662, draft-commit:b81a614c-6cbd-4326-b48f-be2f3f100662]; entries=[(b81a614c-6cbd-4326-b48f-be2f3f100662, [b81a614c-6cbd-4326-b48f-be2f3f100662, b81a614c-6cbd-4326-b48f-be2f3f100662])]; commits=[b81a614c-6cbd-4326-b48f-be2f3f100662]; UI=[Idle, Idle, Beep, Recording(elapsedMillis=0, shotCount=0, currentSplits=[]), Recording(elapsedMillis=600, shotCount=0, currentSplits=[]), Recording(elapsedMillis=600, shotCount=1, currentSplits=[ShotRecord(id=56deca97-7f9e-4cab-a68a-3a17f272f898, sessionId=b81a614c-6cbd-4326-b48f-be2f3f100662, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198)]), Recording(elapsedMillis=900, shotCount=1, currentSplits=[ShotRecord(id=56deca97-7f9e-4cab-a68a-3a17f272f898, sessionId=b81a614c-6cbd-4326-b48f-be2f3f100662, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198)]), Recording(elapsedMillis=900, shotCount=2, currentSplits=[ShotRecord(id=56deca97-7f9e-4cab-a68a-3a17f272f898, sessionId=b81a614c-6cbd-4326-b48f-be2f3f100662, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198), ShotRecord(id=11e1da3d-cf53-44a5-9bce-bef0aba2d58b, sessionId=b81a614c-6cbd-4326-b48f-be2f3f100662, shotNumber=2, splitTimeMillis=300, absoluteTimeMillis=902, peakRms=1.0, isLate=true, deltaToParMillis=102)]), Stopped(totalTimeMillis=1200, shotCount=2, splits=[ShotRecord(id=56deca97-7f9e-4cab-a68a-3a17f272f898, sessionId=current-B, shotNumber=1, splitTimeMillis=700, absoluteTimeMillis=700, peakRms=1.0, isLate=false, deltaToParMillis=-198), ShotRecord(id=11e1da3d-cf53-44a5-9bce-bef0aba2d58b, sessionId=current-B, shotNumber=2, splitTimeMillis=500, absoluteTimeMillis=1200, peakRms=1.0, isLate=true, deltaToParMillis=102)], isParExceeded=false)]
+ownership trace=[draft-enter:d84a5b95-847b-46dc-a0e9-9a093533304c:d84a5b95-847b-46dc-a0e9-9a093533304c, draft-commit:d84a5b95-847b-46dc-a0e9-9a093533304c, saved-enter:d84a5b95-847b-46dc-a0e9-9a093533304c, saved-complete:d84a5b95-847b-46dc-a0e9-9a093533304c, clear-enter, clear-complete]; entries=[(d84a5b95-847b-46dc-a0e9-9a093533304c, [d84a5b95-847b-46dc-a0e9-9a093533304c, d84a5b95-847b-46dc-a0e9-9a093533304c])]; commits=[d84a5b95-847b-46dc-a0e9-9a093533304c]; UI=[Idle, Idle, Beep, Recording(elapsedMillis=0, shotCount=0, currentSplits=[]), Recording(elapsedMillis=600, shotCount=0, currentSplits=[]), Recording(elapsedMillis=600, shotCount=1, currentSplits=[ShotRecord(id=4a682781-996e-4fd1-a395-ec5f86ee9e36, sessionId=d84a5b95-847b-46dc-a0e9-9a093533304c, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198)]), Recording(elapsedMillis=900, shotCount=1, currentSplits=[ShotRecord(id=4a682781-996e-4fd1-a395-ec5f86ee9e36, sessionId=d84a5b95-847b-46dc-a0e9-9a093533304c, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198)]), Recording(elapsedMillis=900, shotCount=2, currentSplits=[ShotRecord(id=4a682781-996e-4fd1-a395-ec5f86ee9e36, sessionId=d84a5b95-847b-46dc-a0e9-9a093533304c, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198), ShotRecord(id=ec33bf5d-b61f-440b-8533-6cab8695f262, sessionId=d84a5b95-847b-46dc-a0e9-9a093533304c, shotNumber=2, splitTimeMillis=300, absoluteTimeMillis=902, peakRms=1.0, isLate=true, deltaToParMillis=102)]), Stopped(totalTimeMillis=902, shotCount=2, splits=[ShotRecord(id=4a682781-996e-4fd1-a395-ec5f86ee9e36, sessionId=d84a5b95-847b-46dc-a0e9-9a093533304c, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198), ShotRecord(id=ec33bf5d-b61f-440b-8533-6cab8695f262, sessionId=d84a5b95-847b-46dc-a0e9-9a093533304c, shotNumber=2, splitTimeMillis=300, absoluteTimeMillis=902, peakRms=1.0, isLate=true, deltaToParMillis=102)], isParExceeded=true), Idle, Stopped(totalTimeMillis=902, shotCount=2, splits=[ShotRecord(id=4a682781-996e-4fd1-a395-ec5f86ee9e36, sessionId=d84a5b95-847b-46dc-a0e9-9a093533304c, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198), ShotRecord(id=ec33bf5d-b61f-440b-8533-6cab8695f262, sessionId=d84a5b95-847b-46dc-a0e9-9a093533304c, shotNumber=2, splitTimeMillis=300, absoluteTimeMillis=902, peakRms=1.0, isLate=true, deltaToParMillis=102)], isParExceeded=true), Idle]
+]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (C:\Users\ikwos\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.18.2\62f38a6faf7f069d661b79a07d566f504b0b20c4\byte-buddy-agent-1.18.2.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

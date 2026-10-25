@@ -1,0 +1,1233 @@
+[
+  {
+    "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+    "label": "withdrawal-final",
+    "plan": false,
+    "startUtc": "2026-10-14T05:09:19.6654642Z",
+    "endUtc": "2026-10-14T05:10:16.6117677Z",
+    "nativeExit": 0,
+    "tests": "118",
+    "failures": "0",
+    "errors": "0",
+    "suiteTimestamp": "2026-10-14T05:09:48.138Z",
+    "xmlWriteUtc": "2026-10-14T05:10:16.1462663Z",
+    "fresh": true,
+    "methods": [
+      {
+        "name": "zero_ordinary300_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_doublePositiveInfinity_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_negativeZero_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_intMinimum_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_intMinimum_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_longMinimum_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_ordinary300_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_longMaximum_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_doubleNegativeZero_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_negative_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_floatNaN_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_doubleNaN_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_doubleNaN_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_floatNegativeInfinity_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_longMaximum_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_floatNegativeInfinity_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_fractionalDouble_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_longMaximum_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_floatMaximum_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_floatPositiveInfinity_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_negativeZero_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_doubleNaN_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_negativeDouble_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_doublePositiveZero_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_fractionalFloat_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_largeFiniteDouble_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_intMaximum_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_intMaximum_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_doublePositiveInfinity_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_nullInput_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_fractionalFloat_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_ordinary100_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_floatNegativeInfinity_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_largeFiniteDouble_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_negativeDouble_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_ordinary200_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_hugeLong_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_ordinary300_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_doublePositiveInfinity_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "actualTurretRetainsActiveCard",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_floatNaN_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_ordinary200_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_positiveZero_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_largeFiniteDouble_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_doubleNegativeInfinity_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_doubleMaximum_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_negative_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_intMinimum_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_ordinary200_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_intMaximum_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_doubleMaximum_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_floatNaN_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_positiveZero_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_intMinimum_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_intMaximum_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_doublePositiveInfinity_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_floatMaximum_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_hugeLong_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_customLabel_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_negativeZero_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "actualAmmoRetainsActiveCard",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_ordinary50_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_ordinary25_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_customLabel_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_customLabel_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_negativeDouble_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_ordinary50_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_ordinary25_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_floatNegativeInfinity_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_doublePositiveZero_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_doubleNegativeZero_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_longMinimum_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_nullInput_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_doubleNaN_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_nullInput_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_floatPositiveInfinity_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_ordinary100_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_negative_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_longMaximum_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_floatPositiveInfinity_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_fractionalDouble_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_fractionalFloat_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_floatMaximum_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_ordinary200_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_ordinary300_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_doubleNegativeInfinity_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_largeFiniteDouble_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_fractionalDouble_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_doublePositiveZero_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_ordinary50_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_ordinary50_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_positiveZero_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_hugeLong_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_doublePositiveZero_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_doubleNegativeInfinity_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_ordinary25_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_ordinary25_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_doubleNegativeZero_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_ordinary100_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_negativeZero_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_longMinimum_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_nullInput_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_doubleMaximum_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_doubleNegativeZero_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_ordinary100_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_floatPositiveInfinity_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_longMinimum_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_floatMaximum_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_negative_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_fractionalDouble_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_negativeDouble_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_fractionalFloat_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_floatNaN_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_doubleNegativeInfinity_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_hugeLong_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_positiveZero_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_customLabel_callback",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "zero_doubleMaximum_content",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "outcome": "PASS"
+      }
+    ]
+  },
+  {
+    "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+    "label": "caller-final",
+    "plan": false,
+    "startUtc": "2026-10-14T05:10:30.8586926Z",
+    "endUtc": "2026-10-14T05:11:18.9891680Z",
+    "nativeExit": 0,
+    "tests": "59",
+    "failures": "0",
+    "errors": "0",
+    "suiteTimestamp": "2026-10-14T05:10:34.660Z",
+    "xmlWriteUtc": "2026-10-14T05:11:18.7812756Z",
+    "fresh": true,
+    "methods": [
+      {
+        "name": "target_zero_yards_preset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favorites_target_dismissExplanation",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "actualTableLocalUnitControlReopensZeroAndAdd",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favoritesTargetFractionalDraftUsesFirstPreset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "targetZeroFractionalDraftUsesFirstPreset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "actualSettingsDistanceControlEmitsGranularActionInHybridSystem",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_target_meters_custom",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "table_add_yards_custom",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favoritesExplicitMetersWithImperialOverallSystem",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "table_zero_meters_education",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_target_meters_preset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "table_add_yards_preset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_target_meters_education",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_zero_meters_education",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "table_add_dismissExplanation",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favorites_zero_cancel",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favoritesExplicitYardsWithMetricOverallSystem",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favorites_target_meters_education",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "table_zero_yards_custom",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_target_dismissExplanation",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favorites_target_yards_custom",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "tableAddAlwaysUsesDeclaredInitial100Preset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_target_cancel",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favorites_zero_yards_education",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favorites_zero_meters_education",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "table_zero_yards_education",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "table_zero_yards_preset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favorites_target_yards_preset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favorites_zero_meters_custom",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_zero_meters_custom",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "table_zero_dismissExplanation",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "table_zero_meters_custom",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_zero_cancel",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "table_add_cancel",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favorites_zero_yards_custom",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_zero_dismissExplanation",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favorites_zero_meters_preset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_zero_meters_preset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favorites_target_yards_education",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favorites_zero_dismissExplanation",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "table_zero_meters_preset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favorites_zero_yards_preset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "table_add_meters_education",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_target_yards_custom",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "table_add_yards_education",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favorites_target_cancel",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "targetTargetFractionalDraftUsesFirstPreset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_target_yards_preset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favorites_target_meters_custom",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "table_add_meters_custom",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_target_yards_education",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favorites_target_meters_preset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_zero_yards_education",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "table_add_meters_preset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "actualTargetUnitControlReopensBothExplanations",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "tableZeroFractionalDraftUsesFirstPreset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "table_zero_cancel",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "favoritesZeroFractionalDraftUsesFirstPreset",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "target_zero_yards_custom",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "outcome": "PASS"
+      }
+    ]
+  },
+  {
+    "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+    "label": "validator-final",
+    "plan": false,
+    "startUtc": "2026-10-14T05:11:55.0582221Z",
+    "endUtc": "2026-10-14T05:12:14.9897003Z",
+    "nativeExit": 0,
+    "tests": "23",
+    "failures": "0",
+    "errors": "0",
+    "suiteTimestamp": "2026-10-14T05:11:58.447Z",
+    "xmlWriteUtc": "2026-10-14T05:12:14.7945442Z",
+    "fresh": true,
+    "methods": [
+      {
+        "name": "customExternalPositiveInfinityDoesNotApply",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "unitNonfiniteConvertedCanonicalRejectsAndFiniteEditRecovers",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "customMalformedDoesNotApply",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "customZeroCompatibility",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "customTypedInfinityLettersFiltered",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "customNegativeCompatibility",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "unitReplacementInvalidToValid",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "customExternalNaNDoesNotApply",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "customReplacementInvalidToValid",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "unitExplicitResetAndUnitReconciliationDoNotEmit",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "currentValueOnlyChangeIsObservationalPolicyOpen",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "unitReplacementValidToInvalid",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "customReplacementValidToInvalid",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "customCancelDoesNotApply",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "customTypedNaNLettersFiltered",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "unitStableClosureInvalidToValid",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "unitStableClosureValidToInvalid",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "customCommaNormalizes",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "customStableClosureInvalidToValid",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "customExternalNegativeInfinityDoesNotApply",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "customStableClosureValidToInvalid",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "unitZeroAndNegativeRemainFiniteCallbacks",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "customIncompleteDoesNotApply",
+        "class": "com.eli.ballisticspec.ui.fields.RememberedNumericValidationBoundaryTest",
+        "outcome": "PASS"
+      }
+    ]
+  },
+  {
+    "class": "com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest",
+    "label": "field-final",
+    "plan": false,
+    "startUtc": "2026-10-14T05:12:39.5061764Z",
+    "endUtc": "2026-10-14T05:12:59.4203090Z",
+    "nativeExit": 0,
+    "tests": "12",
+    "failures": "0",
+    "errors": "0",
+    "suiteTimestamp": "2026-10-14T05:12:44.061Z",
+    "xmlWriteUtc": "2026-10-14T05:12:59.2082423Z",
+    "fresh": true,
+    "methods": [
+      {
+        "name": "externalCanonicalReplacementReformatsWithoutCallback",
+        "class": "com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "externalNonfiniteValuesUseDisplayAndValidatorWithoutEmission",
+        "class": "com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "trailingDecimalSurvivesCanonicalEcho",
+        "class": "com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "typedInfinityIsFilteredToEmptyBeforeCanonicalBoundary",
+        "class": "com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "convertedNegativeInfinityDoesNotEmitAndRecovers",
+        "class": "com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "typedNaNIsFilteredToEmptyBeforeCanonicalBoundary",
+        "class": "com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "convertedPositiveInfinityDoesNotEmitAndRecovers",
+        "class": "com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "convertedNaNDoesNotEmitAndRecovers",
+        "class": "com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "unitReplacementReformatsWithoutCallback",
+        "class": "com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "externalResetReformatsWithoutCallback",
+        "class": "com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "germanCommaNormalizesRawAndEmitsExactFiniteValue",
+        "class": "com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "incompleteMinusAndMultipleDotsDoNotEmit",
+        "class": "com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest",
+        "outcome": "PASS"
+      }
+    ]
+  },
+  {
+    "class": "com.eli.ballisticspec.ui.fields.BallisticSetupUnitBoundaryTest",
+    "label": "setup-final",
+    "plan": false,
+    "startUtc": "2026-10-14T05:13:16.4636388Z",
+    "endUtc": "2026-10-14T05:13:29.1931509Z",
+    "nativeExit": 0,
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "suiteTimestamp": "2026-10-14T05:13:18.740Z",
+    "xmlWriteUtc": "2026-10-14T05:13:29.0962845Z",
+    "fresh": true,
+    "methods": [
+      {
+        "name": "actualMetricFiniteEditEmitsMetricCanonicalAction",
+        "class": "com.eli.ballisticspec.ui.fields.BallisticSetupUnitBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "roundedMountAndActualUnitToggleRetainCanonicalBitsWithoutVelocityAction",
+        "class": "com.eli.ballisticspec.ui.fields.BallisticSetupUnitBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "actualImperialFiniteEditEmitsMetersPerSecondCanonicalAction",
+        "class": "com.eli.ballisticspec.ui.fields.BallisticSetupUnitBoundaryTest",
+        "outcome": "PASS"
+      }
+    ]
+  },
+  {
+    "class": "com.eli.ballisticspec.ui.picker.BallisticWheelPickerBoundaryTest",
+    "label": "wheel-final",
+    "plan": false,
+    "startUtc": "2026-10-14T05:14:00.5514965Z",
+    "endUtc": "2026-10-14T05:14:13.5989944Z",
+    "nativeExit": 0,
+    "tests": "12",
+    "failures": "0",
+    "errors": "0",
+    "suiteTimestamp": "2026-10-14T05:14:02.742Z",
+    "xmlWriteUtc": "2026-10-14T05:14:13.5071150Z",
+    "fresh": true,
+    "methods": [
+      {
+        "name": "actualModalDismissSemanticsCommitsWheelDraftBeforeDismiss",
+        "class": "com.eli.ballisticspec.ui.picker.BallisticWheelPickerBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "ordinaryWheelHasDefaultFiveRowsAndExactTapIndex",
+        "class": "com.eli.ballisticspec.ui.picker.BallisticWheelPickerBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "singletonWheelClampsInitialIndexAndSuppressesMountEmission",
+        "class": "com.eli.ballisticspec.ui.picker.BallisticWheelPickerBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "infiniteMaximumListRendersInitialSeven",
+        "class": "com.eli.ballisticspec.ui.picker.BallisticWheelPickerBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "explanationViewModalDismissDoesNotCommitOption",
+        "class": "com.eli.ballisticspec.ui.picker.BallisticWheelPickerBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "emptySheetSelectIsNoOp",
+        "class": "com.eli.ballisticspec.ui.picker.BallisticWheelPickerBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "actualDialogBackCommitsWheelDraftBeforeDismiss",
+        "class": "com.eli.ballisticspec.ui.picker.BallisticWheelPickerBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "selectCommitsExactOriginalFloatBeforeDismiss",
+        "class": "com.eli.ballisticspec.ui.picker.BallisticWheelPickerBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "customViewModalDismissDoesNotCommitOption",
+        "class": "com.eli.ballisticspec.ui.picker.BallisticWheelPickerBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "replacingSameSizeCallbackUsesComposedListenerAfterRealScroll",
+        "class": "com.eli.ballisticspec.ui.picker.BallisticWheelPickerBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "finiteMaximumListUsesValidModuloForActualItemLookup",
+        "class": "com.eli.ballisticspec.ui.picker.BallisticWheelPickerBoundaryTest",
+        "outcome": "PASS"
+      },
+      {
+        "name": "emptyWheelDoesNotRenderOrEmit",
+        "class": "com.eli.ballisticspec.ui.picker.BallisticWheelPickerBoundaryTest",
+        "outcome": "PASS"
+      }
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "archive": {
+    "bytes": 1696,
+    "path": "docs/audits/math/reference/final-case-matrix-v2/source-regression-raw.zip",
+    "sha256": "798e6b358e92a4d0dbc9d86cf61c0841327480c9fc1cd7c7f17ed542129c4c70"
+  },
+  "command": [
+    "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\.venv-docs\\Scripts\\python.exe",
+    "-B",
+    "scripts/agent/test_math_source_scan.py"
+  ],
+  "ended_at": "2026-10-19T11:09:01.202678+00:00",
+  "native_exit": 0,
+  "qualification": "Closed subprocess streams retained after exit; no native app execution. SYSTEMTEMP files removed only after archival.",
+  "started_at": "2026-10-19T11:08:59.619446+00:00",
+  "status": "PASS",
+  "streams": [
+    {
+      "bytes": 0,
+      "encoding": "utf-8",
+      "entry": "stdout.raw",
+      "qualification": "Strict decoded view; not raw-byte identity.",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "view": {
+        "bytes": 0,
+        "path": "docs/audits/math/reference/final-case-matrix-v2/source-regression-stdout-view.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "bytes": 7528,
+      "encoding": "utf-8",
+      "entry": "stderr.raw",
+      "qualification": "Strict decoded view; not raw-byte identity.",
+      "sha256": "2a1b297275e10e942b5d7422c4fa39743527101a6ae6e4e40b83dbe22ecf94c1",
+      "view": {
+        "bytes": 7528,
+        "path": "docs/audits/math/reference/final-case-matrix-v2/source-regression-stderr-view.txt",
+        "sha256": "2a1b297275e10e942b5d7422c4fa39743527101a6ae6e4e40b83dbe22ecf94c1"
+      }
+    }
+  ]
+}

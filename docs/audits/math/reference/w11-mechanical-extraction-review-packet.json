@@ -1,0 +1,61 @@
+{
+  "status": "HIGHsource-equivalencepending; no sourcechange; nativecustomSTOPPED",
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/w11-freeze-mechanical-extraction.py",
+      "sha256": "B857F23EEA0D771FB279907BFCCAE8A0DE7804D8FE2992AD471F2850D2CAD3D7"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-mechanical-TargetMillingDialog.kt.proposal",
+      "sha256": "6C5E4E33A53AA80E8E763665550E28F981E49D943BD1F28F5F6683421B2E89E4"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-mechanical-old-span.snapshot",
+      "sha256": "ACF5256130EDE89544A21175620970B9EE85A581B4702525582D87D35F7F5A7E"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-mechanical-call.snapshot",
+      "sha256": "441648AB64852F77E89DCC6D863629AAD9C6684790ABD36BE9400D7FB6800F38"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-mechanical-helper.snapshot",
+      "sha256": "83E9D3780706F84FDE6F50D4E7D52EDC86A7490C07278A6ECAE9F06EB3276FE8"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-pretest-TargetMillingRangeBoundaryTest.kt.snapshot",
+      "sha256": "B6E1D432A570AC8B58AD28A70C52CBE543F4327A309333F81A003FFDCE13823D"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-helper-red.init.gradle",
+      "sha256": "61BE306C66C37BA39A2AF3BD7F2BF60F47A21657E4910C29BA14E17615576611"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-mechanical-extraction-policy.json",
+      "sha256": "A2C5D9631EA6051A6A958DF562790E17C52A436394A702112BFF9D06DC7EA498"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-dialog-red-fixed.xml",
+      "sha256": "FAC96951BB5065A4920B8FFFAC0606F83496E52F0BD1A992216B08B03E941163"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-dialog-red-fixed-helper-output.txt",
+      "sha256": "95580CC6A9E07550D1344AD62027B5845F428CD4F0ECE41AF935FA4FD94682BE"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-slider-extension-red.xml",
+      "sha256": "2027EDA23103598129B481D064BBB231920C7AD04C4A6BB5398C1932FAD48D6B"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-slider-extension-red-helper-output.txt",
+      "sha256": "38DB81DA1B6AAFA0A9CA0D135E02F65FCE5D6F8A7A7A402B9F8D168DB5C289FE"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TargetMillingDialog.kt",
+      "sha256": "8C0F4C1F153BAA8C3ADBB8F8BA1583DB455D2DC9D8B48841F98B666B4D3810FD"
+    },
+    {
+      "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/components/TargetMillingRangeBoundaryTest.kt",
+      "sha256": "B6E1D432A570AC8B58AD28A70C52CBE543F4327A309333F81A003FFDCE13823D"
+    }
+  ]
+}

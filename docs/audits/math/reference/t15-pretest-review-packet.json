@@ -1,0 +1,27 @@
+{
+  "status": "HIGH pretest pending; application unchanged",
+  "planning": "C998C00AB1C9007C383EEBC7AF979E516132E38D6FF671ED80219FEBCCE34D52",
+  "supplement": "C9A1A32892448F2D8C4F98B9A6F8203093E98ABD75F864900E6D2671DE9334A6",
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/t15-native-pretest.kt.snapshot",
+      "sha256": "D0D98381EC22A6846911691D7DACEC34CD913DF37290A6E945843499F74DC7D2"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-native-red.init.gradle",
+      "sha256": "D5D59FE1D80D0D9B8FFC37D7C70060350908654184ED683F7EEED27C05540DA2"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-predeclared-native-policy.json",
+      "sha256": "4DF35CF25E09BBE647AE521F42D2089EA99105F130BBFC7BF2AD330882C477F0"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-freeze-pretest.py",
+      "sha256": "0112D7EAD49742114A1FA86EDEA0F9157BA659310820A93D24E63747FC133204"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetPhysicalGridRenderingTest.kt",
+      "sha256": "D0D98381EC22A6846911691D7DACEC34CD913DF37290A6E945843499F74DC7D2"
+    }
+  ]
+}

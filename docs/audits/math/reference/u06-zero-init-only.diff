@@ -1,0 +1,97 @@
+--- u06-zero-init-before-AddEditProfileViewModel.kt
++++ feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt
+@@ -79,6 +79,7 @@
+         field = MutableStateFlow(AddEditProfileUiState())
+ 
+     private var initialSnapshot: ProfileFormSnapshot? = null
++    private var initialZeroFingerprint: List<Any>? = null
+     private var isInitialized = false
+     private var currentLoadedProfileId: String? = null
+     private val pendingImageDeletions = Collections.synchronizedList(mutableListOf<String>())
+@@ -324,6 +325,7 @@
+         isInitialized = false
+         currentLoadedProfileId = null
+         initialSnapshot = null
++        initialZeroFingerprint = null
+         clearSavedDraft()
+         uiState.update { AddEditProfileUiState() }
+     }
+@@ -470,9 +472,10 @@
+                     ssfWindage = editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfWindage) } ?: "1.0000",
+                     stabilityFactor = baselineSg,
+                     stabilityClassification = baselineClassification
+-                )
++                ).withStoredZeroFields(editingProfile).withZeroFieldValidation()
+ 
+                 initialSnapshot = ProfileFormSnapshotMapper.fromState(baselineState)
++                initialZeroFingerprint = zeroFingerprint(baselineState)
+ 
+                 val initialState = AddEditProfileUiState(
+                     id = editingProfile?.id,
+@@ -522,17 +525,55 @@
+                     ssfElevationErrorResId = useCases.validateProfileInput.validateSsfElevation(savedDraft?.ssfElevation ?: editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfElevation) } ?: "1.0000").asStringRes(),
+                     ssfWindageErrorResId = useCases.validateProfileInput.validateSsfWindage(savedDraft?.ssfWindage ?: editingProfile?.let { String.format(java.util.Locale.US, "%.4f", it.ssfWindage) } ?: "1.0000").asStringRes(),
+                     isModified = savedDraft?.isModified ?: false
+-                )
++                ).withStoredZeroFields(editingProfile).withZeroFieldValidation()
+ 
+                 uiState.update { initialState }
+             } catch (e: Exception) {
+                 // Fallback state on error
+                 val fallbackState = AddEditProfileUiState()
+                 initialSnapshot = ProfileFormSnapshotMapper.fromState(fallbackState)
++                initialZeroFingerprint = zeroFingerprint(fallbackState)
+                 uiState.update { fallbackState }
+             }
+         }
+     }
++
++    private fun AddEditProfileUiState.withStoredZeroFields(
++        profile: com.eli.ballisticspec.core.model.ShootingProfile?
++    ): AddEditProfileUiState {
++        if (profile == null) return this
++        return copy(
++            zeroingLevel = runCatching { com.eli.ballisticspec.core.model.ZeroingLevel.valueOf(profile.zeroingLevelName) }
++                .getOrDefault(com.eli.ballisticspec.core.model.ZeroingLevel.SIMPLE),
++            zeroTemperatureCelsius = profile.zeroTemperatureCelsius.toString(),
++            zeroPressureHpa = profile.zeroPressureHpa.toString(),
++            zeroRelativeHumidityPercent = profile.zeroRelativeHumidityPercent.toString(),
++            zeroPowderTempCelsius = profile.zeroPowderTempCelsius.toString(),
++            zeroLookAngleDegrees = profile.zeroLookAngleDegrees.toString(),
++            zeroAzimuthDegrees = profile.zeroAzimuthDegrees.toString(),
++            zeroCrosswindMps = profile.zeroCrosswindMps.toString(),
++            zeroOffsetElevationCm = (profile.zeroOffsetElevationMeters * 100f).toString(),
++            zeroOffsetWindageCm = (profile.zeroOffsetWindageMeters * 100f).toString()
++        )
++    }
++
++    private fun AddEditProfileUiState.withZeroFieldValidation(): AddEditProfileUiState = copy(
++        zeroTemperatureErrorResId = useCases.validateProfileInput.validateZeroTemperature(zeroTemperatureCelsius).asStringRes(),
++        zeroPressureErrorResId = useCases.validateProfileInput.validateZeroPressure(zeroPressureHpa).asStringRes(),
++        zeroHumidityErrorResId = useCases.validateProfileInput.validateZeroHumidity(zeroRelativeHumidityPercent).asStringRes(),
++        zeroPowderTempErrorResId = useCases.validateProfileInput.validateZeroPowderTemp(zeroPowderTempCelsius).asStringRes(),
++        zeroLookAngleErrorResId = useCases.validateProfileInput.validateZeroLookAngle(zeroLookAngleDegrees).asStringRes(),
++        zeroAzimuthErrorResId = useCases.validateProfileInput.validateZeroAzimuth(zeroAzimuthDegrees).asStringRes(),
++        zeroCrosswindErrorResId = useCases.validateProfileInput.validateZeroCrosswind(zeroCrosswindMps).asStringRes(),
++        zeroOffsetElevationErrorResId = useCases.validateProfileInput.validateZeroOffsetElevation(zeroOffsetElevationCm).asStringRes(),
++        zeroOffsetWindageErrorResId = useCases.validateProfileInput.validateZeroOffsetWindage(zeroOffsetWindageCm).asStringRes()
++    )
++
++    private fun zeroFingerprint(state: AddEditProfileUiState): List<Any> = listOf(
++        state.zeroingLevel, state.zeroTemperatureCelsius, state.zeroPressureHpa,
++        state.zeroRelativeHumidityPercent, state.zeroPowderTempCelsius, state.zeroLookAngleDegrees,
++        state.zeroAzimuthDegrees, state.zeroCrosswindMps, state.zeroOffsetElevationCm, state.zeroOffsetWindageCm
++    )
+ 
+     private fun persistDraft(state: AddEditProfileUiState) {
+         if (state.isModified) {
+@@ -580,7 +621,8 @@
+     private inline fun updateFormState(crossinline block: (AddEditProfileUiState) -> AddEditProfileUiState) {
+         uiState.update { currentState ->
+             val updated = block(currentState)
+-            val isModified = ProfileFormSnapshotMapper.isModified(initialSnapshot, updated)
++            val isModified = ProfileFormSnapshotMapper.isModified(initialSnapshot, updated) ||
++                (initialZeroFingerprint?.let { it != zeroFingerprint(updated) } ?: false)
+             val result = updated.copy(isModified = isModified)
+             persistDraft(result)
+             result

@@ -1,0 +1,12 @@
+--- docs\audits\math\reference\w03-doc-before-agent-workflows.md.snapshot
++++ docs/agent-workflows.md
+@@ -172,3 +172,9 @@
+ Verification: command -> PASS (0) | FAIL (actual code) | NOT_RUN (reason)
+ Summary: result, baseline failures, remaining work and evidence path
+ ```
++
++### Temporary W03 nonincremental compiler harness
++
++The reviewed invocation-only init script sets each project's extraProperties `kotlin.incremental='false'` in `gradle.beforeProject`, before plugins read/memoize the property. This route was verified against cached KGP2.4.20 source. Selected KotlinCompile tasks must report actual incremental=false; separate doFirst diagnostics prove executed compiler tasks. A selected task without doFirst evidence is not an executed compiler task. Each diagnostic leaf uses CREATE_NEW and explicit UTF-8 without BOM. The existing InitScript/NoConfigurationCache switches retain named-class filtering and fixed task rules.
++
++Normal incremental-cache invalidation after a nonincremental build is documented by [Kotlin compilation and caches](https://kotlinlang.org/docs/gradle-compilation-and-caches.html). No manual cache deletion, clean task, build/catalog/settings edit or user-home init script is part of this harness. Native calls additionally use the previously documented conditional Koin compileSafety bypass; DI correctness remains NOT_RUN. Runner status/failure excerpts are not complete Gradle stdout/stderr. W03 before/after runtime probes used different compilation modes, an additional limitation on causal performance comparisons.

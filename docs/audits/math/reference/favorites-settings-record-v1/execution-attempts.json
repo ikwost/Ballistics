@@ -1,0 +1,20 @@
+{
+  "scope": "Recording utility invocation history; no application test or scientific verification",
+  "attempts": [
+    {
+      "command": ".venv-docs/Scripts/python.exe -B docs/audits/math/reference/favorites-settings-record-v1/freeze-packet.py",
+      "native_exit_code": 1,
+      "result": "Preservation checks completed, but the utility failed before launching scan generation: Windows subprocess could not resolve the relative executable .venv-docs/Scripts/python.exe.",
+      "diagnostic": "FileNotFoundError: [WinError 2] The system cannot find the file specified",
+      "failure_site": "freeze-packet.py line31 subprocess.run(['.venv-docs/Scripts/python.exe','-B','docs/audits/math/build_source_scan.py','--current-worktree'],capture_output=True)",
+      "scan_generation_launched": false
+    },
+    {
+      "command": ".venv-docs/Scripts/python.exe -B docs/audits/math/reference/favorites-settings-record-v1/freeze-packet.py",
+      "native_exit_code": 0,
+      "correction": "Task artifact utility uses sys.executable for both subprocess invocations; production generator/helper/tooling code remains unchanged.",
+      "result": "Preservation PASS, archived review generation/check native0;443 sources108 inventory159 MAPPED154 REVIEW130 EXCLUDED."
+    }
+  ],
+  "subsequent_publication": "First final live generation/check each native0. After preserving this invocation history under parent direction, final publication/check must be repeated after all artifact names and packet bytes exist."
+}

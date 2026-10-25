@@ -1,0 +1,57 @@
+{
+  "status": "HIGHlastboundedfixedviewportpending; no sourcefix",
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/w11-fixed-viewport-pretest-TargetMillingBoundaryTest.kt.snapshot",
+      "sha256": "9D25F264F53130836B75182283F37381A8452D2C75BA8716AE07D35F25902C92"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-freeze-fixed-viewport.py",
+      "sha256": "ED8F8AD8A60DEDBBD33635C1D3E296A1B9BDBD61F86619E6DDA4E1A6627CA881"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-fixed-viewport-policy.json",
+      "sha256": "0D0337227D351958C96DF4AFD6B2C3812CA7CBB37DDF60211616515D8DA4E1AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-dialog-red-fixed.init.gradle",
+      "sha256": "EBA3400676BADFE9C26D6DCF371872DB3473849FE6DCAB9C704629637C885475"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-dialog-red-native.xml",
+      "sha256": "02BE6632B2F604900A1010A28A54D06461DD398F57016EF0EED0C06A1CA14DA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-display-red-native.xml",
+      "sha256": "3DE79EE90E5EE89590FE092C516E1F0F08F60833C55AF4687F642F03AC05868E"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-dialog-red-native-helper-output.txt",
+      "sha256": "4FE0F3F5F82A97CB5365F59735129AA06C659FC5012BB798F8FB7D6B44D38DB5"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-display-red-native-helper-output.txt",
+      "sha256": "DF834AA1CA7CF50ED33AEBFFD863EE7647E7B11754FEB0EAD88ED164E57415F9"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-dialog-native-cancel-ownership.json",
+      "sha256": "EEF74F1994A31A4EE9053B033E782A633ADF1D65C7A5B61AA6701189C6FF726C"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-dialog-native-before-cancel-stack.txt",
+      "sha256": "D3A193BEC003B0449D86D68E6715171DFE7925B3EC1194C9CCF2AD5B8EB4B197"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-native-mode-pretest-review-packet.json",
+      "sha256": "434D8F3D2F09BC4E3C03ABFF26F5140C347567237695FB7395BEA146C1688C03"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/TargetMillingBoundaryTest.kt",
+      "sha256": "9D25F264F53130836B75182283F37381A8452D2C75BA8716AE07D35F25902C92"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperMillingDisplayTest.kt",
+      "sha256": "20F62E81722D8B59E073C8CFE3C43760F640A2DD9287EC43EBE07EF88341AE40"
+    }
+  ]
+}

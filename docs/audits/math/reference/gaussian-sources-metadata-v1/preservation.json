@@ -1,0 +1,150 @@
+{
+  "outcome": "PASS",
+  "baseline_records": 11566,
+  "unchanged_count": 11558,
+  "changes": [
+    {
+      "before": {
+        "path": "docs/agent-workflows.md",
+        "bytes": 22777,
+        "sha256": "17D7C64217ABE6D7A7D0BBFA91C8D6FD399FDAE43679DF3A74A7F7EC641B1A63"
+      },
+      "after": {
+        "path": "docs/agent-workflows.md",
+        "bytes": 23645,
+        "sha256": "845FFA4A8FBB053EE2EF4C0BB62E7F7E95236C719D55755F2B77B6A0A85FD5B9"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/audits/math/reference/index.md",
+        "bytes": 6408,
+        "sha256": "8840F7199933A64BB0837F483AAF1440E460C188419D34F7A14D43CEC3EA57D4"
+      },
+      "after": {
+        "path": "docs/audits/math/reference/index.md",
+        "bytes": 6528,
+        "sha256": "427F816FDF4BCBCD54C0EF44A2662C902CD74E87BF5E02E385CF04F4617FBA5E"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/audits/math/reference/s2-wez-gaussian-diagnostics-v1/capture-recovery-protocol.md",
+        "bytes": 1832,
+        "sha256": "4633870184CE3A9B8ECF54C1050DF5C868CB2DD7E530D4A0A793C77864725845"
+      },
+      "after": {
+        "path": "docs/audits/math/reference/s2-wez-gaussian-diagnostics-v1/capture-recovery-protocol.md",
+        "bytes": 1920,
+        "sha256": "3B351204A7C5C99B5510D7B6A0B8117E5C9CBE92E20A50D8E6DAA03AF6F36635"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/audits/math/reference/s2-wez-gaussian-diagnostics-v1/report.md",
+        "bytes": 4335,
+        "sha256": "834D4C7950B7D235D98491A1C5DC1753E99EEBFB77F26844FB6C60710F9C6A6F"
+      },
+      "after": {
+        "path": "docs/audits/math/reference/s2-wez-gaussian-diagnostics-v1/report.md",
+        "bytes": 4493,
+        "sha256": "37D54BB1A29B7D989FEE4190CC533A62128439320513CF335461F43AE8CD3524"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/agent/common.ps1",
+        "bytes": 89948,
+        "sha256": "B27E350030AFA1588CFE91D55D0C3D409D34416A35C1180C30448A60E6B61D3D"
+      },
+      "after": {
+        "path": "scripts/agent/common.ps1",
+        "bytes": 98291,
+        "sha256": "F21EAE2A704289569C389198B8C5A4564E56BD2E286F81A1584B6664D490B807"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/agent/documentation.psd1",
+        "bytes": 5814,
+        "sha256": "A3112645EB5A25F35136B4F4A6AFD1751093BD167A34A2B6EC364DA3D7C88235"
+      },
+      "after": {
+        "path": "scripts/agent/documentation.psd1",
+        "bytes": 6024,
+        "sha256": "933D49207D175D1C186F5AC2E8A89E99B11F77D53B42DF697532E2816CD013D8"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/agent/test_agent_tools.ps1",
+        "bytes": 94155,
+        "sha256": "D87EA18548D068E1E7795462017ADF871BA8403FC2DDC5A905378067EF75DCBC"
+      },
+      "after": {
+        "path": "scripts/agent/test_agent_tools.ps1",
+        "bytes": 94306,
+        "sha256": "054B8B5F2C8487A1764D8DF49410616435BBCF6C6BDA1EA6809CEA9B381E714D"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/agent/verify_docs.ps1",
+        "bytes": 8026,
+        "sha256": "1984A45682743CAB847411E00BC27823EEC9FD19FC93A4DCC50AEE48CD4A0448"
+      },
+      "after": {
+        "path": "scripts/agent/verify_docs.ps1",
+        "bytes": 8204,
+        "sha256": "2A890F2258FC571BCD3D8E07FE6CCB5BC5A667AC162AFEF3C42F36291CF53BC9"
+      }
+    }
+  ],
+  "missing": [],
+  "added_files": [
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-head.txt",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-head.txt.stderr",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-index.diff",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-index.diff.stderr",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-launch-failure.json",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-project.stderr.txt",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-project.stdout.txt",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-status-all.txt",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-status-all.txt.stderr",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-status.txt",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-status.txt.stderr",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-worktree.diff",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-worktree.diff.stderr",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline.json",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/build_views.py",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/capture_gate.py",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/check_profile_enforcement.py",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/docs-final.stderr.txt",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/docs-final.stdout.txt",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/finalize_packet.py",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/focused-attempt1.stderr.txt",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/focused-attempt1.stdout.txt",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/focused-attempt2.stderr.txt",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/focused-attempt2.stdout.txt",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/focused-attempt3.stderr.txt",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/focused-attempt3.stdout.txt",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/full-helper-final.stderr.txt",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/full-helper-final.stdout.txt",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/gate-outcomes.json",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/independent-source-review.json",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/index.md",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/metadata-view-manifest.json",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/next-task-handoff.json",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/original-documents.zip",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/original-identity.json",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/prepare_packet.py",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/profile-attempt1.json",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/profile-checks.json",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/report.md",
+    "docs/audits/math/reference/gaussian-sources-metadata-v1/review-plan.json",
+    "scripts/agent/test_gaussian_metadata.ps1"
+  ],
+  "head_unchanged": true,
+  "staged_diff_unchanged": true,
+  "application_source_test_resource_build_schema_unchanged": true
+}

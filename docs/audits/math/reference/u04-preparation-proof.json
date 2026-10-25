@@ -1,0 +1,216 @@
+{
+  "status": "U04 regression-only preparation; production unchanged; high review pending.",
+  "sources": [
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
+      "sha256": "4CDBE2E6E1C2039D26D05D2E1C3E91D340A9F310AEDAA605B0FE8E8E5116D72A"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "sha256": "E08581F4CD94C4A9FFBD11C73A4BF2AF72D853F567FB9ED7E32AB3E4057AE592"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/PrepareProfileDraftUseCase.kt",
+      "sha256": "F374E5FAE1F84A40A8BA7FCECE46A5BC152C07CAEC577395CBA4AEEA1A8683B2"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/PrepareProfileDraftUseCaseTest.kt",
+      "sha256": "75127F95969D1110ACAEE1FB236375260E6708038B4D6F60FF4C2A6C16063C93"
+    }
+  ],
+  "suites": [
+    {
+      "archive": "u04-converter-red.xml",
+      "attributes": {
+        "name": "com.eli.ballisticspec.core.model.VelocityStringBoundaryTest",
+        "tests": "14",
+        "skipped": "0",
+        "failures": "10",
+        "errors": "0",
+        "timestamp": "2026-10-09T10:38:03.394Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.045"
+      },
+      "failed_cases": [
+        {
+          "method": "mpsNaNRejects",
+          "message": "org.junit.ComparisonFailure: expected:<[]> but was:<[0]>"
+        },
+        {
+          "method": "mpsExactFloatAboveIntMaxRejects",
+          "message": "org.junit.ComparisonFailure: expected:<[]> but was:<[2147483647]>"
+        },
+        {
+          "method": "fpsPositiveInfinityRejects",
+          "message": "org.junit.ComparisonFailure: expected:<[]> but was:<[2147483647]>"
+        },
+        {
+          "method": "mpsPositiveInfinityRejects",
+          "message": "org.junit.ComparisonFailure: expected:<[]> but was:<[2147483647]>"
+        },
+        {
+          "method": "mpsFiniteOverflowRejects",
+          "message": "org.junit.ComparisonFailure: expected:<[]> but was:<[2147483647]>"
+        },
+        {
+          "method": "fpsNaNRejects",
+          "message": "java.lang.IllegalArgumentException: Cannot round NaN value."
+        },
+        {
+          "method": "fpsNegativeInfinityRejects",
+          "message": "org.junit.ComparisonFailure: expected:<[]> but was:<[-2147483648]>"
+        },
+        {
+          "method": "fpsFiniteOverflowRejects",
+          "message": "org.junit.ComparisonFailure: expected:<[]> but was:<[2147483647]>"
+        },
+        {
+          "method": "mpsNegativeInfinityRejects",
+          "message": "org.junit.ComparisonFailure: expected:<[]> but was:<[-2147483648]>"
+        },
+        {
+          "method": "fpsExactFloatAboveIntMaxRejects",
+          "message": "org.junit.ComparisonFailure: expected:<[]> but was:<[2147483647]>"
+        }
+      ]
+    },
+    {
+      "archive": "u04-vm-final-red.xml",
+      "attributes": {
+        "name": "com.eli.ballisticspec.ui.favorites.AddEditProfileViewModelTest",
+        "tests": "77",
+        "skipped": "0",
+        "failures": "16",
+        "errors": "0",
+        "timestamp": "2026-10-09T10:45:54.262Z",
+        "hostname": "ELIYAHUOST",
+        "time": "4.56"
+      },
+      "failed_cases": [
+        {
+          "method": "u04FormSystemNaNRetainsInvalidVelocityAndRecovers",
+          "message": "java.lang.IllegalArgumentException: Cannot round NaN value."
+        },
+        {
+          "method": "u04ManualFiniteOverflowRetainsInvalidVelocityAndRecovers",
+          "message": "org.junit.ComparisonFailure: expected:<[1e30]> but was:<[2147483647]>"
+        },
+        {
+          "method": "u04ManualMpsPositiveInfinityRetainsInvalidVelocityAndRecovers",
+          "message": "org.junit.ComparisonFailure: expected:<[Infinity]> but was:<[2147483647]>"
+        },
+        {
+          "method": "u04ManualPositiveInfinityRetainsInvalidVelocityAndRecovers",
+          "message": "org.junit.ComparisonFailure: expected:<[Infinity]> but was:<[2147483647]>"
+        },
+        {
+          "method": "u04ManualNaNRetainsInvalidVelocityAndRecovers",
+          "message": "java.lang.IllegalArgumentException: Cannot round NaN value."
+        },
+        {
+          "method": "u04FormSystemPositiveInfinityRetainsInvalidVelocityAndRecovers",
+          "message": "org.junit.ComparisonFailure: expected:<[Infinity]> but was:<[2147483647]>"
+        },
+        {
+          "method": "u04FormSystemMpsNegativeInfinityRetainsInvalidVelocityAndRecovers",
+          "message": "org.junit.ComparisonFailure: expected:<-[Infinity]> but was:<-[2147483648]>"
+        },
+        {
+          "method": "u04FormSystemMpsNaNRetainsInvalidVelocityAndRecovers",
+          "message": "org.junit.ComparisonFailure: expected:<[NaN]> but was:<[0]>"
+        },
+        {
+          "method": "u04FormSystemFiniteOverflowRetainsInvalidVelocityAndRecovers",
+          "message": "org.junit.ComparisonFailure: expected:<[1e30]> but was:<[2147483647]>"
+        },
+        {
+          "method": "u04FormSystemMpsFiniteOverflowRetainsInvalidVelocityAndRecovers",
+          "message": "org.junit.ComparisonFailure: expected:<[1e30]> but was:<[2147483647]>"
+        },
+        {
+          "method": "u04ManualMpsNegativeInfinityRetainsInvalidVelocityAndRecovers",
+          "message": "org.junit.ComparisonFailure: expected:<-[Infinity]> but was:<-[2147483648]>"
+        },
+        {
+          "method": "u04ManualNegativeInfinityRetainsInvalidVelocityAndRecovers",
+          "message": "org.junit.ComparisonFailure: expected:<-[Infinity]> but was:<-[2147483648]>"
+        },
+        {
+          "method": "u04ManualMpsFiniteOverflowRetainsInvalidVelocityAndRecovers",
+          "message": "org.junit.ComparisonFailure: expected:<[1e30]> but was:<[2147483647]>"
+        },
+        {
+          "method": "u04ManualMpsNaNRetainsInvalidVelocityAndRecovers",
+          "message": "org.junit.ComparisonFailure: expected:<[NaN]> but was:<[0]>"
+        },
+        {
+          "method": "u04FormSystemNegativeInfinityRetainsInvalidVelocityAndRecovers",
+          "message": "org.junit.ComparisonFailure: expected:<-[Infinity]> but was:<-[2147483648]>"
+        },
+        {
+          "method": "u04FormSystemMpsPositiveInfinityRetainsInvalidVelocityAndRecovers",
+          "message": "org.junit.ComparisonFailure: expected:<[Infinity]> but was:<[2147483647]>"
+        }
+      ]
+    }
+  ],
+  "compiler": [
+    {
+      "prefix": "u04-converter-red",
+      "doFirst_false_records": 2,
+      "first_vm_compile_only": false
+    },
+    {
+      "prefix": "u04-vm-red",
+      "doFirst_false_records": 9,
+      "first_vm_compile_only": true
+    },
+    {
+      "prefix": "u04-vm-corrected-red",
+      "doFirst_false_records": 9,
+      "first_vm_compile_only": false
+    },
+    {
+      "prefix": "u04-vm-final-red",
+      "doFirst_false_records": 9,
+      "first_vm_compile_only": false
+    }
+  ],
+  "protected": [
+    {
+      "packet": "u23-final-source-review-packet.json",
+      "sha256": "5A09ABC22599B8E0117AEC54705AFFBA71EE88660F272B33165B3E3915763522",
+      "pins_checked": 66,
+      "historical_log_exceptions": [],
+      "other_mismatches": 0
+    },
+    {
+      "packet": "u23-documentation-corrected-review-packet.json",
+      "sha256": "16C859E15F874E7324A56BA7D21803A7EDD0441B1B2215A07C605A9A74309BA4",
+      "pins_checked": 11,
+      "historical_log_exceptions": [],
+      "other_mismatches": 0
+    },
+    {
+      "packet": "o05-final-source-review-packet.json",
+      "sha256": "23094A4EB9340CC02869BC6621298F51D7AAC3296372E8ECA40A476F9088FB50",
+      "pins_checked": 50,
+      "historical_log_exceptions": [
+        "docs/audits/math/reference/o05-index-green-helper-output.txt",
+        "docs/audits/math/reference/o05-native-green-helper-output.txt"
+      ],
+      "other_mismatches": 0
+    },
+    {
+      "packet": "w08-ui-final-review-packet.json",
+      "sha256": "9BBD1196D2D5D9508C59A186A2A81FBC3ED3BFD7783D3BD8CC770982ABEB4D72",
+      "pins_checked": 636,
+      "historical_log_exceptions": [],
+      "other_mismatches": 0
+    }
+  ],
+  "policy": "Parsed nonfinite or numerically nonrepresentable conversion returns empty from helper, and VM retains raw/source tag/error. Malformed/unparseable and blank retain prior empty/new-tag policy. No positivity/cap or ongoing settings collector added. ToggleMetricSystem is local form action.",
+  "reference": "Independent exact represented Float products and Kotlin2.4 API contracts, fixed before tests; strict near-ten<2.5 policy retained.",
+  "history": "First VM invocation failed fixture compilation; copied Oct8 57-case XML is stale historical only. Quote loss in own added block and own LF->CRLF conversion corrected mechanically before actual VM tests. First actual77/16 has eight genuine FPS failures and eight mps initial wrong-resource fixture failures. High-approved initial expected resource correction only; final baseline retains all behavior expectations. Original57-test prefix is now byte-exact; no application repair occurred. Runtime NaN exceptions count as suite failures, not assertion failures. Later recovery/no-writes assertions after first failing retention assertions are not independently RED.",
+  "cost": "O(1) helper guards and existing form processing; latency/allocation/device/DI not measured or certified."
+}

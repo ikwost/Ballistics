@@ -1,0 +1,1 @@
+PASS: HitFactorShareTextBoundaryTest (unit, :feature:hitfactor:impl)

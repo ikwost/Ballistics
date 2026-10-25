@@ -1,0 +1,7 @@
+{
+  "utc": "2026-10-15T16:32:37.669886+00:00",
+  "reason": "Captured attempt01 failed Windows MAX_PATH before validator assertions. Retained synthetic paths now bounded; source arrays remain literal 123/126 with all exact alias/container identities.",
+  "oracleSha256": "0F8E3658ECF6A317B7E179A5545D2A84B4A4D8D96B098841CDA8EEBBDE9361BC",
+  "testSha256": "4A2145C0639FB3C5CD19152C7F746B87517AFF76CE438B5104B7FCB484890EE5",
+  "commonSha256": "433E95064692487FD9427103CCABA9CFE4FB4D6B97E548B12E3446199461BD03"
+}

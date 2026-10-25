@@ -1,0 +1,43 @@
+{
+  "records": [
+    {
+      "path": "docs/audits/math/reference/partial-save-green-v1/capture.py",
+      "bytes": 8215,
+      "sha256": "658FF448EF2F61B81B43ECF9F446A1B794535530687C6485014ADB4E65BBFEF5"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-green-v1/capture_prepared2.py",
+      "bytes": 8281,
+      "sha256": "1673E0EAFA9142DED632770E548D5D4D677F472A06A9808B05E9FCDF414F21DC"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-green-v1/run_first_stage_retry.py",
+      "bytes": 2348,
+      "sha256": "3862457E8270AF13C64C5F54A42BFAF980825193BFF686989A38C5F5E6A4F4B3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-green-v1/implementation-source-pins-prepared2.json",
+      "bytes": 7060,
+      "sha256": "8AF4B0582C36E15501CAE89B7A28635D4251F725F3929098E300C8DBAE3900F5"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-green-v1/implementation-owned-sources-prepared2.zip",
+      "bytes": 54289,
+      "sha256": "993FE62659BD94F3000B897A2FF95929C142A53A2EB73D98BA33687CD6177EEE"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-green-v1/fixture-retry-prepared2.json",
+      "bytes": 95822,
+      "sha256": "9CF781EBDE59A7A77C799DF7E93ED9DA78530FB328A8FA90FBBE3FB6281974BA"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-green-v1/native-selectors.json",
+      "bytes": 12724,
+      "sha256": "030413BAC7EFFF37E9CCFA0BB24DF4C58518A0CF1CA5C734053DB542A5F7E01E"
+    }
+  ],
+  "python_syntax": "PASS",
+  "native": "NOT_RUN",
+  "command": "& ./.venv-docs/Scripts/python.exe -B docs/audits/math/reference/partial-save-green-v1/run_first_stage_retry.py",
+  "capture_delta": "Only bound implementation source-pins input changed to prepared2; fixture classification added to source archive."
+}

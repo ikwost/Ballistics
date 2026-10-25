@@ -1,0 +1,11 @@
+python.exe : .
+At line:2 char:156
++ ... g('o');$out=& ./.venv-docs/Scripts/python.exe -B scripts/okf/test_okf ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 1 test in 0.431s
+
+OK

@@ -1,0 +1,68 @@
+{
+  "status": "Predeclared before test execution; tests NOT_RUN",
+  "policy": {
+    "date": "2026-10-10",
+    "source_stage": "HIGH mechanical tags 4AFDEC6C; no glyph repair",
+    "tests": 12,
+    "native": "SDK34 NATIVE w600dp-h1000dp-mdpi; Locale.US restored; explicit LTR/RTL providers",
+    "oracle": "Actual production icon captures versus independent fixed Icons.Filled reference rendered under forced LTR. Reference arrow physical RIGHT(+7)/LEFT(-7), spin RotateRight CW and explicit horizontal mirror for CCW. No signed adjustment callback: actual tile tap only confirms.",
+    "mask": "red > .65, green < .25, blue < .25; at least 8 glyph pixels; equal capture size; at most 2 mask-pixel disagreements; fixed before outputs",
+    "scope": [
+      "full LEFT/RIGHT prescriptions and confirmation",
+      "CW/CCW decorative physical guidance",
+      "compact public card wind glyph",
+      "photo sidebar real click callback invoking unchanged public RotateTargetImageUseCase with 100x100 positive canvas"
+    ],
+    "controls": [
+      "UP/DOWN glyphs",
+      "NONE no arrow with actual confirmation",
+      "Undo continues mirroring and back callback",
+      "null bitmap sidebar absent"
+    ],
+    "rotation": "real sidebar callback count then existing usecase rotation 90 and 180 degrees, no new geometry or zero-canvas policy",
+    "attribution": "Reference and controls can already pass baseline. Failures classified individually. Masks/literals/expected callbacks must not be tuned after observed outcomes.",
+    "not_run": [
+      "emulator/device",
+      "DI validation under conditional compiler-safety bypass",
+      "UI timing/allocation",
+      "physical calibration/accuracy",
+      "T17 ties/nonfinite numeric policy and T04 zero-canvas/reinit repair"
+    ]
+  },
+  "protected": [
+    {
+      "packet": "u04-final-source-review-packet.json",
+      "sha256": "7A3AE5D6BE815C55F7CF568F456C9A2214D8E6C8097BA0EF90F8C699E00CA27D",
+      "pins_checked": 50,
+      "mismatches": 0
+    },
+    {
+      "packet": "u04-documentation-review-packet.json",
+      "sha256": "815732DA564BCA6EAE70C6E2E8EAD814FDC763C5CD1675ADE4B7198735D7A25E",
+      "pins_checked": 25,
+      "mismatches": 0
+    }
+  ],
+  "pins": [
+    {
+      "path": "docs/audits/math/reference/t17-native-pretest.kt.txt",
+      "sha256": "2F8FA10F9A77585E60ECB2F64012306140B7328571E93D12206DF06347C58B9C"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-predeclared-native-policy.json",
+      "sha256": "17CED411D6D031F687660A69D417EB6D77624DA951EC0EF5E09B674029FE709E"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-native-red.init.gradle",
+      "sha256": "507BF7DDAEAF3FE7AD0B8928BEEB35524877C72BAA756074E59D056288B116EA"
+    },
+    {
+      "path": "docs/audits/math/reference/t17-tag-seam-review-packet.json",
+      "sha256": "4AFDEC6C13FE628221BFB5287D8C33681A572B2D57C018EBF0D4147A569E6B7F"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetPhysicalDirectionRtlTest.kt",
+      "sha256": "2F8FA10F9A77585E60ECB2F64012306140B7328571E93D12206DF06347C58B9C"
+    }
+  ]
+}

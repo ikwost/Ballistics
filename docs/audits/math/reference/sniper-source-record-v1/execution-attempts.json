@@ -1,0 +1,16 @@
+{
+  "prior_parent_report": "Same MEDIUM task resumed after prior account-usage error; no implementation artifacts existed at resumed baseline. Exact prior error text is not available to this recorder and is not invented.",
+  "metadata_clarification_attempt": {
+    "target": "/root/sniper_source_reconciliation",
+    "result": "collab tool failed: agent thread limit reached",
+    "retries": 0,
+    "qualification": "Transport clarification delivery failure only, not source/audit failure. Root subsequently clarified exact final payload hash fields mean corrected two source hashes and frozen cohort hash; no historical whole-payload SHA is required or invented."
+  },
+  "retained_review_failure": "Initial historical row19/32 SHA fields were manually transcribed as malformed65hex; SHA_FORMAT/FROZEN_SHA/END_SHA for those2 only. Root authorized frozen retrieval/current comparison, two metadata-only corrections and one final pass with zero errors. Exact malformed strings were not included in retained transport and are not reconstructed.",
+  "recorder_mechanical_proof": {"attempts": 1, "native_exit_code": 0},
+  "pattern_read_attempt": {"native_exit_code": 1, "reason": "Requested target-table-record-v1/review-packet.md did not exist; directory listing established review-packet.json and the actual JSON packets were subsequently read. Read-only discovery error; no source/audit consequence."},
+  "registration": {"attempts": 1, "native_exit_code": 0},
+  "initial_native_docs_gate": {"native_exit_code": 1, "reason": "Five linked concrete artifacts not yet created; retained as attempt1. Artifact preparation and a subsequent native rerun resolve missing links."},
+  "application_tests": "NOT_RUN",
+  "source_repairs": "NONE"
+}

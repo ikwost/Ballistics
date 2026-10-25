@@ -1,0 +1,3575 @@
+{
+  "status": "W08 localized UI/resources FINAL frozen; high combined final review PENDING. No further source/resource/docs changes until review.",
+  "local_checkpoint": "2026-10-09 Asia/Hebron; actual XML timestamps retained UTC, baseline Oct8 versus final Oct9.",
+  "domain_high_PASS": "DA703DCC691E5698C862DC6D626E0AB8DF270D9C09ADF67680501EDCAEB77198",
+  "UI_preparation_high_PASS": "5642AFD9624562CB8EAB6A2240194ABB3561221710AD20CA88BCFA0398CDF47F",
+  "source_current": {
+    "sheet": "35BD66319AF5235FE66FEF2F0424617D5598B734CBF999CD1BA23AF2EC374565",
+    "summary_test": "3489C09A586DC1EE022DE0B5F16C43D9E27D8C0D8541BFFB9704C74A71FCDA3D",
+    "translated_test": "6B5BE74E62217142A550677465262F9CEF3F965A5DF432F6D84ACB4A84AC6923"
+  },
+  "scope": "Only17 additive resource keys and summary UI mapping/captions/notes/6dp note gaps. Eleven stable tokens/four exact legacy strings mapped; unknown text unchanged. Run/callbacks/result guards/tabs/controls/public models/API/storage/units unchanged.",
+  "resources": {
+    "discovered_files": 75,
+    "keys_before": 743,
+    "keys_after": 760,
+    "exact_additions_per_file": 17,
+    "proof": "w08-resource-additive-byte-proof.json",
+    "catalog": "w08-new-key-translation-catalog.json",
+    "strict_Unicode_identity": "1275 values match after XML parsing and inverse Android escapes; strict UTF8/no newBOM/FFFD/question-mark/format issue; all743 prior text and bytes preserved.",
+    "alias_pairs": "he/iw,id/in,no/nb,fil/tl equal",
+    "early_high": "Resource/source structural PASS; independent75/75 reconstruction and1275 values, critical German/Hebrew/Arabic/Persian notes reviewed.",
+    "fallback_qualification": "w08-translation-fallback-qualification.json is authoritative correction: values-fil and values-tl wez_variance_drag retain borrowed-English Air drag. Early catalog empty fallback array is preserved, not claimed accurate. Other translations are drafts; all-language human linguistic certification NOT_RUN."
+  },
+  "source_proof": "8,780-byte private scatter and H/V drawing suffix exact; actual scatter call/physical220dp viewport exact. W07 projection/kernel and W08 numerical sources untouched. Owned Sheet diff pinned; public19 tests byte-identical; translated fixture only capture filename-prefix delta after spacing, assertions/resources/locales/input unchanged.",
+  "history": "Actual original UI19/18 assertion RED/0 errors, unknown text already PASS; H/V notes followed first missing-caption assertions, not independent RED. Firstintegration UI19+translated4+Wilson2+contour11+ellipse15 plus parity4 =55PASS; desktop note captures nevertheless reveal top-edge Pareto-circle paint intrusion. Parent/high authorized only6dp before three new notes; old source/XML/8PNGs retained. Finalnative51PASS with fresh stages and eight newcaptures; not numerical or test failure/threshold tuning.",
+  "visual": {
+    "inspection": "w08-final-ui-visual-inspection.json",
+    "actual_languages": [
+      "de-rDE",
+      "he-rIL RTL",
+      "ar-rEG RTL",
+      "fa-rIR RTL"
+    ],
+    "qualification": "First actual translated Android resource coverage; not merely JVM locale. Matching captions/labels/notes and exactlyone real Run callback asserted. Desktop captures show visible glyphs/no red intrusion, no tofu observed. Device/allfonts/fullscreen/all-language quality unverified."
+  },
+  "xml": [
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green.xml",
+      "name": "com.eli.ballisticspec.util.AllLanguagesStringParityTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-09T05:01:56.339Z",
+      "hostname": "ELIYAHUOST",
+      "time": "3.407"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-prerepair.xml",
+      "name": "com.eli.ballisticspec.ui.sniper.WezVarianceSummaryPresentationTest",
+      "tests": "19",
+      "skipped": "0",
+      "failures": "18",
+      "errors": "0",
+      "timestamp": "2026-10-08T20:13:15.570Z",
+      "hostname": "ELIYAHUOST",
+      "time": "16.424"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green.xml",
+      "name": "com.eli.ballisticspec.ui.sniper.WezVarianceSummaryPresentationTest",
+      "tests": "19",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-09T05:05:35.492Z",
+      "hostname": "ELIYAHUOST",
+      "time": "14.457"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green.xml",
+      "name": "com.eli.ballisticspec.ui.sniper.WezWilsonCalloutTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-09T05:06:43.717Z",
+      "hostname": "ELIYAHUOST",
+      "time": "10.549"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green.xml",
+      "name": "com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest",
+      "tests": "11",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-09T05:07:10.917Z",
+      "hostname": "ELIYAHUOST",
+      "time": "12.044"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green.xml",
+      "name": "com.eli.ballisticspec.ui.sniper.WezEllipseRenderingTest",
+      "tests": "15",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-09T05:07:38.675Z",
+      "hostname": "ELIYAHUOST",
+      "time": "12.969"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green.xml",
+      "name": "com.eli.ballisticspec.ui.sniper.WezTranslatedSummaryRenderingTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-09T05:08:07.085Z",
+      "hostname": "ELIYAHUOST",
+      "time": "11.574"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green.xml",
+      "name": "com.eli.ballisticspec.ui.sniper.WezVarianceSummaryPresentationTest",
+      "tests": "19",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-09T05:11:14.048Z",
+      "hostname": "ELIYAHUOST",
+      "time": "12.889"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green.xml",
+      "name": "com.eli.ballisticspec.ui.sniper.WezTranslatedSummaryRenderingTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-09T05:11:41.810Z",
+      "hostname": "ELIYAHUOST",
+      "time": "11.282"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green.xml",
+      "name": "com.eli.ballisticspec.ui.sniper.WezEllipseRenderingTest",
+      "tests": "15",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-09T05:12:07.883Z",
+      "hostname": "ELIYAHUOST",
+      "time": "13.459"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green.xml",
+      "name": "com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest",
+      "tests": "11",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-09T05:12:36.280Z",
+      "hostname": "ELIYAHUOST",
+      "time": "11.434"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green.xml",
+      "name": "com.eli.ballisticspec.ui.sniper.WezWilsonCalloutTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-09T05:13:01.924Z",
+      "hostname": "ELIYAHUOST",
+      "time": "11.308"
+    }
+  ],
+  "harness": {
+    "invocations": [
+      {
+        "init": "w08-localization-parity-green.init.gradle",
+        "selected": "w08-localization-parity-green-selected.json",
+        "actual_doFirst_proofs": [
+          "w08-localization-parity-green-executed_app_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_app_compileDebugUnitTestKotlin.json",
+          "w08-localization-parity-green-executed_core_data_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_core_designsystem_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_core_domain_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_core_model_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_core_navigation_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_core_ui_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_feature_favorites_api_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_feature_settings_api_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_feature_settings_impl_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_feature_sniper_api_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_feature_target_api_compileDebugKotlin.json",
+          "w08-localization-parity-green-executed_feature_target_impl_compileDebugKotlin.json"
+        ],
+        "koin": "w08-localization-parity-green-koin-diagnostic.json",
+        "executed_compiler_count": 22
+      },
+      {
+        "init": "w08-ui-summary-green.init.gradle",
+        "selected": "w08-ui-summary-green-selected.json",
+        "actual_doFirst_proofs": [
+          "w08-ui-summary-green-executed_app_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_app_compileDebugUnitTestKotlin.json",
+          "w08-ui-summary-green-executed_core_data_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_core_designsystem_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_core_domain_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_core_model_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_core_navigation_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_core_ui_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_feature_favorites_api_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_feature_settings_api_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_feature_settings_impl_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_feature_sniper_api_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_feature_target_api_compileDebugKotlin.json",
+          "w08-ui-summary-green-executed_feature_target_impl_compileDebugKotlin.json"
+        ],
+        "koin": "w08-ui-summary-green-koin-diagnostic.json",
+        "executed_compiler_count": 22
+      },
+      {
+        "init": "w08-ui-wilson-green.init.gradle",
+        "selected": "w08-ui-wilson-green-selected.json",
+        "actual_doFirst_proofs": [
+          "w08-ui-wilson-green-executed_app_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_app_compileDebugUnitTestKotlin.json",
+          "w08-ui-wilson-green-executed_core_data_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_core_designsystem_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_core_domain_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_core_model_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_core_navigation_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_core_ui_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_feature_favorites_api_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_feature_settings_api_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_feature_settings_impl_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_feature_sniper_api_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_feature_target_api_compileDebugKotlin.json",
+          "w08-ui-wilson-green-executed_feature_target_impl_compileDebugKotlin.json"
+        ],
+        "koin": "w08-ui-wilson-green-koin-diagnostic.json",
+        "executed_compiler_count": 22
+      },
+      {
+        "init": "w08-ui-contour-green.init.gradle",
+        "selected": "w08-ui-contour-green-selected.json",
+        "actual_doFirst_proofs": [
+          "w08-ui-contour-green-executed_app_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_app_compileDebugUnitTestKotlin.json",
+          "w08-ui-contour-green-executed_core_data_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_core_designsystem_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_core_domain_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_core_model_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_core_navigation_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_core_ui_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_feature_favorites_api_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_feature_settings_api_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_feature_settings_impl_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_feature_sniper_api_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_feature_target_api_compileDebugKotlin.json",
+          "w08-ui-contour-green-executed_feature_target_impl_compileDebugKotlin.json"
+        ],
+        "koin": "w08-ui-contour-green-koin-diagnostic.json",
+        "executed_compiler_count": 22
+      },
+      {
+        "init": "w08-ui-ellipse-green.init.gradle",
+        "selected": "w08-ui-ellipse-green-selected.json",
+        "actual_doFirst_proofs": [
+          "w08-ui-ellipse-green-executed_app_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_app_compileDebugUnitTestKotlin.json",
+          "w08-ui-ellipse-green-executed_core_data_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_core_designsystem_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_core_domain_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_core_model_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_core_navigation_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_core_ui_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_feature_favorites_api_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_feature_settings_api_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_feature_settings_impl_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_feature_sniper_api_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_feature_target_api_compileDebugKotlin.json",
+          "w08-ui-ellipse-green-executed_feature_target_impl_compileDebugKotlin.json"
+        ],
+        "koin": "w08-ui-ellipse-green-koin-diagnostic.json",
+        "executed_compiler_count": 22
+      },
+      {
+        "init": "w08-translated-resource-green.init.gradle",
+        "selected": "w08-translated-resource-green-selected.json",
+        "actual_doFirst_proofs": [
+          "w08-translated-resource-green-executed_app_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_app_compileDebugUnitTestKotlin.json",
+          "w08-translated-resource-green-executed_core_data_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_core_designsystem_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_core_domain_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_core_model_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_core_navigation_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_core_ui_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_feature_favorites_api_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_feature_settings_api_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_feature_settings_impl_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_feature_sniper_api_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_feature_target_api_compileDebugKotlin.json",
+          "w08-translated-resource-green-executed_feature_target_impl_compileDebugKotlin.json"
+        ],
+        "koin": "w08-translated-resource-green-koin-diagnostic.json",
+        "executed_compiler_count": 22
+      },
+      {
+        "init": "w08-ui-spacing-summary-green.init.gradle",
+        "selected": "w08-ui-spacing-summary-green-selected.json",
+        "actual_doFirst_proofs": [
+          "w08-ui-spacing-summary-green-executed_app_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_app_compileDebugUnitTestKotlin.json",
+          "w08-ui-spacing-summary-green-executed_core_data_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_core_designsystem_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_core_domain_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_core_model_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_core_navigation_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_core_ui_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_feature_favorites_api_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_feature_settings_api_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_feature_settings_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_feature_sniper_api_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_feature_target_api_compileDebugKotlin.json",
+          "w08-ui-spacing-summary-green-executed_feature_target_impl_compileDebugKotlin.json"
+        ],
+        "koin": "w08-ui-spacing-summary-green-koin-diagnostic.json",
+        "executed_compiler_count": 22
+      },
+      {
+        "init": "w08-ui-spacing-translated-green.init.gradle",
+        "selected": "w08-ui-spacing-translated-green-selected.json",
+        "actual_doFirst_proofs": [
+          "w08-ui-spacing-translated-green-executed_app_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_app_compileDebugUnitTestKotlin.json",
+          "w08-ui-spacing-translated-green-executed_core_data_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_core_designsystem_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_core_domain_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_core_model_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_core_navigation_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_core_ui_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_feature_favorites_api_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_feature_settings_api_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_feature_settings_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_feature_sniper_api_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_feature_target_api_compileDebugKotlin.json",
+          "w08-ui-spacing-translated-green-executed_feature_target_impl_compileDebugKotlin.json"
+        ],
+        "koin": "w08-ui-spacing-translated-green-koin-diagnostic.json",
+        "executed_compiler_count": 22
+      },
+      {
+        "init": "w08-ui-spacing-ellipse-green.init.gradle",
+        "selected": "w08-ui-spacing-ellipse-green-selected.json",
+        "actual_doFirst_proofs": [
+          "w08-ui-spacing-ellipse-green-executed_app_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_app_compileDebugUnitTestKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_core_data_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_core_designsystem_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_core_domain_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_core_model_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_core_navigation_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_core_ui_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_feature_favorites_api_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_feature_settings_api_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_feature_settings_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_feature_sniper_api_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_feature_target_api_compileDebugKotlin.json",
+          "w08-ui-spacing-ellipse-green-executed_feature_target_impl_compileDebugKotlin.json"
+        ],
+        "koin": "w08-ui-spacing-ellipse-green-koin-diagnostic.json",
+        "executed_compiler_count": 22
+      },
+      {
+        "init": "w08-ui-spacing-contour-green.init.gradle",
+        "selected": "w08-ui-spacing-contour-green-selected.json",
+        "actual_doFirst_proofs": [
+          "w08-ui-spacing-contour-green-executed_app_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_app_compileDebugUnitTestKotlin.json",
+          "w08-ui-spacing-contour-green-executed_core_data_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_core_designsystem_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_core_domain_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_core_model_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_core_navigation_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_core_ui_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_feature_favorites_api_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_feature_settings_api_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_feature_settings_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_feature_sniper_api_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_feature_target_api_compileDebugKotlin.json",
+          "w08-ui-spacing-contour-green-executed_feature_target_impl_compileDebugKotlin.json"
+        ],
+        "koin": "w08-ui-spacing-contour-green-koin-diagnostic.json",
+        "executed_compiler_count": 22
+      },
+      {
+        "init": "w08-ui-spacing-wilson-green.init.gradle",
+        "selected": "w08-ui-spacing-wilson-green-selected.json",
+        "actual_doFirst_proofs": [
+          "w08-ui-spacing-wilson-green-executed_app_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_app_compileDebugUnitTestKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_core_data_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_core_designsystem_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_core_domain_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_core_model_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_core_navigation_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_core_ui_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_feature_favorites_api_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_feature_settings_api_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_feature_settings_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_feature_sniper_api_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_feature_target_api_compileDebugKotlin.json",
+          "w08-ui-spacing-wilson-green-executed_feature_target_impl_compileDebugKotlin.json"
+        ],
+        "koin": "w08-ui-spacing-wilson-green-koin-diagnostic.json",
+        "executed_compiler_count": 22
+      }
+    ],
+    "total_actual_doFirst_records": 242,
+    "qualification": "Invocation-only early incremental=false, actual doFirst proof. Selected task metadata alone is not execution. Conditional already-applied Koin safety true->false; DI compile-safety validation NOT_RUN. No manual cache deletion, build config/helper/API/emulator changes."
+  },
+  "gates": {
+    "structural_script": "PASS75 resources/760keys signatures/aliases",
+    "named_language_parity": "4/4PASS",
+    "final_native": "19/19+4/4+15/15+11/11+2/2PASS (51)",
+    "git_diff_check": "PASS exit0; existing external CRLF warnings only",
+    "documentation": "NOT_RUN; docs phase not authorized yet"
+  },
+  "protected": [
+    {
+      "packet": "w08-final-source-review-packet.json",
+      "sha256": "DA703DCC691E5698C862DC6D626E0AB8DF270D9C09ADF67680501EDCAEB77198",
+      "count": 127,
+      "authorized_exceptions": [
+        {
+          "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+          "prior": "42487EA74140EBF24968D8C5C210B08C9871C98B315927576C2F34306D05B758",
+          "current": "35BD66319AF5235FE66FEF2F0424617D5598B734CBF999CD1BA23AF2EC374565",
+          "qualification": "Authorized UI/resource addition"
+        }
+      ],
+      "unapproved_mismatches": 0
+    },
+    {
+      "packet": "w08-ui-preparation-review-packet.json",
+      "sha256": "5642AFD9624562CB8EAB6A2240194ABB3561221710AD20CA88BCFA0398CDF47F",
+      "count": 186,
+      "authorized_exceptions": [
+        {
+          "path": "core/common/src/main/res/values-af/strings.xml",
+          "prior": "9514FB75604BE098A4088B7E38A532F2283F7A7C6BBB3AA777402AD779124C20",
+          "current": "8606670CD3E9C5FA6C3F61446AD456CFE8DB9B0B92B5E24970D5D4D3411A24AA",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-am/strings.xml",
+          "prior": "BD1CA255D2763D59BE50048399CDB5BCD7E3AA3A3C87C1F0A02B3CCA736EC94E",
+          "current": "DC8CD6E9697B43FBC708057DF26234EA47631D432E66EB7FAD0A269E62F14102",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ar-rEG/strings.xml",
+          "prior": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981",
+          "current": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ar-rIL/strings.xml",
+          "prior": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981",
+          "current": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ar-rIQ/strings.xml",
+          "prior": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981",
+          "current": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ar-rLB/strings.xml",
+          "prior": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981",
+          "current": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ar-rMA/strings.xml",
+          "prior": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981",
+          "current": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ar-rSD/strings.xml",
+          "prior": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981",
+          "current": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ar/strings.xml",
+          "prior": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981",
+          "current": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-az/strings.xml",
+          "prior": "9FBA0E44847F0206C6BE6866AFAFFF0AA6852AAF7BDE1E383709CC26A6FEEEBD",
+          "current": "CA52227E7B2F9D472FAD5F9A59659715105AEAF45C20C6B17D3A102F3528A561",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-be/strings.xml",
+          "prior": "4A384B11A11F782FFD5C57689E4EA3A9E3B9040B1B74A5C2E8FD5D17229B7AD4",
+          "current": "2C97151F70398DB12A1B645220DD8400F765FA6FE6BA306D65910B5BF6501F7F",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-bg/strings.xml",
+          "prior": "2975D10D1EA7CEE50A07AE1E27FB583E1FFF4D4B4A5C4F57E471BC64B6A4169C",
+          "current": "246F7E630C4FA4E79AC0025E615D35DC187F01FDEFF2362ED8FFF688CA71ADC0",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-bn/strings.xml",
+          "prior": "016671AA3F19E56B58CA80CB83DB6B5301B444C9C78579F41A576C056935675A",
+          "current": "93642462684C413DCC21C74F1B128F3A6D9C1280878453E666E3B5D679EE0E7B",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ca/strings.xml",
+          "prior": "13ECBB76E149F06C7B1364ACB9046B71ED225F1A04512A3E91DAF447E33A80F0",
+          "current": "2E4F59866FDCB406D6A1E9143FC1056543F2C5E4E7EF81B32ABF181E367DFC8D",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-cs/strings.xml",
+          "prior": "08BEE6612590C8083F7599DAE4E3073FA8B31320D64A2D312B60D5638BD0C985",
+          "current": "922A533F8730B40AA791A2319FAEE7DF74E37476E38C8AA1E00812B2ACE511DE",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-da/strings.xml",
+          "prior": "C2739E187E68D0E353FF011A5B350F79DDC98EC4E4B21B8A7DB1974A9A84CBAF",
+          "current": "516D53CF08919A2EAD46BE9742B0C3CCCE278707B9EB4262C9D684B653C90125",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-de/strings.xml",
+          "prior": "0DFCCDE9B533F4BED722C09E4F9260F0A50715C96F8FBE8A4F9C3D9AE3C6EE84",
+          "current": "2976869D4272704F8AA51328DF16617E6AE669DB6FC746AD3012C7C1ED02263C",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-el/strings.xml",
+          "prior": "89A7BF4B325C3333B730FD801EACC2D11192E8B0917CC33978509E219EFCCFC1",
+          "current": "21F576C0B8BB9C9AA3E7A64E77F6D647B4339671B62FA5DD057CABEC873E763E",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-en-rGB/strings.xml",
+          "prior": "CAD80C89CC335376A4E1DD4B1F5613688EE4B5D0700516A7E81D778A9ED6E933",
+          "current": "BFDC9DDB5014BC6F680020F86390988A182F82081FB6889200764FFF822B45EB",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-en-rUS/strings.xml",
+          "prior": "AD314146E6C35216249C1B81B3A7D8944164895C945E6D53FFBA97D134CF6281",
+          "current": "A95C8EE26679961C02981691ABB7A435DF713DE42985F562F52666F426BD46D0",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-es/strings.xml",
+          "prior": "ECE18D1BDF75B75663A7781FBD01F91CF71164CDD2BA5DD0E333056A72726F6F",
+          "current": "96CF6F484DC00CB694C59026571DD09C9814D3FB0E84570DA2774DE44E5740D0",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-et/strings.xml",
+          "prior": "9677EC9CB23467177045C1273B0E9456293232947959905ABB0E9F7952961A59",
+          "current": "CCEC9B409574762E1ABF7BB1C939EB60A4255BCC4FF12E4DB3EAC1B65F751C0F",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-fa/strings.xml",
+          "prior": "AC0E7CC3E667B8AC2623FC92F8C40EC2D714682A6A3D498F9E6D14224878998C",
+          "current": "FA9FFEEB543BF68E69A4D7083A941E2B716459E19F90C22D1FB4B20AF0B27F81",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-fi/strings.xml",
+          "prior": "2AC8C798D1BE4A668AEF13A3C46F3BF4E1896FA8DD29F3E13D1DEC87A0292D55",
+          "current": "79A5ED41F6BA310A87D987417E73E3B509F0451122E297F309B75C0100E35000",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-fil/strings.xml",
+          "prior": "F5437670AEB44179067164725C3E7726003AA2C9E6533285947D2C64361307DB",
+          "current": "9C2A55886D1C4A5A3E28B27FAFDE864A848685532C3C1B5B6E69759D9F60AC5C",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-fr/strings.xml",
+          "prior": "EF42677CF9CFD37203CF4AD80FA7E6CF834D8F1D3A5686E731A73C1B11CE001E",
+          "current": "FE20C982E119A4DDC24C20F12305D8159765802E3CC53E7F51445EA3FB1D825D",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-gu/strings.xml",
+          "prior": "94BFB0C1A118A88462CE3348044117F24C22E06BF14FBE663B2B57753C76FE8A",
+          "current": "F070644C895F7CFBCA7A5BFACACB3DE564DBE7030552D4E9FD55564F95EF821E",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-he/strings.xml",
+          "prior": "C357B179C14280E595F658BBDCAF31C51EE978996D499D320D195A9EE55AA92C",
+          "current": "C74A0D53C50E1BBFB80FBAB452C18D1B8CBF4342E94D432AD8FB7AFC60179424",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-hi/strings.xml",
+          "prior": "8BA13FEC1D0ACEBC9ECF034A41A82614DCB6164CEEF7D5D9E9E74CAB09BEACF2",
+          "current": "792B54E0775149DBC419147418A96DFC006A5C680A03BD50E0CC53E37037BA84",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-hr/strings.xml",
+          "prior": "DB12F5EAEB00206BA3EBC424A4027AAA178C902AD7A43E5145522A48D570697E",
+          "current": "54193F2AE0AC90ADB833F2C4968B292DC99D2DE89196B9891FD49F143D7C4724",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-hu/strings.xml",
+          "prior": "207B2C5B399E950B9DEEFCDA513A157A96E1BC30ACEF0B89CED9CE3CBCF60802",
+          "current": "26312D361124632FA0807189DBB4AC22F85F620F340C184CC0AFDFFF816F313B",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-hy/strings.xml",
+          "prior": "22E3582D0B8892BDF6E720122BEAA95AFEA4E56CBCDC79B50A83448A9F0E60BE",
+          "current": "1A4B3DA22FDE483305FC8DC770DE342308FF47983FAA032E3C83ECA8AF61C2B4",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-id/strings.xml",
+          "prior": "C2B1F3715D9FFD05D128A0A245AD999C05EBB147C3C9EFF0833FBC804B1886D6",
+          "current": "643C9BA30B2647C45AA5C204268DFFA0A6B7CDD2D5B7C9D6453797F7E7D8D1AA",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-in/strings.xml",
+          "prior": "C2B1F3715D9FFD05D128A0A245AD999C05EBB147C3C9EFF0833FBC804B1886D6",
+          "current": "643C9BA30B2647C45AA5C204268DFFA0A6B7CDD2D5B7C9D6453797F7E7D8D1AA",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-it/strings.xml",
+          "prior": "E91190795AC579458D23E25D55C115268BF848B43E479C84821F4DB07841A700",
+          "current": "289153555FE09F7A3DC2249EFDBDFF53A71A561EF194501F252AE4CCC0788D6F",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-iw/strings.xml",
+          "prior": "C357B179C14280E595F658BBDCAF31C51EE978996D499D320D195A9EE55AA92C",
+          "current": "C74A0D53C50E1BBFB80FBAB452C18D1B8CBF4342E94D432AD8FB7AFC60179424",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ja/strings.xml",
+          "prior": "78D732667661C1B5AE8EAAF2E34A388ADD911B43CCD7CC6AE21A09A3D93BCD41",
+          "current": "C8AE80595A32F565034BC2239B1FC9791BD5CF34FBF8055C974503B252ED6089",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ka/strings.xml",
+          "prior": "4450BC43086FC6642BCDB55151658F1343296F8D9CDB586C835461FAC3202632",
+          "current": "7A37361A7388AC71BA6CFFB91867AD283CB8A80B7EBB14B022503EF7E5ECD62B",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-kk/strings.xml",
+          "prior": "EFD1A851BD178FBAB2F68B104E396BC8894234D1BF1E4CE15510ECA85D067206",
+          "current": "D6BB3E04469252CE75B9C39FD04981D47B124C350E8F577EDEC57637868A5A26",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-km/strings.xml",
+          "prior": "FD0318A25BB26B3C20C583BEA52A1F7534B9D88EA7373719634453200CB804E7",
+          "current": "1F90140620BD6CE50098D5DBDB8F73CB1204F12155DAB2418A0EDA8B68C629AB",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-kn/strings.xml",
+          "prior": "0FEDF75203C64F5CF020570F21E0921BD75E083E7A055936B53561BCC56EF6F5",
+          "current": "09338C6D4203A1AE9D33F0552E4E5CF9E5B36B1937BC4BDBACA74C968A9389E2",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ko/strings.xml",
+          "prior": "12AF70818DD0911E62929C748137FFFD4B83CE8905218070AA83329CD9C10D9D",
+          "current": "F8DA60507FEDB3220F638E81740CDD819ACC26365B2347AF656BE62DDC554479",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-lt/strings.xml",
+          "prior": "0F80CD1B40BD3D369B288F69F11FD2C6CD2D6F279451951056544E59690C73BA",
+          "current": "66B7691106D4C98CFBF9E8141F1E6228D6E1A0C62749093F4B317BF59E8BD0BE",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-lv/strings.xml",
+          "prior": "1CFDBEC1A6BCA46A140AEB710C0964D09DBB1FF28AA24312223160DE07E449CA",
+          "current": "D75CE3CEEFA0AEF09653035FAEFE417CCF61EA5E5EADCF6A0FE9A6F6165B5AD6",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ml/strings.xml",
+          "prior": "357D8126ABEA73578449148329A81B8CB933B051DD9C6D22A713F3470F53F78A",
+          "current": "14BA1A924371E3BD605EB655C4B9532067F3A30AC1439B398B81127A4F38A8CA",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-mr/strings.xml",
+          "prior": "7DBF01F5A2496C523E34EDB8B88E06BBAFE0F98496405F554588B3561BC80B0B",
+          "current": "AB4506454A780B7C267ED8DE39463AB566FC0AE2125309A97428CFCB1AEE503A",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ms/strings.xml",
+          "prior": "DE5E6A2B26059F37591C8422DE34205F04C6F5ADAE32A07B3F7003C94EF00453",
+          "current": "1C191C1CE29AA5984C284F3C6F1E29EEF36488EB7F42DD01792F0BF7FB107152",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-my/strings.xml",
+          "prior": "250FDE9999F8E42E89DC50A5AA9C923B5402E02B6B70C8168F5094928DDCD2FD",
+          "current": "72A2405B44E8C716C0D4D038DECAAE4B8296B57A9383B043C1AB3CB882BEB0BD",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-nb/strings.xml",
+          "prior": "48E948096B7A61F8158728DD9FB8CC6C2443F5ABC42DDB8418644E31EDA89BD1",
+          "current": "726080A84880387F63617C30D67A0CAECF1A3A8725E0A2EF4803D119A234191E",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ne/strings.xml",
+          "prior": "B756F90AE712E35ED29890D435CB8704B982CFF23AD5D52054D046BE5E3C71C0",
+          "current": "6DE1E261332829FEB79048271F01F03F2B861534C59E3A7ADDE5EBFE0D8AEBAA",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-nl/strings.xml",
+          "prior": "62269E3F85A250590300627FAB1734DB28A989AD4E5726FB18BD4E20E859D0A9",
+          "current": "1F145F39F8ABFAC7D378D97B4C18532E01394A74356CCB375F4B12F77AE03858",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-no/strings.xml",
+          "prior": "48E948096B7A61F8158728DD9FB8CC6C2443F5ABC42DDB8418644E31EDA89BD1",
+          "current": "726080A84880387F63617C30D67A0CAECF1A3A8725E0A2EF4803D119A234191E",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-pa/strings.xml",
+          "prior": "15E1FD7E6B8BEECC6AF1446DDC309F0218A68EDC8AA1B325DEBD06663DCFB5B4",
+          "current": "4790A57B3C9A8664789FE9D605CA92E2566B988037EFB77B63028FC2CC29F426",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-pl/strings.xml",
+          "prior": "002F1967561AFB4EFA2FA90E276FEA112E33F1D35D1266E464504F11B470CE60",
+          "current": "CE0C75BA8C17A40F49A4A17A20F5312FF8E806AA89D12A0CF993671254366BD1",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-pt/strings.xml",
+          "prior": "2D6C13E3725E047E91EFBA2A673C518A5A8DB12C6422A81650D3DBD4A921F5C6",
+          "current": "0B8C5C4840BF287793E13BAAE7E47D7F6E0A691C89A02DEF02EEDE4E37746181",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ro/strings.xml",
+          "prior": "2046CC550F9EE44691D56001F20EF77BEF0401CD8CB808D4240487AB45F80CE7",
+          "current": "F9C9D8263DE51B0F067CD318C35013506C280F5CEE4E6D4569BF30F2F908E1B8",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ru/strings.xml",
+          "prior": "3FB5D5B064AA38AA321F4A90628FA4CBE75B13F7AC2232E88C8411C69C115382",
+          "current": "B0AC2BB9EBA62C74817EC579C25D359078A8B60CB9764F05D40E78A6B5973BD4",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-si/strings.xml",
+          "prior": "447687DF1AAC92C0FB620F21631E59CD44DEF3715B161777AC41D01EF03798B0",
+          "current": "C7031DBB2DA72E5C9722FCED03D3961E4ECFB0EE72F1BCB49E5E7AB4DAD4FB93",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-sk/strings.xml",
+          "prior": "803DEE0A9440CEE4F2DF600B99116D19796E672A37CFCF956547EEA7B3DA8B2F",
+          "current": "D2D91F0B86DBA4F99973A04863F836063FE3E0B280B2F27E9D18DC1E79944E24",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-sl/strings.xml",
+          "prior": "EDB285EC08EE65F0D8948159E3E9AC51AE60AA540EDD28D8742D2858C882ACB4",
+          "current": "48B4B31BCFBE416454C58D9AB5518D9C40D13197B20049F03AFF7F6E2E7C3EE0",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-sr/strings.xml",
+          "prior": "0E01D5E9EB4F3DA9A37998F2F4BB68EB53C9B35B4966EC01F2BEDCAF07285FCD",
+          "current": "E9AB03C0152D62FCD65210C27EA722CB64C74BA393A80CF2B037489520C63F18",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-sv/strings.xml",
+          "prior": "5C2F6151951C2263C9F26AB61F2403FE947F2DC7CCD3AB7363C29BA914820FFF",
+          "current": "E301B37AF9FF885EE87EAB5E5F2BD7CAEE0959447376D37D90BBFE0FBD3DDE0C",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-sw/strings.xml",
+          "prior": "9C9F13536E5CE8BC84F6F0702D758D94F69317AEACE0123B677FC9E572A2D099",
+          "current": "CD826FFD2D1D3779598E2DC181B29586C990F9DF6028C047F4F923E9209489C5",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ta/strings.xml",
+          "prior": "B8F59719E20CCBE5EBB343B161AFB545BE8FD34B25EFE8C26485E7A6C7814343",
+          "current": "3305655687F8604F5226321625C1D5F5139B30C88C5626F4802F91C60F382646",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-te/strings.xml",
+          "prior": "D3067471755213ECBFAA3F38E7B6938B02F17BF75038875D4AEC37952946C14C",
+          "current": "A6B730ABAB8F955F1B72D21DA4602F703A8A8EF91587E1FA212E05EFBC92A458",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-th/strings.xml",
+          "prior": "5721D73823C683BC811814B6FD2A23CA65B16A68E137D81821B853C972B4BFF1",
+          "current": "E045139A16413A744576DF45DB95870D08254C1E7456674F9597808FAE6C0980",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-tl/strings.xml",
+          "prior": "F5437670AEB44179067164725C3E7726003AA2C9E6533285947D2C64361307DB",
+          "current": "9C2A55886D1C4A5A3E28B27FAFDE864A848685532C3C1B5B6E69759D9F60AC5C",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-tr/strings.xml",
+          "prior": "AB5235B46B4FA28622F44D8022654A9ED7B69C07AAB30DA4ADCD9232E0D4BFF2",
+          "current": "0EAEE766250FA78B26A350002514AA19A9567705AC9C54BEE76ED1BE3F2ABD19",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-uk/strings.xml",
+          "prior": "2493D2D490A80B32EBBBA7EEA1692A953FBABE6759CE45D232F38FEA439F5B91",
+          "current": "B12ACEF134242847B9EEC34EF3D78392E50508C33994BC4A7D819507206D0321",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-ur/strings.xml",
+          "prior": "C4A6A8589CB37224C2AB640E8117972901DEBA4A58B624EC3F1F74AD51A50956",
+          "current": "9D9059BB58C04345B6197BDB5FF38CFCACB65C5AEF54386AA884966D18BC484C",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-uz/strings.xml",
+          "prior": "D8C533DC46A2B926CCB87C5BB48B7466B7741427157BC2E7699D1C484D06C309",
+          "current": "FCE53ECB28C9AB11752ED32EE6AD323DEC7A30A2CBFDE40861A467FD0CF6AE1C",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-vi/strings.xml",
+          "prior": "30B85EB74BDDCC73BA647398F5862194DB07300A02A4FEF756215517848B81A3",
+          "current": "C3B7F640A9326769F13AF864E2B3B63239C1903B5F0A8F61E8AC9521337A1037",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-zh-rCN/strings.xml",
+          "prior": "6037D888636D3C9FA3BC085916B5EAAA89A9408C9500A06D8096FB2ED7273AE7",
+          "current": "617223EE4CF850A7D3D5E134F2ECA8538DF07D6E39B1D879C5C6AF4E2348FF86",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values-zh-rTW/strings.xml",
+          "prior": "65DE010EF48AA8BA7FA8C8C8345EF60BD4F12F5F6FA17F63AA92748441BBFE49",
+          "current": "AE60B7D03588E4EE9B367EE1406A2930E48DBEBFB479FA1CBFF09BA8A8FD1E15",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "core/common/src/main/res/values/strings.xml",
+          "prior": "AD314146E6C35216249C1B81B3A7D8944164895C945E6D53FFBA97D134CF6281",
+          "current": "A95C8EE26679961C02981691ABB7A435DF713DE42985F562F52666F426BD46D0",
+          "qualification": "Authorized UI/resource addition"
+        },
+        {
+          "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+          "prior": "42487EA74140EBF24968D8C5C210B08C9871C98B315927576C2F34306D05B758",
+          "current": "35BD66319AF5235FE66FEF2F0424617D5598B734CBF999CD1BA23AF2EC374565",
+          "qualification": "Authorized UI/resource addition"
+        }
+      ],
+      "unapproved_mismatches": 0
+    },
+    {
+      "packet": "w21-final-source-review-packet.json",
+      "sha256": "B89575FB0361D0120E291DCC042C36C3A5AA6DC1F673E5CF6538BA256F703591",
+      "count": 50,
+      "authorized_exceptions": [],
+      "unapproved_mismatches": 0
+    },
+    {
+      "packet": "w21-documentation-review-packet.json",
+      "sha256": "0727C5F35BE8723DA2AD18A0A71315C970E47E0A3CA84272FC37BCBBA1DFFBFB",
+      "count": 22,
+      "authorized_exceptions": [],
+      "unapproved_mismatches": 0
+    },
+    {
+      "packet": "w07-w22-final-source-review-packet.json",
+      "sha256": "6A6CA4CA8DB7E18132E0A87429A8447C6EE6E35AC28086EBD72E0AAF1AE03CCA",
+      "count": 190,
+      "authorized_exceptions": [
+        {
+          "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+          "prior": "42487EA74140EBF24968D8C5C210B08C9871C98B315927576C2F34306D05B758",
+          "current": "35BD66319AF5235FE66FEF2F0424617D5598B734CBF999CD1BA23AF2EC374565",
+          "qualification": "Authorized UI/resource addition"
+        }
+      ],
+      "unapproved_mismatches": 0
+    },
+    {
+      "packet": "b20-final-source-review-packet.json",
+      "sha256": "557DC10A81F056AEBD71F5C6DA63D8AC4AC49B909C5AFD737CB951DC62CC69E2",
+      "count": 42,
+      "authorized_exceptions": [],
+      "unapproved_mismatches": 0
+    }
+  ],
+  "limits": "No causal timing/UI allocation or hardware claim; prior domain paired performance remains mixed/+184B observational. Empirical gains/ideal-mixture modeling/rank confidence constants remain uncalibrated. No quantitative fixed-bias/cant-bar field, no schema change. Other cases/current-source final scan/field accuracy remain open. Translation quality is distinct from structural/display gates.",
+  "pinned_files": [
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/WezTranslatedSummaryRenderingTest.kt",
+      "sha256": "6B5BE74E62217142A550677465262F9CEF3F965A5DF432F6D84ACB4A84AC6923"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/WezVarianceSummaryPresentationTest.kt",
+      "sha256": "3489C09A586DC1EE022DE0B5F16C43D9E27D8C0D8541BFFB9704C74A71FCDA3D"
+    },
+    {
+      "path": "core/common/src/main/res/values-af/strings.xml",
+      "sha256": "8606670CD3E9C5FA6C3F61446AD456CFE8DB9B0B92B5E24970D5D4D3411A24AA"
+    },
+    {
+      "path": "core/common/src/main/res/values-am/strings.xml",
+      "sha256": "DC8CD6E9697B43FBC708057DF26234EA47631D432E66EB7FAD0A269E62F14102"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rEG/strings.xml",
+      "sha256": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rIL/strings.xml",
+      "sha256": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rIQ/strings.xml",
+      "sha256": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rLB/strings.xml",
+      "sha256": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rMA/strings.xml",
+      "sha256": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rSD/strings.xml",
+      "sha256": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar/strings.xml",
+      "sha256": "4B4806EE5FA1B77EE7A6B5260549A4E0BBF5654190952C39F62C7A44923F1C88"
+    },
+    {
+      "path": "core/common/src/main/res/values-az/strings.xml",
+      "sha256": "CA52227E7B2F9D472FAD5F9A59659715105AEAF45C20C6B17D3A102F3528A561"
+    },
+    {
+      "path": "core/common/src/main/res/values-be/strings.xml",
+      "sha256": "2C97151F70398DB12A1B645220DD8400F765FA6FE6BA306D65910B5BF6501F7F"
+    },
+    {
+      "path": "core/common/src/main/res/values-bg/strings.xml",
+      "sha256": "246F7E630C4FA4E79AC0025E615D35DC187F01FDEFF2362ED8FFF688CA71ADC0"
+    },
+    {
+      "path": "core/common/src/main/res/values-bn/strings.xml",
+      "sha256": "93642462684C413DCC21C74F1B128F3A6D9C1280878453E666E3B5D679EE0E7B"
+    },
+    {
+      "path": "core/common/src/main/res/values-ca/strings.xml",
+      "sha256": "2E4F59866FDCB406D6A1E9143FC1056543F2C5E4E7EF81B32ABF181E367DFC8D"
+    },
+    {
+      "path": "core/common/src/main/res/values-cs/strings.xml",
+      "sha256": "922A533F8730B40AA791A2319FAEE7DF74E37476E38C8AA1E00812B2ACE511DE"
+    },
+    {
+      "path": "core/common/src/main/res/values-da/strings.xml",
+      "sha256": "516D53CF08919A2EAD46BE9742B0C3CCCE278707B9EB4262C9D684B653C90125"
+    },
+    {
+      "path": "core/common/src/main/res/values-de/strings.xml",
+      "sha256": "2976869D4272704F8AA51328DF16617E6AE669DB6FC746AD3012C7C1ED02263C"
+    },
+    {
+      "path": "core/common/src/main/res/values-el/strings.xml",
+      "sha256": "21F576C0B8BB9C9AA3E7A64E77F6D647B4339671B62FA5DD057CABEC873E763E"
+    },
+    {
+      "path": "core/common/src/main/res/values-en-rGB/strings.xml",
+      "sha256": "BFDC9DDB5014BC6F680020F86390988A182F82081FB6889200764FFF822B45EB"
+    },
+    {
+      "path": "core/common/src/main/res/values-en-rUS/strings.xml",
+      "sha256": "A95C8EE26679961C02981691ABB7A435DF713DE42985F562F52666F426BD46D0"
+    },
+    {
+      "path": "core/common/src/main/res/values-es/strings.xml",
+      "sha256": "96CF6F484DC00CB694C59026571DD09C9814D3FB0E84570DA2774DE44E5740D0"
+    },
+    {
+      "path": "core/common/src/main/res/values-et/strings.xml",
+      "sha256": "CCEC9B409574762E1ABF7BB1C939EB60A4255BCC4FF12E4DB3EAC1B65F751C0F"
+    },
+    {
+      "path": "core/common/src/main/res/values-fa/strings.xml",
+      "sha256": "FA9FFEEB543BF68E69A4D7083A941E2B716459E19F90C22D1FB4B20AF0B27F81"
+    },
+    {
+      "path": "core/common/src/main/res/values-fi/strings.xml",
+      "sha256": "79A5ED41F6BA310A87D987417E73E3B509F0451122E297F309B75C0100E35000"
+    },
+    {
+      "path": "core/common/src/main/res/values-fil/strings.xml",
+      "sha256": "9C2A55886D1C4A5A3E28B27FAFDE864A848685532C3C1B5B6E69759D9F60AC5C"
+    },
+    {
+      "path": "core/common/src/main/res/values-fr/strings.xml",
+      "sha256": "FE20C982E119A4DDC24C20F12305D8159765802E3CC53E7F51445EA3FB1D825D"
+    },
+    {
+      "path": "core/common/src/main/res/values-gu/strings.xml",
+      "sha256": "F070644C895F7CFBCA7A5BFACACB3DE564DBE7030552D4E9FD55564F95EF821E"
+    },
+    {
+      "path": "core/common/src/main/res/values-he/strings.xml",
+      "sha256": "C74A0D53C50E1BBFB80FBAB452C18D1B8CBF4342E94D432AD8FB7AFC60179424"
+    },
+    {
+      "path": "core/common/src/main/res/values-hi/strings.xml",
+      "sha256": "792B54E0775149DBC419147418A96DFC006A5C680A03BD50E0CC53E37037BA84"
+    },
+    {
+      "path": "core/common/src/main/res/values-hr/strings.xml",
+      "sha256": "54193F2AE0AC90ADB833F2C4968B292DC99D2DE89196B9891FD49F143D7C4724"
+    },
+    {
+      "path": "core/common/src/main/res/values-hu/strings.xml",
+      "sha256": "26312D361124632FA0807189DBB4AC22F85F620F340C184CC0AFDFFF816F313B"
+    },
+    {
+      "path": "core/common/src/main/res/values-hy/strings.xml",
+      "sha256": "1A4B3DA22FDE483305FC8DC770DE342308FF47983FAA032E3C83ECA8AF61C2B4"
+    },
+    {
+      "path": "core/common/src/main/res/values-id/strings.xml",
+      "sha256": "643C9BA30B2647C45AA5C204268DFFA0A6B7CDD2D5B7C9D6453797F7E7D8D1AA"
+    },
+    {
+      "path": "core/common/src/main/res/values-in/strings.xml",
+      "sha256": "643C9BA30B2647C45AA5C204268DFFA0A6B7CDD2D5B7C9D6453797F7E7D8D1AA"
+    },
+    {
+      "path": "core/common/src/main/res/values-it/strings.xml",
+      "sha256": "289153555FE09F7A3DC2249EFDBDFF53A71A561EF194501F252AE4CCC0788D6F"
+    },
+    {
+      "path": "core/common/src/main/res/values-iw/strings.xml",
+      "sha256": "C74A0D53C50E1BBFB80FBAB452C18D1B8CBF4342E94D432AD8FB7AFC60179424"
+    },
+    {
+      "path": "core/common/src/main/res/values-ja/strings.xml",
+      "sha256": "C8AE80595A32F565034BC2239B1FC9791BD5CF34FBF8055C974503B252ED6089"
+    },
+    {
+      "path": "core/common/src/main/res/values-ka/strings.xml",
+      "sha256": "7A37361A7388AC71BA6CFFB91867AD283CB8A80B7EBB14B022503EF7E5ECD62B"
+    },
+    {
+      "path": "core/common/src/main/res/values-kk/strings.xml",
+      "sha256": "D6BB3E04469252CE75B9C39FD04981D47B124C350E8F577EDEC57637868A5A26"
+    },
+    {
+      "path": "core/common/src/main/res/values-km/strings.xml",
+      "sha256": "1F90140620BD6CE50098D5DBDB8F73CB1204F12155DAB2418A0EDA8B68C629AB"
+    },
+    {
+      "path": "core/common/src/main/res/values-kn/strings.xml",
+      "sha256": "09338C6D4203A1AE9D33F0552E4E5CF9E5B36B1937BC4BDBACA74C968A9389E2"
+    },
+    {
+      "path": "core/common/src/main/res/values-ko/strings.xml",
+      "sha256": "F8DA60507FEDB3220F638E81740CDD819ACC26365B2347AF656BE62DDC554479"
+    },
+    {
+      "path": "core/common/src/main/res/values-lt/strings.xml",
+      "sha256": "66B7691106D4C98CFBF9E8141F1E6228D6E1A0C62749093F4B317BF59E8BD0BE"
+    },
+    {
+      "path": "core/common/src/main/res/values-lv/strings.xml",
+      "sha256": "D75CE3CEEFA0AEF09653035FAEFE417CCF61EA5E5EADCF6A0FE9A6F6165B5AD6"
+    },
+    {
+      "path": "core/common/src/main/res/values-ml/strings.xml",
+      "sha256": "14BA1A924371E3BD605EB655C4B9532067F3A30AC1439B398B81127A4F38A8CA"
+    },
+    {
+      "path": "core/common/src/main/res/values-mr/strings.xml",
+      "sha256": "AB4506454A780B7C267ED8DE39463AB566FC0AE2125309A97428CFCB1AEE503A"
+    },
+    {
+      "path": "core/common/src/main/res/values-ms/strings.xml",
+      "sha256": "1C191C1CE29AA5984C284F3C6F1E29EEF36488EB7F42DD01792F0BF7FB107152"
+    },
+    {
+      "path": "core/common/src/main/res/values-my/strings.xml",
+      "sha256": "72A2405B44E8C716C0D4D038DECAAE4B8296B57A9383B043C1AB3CB882BEB0BD"
+    },
+    {
+      "path": "core/common/src/main/res/values-nb/strings.xml",
+      "sha256": "726080A84880387F63617C30D67A0CAECF1A3A8725E0A2EF4803D119A234191E"
+    },
+    {
+      "path": "core/common/src/main/res/values-ne/strings.xml",
+      "sha256": "6DE1E261332829FEB79048271F01F03F2B861534C59E3A7ADDE5EBFE0D8AEBAA"
+    },
+    {
+      "path": "core/common/src/main/res/values-nl/strings.xml",
+      "sha256": "1F145F39F8ABFAC7D378D97B4C18532E01394A74356CCB375F4B12F77AE03858"
+    },
+    {
+      "path": "core/common/src/main/res/values-no/strings.xml",
+      "sha256": "726080A84880387F63617C30D67A0CAECF1A3A8725E0A2EF4803D119A234191E"
+    },
+    {
+      "path": "core/common/src/main/res/values-pa/strings.xml",
+      "sha256": "4790A57B3C9A8664789FE9D605CA92E2566B988037EFB77B63028FC2CC29F426"
+    },
+    {
+      "path": "core/common/src/main/res/values-pl/strings.xml",
+      "sha256": "CE0C75BA8C17A40F49A4A17A20F5312FF8E806AA89D12A0CF993671254366BD1"
+    },
+    {
+      "path": "core/common/src/main/res/values-pt/strings.xml",
+      "sha256": "0B8C5C4840BF287793E13BAAE7E47D7F6E0A691C89A02DEF02EEDE4E37746181"
+    },
+    {
+      "path": "core/common/src/main/res/values-ro/strings.xml",
+      "sha256": "F9C9D8263DE51B0F067CD318C35013506C280F5CEE4E6D4569BF30F2F908E1B8"
+    },
+    {
+      "path": "core/common/src/main/res/values-ru/strings.xml",
+      "sha256": "B0AC2BB9EBA62C74817EC579C25D359078A8B60CB9764F05D40E78A6B5973BD4"
+    },
+    {
+      "path": "core/common/src/main/res/values-si/strings.xml",
+      "sha256": "C7031DBB2DA72E5C9722FCED03D3961E4ECFB0EE72F1BCB49E5E7AB4DAD4FB93"
+    },
+    {
+      "path": "core/common/src/main/res/values-sk/strings.xml",
+      "sha256": "D2D91F0B86DBA4F99973A04863F836063FE3E0B280B2F27E9D18DC1E79944E24"
+    },
+    {
+      "path": "core/common/src/main/res/values-sl/strings.xml",
+      "sha256": "48B4B31BCFBE416454C58D9AB5518D9C40D13197B20049F03AFF7F6E2E7C3EE0"
+    },
+    {
+      "path": "core/common/src/main/res/values-sr/strings.xml",
+      "sha256": "E9AB03C0152D62FCD65210C27EA722CB64C74BA393A80CF2B037489520C63F18"
+    },
+    {
+      "path": "core/common/src/main/res/values-sv/strings.xml",
+      "sha256": "E301B37AF9FF885EE87EAB5E5F2BD7CAEE0959447376D37D90BBFE0FBD3DDE0C"
+    },
+    {
+      "path": "core/common/src/main/res/values-sw/strings.xml",
+      "sha256": "CD826FFD2D1D3779598E2DC181B29586C990F9DF6028C047F4F923E9209489C5"
+    },
+    {
+      "path": "core/common/src/main/res/values-ta/strings.xml",
+      "sha256": "3305655687F8604F5226321625C1D5F5139B30C88C5626F4802F91C60F382646"
+    },
+    {
+      "path": "core/common/src/main/res/values-te/strings.xml",
+      "sha256": "A6B730ABAB8F955F1B72D21DA4602F703A8A8EF91587E1FA212E05EFBC92A458"
+    },
+    {
+      "path": "core/common/src/main/res/values-th/strings.xml",
+      "sha256": "E045139A16413A744576DF45DB95870D08254C1E7456674F9597808FAE6C0980"
+    },
+    {
+      "path": "core/common/src/main/res/values-tl/strings.xml",
+      "sha256": "9C2A55886D1C4A5A3E28B27FAFDE864A848685532C3C1B5B6E69759D9F60AC5C"
+    },
+    {
+      "path": "core/common/src/main/res/values-tr/strings.xml",
+      "sha256": "0EAEE766250FA78B26A350002514AA19A9567705AC9C54BEE76ED1BE3F2ABD19"
+    },
+    {
+      "path": "core/common/src/main/res/values-uk/strings.xml",
+      "sha256": "B12ACEF134242847B9EEC34EF3D78392E50508C33994BC4A7D819507206D0321"
+    },
+    {
+      "path": "core/common/src/main/res/values-ur/strings.xml",
+      "sha256": "9D9059BB58C04345B6197BDB5FF38CFCACB65C5AEF54386AA884966D18BC484C"
+    },
+    {
+      "path": "core/common/src/main/res/values-uz/strings.xml",
+      "sha256": "FCE53ECB28C9AB11752ED32EE6AD323DEC7A30A2CBFDE40861A467FD0CF6AE1C"
+    },
+    {
+      "path": "core/common/src/main/res/values-vi/strings.xml",
+      "sha256": "C3B7F640A9326769F13AF864E2B3B63239C1903B5F0A8F61E8AC9521337A1037"
+    },
+    {
+      "path": "core/common/src/main/res/values-zh-rCN/strings.xml",
+      "sha256": "617223EE4CF850A7D3D5E134F2ECA8538DF07D6E39B1D879C5C6AF4E2348FF86"
+    },
+    {
+      "path": "core/common/src/main/res/values-zh-rTW/strings.xml",
+      "sha256": "AE60B7D03588E4EE9B367EE1406A2930E48DBEBFB479FA1CBFF09BA8A8FD1E15"
+    },
+    {
+      "path": "core/common/src/main/res/values/strings.xml",
+      "sha256": "A95C8EE26679961C02981691ABB7A435DF713DE42985F562F52666F426BD46D0"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+      "sha256": "6921AFA81DD3D52858E6A7DE5CE183973D8F8B9793424A30571A1AC339B1FEA3"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/WezVarianceSummary.kt",
+      "sha256": "587BD946C532CBB360E946A4E2C10FAAC25593C9AB5F2132A78A02D4FFB65862"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulatorTest.kt",
+      "sha256": "4F5066893126215E522A6BAB28DFCCD5022D09221CC972C02A1CA6CBC02F2C81"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezPerformanceProbeTest.kt",
+      "sha256": "E81EE79CCF943076DCEBE3D8ACE3E6C01F1F3D4567A1233B53C199208093926E"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezSummaryMechanicalSnapshotTest.kt",
+      "sha256": "260F42D8B2ED6460124B5C22B3821AF0E20ACD8DB3B9126B5036BCDB1149E492"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezTargetPerformanceProbeTest.kt",
+      "sha256": "D702DFFEB437AFC3004D5F6AF13AA1B7F575A895FB3EE9B8A9D0A2A59389AC39"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezVarianceSummaryBoundaryTest.kt",
+      "sha256": "EABD4D6593FD59646062D53EEF908A2DB5B226D7B7215068D4E6E41987C17072"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezVarianceSummaryReferenceTest.kt",
+      "sha256": "A196CBC1DB7189FB584E4A18E5861DE009BEB5040FEA68D2F4870B42327E420D"
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
+      "sha256": "E18B1850033E14FA1051349C59BEF92444A22872F953851784A6F969676123BF"
+    },
+    {
+      "path": "docs/audits/math/reference/b20-final-source-review-packet.json",
+      "sha256": "557DC10A81F056AEBD71F5C6DA63D8AC4AC49B909C5AFD737CB951DC62CC69E2"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-w22-final-source-review-packet.json",
+      "sha256": "6A6CA4CA8DB7E18132E0A87429A8447C6EE6E35AC28086EBD72E0AAF1AE03CCA"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-after-probe-summary.json",
+      "sha256": "8F1FABC65823BEDF0793F3C46A2D330C3BB132D2437EDA5E20E089B670B659E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-before-ellipse-helper.kt.snapshot",
+      "sha256": "CA9D1EB87BD61233AA7F384769F3D771AC6025B4D2842DFF9047B275D574D785"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-before-models.kt.snapshot",
+      "sha256": "E18B1850033E14FA1051349C59BEF92444A22872F953851784A6F969676123BF"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-before-montecarlo-test.kt.snapshot",
+      "sha256": "645226D7D62F28DBEDD91056BF646A06F2F8DD650285548D2B26E3AFEAB76093"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-before-probe-summary.json",
+      "sha256": "382A4DD1D15D80361ADB9BC6CF879BA2C188AE178F4D5B1AA3F4AB67DD2AA475"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-before-reticle-geometry.kt.snapshot",
+      "sha256": "A50603A9CBAAA794C76AB82671411E16CC9CA4ACC0D14899D27911F39710115E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-before-sheet.kt.snapshot",
+      "sha256": "42487EA74140EBF24968D8C5C210B08C9871C98B315927576C2F34306D05B758"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-before-simulator.kt.snapshot",
+      "sha256": "1CE03D322C2CF1711B23BFF7AA54EC9F75C299D0B94BB282A116C21A62F172A0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-cant-mv-postbaseline-reference-supplement.json",
+      "sha256": "7DAF0F7243A72CCE2A6691DF7CF1A44AA7E8B0374D28A0859CDC822C2EA769F7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-early-resource-review-disposition.json",
+      "sha256": "2E826E240DF0FFF14986713C30C3CBCED77DAF13DA3E9220CB56371961995BB3"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ellipse-wiring-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ellipse-wiring-green-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ellipse-wiring-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ellipse-wiring-green-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ellipse-wiring-green.init.gradle",
+      "sha256": "DEA6A2F2035080982C3E892F6E816252A2BE77B82E3647A8CFDA4930C5ACAB3E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ellipse-wiring-green.xml",
+      "sha256": "A155973D30825AE35A7FDD1CB80394ADD16EA2E189B299FEB2E3D9546CEA873A"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-final-helper.kt.snapshot",
+      "sha256": "587BD946C532CBB360E946A4E2C10FAAC25593C9AB5F2132A78A02D4FFB65862"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-final-montecarlo-test.kt.snapshot",
+      "sha256": "4F5066893126215E522A6BAB28DFCCD5022D09221CC972C02A1CA6CBC02F2C81"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-final-simulator.kt.snapshot",
+      "sha256": "6921AFA81DD3D52858E6A7DE5CE183973D8F8B9793424A30571A1AC339B1FEA3"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-final-source-review-packet.json",
+      "sha256": "DA703DCC691E5698C862DC6D626E0AB8DF270D9C09ADF67680501EDCAEB77198"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-final-ui-diffcheck.json",
+      "sha256": "866E03D0E80246BD5A404BA7124712E31AB2C888FCCD904E28C76B560C4A79EF"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-final-ui-protected-verification.json",
+      "sha256": "53D2D931D2C79AB173C74B7CF0DAC08A053381739242FBE1B6984C3A135BE077"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-final-ui-sheet-owned.diff",
+      "sha256": "76D20FC1401FEB76C1263100FB41A96DB8E4C16DE6E393C06E5EAF03B68E1C73"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-final-ui-sheet.kt.snapshot",
+      "sha256": "35BD66319AF5235FE66FEF2F0424617D5598B734CBF999CD1BA23AF2EC374565"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-final-ui-visual-inspection.json",
+      "sha256": "1689B86A22A7F6471AD4534F866140A1C7CFB3935367A8F5E7106F839D5B7FF9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-first-green-native-visual-observation.json",
+      "sha256": "3D8AF0B765444CCC45FFAB94945354DD611A6D46163FE915BBCCCB12DDA42114"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-first-green-sheet.kt.snapshot",
+      "sha256": "1F839AEEE757F44B858421BBF753B4AE640FD3D9CB8DE669E317C025792706B1"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-first-green-translated-test.kt.snapshot",
+      "sha256": "086F3B9162BFDCDAA181E73D5E0E6362A45A145DC8B668599DA0FB06C9255E79"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-fraction-description-ascii-supplement.json",
+      "sha256": "5DA40629A82B5EAC339E2B88DDE528DABF2EBB8F62829431675ED7A6BF5F5571"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-helper-firstcoverage-predeclared.json",
+      "sha256": "82574C9F67ABD86744499D69FCCE4D83618F359535B7B34D4F7C4594AD79EA58"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-helper-reference-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-helper-reference-green-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-helper-reference-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-helper-reference-green-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-helper-reference-green.init.gradle",
+      "sha256": "C511E9E90622D0C09B509C0E47A7239CCF611907242DD9C917DB38EEFD123B2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-helper-reference-green.xml",
+      "sha256": "2318745C0050A18A71A194082A280F69EF5B78DF8FC80CFB5F0781401B08284A"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green.init.gradle",
+      "sha256": "A20BA39B7AEE0556041BA4E0A815C29942193827365222A9FB9479D99A0EE8D4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-localization-parity-green.xml",
+      "sha256": "7001283DB4DCDC1F530BE999246C06B2EB4F31DE0EF4C22AD126EBA1E8A7AD65"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-mechanical-after-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-mechanical-after-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-mechanical-after-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-mechanical-after-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-mechanical-after-snapshots.json",
+      "sha256": "67577585C19924648F543934F7FD30C40EA50738560D5FD548E0CAF6183B4C8C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-mechanical-after.init.gradle",
+      "sha256": "E4A0B566707797213E6EAB9C0A8F3FEA991864B55A94BCD24659154AA2E2234B"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-mechanical-after.xml",
+      "sha256": "31C2D85D7E67F2EA44A3BBF514CEB8FA29A5F3B245FB460A5D68B5CA4A7FD232"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-mechanical-before-after-comparison.json",
+      "sha256": "8AB8C82B9B65049C47589826ABB7EBBF69A782C8970E8EA52C9D2C9E9E2F1944"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-mechanical-before-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-mechanical-before-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-mechanical-before-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-mechanical-before-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-mechanical-before-snapshots.json",
+      "sha256": "9D5139AAA93F2D2C8D3327571B6E450414FDEFDBDC1EDE6FC2D10E2833A5176B"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-mechanical-before.init.gradle",
+      "sha256": "D41376AFFB31DDE57BF1387FE76591C4C6FE1B6832807B72BB1B3010876AEAF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-mechanical-before.xml",
+      "sha256": "4C9338BDB9EB9126569A018579BC0ABD721DF3AA6E8C637BEDAA31FD9F060039"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-montecarlo-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-montecarlo-green-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-montecarlo-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-montecarlo-green-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-montecarlo-green.init.gradle",
+      "sha256": "DBC3FCFF3E28D6455267AAA89DF5E35654FC8E0FC34D118CB3398AB7799A1C53"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-montecarlo-green.xml",
+      "sha256": "FE6EC4D5F243FED79DEF7219B53E9B4369CF789DAC1A95636E935240882F9AE8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-montecarlo-test-owned.diff",
+      "sha256": "42587073E68B86673500C7080B909386516F92DDE3F7993E1D515888F7882396"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-new-key-translation-catalog.json",
+      "sha256": "BF0E8B44474009581AF680C801EFC6855CC8132966F2D894AEAF0F8358576FD7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-new-key-translations.txt",
+      "sha256": "F23F6651D15AECFFC427F0ABF508479C31A1338DE05DEE76434BB6AD6856A56C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-new-note-spacing-only.diff",
+      "sha256": "085E6EAC22AB9D1A0656B9DCA65E974CE4CABB2DE4790B114CBD1A8CA3801430"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-predeclared-fraction-reference.json",
+      "sha256": "59B1004667F287389D26760FABA9947A3C151E75C54638F4DEFBC3EE3FB2BB5A"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-predeclared-public-policy.json",
+      "sha256": "1CFA1D608E9F2D04A85AA3EEFCC070B7A1AB4B8B2A4605DE5DF645B678A67987"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-preparation-review-packet.json",
+      "sha256": "E3CEED3E11659B479AF2EDA027EA749159510A324F9519F1035864BF36B5F7CC"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-pretest-mechanical-snapshot.kt.snapshot",
+      "sha256": "260F42D8B2ED6460124B5C22B3821AF0E20ACD8DB3B9126B5036BCDB1149E492"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-pretest-public-boundary.kt.snapshot",
+      "sha256": "EABD4D6593FD59646062D53EEF908A2DB5B226D7B7215068D4E6E41987C17072"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-after-gong-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-after-gong-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-after-gong-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-after-gong-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-after-gong.init.gradle",
+      "sha256": "4465F8F9BA706962FD20BB40A034A0F6337538EEB27972D6D7118E117EB43171"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-after-gong.xml",
+      "sha256": "A78B59FFB531D08AA25EBB2D24D2CF7134C83961A34D7D61D15E00AFA77CDAC2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-after-targets-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-after-targets-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-after-targets-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-after-targets-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-after-targets.init.gradle",
+      "sha256": "3E01671480118ACCD5B9F33B4F7E9E1D3CFA47CD94DE0C33C7FFA7457233E963"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-after-targets.xml",
+      "sha256": "B90F627DE6276A18C7E80CED6A6600EC50C9A5B757E3159913F0D2CB27E75AC0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-before-gong-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-before-gong-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-before-gong-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-before-gong-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-before-gong.init.gradle",
+      "sha256": "EDA9F80B008BF01237AE0091982DE440451DCE67C4EEE6A0F71A9804ED39A7AC"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-before-gong.xml",
+      "sha256": "808058624FC78EFD1B273FF604A2D5D208220DAA30B9306E362889631EFCCFC9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-before-target-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-before-target-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-before-target-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-before-target-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-before-target.init.gradle",
+      "sha256": "F3360120BCE329AADA8B96D527A2C49545E6DA8CC9209CAEBF6C4F0738E68392"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-probe-before-target.xml",
+      "sha256": "3B506045E89FE3B197B0E4FBA4288FD08CD4E46EFE7B4FFE52F4709664C3BE4C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-protected-pin-verification.json",
+      "sha256": "32EDE500304311BB3342F01205C5804BF17E78C6E49C0636A2FA5FEAC1DB4E22"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-public-summary-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-public-summary-green-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-public-summary-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-public-summary-green-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-public-summary-green.init.gradle",
+      "sha256": "FCCEA9A02DC12923DBA4F4B11403498040487A9C366506D60C299E802BC71BFC"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-public-summary-green.xml",
+      "sha256": "8614D7DBAA5248FCB67D4E3B461BAE392074088389D24B2BA2C77921CD1F92DD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-public-summary-prerepair.xml",
+      "sha256": "C2E33200EC58427DE03183DFD114138BB539D66A4376EF826C2CDB107A013442"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-public-summary-red-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-public-summary-red-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-public-summary-red-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-public-summary-red-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-public-summary-red.init.gradle",
+      "sha256": "0250CA6FDDB06CEADF8EB7AF878DD332A1DAAE24797247B3C36AC8BEEF5FCDF6"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-resource-additive-byte-proof.json",
+      "sha256": "B2B2E4D421E30F0649BF20F14B8DA8B0D8B003573F0924EA78B5E5B9D5E2A439"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-simulator-owned.diff",
+      "sha256": "0728CC0141C7AB518F69493258D4AA9E54D99984A3E50FBBCAC7943C0BB57444"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-spacing-authorization.json",
+      "sha256": "F7F572FF251D308D4BD38D2CDD1FD54AB7C48916F760B0A1E00B41E4DF91F6FE"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-string-parity-after.json",
+      "sha256": "FC1D5E175B5B0C4EE421965E04111DF74026E2720BAF110F11F01D355E1DC8DC"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-target-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-target-green-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-target-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-target-green-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-target-green.init.gradle",
+      "sha256": "60EF12F33955F46CC4985504A40BE2AAC347BC91DA2997BBADE5A5314A3203C1"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-target-green.xml",
+      "sha256": "DBB8EC4A662DBA368B1E0072D9834652ADE7A14554547D88833327B8C3A00595"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-tested-montecarlo-test-before-eol-normalization.kt.snapshot",
+      "sha256": "762047486BD3020702B36F6E66A819DEA2D10290F78ABD1C87CA8B19DF4E1D92"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-tested-simulator-before-eol-normalization.kt.snapshot",
+      "sha256": "A311C40C20B8029D29D1E4A80C7CDEF23C281CBA85539DC5EE38390E839F8140"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-ar-primary.png",
+      "sha256": "3D698215D8A85FBF1A963B659492FF4B4935CE9A0A34752EBD55CF6AA171D185"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-ar-vertical-note.png",
+      "sha256": "7F86C2E211991A854D83C67EFCE6B36C16655308B32B1EEA3CE878FDD69E54F2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-de-primary.png",
+      "sha256": "11E87976FFFE8BEACBCCB3F71D98CAE207EC8878BA61EF8215A1C9FF973E0F16"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-de-vertical-note.png",
+      "sha256": "57DB8AA4F090628B504A75FF19E2D20EFA788D51DDB7AEDDD9AD232573AEA1FC"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-fa-primary.png",
+      "sha256": "C3B4EFF72F7FFE6950EB86C8E4D27F37787ABBFE4711F3EC3EE4040AC95C2313"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-fa-vertical-note.png",
+      "sha256": "022A98B85D606747ED5C413D1A33BBB52E1BEECB7D7CEFB0F2B69AF90AC9856E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-he-primary.png",
+      "sha256": "789CD8411D265870429282BC44AE542240720CC5BD70546B99541E688A521592"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-he-vertical-note.png",
+      "sha256": "6D3AEE33C3A71D65DC17FFADEBB3DD648848F7D8F6800399D5E9413E8133E292"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green.init.gradle",
+      "sha256": "D6377A32D22F632C713331B0CA0E432A61563F323E7EB0EDD966D7CEC508C386"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-green.xml",
+      "sha256": "268CB53F0ACF7F3C5EB400DF5F20929A8106530A1E9B3904B4CCE0BC168E7CCF"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-predeclared-test.kt.snapshot",
+      "sha256": "086F3B9162BFDCDAA181E73D5E0E6362A45A145DC8B668599DA0FB06C9255E79"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-resource-predeclared.json",
+      "sha256": "ABBF34B838DF2B06EDC3D9C7542B129DB418862B621C2F04EE2C09ED178A076A"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-spacing-ar-primary.png",
+      "sha256": "3D698215D8A85FBF1A963B659492FF4B4935CE9A0A34752EBD55CF6AA171D185"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-spacing-ar-vertical-note.png",
+      "sha256": "CA18811C84E7848601731B742C046E7A99376AF9D78CF176E5BC4407B65F0383"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-spacing-de-primary.png",
+      "sha256": "11E87976FFFE8BEACBCCB3F71D98CAE207EC8878BA61EF8215A1C9FF973E0F16"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-spacing-de-vertical-note.png",
+      "sha256": "6D3D4D9B726FFAAAEBB4B2CE8F604BF1E506DBA5575242CF697B8ACE6D954F8C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-spacing-fa-primary.png",
+      "sha256": "C3B4EFF72F7FFE6950EB86C8E4D27F37787ABBFE4711F3EC3EE4040AC95C2313"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-spacing-fa-vertical-note.png",
+      "sha256": "752800EE1E6C4B3499A8608A6B9D97B851000853C56CB344FFF672C9D4FA37AC"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-spacing-he-primary.png",
+      "sha256": "789CD8411D265870429282BC44AE542240720CC5BD70546B99541E688A521592"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translated-spacing-he-vertical-note.png",
+      "sha256": "436F6485DE857A95997AAB8F28F53F2C19E03B0C9ABE8F5DAFA19C6002632513"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-translation-fallback-qualification.json",
+      "sha256": "0AF33AE8E96D251E139275814FCBED0A8B6AF0F0D5DFBEACBE217BD793A31AB4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resource-pins.json",
+      "sha256": "2BA9D39A7B61591CAA8567BEAA2A5C6F43C603C03E65585751982C894F058B55"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-af.strings.xml.snapshot",
+      "sha256": "9514FB75604BE098A4088B7E38A532F2283F7A7C6BBB3AA777402AD779124C20"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-am.strings.xml.snapshot",
+      "sha256": "BD1CA255D2763D59BE50048399CDB5BCD7E3AA3A3C87C1F0A02B3CCA736EC94E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ar-rEG.strings.xml.snapshot",
+      "sha256": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ar-rIL.strings.xml.snapshot",
+      "sha256": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ar-rIQ.strings.xml.snapshot",
+      "sha256": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ar-rLB.strings.xml.snapshot",
+      "sha256": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ar-rMA.strings.xml.snapshot",
+      "sha256": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ar-rSD.strings.xml.snapshot",
+      "sha256": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ar.strings.xml.snapshot",
+      "sha256": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-az.strings.xml.snapshot",
+      "sha256": "9FBA0E44847F0206C6BE6866AFAFFF0AA6852AAF7BDE1E383709CC26A6FEEEBD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-be.strings.xml.snapshot",
+      "sha256": "4A384B11A11F782FFD5C57689E4EA3A9E3B9040B1B74A5C2E8FD5D17229B7AD4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-bg.strings.xml.snapshot",
+      "sha256": "2975D10D1EA7CEE50A07AE1E27FB583E1FFF4D4B4A5C4F57E471BC64B6A4169C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-bn.strings.xml.snapshot",
+      "sha256": "016671AA3F19E56B58CA80CB83DB6B5301B444C9C78579F41A576C056935675A"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ca.strings.xml.snapshot",
+      "sha256": "13ECBB76E149F06C7B1364ACB9046B71ED225F1A04512A3E91DAF447E33A80F0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-cs.strings.xml.snapshot",
+      "sha256": "08BEE6612590C8083F7599DAE4E3073FA8B31320D64A2D312B60D5638BD0C985"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-da.strings.xml.snapshot",
+      "sha256": "C2739E187E68D0E353FF011A5B350F79DDC98EC4E4B21B8A7DB1974A9A84CBAF"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-de.strings.xml.snapshot",
+      "sha256": "0DFCCDE9B533F4BED722C09E4F9260F0A50715C96F8FBE8A4F9C3D9AE3C6EE84"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-el.strings.xml.snapshot",
+      "sha256": "89A7BF4B325C3333B730FD801EACC2D11192E8B0917CC33978509E219EFCCFC1"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-en-rGB.strings.xml.snapshot",
+      "sha256": "CAD80C89CC335376A4E1DD4B1F5613688EE4B5D0700516A7E81D778A9ED6E933"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-en-rUS.strings.xml.snapshot",
+      "sha256": "AD314146E6C35216249C1B81B3A7D8944164895C945E6D53FFBA97D134CF6281"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-es.strings.xml.snapshot",
+      "sha256": "ECE18D1BDF75B75663A7781FBD01F91CF71164CDD2BA5DD0E333056A72726F6F"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-et.strings.xml.snapshot",
+      "sha256": "9677EC9CB23467177045C1273B0E9456293232947959905ABB0E9F7952961A59"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-fa.strings.xml.snapshot",
+      "sha256": "AC0E7CC3E667B8AC2623FC92F8C40EC2D714682A6A3D498F9E6D14224878998C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-fi.strings.xml.snapshot",
+      "sha256": "2AC8C798D1BE4A668AEF13A3C46F3BF4E1896FA8DD29F3E13D1DEC87A0292D55"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-fil.strings.xml.snapshot",
+      "sha256": "F5437670AEB44179067164725C3E7726003AA2C9E6533285947D2C64361307DB"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-fr.strings.xml.snapshot",
+      "sha256": "EF42677CF9CFD37203CF4AD80FA7E6CF834D8F1D3A5686E731A73C1B11CE001E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-gu.strings.xml.snapshot",
+      "sha256": "94BFB0C1A118A88462CE3348044117F24C22E06BF14FBE663B2B57753C76FE8A"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-he.strings.xml.snapshot",
+      "sha256": "C357B179C14280E595F658BBDCAF31C51EE978996D499D320D195A9EE55AA92C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-hi.strings.xml.snapshot",
+      "sha256": "8BA13FEC1D0ACEBC9ECF034A41A82614DCB6164CEEF7D5D9E9E74CAB09BEACF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-hr.strings.xml.snapshot",
+      "sha256": "DB12F5EAEB00206BA3EBC424A4027AAA178C902AD7A43E5145522A48D570697E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-hu.strings.xml.snapshot",
+      "sha256": "207B2C5B399E950B9DEEFCDA513A157A96E1BC30ACEF0B89CED9CE3CBCF60802"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-hy.strings.xml.snapshot",
+      "sha256": "22E3582D0B8892BDF6E720122BEAA95AFEA4E56CBCDC79B50A83448A9F0E60BE"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-id.strings.xml.snapshot",
+      "sha256": "C2B1F3715D9FFD05D128A0A245AD999C05EBB147C3C9EFF0833FBC804B1886D6"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-in.strings.xml.snapshot",
+      "sha256": "C2B1F3715D9FFD05D128A0A245AD999C05EBB147C3C9EFF0833FBC804B1886D6"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-it.strings.xml.snapshot",
+      "sha256": "E91190795AC579458D23E25D55C115268BF848B43E479C84821F4DB07841A700"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-iw.strings.xml.snapshot",
+      "sha256": "C357B179C14280E595F658BBDCAF31C51EE978996D499D320D195A9EE55AA92C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ja.strings.xml.snapshot",
+      "sha256": "78D732667661C1B5AE8EAAF2E34A388ADD911B43CCD7CC6AE21A09A3D93BCD41"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ka.strings.xml.snapshot",
+      "sha256": "4450BC43086FC6642BCDB55151658F1343296F8D9CDB586C835461FAC3202632"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-kk.strings.xml.snapshot",
+      "sha256": "EFD1A851BD178FBAB2F68B104E396BC8894234D1BF1E4CE15510ECA85D067206"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-km.strings.xml.snapshot",
+      "sha256": "FD0318A25BB26B3C20C583BEA52A1F7534B9D88EA7373719634453200CB804E7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-kn.strings.xml.snapshot",
+      "sha256": "0FEDF75203C64F5CF020570F21E0921BD75E083E7A055936B53561BCC56EF6F5"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ko.strings.xml.snapshot",
+      "sha256": "12AF70818DD0911E62929C748137FFFD4B83CE8905218070AA83329CD9C10D9D"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-lt.strings.xml.snapshot",
+      "sha256": "0F80CD1B40BD3D369B288F69F11FD2C6CD2D6F279451951056544E59690C73BA"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-lv.strings.xml.snapshot",
+      "sha256": "1CFDBEC1A6BCA46A140AEB710C0964D09DBB1FF28AA24312223160DE07E449CA"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ml.strings.xml.snapshot",
+      "sha256": "357D8126ABEA73578449148329A81B8CB933B051DD9C6D22A713F3470F53F78A"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-mr.strings.xml.snapshot",
+      "sha256": "7DBF01F5A2496C523E34EDB8B88E06BBAFE0F98496405F554588B3561BC80B0B"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ms.strings.xml.snapshot",
+      "sha256": "DE5E6A2B26059F37591C8422DE34205F04C6F5ADAE32A07B3F7003C94EF00453"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-my.strings.xml.snapshot",
+      "sha256": "250FDE9999F8E42E89DC50A5AA9C923B5402E02B6B70C8168F5094928DDCD2FD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-nb.strings.xml.snapshot",
+      "sha256": "48E948096B7A61F8158728DD9FB8CC6C2443F5ABC42DDB8418644E31EDA89BD1"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ne.strings.xml.snapshot",
+      "sha256": "B756F90AE712E35ED29890D435CB8704B982CFF23AD5D52054D046BE5E3C71C0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-nl.strings.xml.snapshot",
+      "sha256": "62269E3F85A250590300627FAB1734DB28A989AD4E5726FB18BD4E20E859D0A9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-no.strings.xml.snapshot",
+      "sha256": "48E948096B7A61F8158728DD9FB8CC6C2443F5ABC42DDB8418644E31EDA89BD1"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-pa.strings.xml.snapshot",
+      "sha256": "15E1FD7E6B8BEECC6AF1446DDC309F0218A68EDC8AA1B325DEBD06663DCFB5B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-pl.strings.xml.snapshot",
+      "sha256": "002F1967561AFB4EFA2FA90E276FEA112E33F1D35D1266E464504F11B470CE60"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-pt.strings.xml.snapshot",
+      "sha256": "2D6C13E3725E047E91EFBA2A673C518A5A8DB12C6422A81650D3DBD4A921F5C6"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ro.strings.xml.snapshot",
+      "sha256": "2046CC550F9EE44691D56001F20EF77BEF0401CD8CB808D4240487AB45F80CE7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ru.strings.xml.snapshot",
+      "sha256": "3FB5D5B064AA38AA321F4A90628FA4CBE75B13F7AC2232E88C8411C69C115382"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-si.strings.xml.snapshot",
+      "sha256": "447687DF1AAC92C0FB620F21631E59CD44DEF3715B161777AC41D01EF03798B0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-sk.strings.xml.snapshot",
+      "sha256": "803DEE0A9440CEE4F2DF600B99116D19796E672A37CFCF956547EEA7B3DA8B2F"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-sl.strings.xml.snapshot",
+      "sha256": "EDB285EC08EE65F0D8948159E3E9AC51AE60AA540EDD28D8742D2858C882ACB4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-sr.strings.xml.snapshot",
+      "sha256": "0E01D5E9EB4F3DA9A37998F2F4BB68EB53C9B35B4966EC01F2BEDCAF07285FCD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-sv.strings.xml.snapshot",
+      "sha256": "5C2F6151951C2263C9F26AB61F2403FE947F2DC7CCD3AB7363C29BA914820FFF"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-sw.strings.xml.snapshot",
+      "sha256": "9C9F13536E5CE8BC84F6F0702D758D94F69317AEACE0123B677FC9E572A2D099"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ta.strings.xml.snapshot",
+      "sha256": "B8F59719E20CCBE5EBB343B161AFB545BE8FD34B25EFE8C26485E7A6C7814343"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-te.strings.xml.snapshot",
+      "sha256": "D3067471755213ECBFAA3F38E7B6938B02F17BF75038875D4AEC37952946C14C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-th.strings.xml.snapshot",
+      "sha256": "5721D73823C683BC811814B6FD2A23CA65B16A68E137D81821B853C972B4BFF1"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-tl.strings.xml.snapshot",
+      "sha256": "F5437670AEB44179067164725C3E7726003AA2C9E6533285947D2C64361307DB"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-tr.strings.xml.snapshot",
+      "sha256": "AB5235B46B4FA28622F44D8022654A9ED7B69C07AAB30DA4ADCD9232E0D4BFF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-uk.strings.xml.snapshot",
+      "sha256": "2493D2D490A80B32EBBBA7EEA1692A953FBABE6759CE45D232F38FEA439F5B91"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-ur.strings.xml.snapshot",
+      "sha256": "C4A6A8589CB37224C2AB640E8117972901DEBA4A58B624EC3F1F74AD51A50956"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-uz.strings.xml.snapshot",
+      "sha256": "D8C533DC46A2B926CCB87C5BB48B7466B7741427157BC2E7699D1C484D06C309"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-vi.strings.xml.snapshot",
+      "sha256": "30B85EB74BDDCC73BA647398F5862194DB07300A02A4FEF756215517848B81A3"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-zh-rCN.strings.xml.snapshot",
+      "sha256": "6037D888636D3C9FA3BC085916B5EAAA89A9408C9500A06D8096FB2ED7273AE7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values-zh-rTW.strings.xml.snapshot",
+      "sha256": "65DE010EF48AA8BA7FA8C8C8345EF60BD4F12F5F6FA17F63AA92748441BBFE49"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-resources/values.strings.xml.snapshot",
+      "sha256": "AD314146E6C35216249C1B81B3A7D8944164895C945E6D53FFBA97D134CF6281"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-sheet.kt.snapshot",
+      "sha256": "42487EA74140EBF24968D8C5C210B08C9871C98B315927576C2F34306D05B758"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-before-ui-test.kt.snapshot",
+      "sha256": "3489C09A586DC1EE022DE0B5F16C43D9E27D8C0D8541BFFB9704C74A71FCDA3D"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green.init.gradle",
+      "sha256": "7354FC441AC4378628C26E7CED1B9C26F09F9993C31BE34778A9538830D57598"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-contour-green.xml",
+      "sha256": "1BE56475452FDFE2773B9D779C80D20D97AF073B1FAE340D797146C7ABDC30CB"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green.init.gradle",
+      "sha256": "4C386D578A97C023E8458BE195B5E0A20E28BEFFD58DAC09AD433DE1CCC5CDE1"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-ellipse-green.xml",
+      "sha256": "D2DA7152F035221805CDFE99F27DBFD7D7899C460C85D9F4A74A574AEFB84756"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-kernel-byte-proof.json",
+      "sha256": "5C7F37476C04D34DDF7A3D321CDB39D1198A40ABA69E32CB1CF8B330685C72D5"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-predeclared-policy.json",
+      "sha256": "61C54B05E44319BBC2C165A2150A75B1A00F560977CC25F78006718E3E1AE22F"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-preparation-review-packet.json",
+      "sha256": "5642AFD9624562CB8EAB6A2240194ABB3561221710AD20CA88BCFA0398CDF47F"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-prerepair-case-attribution.json",
+      "sha256": "0BF25E3A450DE3B9668C6379A289311386744E37BCE444AE161D8BE5260D9421"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-sheet-owned.diff",
+      "sha256": "DF180FD1790C544B69DB5125BF4D8A1D96C678F6CEE077AEEC211394E5A85079"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green.init.gradle",
+      "sha256": "55E00C52CE30896DBDD60B15983041C3C5079CB5482A9A027735856EFB6E59CA"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-contour-green.xml",
+      "sha256": "88730190E27111E4D9EC529B14D1894855DFD84CC8DAC2549B892293C6BD0728"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green.init.gradle",
+      "sha256": "742B01C63394DC5DF2A533BC28AEBEF9FC97D9878D0A19AA07B7CEC9A0E7DE8E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-ellipse-green.xml",
+      "sha256": "BA3629055335840D44E9DA8E74B19BA12DAF4B31B1C7CC33FCF2716BFE2D5C42"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green.init.gradle",
+      "sha256": "079B250A5E1312E0726E4EEF15A31FA37F3B0E2E05548505EFB0EC6610E67B1E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-summary-green.xml",
+      "sha256": "DE3F5E56A5FF4B96C67F840DACE32B1E416A424A46AD00B30E25C8C79099FBDE"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green.init.gradle",
+      "sha256": "5FB05F1E8D3EFB588EBF46119B798F3DD1B4669A7D85EB662010429C10E2A110"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-translated-green.xml",
+      "sha256": "6A571B3D632AC86C061B59CD52F08E3F3608F9CF1C3E2F28E1EB9642BDD9B6E3"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green.init.gradle",
+      "sha256": "5F4731089548A70368C4006AB724CB1197DCB64CEE260542ABD74AEAD409FFAD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-spacing-wilson-green.xml",
+      "sha256": "0515A0E54B5BC5D54F66B6E627DBB9CC0EA434B7128D7D15D0FB695B516905B9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-string-parity-before.json",
+      "sha256": "C578A04654E3B903385774D8AB52366E8EBAB5F4AA9E946D194FCB1E208D9667"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green.init.gradle",
+      "sha256": "E5791C267CB3534C8C374B54B88386CFF260F3D6D7B9B1FEE1C52E5B3165D6AC"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-green.xml",
+      "sha256": "FA10FB10E37B868D1ACB2290F53DF78E8FF3D85D3A3FB9D49F4C1DA03C9AE4A9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-prerepair.xml",
+      "sha256": "228B2E5DAAE9CFF6FB7F048E9B8B716D8D5F497D632887DC15F0196324067747"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-summary-red.init.gradle",
+      "sha256": "3C56B05B6CFF371C45CA4D30D2ED8432D7F5EAAB532499FB8FCD245EF79D07A0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green.init.gradle",
+      "sha256": "397CB3DE7EDD74AA61108295ABFCD371CC2EB91BE336ECC189E4E0DEB33C74C5"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-ui-wilson-green.xml",
+      "sha256": "4EB767B5A509057228B62C8DF0D78F7353175414F933F73434DA916658AA8EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-uncertainty-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-uncertainty-green-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-uncertainty-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-uncertainty-green-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-uncertainty-green.init.gradle",
+      "sha256": "6A08CD55676D98B7F44B75E68E1007D93BDDC8EDA6AE6DB4C64FEE6D1354E64A"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-uncertainty-green.xml",
+      "sha256": "88D83D3ECB6803678DDBA9BC8C1840EE9A2B7B856526CD044C3EE92C1D929502"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-wilson-endpoint-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-wilson-endpoint-green-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-wilson-endpoint-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-wilson-endpoint-green-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-wilson-endpoint-green.init.gradle",
+      "sha256": "3DBDA3CAF6D114791F6079A1B6EEC139098180816CD0B94C166826541C90301A"
+    },
+    {
+      "path": "docs/audits/math/reference/w08-wilson-endpoint-green.xml",
+      "sha256": "5315FA472194C428F6A075472C13475889B83644E593EC48FBFE86D1D5274236"
+    },
+    {
+      "path": "docs/audits/math/reference/w21-documentation-review-packet.json",
+      "sha256": "0727C5F35BE8723DA2AD18A0A71315C970E47E0A3CA84272FC37BCBBA1DFFBFB"
+    },
+    {
+      "path": "docs/audits/math/reference/w21-final-source-review-packet.json",
+      "sha256": "B89575FB0361D0120E291DCC042C36C3A5AA6DC1F673E5CF6538BA256F703591"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometry.kt",
+      "sha256": "A50603A9CBAAA794C76AB82671411E16CC9CA4ACC0D14899D27911F39710115E"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezEllipseGeometry.kt",
+      "sha256": "CA9D1EB87BD61233AA7F384769F3D771AC6025B4D2842DFF9047B275D574D785"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+      "sha256": "35BD66319AF5235FE66FEF2F0424617D5598B734CBF999CD1BA23AF2EC374565"
+    },
+    {
+      "path": "scripts/agent/verify_strings.ps1",
+      "sha256": "4D83BCD46A03D2523D6F7EE669C0AB4E8876D07B4BB2E072959C763525A146E2"
+    }
+  ]
+}

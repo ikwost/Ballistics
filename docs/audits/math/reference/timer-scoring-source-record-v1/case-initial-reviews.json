@@ -1,0 +1,265 @@
+{
+  "cases": [
+    {
+      "assumptions": "same recording epoch/clock base; finite normalized platform PCM; Long products bounded by capture length",
+      "bounds": "preferred rate >=16000; adapter candidates preferred/48000/44100/16000; burst64..1024/default256",
+      "callers": "ShotTimerService stage/monitor -> detector.processChunk",
+      "dependencies": [
+        "A02",
+        "A04",
+        "A06"
+      ],
+      "formula": "PCM16/32768; anchor + frameIndex*1e9/rate; timestamp.nanoTime + (totalFramesRead-framePosition)*1e9/rate",
+      "id": "A01",
+      "implementation": "AudioCaptureManager.startCapture",
+      "performance": "O(chunk) retained buffers; hardware timestamp per burst; runtime/deadline/allocation NOT_RUN; historical quiet detector probe excludes capture",
+      "purpose": "PCM ingestion and frame clock",
+      "science": "UNVERIFIED device onset/clock calibration",
+      "source_correctness": "ordinary adapter arithmetic coherent; startup/backlog clock bias, timestamp discontinuities and extremely long capture overflow unverified",
+      "tests": "ShotDetectorTest synthetic clock cases; no focused AudioCaptureManager hardware test; device needed",
+      "units": "signed16 or float PCM amplitude; frames, Hz, BOOTTIME ns"
+    },
+    {
+      "assumptions": "fixed coefficients imply rate-dependent time constants; private DSP history must respect epoch/continuity",
+      "bounds": "platform adapter normalized PCM/count within reusable array; nonfinite chunk resets history and returns",
+      "callers": "AudioCaptureManager -> RMS monitoring and A03/A04",
+      "dependencies": [
+        "A01",
+        "A03",
+        "A04"
+      ],
+      "formula": "sqrt(sum(sample*sample)/count); DC y=x-xPrev+.995*yPrev; STE=.10E+.90STE; LTE=.002E+.998LTE; TKEO=xPrev^2-xPrevPrev*xNow",
+      "id": "A02",
+      "implementation": "ShotDetector.processChunk and reset/arm",
+      "performance": "two O(chunk) traversals, per-sample volatile/sqrt; current timing/allocation NOT_RUN; old quiet desktop probe not recertified",
+      "purpose": "Audio feature extraction",
+      "science": "UNVERIFIED tuning/classification/field accuracy",
+      "source_correctness": "formulas and active nonfinite guard read; finite out-of-range PCM/count/rate direct misuse unsupported; physical 1ms/50ms comments do not match fixed alpha",
+      "tests": "ShotDetectorTest finite/nonfinite cases; ShotDetectorInputBoundaryTest",
+      "units": "amplitude, squared amplitude/energy and sample count; per-sample coefficients"
+    },
+    {
+      "assumptions": "RMS >= slider is not equivalence to CFAR/TKEO shot decision; dry baseline changes TKEO/amplitude context",
+      "bounds": "finite sensitivity accepted across Float range; live minimum .70 and dynamic floors; UI slider 0.20..0.99",
+      "callers": "environment/mode/sensitivity dialogs -> config -> service -> detector",
+      "dependencies": [
+        "A01",
+        "A02",
+        "A04",
+        "A08"
+      ],
+      "formula": "EMA mean/variance; CFAR=mean+3*sensitivity*sqrt(variance); live gradient/magnitude and dry TKEO threshold clamps",
+      "id": "A03",
+      "implementation": "ShotDetector.processChunk ARMED/evaluation branches; SensitivityDialog RMS indicator separate",
+      "performance": "O(chunk) dynamic arithmetic; runtime/throughput/device deadline NOT_RUN",
+      "purpose": "Adaptive threshold and candidate gates",
+      "science": "UNVERIFIED real live/dry classification, environment and false positives",
+      "source_correctness": "candidate/evaluation branches mapped; tuning/policy remains open",
+      "tests": "ShotDetectorTest synthetic classification; ShotDetectorInputBoundaryTest extreme finite controls",
+      "units": "amplitude/energy; sensitivity scalar; RMS fraction display"
+    },
+    {
+      "assumptions": "chunk gate drops crossing suffix; no authoritative continuity/dropped-frame epoch signal",
+      "bounds": "nonnegative Int lockout; positive production sample rates; SharedFlow extra64 DROP_OLDEST",
+      "callers": "AudioCaptureManager -> ShotTimerService collector",
+      "dependencies": [
+        "A01",
+        "A02",
+        "A03",
+        "A06",
+        "A08"
+      ],
+      "formula": "chunkNs + index*1e9/rate; dry index=max(i-1,0); live/dry evaluation clamp(rate*5/10000,12,32)/clamp(rate*3/10000,8,20); Long(lockoutMs)*rate/1000; dry half >=1",
+      "id": "A04",
+      "implementation": "ShotDetector.processChunk/emitConfirmedShot",
+      "performance": "O(chunk), confirmed event allocation/bounded shared buffer; NOT_RUN current runtime/allocations; no fourth hypothesis",
+      "purpose": "Candidate timestamp, transient evaluation and echo lockout",
+      "science": "UNVERIFIED timestamp/onset/continuity and acoustic accuracy",
+      "source_correctness": "KNOWN_FAIL crossing-chunk/dry first-sample source branches; STOPPED3 inactive prototype remains separate from active source",
+      "tests": "ShotDetectorTest pending crossing/partition/dry-time regressions; ShotDetectorLockoutBoundaryTest; full class prohibited this task",
+      "units": "ns, samples, ms; peakMagnitude stored as peakRms name"
+    },
+    {
+      "assumptions": "native preferred rate plausible; public nonpreset duration unguarded and Int product can overflow; cancellation caught by Exception",
+      "bounds": "actual fixed80/150/200ms; frequencies2200/2800/3000/3600 below Nyquist at adapter >=16k",
+      "callers": "ShotTimerService start/par/target completion",
+      "dependencies": [
+        "A06"
+      ],
+      "formula": "sin(2*pi*f*t); dual .5sin(f1)+.5sin(f2); cosine attack/decay; clip[-32767,32767]; Int duration*rate/1000",
+      "id": "A05",
+      "implementation": "BuzzerPlayer.generateDualTone/generateSingleTone and playback/fallback/haptic",
+      "performance": "O(rate*duration), lazy fixed buffers and playback allocation; runtime NOT_RUN",
+      "purpose": "Buzzer synthesis and output",
+      "science": "UNVERIFIED audibility/playback latency/onset",
+      "source_correctness": "preset generators coherent; custom invalid/overflow duration remains existing lead",
+      "tests": "no focused waveform/cancellation test found; service input mocks external buzzer",
+      "units": "Hz, s/ms, PCM16 amplitude"
+    },
+    {
+      "assumptions": "ordered detector events and no stale epoch; beep baseline precedes playback; service/viewmodel async drafts separately owned",
+      "bounds": "normal UI delay0..4000; 400ms acoustic blank; finite sensitivity/nonnegative lockout/par guards; direct delay/target not guarded",
+      "callers": "timer screen/config -> service -> state/snapshot -> A07/H04",
+      "dependencies": [
+        "A01",
+        "A04",
+        "A05",
+        "A07",
+        "A08",
+        "H04"
+      ],
+      "formula": "endDelay=startElapsedMs+delayMs; absoluteMs=(eventNs-startBeepNs)/1e6; splitMs=absoluteMs-last.absoluteTimeMs (first uses absoluteMs); par subtraction; strict late>par, inactivity>180000; ticker>=30000 Steel",
+      "id": "A06",
+      "implementation": "ShotTimerService public/binder/Intent start/stop/reset/monitor; ViewModel delay selection; coordinator/controller",
+      "performance": "40ms ticks; per-shot CopyOnWrite+snapshot O(n), total O(n^2); cancellation and realtime load measurements NOT_RUN",
+      "purpose": "Service time, lifecycle and stage policy",
+      "science": "UNVERIFIED audible-reference timing/official stage applicability/device lifecycle",
+      "source_correctness": "ordinary monotonic arithmetic reviewed; wrapped deadline subtraction remains delayMs-elapsed while elapsed is in range, so no immediate-skip overflow defect is established. Extreme-delay support, target/inactivity/Steel policy and async draft ordering remain OPEN.",
+      "tests": "ShotTimerServiceInputBoundaryTest26, ShotTimerServiceDraftStatsTest5, ShotTimerViewModelTest14 historical; no new execution",
+      "units": "monotonic ns/ms; wall epoch only saved date; shots Int"
+    },
+    {
+      "assumptions": "ordered nonnegative consistent records; stored aggregates not migrated/recomputed; malformed Long subtraction and extreme mean precision unverified",
+      "bounds": "empty all0; one-shot avg/best/worst0; service empty post-beep elapsed but no draft; previews/cadence equal/first handled",
+      "callers": "service stopped draft, VM split pipeline/save/report, history display/share and HF transfer",
+      "dependencies": [
+        "A06",
+        "A08",
+        "H04",
+        "U19"
+      ],
+      "formula": "first=first.absolute; total=last.absolute; subsequent=drop(1).split; average Double then toLong; min/max or0; seconds=ms/1000.0",
+      "id": "A07",
+      "implementation": "shared CalculateShotSplitsUseCase; service uses same calculator; independent live/history formatting and sparkline normalization",
+      "performance": "O(n) drop/map/snapshot/format lists; per-shot overall scaling and runtime/allocation NOT_RUN",
+      "purpose": "Split aggregates, persistence and reports",
+      "science": "UNVERIFIED hardware timing; aggregates are algebra, not empirical calibration",
+      "source_correctness": "bounded shared draft fix preserved; report/sparkline branches read; independent stored report/persistence consistency remains open",
+      "tests": "CalculateShotSplitsUseCaseTest, ShotTimerServiceDraftStatsTest, FormatShotTimerReportUseCaseTest and history/VM tests exist/historical",
+      "units": "Long milliseconds to rounded seconds; first draw is not intershot interval"
+    },
+    {
+      "assumptions": "fixed-time calculator grace policy only, not all scoring; per-shot stored fields not rewritten; malformed JSON whole-default fallback",
+      "bounds": "dialog1..MAX ms; raw blank/Disable no par; direct par0 valid; invalid nonblank Apply disabled and callback reparse; restored negative par null/lockout100",
+      "callers": "dialogs/actions/restored JSON -> config -> service/collector -> live/history statuses",
+      "dependencies": [
+        "A03",
+        "A04",
+        "A06",
+        "A07",
+        "U19"
+      ],
+      "formula": "preset target/par; exact Decimal seconds in[.001,MAX/1000], compare then movePointRight3, DOWN, exactLong; per-shot delta<=300 grace and>300 overtime",
+      "id": "A08",
+      "implementation": "ShotTimerConfigManager, ParTimeDialog private parser/formatter, model DrillPreset/ShotRecord; service/detector entry guards",
+      "performance": "O(1) entry guards, input-dependent arbitrary precision parse/compare unbounded cost not certified linear; no PCM extra traversal; measurements NOT_RUN",
+      "purpose": "Timer configuration, drill/par and grace policy",
+      "science": "UNVERIFIED official applicability/hardware timing",
+      "source_correctness": "protected original84+stable30/A1C21... history and exact precheck source preserved; full A08 numerical/device closure not asserted",
+      "tests": "ParTimeDialogBoundaryTest20, ParTimeDecimalExpansionBoundaryTest10, service26/detector7/config9 plus selected compatibility historical; none run",
+      "units": "seconds text -> Long ms; sensitivity finite scalar; lockout nonnegative Int ms"
+    },
+    {
+      "assumptions": "existing calculator aggregate penalty policy; not complete stage adjudicator or target-specific constraints",
+      "bounds": "use-case counter>=0; Int maximum; model Long products safe for Int inputs; direct negative model outside guarded boundary",
+      "callers": "time/count route -> initialize -> use-case -> score/cards/tactical/share; share onShareClick only found report caller",
+      "dependencies": [
+        "H02",
+        "H03",
+        "H04",
+        "U19"
+      ],
+      "formula": "Major A/C/D5/4/2,Minor5/3/1; Long gross -10*(miss+noShoot+procedural),floor0; Int public cap; independently repeated share Int category products",
+      "id": "H01",
+      "implementation": "HitFactorScore Long getters; CalculateHitFactorUseCase; VM saturated increments; HitFactorScreen share independent",
+      "performance": "O(1) scoring/category arithmetic; text work allocations unmeasured/current NOT_RUN",
+      "purpose": "Points/penalties/counter arithmetic and presentation",
+      "science": "UNVERIFIED complete rules/stage adjudication; prior September2026 fixture provenance retained only",
+      "source_correctness": "Long repair/saturation coherent, independent Int share overflow PINNED_EXISTING_OPEN_LIMITATION; no new case or repair",
+      "tests": "HitFactorScoreTest10, HitFactorUseCasesTest2, HitFactorViewModelTest5 historical; no share-boundary test found; proposed HitFactorShareTextBoundaryTest",
+      "units": "integer hit/count/points; time seconds for dependent ratios"
+    },
+    {
+      "assumptions": "publicInt caps differ from exact ratio numerators; tiny positive direct-domain may give Infinity, NaN/+Infinity domain semantics unchanged",
+      "bounds": "ordinary nonnegative counts; zero denominator returns0; UI finite bounded0..999.99 raw time, direct stepper min.01",
+      "callers": "VM/domain -> hero/share/tactics/scoring status",
+      "dependencies": [
+        "H01",
+        "H03",
+        "H04",
+        "U19"
+      ],
+      "formula": "rawLong/positive seconds; hitsLong/shotsLong*100; rawLong/maxPossibleLong*100; nonpositive time0",
+      "id": "H02",
+      "implementation": "HitFactorScore getters; UI read/render/centisecond boundaries",
+      "performance": "O(1) arithmetic; runtime/allocation NOT_RUN",
+      "purpose": "HF and accuracy/points percentages",
+      "science": "UNVERIFIED official timing/complete-stage adequacy",
+      "source_correctness": "ordinary ratios coherent; direct nonfinite/near-zero policy unverified, no universal finite-output guarantee",
+      "tests": "HitFactorScoreTest ratios; HitFactorTimeBoundaryTest UI boundary historical",
+      "units": "points/s and percentage"
+    },
+    {
+      "assumptions": "hypothetical point recovery, not eligibility/feasibility or practical recommendation",
+      "bounds": "zero/negativeHF guard; publicInt delta cap, exactLong deltaHF; extreme time inherits H02",
+      "callers": "VM update/initialize -> TacticalCard fallback/share",
+      "dependencies": [
+        "H01",
+        "H02"
+      ],
+      "formula": "C->A delta1 Major/2 Minor divided currentHF; miss makeup15/HF; zeroHF0; independently recompute Long floored major/minor nets then delta/time",
+      "id": "H03",
+      "implementation": "model tactical getters and CalculateTacticalBreakEvenUseCase separate net-delta implementation",
+      "performance": "O(1) model/domain arithmetic; runtime/allocation NOT_RUN",
+      "purpose": "Tactical break-even and power-factor comparison",
+      "science": "UNVERIFIED field recommendation/full rule applicability",
+      "source_correctness": "bounded valid identities coherent; no additional tactical formula in feature bundle/card",
+      "tests": "HitFactorScoreTest tactical cases; HitFactorUseCasesTest capped/floored delta historical",
+      "units": "seconds and points/HF delta"
+    },
+    {
+      "assumptions": "sessionId not loaded; retained Activity-scoped VM ignores later route values; incoming negative count clamp but UI initial count raw",
+      "bounds": "finite-route/direct guard; bounded rounding avoids Double/Long overflow; raw malformed/nonfinite draft retained without score mutation; initialize once",
+      "callers": "unsaved live metric/count/nullID or saved aggregate/count/ID -> navigation -> screen initialize",
+      "dependencies": [
+        "A06",
+        "A07",
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "formula": "ms/1000 -> route seconds; finite positive incoming clamp[.01,999.99] before round(value*100).roundToLong/100; invalid default5; typed comma replacement/raw0 accepted; duplicated stepper round in StageTimeCard",
+      "id": "H04",
+      "implementation": "screen/history routes, API payload, HitFactorViewModel, HitFactorStageTimeCard independent rounding",
+      "performance": "O(1) rounding/control arithmetic plus text input work; runtime/device navigation NOT_RUN",
+      "purpose": "Timer/history scoring handoff and numeric editing",
+      "science": "UNVERIFIED physical match time/UI minimum suitability",
+      "source_correctness": "bounded H04 guards preserved; APP-11/16 ID/re-entry and near-zero UX remain OPEN",
+      "tests": "HitFactorTimeBoundaryTest7/HitFactorViewModelTest5 and resolver historical; re-entry/OS delivery not recertified",
+      "units": "milliseconds -> Double seconds -> centiseconds editable string Locale.US"
+    },
+    {
+      "assumptions": "format precision is not exact round-trip/canonical identity; physical resource/localization scope remains REVIEW",
+      "bounds": "ordinary finite typed/canonical state; Long exact par initialization but display lossy; mixed preference/label handling reviewed separately",
+      "callers": "reviewed physical values from shared model/domain; no second unit conversion for scoring seconds/grains",
+      "dependencies": [
+        "A07",
+        "A08",
+        "H01",
+        "H02",
+        "H04"
+      ],
+      "formula": "ms/1000 seconds then one/two decimals; HF4dec/percent1dec; existing grain literal gr; exact decimal par editor separate from rounded chips",
+      "id": "U19",
+      "implementation": "timer live/history/share/setup/drill/split labels and HF screen/hero report",
+      "performance": "format/output O(number of values/text size); runtime/allocation/device NOT_RUN",
+      "purpose": "Physical/numeric presentation units and precision",
+      "science": "UNVERIFIED physical/calibration guarantees",
+      "source_correctness": "ordinary formatter units reviewed; H01 repeated Int products existing display limit pinned; resource completeness not claimed",
+      "tests": "FormatShotTimerReportUseCaseTest; protected par dialog tests; HF share no existing focused test found",
+      "units": "ms/s, gr, points/s and %"
+    }
+  ],
+  "provenance": "Parent-authorized MEDIUM sole-writer transcription of completed fresh HIGH /root/timer_scoring_source_reconciliation, directly received TIMER_SCORING_HIGH_HANDOFF_V1 as16 retained literal parts. Auditor disclosed lost functions.store on follow-up; reviewer recovered all reviewed literals from retained conversation and mechanically reread frozen bases only. Explicit row3,row6/A06 FINAL corrections retained. No fresh audit/decision inferred; mapping approval is source routing only, never science/runtime/release approval.",
+  "qualification": "Full13 existing-ID initial audit qualifications; old tests historical, none recertified. Auxiliary boundaries subset only, not whole-file attested."
+}

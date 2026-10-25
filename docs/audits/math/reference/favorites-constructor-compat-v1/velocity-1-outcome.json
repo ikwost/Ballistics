@@ -1,0 +1,96 @@
+{
+  "class": "VelocityStringBoundaryTest",
+  "module": ":core:model",
+  "command": "& ./scripts/agent/run_test.ps1 -Class VelocityStringBoundaryTest -Module :core:model -q",
+  "native_exit": 0,
+  "started_utc": "2026-10-13T16:42:07.5814083Z",
+  "ended_utc": "2026-10-13T16:42:08.4521963Z",
+  "init_script": false,
+  "di_bypass": false,
+  "tests": 14,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "timestamp": "2026-10-09T10:48:59.590Z",
+  "xml_source": "core\\model\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.core.model.VelocityStringBoundaryTest.xml",
+  "xml_sha256": "ff5971c6ad832162711f2ea9623d64c75d3dccaf810fb18fc56ab43856701085",
+  "xml_snapshot": "velocity-1.xml.snapshot",
+  "testcases": [
+    {
+      "name": "blankAndMalformedRemainEmpty",
+      "outcome": "PASS"
+    },
+    {
+      "name": "mpsNaNRejects",
+      "outcome": "PASS"
+    },
+    {
+      "name": "mpsExactFloatAboveIntMaxRejects",
+      "outcome": "PASS"
+    },
+    {
+      "name": "fpsPositiveInfinityRejects",
+      "outcome": "PASS"
+    },
+    {
+      "name": "mpsPositiveInfinityRejects",
+      "outcome": "PASS"
+    },
+    {
+      "name": "ordinaryValuesKeepExistingRounding",
+      "outcome": "PASS"
+    },
+    {
+      "name": "nearTenStrictBoundaryAndOutsideKeepExistingPolicy",
+      "outcome": "PASS"
+    },
+    {
+      "name": "negativeFiniteAndZeroRemainSupported",
+      "outcome": "PASS"
+    },
+    {
+      "name": "mpsFiniteOverflowRejects",
+      "outcome": "PASS"
+    },
+    {
+      "name": "fpsNaNRejects",
+      "outcome": "PASS"
+    },
+    {
+      "name": "fpsNegativeInfinityRejects",
+      "outcome": "PASS"
+    },
+    {
+      "name": "fpsFiniteOverflowRejects",
+      "outcome": "PASS"
+    },
+    {
+      "name": "mpsNegativeInfinityRejects",
+      "outcome": "PASS"
+    },
+    {
+      "name": "fpsExactFloatAboveIntMaxRejects",
+      "outcome": "PASS"
+    }
+  ],
+  "tested_source_pins": [
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+      "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+      "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+    },
+    {
+      "path": "core/model/src/test/java/com/eli/ballisticspec/core/model/VelocityStringBoundaryTest.kt",
+      "sha256": "98199a6111e4e6a09449ab72a5fbbc29b8c5dfb8d70f6a664e07f7a3362a8902"
+    }
+  ],
+  "xml_file_modified_utc": "2026-10-13T16:42:08.388455+00:00",
+  "fresh_xml": true
+}

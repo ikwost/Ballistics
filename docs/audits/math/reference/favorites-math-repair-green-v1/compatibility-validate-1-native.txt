@@ -1,0 +1,1 @@
+PASS: ValidateProfileInputUseCaseTest (unit, :core:domain)

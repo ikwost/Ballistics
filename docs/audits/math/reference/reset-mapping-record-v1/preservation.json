@@ -1,0 +1,20 @@
+{
+  "append_prefixes": {
+    "evidence.md": true,
+    "report.md": true
+  },
+  "changed_route": [
+    [
+      201,
+      "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResetActiveCalibrationUseCase.kt"
+    ]
+  ],
+  "head_unchanged": true,
+  "index_unchanged": true,
+  "mismatches": [],
+  "nonowned_pins": 7137,
+  "other_route_records_exact": 442,
+  "raw_diff_exact": true,
+  "staged_diff_exact": true,
+  "status": "PASS"
+}

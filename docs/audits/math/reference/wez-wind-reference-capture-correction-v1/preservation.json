@@ -1,0 +1,11 @@
+{
+  "checked_utc": "2026-10-16T13:50:36.339520+00:00",
+  "original_V2_file_count": 22,
+  "reused_current_and_prior_pin_count": 101,
+  "mismatches": [],
+  "preexecution_pins_unchanged": true,
+  "historical_protocol_and_register_copies_exact": true,
+  "status_unchanged_excluding_exact_new_leaf": true,
+  "status": "PASS",
+  "scope": "Original V2 including raw42MB/captures/manifests; inherited current inputs, old S1/A05 packets and held shared views; no broader physical or historical Git-index inference."
+}

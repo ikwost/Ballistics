@@ -1,0 +1,841 @@
+{
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/w13-async-compat-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-async-compat-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-async-compat-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-async-compat-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-async-compat-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-async-compat-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-async-compat-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-async-compat-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-async-compat-executed_feature_sniper_impl_compileDebugUnitTestKotlin.json",
+      "sha256": "9779BE01A42CF3203BA6780614434BA1BDB037F903C398C14470EB4474B3E696"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-async-compat-exit.json",
+      "sha256": "F4E600E7603CE61DD8ABD4CC07439CC05A41F9CE61472C21C888A4D9B332FAA3"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-async-compat-helper-output.txt",
+      "sha256": "641D0578941AF6D459EDD523B799AC5E12A42425EA82F71515927A21678575E0"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-async-compat-selected.json",
+      "sha256": "F2A3278DCB05DF4033CBBFDE887CB52B7C7CD02F2BDF499D9DC32DC31B577B36"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-async-compat.init.gradle",
+      "sha256": "71460D25FC28A0C1A6076340B474BE25AD20FA06FFF30117735003210CC7343D"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-async-compat.xml",
+      "sha256": "77AB9A8D2438ABE096F8F8E4EB5EFB36C16C5835C9726508DC9E042C43B46B54"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-baseline-diff.patch",
+      "sha256": "45E4B933BA6FB2AFFB97E2303A2B6A7D8A582E0FF8AE58D7AEB99918CB3CAFFC"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-baseline-packet.json",
+      "sha256": "FEE51F2C81629165979E0023C1FA40870CB7FB1A3D8263194B9E3C0A30B56B7B"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-baseline-SniperViewModel.kt.snapshot",
+      "sha256": "F4BB77A83A8B2B3DB70FBDCFEE9959D3AEE06D61539ECA61E06B318A7223C617"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-baseline-status.txt",
+      "sha256": "AB2FB53EA824D3A3CCFBE5BA3D9BE2AEEC976786549B85FF0567E7A0BC761A91"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-baseline-WindRoseDial.kt.snapshot",
+      "sha256": "13292D2A73F377924C9022100E4FF3AC56FA5ABD41D47E110C46FCFBA6B70DD7"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-final-SniperViewModel.kt.snapshot",
+      "sha256": "96D540A10A67978CB66610F31812E89F91D1C3AB0247FA17AF839FCE870813CF"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-final-source-results.json",
+      "sha256": "0731D7325529B17B0AEA85A29B96F92E7C10446C0B12998597E2772BA51C1032"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-final-WindClockMath.kt.snapshot",
+      "sha256": "C0FA206D210D796A67D4BB63117881A378A5E8B5A8B8C98E9D80C584EE8CDC28"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-final-WindRoseDial.kt.snapshot",
+      "sha256": "D71105CD874C1D1027F2F0C24DB3DF9A8BA87FFE13E938D80825C4DEFEDB7698"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-fixture-amended-review-packet.json",
+      "sha256": "55895F892F5F8D63E1F46B4BAFC5AFC3859398FC709249D5A07DDF3AA7317992"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-fixture-compiled-review-packet.json",
+      "sha256": "4F7E88F5C2F067CE47E511EC99B0296EEAF89F85FAC12B7F1B032F4AE7F0C5FD"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-fixture-final-review-packet.json",
+      "sha256": "2F82E21FF7C48F807EFAAC882870615DBF635EFC0A23C89343FCD36A09E1838B"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-fixture-review-packet.json",
+      "sha256": "E330D7E8FBD653C3B5F3F91A9D5BC873D101EC0F58BB28655BDFEEC0F5C03CBF"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-fixture-type-review-packet.json",
+      "sha256": "23563A61C29D7CA2196644601BB8A4A4ABBEB75437D73DE93D5FA25DE0EB1E36"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-fixture-type-WindClockBoundaryTest.kt.diff",
+      "sha256": "A108411115B2452482132CE0415E6EDAC18469900FC746B75DEC2ACBC8C5F96B"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-fixture-type-WindClockBoundaryTest.kt.proposal",
+      "sha256": "45E4E85E89B1D159B83E121049E35D82D329221224DAEFB0771AB45484A16371"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-freeze-final-source.py",
+      "sha256": "D21E03C834D377DAEB68C4EC22366F827572627C7B9316DAB32555F45583ADB2"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-frozen-final-references.json",
+      "sha256": "ABDD6093BCA9B49B8A0A778AE93A4D7F8FC491EE59565832908503715E7CBF59"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-frozen-references.json",
+      "sha256": "B968926D8B1D4346121AEECE161280D6606AF8D79974E860D6E5D14AD78054F9"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-green-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-green-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-green-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-green-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-green-executed_feature_sniper_impl_compileDebugUnitTestKotlin.json",
+      "sha256": "9779BE01A42CF3203BA6780614434BA1BDB037F903C398C14470EB4474B3E696"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-green-exit.json",
+      "sha256": "9AADBB45465F814AD6FE734DF3B334F1E09F402263E2D213798ADF0A4C7C86C3"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-green-helper-output.txt",
+      "sha256": "3B5433355EEE538A177F6B166A6B31B7055C6572B4797C16CE255034E4D9BB1D"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-green-selected.json",
+      "sha256": "F2A3278DCB05DF4033CBBFDE887CB52B7C7CD02F2BDF499D9DC32DC31B577B36"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-green.init.gradle",
+      "sha256": "E180443EDF8BD5D8EBF1645428CACFB244F3DF254F2FD6508595D14A82BD416F"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-green.xml",
+      "sha256": "BB1B3A716ACD1D2ACE754169377CD9BA5B8247235B6D646F31A42E17BCF12495"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-corrected-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-corrected-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-corrected-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-corrected-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-corrected-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-corrected-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-corrected-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-corrected-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-corrected-executed_feature_sniper_impl_compileDebugUnitTestKotlin.json",
+      "sha256": "9779BE01A42CF3203BA6780614434BA1BDB037F903C398C14470EB4474B3E696"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-corrected-exit.json",
+      "sha256": "9F19525531D34095319BC3C470B88B3E14BF69B9298AA8D3F5CF651E0FFD63E7"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-corrected-helper-output.txt",
+      "sha256": "86B958C0AF48D8218CE00751F014C1C43847793933508D7744111EEB231985A0"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-corrected-selected.json",
+      "sha256": "F2A3278DCB05DF4033CBBFDE887CB52B7C7CD02F2BDF499D9DC32DC31B577B36"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-corrected.init.gradle",
+      "sha256": "2D36A37D532504CDFFC53503603A42C8B8BF4ACBE4426F9530124FDBAF67378C"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-corrected.xml",
+      "sha256": "A3DAE7D519C863EB22DC5FF33A3C94917FE8D1F53EB28EE06F3B4458AAB8102C"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-executed_feature_sniper_impl_compileDebugUnitTestKotlin.json",
+      "sha256": "9779BE01A42CF3203BA6780614434BA1BDB037F903C398C14470EB4474B3E696"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-exit.json",
+      "sha256": "9F19525531D34095319BC3C470B88B3E14BF69B9298AA8D3F5CF651E0FFD63E7"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-helper-output.txt",
+      "sha256": "D0CA10E3398C4DFC7B086EA331917ACD22A215B69181CC93DAD87D04DABE1D48"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-selected.json",
+      "sha256": "F2A3278DCB05DF4033CBBFDE887CB52B7C7CD02F2BDF499D9DC32DC31B577B36"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red-xml-unavailable.json",
+      "sha256": "41E20643B5A6A08E5E65094DC737C910B416FE2E26714D3212738C6E4191015A"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-math-red.init.gradle",
+      "sha256": "B8651CED442BA7411FE228F78313F76974638BD28114375923C3947000A8F959"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-exit.json",
+      "sha256": "666F4514B57D4CA2727A9FF91524C22D520085735EC8F2DFA13627EC3F8E280A"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-helper-output.txt",
+      "sha256": "888C4505C21FC3128EF22E751234C5FBCE9A50E290547AC6C83FC4D5ED62C85D"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green.init.gradle",
+      "sha256": "5604E3263D442E214BBC8FB87B433EDF148C6945B107A8DCED453EAA802795B0"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-green.xml",
+      "sha256": "BB35EF1E1119920A37C21A2232D3E51E5736A08028B83217D2D4B94CADEC4AAF"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-exit.json",
+      "sha256": "F4F266E32C31D96EABD63B3B317F0FC86D0F2F0932248BBD5EBA2FEEDF1D464A"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-helper-output.txt",
+      "sha256": "E7014C8EE06F2B3102A61BCFE35C4F77CC2A941DDB01893986C6E0382C3B5CE2"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red.init.gradle",
+      "sha256": "C3D87F625B319AC00F41B55DE1A5052FF3788CCB07EE7BEE7556444B895207F0"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-native-red.xml",
+      "sha256": "C7B215EAF85C60B11DBE509FA95385E7F5BC9000A4C1092EEBDC4789D1BED998"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-pretest-WindClockBoundaryTest.kt.snapshot",
+      "sha256": "E5AE2968F0AD5A4830F9750600096DDF367BCF175FF9223509FF2AA49EB22A1E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-pretest-WindClockMathTest.kt.snapshot",
+      "sha256": "AEAD9F919B858DBBBE1E6F10119A9740B83EFD8A297F4066EB3483CB74EFB8E4"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-pretest-WindRoseDialTest.kt.snapshot",
+      "sha256": "9C3A5AD4A8D0CDD8F1DCC194BE7D18723D0422A17F1447636CBFA4238FBB4368"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-protected-history.json",
+      "sha256": "528234E2677CCCDCF97C7D32CB2679F31C69EB219ED8A320E9A4057A22E0ABFA"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-repair-before-SniperViewModel.kt.snapshot",
+      "sha256": "F4BB77A83A8B2B3DB70FBDCFEE9959D3AEE06D61539ECA61E06B318A7223C617"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-repair-before-WindClockMath.kt.snapshot",
+      "sha256": "8FEB36EA5FA49841654D5C4F0491B3680690BE3A21C824DE0C1351884956E020"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-repair-before-WindRoseDial.kt.snapshot",
+      "sha256": "B99DE4C021BF7658BE5B74FC2CF7C34C5C30B032B2D7612DCB0B754B7F39295E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-repair-review-packet.json",
+      "sha256": "0A802582EF94DE73C02C84434E09F17BC4D8758426731EB5CAA1A0781C58A826"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-repair-SniperViewModel.kt.diff",
+      "sha256": "79879259346FFE67C347EDD3E6DFF6A4D56D4292FB2343892CABA9AF6A8E5AA0"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-repair-SniperViewModel.kt.proposal",
+      "sha256": "96D540A10A67978CB66610F31812E89F91D1C3AB0247FA17AF839FCE870813CF"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-repair-transforms.json",
+      "sha256": "C59FDB1D17EEB58814BC545A25B9A8166CA5CEF5C98364B34B1CE1C602A17CB6"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-repair-WindClockMath.kt.diff",
+      "sha256": "600080F6F414D11ECA387BCEB339A7CCF009C2B3576853CBF8818EE08A37BBA1"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-repair-WindClockMath.kt.proposal",
+      "sha256": "C0FA206D210D796A67D4BB63117881A378A5E8B5A8B8C98E9D80C584EE8CDC28"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-repair-WindRoseDial.kt.diff",
+      "sha256": "16F663B22E42AE54B33B69D5F7811EC372B547BFA8A155473A3D575819FC675C"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-repair-WindRoseDial.kt.proposal",
+      "sha256": "D71105CD874C1D1027F2F0C24DB3DF9A8BA87FFE13E938D80825C4DEFEDB7698"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-run-named-stage.ps1",
+      "sha256": "92E294C174163FD2D21BB862B3F24D1DFBC7F0125FA82377BEFA8DC47738CDCF"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-seam-review-packet.json",
+      "sha256": "EED3FBF9B1004D8B29D1340B984539B79098E62C30AEC3730DC60D048E315C77"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-seam-tag-review-packet.json",
+      "sha256": "8F81D7E104E7F0E3EB7987834896846F5AD2E64887EF074C615B3B007C42E20D"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-seam-tag-transforms.json",
+      "sha256": "3481658B5BA72DBB1B8B39865B8DF595D656DB09568289027BC07130768C427B"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-seam-tag-WindRoseDial.kt.diff",
+      "sha256": "08FE2C1627DF1FA4B40C2DE24BC94663753B562CDB1CCABE70A53C18384BC9DE"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-seam-tag-WindRoseDial.kt.proposal",
+      "sha256": "B99DE4C021BF7658BE5B74FC2CF7C34C5C30B032B2D7612DCB0B754B7F39295E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-seam-transforms.json",
+      "sha256": "D7898321EFCDC6773CC0B55D2AFF209FBA73C7B19C19544191E96A00E963397E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-seam-WindClockMath.kt.proposal",
+      "sha256": "8FEB36EA5FA49841654D5C4F0491B3680690BE3A21C824DE0C1351884956E020"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-seam-WindRoseDial.kt.diff",
+      "sha256": "99B0D9F121555F6B912C950E7C4B7C7B14C22266DCCEA4BA4448C2E6CB188C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-seam-WindRoseDial.kt.proposal",
+      "sha256": "4909257DF4AC411E06AFC23279E9E1335FE7D623359F7D1BC61B6B07F1407A98"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-source-diff-check-exit.json",
+      "sha256": "0849DB4A0B7391D48C2CB70EE4CC4B56672A052B36510FC8199E65323B9B4F4E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-source-diff-check.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-test-WindClockBoundaryTest.kt.proposal",
+      "sha256": "E5AE2968F0AD5A4830F9750600096DDF367BCF175FF9223509FF2AA49EB22A1E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-test-WindClockMathTest.kt.proposal",
+      "sha256": "AEAD9F919B858DBBBE1E6F10119A9740B83EFD8A297F4066EB3483CB74EFB8E4"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-test-WindRoseDialTest.kt.proposal",
+      "sha256": "9C3A5AD4A8D0CDD8F1DCC194BE7D18723D0422A17F1447636CBFA4238FBB4368"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-compat-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-compat-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-compat-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-compat-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-compat-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-compat-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-compat-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-compat-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-compat-executed_feature_sniper_impl_compileDebugUnitTestKotlin.json",
+      "sha256": "9779BE01A42CF3203BA6780614434BA1BDB037F903C398C14470EB4474B3E696"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-compat-exit.json",
+      "sha256": "3B49BF33ACB75452E314CB74069162F75AEE7A0E9C4A41F5704FA4CC40882A8E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-compat-helper-output.txt",
+      "sha256": "4C6966AEDE21E71464B6FADCAA39E9B746B7F4012862FA1782633E7FA8C8751C"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-compat-selected.json",
+      "sha256": "F2A3278DCB05DF4033CBBFDE887CB52B7C7CD02F2BDF499D9DC32DC31B577B36"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-compat.init.gradle",
+      "sha256": "66A71551B4F1BAAE873286DF12F1E77A1A6ADA619533B288FD34BB4C3ABBC979"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-compat.xml",
+      "sha256": "3E1C46B242C7A9071C59F035E55293B9CD5CB18F9491E74E29D53462526C27B3"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-green-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-green-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-green-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-green-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-green-executed_feature_sniper_impl_compileDebugUnitTestKotlin.json",
+      "sha256": "9779BE01A42CF3203BA6780614434BA1BDB037F903C398C14470EB4474B3E696"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-green-exit.json",
+      "sha256": "842992305685C575880AA1BAAF7EA1411EC4A2AE914F03BFEBD5AEA3D58F2BC5"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-green-helper-output.txt",
+      "sha256": "359D02064EA2D7DD8536A9A1D6DA9A27B72527800FAF6ADFD19B38417ADEF216"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-green-selected.json",
+      "sha256": "F2A3278DCB05DF4033CBBFDE887CB52B7C7CD02F2BDF499D9DC32DC31B577B36"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-green.init.gradle",
+      "sha256": "822DE0588ADF265A966212C5749B4DE3459CF6F7C3590DAE2A17D7D16A288BB5"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-green.xml",
+      "sha256": "030FC85949F938064BFE43CC8619C1EC0276F3C0B06941BF0D1AF5A33F2584F6"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-red-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-red-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-red-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-red-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-red-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-red-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-red-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-red-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-red-executed_feature_sniper_impl_compileDebugUnitTestKotlin.json",
+      "sha256": "9779BE01A42CF3203BA6780614434BA1BDB037F903C398C14470EB4474B3E696"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-red-exit.json",
+      "sha256": "F6129E25359691AF368B411AC2BC7711FF7FA3BD8AE5C01135B4061B8BABC212"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-red-helper-output.txt",
+      "sha256": "0E4CBFA1987547811C59BDA4D5D8291A14419D484A9957C4EE1A305B2BB5D3AA"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-red-selected.json",
+      "sha256": "F2A3278DCB05DF4033CBBFDE887CB52B7C7CD02F2BDF499D9DC32DC31B577B36"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-red.init.gradle",
+      "sha256": "E3DE8A32DB031B66D13A9C2A0FC56CE045CD18FE3B31227E78E76756E21EA22A"
+    },
+    {
+      "path": "docs/audits/math/reference/w13-vm-red.xml",
+      "sha256": "16F39B13320A24BC1A0C38DFAFD3415A49E5886D404F6C53C05583D37CE7C6D4"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WindRoseDial.kt",
+      "sha256": "D71105CD874C1D1027F2F0C24DB3DF9A8BA87FFE13E938D80825C4DEFEDB7698"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+      "sha256": "96D540A10A67978CB66610F31812E89F91D1C3AB0247FA17AF839FCE870813CF"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/WindClockMath.kt",
+      "sha256": "C0FA206D210D796A67D4BB63117881A378A5E8B5A8B8C98E9D80C584EE8CDC28"
+    },
+    {
+      "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/WindClockMathTest.kt",
+      "sha256": "AEAD9F919B858DBBBE1E6F10119A9740B83EFD8A297F4066EB3483CB74EFB8E4"
+    },
+    {
+      "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/WindClockBoundaryTest.kt",
+      "sha256": "45E4E85E89B1D159B83E121049E35D82D329221224DAEFB0771AB45484A16371"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/WindRoseDialTest.kt",
+      "sha256": "9C3A5AD4A8D0CDD8F1DCC194BE7D18723D0422A17F1447636CBFA4238FBB4368"
+    }
+  ],
+  "qualification": "W13 source/test final HIGH review; documentation not edited yet."
+}

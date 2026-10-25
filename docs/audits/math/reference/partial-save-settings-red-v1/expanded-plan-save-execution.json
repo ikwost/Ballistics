@@ -1,0 +1,12 @@
+{
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-Command",
+    "& ./scripts/agent/run_test.ps1 -Module :feature:favorites:impl -Class com.eli.ballisticspec.ui.favorites.ProfileSaveRetryFailurePolicyTest -Plan"
+  ],
+  "exit": 0,
+  "native_tests_executed": false
+}

@@ -1,0 +1,1 @@
+PASS: com.eli.ballisticspec.domain.mapper.TargetCalibrationMappersTest (unit, :core:domain)

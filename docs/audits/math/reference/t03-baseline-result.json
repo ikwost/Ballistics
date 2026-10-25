@@ -1,0 +1,114 @@
+{
+  "xml": {
+    "name": "com.eli.ballisticspec.ui.target.TargetLoupeEdgeRenderingTest",
+    "tests": "19",
+    "skipped": "0",
+    "failures": "16",
+    "errors": "0",
+    "timestamp": "2026-10-11T05:29:41.454Z",
+    "hostname": "ELIYAHUOST",
+    "time": "9.83"
+  },
+  "cases": [
+    {
+      "name": "interiorMarkerHasExistingCenteredMapping",
+      "status": "FIRST-coverage control PASS",
+      "first_failure": null
+    },
+    {
+      "name": "rightEdgeHasCenteredPadding",
+      "status": "GENUINE first color-channel RED",
+      "first_failure": "java.lang.AssertionError: Pixel 294,224 channel0 expected:<16.0> but was:<255.0>"
+    },
+    {
+      "name": "topLeftCornerHasCenteredPadding",
+      "status": "GENUINE first color-channel RED",
+      "first_failure": "java.lang.AssertionError: Pixel 226,120 channel0 expected:<16.0> but was:<255.0>"
+    },
+    {
+      "name": "bottomRightCornerMarkerRemainsAtCrosshair",
+      "status": "GENUINE first color-channel RED",
+      "first_failure": "java.lang.AssertionError: Pixel 252,146 channel0 expected:<0.0> but was:<255.0>"
+    },
+    {
+      "name": "bottomRightCornerHasCenteredPadding",
+      "status": "GENUINE first color-channel RED",
+      "first_failure": "java.lang.AssertionError: Pixel 294,188 channel0 expected:<16.0> but was:<255.0>"
+    },
+    {
+      "name": "topEdgeHasCenteredPadding",
+      "status": "GENUINE first color-channel RED",
+      "first_failure": "java.lang.AssertionError: Pixel 330,120 channel0 expected:<16.0> but was:<255.0>"
+    },
+    {
+      "name": "bottomEdgeHasCenteredPadding",
+      "status": "GENUINE first color-channel RED",
+      "first_failure": "java.lang.AssertionError: Pixel 330,188 channel0 expected:<16.0> but was:<255.0>"
+    },
+    {
+      "name": "narrowBitmapUsesCenteredHorizontalFit",
+      "status": "FIRST-coverage control PASS",
+      "first_failure": null
+    },
+    {
+      "name": "shortBitmapUsesTopAlignedFit",
+      "status": "FIRST-coverage control PASS",
+      "first_failure": null
+    },
+    {
+      "name": "leftTouchedMarkerRemainsAtCrosshair",
+      "status": "GENUINE first color-channel RED",
+      "first_failure": "java.lang.AssertionError: Pixel 252,146 channel0 expected:<0.0> but was:<255.0>"
+    },
+    {
+      "name": "rightTouchedMarkerRemainsAtCrosshair",
+      "status": "GENUINE first color-channel RED",
+      "first_failure": "java.lang.AssertionError: Pixel 252,146 channel0 expected:<0.0> but was:<255.0>"
+    },
+    {
+      "name": "leftEdgeHasCenteredPadding",
+      "status": "GENUINE first color-channel RED",
+      "first_failure": "java.lang.AssertionError: Pixel 226,224 channel0 expected:<16.0> but was:<255.0>"
+    },
+    {
+      "name": "rightEdgeZoomTwoHasCenteredPadding",
+      "status": "GENUINE first color-channel RED",
+      "first_failure": "java.lang.AssertionError: Pixel 320,224 channel0 expected:<16.0> but was:<255.0>"
+    },
+    {
+      "name": "topLeftCornerMarkerRemainsAtCrosshair",
+      "status": "GENUINE first color-channel RED",
+      "first_failure": "java.lang.AssertionError: Pixel 252,146 channel0 expected:<0.0> but was:<255.0>"
+    },
+    {
+      "name": "leftEdgeZoomTwoHasCenteredPadding",
+      "status": "GENUINE first color-channel RED",
+      "first_failure": "java.lang.AssertionError: Pixel 200,224 channel0 expected:<16.0> but was:<255.0>"
+    },
+    {
+      "name": "leftMarkerZoomTwoRemainsAtCrosshair",
+      "status": "GENUINE first color-channel RED",
+      "first_failure": "java.lang.AssertionError: Pixel 252,146 channel0 expected:<0.0> but was:<255.0>"
+    },
+    {
+      "name": "rightMarkerZoomTwoRemainsAtCrosshair",
+      "status": "GENUINE first color-channel RED",
+      "first_failure": "java.lang.AssertionError: Pixel 252,146 channel0 expected:<0.0> but was:<255.0>"
+    },
+    {
+      "name": "bottomTouchedMarkerRemainsAtCrosshair",
+      "status": "GENUINE first color-channel RED",
+      "first_failure": "java.lang.AssertionError: Pixel 252,146 channel0 expected:<0.0> but was:<255.0>"
+    },
+    {
+      "name": "topTouchedMarkerRemainsAtCrosshair",
+      "status": "GENUINE first color-channel RED",
+      "first_failure": "java.lang.AssertionError: Pixel 252,146 channel0 expected:<0.0> but was:<255.0>"
+    }
+  ],
+  "native_exit": 1,
+  "actual_doFirst_false": 22,
+  "captures": 19,
+  "attribution": "All density1/capture520x520 preconditions pass. Eight padding methods first fail red255 vs16; eight marker methods first fail red255 vs0 at diagonal252,146. Other color channels, inside-padding and later diagonal assertions are GREEN coverage, not individuallyRED. Three interior/centeredX/top0 controls pass. Sixteen rendering cases represent one centered-crop capability, not sixteen independent defects.",
+  "limitations": "Direct actual drawer presentation; no injected Overlay gesture/lifecycle, device, DI correctness, runtime/allocation claim. Source Bitmap created once by fixture. Helper-emitted failure excerpt is not full Gradle stdout."
+}

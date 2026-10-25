@@ -1,0 +1,5 @@
+{
+  "status": "ASCII descriptive supplement only; originalpredeclaredJSON retained aftermechanicalbaselineexecution",
+  "raw_moments": "mu1=.75; mu2=s^2+63.75; mu3=2.25*s^2+918.75; mu4=3*s^4+382.5*s^2+33093.75; variance=a^2*(mu2-mu1^2)+2*a*b*(mu3-mu1*mu2)+b^2*(mu4-mu2^2)",
+  "qualification": "Hostencoding lost superscripts in descriptive original raw_moments only. ExactFraction numericcases/mixedshareoutputs/inputs/tolerances unchanged. Supplementbeforepublicdefectoutputs; no expectedvalue/tolerance tuning."
+}

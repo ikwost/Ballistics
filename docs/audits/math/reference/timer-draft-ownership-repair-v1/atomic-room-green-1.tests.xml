@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerAtomicDraftRoomTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-15T02:07:27.002Z" hostname="ELIYAHUOST" time="5.639">
+  <properties/>
+  <testcase name="matchedStagePromotionKeepsEveryShotFieldAndSavedRowAfterClear" classname="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerAtomicDraftRoomTest" time="5.056"/>
+  <testcase name="actualSqlReplacementFailureRollsBackPriorDraft" classname="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerAtomicDraftRoomTest" time="0.052"/>
+  <testcase name="malformedMultipleParentsRejectedWithoutLosingValidDraft" classname="com.eli.ballisticspec.data.repository.OfflineFirstShotTimerAtomicDraftRoomTest" time="0.022"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

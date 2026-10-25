@@ -1,0 +1,30 @@
+{
+  "sourceContainer": {
+    "path": "docs/audits/math/reference/s2-wez-gaussian-diagnostics-v1/review-manifest.json",
+    "bytes": 13024,
+    "sha256": "DE66F88D36D300721D346C6FBBDE7373744B04DA5E3A8C1C5DD29F5F7C38B0E7"
+  },
+  "sourceSidecar": {
+    "path": "docs/audits/math/reference/s2-wez-gaussian-diagnostics-v1/review-manifest.sha256",
+    "bytes": 87,
+    "sha256": "1F26AB7D2A06AE4E0C023AB578963224649C6E3B8C1E541C1572511518F5B648"
+  },
+  "archive": {
+    "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/original-documents.zip",
+    "bytes": 3577,
+    "sha256": "1DDF6B82BC12BF10DCA88D1A588F793C9F6C6297A4FC8E685765CDFE9B67011B"
+  },
+  "originals": [
+    {
+      "path": "docs/audits/math/reference/s2-wez-gaussian-diagnostics-v1/capture-recovery-protocol.md",
+      "bytes": 1832,
+      "sha256": "4633870184CE3A9B8ECF54C1050DF5C868CB2DD7E530D4A0A793C77864725845"
+    },
+    {
+      "path": "docs/audits/math/reference/s2-wez-gaussian-diagnostics-v1/report.md",
+      "bytes": 4335,
+      "sha256": "834D4C7950B7D235D98491A1C5DC1753E99EEBFB77F26844FB6C60710F9C6A6F"
+    }
+  ],
+  "verified_records": 55
+}

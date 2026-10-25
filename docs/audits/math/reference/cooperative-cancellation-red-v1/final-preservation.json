@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "inherited_count": 11787,
+  "current_count": 11787,
+  "changed": [
+    "docs/audits/math/reference/index.md"
+  ],
+  "missing": [],
+  "added": [],
+  "only_permitted_change": "docs/audits/math/reference/index.md",
+  "unchanged_inherited_files": 11786,
+  "prior_reference_index_archived_exactly": true,
+  "head_unchanged": true,
+  "index_unchanged": true,
+  "shared_indexes_unchanged": true,
+  "staged_diff_unchanged": true,
+  "unstaged_diff_unchanged": true,
+  "unstaged_diff_qualification": "Git diff excludes untracked packet and untracked new tests/fixture; all inherited regular files compared separately",
+  "earlier_owned_artifacts_unchanged": 97,
+  "state": {
+    "head": {
+      "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/final-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    "status": {
+      "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/final-status.txt",
+      "bytes": 29901,
+      "sha256": "7EDD80F00313484DE6DE10971837B66C93DDE0C11E8C46F0F37B5B3126968BDA"
+    },
+    "status-all": {
+      "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/final-status-all.txt",
+      "bytes": 1014430,
+      "sha256": "85D2A588F01090D375A4A9235E1E36C0F024B8D71A3263E165BE255B3793F2EA"
+    },
+    "staged": {
+      "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/final-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "unstaged": {
+      "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/final-unstaged.patch",
+      "bytes": 5762138,
+      "sha256": "EECF2878F022E66CCF6D9B1791D71741647988F96E6455155B8DE5BDA57C6A7E"
+    },
+    "index": {
+      "path": ".git/index",
+      "bytes": 112704,
+      "sha256": "250A6A2A60D5B9754AD9FBCC6C3E1E8966124ED9CC01A6E4CF2F3ACBC4F63EE4"
+    },
+    "shared_indexes": []
+  },
+  "current_owned_external": [
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperCooperativeCancellationTest.kt",
+      "bytes": 16536,
+      "sha256": "FAB9F78F70E6C71282C8FE202B3119CEA9B35A01569CC445323A61F24ED1F494"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezCooperativeCancellationTest.kt",
+      "bytes": 3837,
+      "sha256": "1E6871DEA53B61CC2CF891B202D7BE82605F55E46AFA1750DBFE673BA0FB5729"
+    },
+    {
+      "path": "core/domain/src/test/resources/cooperative-cancellation/uncancelled-v1.json",
+      "bytes": 229834,
+      "sha256": "804D346619C1537FB87604EEC7F71D0898997EFB4BFFFDB90D4D6A9AB0DDBD31"
+    }
+  ]
+}

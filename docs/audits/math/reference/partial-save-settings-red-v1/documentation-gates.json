@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "gates": [
+    {
+      "command": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "& ./scripts/agent/verify_docs.ps1"
+      ],
+      "exit": 0,
+      "streams": [
+        {
+          "path": "docs/audits/math/reference/partial-save-settings-red-v1/verify-docs.stdout.txt",
+          "bytes": 269,
+          "sha256": "1FF1A0867CA3B9D57DD8285B3C66BDA077A6B0B8B8BF1105F4FCDE7998BC6167"
+        },
+        {
+          "path": "docs/audits/math/reference/partial-save-settings-red-v1/verify-docs.stderr.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        }
+      ]
+    },
+    {
+      "command": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "& ./scripts/agent/verify_okf.ps1"
+      ],
+      "exit": 0,
+      "streams": [
+        {
+          "path": "docs/audits/math/reference/partial-save-settings-red-v1/verify-okf.stdout.txt",
+          "bytes": 39,
+          "sha256": "C84F7167D8E10F29ACBDE7272D29F823C35B3AC07F1507B7D302CA6523678934"
+        },
+        {
+          "path": "docs/audits/math/reference/partial-save-settings-red-v1/verify-okf.stderr.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        }
+      ]
+    },
+    {
+      "command": [
+        "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\.venv-docs\\Scripts\\python.exe",
+        "-B",
+        "scripts/okf/okf.py",
+        "indexes",
+        "--bundle",
+        "docs",
+        "--check"
+      ],
+      "exit": 0,
+      "streams": [
+        {
+          "path": "docs/audits/math/reference/partial-save-settings-red-v1/indexes-check.stdout.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "path": "docs/audits/math/reference/partial-save-settings-red-v1/indexes-check.stderr.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        }
+      ]
+    }
+  ],
+  "capture": "subprocess.run capture_output; writes after exit only",
+  "helper": "NOT_RUN: no shared helper changes",
+  "strings": "NOT_RUN: no resource changes",
+  "native_reruns": "NOT_RUN during docs"
+}

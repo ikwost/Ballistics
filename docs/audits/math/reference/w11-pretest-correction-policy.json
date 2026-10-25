@@ -1,0 +1,24 @@
+{
+  "status": "Pre-output correction only; original24B631 immutable; testsNOT_RUN",
+  "methods": {
+    "TargetMillingBoundaryTest": 20,
+    "SniperMillingDisplayTest": 20
+  },
+  "selector": "Actual publicdialogLazyRow hasScrollToIndexAction and hasAnyAncestor(isDialog()) performsindex6, then Custom discovery/click; sixstandardpresets precedeCustom. PublicSetProgress milling rangeStart.2; no observationseam.",
+  "mixed_safety": "Canonical2e9f metres is Int-safe; representedFloat yards/.9144f exceedsIntMAX. DirectCard and actualHUD independently require2000000000 m (2.187e+09 yd), never providedtransit0.",
+  "mixed_reference": {
+    "meters": 2000000000.0,
+    "ordinary_float_yards": 2187226624.0,
+    "promoted_double_yards": 2187226596.6754155,
+    "scientific": "2.187e+09"
+  },
+  "two_sided_reference": {
+    "maximum_int": 2147483647,
+    "largest_safe_positive_float": 2147483520.0,
+    "next_positive_float": 2147483648.0,
+    "minimum_int": -2147483648,
+    "minimum_safe_negative_float": -2147483648.0,
+    "next_negative_float": -2147483904.0
+  },
+  "lineage": "No outputs/tolerance changes. Two addedmixed-safetymethods; selector correction only forCustom fixturecontrol. Invalid/ordinarylargeoracles unchanged. Allsourceplanningpins exact."
+}

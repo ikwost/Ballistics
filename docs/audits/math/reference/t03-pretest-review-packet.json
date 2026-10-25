@@ -1,0 +1,25 @@
+{
+  "status": "HIGH fixture review pending; sourceunchanged",
+  "pinned_files": [
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetLoupeEdgeRenderingTest.kt",
+      "sha256": "A0FEF15D0E00311E78280CBEA941A1631FC1B1F969C81619A8C91302F7144B74"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-native-pretest.kt.snapshot",
+      "sha256": "A0FEF15D0E00311E78280CBEA941A1631FC1B1F969C81619A8C91302F7144B74"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-native-red.init.gradle",
+      "sha256": "707E951A778783BEC6EF0F58475CD22C31731699F9A5C3AF295B391306D734B1"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-native-pretest-policy.json",
+      "sha256": "B610A87AF6C0CDEB2900C5C00D152347AB92EF851C2FE14E2B36EEF642CF7F74"
+    },
+    {
+      "path": "docs/audits/math/reference/t03-freeze-pretest.py",
+      "sha256": "7ADCA85B9466B101B4CD05CC50D0613C4FF016587FB2683725CB64F31AC2465A"
+    }
+  ]
+}

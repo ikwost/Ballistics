@@ -1,0 +1,16 @@
+{
+    "utc":  "2026-10-16T03:47:12.8044614Z",
+    "old_manifest_sha256":  "98C1ADD40ABD302111FC8CB5378253495664AB99499B6409A19460E13EBA45D5",
+    "old_34_internal_records_unchanged":  true,
+    "old_report_preservation_and_erroneous_views_unchanged":  true,
+    "source_test_fixture_vm_unchanged":  true,
+    "all_unowned_tracked_hashes_unchanged":  true,
+    "head_unchanged":  true,
+    "current_staged_diff_empty":  true,
+    "baseline_current_semantic_staged_diff_equal":  true,
+    "historical_raw_git_index_identity":  "NOT_ESTABLISHED",
+    "native_rerun":  false,
+    "original_native_21_pass_exit_0_retained":  true,
+    "new_extracts_each_zero_utf8_bytes":  true,
+    "review_transcription_only_no_original_message_byte_pin":  true
+}

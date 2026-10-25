@@ -1,0 +1,190 @@
+"""Regenerate the pinned production-file reconciliation for the math audit."""
+
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+INVENTORY = Path(__file__).with_name("inventory.md")
+OUTPUT = Path(__file__).with_name("source-scan.md")
+
+rows = []
+for line in INVENTORY.read_text(encoding="utf-8").splitlines():
+    match = re.match(r"\| ([A-Z]\d\d) \|", line)
+    if match:
+        rows.append((match.group(1), line))
+
+if "--finalize" in sys.argv:
+    report = INVENTORY.with_name("report.md").read_text(encoding="utf-8")
+    audited = set(re.findall(r"(?m)^\| ([A-Z]\d\d) \|", report))
+    missing = sorted(case for case, _ in rows if case not in audited)
+    if missing:
+        raise SystemExit("Cannot finalize: missing report rows " + ", ".join(missing))
+    updated = INVENTORY.read_text(encoding="utf-8")
+    updated = re.sub(r"(?m)^(\| [A-Z]\d\d \|.*) \| P \|$", r"\1 | A |", updated)
+    INVENTORY.write_text(updated, encoding="utf-8", newline="\n")
+
+files = sorted(p for base in (ROOT / "app", ROOT / "core", ROOT / "feature") for p in base.rglob("*") if p.is_file() and "src/main/" in p.as_posix() and not any(x in p.parts for x in ("build", ".gradle")))
+numeric = re.compile(r"(?:kotlin\.math|\bMath\.|\b(?:sin|cos|tan|atan2|sqrt|hypot|pow|exp|ln|log|roundToInt|roundToLong|toFloatOrNull|toDoubleOrNull|SystemClock|currentTimeMillis|nanoTime)\s*\(|\s[+*/%−-]\s|\.coerce(?:AtLeast|AtMost|In)\s*\()")
+
+overrides = {
+    "ShootingProfile.kt": "U05,U06",
+    "BallisticsModels.kt": "U05,B21",
+    "SniperModels.kt": "U05,W14",
+    "TargetAnalysisScreen.kt": "T01,T02,T05",
+    "TargetAnalysisViewModel.kt": "T02,T05,O04",
+    "TargetDomainStateHolder.kt": "T05,O04",
+    "SniperHudScreen.kt": "W10,W11,W12,W13,W14,W15,O02",
+    "BallisticTableScreen.kt": "U08,O01",
+    "BallisticTableState.kt": "U08,O01",
+    "ShotTimerScreen.kt": "A06,A07,A08",
+    "ShotTimerViewModel.kt": "A06,A07,A08",
+    "HitFactorScreen.kt": "H01,H02,H03,H04",
+    "HitFactorViewModel.kt": "H01,H02,H03,H04",
+    "FavoritesScreen.kt": "U06",
+    "SettingsViewModel.kt": "U07",
+    "SettingsUnitsCard.kt": "U07",
+    "AppScreenNavigation.kt": "H04",
+    "MainActivity.kt": "H04",
+    "OfflineFirstTargetRepository.kt": "T04,T05,O04",
+    "TargetImageFileHelper.kt": "T13",
+    "TargetCalibrationMappers.kt": "U05,T05",
+    "GetReticleDefinitionsUseCase.kt": "W14",
+    "ShotGroupDomainFactory.kt": "T05,T08,T09,T10",
+    "BallisticFormatter.kt": "U19",
+    "SectorModels.kt": "W15",
+    "BallisticTableSetupCard.kt": "U08",
+    "ProfileFormSnapshotMapper.kt": "U06",
+    "AddEditProfileUiState.kt": "U06",
+    "BallisticAmmunitionBallisticsSection.kt": "U06,B13,B17",
+    "BallisticDistanceSection.kt": "U04,U06",
+    "BallisticOpticsMountingSection.kt": "B21,U06",
+    "HitFactorHeroCard.kt": "H01,H02",
+    "HitFactorScoringCard.kt": "H01,H02",
+    "HitFactorStageTimeCard.kt": "H02,H04",
+    "HitFactorTacticalCard.kt": "H03",
+    "DrillPresetsDialog.kt": "A08",
+    "SensitivityDialog.kt": "A03",
+    "ShotTimerLiveDisplay.kt": "A06,A07",
+    "ShotTimerSetupBar.kt": "A06,A08",
+    "AtmosphericSensorSheet.kt": "U09,B02",
+    "EngagementRangeCard.kt": "W15",
+    "RangeInputBottomSheet.kt": "U04,W15",
+    "ReticleGestureModifier.kt": "W14",
+    "SniperElevationWindCard.kt": "B19,W14,W20",
+    "TrajectoryTruingDialog.kt": "W01",
+    "WezSimulationSheet.kt": "W03,W04,W05,W06,W07,W08,W09",
+    "MatchManagementViewModel.kt": "W15,O02",
+    "TargetCalibrationDrawer.kt": "T01,T05,T15",
+    "TargetCanvasBitmapDecoder.kt": "T13",
+    "TargetImageDrawer.kt": "T01,T02",
+    "TargetScannerQuadDrawer.kt": "T12,T13",
+    "TargetAnalysisState.kt": "T01,T02,T05",
+    "TargetScannerManager.kt": "T12,T13,T14",
+    "ValidateProfileInputUseCase.kt": "U04,U06",
+    "CropTargetDocumentUseCase.kt": "T13,T14",
+    "ChangeTargetDistanceUnitUseCase.kt": "U07",
+    "ChangeTargetMeasurementUnitUseCase.kt": "U07",
+    "ChangeTargetVelocityUnitUseCase.kt": "U07",
+    "ChangeTargetTurretIncrementUseCase.kt": "U07",
+    "ChangeTargetGunTypeUseCase.kt": "U07",
+    "TargetImpactOperationsUseCases.kt": "O04",
+    "FetchOnlineAtmosphericDataUseCase.kt": "U09",
+    "BallisticUseCases.kt": "U08,O01",
+    "TargetUseCases.kt": "T05,O04",
+    "SettingsUseCases.kt": "U07",
+    "AddEditProfileUseCases.kt": "U06",
+    "FavoritesUseCases.kt": "U06",
+    "ParameterExplanation.kt": "U02,T07",
+    "ShotTimerDao.kt": "A06,A07",
+    "TargetDao.kt": "T05,O04",
+    "SectorDao.kt": "W15",
+    "DefaultActiveSessionRepository.kt": "U06,T05",
+    "ShootingProfileMapper.kt": "U05,U06",
+    "SelectActiveProfileUseCase.kt": "U06,U07",
+    "ResetUserSettingsUseCase.kt": "U07",
+    "SaveTargetSessionUseCase.kt": "U05,U06",
+    "TargetCustomDotDrawers.kt": "T03,T15",
+    "ValidateAnalysisModeTransitionUseCase.kt": "T05,T06",
+    "SniperNavigationContract.kt": "W15",
+}
+
+cosmetic_segments = ("/core/designsystem/", "/ui/components/navigation/", "/ui/theme/", "/ui/icon/")
+cosmetic_names = {
+    "AppSnackbar.kt", "BallisticDotColorGradientSlider.kt", "BallisticDotStylePreviewIcon.kt",
+    "BallisticPhotoAttachmentHeader.kt", "BallisticDataGrid.kt", "BallisticActionListBottomSheet.kt",
+    "BallisticCustomValueBottomSheet.kt", "BallisticMultiSelectBottomSheet.kt",
+    "BallisticParameterDropdownChip.kt", "BallisticParameterExplanationBottomSheet.kt",
+    "BallisticPickerBottomSheet.kt", "BallisticSpecPickerField.kt", "BallisticWheelPicker.kt",
+    "ParameterExplanationContentView.kt", "LanguageSearchMapper.kt", "QrCodeGenerator.kt",
+    "UiMessageManager.kt", "AppLanguageManager.kt", "BallisticSectionExplanationBottomSheet.kt",
+    "SettingsAppearanceCard.kt", "TopBarCustomizationBottomSheet.kt", "ProfileSelectionDialog.kt",
+    "SaveSessionDialog.kt", "ShotTimerControlsBar.kt", "ShotTimerRifleCard.kt",
+    "ModeSegmentedSelector.kt", "ReticleChooserDialog.kt", "SniperHudLayouts.kt",
+    "SniperHudTheme.kt", "SniperHudTopAppBar.kt", "StickyTacticalHudHeader.kt",
+    "TacticalSplitScreenScaffold.kt", "TacticalToolsBottomSheet.kt", "ModeInstructionBanner.kt",
+    "MultiGroupTabBar.kt", "TargetAnalysisTopBar.kt", "BallisticAnalysisModeSegmentedRow.kt",
+    "BallisticParametersRow.kt", "TargetBadgeDrawer.kt", "TargetCanvasEmptyState.kt",
+    "TargetCanvasLoadingOverlay.kt", "TurretZeroedBanner.kt",
+    "MirageWindGuideDialog.kt", "TransonicWarningBanner.kt", "ShotTimerRifleCard.kt",
+}
+
+io_names = {
+    "MainActivityUseCases.kt", "DataModule.kt", "AndroidImageFileRepository.kt",
+    "MatchExchangeManager.kt", "CleanUpTempImageUseCase.kt", "DeleteFavoriteProfileUseCase.kt",
+    "GetFavoritesUseCase.kt", "GetProfileByIdUseCase.kt", "GetShootingProfilesUseCase.kt",
+    "ImportTargetImageUseCase.kt", "ObserveActiveProfileUseCase.kt", "ObserveUserSettingsUseCase.kt",
+    "UpdateUserSettingsUseCase.kt",
+    "ProfileInput.kt", "ProfileSaveError.kt", "BallisticUseCases.kt", "FavoritesUseCases.kt",
+    "SettingsUseCases.kt", "AddEditProfileUseCases.kt", "TargetUseCases.kt",
+}
+
+header = """---
+type: Audit Source Scan
+title: Production source reconciliation at 3550f351
+description: File-by-file second-pass screening and calculation-case routing.
+tags: [audit, math, source-scan]
+sources:
+  - resource: inventory.md
+status: draft
+---
+
+# Production source reconciliation
+
+Revision `3550f35125667b7a87838c52bb5f1c2a674834af`. This is the second pass across all tracked `src/main` files. `mapped` means the file is named by a case or is a traceable integration caller; `screened` means no distinct application calculation was found in this file. A numeric-looking expression can be a layout constant or counter, while a calculation can hide behind a method call; the case inventory and source review are authoritative. The signature column flags candidate syntax for manual reconciliation, not proof of a mathematical algorithm.
+
+"""
+
+lines = []
+counts = {"mapped": 0, "screened": 0, "candidate_unmapped": 0}
+for path in files:
+    rel = path.relative_to(ROOT).as_posix()
+    content = path.read_text(encoding="utf-8", errors="replace") if path.suffix in (".kt", ".java", ".xml") else ""
+    candidate = bool(numeric.search(content))
+    ids = sorted({case for case, row in rows if path.name in row})
+    ids.extend(case for case in overrides.get(path.name, "").split(",") if case and case not in ids)
+    ids = sorted(set(ids))
+    if ids:
+        disposition = "mapped: " + ", ".join(ids)
+        counts["mapped"] += 1
+    elif path.suffix not in (".kt", ".java"):
+        disposition = "screened: resource/asset; no executable calculation"
+        counts["screened"] += 1
+    elif path.name in cosmetic_names or any(part in rel for part in cosmetic_segments):
+        disposition = "screened: cosmetic layout, color, animation, or UI control arithmetic"
+        counts["screened"] += 1
+    elif path.name in io_names or "/domain/repository/" in rel or "/domain/ble/" in rel or "/domain/sensor/" in rel or "/domain/scanner/" in rel or "/data/dao/" in rel:
+        disposition = "screened: I/O, interface, routing, validation, or record bookkeeping"
+        counts["screened"] += 1
+    elif candidate:
+        disposition = "REVIEW: numeric syntax, no case match"
+        counts["candidate_unmapped"] += 1
+    else:
+        disposition = "screened: no numeric calculation signature"
+        counts["screened"] += 1
+    lines.append(f"| `{rel}` | {'yes' if candidate else 'no'} | {disposition} |\n")
+
+summary = f"Screened files: {len(files)}; mapped: {counts['mapped']}; screened: {counts['screened']}; unresolved candidate files: {counts['candidate_unmapped']}.\n\n"
+table = "| Production file | Signature | Disposition / case IDs |\n| --- | --- | --- |\n"
+OUTPUT.write_text(header + summary + table + "".join(lines), encoding="utf-8", newline="\n")
+print(f"files={len(files)} mapped={counts['mapped']} screened={counts['screened']} unresolved={counts['candidate_unmapped']}")

@@ -1,0 +1,1 @@
+PASS: ProfileAsyncPublicationTest (unit, :feature:favorites:impl)

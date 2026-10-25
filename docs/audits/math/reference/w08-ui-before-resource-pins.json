@@ -1,0 +1,380 @@
+{
+  "status": "Current resources frozen before W08 UI baseline; ownership/external edits preserved, no resource mutation authorized.",
+  "files": [
+    {
+      "path": "core/common/src/main/res/values/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values.strings.xml.snapshot",
+      "sha256": "AD314146E6C35216249C1B81B3A7D8944164895C945E6D53FFBA97D134CF6281"
+    },
+    {
+      "path": "core/common/src/main/res/values-af/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-af.strings.xml.snapshot",
+      "sha256": "9514FB75604BE098A4088B7E38A532F2283F7A7C6BBB3AA777402AD779124C20"
+    },
+    {
+      "path": "core/common/src/main/res/values-am/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-am.strings.xml.snapshot",
+      "sha256": "BD1CA255D2763D59BE50048399CDB5BCD7E3AA3A3C87C1F0A02B3CCA736EC94E"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ar.strings.xml.snapshot",
+      "sha256": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rEG/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ar-rEG.strings.xml.snapshot",
+      "sha256": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rIL/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ar-rIL.strings.xml.snapshot",
+      "sha256": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rIQ/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ar-rIQ.strings.xml.snapshot",
+      "sha256": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rLB/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ar-rLB.strings.xml.snapshot",
+      "sha256": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rMA/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ar-rMA.strings.xml.snapshot",
+      "sha256": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981"
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rSD/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ar-rSD.strings.xml.snapshot",
+      "sha256": "F82F4C8C3B3E62D0DF4B776B183F5E0F87419AFDEB11F5C85F0807AE57158981"
+    },
+    {
+      "path": "core/common/src/main/res/values-az/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-az.strings.xml.snapshot",
+      "sha256": "9FBA0E44847F0206C6BE6866AFAFFF0AA6852AAF7BDE1E383709CC26A6FEEEBD"
+    },
+    {
+      "path": "core/common/src/main/res/values-be/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-be.strings.xml.snapshot",
+      "sha256": "4A384B11A11F782FFD5C57689E4EA3A9E3B9040B1B74A5C2E8FD5D17229B7AD4"
+    },
+    {
+      "path": "core/common/src/main/res/values-bg/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-bg.strings.xml.snapshot",
+      "sha256": "2975D10D1EA7CEE50A07AE1E27FB583E1FFF4D4B4A5C4F57E471BC64B6A4169C"
+    },
+    {
+      "path": "core/common/src/main/res/values-bn/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-bn.strings.xml.snapshot",
+      "sha256": "016671AA3F19E56B58CA80CB83DB6B5301B444C9C78579F41A576C056935675A"
+    },
+    {
+      "path": "core/common/src/main/res/values-ca/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ca.strings.xml.snapshot",
+      "sha256": "13ECBB76E149F06C7B1364ACB9046B71ED225F1A04512A3E91DAF447E33A80F0"
+    },
+    {
+      "path": "core/common/src/main/res/values-cs/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-cs.strings.xml.snapshot",
+      "sha256": "08BEE6612590C8083F7599DAE4E3073FA8B31320D64A2D312B60D5638BD0C985"
+    },
+    {
+      "path": "core/common/src/main/res/values-da/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-da.strings.xml.snapshot",
+      "sha256": "C2739E187E68D0E353FF011A5B350F79DDC98EC4E4B21B8A7DB1974A9A84CBAF"
+    },
+    {
+      "path": "core/common/src/main/res/values-de/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-de.strings.xml.snapshot",
+      "sha256": "0DFCCDE9B533F4BED722C09E4F9260F0A50715C96F8FBE8A4F9C3D9AE3C6EE84"
+    },
+    {
+      "path": "core/common/src/main/res/values-el/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-el.strings.xml.snapshot",
+      "sha256": "89A7BF4B325C3333B730FD801EACC2D11192E8B0917CC33978509E219EFCCFC1"
+    },
+    {
+      "path": "core/common/src/main/res/values-en-rGB/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-en-rGB.strings.xml.snapshot",
+      "sha256": "CAD80C89CC335376A4E1DD4B1F5613688EE4B5D0700516A7E81D778A9ED6E933"
+    },
+    {
+      "path": "core/common/src/main/res/values-en-rUS/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-en-rUS.strings.xml.snapshot",
+      "sha256": "AD314146E6C35216249C1B81B3A7D8944164895C945E6D53FFBA97D134CF6281"
+    },
+    {
+      "path": "core/common/src/main/res/values-es/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-es.strings.xml.snapshot",
+      "sha256": "ECE18D1BDF75B75663A7781FBD01F91CF71164CDD2BA5DD0E333056A72726F6F"
+    },
+    {
+      "path": "core/common/src/main/res/values-et/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-et.strings.xml.snapshot",
+      "sha256": "9677EC9CB23467177045C1273B0E9456293232947959905ABB0E9F7952961A59"
+    },
+    {
+      "path": "core/common/src/main/res/values-fa/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-fa.strings.xml.snapshot",
+      "sha256": "AC0E7CC3E667B8AC2623FC92F8C40EC2D714682A6A3D498F9E6D14224878998C"
+    },
+    {
+      "path": "core/common/src/main/res/values-fi/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-fi.strings.xml.snapshot",
+      "sha256": "2AC8C798D1BE4A668AEF13A3C46F3BF4E1896FA8DD29F3E13D1DEC87A0292D55"
+    },
+    {
+      "path": "core/common/src/main/res/values-fil/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-fil.strings.xml.snapshot",
+      "sha256": "F5437670AEB44179067164725C3E7726003AA2C9E6533285947D2C64361307DB"
+    },
+    {
+      "path": "core/common/src/main/res/values-fr/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-fr.strings.xml.snapshot",
+      "sha256": "EF42677CF9CFD37203CF4AD80FA7E6CF834D8F1D3A5686E731A73C1B11CE001E"
+    },
+    {
+      "path": "core/common/src/main/res/values-gu/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-gu.strings.xml.snapshot",
+      "sha256": "94BFB0C1A118A88462CE3348044117F24C22E06BF14FBE663B2B57753C76FE8A"
+    },
+    {
+      "path": "core/common/src/main/res/values-he/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-he.strings.xml.snapshot",
+      "sha256": "C357B179C14280E595F658BBDCAF31C51EE978996D499D320D195A9EE55AA92C"
+    },
+    {
+      "path": "core/common/src/main/res/values-hi/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-hi.strings.xml.snapshot",
+      "sha256": "8BA13FEC1D0ACEBC9ECF034A41A82614DCB6164CEEF7D5D9E9E74CAB09BEACF2"
+    },
+    {
+      "path": "core/common/src/main/res/values-hr/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-hr.strings.xml.snapshot",
+      "sha256": "DB12F5EAEB00206BA3EBC424A4027AAA178C902AD7A43E5145522A48D570697E"
+    },
+    {
+      "path": "core/common/src/main/res/values-hu/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-hu.strings.xml.snapshot",
+      "sha256": "207B2C5B399E950B9DEEFCDA513A157A96E1BC30ACEF0B89CED9CE3CBCF60802"
+    },
+    {
+      "path": "core/common/src/main/res/values-hy/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-hy.strings.xml.snapshot",
+      "sha256": "22E3582D0B8892BDF6E720122BEAA95AFEA4E56CBCDC79B50A83448A9F0E60BE"
+    },
+    {
+      "path": "core/common/src/main/res/values-id/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-id.strings.xml.snapshot",
+      "sha256": "C2B1F3715D9FFD05D128A0A245AD999C05EBB147C3C9EFF0833FBC804B1886D6"
+    },
+    {
+      "path": "core/common/src/main/res/values-in/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-in.strings.xml.snapshot",
+      "sha256": "C2B1F3715D9FFD05D128A0A245AD999C05EBB147C3C9EFF0833FBC804B1886D6"
+    },
+    {
+      "path": "core/common/src/main/res/values-it/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-it.strings.xml.snapshot",
+      "sha256": "E91190795AC579458D23E25D55C115268BF848B43E479C84821F4DB07841A700"
+    },
+    {
+      "path": "core/common/src/main/res/values-iw/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-iw.strings.xml.snapshot",
+      "sha256": "C357B179C14280E595F658BBDCAF31C51EE978996D499D320D195A9EE55AA92C"
+    },
+    {
+      "path": "core/common/src/main/res/values-ja/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ja.strings.xml.snapshot",
+      "sha256": "78D732667661C1B5AE8EAAF2E34A388ADD911B43CCD7CC6AE21A09A3D93BCD41"
+    },
+    {
+      "path": "core/common/src/main/res/values-ka/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ka.strings.xml.snapshot",
+      "sha256": "4450BC43086FC6642BCDB55151658F1343296F8D9CDB586C835461FAC3202632"
+    },
+    {
+      "path": "core/common/src/main/res/values-kk/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-kk.strings.xml.snapshot",
+      "sha256": "EFD1A851BD178FBAB2F68B104E396BC8894234D1BF1E4CE15510ECA85D067206"
+    },
+    {
+      "path": "core/common/src/main/res/values-km/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-km.strings.xml.snapshot",
+      "sha256": "FD0318A25BB26B3C20C583BEA52A1F7534B9D88EA7373719634453200CB804E7"
+    },
+    {
+      "path": "core/common/src/main/res/values-kn/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-kn.strings.xml.snapshot",
+      "sha256": "0FEDF75203C64F5CF020570F21E0921BD75E083E7A055936B53561BCC56EF6F5"
+    },
+    {
+      "path": "core/common/src/main/res/values-ko/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ko.strings.xml.snapshot",
+      "sha256": "12AF70818DD0911E62929C748137FFFD4B83CE8905218070AA83329CD9C10D9D"
+    },
+    {
+      "path": "core/common/src/main/res/values-lt/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-lt.strings.xml.snapshot",
+      "sha256": "0F80CD1B40BD3D369B288F69F11FD2C6CD2D6F279451951056544E59690C73BA"
+    },
+    {
+      "path": "core/common/src/main/res/values-lv/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-lv.strings.xml.snapshot",
+      "sha256": "1CFDBEC1A6BCA46A140AEB710C0964D09DBB1FF28AA24312223160DE07E449CA"
+    },
+    {
+      "path": "core/common/src/main/res/values-ml/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ml.strings.xml.snapshot",
+      "sha256": "357D8126ABEA73578449148329A81B8CB933B051DD9C6D22A713F3470F53F78A"
+    },
+    {
+      "path": "core/common/src/main/res/values-mr/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-mr.strings.xml.snapshot",
+      "sha256": "7DBF01F5A2496C523E34EDB8B88E06BBAFE0F98496405F554588B3561BC80B0B"
+    },
+    {
+      "path": "core/common/src/main/res/values-ms/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ms.strings.xml.snapshot",
+      "sha256": "DE5E6A2B26059F37591C8422DE34205F04C6F5ADAE32A07B3F7003C94EF00453"
+    },
+    {
+      "path": "core/common/src/main/res/values-my/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-my.strings.xml.snapshot",
+      "sha256": "250FDE9999F8E42E89DC50A5AA9C923B5402E02B6B70C8168F5094928DDCD2FD"
+    },
+    {
+      "path": "core/common/src/main/res/values-nb/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-nb.strings.xml.snapshot",
+      "sha256": "48E948096B7A61F8158728DD9FB8CC6C2443F5ABC42DDB8418644E31EDA89BD1"
+    },
+    {
+      "path": "core/common/src/main/res/values-ne/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ne.strings.xml.snapshot",
+      "sha256": "B756F90AE712E35ED29890D435CB8704B982CFF23AD5D52054D046BE5E3C71C0"
+    },
+    {
+      "path": "core/common/src/main/res/values-nl/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-nl.strings.xml.snapshot",
+      "sha256": "62269E3F85A250590300627FAB1734DB28A989AD4E5726FB18BD4E20E859D0A9"
+    },
+    {
+      "path": "core/common/src/main/res/values-no/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-no.strings.xml.snapshot",
+      "sha256": "48E948096B7A61F8158728DD9FB8CC6C2443F5ABC42DDB8418644E31EDA89BD1"
+    },
+    {
+      "path": "core/common/src/main/res/values-pa/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-pa.strings.xml.snapshot",
+      "sha256": "15E1FD7E6B8BEECC6AF1446DDC309F0218A68EDC8AA1B325DEBD06663DCFB5B4"
+    },
+    {
+      "path": "core/common/src/main/res/values-pl/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-pl.strings.xml.snapshot",
+      "sha256": "002F1967561AFB4EFA2FA90E276FEA112E33F1D35D1266E464504F11B470CE60"
+    },
+    {
+      "path": "core/common/src/main/res/values-pt/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-pt.strings.xml.snapshot",
+      "sha256": "2D6C13E3725E047E91EFBA2A673C518A5A8DB12C6422A81650D3DBD4A921F5C6"
+    },
+    {
+      "path": "core/common/src/main/res/values-ro/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ro.strings.xml.snapshot",
+      "sha256": "2046CC550F9EE44691D56001F20EF77BEF0401CD8CB808D4240487AB45F80CE7"
+    },
+    {
+      "path": "core/common/src/main/res/values-ru/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ru.strings.xml.snapshot",
+      "sha256": "3FB5D5B064AA38AA321F4A90628FA4CBE75B13F7AC2232E88C8411C69C115382"
+    },
+    {
+      "path": "core/common/src/main/res/values-si/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-si.strings.xml.snapshot",
+      "sha256": "447687DF1AAC92C0FB620F21631E59CD44DEF3715B161777AC41D01EF03798B0"
+    },
+    {
+      "path": "core/common/src/main/res/values-sk/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-sk.strings.xml.snapshot",
+      "sha256": "803DEE0A9440CEE4F2DF600B99116D19796E672A37CFCF956547EEA7B3DA8B2F"
+    },
+    {
+      "path": "core/common/src/main/res/values-sl/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-sl.strings.xml.snapshot",
+      "sha256": "EDB285EC08EE65F0D8948159E3E9AC51AE60AA540EDD28D8742D2858C882ACB4"
+    },
+    {
+      "path": "core/common/src/main/res/values-sr/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-sr.strings.xml.snapshot",
+      "sha256": "0E01D5E9EB4F3DA9A37998F2F4BB68EB53C9B35B4966EC01F2BEDCAF07285FCD"
+    },
+    {
+      "path": "core/common/src/main/res/values-sv/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-sv.strings.xml.snapshot",
+      "sha256": "5C2F6151951C2263C9F26AB61F2403FE947F2DC7CCD3AB7363C29BA914820FFF"
+    },
+    {
+      "path": "core/common/src/main/res/values-sw/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-sw.strings.xml.snapshot",
+      "sha256": "9C9F13536E5CE8BC84F6F0702D758D94F69317AEACE0123B677FC9E572A2D099"
+    },
+    {
+      "path": "core/common/src/main/res/values-ta/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ta.strings.xml.snapshot",
+      "sha256": "B8F59719E20CCBE5EBB343B161AFB545BE8FD34B25EFE8C26485E7A6C7814343"
+    },
+    {
+      "path": "core/common/src/main/res/values-te/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-te.strings.xml.snapshot",
+      "sha256": "D3067471755213ECBFAA3F38E7B6938B02F17BF75038875D4AEC37952946C14C"
+    },
+    {
+      "path": "core/common/src/main/res/values-th/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-th.strings.xml.snapshot",
+      "sha256": "5721D73823C683BC811814B6FD2A23CA65B16A68E137D81821B853C972B4BFF1"
+    },
+    {
+      "path": "core/common/src/main/res/values-tl/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-tl.strings.xml.snapshot",
+      "sha256": "F5437670AEB44179067164725C3E7726003AA2C9E6533285947D2C64361307DB"
+    },
+    {
+      "path": "core/common/src/main/res/values-tr/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-tr.strings.xml.snapshot",
+      "sha256": "AB5235B46B4FA28622F44D8022654A9ED7B69C07AAB30DA4ADCD9232E0D4BFF2"
+    },
+    {
+      "path": "core/common/src/main/res/values-uk/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-uk.strings.xml.snapshot",
+      "sha256": "2493D2D490A80B32EBBBA7EEA1692A953FBABE6759CE45D232F38FEA439F5B91"
+    },
+    {
+      "path": "core/common/src/main/res/values-ur/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-ur.strings.xml.snapshot",
+      "sha256": "C4A6A8589CB37224C2AB640E8117972901DEBA4A58B624EC3F1F74AD51A50956"
+    },
+    {
+      "path": "core/common/src/main/res/values-uz/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-uz.strings.xml.snapshot",
+      "sha256": "D8C533DC46A2B926CCB87C5BB48B7466B7741427157BC2E7699D1C484D06C309"
+    },
+    {
+      "path": "core/common/src/main/res/values-vi/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-vi.strings.xml.snapshot",
+      "sha256": "30B85EB74BDDCC73BA647398F5862194DB07300A02A4FEF756215517848B81A3"
+    },
+    {
+      "path": "core/common/src/main/res/values-zh-rCN/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-zh-rCN.strings.xml.snapshot",
+      "sha256": "6037D888636D3C9FA3BC085916B5EAAA89A9408C9500A06D8096FB2ED7273AE7"
+    },
+    {
+      "path": "core/common/src/main/res/values-zh-rTW/strings.xml",
+      "snapshot": "docs/audits/math/reference/w08-ui-before-resources/values-zh-rTW.strings.xml.snapshot",
+      "sha256": "65DE010EF48AA8BA7FA8C8C8345EF60BD4F12F5F6FA17F63AA92748441BBFE49"
+    }
+  ]
+}

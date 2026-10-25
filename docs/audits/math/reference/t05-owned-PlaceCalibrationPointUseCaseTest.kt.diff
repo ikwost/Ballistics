@@ -1,0 +1,56 @@
+--- 
++++ 
+@@ -65,4 +65,53 @@
+         assertEquals(p1, result.referenceP1)
+         assertEquals(tapCloserToP2, result.referenceP2)
+     }
++
++    @Test
++    fun `image-aware landscape selects P2`() {
++        assertImageSelection(2f, PointF(.7f, .5f), PointF(.5f, .8f), false)
++    }
++
++    @Test
++    fun `image-aware portrait selects P1`() {
++        assertImageSelection(.5f, PointF(.8f, .5f), PointF(.5f, .7f), true)
++    }
++
++    @Test
++    fun `image-aware exact binary tie selects P1`() {
++        assertImageSelection(2f, PointF(.75f, .5f), PointF(.5f, 1f), true)
++    }
++
++    @Test
++    fun `image-aware square selects normalized nearest pin`() {
++        assertImageSelection(1f, PointF(.25f, .5f), PointF(.5f, 1f), true)
++    }
++
++    @Test
++    fun `image-aware positive sub point zero one aspect selects P1`() {
++        assertImageSelection(.005f, PointF(.8f, .5f), PointF(.5f, .7f), true)
++    }
++
++    private fun assertImageSelection(aspect: Float, p1: PointF, p2: PointF, replaceP1: Boolean) {
++        val tap = PointF(.5f, .5f)
++        val result = useCase(TargetCalibration(referenceP1 = p1, referenceP2 = p2), tap, aspect)
++        assertEquals(if (replaceP1) tap else p1, result.referenceP1)
++        assertEquals(if (replaceP1) p2 else tap, result.referenceP2)
++    }
++
++    @Test
++    fun `image-aware initial P1 placement remains unchanged`() {
++        val tap = PointF(.2f, .3f)
++        val result = useCase(TargetCalibration(), tap, 2f)
++        assertEquals(tap, result.referenceP1)
++        assertNull(result.referenceP2)
++    }
++
++    @Test
++    fun `image-aware initial P2 placement remains unchanged`() {
++        val p1 = PointF(.2f, .3f)
++        val tap = PointF(.8f, .7f)
++        val result = useCase(TargetCalibration(referenceP1 = p1), tap, .5f)
++        assertEquals(p1, result.referenceP1)
++        assertEquals(tap, result.referenceP2)
++    }
+ }

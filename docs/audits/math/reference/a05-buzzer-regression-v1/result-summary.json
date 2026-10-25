@@ -1,0 +1,148 @@
+{
+  "native_groups": [
+    {
+      "label": "cancellation-red-attempt2",
+      "testsuite": {
+        "name": "com.eli.ballisticspec.shottimer.audio.BuzzerPlayerCancellationTest",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "2",
+        "errors": "0",
+        "timestamp": "2026-10-16T08:49:43.475Z",
+        "hostname": "ELIYAHUOST",
+        "time": "9.885"
+      },
+      "cases": [
+        {
+          "name": "startCancellationReleasesOnceWithoutPostCancelHapticOrFallback",
+          "status": "FAIL",
+          "failure_type": "java.lang.AssertionError",
+          "failure_message": "java.lang.AssertionError: Cancellation must add cleanup only expected:<[track.release]> but was:<[haptic, fallback.construct, fallback.start, fallback.release, track.release]>"
+        },
+        {
+          "name": "parCancellationReleasesOnceWithoutPostCancelHapticOrFallback",
+          "status": "FAIL",
+          "failure_type": "java.lang.AssertionError",
+          "failure_message": "java.lang.AssertionError: Cancellation must add cleanup only expected:<[track.release]> but was:<[haptic, fallback.construct, fallback.start, fallback.release, track.release]>"
+        },
+        {
+          "name": "fallbackCancellationReleasesOnceWithoutStartingAnotherTone",
+          "status": "PASS",
+          "failure_type": null,
+          "failure_message": null
+        },
+        {
+          "name": "ordinaryBuildFailureStillStartsAndReleasesOneFallback",
+          "status": "PASS",
+          "failure_type": null,
+          "failure_message": null
+        },
+        {
+          "name": "completionFirstBurstCancellationDoesNotConstructSecondTrack",
+          "status": "PASS",
+          "failure_type": null,
+          "failure_message": null
+        }
+      ]
+    },
+    {
+      "label": "duration-red-attempt1",
+      "testsuite": {
+        "name": "com.eli.ballisticspec.shottimer.audio.BuzzerPlayerDurationBoundaryTest",
+        "tests": "13",
+        "skipped": "0",
+        "failures": "10",
+        "errors": "0",
+        "timestamp": "2026-10-16T08:50:45.055Z",
+        "hostname": "ELIYAHUOST",
+        "time": "12.546"
+      },
+      "cases": [
+        {
+          "name": "par44740MillisecondsUsesLongSampleArithmetic",
+          "status": "FAIL",
+          "failure_type": "java.lang.NegativeArraySizeException",
+          "failure_message": "java.lang.NegativeArraySizeException: -2147447"
+        },
+        {
+          "name": "serviceParPresetPcmCompatibilityCapture",
+          "status": "PASS",
+          "failure_type": null,
+          "failure_message": null
+        },
+        {
+          "name": "serviceCompletionPresetPcmCompatibilityCapture",
+          "status": "PASS",
+          "failure_type": null,
+          "failure_message": null
+        },
+        {
+          "name": "parZeroRejectedBeforeAndroidEffects",
+          "status": "FAIL",
+          "failure_type": "java.lang.AssertionError",
+          "failure_message": "java.lang.AssertionError: Expected explicit IllegalArgumentException before Android effects, actual=null events=[track.builder, track.build, track.write, track.play, haptic, track.stop, track.release]"
+        },
+        {
+          "name": "start44740MillisecondsUsesLongSampleArithmetic",
+          "status": "FAIL",
+          "failure_type": "java.lang.NegativeArraySizeException",
+          "failure_message": "java.lang.NegativeArraySizeException: -2147447"
+        },
+        {
+          "name": "parNegativeRejectedBeforeAndroidEffects",
+          "status": "FAIL",
+          "failure_type": "java.lang.AssertionError",
+          "failure_message": "java.lang.AssertionError: Expected explicit IllegalArgumentException before Android effects, actual=java.lang.NegativeArraySizeException events=[]"
+        },
+        {
+          "name": "serviceStartPresetPcmCompatibilityCapture",
+          "status": "PASS",
+          "failure_type": null,
+          "failure_message": null
+        },
+        {
+          "name": "parUnrepresentablePcmBytesRejectedBeforeAllocation",
+          "status": "FAIL",
+          "failure_type": "java.lang.AssertionError",
+          "failure_message": "java.lang.AssertionError: Expected explicit IllegalArgumentException before Android effects, actual=null events=[track.builder, track.build, track.write, track.play, haptic, track.stop, track.release]"
+        },
+        {
+          "name": "startUnrepresentableSamplesRejectedBeforeAllocation",
+          "status": "FAIL",
+          "failure_type": "java.lang.AssertionError",
+          "failure_message": "java.lang.AssertionError: Expected explicit IllegalArgumentException before Android effects, actual=java.lang.NegativeArraySizeException events=[]"
+        },
+        {
+          "name": "startZeroRejectedBeforeAndroidEffects",
+          "status": "FAIL",
+          "failure_type": "java.lang.AssertionError",
+          "failure_message": "java.lang.AssertionError: Expected explicit IllegalArgumentException before Android effects, actual=null events=[track.builder, track.build, track.write, track.play, haptic, track.stop, track.release]"
+        },
+        {
+          "name": "startNegativeRejectedBeforeAndroidEffects",
+          "status": "FAIL",
+          "failure_type": "java.lang.AssertionError",
+          "failure_message": "java.lang.AssertionError: Expected explicit IllegalArgumentException before Android effects, actual=java.lang.NegativeArraySizeException events=[]"
+        },
+        {
+          "name": "parUnrepresentableSamplesRejectedBeforeAllocation",
+          "status": "FAIL",
+          "failure_type": "java.lang.AssertionError",
+          "failure_message": "java.lang.AssertionError: Expected explicit IllegalArgumentException before Android effects, actual=java.lang.NegativeArraySizeException events=[]"
+        },
+        {
+          "name": "startUnrepresentablePcmBytesRejectedBeforeAllocation",
+          "status": "FAIL",
+          "failure_type": "java.lang.AssertionError",
+          "failure_message": "java.lang.AssertionError: Expected explicit IllegalArgumentException before Android effects, actual=null events=[track.builder, track.build, track.write, track.play, haptic, track.stop, track.release]"
+        }
+      ]
+    }
+  ],
+  "total_tests": 18,
+  "failures": 12,
+  "passing_controls": 6,
+  "errors": 0,
+  "skipped": 0,
+  "production_bug_repair": "NOT_IMPLEMENTED"
+}

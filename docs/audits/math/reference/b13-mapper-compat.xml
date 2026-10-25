@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.data.mapper.ShootingProfileMapperTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-12T05:54:36.910Z" hostname="ELIYAHUOST" time="0.053">
+  <properties/>
+  <testcase name="bidirectional mapping preserves advanced sniper parameters" classname="com.eli.ballisticspec.data.mapper.ShootingProfileMapperTest" time="0.011"/>
+  <testcase name="bidirectional mapping preserves complex sniper zeroing parameters" classname="com.eli.ballisticspec.data.mapper.ShootingProfileMapperTest" time="0.0"/>
+  <testcase name="bidirectional mapping preserves mv temp table and advanced rifle parameters" classname="com.eli.ballisticspec.data.mapper.ShootingProfileMapperTest" time="0.038"/>
+  <testcase name="toShootingProfile maps all entity fields correctly" classname="com.eli.ballisticspec.data.mapper.ShootingProfileMapperTest" time="0.0"/>
+  <testcase name="toEntity maps all shooting profile fields back to entity correctly" classname="com.eli.ballisticspec.data.mapper.ShootingProfileMapperTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

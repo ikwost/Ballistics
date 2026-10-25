@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingPerformanceProbeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-06T05:10:49.895Z" hostname="ELIYAHUOST" time="0.135">
+  <properties/>
+  <testcase name="recordExistingImperialVelocityInverseFixture" classname="com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingPerformanceProbeTest" time="0.132"/>
+  <system-out><![CDATA[PROBE_ENV java.version=21.0.7 java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium java.home=C:\Users\ikwos\.gradle\jdks\eclipse_adoptium-21-amd64-windows.2 os.name=Windows 11 os.arch=amd64 host=ELIYAHUOST
+TRUING_PROBE imperial_2650fps_300m_1p3mil warmups=2 n=5 median_ms=5.393500 p90_ms=5.441300 min_ms=5.152600 max_ms=5.852400 converged=true residual_mil=0.00008178 trued_mps=892.96875 samples_ns=5852400,5441300,5393500,5152600,5326600 allocated_bytes=14288,13336,13336,13336,13336
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "comparisons": [
+    {
+      "far_zero_m": 100.0,
+      "absolute_differences": {
+        "angle_rad": 1.4876554849108103e-14,
+        "normal_zero_residual_m": 1.4505442203285868e-12,
+        "strict_zero_residual_m": 6.774870378242759e-14,
+        "zero_residual_difference_m": 1.5182929241110144e-12,
+        "near_t_s": 5.309502837391733e-13,
+        "near_x_m": 1.0037837228082935e-09,
+        "near_vy_m_s": 7.679412661332208e-13,
+        "apex_t_s": 8.003597784522753e-13,
+        "apex_x_m": 2.1313582010407117e-09,
+        "apex_y_m": 6.618143533199117e-14
+      }
+    },
+    {
+      "far_zero_m": 200.0,
+      "absolute_differences": {
+        "angle_rad": 2.4259023609363162e-14,
+        "normal_zero_residual_m": 1.0089377250332987e-12,
+        "strict_zero_residual_m": 1.9258813294120714e-13,
+        "zero_residual_difference_m": 8.163495920920916e-13,
+        "near_t_s": 2.4480764637679897e-13,
+        "near_x_m": 3.1936053801473463e-10,
+        "near_vy_m_s": 1.2996492770867007e-11,
+        "apex_t_s": 8.960610031749638e-13,
+        "apex_x_m": 6.95479229761986e-11,
+        "apex_y_m": 1.514829928161987e-12
+      }
+    }
+  ],
+  "violations": [],
+  "exit_code": 0
+}

@@ -1,0 +1,52 @@
+---
+type: Feature Contract
+title: Shot timer
+description: Describes acoustic capture, timer lifecycle, permissions, and scoring handoff.
+tags: [timer, audio, recording]
+sources:
+  - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerScreen.kt
+  - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerViewModel.kt
+  - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/AudioCaptureManager.kt
+status: stable
+---
+
+# Shot timer
+
+Recording uses Float PCM with a 16-bit fallback. Capture timing, detection, and UI
+updates are separate concerns; live and dry-fire detection have different signal
+characteristics. Hardware hints and timestamps depend on the device, so they do
+not establish measured detection accuracy. The
+[DSP decision](../architecture/ADR-008-shot-timer-dsp.md) records this tradeoff.
+
+The screen requests microphone permission and, where applicable, notification
+permission. A denial shows a microphone-required snackbar. The result callback
+can mistake a notification-only result for microphone denial. Rationale UI,
+permanent-denial Settings action, manual-only fallback, and an audio-focus policy
+are not implemented; see APP-10 in the
+[requirements register](../architecture/implementation-status.md).
+
+The service/controller/ViewModel govern idle, countdown, recording, and finished
+states. Preserve monotonic timing, fallback timestamps, listener cleanup, and
+service lifetime when editing them. An unsaved result can open
+[Hit Factor](hit-factor.md) with elapsed time and shot count and no session ID;
+saved history may provide an ID. The receiving calculation consumes route values
+without loading that ID. [Navigation](../architecture/ui-navigation.md) and APP-11
+describe this handoff.
+
+Timer configuration ignores nonfinite sensitivity and negative lockout/par setter
+values. Restored saved-state JSON maps a negative lockout to the existing 100 ms
+default and a negative par to no par, while retaining valid fields. A restored
+draft uses that normalized par for its aggregate late flag; individual stored
+shot late/delta fields are not rewritten. Echo lockout sample counts use Long
+arithmetic, including the dry-fire half-window. The bounded [A08 regression
+checkpoint](../audits/math/report.md#a08-timer-configuration-and-echo-lockout-checkpoint-2026-10-06--bounded-pass)
+records these tests and the separate direct-input, dialog, hardware, and A04
+timing limits.
+
+When a stopped stage has shots, the service saves one ordered snapshot and uses
+the same split calculator as the live timer for its draft totals. The first-shot
+draw time is retained as first-shot/total time but is not an intershot split: a
+one-shot draft has zero average, best and worst splits. A post-beep stop with no
+shots retains its elapsed stopped time and saves no draft. The bounded [A07
+service regression](../audits/math/report.md#a07-service-draft-split-aggregation-checkpoint-2026-10-06)
+uses a captured repository payload; existing saved aggregates are not rewritten.

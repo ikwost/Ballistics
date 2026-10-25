@@ -1,0 +1,24 @@
+{
+  "class": "MvTemperatureDormancyBoundaryTest",
+  "module": ":core:domain",
+  "command": "& ./scripts/agent/run_test.ps1 -Class MvTemperatureDormancyBoundaryTest -Module :core:domain -q",
+  "native_exit": 0,
+  "started_utc": "2026-10-13T11:27:55.7494548Z",
+  "ended_utc": "2026-10-13T11:27:57.9678528Z",
+  "init_script": false,
+  "di_bypass": false,
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "timestamp": "2026-10-13T11:27:57.695Z",
+  "xml_source": "core\\domain\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.domain.usecase.MvTemperatureDormancyBoundaryTest.xml",
+  "xml_sha256": "c1bdefda24b158008ebf4b069031665c6be65a9bb2764cd2c74d5a344aac278e",
+  "xml_snapshot": "compatibility-dormancy-1.xml.snapshot",
+  "testcases": [
+    {
+      "name": "enabledAndDisabledStoredNodesDoNotAlterLiveProfileSolution",
+      "outcome": "PASS"
+    }
+  ]
+}

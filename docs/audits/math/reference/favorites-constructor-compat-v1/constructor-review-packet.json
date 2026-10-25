@@ -1,0 +1,2363 @@
+{
+  "phase": "Bounded constructor compatibility completed; sole writer released after freeze; separate whole-file HIGH review pending",
+  "frozen_utc": "2026-10-13T16:46:37.085786+00:00",
+  "approved_policy": "APPROVED_BOUNDED_POLICY_ADJUSTMENT",
+  "policy": {
+    "constructor_default_ready": true,
+    "accepted_Init_pending_ready": false,
+    "Reset_ready": false,
+    "owned_Init_completion_ready": true
+  },
+  "production_sources": [
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "before_sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd",
+      "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd",
+      "snapshot": "AddEditProfileViewModel.kt.current.snapshot",
+      "ids": [
+        "B13",
+        "B17",
+        "B21",
+        "U03",
+        "U04",
+        "U06",
+        "U11",
+        "U19",
+        "U20",
+        "U22",
+        "U23"
+      ],
+      "review": "Fresh HIGH whole-file review required; execution phase does not approve"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+      "before_sha256": "0d3686b8a28b3ad7ec89611091ed5cf3c33de23b07e87e7c29620d044a4c1df4",
+      "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05",
+      "snapshot": "ProfileFormOperationOwnership.kt.current.snapshot",
+      "ids": [
+        "U06"
+      ],
+      "review": "Fresh HIGH whole-file review required; execution phase does not approve"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticAmmunitionBallisticsSection.kt",
+      "before_sha256": "82afeb910f188512b7aa59badf679dfe70fe2d6671284919609f14b919614be4",
+      "sha256": "82afeb910f188512b7aa59badf679dfe70fe2d6671284919609f14b919614be4",
+      "snapshot": "BallisticAmmunitionBallisticsSection.kt.current.snapshot",
+      "ids": [
+        "B13",
+        "B17",
+        "B21",
+        "U03",
+        "U04",
+        "U06",
+        "U11",
+        "U19",
+        "U20",
+        "U22",
+        "U23"
+      ],
+      "review": "Fresh HIGH whole-file review required; execution phase does not approve"
+    }
+  ],
+  "test_sources": [
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileInitializationSaveEligibilityTest.kt",
+      "sha256": "788e4ae87bca1c3c6c919bb210e8fccb05edeb20d35260780d7f5d48a4452615",
+      "snapshot": "ProfileInitializationSaveEligibilityTest.kt.current.snapshot"
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileImageCleanupLivenessTest.kt",
+      "sha256": "0a350d3ef071b10f7a3e2b2bf2bdaba86e0684435b5ba5bd3f2793e332cc5f05",
+      "snapshot": "ProfileImageCleanupLivenessTest.kt.current.snapshot"
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileAsyncPublicationTest.kt",
+      "sha256": "d7b770c1a486cbeb5a495663781ffe83242315a2d5fd494cbf79f0afb1d71350",
+      "snapshot": "ProfileAsyncPublicationTest.kt.current.snapshot"
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileDraftStabilityCoherenceTest.kt",
+      "sha256": "33a7002b067ff152290b4838e39453aae6e9ad037386268b0c9527bdefe39893",
+      "snapshot": "ProfileDraftStabilityCoherenceTest.kt.current.snapshot"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/favorites/BallisticAmmunitionTemperaturePresentationTest.kt",
+      "sha256": "3e8553895738884f54d61b0a2066c8405bebc4f1ec1ee399d0c69b26efda76ac",
+      "snapshot": "BallisticAmmunitionTemperaturePresentationTest.kt.current.snapshot"
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt",
+      "sha256": "1ee80b0789ec605bf68da035b17e8fa246eeb686f1e3442d124ffac71e0476ac",
+      "snapshot": "AddEditProfileViewModelTest.kt.current.snapshot"
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/util/ProfileFormSnapshotMapperTest.kt",
+      "sha256": "37f18d8776ba0a1a64272d52ab879b1f41a27329c38309ea60e022e3a06708b0",
+      "snapshot": "ProfileFormSnapshotMapperTest.kt.current.snapshot"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/PrepareProfileDraftUseCaseTest.kt",
+      "sha256": "75127f95969d1110acaee1fb236375260e6708038b4d6f60ff4c2a6c16063c93",
+      "snapshot": "PrepareProfileDraftUseCaseTest.kt.current.snapshot"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCaseTest.kt",
+      "sha256": "2967ab0ff4f9dfd2a7c3ed4ac9a9c69b097d039d9cecdc9d37502c6c4cee29ca",
+      "snapshot": "SaveFavoriteProfileUseCaseTest.kt.current.snapshot"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCaseTest.kt",
+      "sha256": "7bd61c9a353d3f7aa5c11897a77861df098d67d8f482262461b830f9a69bbcb1",
+      "snapshot": "SelectActiveProfileUseCaseTest.kt.current.snapshot"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCaseTest.kt",
+      "sha256": "d4e987a807d674cf67918560187f0850a20447d8cebfeea8910642715d3b94b0",
+      "snapshot": "ValidateProfileInputUseCaseTest.kt.current.snapshot"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/StabilityCalculatorTest.kt",
+      "sha256": "b854ddcd2339069e13d664f288ec876729ac8be1ccaccaf9590d7defd0257eba",
+      "snapshot": "StabilityCalculatorTest.kt.current.snapshot"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/favorites/MvTemperatureNodeButtonTest.kt",
+      "sha256": "5661483c312bd183d20a3205abd7be3d83082a8595c625bbb7c3618aebde397d",
+      "snapshot": "MvTemperatureNodeButtonTest.kt.current.snapshot"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/MvTemperatureDormancyBoundaryTest.kt",
+      "sha256": "d0f24bc63a0a31ad06855ea046b5ee1600c37f56238dbb036d42968b09f122b4",
+      "snapshot": "MvTemperatureDormancyBoundaryTest.kt.current.snapshot"
+    },
+    {
+      "path": "core/model/src/test/java/com/eli/ballisticspec/core/model/VelocityStringBoundaryTest.kt",
+      "sha256": "98199a6111e4e6a09449ab72a5fbbc29b8c5dfb8d70f6a664e07f7a3362a8902",
+      "snapshot": "VelocityStringBoundaryTest.kt.current.snapshot"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/domain/usecase/UnitSystemInvariantsIntegrationTest.kt",
+      "sha256": "4a74354ccd65286cd5821cd2016496d005ac8e2d45688ae1f0b566c983e1200a",
+      "snapshot": "UnitSystemInvariantsIntegrationTest.kt.current.snapshot"
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileConstructorDefaultSaveCompatibilityTest.kt",
+      "sha256": "1b30af27cba9b410e84d59e607c5df4b4868e2cdc1589396f3aac8e51d0f0fde",
+      "snapshot": "ProfileConstructorDefaultSaveCompatibilityTest.source.snapshot"
+    }
+  ],
+  "fresh_total": 188,
+  "fresh_pass": 186,
+  "fresh_fail": 2,
+  "fresh_results": [
+    {
+      "class": "ProfileAsyncPublicationTest",
+      "module": ":feature:favorites:impl",
+      "command": "& ./scripts/agent/run_test.ps1 -Class ProfileAsyncPublicationTest -Module :feature:favorites:impl -q",
+      "native_exit": 0,
+      "started_utc": "2026-10-13T16:41:25.5115458Z",
+      "ended_utc": "2026-10-13T16:41:30.3251474Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:41:27.302Z",
+      "xml_source": "feature\\favorites\\impl\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest.xml",
+      "xml_sha256": "cebf3d5a0c0668eae0a0641252ce8e5bc81d991f2cea7ded51ed4de91b798473",
+      "xml_snapshot": "async-1.xml.snapshot",
+      "testcases": [
+        {
+          "name": "sameKeyReentryRejectsOldExceptionFallback",
+          "outcome": "PASS"
+        },
+        {
+          "name": "oldSaveErrorCannotClearReenteredBBusyOrDraft",
+          "outcome": "PASS"
+        },
+        {
+          "name": "oldSaveSuccessPreservesLaterEditsAndErrors",
+          "outcome": "PASS"
+        },
+        {
+          "name": "earlyEditsSurviveDelayedActualProfileFirstAndHydrateUntouchedMetadata",
+          "outcome": "PASS"
+        },
+        {
+          "name": "differentKeyReentryRejectsOldExceptionFallback",
+          "outcome": "PASS"
+        },
+        {
+          "name": "resetWithoutReentryRejectsOldSuccessfulInitialization",
+          "outcome": "PASS"
+        },
+        {
+          "name": "earlyEditsSurviveDelayedActualSettingsFirstOrNullAndHydrateUntouchedMetadata",
+          "outcome": "PASS"
+        },
+        {
+          "name": "oldSaveExceptionCannotClearReenteredBBusyOrDraft",
+          "outcome": "PASS"
+        },
+        {
+          "name": "queuedSaveCapturesAuthorizedSnapshotBeforeDispatcherRuns",
+          "outcome": "PASS"
+        },
+        {
+          "name": "oldSaveExceptionPreservesLaterEditsAndErrors",
+          "outcome": "PASS"
+        },
+        {
+          "name": "suspendedOldCleanupOwnsOnlyCapturedUrisAndCannotClearLaterB",
+          "outcome": "PASS"
+        },
+        {
+          "name": "oldSaveSuccessCannotClearReenteredBBusyOrDraft",
+          "outcome": "PASS"
+        },
+        {
+          "name": "sameKeyReentryRejectsOldSuccess",
+          "outcome": "PASS"
+        },
+        {
+          "name": "oldSaveErrorPreservesLaterEditsAndErrors",
+          "outcome": "PASS"
+        },
+        {
+          "name": "newProfileReentryRejectsOldExistingProfilePublication",
+          "outcome": "PASS"
+        },
+        {
+          "name": "differentKeyReentryRejectsOldSuccess",
+          "outcome": "PASS"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileAsyncPublicationTest.kt",
+          "sha256": "d7b770c1a486cbeb5a495663781ffe83242315a2d5fd494cbf79f0afb1d71350"
+        },
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:41:30.250138+00:00",
+      "fresh_xml": true,
+      "outcome_record": "async-1-outcome.json"
+    },
+    {
+      "class": "com.eli.ballisticspec.domain.util.StabilityCalculatorTest.*",
+      "module": ":core:domain",
+      "command": "& ./scripts/agent/run_test.ps1 -Class com.eli.ballisticspec.domain.util.StabilityCalculatorTest.* -Module :core:domain -q",
+      "native_exit": 0,
+      "started_utc": "2026-10-13T16:42:48.8858248Z",
+      "ended_utc": "2026-10-13T16:42:51.1618419Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:42:50.980Z",
+      "xml_source": "core\\domain\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.domain.util.StabilityCalculatorTest.xml",
+      "xml_sha256": "63cfabfae10ecc8e059b87b100592b8e08bac654f25eae08fd4a081f7c587780",
+      "xml_snapshot": "calculator-2.xml.snapshot",
+      "testcases": [
+        {
+          "name": "slowTwist_isUnstable",
+          "outcome": "PASS"
+        },
+        {
+          "name": "zeroOrNegativeInputs_returnsZero",
+          "outcome": "PASS"
+        },
+        {
+          "name": "standard65Creedmoor_isOptimal",
+          "outcome": "PASS"
+        },
+        {
+          "name": "marginalTwist_isMarginal",
+          "outcome": "PASS"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        },
+        {
+          "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/StabilityCalculatorTest.kt",
+          "sha256": "b854ddcd2339069e13d664f288ec876729ac8be1ccaccaf9590d7defd0257eba"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:42:51.053180+00:00",
+      "fresh_xml": true,
+      "outcome_record": "calculator-2-outcome.json"
+    },
+    {
+      "class": "ProfileImageCleanupLivenessTest",
+      "module": ":feature:favorites:impl",
+      "command": "& ./scripts/agent/run_test.ps1 -Class ProfileImageCleanupLivenessTest -Module :feature:favorites:impl -q",
+      "native_exit": 1,
+      "started_utc": "2026-10-13T16:41:20.7878490Z",
+      "ended_utc": "2026-10-13T16:41:25.4154927Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 5,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:41:22.530Z",
+      "xml_source": "feature\\favorites\\impl\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.ui.favorites.ProfileImageCleanupLivenessTest.xml",
+      "xml_sha256": "b58edf1081e97b58062c69fe0d6ae709eb631bcd5b974c45d67f8f3db0da2530",
+      "xml_snapshot": "cleanup-1.xml.snapshot",
+      "testcases": [
+        {
+          "name": "oldACleanupConservativelyPreservesXWhileBProfileHydrationIsUnresolved",
+          "outcome": "PASS"
+        },
+        {
+          "name": "oldACleanupConservativelyPreservesXWhileBSettingsHydrationIsUnresolved",
+          "outcome": "PASS"
+        },
+        {
+          "name": "oldACleanupPreservesXHydratedAndSelectedBySameIdB",
+          "outcome": "PASS"
+        },
+        {
+          "name": "oldACleanupPreservesXCapturedByIndependentlyAuthorizedBusyB",
+          "outcome": "PASS"
+        },
+        {
+          "name": "alreadyStartedSuspendedDeletionCannotCompleteAfterBSelectsX",
+          "outcome": "FAIL"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileImageCleanupLivenessTest.kt",
+          "sha256": "0a350d3ef071b10f7a3e2b2bf2bdaba86e0684435b5ba5bd3f2793e332cc5f05"
+        },
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:41:25.332009+00:00",
+      "fresh_xml": true,
+      "outcome_record": "cleanup-1-outcome.json"
+    },
+    {
+      "class": "com.eli.ballisticspec.domain.usecase.MvTemperatureDormancyBoundaryTest.*",
+      "module": ":core:domain",
+      "command": "& ./scripts/agent/run_test.ps1 -Class com.eli.ballisticspec.domain.usecase.MvTemperatureDormancyBoundaryTest.* -Module :core:domain -q",
+      "native_exit": 0,
+      "started_utc": "2026-10-13T16:42:51.3176021Z",
+      "ended_utc": "2026-10-13T16:42:53.7284735Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:42:53.434Z",
+      "xml_source": "core\\domain\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.domain.usecase.MvTemperatureDormancyBoundaryTest.xml",
+      "xml_sha256": "0dd35626f7d8b4a7baeb26550b65f15eabee2374c15c2e19500347cde9e482ff",
+      "xml_snapshot": "dormancy-2.xml.snapshot",
+      "testcases": [
+        {
+          "name": "enabledAndDisabledStoredNodesDoNotAlterLiveProfileSolution",
+          "outcome": "PASS"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        },
+        {
+          "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/MvTemperatureDormancyBoundaryTest.kt",
+          "sha256": "d0f24bc63a0a31ad06855ea046b5ee1600c37f56238dbb036d42968b09f122b4"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:42:53.658792+00:00",
+      "fresh_xml": true,
+      "outcome_record": "dormancy-2-outcome.json"
+    },
+    {
+      "class": "MvTemperatureNodeButtonTest",
+      "module": ":app",
+      "command": "& ./scripts/agent/run_test.ps1 -Class MvTemperatureNodeButtonTest -Module :app -q",
+      "native_exit": 0,
+      "started_utc": "2026-10-13T16:41:59.1333582Z",
+      "ended_utc": "2026-10-13T16:42:06.4901577Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:42:01.053Z",
+      "xml_source": "app\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.ui.favorites.MvTemperatureNodeButtonTest.xml",
+      "xml_sha256": "2525a74342dd7721821e679b55e9def11f97b31d81ea4dd47501bbf84ec66d50",
+      "xml_snapshot": "nodebutton-1.xml.snapshot",
+      "testcases": [
+        {
+          "name": "metricVelocityButtonCreatesCanonicalFpsNode",
+          "outcome": "PASS"
+        },
+        {
+          "name": "imperialVelocityButtonPreservesFpsAndCelsiusSequence",
+          "outcome": "PASS"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        },
+        {
+          "path": "app/src/test/java/com/eli/ballisticspec/ui/favorites/MvTemperatureNodeButtonTest.kt",
+          "sha256": "5661483c312bd183d20a3205abd7be3d83082a8595c625bbb7c3618aebde397d"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:42:06.422923+00:00",
+      "fresh_xml": true,
+      "outcome_record": "nodebutton-1-outcome.json"
+    },
+    {
+      "class": "ProfileConstructorDefaultSaveCompatibilityTest",
+      "module": ":feature:favorites:impl",
+      "command": "& ./scripts/agent/run_test.ps1 -Class ProfileConstructorDefaultSaveCompatibilityTest -Module :feature:favorites:impl -q",
+      "native_exit": 0,
+      "started_utc": "2026-10-13T16:40:06.7481950Z",
+      "ended_utc": "2026-10-13T16:40:12.1087669Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:40:09.523Z",
+      "xml_source": "feature\\favorites\\impl\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.ui.favorites.ProfileConstructorDefaultSaveCompatibilityTest.xml",
+      "xml_sha256": "805cde14f0648e1363ec8db0df048ee29d349a0a2f6c03f36b60c65afa12caf8",
+      "xml_snapshot": "positive-green-1.xml.snapshot",
+      "testcases": [
+        {
+          "name": "constructorDefaultValidSaveGeneratesIdentityActivatesAndPublishesOwnedSuccess",
+          "outcome": "PASS"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileConstructorDefaultSaveCompatibilityTest.kt",
+          "sha256": "1b30af27cba9b410e84d59e607c5df4b4868e2cdc1589396f3aac8e51d0f0fde"
+        },
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:40:12.024373+00:00",
+      "fresh_xml": true,
+      "outcome_record": "positive-green-1-outcome.json"
+    },
+    {
+      "class": "com.eli.ballisticspec.domain.usecase.PrepareProfileDraftUseCaseTest.*",
+      "module": ":core:domain",
+      "command": "& ./scripts/agent/run_test.ps1 -Class com.eli.ballisticspec.domain.usecase.PrepareProfileDraftUseCaseTest.* -Module :core:domain -q",
+      "native_exit": 0,
+      "started_utc": "2026-10-13T16:42:53.8338980Z",
+      "ended_utc": "2026-10-13T16:42:56.0072370Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:42:55.831Z",
+      "xml_source": "core\\domain\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.domain.usecase.PrepareProfileDraftUseCaseTest.xml",
+      "xml_sha256": "2cbcc63278dc64e8ca9529af26920edb04edba8777023ba53689f4eedf0d897c",
+      "xml_snapshot": "prepare-2.xml.snapshot",
+      "testcases": [
+        {
+          "name": "resolves defaults from editing profile when provided",
+          "outcome": "PASS"
+        },
+        {
+          "name": "resolves defaults from saved draft when draft is present",
+          "outcome": "PASS"
+        },
+        {
+          "name": "resolves defaults from active calibration when no editing profile",
+          "outcome": "PASS"
+        },
+        {
+          "name": "metric calibration distance remains metric when preparing profile draft",
+          "outcome": "PASS"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        },
+        {
+          "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/PrepareProfileDraftUseCaseTest.kt",
+          "sha256": "75127f95969d1110acaee1fb236375260e6708038b4d6f60ff4c2a6c16063c93"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:42:55.931785+00:00",
+      "fresh_xml": true,
+      "outcome_record": "prepare-2-outcome.json"
+    },
+    {
+      "class": "BallisticAmmunitionTemperaturePresentationTest",
+      "module": ":app",
+      "command": "& ./scripts/agent/run_test.ps1 -Class BallisticAmmunitionTemperaturePresentationTest -Module :app -q",
+      "native_exit": 0,
+      "started_utc": "2026-10-13T16:41:35.2883706Z",
+      "ended_utc": "2026-10-13T16:41:43.2077374Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:41:37.170Z",
+      "xml_source": "app\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.ui.favorites.BallisticAmmunitionTemperaturePresentationTest.xml",
+      "xml_sha256": "4c882a24b63a9e30b711e785c51e2785b23b46d9f6535689a2068cae65937918",
+      "xml_snapshot": "presentation-1.xml.snapshot",
+      "testcases": [
+        {
+          "name": "enabledTableKeepsManualMetricVelocityEditableWithoutControlledBadge",
+          "outcome": "PASS"
+        },
+        {
+          "name": "disabledTableKeepsManualVelocityEditableControl",
+          "outcome": "PASS"
+        },
+        {
+          "name": "enabledTableKeepsManualFpsVelocityEditableWithoutControlledBadge",
+          "outcome": "PASS"
+        },
+        {
+          "name": "enabledTableRetainsToggleAddAndRemoveCallbacks",
+          "outcome": "PASS"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        },
+        {
+          "path": "app/src/test/java/com/eli/ballisticspec/ui/favorites/BallisticAmmunitionTemperaturePresentationTest.kt",
+          "sha256": "3e8553895738884f54d61b0a2066c8405bebc4f1ec1ee399d0c69b26efda76ac"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:41:43.122849+00:00",
+      "fresh_xml": true,
+      "outcome_record": "presentation-1-outcome.json"
+    },
+    {
+      "class": "ProfileInitializationSaveEligibilityTest",
+      "module": ":feature:favorites:impl",
+      "command": "& ./scripts/agent/run_test.ps1 -Class ProfileInitializationSaveEligibilityTest -Module :feature:favorites:impl -q",
+      "native_exit": 1,
+      "started_utc": "2026-10-13T16:41:15.9507728Z",
+      "ended_utc": "2026-10-13T16:41:20.6043043Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 8,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:41:17.727Z",
+      "xml_source": "feature\\favorites\\impl\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.ui.favorites.ProfileInitializationSaveEligibilityTest.xml",
+      "xml_sha256": "ea0d0e4015a810207a7ebe7bef55c56dfb18492f0aa5dc99f5a260edba5290f1",
+      "xml_snapshot": "readiness-1.xml.snapshot",
+      "testcases": [
+        {
+          "name": "readyHeldSaveSecondClickBenignlyRejectsAndKeepsFullBusyState",
+          "outcome": "PASS"
+        },
+        {
+          "name": "predispatchInitThenEditsThenSaveRejectsAndLaterExplicitSaveKeepsExistingMetadata",
+          "outcome": "PASS"
+        },
+        {
+          "name": "saveBeforeAnyAcceptedInitializationRejectsWithoutDefaultProfileEffects",
+          "outcome": "FAIL"
+        },
+        {
+          "name": "newProfileInitializerPendingAlsoRejectsUntilExplicitReadySave",
+          "outcome": "PASS"
+        },
+        {
+          "name": "settingsReadPendingSaveRejectsAndHydratedExplicitSaveUsesExistingId",
+          "outcome": "PASS"
+        },
+        {
+          "name": "initializerPublishingDuringHistoricallyAcceptedSaveCannotLoseBusyOrThrowOnSecondClick",
+          "outcome": "PASS"
+        },
+        {
+          "name": "profileReadPendingSaveRejectsAndHydratedExplicitSaveUsesExistingId",
+          "outcome": "PASS"
+        },
+        {
+          "name": "saveAfterResetWithoutReentryRejectsWithoutDefaultProfileEffects",
+          "outcome": "PASS"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileInitializationSaveEligibilityTest.kt",
+          "sha256": "788e4ae87bca1c3c6c919bb210e8fccb05edeb20d35260780d7f5d48a4452615"
+        },
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:41:20.504593+00:00",
+      "fresh_xml": true,
+      "outcome_record": "readiness-1-outcome.json"
+    },
+    {
+      "class": "com.eli.ballisticspec.domain.usecase.SaveFavoriteProfileUseCaseTest.*",
+      "module": ":core:domain",
+      "command": "& ./scripts/agent/run_test.ps1 -Class com.eli.ballisticspec.domain.usecase.SaveFavoriteProfileUseCaseTest.* -Module :core:domain -q",
+      "native_exit": 0,
+      "started_utc": "2026-10-13T16:42:56.1089906Z",
+      "ended_utc": "2026-10-13T16:42:58.5855688Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:42:58.213Z",
+      "xml_source": "core\\domain\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.domain.usecase.SaveFavoriteProfileUseCaseTest.xml",
+      "xml_sha256": "642d71cee867a3a10863c243f800ca5598af05d7f7bb53a763feba5a7fd91e41",
+      "xml_snapshot": "save-2.xml.snapshot",
+      "testcases": [
+        {
+          "name": "saveProfile_fails_on_empty_title",
+          "outcome": "PASS"
+        },
+        {
+          "name": "rawDistancesRejectOutwardValuesBeforeRoundedDisplayAndEndpointsRemainValid",
+          "outcome": "PASS"
+        },
+        {
+          "name": "saveProfile_fails_on_invalid_bullet_grain",
+          "outcome": "PASS"
+        },
+        {
+          "name": "saveProfile_fails_on_duplicate_title_case_insensitive",
+          "outcome": "PASS"
+        },
+        {
+          "name": "saveProfile_fails_on_out_of_range_velocity",
+          "outcome": "PASS"
+        },
+        {
+          "name": "saveProfile_fails_on_notes_too_long",
+          "outcome": "PASS"
+        },
+        {
+          "name": "saveProfile_fails_on_invalid_ballistic_coefficient",
+          "outcome": "PASS"
+        },
+        {
+          "name": "saveProfile_succeeds_for_valid_input",
+          "outcome": "PASS"
+        },
+        {
+          "name": "advancedNonfiniteValuesRejectBeforeWritesAndCorrectedRequestRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "saveProfile_succeeds_for_metric_velocity_under_100mps",
+          "outcome": "PASS"
+        },
+        {
+          "name": "saveProfile_fails_on_metric_velocity_out_of_bounds",
+          "outcome": "PASS"
+        },
+        {
+          "name": "b13InvalidNodesRejectBothFlagsBeforeWritesAndRecover",
+          "outcome": "PASS"
+        },
+        {
+          "name": "editingPreservesExactMetadataAbsentFromInputWhileNewProfilesUseDefaults",
+          "outcome": "PASS"
+        },
+        {
+          "name": "advancedSupportedBoundariesAndRequiredPositiveFieldsAreEnforced",
+          "outcome": "PASS"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        },
+        {
+          "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCaseTest.kt",
+          "sha256": "2967ab0ff4f9dfd2a7c3ed4ac9a9c69b097d039d9cecdc9d37502c6c4cee29ca"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:42:58.509242+00:00",
+      "fresh_xml": true,
+      "outcome_record": "save-2-outcome.json"
+    },
+    {
+      "class": "com.eli.ballisticspec.domain.usecase.SelectActiveProfileUseCaseTest.*",
+      "module": ":core:domain",
+      "command": "& ./scripts/agent/run_test.ps1 -Class com.eli.ballisticspec.domain.usecase.SelectActiveProfileUseCaseTest.* -Module :core:domain -q",
+      "native_exit": 0,
+      "started_utc": "2026-10-13T16:42:58.6844100Z",
+      "ended_utc": "2026-10-13T16:43:00.9965216Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:43:00.735Z",
+      "xml_source": "core\\domain\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.domain.usecase.SelectActiveProfileUseCaseTest.xml",
+      "xml_sha256": "bcd16fec4150a85cc890efd813b2ac2f1589a8b048726b849b86152e404dd078",
+      "xml_snapshot": "select-2.xml.snapshot",
+      "testcases": [
+        {
+          "name": "invoke delegates setting active profile to repository, synchronizes user settings, and updates active calibration",
+          "outcome": "PASS"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        },
+        {
+          "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCaseTest.kt",
+          "sha256": "7bd61c9a353d3f7aa5c11897a77861df098d67d8f482262461b830f9a69bbcb1"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:43:00.924971+00:00",
+      "fresh_xml": true,
+      "outcome_record": "select-2-outcome.json"
+    },
+    {
+      "class": "ProfileFormSnapshotMapperTest",
+      "module": ":feature:favorites:impl",
+      "command": "& ./scripts/agent/run_test.ps1 -Class ProfileFormSnapshotMapperTest -Module :feature:favorites:impl -q",
+      "native_exit": 0,
+      "started_utc": "2026-10-13T16:41:49.5159983Z",
+      "ended_utc": "2026-10-13T16:41:53.7626276Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:41:51.269Z",
+      "xml_source": "feature\\favorites\\impl\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.ui.favorites.util.ProfileFormSnapshotMapperTest.xml",
+      "xml_sha256": "38a93c8adda4134d3caf9837d0c4e6b0fbab83d06afe98c62aef631b0059eef6",
+      "xml_snapshot": "snapshot-1.xml.snapshot",
+      "testcases": [
+        {
+          "name": "isModified returns true when initial is null and fields are not blank",
+          "outcome": "PASS"
+        },
+        {
+          "name": "isModified returns true when states differ",
+          "outcome": "PASS"
+        },
+        {
+          "name": "isModified returns false when states are identical",
+          "outcome": "PASS"
+        },
+        {
+          "name": "fromState maps values correctly",
+          "outcome": "PASS"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/util/ProfileFormSnapshotMapperTest.kt",
+          "sha256": "37f18d8776ba0a1a64272d52ab879b1f41a27329c38309ea60e022e3a06708b0"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:41:53.698678+00:00",
+      "fresh_xml": true,
+      "outcome_record": "snapshot-1-outcome.json"
+    },
+    {
+      "class": "ProfileDraftStabilityCoherenceTest",
+      "module": ":feature:favorites:impl",
+      "command": "& ./scripts/agent/run_test.ps1 -Class ProfileDraftStabilityCoherenceTest -Module :feature:favorites:impl -q",
+      "native_exit": 0,
+      "started_utc": "2026-10-13T16:41:30.4272206Z",
+      "ended_utc": "2026-10-13T16:41:35.1854308Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:41:32.300Z",
+      "xml_source": "feature\\favorites\\impl\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.ui.favorites.ProfileDraftStabilityCoherenceTest.xml",
+      "xml_sha256": "3637435f2f850acb0402690aa671a8c3870a7c339551159ce98da948f22a08c5",
+      "xml_snapshot": "stability-1.xml.snapshot",
+      "testcases": [
+        {
+          "name": "newProfileDraftIsCoherentControl",
+          "outcome": "PASS"
+        },
+        {
+          "name": "savedGeometryMatchesRestoredDisplayedGeometry",
+          "outcome": "PASS"
+        },
+        {
+          "name": "restoredCombinedGeometryUsesBothDisplayedOperands",
+          "outcome": "PASS"
+        },
+        {
+          "name": "subsequentEditAndRevertRecalculateAndRecoverStoredDirtyBaseline",
+          "outcome": "PASS"
+        },
+        {
+          "name": "unchangedExistingProfileIsCoherentControl",
+          "outcome": "PASS"
+        },
+        {
+          "name": "restoredLengthUsesDisplayedLengthDenominator",
+          "outcome": "PASS"
+        },
+        {
+          "name": "restoredTwistUsesDisplayedTwentyInsteadOfStoredTen",
+          "outcome": "PASS"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileDraftStabilityCoherenceTest.kt",
+          "sha256": "33a7002b067ff152290b4838e39453aae6e9ad037386268b0c9527bdefe39893"
+        },
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:41:35.121259+00:00",
+      "fresh_xml": true,
+      "outcome_record": "stability-1-outcome.json"
+    },
+    {
+      "class": "UnitSystemInvariantsIntegrationTest",
+      "module": ":app",
+      "command": "& ./scripts/agent/run_test.ps1 -Class UnitSystemInvariantsIntegrationTest -Module :app -q",
+      "native_exit": 0,
+      "started_utc": "2026-10-13T16:42:08.5483656Z",
+      "ended_utc": "2026-10-13T16:42:10.7160677Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:42:10.291Z",
+      "xml_source": "app\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.domain.usecase.UnitSystemInvariantsIntegrationTest.xml",
+      "xml_sha256": "2b94efc55b4939106daf128b31829268961487ee4f78ebe2ae8037c5f209e4d2",
+      "xml_snapshot": "units-1.xml.snapshot",
+      "testcases": [
+        {
+          "name": "invariant_4_ballistics_table_unit_toggle_is_strictly_isolated_from_global_state",
+          "outcome": "PASS"
+        },
+        {
+          "name": "invariant_5_selecting_profile_synchronizes_exact_hybrid_preferences_to_all_repos",
+          "outcome": "PASS"
+        },
+        {
+          "name": "invariant_2_changing_velocity_unit_never_alters_scale_distance_or_turret_units",
+          "outcome": "PASS"
+        },
+        {
+          "name": "invariant_1_ssot_triad_always_in_sync_when_updating_preferences",
+          "outcome": "PASS"
+        },
+        {
+          "name": "invariant_2_changing_scale_unit_never_alters_distance_or_turret_units",
+          "outcome": "PASS"
+        },
+        {
+          "name": "invariant_3_applying_imperial_preset_sets_all_four_dimensions_to_imperial",
+          "outcome": "PASS"
+        },
+        {
+          "name": "invariant_3_applying_metric_preset_sets_all_four_dimensions_to_metric",
+          "outcome": "PASS"
+        },
+        {
+          "name": "invariant_2_changing_distance_unit_never_alters_target_scale_or_velocity_units",
+          "outcome": "PASS"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        },
+        {
+          "path": "app/src/test/java/com/eli/ballisticspec/domain/usecase/UnitSystemInvariantsIntegrationTest.kt",
+          "sha256": "4a74354ccd65286cd5821cd2016496d005ac8e2d45688ae1f0b566c983e1200a"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:42:10.645246+00:00",
+      "fresh_xml": true,
+      "outcome_record": "units-1-outcome.json"
+    },
+    {
+      "class": "com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest.*",
+      "module": ":core:domain",
+      "command": "& ./scripts/agent/run_test.ps1 -Class com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest.* -Module :core:domain -q",
+      "native_exit": 0,
+      "started_utc": "2026-10-13T16:43:01.0892711Z",
+      "ended_utc": "2026-10-13T16:43:03.4659486Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:43:03.274Z",
+      "xml_source": "core\\domain\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest.xml",
+      "xml_sha256": "d699d9f9f94b2e1f549461f9375afeaf92400e49fb0ca6f48333bd5ef21718fa",
+      "xml_snapshot": "validate-2.xml.snapshot",
+      "testcases": [
+        {
+          "name": "ssf windage validation respects 0_5000 to 1_5000 range",
+          "outcome": "PASS"
+        },
+        {
+          "name": "out of range bullet grain returns grain error",
+          "outcome": "PASS"
+        },
+        {
+          "name": "b13InternalNodePredicateUsesExactFinitePositiveUniqueInvariants",
+          "outcome": "PASS"
+        },
+        {
+          "name": "zero offset validation respects 0_0 to 100_0 inches range",
+          "outcome": "PASS"
+        },
+        {
+          "name": "zero height validation respects 0_0 to 100_0 inches range",
+          "outcome": "PASS"
+        },
+        {
+          "name": "valid profile inputs pass validation with clean result",
+          "outcome": "PASS"
+        },
+        {
+          "name": "velocity validation respects mps vs fps velocity limits",
+          "outcome": "PASS"
+        },
+        {
+          "name": "notes longer than 300 characters returns notes error",
+          "outcome": "PASS"
+        },
+        {
+          "name": "bullet length validation respects 0_20 to 3_00 inches range",
+          "outcome": "PASS"
+        },
+        {
+          "name": "invalid barrel twist invalidates full profile result",
+          "outcome": "PASS"
+        },
+        {
+          "name": "empty title returns title error",
+          "outcome": "PASS"
+        },
+        {
+          "name": "ssf elevation validation respects 0_5000 to 1_5000 range",
+          "outcome": "PASS"
+        },
+        {
+          "name": "out of range ballistic coefficient returns BC error",
+          "outcome": "PASS"
+        },
+        {
+          "name": "barrel twist validation respects 5 to 35 inches range",
+          "outcome": "PASS"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        },
+        {
+          "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCaseTest.kt",
+          "sha256": "d4e987a807d674cf67918560187f0850a20447d8cebfeea8910642715d3b94b0"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:43:03.382849+00:00",
+      "fresh_xml": true,
+      "outcome_record": "validate-2-outcome.json"
+    },
+    {
+      "class": "com.eli.ballisticspec.core.model.VelocityStringBoundaryTest.*",
+      "module": ":core:model",
+      "command": "& ./scripts/agent/run_test.ps1 -Class com.eli.ballisticspec.core.model.VelocityStringBoundaryTest.* -Module :core:model -q",
+      "native_exit": 0,
+      "started_utc": "2026-10-13T16:43:03.5566743Z",
+      "ended_utc": "2026-10-13T16:43:05.7820787Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:43:05.604Z",
+      "xml_source": "core\\model\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.core.model.VelocityStringBoundaryTest.xml",
+      "xml_sha256": "e3a04bc0392d41a1c5d052a72434f14ef7550d458b0fcfc20fe8a558432fcd4b",
+      "xml_snapshot": "velocity-2.xml.snapshot",
+      "testcases": [
+        {
+          "name": "blankAndMalformedRemainEmpty",
+          "outcome": "PASS"
+        },
+        {
+          "name": "mpsNaNRejects",
+          "outcome": "PASS"
+        },
+        {
+          "name": "mpsExactFloatAboveIntMaxRejects",
+          "outcome": "PASS"
+        },
+        {
+          "name": "fpsPositiveInfinityRejects",
+          "outcome": "PASS"
+        },
+        {
+          "name": "mpsPositiveInfinityRejects",
+          "outcome": "PASS"
+        },
+        {
+          "name": "ordinaryValuesKeepExistingRounding",
+          "outcome": "PASS"
+        },
+        {
+          "name": "nearTenStrictBoundaryAndOutsideKeepExistingPolicy",
+          "outcome": "PASS"
+        },
+        {
+          "name": "negativeFiniteAndZeroRemainSupported",
+          "outcome": "PASS"
+        },
+        {
+          "name": "mpsFiniteOverflowRejects",
+          "outcome": "PASS"
+        },
+        {
+          "name": "fpsNaNRejects",
+          "outcome": "PASS"
+        },
+        {
+          "name": "fpsNegativeInfinityRejects",
+          "outcome": "PASS"
+        },
+        {
+          "name": "fpsFiniteOverflowRejects",
+          "outcome": "PASS"
+        },
+        {
+          "name": "mpsNegativeInfinityRejects",
+          "outcome": "PASS"
+        },
+        {
+          "name": "fpsExactFloatAboveIntMaxRejects",
+          "outcome": "PASS"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        },
+        {
+          "path": "core/model/src/test/java/com/eli/ballisticspec/core/model/VelocityStringBoundaryTest.kt",
+          "sha256": "98199a6111e4e6a09449ab72a5fbbc29b8c5dfb8d70f6a664e07f7a3362a8902"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:43:05.701960+00:00",
+      "fresh_xml": true,
+      "outcome_record": "velocity-2-outcome.json"
+    },
+    {
+      "class": "AddEditProfileViewModelTest",
+      "module": ":feature:favorites:impl",
+      "command": "& ./scripts/agent/run_test.ps1 -Class AddEditProfileViewModelTest -Module :feature:favorites:impl -q",
+      "native_exit": 0,
+      "started_utc": "2026-10-13T16:41:43.2960711Z",
+      "ended_utc": "2026-10-13T16:41:49.4292864Z",
+      "init_script": false,
+      "di_bypass": false,
+      "tests": 81,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timestamp": "2026-10-13T16:41:45.119Z",
+      "xml_source": "feature\\favorites\\impl\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.ui.favorites.AddEditProfileViewModelTest.xml",
+      "xml_sha256": "9dc8b694f354fc30d9e838b69670f8cbdb7656fbb08634888e7a84beb5502b84",
+      "xml_snapshot": "viewmodel-1.xml.snapshot",
+      "testcases": [
+        {
+          "name": "restoredDraftReloadsUneditableLatitudeFromExistingProfile",
+          "outcome": "PASS"
+        },
+        {
+          "name": "onCaliberSelected updates ammo preset velocity BC and grain to match selected caliber",
+          "outcome": "PASS"
+        },
+        {
+          "name": "storedInvalidZeroPressureIsVisibleBlocksSaveAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04FormSystemNaNRetainsInvalidVelocityAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "zeroAzimuthDirtyStateCanReverseToStoredBaseline",
+          "outcome": "PASS"
+        },
+        {
+          "name": "zeroElevationOffsetDirtyStateCanReverseToStoredBaseline",
+          "outcome": "PASS"
+        },
+        {
+          "name": "b13InvalidAddPreservesListModificationAndSerializedDraftThenRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04ManualFiniteOverflowRetainsInvalidVelocityAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "zeroLookAngleDirtyStateCanReverseToStoredBaseline",
+          "outcome": "PASS"
+        },
+        {
+          "name": "editInitializesStoredZeroTemperature",
+          "outcome": "PASS"
+        },
+        {
+          "name": "initWithProfile with null profileId pre-fills form from ActiveSessionRepository",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04ManualMpsPositiveInfinityRetainsInvalidVelocityAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "editInitializesStoredZeroLookAngle",
+          "outcome": "PASS"
+        },
+        {
+          "name": "toggleMetricSystem toggles system and converts velocity value",
+          "outcome": "PASS"
+        },
+        {
+          "name": "b13InactiveUnsortedRawNodesRoundTripThroughDraftAndSave",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04ManualBlankTakesRequestedTagWithoutInventedValue",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04ManualPositiveInfinityRetainsInvalidVelocityAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "onNotesChanged truncates notes to 300 characters max",
+          "outcome": "PASS"
+        },
+        {
+          "name": "editInitializesStoredZeroCrosswind",
+          "outcome": "PASS"
+        },
+        {
+          "name": "b13InvalidLegacyTableStaysVisiblePreservesDraftBlocksSaveAndRemovalRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "initWithProfile with notes exceeding 300 characters sets notesErrorResId and disables save",
+          "outcome": "PASS"
+        },
+        {
+          "name": "editing velocity resets selectedAmmoPreset to custom load spec",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04ManualNaNRetainsInvalidVelocityAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "selecting caliber updates twist length and recalculates stability",
+          "outcome": "PASS"
+        },
+        {
+          "name": "b13NonfiniteLegacyTablesStayVisibleWithoutJsonEncodingAndRecover",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04ManualMalformedKeepsExistingEmptyNewTag",
+          "outcome": "PASS"
+        },
+        {
+          "name": "saveProfile when successful sets saveSuccess state and saves entity",
+          "outcome": "PASS"
+        },
+        {
+          "name": "editingUneditableZeroLatitudeSurvivesSave",
+          "outcome": "PASS"
+        },
+        {
+          "name": "onDistanceUnitChanged changes distance unit while preserving nominal distance value",
+          "outcome": "PASS"
+        },
+        {
+          "name": "storedInvalidZeroElevationOffsetIsVisibleBlocksSaveAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "editInitializesStoredZeroPressure",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04FormSystemPositiveInfinityRetainsInvalidVelocityAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "editInitializesStoredZeroElevationOffset",
+          "outcome": "PASS"
+        },
+        {
+          "name": "live textfield validation sets error res id immediately",
+          "outcome": "PASS"
+        },
+        {
+          "name": "zeroLevelDirtyStateCanReverseToStoredBaseline",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04FormSystemMpsNegativeInfinityRetainsInvalidVelocityAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "showSectionInfo and dismissSectionInfo update activeSectionInfo state",
+          "outcome": "PASS"
+        },
+        {
+          "name": "initWithProfile pre-fills AR10 gun type when changed on target screen",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04FormSystemMalformedKeepsExistingEmptyNewTag",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04FormSystemMpsNaNRetainsInvalidVelocityAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04FormSystemFiniteOverflowRetainsInvalidVelocityAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04FormSystemMpsFiniteOverflowRetainsInvalidVelocityAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "onVelocityUnitToggled converts velocity value between fps and mps",
+          "outcome": "PASS"
+        },
+        {
+          "name": "titleReversalDoesNotClearOutstandingZeroEdit",
+          "outcome": "PASS"
+        },
+        {
+          "name": "changing grain or velocity updates stability factor",
+          "outcome": "PASS"
+        },
+        {
+          "name": "metricVelocitySaveRetainsRawValueUnitAndCanonicalCalibration",
+          "outcome": "PASS"
+        },
+        {
+          "name": "editInitializesStoredZeroPowderTemperature",
+          "outcome": "PASS"
+        },
+        {
+          "name": "ResetForm resets all state to default empty form",
+          "outcome": "PASS"
+        },
+        {
+          "name": "DiscardDraft clears modified state and resets form",
+          "outcome": "PASS"
+        },
+        {
+          "name": "editInitializesStoredZeroAzimuth",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04ManualMpsNegativeInfinityRetainsInvalidVelocityAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "onAmmoPresetSelected auto fills caliber velocity BC and grain",
+          "outcome": "PASS"
+        },
+        {
+          "name": "newProfileZeroDefaultsRemainUnchanged",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04ManualNegativeInfinityRetainsInvalidVelocityAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "editInitializesStoredZeroLevel",
+          "outcome": "PASS"
+        },
+        {
+          "name": "zeroTemperatureDirtyStateCanReverseToStoredBaseline",
+          "outcome": "PASS"
+        },
+        {
+          "name": "sniper precision and zeroing validation updates error states and controls isSaveEnabled",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04ManualMpsFiniteOverflowRetainsInvalidVelocityAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "zeroPressureDirtyStateCanReverseToStoredBaseline",
+          "outcome": "PASS"
+        },
+        {
+          "name": "initWithProfile on new profile initializes with optimal gyroscopic stability",
+          "outcome": "PASS"
+        },
+        {
+          "name": "savedTitleDraftRestoresPersistedComplexZeroBaseline",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04ManualMpsNaNRetainsInvalidVelocityAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "editInitializesStoredZeroWindageOffset",
+          "outcome": "PASS"
+        },
+        {
+          "name": "editInitializesStoredZeroHumidity",
+          "outcome": "PASS"
+        },
+        {
+          "name": "zeroPowderTemperatureDirtyStateCanReverseToStoredBaseline",
+          "outcome": "PASS"
+        },
+        {
+          "name": "onTitleChanged updates title and sets isModified to true",
+          "outcome": "PASS"
+        },
+        {
+          "name": "storedInvalidZeroTemperatureIsVisibleBlocksSaveAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04FormSystemNegativeInfinityRetainsInvalidVelocityAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "saveProfile with invalid grain sets grainErrorResId",
+          "outcome": "PASS"
+        },
+        {
+          "name": "selecting ammo preset updates twist length and recalculates stability",
+          "outcome": "PASS"
+        },
+        {
+          "name": "switching from editing profile to adding profile opens fresh empty form",
+          "outcome": "PASS"
+        },
+        {
+          "name": "zeroing parameters validation updates error state and controls isSaveEnabled",
+          "outcome": "PASS"
+        },
+        {
+          "name": "zeroWindageOffsetDirtyStateCanReverseToStoredBaseline",
+          "outcome": "PASS"
+        },
+        {
+          "name": "zeroHumidityDirtyStateCanReverseToStoredBaseline",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04FormSystemBlankTakesRequestedTagAndOtherUnits",
+          "outcome": "PASS"
+        },
+        {
+          "name": "titleOnlySaveAndRecreatedEditRetainAllStoredComplexZeroFields",
+          "outcome": "PASS"
+        },
+        {
+          "name": "initWithProfile pre-fills velocity and ammo preset when adding new profile from target calibration with empty metadata",
+          "outcome": "PASS"
+        },
+        {
+          "name": "initWithProfile populates state correctly from editing profile",
+          "outcome": "PASS"
+        },
+        {
+          "name": "u04FormSystemMpsPositiveInfinityRetainsInvalidVelocityAndRecovers",
+          "outcome": "PASS"
+        },
+        {
+          "name": "zeroCrosswindDirtyStateCanReverseToStoredBaseline",
+          "outcome": "PASS"
+        },
+        {
+          "name": "process death restoration reconstructs form draft accurately",
+          "outcome": "PASS"
+        }
+      ],
+      "tested_source_pins": [
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt",
+          "sha256": "1ee80b0789ec605bf68da035b17e8fa246eeb686f1e3442d124ffac71e0476ac"
+        },
+        {
+          "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+          "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+          "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+        },
+        {
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+          "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+        }
+      ],
+      "xml_file_modified_utc": "2026-10-13T16:41:49.369352+00:00",
+      "fresh_xml": true,
+      "outcome_record": "viewmodel-1-outcome.json"
+    }
+  ],
+  "positive_RED": {
+    "class": "ProfileConstructorDefaultSaveCompatibilityTest",
+    "module": ":feature:favorites:impl",
+    "command": "& ./scripts/agent/run_test.ps1 -Class ProfileConstructorDefaultSaveCompatibilityTest -Module :feature:favorites:impl -q",
+    "native_exit": 1,
+    "started_utc": "2026-10-13T16:39:47.7503820Z",
+    "ended_utc": "2026-10-13T16:39:54.6120100Z",
+    "init_script": false,
+    "di_bypass": false,
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "timestamp": "2026-10-13T16:39:52.042Z",
+    "xml_source": "feature\\favorites\\impl\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.ui.favorites.ProfileConstructorDefaultSaveCompatibilityTest.xml",
+    "xml_sha256": "dfb5e575bf0a79937e5f455b7cc3a9653a9dcbf887c93bff60f69ce0d9214cfc",
+    "xml_snapshot": "positive-red-2.xml.snapshot",
+    "testcases": [
+      {
+        "name": "constructorDefaultValidSaveGeneratesIdentityActivatesAndPublishesOwnedSuccess",
+        "outcome": "FAIL"
+      }
+    ]
+  },
+  "positive_RED_tested_pins": "positive-red-tested-pins.json",
+  "withdrawn_policy_oracle": {
+    "method": "saveBeforeAnyAcceptedInitializationRejectsWithoutDefaultProfileEffects",
+    "disposition": "WITHDRAWN_POLICY_ORACLE",
+    "historical_and_current_failure_bytes_preserved": true
+  },
+  "unresolved_cleanup": {
+    "method": "alreadyStartedSuspendedDeletionCannotCompleteAfterBSelectsX",
+    "disposition": "UNRESOLVED_API_LIMITATION",
+    "reason": "Before-call guard cannot revoke already-started delete. Actual UI old URI reuse and disk unlink race unproved."
+  },
+  "original13_disposition": {
+    "supported_prior_failures_fixed": 10,
+    "held_save_control_PASS": 1,
+    "withdrawn_policy_FAIL": 1,
+    "started_delete_unresolved_FAIL": 1
+  },
+  "preservation": {
+    "baseline_records": 7991,
+    "unchanged": 7989,
+    "authorized_changes": [
+      {
+        "path": "docs/audits/math/reference/index.md",
+        "sha256": "d3054dc57e7038537fd7ceaad139e38dfacecd6ba7ea3423c70c9c54efdd4234",
+        "current_sha256": "ab3450e5c03f1c4df013a7618fb1ac0f9aad31ccfc78a8f2a53ca80211e38bf4"
+      },
+      {
+        "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+        "sha256": "0d3686b8a28b3ad7ec89611091ed5cf3c33de23b07e87e7c29620d044a4c1df4",
+        "current_sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+      }
+    ],
+    "unexpected_changes": [],
+    "missing": [],
+    "historical_packets": [
+      {
+        "packet": "docs/audits/math/reference/favorites-math-repair-v1/red-review-packet.json",
+        "sha256": "bdf67f68dae96c419d29b9060c1c40a1ac6b8c5b0dfd9ed584637150339be18d",
+        "artifacts": 343,
+        "unchanged_live": 343,
+        "metadata_aliases": [],
+        "mismatches": []
+      },
+      {
+        "packet": "docs/audits/math/reference/favorites-math-repair-green-v1/green-review-packet.json",
+        "sha256": "821854c7c796f7c76eaa4826a193ae89629f3f806c3209d156cc13eb93d46df2",
+        "artifacts": 95,
+        "unchanged_live": 94,
+        "metadata_aliases": [
+          {
+            "path": "docs/audits/math/reference/favorites-math-repair-green-v1/repair-report.md",
+            "raw_sha256": "b15017e99f7679fbcfc5f97e0135c513ac7f35c476739ef32de03555072afa58",
+            "live_sha256": "de595030c326949e48925d67301b968604267c151bdd4b3405f1097a8e81b759",
+            "resolution": "docs/audits/math/reference/favorites-green-metadata-v1/metadata-view-manifest.json"
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "packet": "docs/audits/math/reference/favorites-init-cleanup-red-v1/red-review-packet.json",
+        "sha256": "43d6a8fad3d9a2123633fd8c2d50369bed13138b643945b6948f3b52edf5351b",
+        "artifacts": 32,
+        "unchanged_live": 32,
+        "metadata_aliases": [],
+        "mismatches": []
+      },
+      {
+        "packet": "docs/audits/math/reference/favorites-readiness-cleanup-remediation-v1/remediation-review-packet.json",
+        "sha256": "e66917c7282bfc037dc1ea4a8d3beb6dffab069676f785aa228080bb7f208f8d",
+        "artifacts": 116,
+        "mismatches": []
+      }
+    ],
+    "gate": "PASS",
+    "frozen_oracles_and_original_tests_unchanged": true
+  },
+  "excluded_attempts": [
+    {
+      "record": "calculator-1-outcome.json",
+      "reason": "Historical XML suite timestamp despite newly written XML filesystem mtime; fresh_xml field from earlier mtime-only archival is superseded and this attempt contributes zero executed tests."
+    },
+    {
+      "record": "dormancy-1-outcome.json",
+      "reason": "Historical XML suite timestamp despite newly written XML filesystem mtime; fresh_xml field from earlier mtime-only archival is superseded and this attempt contributes zero executed tests."
+    },
+    {
+      "record": "prepare-1-outcome.json",
+      "reason": "Historical XML suite timestamp despite newly written XML filesystem mtime; fresh_xml field from earlier mtime-only archival is superseded and this attempt contributes zero executed tests."
+    },
+    {
+      "record": "save-1-outcome.json",
+      "reason": "Historical XML suite timestamp despite newly written XML filesystem mtime; fresh_xml field from earlier mtime-only archival is superseded and this attempt contributes zero executed tests."
+    },
+    {
+      "record": "select-1-outcome.json",
+      "reason": "Historical XML suite timestamp despite newly written XML filesystem mtime; fresh_xml field from earlier mtime-only archival is superseded and this attempt contributes zero executed tests."
+    },
+    {
+      "record": "validate-1-outcome.json",
+      "reason": "Historical XML suite timestamp despite newly written XML filesystem mtime; fresh_xml field from earlier mtime-only archival is superseded and this attempt contributes zero executed tests."
+    },
+    {
+      "record": "velocity-1-outcome.json",
+      "reason": "Historical XML suite timestamp despite newly written XML filesystem mtime; fresh_xml field from earlier mtime-only archival is superseded and this attempt contributes zero executed tests."
+    },
+    {
+      "record": "positive-red-1-exit.json",
+      "native_exit": 5,
+      "reason": "Sandbox AccessDenied before Gradle; zero tests"
+    }
+  ],
+  "documentation_gates": {
+    "verify-docs": {
+      "native_exit": 0
+    },
+    "verify-okf": {
+      "native_exit": 0
+    },
+    "indexes": {
+      "native_exit": 0
+    }
+  },
+  "review_handoff": {
+    "whole_files": 3,
+    "IDs": [
+      "B13",
+      "B17",
+      "B21",
+      "U03",
+      "U04",
+      "U06",
+      "U11",
+      "U19",
+      "U20",
+      "U22",
+      "U23"
+    ],
+    "holder_classification": "U06",
+    "anchors": [
+      "constructor-report.md",
+      "positive-oracle.json",
+      "matrix-summary.json",
+      "repair-only.diff",
+      "docs/audits/math/reference/favorites-readiness-cleanup-remediation-v1/remediation-review-packet.json"
+    ],
+    "routes_proofs_scans_ledgers": "Historical artifacts preserved; no live publication or approval in this phase"
+  },
+  "limits": [
+    "No full GREEN claim",
+    "DI creation NOT_RUN; normal harness without init script or Koin compileSafety bypass",
+    "UI/ADB/emulator/hardware/process-death/disk unlink/runtime/allocation NOT_RUN",
+    "Empirical/scientific accuracy UNVERIFIED",
+    "Failed-read fallback beyond approved cases NOT_RUN",
+    "APP-02 atomicity and B13 live temperature context OPEN",
+    "Conservative cleanup may retain orphan files"
+  ],
+  "artifacts": [
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/AddEditProfileViewModel.kt.current.snapshot",
+      "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/AddEditProfileViewModelTest.kt.current.snapshot",
+      "sha256": "1ee80b0789ec605bf68da035b17e8fa246eeb686f1e3442d124ffac71e0476ac"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/async-1-exit.json",
+      "sha256": "ae772fd60ce3e6f86e347bad97c04a5e88e5f71ac9fd0e4919ca01960de382b6"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/async-1-native.txt",
+      "sha256": "926b39121a64717358c3b96c724fcfe2fa0e4acf18a39405cbe2fec8ce0e0421"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/async-1-outcome.json",
+      "sha256": "7d7e44968cdaecaa74bf040bf17bae9fb8d5fbfd519e29bb52be4c11f29729d1"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/async-1.xml.snapshot",
+      "sha256": "cebf3d5a0c0668eae0a0641252ce8e5bc81d991f2cea7ded51ed4de91b798473"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/BallisticAmmunitionBallisticsSection.kt.current.snapshot",
+      "sha256": "82afeb910f188512b7aa59badf679dfe70fe2d6671284919609f14b919614be4"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/BallisticAmmunitionTemperaturePresentationTest.kt.current.snapshot",
+      "sha256": "3e8553895738884f54d61b0a2066c8405bebc4f1ec1ee399d0c69b26efda76ac"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/baseline-full.diff",
+      "sha256": "ac151da22ee4e03d85102fa82ec265316015547ccb2dbd371e73158cbef8c8e7"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/baseline-preservation.json",
+      "sha256": "ff1ccd896288e75a30fba1d5f9fb243cc50dcebdf3bcf34a7536bfe9a74a3703"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/baseline-status.txt",
+      "sha256": "8dad4616c99f2524d25d19b74ca981816ae9c417a001ab807ee555ad3ebc5af2"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/calculator-1-exit.json",
+      "sha256": "2584cd8810de348a0bc6f76a0f240276073eb725d24987a111a37d23e7de9f4a"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/calculator-1-native.txt",
+      "sha256": "0f4c09b09f107a09aa7f381be3a08553f7e783e5d671538b568eefac8a786596"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/calculator-1-outcome.json",
+      "sha256": "3a9a6f086046c9485ed34c40a2661a96d7a46cc66ca29f4295b0ab35f6f89390"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/calculator-1.xml.snapshot",
+      "sha256": "60cdcb88951a1718395ce2363ab364ead94736735a72587b218bd22f8427f341"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/calculator-2-exit.json",
+      "sha256": "632fc2f895e7109874b3c6f90ab625acea57745b0506a41333133d7bef17a530"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/calculator-2-native.txt",
+      "sha256": "9777feca28a27fc9fa68fab0307a93c2fd41f868e4998a7c7427265b85ae1810"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/calculator-2-outcome.json",
+      "sha256": "f28a3e73cbae4fd7f6f78b1aec479e8cfe041633a02dbfac2464fbef094c7666"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/calculator-2.xml.snapshot",
+      "sha256": "63cfabfae10ecc8e059b87b100592b8e08bac654f25eae08fd4a081f7c587780"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/capture-result.py",
+      "sha256": "c458d610a4c6c7119b71fbda526b04056a067d7dd31ca53d99d428c9cf44c3e7"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/cleanup-1-exit.json",
+      "sha256": "2901ff7050e6f4742c2a8cbb72d77b2aced002a8cf754bf2e6beb18dc40c92e3"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/cleanup-1-native.txt",
+      "sha256": "d9b9cbdbac2f28655fa6c2d5822bb011c62fb20445a3a9b8d436d4f6af2a2e98"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/cleanup-1-outcome.json",
+      "sha256": "b36b955231a7069c4b6ef737fe900b84da36f723f270f510343b10416d4c90ea"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/cleanup-1.xml.snapshot",
+      "sha256": "b58edf1081e97b58062c69fe0d6ae709eb631bcd5b974c45d67f8f3db0da2530"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/constructor-report.md",
+      "sha256": "ccbcd1b34867d2ade8284aed3145632f9e58ba60d45b6cde08154b38ce000b08"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/dormancy-1-exit.json",
+      "sha256": "8c84551c2a1443849d9143e4b5b567bc754d19e9bbe9b627dc0d3677591f1af1"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/dormancy-1-native.txt",
+      "sha256": "2786d8b4fb056db545d812354d106c03b92113a8387f39a3f76e021b34b4f598"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/dormancy-1-outcome.json",
+      "sha256": "9130c065217b799fc4579b7bb5e7b5a1d643700bca316a10483665ce13552c9e"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/dormancy-1.xml.snapshot",
+      "sha256": "c1bdefda24b158008ebf4b069031665c6be65a9bb2764cd2c74d5a344aac278e"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/dormancy-2-exit.json",
+      "sha256": "f43b4ff645e11b46be957b39fb231dd508daca52766a06e8fe45875c506d2518"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/dormancy-2-native.txt",
+      "sha256": "dec9ccddaa6e0514e3fb2e9cd0ba08c0ad8375cae40d7a38a049c751efa1dce6"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/dormancy-2-outcome.json",
+      "sha256": "6f889e84b7ba2f184cb11730618bf8e4036aafaac0273a2888417f780763ae32"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/dormancy-2.xml.snapshot",
+      "sha256": "0dd35626f7d8b4a7baeb26550b65f15eabee2374c15c2e19500347cde9e482ff"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/excluded-reused-xml.json",
+      "sha256": "adda2311f328d6305ca3b1a8f8d3fd2814103ad660967ee742171a2c702d59b6"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/index.md",
+      "sha256": "ab536a42a2b7fc1d9b921defc716ed7faf903c92d695021750795605c5aebd68"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/indexes-exit.json",
+      "sha256": "9c6f8e061953755102cfc1e6f23f44746af731c0449bbb1695f9423f1c48a539"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/indexes.log",
+      "sha256": "5a068df19adc18de5b745fbc12424e3fc51a8a5955e4944171e85878616568fa"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/matrix-summary.json",
+      "sha256": "540da2acf9ff07cf6dc7822efb1fcd88c3b53cde46fc12db177ec1e1f2701eee"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/MvTemperatureDormancyBoundaryTest.kt.current.snapshot",
+      "sha256": "d0f24bc63a0a31ad06855ea046b5ee1600c37f56238dbb036d42968b09f122b4"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/MvTemperatureNodeButtonTest.kt.current.snapshot",
+      "sha256": "5661483c312bd183d20a3205abd7be3d83082a8595c625bbb7c3618aebde397d"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/nodebutton-1-exit.json",
+      "sha256": "a927dc8d33e8cb06421e7eacab61b249a4e7b54c3b7b73a81aa5d9b173e962da"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/nodebutton-1-native.txt",
+      "sha256": "8cadfb0b9270e0fc0e88c55743bed042cc27f1279fa4971d36ba27412dac91d5"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/nodebutton-1-outcome.json",
+      "sha256": "cb20c989ea334607c0ea1c6f548dc6360994fcc6e6e853eca7ced7998dcfcf42"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/nodebutton-1.xml.snapshot",
+      "sha256": "2525a74342dd7721821e679b55e9def11f97b31d81ea4dd47501bbf84ec66d50"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/positive-green-1-exit.json",
+      "sha256": "9b81eb9025ee86b99becd42b5db46da006d358bba1fa7b34a1631b9a3bca3b01"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/positive-green-1-native.txt",
+      "sha256": "b6bdc8a56c795be194e4285daf9528226d37bed44390ddf3da774dc9278a7520"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/positive-green-1-outcome.json",
+      "sha256": "5d6bf74c8275aaf03aadd8334a226db2e65f2b9a33be79c09baef1e42d4b37f7"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/positive-green-1.xml.snapshot",
+      "sha256": "805cde14f0648e1363ec8db0df048ee29d349a0a2f6c03f36b60c65afa12caf8"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/positive-oracle.json",
+      "sha256": "fa85b36ba9c6f4ae8db14ed2ad38b119f55b4f63af173cad68adbe121d716853"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/positive-red-1-exit.json",
+      "sha256": "144a62a702d1298de38be3caf23368116a0ee577a66068d4e5f50a1ff3bd1b40"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/positive-red-1-native.txt",
+      "sha256": "bb6587271e4e73aab2a220f637d9e7fe1026976d194fa7ac391c326568d291b1"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/positive-red-2-exit.json",
+      "sha256": "c0c7a81f92198b784087807fb56fa9ae6b1ee52bbff6040591c215a5423cb624"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/positive-red-2-native.txt",
+      "sha256": "6c2b2fe47015bcadc306e2427071300de47adc4b8d257affd416cbf85744a949"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/positive-red-2-outcome.json",
+      "sha256": "f0bb3c81db10226a7ba33ecadf042eb00d8d5e67f89949db1eabc3c74e830aed"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/positive-red-2.xml.snapshot",
+      "sha256": "dfb5e575bf0a79937e5f455b7cc3a9653a9dcbf887c93bff60f69ce0d9214cfc"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/positive-red-tested-pins.json",
+      "sha256": "810e827d60cf0d6944f45b2accd51777fddd74cbea8958900f7eb3969db572eb"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/prepare-1-exit.json",
+      "sha256": "29a48a4bff57132d64b43f470d1f2f07bf90fe999f456665b66ad343cf779abe"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/prepare-1-native.txt",
+      "sha256": "5fba9e8b7c6d944ccf507ce3fc8e3ed0d38e2be06db9f1a9a85557b5d4b420a1"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/prepare-1-outcome.json",
+      "sha256": "d0fe64ea08556a5eb064fd4ecadbdf0f12667bd85032d027deef6282e02b3bbf"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/prepare-1.xml.snapshot",
+      "sha256": "d21a2f2557c5c8ffe0028c0cbe7dbbba3a005661e809d7fc73b60725004ff63a"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/prepare-2-exit.json",
+      "sha256": "ad6adfb457bfe603d9e856ad60f9bfc5df49eef16f3c152530209687f7fc9a53"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/prepare-2-native.txt",
+      "sha256": "132a52c42ab675e24c73ffc311dea88b47426cdbae9aa2376d74e9d6dbb39056"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/prepare-2-outcome.json",
+      "sha256": "2fd9df9c8dfe104454e7bad94f493b4cb38068fd775533a7f55490f7078252c0"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/prepare-2.xml.snapshot",
+      "sha256": "2cbcc63278dc64e8ca9529af26920edb04edba8777023ba53689f4eedf0d897c"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/PrepareProfileDraftUseCaseTest.kt.current.snapshot",
+      "sha256": "75127f95969d1110acaee1fb236375260e6708038b4d6f60ff4c2a6c16063c93"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/presentation-1-exit.json",
+      "sha256": "c856d12fbde35494ac9f7a1cbe36fec6c0d0df7920a3c1ac12e7fdd57cd042ef"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/presentation-1-native.txt",
+      "sha256": "77428d3a56d0b495c15bd12eb112d7f5d78b6a7e51aaa210e6fb17d133f8e991"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/presentation-1-outcome.json",
+      "sha256": "9df67d512b6f63db3cb92b023335371d550be98e8e8616809219d5794e65f57d"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/presentation-1.xml.snapshot",
+      "sha256": "4c882a24b63a9e30b711e785c51e2785b23b46d9f6535689a2068cae65937918"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/preservation.json",
+      "sha256": "256c63715df901b7cc4bdb763dc1775975d3261079ef37aa3dfea0a73baf65b3"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/ProfileAsyncPublicationTest.kt.current.snapshot",
+      "sha256": "d7b770c1a486cbeb5a495663781ffe83242315a2d5fd494cbf79f0afb1d71350"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/ProfileConstructorDefaultSaveCompatibilityTest.source.snapshot",
+      "sha256": "1b30af27cba9b410e84d59e607c5df4b4868e2cdc1589396f3aac8e51d0f0fde"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/ProfileDraftStabilityCoherenceTest.kt.current.snapshot",
+      "sha256": "33a7002b067ff152290b4838e39453aae6e9ad037386268b0c9527bdefe39893"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/ProfileFormOperationOwnership.kt.before.snapshot",
+      "sha256": "0d3686b8a28b3ad7ec89611091ed5cf3c33de23b07e87e7c29620d044a4c1df4"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/ProfileFormOperationOwnership.kt.current.snapshot",
+      "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/ProfileFormSnapshotMapperTest.kt.current.snapshot",
+      "sha256": "37f18d8776ba0a1a64272d52ab879b1f41a27329c38309ea60e022e3a06708b0"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/ProfileImageCleanupLivenessTest.kt.current.snapshot",
+      "sha256": "0a350d3ef071b10f7a3e2b2bf2bdaba86e0684435b5ba5bd3f2793e332cc5f05"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/ProfileInitializationSaveEligibilityTest.kt.current.snapshot",
+      "sha256": "788e4ae87bca1c3c6c919bb210e8fccb05edeb20d35260780d7f5d48a4452615"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/readiness-1-exit.json",
+      "sha256": "806e774d0378e9d3e96662297832c5ab31f29b0d5616c8c0ea9814f4031dfe81"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/readiness-1-native.txt",
+      "sha256": "59611e613f80646e61b7f7cb960c84b661c0d0bd65e0c1c5403793c2d8e3eb60"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/readiness-1-outcome.json",
+      "sha256": "03b706ffec74970feb880689acb2c901c51aad9a061cf285496b317e95cfcf65"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/readiness-1.xml.snapshot",
+      "sha256": "ea0d0e4015a810207a7ebe7bef55c56dfb18492f0aa5dc99f5a260edba5290f1"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/repair-only.diff",
+      "sha256": "76f4f9d8f35ba6397562b42ba55fcc9a028f6b49bf6c03b50402abbdc98708ba"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/run-fresh-retries.ps1",
+      "sha256": "4252f4fcb234760b285a98b20a18d8c6f0f38b4cd25f6c29c2bda9053adeafbf"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/run-matrix.ps1",
+      "sha256": "7fa327b79bf8801a49fff0a87869de47ef4288cf85aad3bf6a84dc11dda6c3e9"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/run-named.ps1",
+      "sha256": "6c06258dc98bec040a78e3f87b2eb07cddea6e5f7ccd1fdb9404c050d5bbc217"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/save-1-exit.json",
+      "sha256": "ec4fbe709c470c36c11d81af0e08ac07f885402f46d260e5d6c86313f005a096"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/save-1-native.txt",
+      "sha256": "6d8a05ea44d26d2e9f63d2281b4c1b12f3964d94c46b2ca52b79144eb490d0c9"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/save-1-outcome.json",
+      "sha256": "61d6a628ff9ed24dd4dc6bc43c47ed639182676b40400a9e05236ef795719567"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/save-1.xml.snapshot",
+      "sha256": "4bd76b85ea5aa4ea1d606c13bef4cff235604b2d30b78e4e64f798d3bbd75480"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/save-2-exit.json",
+      "sha256": "083265e2a07e734589092b3d05e6f9b1298ac1b4c3be75e8a8927def838e52fc"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/save-2-native.txt",
+      "sha256": "62cd5101defc8f0f164a48ff7eb799d46cbd0e35f8b61c1806bc8dcd0a6eee87"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/save-2-outcome.json",
+      "sha256": "2d790d3230f0d3cf88db9862795865970a50dd03bcbdf1519d04d7e44280194f"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/save-2.xml.snapshot",
+      "sha256": "642d71cee867a3a10863c243f800ca5598af05d7f7bb53a763feba5a7fd91e41"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/SaveFavoriteProfileUseCaseTest.kt.current.snapshot",
+      "sha256": "2967ab0ff4f9dfd2a7c3ed4ac9a9c69b097d039d9cecdc9d37502c6c4cee29ca"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/select-1-exit.json",
+      "sha256": "11158800cd839dae7036dd4f7830c24c464d62458bb2fe3d30b825e86884ca31"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/select-1-native.txt",
+      "sha256": "abdb9b04df70797c8c975c4d6197b28ec179348604d26cba5a91d1b42f455dd1"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/select-1-outcome.json",
+      "sha256": "083f8fc382831b041f58dc3f9aee5f4ebd39a5479e5d9f081a879eee36d79809"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/select-1.xml.snapshot",
+      "sha256": "9b138b3808d49224ddf32b3932a9a5acd3dfc2a4d7374eff9b44dc5703c50054"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/select-2-exit.json",
+      "sha256": "f369abedcfe6d603f3357a8a545f36a3eef60cbf46ff836e909826b9589fd5ec"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/select-2-native.txt",
+      "sha256": "4b88c98a30b9a710a828308130e4217e4fc5c1af693983d379aadeadad357be5"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/select-2-outcome.json",
+      "sha256": "94ee454923fc2f967927acc61f62cd4faf40b8f117f95205c31a47ae8071d44a"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/select-2.xml.snapshot",
+      "sha256": "bcd16fec4150a85cc890efd813b2ac2f1589a8b048726b849b86152e404dd078"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/SelectActiveProfileUseCaseTest.kt.current.snapshot",
+      "sha256": "7bd61c9a353d3f7aa5c11897a77861df098d67d8f482262461b830f9a69bbcb1"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/snapshot-1-exit.json",
+      "sha256": "903ff35a14568c938fc339cd5023e8195d0b098662b5e6ebc8090079394fed36"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/snapshot-1-native.txt",
+      "sha256": "40e3229042a00bd524f90495ebf82b23c764434e8f2fc2c48ecda16aa23e48f6"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/snapshot-1-outcome.json",
+      "sha256": "bc920a5dfebc2b23ea488838252a61be4547bde4be7fe30ee777fdd75e886c7e"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/snapshot-1.xml.snapshot",
+      "sha256": "38a93c8adda4134d3caf9837d0c4e6b0fbab83d06afe98c62aef631b0059eef6"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/stability-1-exit.json",
+      "sha256": "9afa845009f16a4ef8d710c7ee33ef6896c8a9f8a8dcdc9e59ab14260de616ef"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/stability-1-native.txt",
+      "sha256": "e2f57ead368d74e23f9f4afdefc6d03c1c8bb29c9a1ecaa1cecc5d51f88d4bf9"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/stability-1-outcome.json",
+      "sha256": "5097ff460c1e6301158d256641ee25b2b0ff4f278d3d11e27bfbed26ceb6da66"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/stability-1.xml.snapshot",
+      "sha256": "3637435f2f850acb0402690aa671a8c3870a7c339551159ce98da948f22a08c5"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/StabilityCalculatorTest.kt.current.snapshot",
+      "sha256": "b854ddcd2339069e13d664f288ec876729ac8be1ccaccaf9590d7defd0257eba"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/units-1-exit.json",
+      "sha256": "bc1f01e7471812058502228707b8d21ddd877f42acba2753224f00c8ff1d1649"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/units-1-native.txt",
+      "sha256": "c894ea692ec4520006d610c56d744579d247f27fd700831697083a7ca6510298"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/units-1-outcome.json",
+      "sha256": "53497aabfb4d1447ee71c6cd2b6aa0f483e5c4d2ee4ce1137333ccc18f8585f0"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/units-1.xml.snapshot",
+      "sha256": "2b94efc55b4939106daf128b31829268961487ee4f78ebe2ae8037c5f209e4d2"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/UnitSystemInvariantsIntegrationTest.kt.current.snapshot",
+      "sha256": "4a74354ccd65286cd5821cd2016496d005ac8e2d45688ae1f0b566c983e1200a"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/validate-1-exit.json",
+      "sha256": "1d1bcca2e2748531728f8e0cef5bc75e542cc6e6e6fb1d1aad7753a679cb9307"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/validate-1-native.txt",
+      "sha256": "9b5fb5e3722184b06bb83e9f0272da71c90db3f8cead7e35b0e94b1c2a106897"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/validate-1-outcome.json",
+      "sha256": "ebbcbd6794bed0ac80308f1b9e7a55dfad5d6d67f9a55774670bb031453a85c5"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/validate-1.xml.snapshot",
+      "sha256": "d6531950a0abfebbbf1d71bcafc78c6136dadb4c3eca64280b5d173eea681103"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/validate-2-exit.json",
+      "sha256": "e86961fa4848f29be0a50071b269651e91faae28f45bd9d294bbf2831efd6082"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/validate-2-native.txt",
+      "sha256": "63d845745ddcd4d6bef2268ce49899a2bdb7e4c037e7d9648a66f443a6698381"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/validate-2-outcome.json",
+      "sha256": "bc7f126422675cd9a302a41c5a8cfa499d7250ecfb9800ba8add009453f0b498"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/validate-2.xml.snapshot",
+      "sha256": "d699d9f9f94b2e1f549461f9375afeaf92400e49fb0ca6f48333bd5ef21718fa"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/ValidateProfileInputUseCaseTest.kt.current.snapshot",
+      "sha256": "d4e987a807d674cf67918560187f0850a20447d8cebfeea8910642715d3b94b0"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/velocity-1-exit.json",
+      "sha256": "a435c74a9ec743662314d5b9bf8009b0d6b48a1833be8bcc4622a34c11ff7d64"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/velocity-1-native.txt",
+      "sha256": "84a57ef0d4873fbf299eed0f481f3fcdc65da6f14e65935c0ee585364e1de2c0"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/velocity-1-outcome.json",
+      "sha256": "a013045fa6253e6277856253753dc25f5ee9d5dcd3caf0a329b3aa0aa76125ec"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/velocity-1.xml.snapshot",
+      "sha256": "ff5971c6ad832162711f2ea9623d64c75d3dccaf810fb18fc56ab43856701085"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/velocity-2-exit.json",
+      "sha256": "8706a459c1b448ae1b385506ca78e41e42a61de267ce487f75eb287ed16c6399"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/velocity-2-native.txt",
+      "sha256": "272df1564629e4ede76e59c4bbf45f477b2b67a54598745dc4056f85f2f147de"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/velocity-2-outcome.json",
+      "sha256": "273bf929077117bce83ae763de7f133da502c4c76904060717a2292e0a6e6d74"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/velocity-2.xml.snapshot",
+      "sha256": "e3a04bc0392d41a1c5d052a72434f14ef7550d458b0fcfc20fe8a558432fcd4b"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/VelocityStringBoundaryTest.kt.current.snapshot",
+      "sha256": "98199a6111e4e6a09449ab72a5fbbc29b8c5dfb8d70f6a664e07f7a3362a8902"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/verify-docs-exit.json",
+      "sha256": "9c6f8e061953755102cfc1e6f23f44746af731c0449bbb1695f9423f1c48a539"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/verify-docs.log",
+      "sha256": "cac2bd199565d1c4f3946ad394df60f8e1c861a266d54c239fb39e89365e416a"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/verify-okf-exit.json",
+      "sha256": "9c6f8e061953755102cfc1e6f23f44746af731c0449bbb1695f9423f1c48a539"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/verify-okf.log",
+      "sha256": "b9ddafebc1fc17ce91157b1e649642cdf3a77cb96c3463c348f921943aa48c48"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/viewmodel-1-exit.json",
+      "sha256": "589a2d318a74263aabab63f18bf5dc39ddc86feedcf2ad609170ec4ee59e22b3"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/viewmodel-1-native.txt",
+      "sha256": "d826602793e9f3b5ecf5d5c53a2346abc4df97e313811a115837a59bce448f00"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/viewmodel-1-outcome.json",
+      "sha256": "257d926f645f753a0806151b97f0ddd5f8a14337ffb08939085a2968a37f0520"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-constructor-compat-v1/viewmodel-1.xml.snapshot",
+      "sha256": "9dc8b694f354fc30d9e838b69670f8cbdb7656fbb08634888e7a84beb5502b84"
+    }
+  ],
+  "tested_source_pin_qualification": "VM and holder are per-run pinned; capture allowlist typo omits actual BallisticAmmunitionBallisticsSection.kt. Unchanged section baseline/final SHA256 82AFEB910F188512B7AA59BADF679DFE70FE2D6671284919609F14B919614BE4 and snapshot/preservation bind it. Already captured outcomes and helper bytes are retained; no per-run section-pin claim."
+}

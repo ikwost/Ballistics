@@ -1,0 +1,30 @@
+{
+  "first_source_write_attempt": "AssertionError at old-span count: CRLF literal did not match actual LF source; no source write reached",
+  "corrected_attempt": "source-derived line endings corrected, numerical fixtures/oracles untouched",
+  "early_green": {
+    "status": "NOT_VERIFIED/unusable as before-or-after repaired evidence",
+    "reason": "launch began before successful patch and patch overlapped running invocation; compiler read-source window unknown",
+    "native_exit": {
+      "class": "ParTimeDecimalExpansionBoundaryTest",
+      "di_correctness": "NOT_RUN under invocation-only compileSafety bypass",
+      "exit": 0,
+      "module": ":app",
+      "fresh_xml": true,
+      "counts": {
+        "skipped": "0",
+        "errors": "0",
+        "tests": "10",
+        "failures": "0"
+      },
+      "started_utc": "2026-10-12T11:08:11.3766781Z",
+      "runner_log": "emitted summaries/excerpts, not complete Gradle stdout/stderr"
+    },
+    "xml_artifact": "a08-decimal-v1-green.xml",
+    "source_hash_window": [
+      "472EE9B8E5BC3B2DB9F031F8243ADB5F1550029F5471AE26B6F1A731C83F7B76",
+      "0FAC595F112CC01B14741959B329E15E57F79205BD9469575FEC9FBD8427C6DC"
+    ],
+    "patch_snapshot_written_utc": "2026-10-12T11:08:52.490007+00:00"
+  },
+  "accepted_green": "green2 launched after patch complete, no source writes during test"
+}

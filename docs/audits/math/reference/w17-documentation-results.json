@@ -1,0 +1,16 @@
+{
+  "verify_docs_exit": 0,
+  "docs": 282,
+  "references": 1474,
+  "explicit_resources": 205,
+  "referenced_test_files": 18,
+  "modules": 22,
+  "roles": 7,
+  "okf_concepts": 33,
+  "okf_failures": 0,
+  "old_prefixes_exact": 6,
+  "source_pins_exact": 115,
+  "protected_history_exact": 4613,
+  "unrelated_tracked_binary_diff_exact": true,
+  "qualification": "No resources/helpers changed; strings/tool regression gates NOT_RUN (not applicable). Empirical accuracy, performance/allocations, physical devices and DI creation remain NOT_RUN."
+}

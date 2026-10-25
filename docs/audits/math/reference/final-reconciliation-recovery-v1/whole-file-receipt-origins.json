@@ -1,0 +1,83 @@
+{
+  "utc": "2026-10-15T17:06:02.452000+00:00",
+  "origins": [
+    {
+      "recoveredOrdinal": 33651,
+      "wrapper": "docs/audits/math/reference/final-reconciliation-recovery-v1/original-recovered-wrapper-33651.json.snapshot",
+      "wrapperSha256": "64a726ece97ad00df820ea7cacbc7d858e5aa0f07979e6b6f328a00b55eec173",
+      "originalLocator": {
+        "session_path": "C:\\Users\\ikwos\\.codex\\sessions\\2026\\10\\01\\rollout-2026-10-01T16-20-42-01a0f79f-d0f2-7240-b4cb-6a0353597ef9.jsonl",
+        "physical_line_1based": 33652,
+        "json_ordinal": 33651,
+        "raw_line_sha256": "27a4a2313d28b9f6c3f195b7ece1e42cc9b8ba7d60b54e94f759406109ad6120"
+      }
+    },
+    {
+      "recoveredOrdinal": 39362,
+      "wrapper": "docs/audits/math/reference/final-reconciliation-recovery-v1/original-recovered-wrapper-39362.json.snapshot",
+      "wrapperSha256": "80f2117e0fb8b43f794f8f304274969767133d8f51c10a9540e753a3288618f9",
+      "originalLocator": {
+        "session_path": "C:\\Users\\ikwos\\.codex\\sessions\\2026\\10\\01\\rollout-2026-10-01T16-20-42-01a0f79f-d0f2-7240-b4cb-6a0353597ef9.jsonl",
+        "physical_line_1based": 39363,
+        "json_ordinal": 39362,
+        "raw_line_sha256": "67885e670160d32b9e81d2aedb1cbfe1ab706dc8edbc179b62afa1d2303ef931"
+      }
+    },
+    {
+      "recoveredOrdinal": 35935,
+      "wrapper": "docs/audits/math/reference/final-reconciliation-recovery-v1/original-recovered-wrapper-35935.json.snapshot",
+      "wrapperSha256": "c837a7b5e88a4cccb7205bfdf82263b2e71155d23045a188da8bea2c98d9deb5",
+      "originalLocator": {
+        "session_path": "C:\\Users\\ikwos\\.codex\\sessions\\2026\\10\\01\\rollout-2026-10-01T16-20-42-01a0f79f-d0f2-7240-b4cb-6a0353597ef9.jsonl",
+        "physical_line_1based": 35936,
+        "json_ordinal": 35935,
+        "raw_line_sha256": "75e4f7a89f625000e4bdc2a2f82629205bbe89512352a29f779b6f8176f37454"
+      }
+    },
+    {
+      "recoveredOrdinal": 36779,
+      "wrapper": "docs/audits/math/reference/final-reconciliation-recovery-v1/original-recovered-wrapper-36779.json.snapshot",
+      "wrapperSha256": "fafa3a644d7ac8999afb2a061519a628c859f3e336c01ffb1782c254f917cefb",
+      "originalLocator": {
+        "session_path": "C:\\Users\\ikwos\\.codex\\sessions\\2026\\10\\01\\rollout-2026-10-01T16-20-42-01a0f79f-d0f2-7240-b4cb-6a0353597ef9.jsonl",
+        "physical_line_1based": 36780,
+        "json_ordinal": 36779,
+        "raw_line_sha256": "ce4ad44d261f68992cc91ab2cbda5e6bb8db108b9d165644402d28fefcbb109d"
+      }
+    },
+    {
+      "recoveredOrdinal": 39108,
+      "wrapper": "docs/audits/math/reference/final-reconciliation-recovery-v1/original-recovered-wrapper-39108.json.snapshot",
+      "wrapperSha256": "3adc668590d180e68eb5149b170073ee866b9a3df62ee6271936b0abf3df9418",
+      "originalLocator": {
+        "session_path": "C:\\Users\\ikwos\\.codex\\sessions\\2026\\10\\01\\rollout-2026-10-01T16-20-42-01a0f79f-d0f2-7240-b4cb-6a0353597ef9.jsonl",
+        "physical_line_1based": 39109,
+        "json_ordinal": 39108,
+        "raw_line_sha256": "8df6d6605bf92045f386519a60ba05b37b6e484d9f650982389a92aac3fcbee9"
+      }
+    },
+    {
+      "recoveredOrdinal": 37886,
+      "wrapper": "docs/audits/math/reference/final-reconciliation-recovery-v1/original-recovered-wrapper-37886.json.snapshot",
+      "wrapperSha256": "ee3383b8967db20a242765c3770e808f118cfbb83f473de735575eaed8935d3d",
+      "originalLocator": {
+        "session_path": "C:\\Users\\ikwos\\.codex\\sessions\\2026\\10\\01\\rollout-2026-10-01T16-20-42-01a0f79f-d0f2-7240-b4cb-6a0353597ef9.jsonl",
+        "physical_line_1based": 37887,
+        "json_ordinal": 37886,
+        "raw_line_sha256": "2f00780400e0c21910d9d022e4f1d3f87472c1c6188992d7d9bb7fa04521d8a9"
+      }
+    },
+    {
+      "recoveredOrdinal": 38711,
+      "wrapper": "docs/audits/math/reference/final-reconciliation-recovery-v1/original-recovered-wrapper-38711.json.snapshot",
+      "wrapperSha256": "d450f9d2cc9cbcf2ca54ac5b6ed6db02f9967ba46e07d46fa2ecf205a916e9b5",
+      "originalLocator": {
+        "session_path": "C:\\Users\\ikwos\\.codex\\sessions\\2026\\10\\01\\rollout-2026-10-01T16-20-42-01a0f79f-d0f2-7240-b4cb-6a0353597ef9.jsonl",
+        "physical_line_1based": 38712,
+        "json_ordinal": 38711,
+        "raw_line_sha256": "c5294a4b9ab38f167641e28eea735571c7ca2e47bec1158ce19844da9b18d0e4"
+      }
+    }
+  ],
+  "reviewerDecisions": "Historical complete HIGH receipts; recording current exact hashes/anchors does not make a new review. SHA hex spelling will be lowercased only in scanner projection; original literal rows and Target decision spelling retained."
+}

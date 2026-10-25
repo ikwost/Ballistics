@@ -1,0 +1,55 @@
+import org.gradle.api.artifacts.component.ProjectComponentIdentifier
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
+
+gradle.projectsEvaluated {
+    def records = java.util.Collections.synchronizedList([])
+    def problems = java.util.Collections.synchronizedList([])
+    def features = ['target', 'ballistics', 'favorites', 'settings', 'shottimer', 'hitfactor', 'sniper']
+    def ownedChecks = features.collect { feature ->
+        def owner = gradle.rootProject.project(":feature:${feature}:impl")
+        owner.tasks.register('verifyFeatureModuleBoundariesOwned') {
+            group = 'verification'
+            doLast {
+                def inspect = { String name, boolean testFixture ->
+                    def configuration = owner.configurations.getByName(name)
+                    if (!configuration.canBeResolved) throw new GradleException("Not resolvable: ${owner.path}:${name}")
+                    def result = configuration.incoming.resolutionResult
+                    def unresolved = result.allDependencies.findAll { it instanceof UnresolvedDependencyResult }
+                    unresolved.each { problems.add("Unresolved ${owner.path}:${name}: ${it.attempted}: ${it.failure.message}") }
+                    def projects = result.allComponents.collect { it.id }
+                        .findAll { it instanceof ProjectComponentIdentifier }
+                        .collect { it.projectPath }.unique().sort()
+                    def hasData = projects.contains(':core:data')
+                    records.add([module: owner.path, configuration: name, testFixture: testFixture, projects: projects])
+                    if (hasData != testFixture) {
+                        problems.add("${owner.path}:${name}: core:data ${hasData ? 'present on production classpath' : 'missing from real-data test fixtures'}")
+                    }
+                }
+                ['debug', 'release'].each { variant ->
+                    ['CompileClasspath', 'RuntimeClasspath'].each { suffix -> inspect("${variant}${suffix}", false) }
+                }
+                if (feature in ['target', 'ballistics', 'favorites']) {
+                    ['debugUnitTestCompileClasspath', 'debugUnitTestRuntimeClasspath'].each { inspect(it, true) }
+                }
+            }
+        }
+    }
+    gradle.rootProject.tasks.register('verifyFeatureModuleBoundaries') {
+        group = 'verification'
+        description = 'Reject data implementations on all seven production feature variant classpaths.'
+        dependsOn(ownedChecks)
+        doLast {
+            records.sort { a, b -> (a.module + a.configuration) <=> (b.module + b.configuration) }
+            def evidence = [utc: java.time.Instant.now().toString(), records: records, problems: problems]
+            def json = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(evidence))
+            def output = System.getenv('BOUNDARY_GRAPH_OUTPUT')
+            if (output) {
+                java.nio.file.Files.write(new File(output).toPath(), json.getBytes(java.nio.charset.StandardCharsets.UTF_8), java.nio.file.StandardOpenOption.CREATE_NEW)
+            }
+            println(json)
+            if (!problems.empty) throw new GradleException("Feature module boundary failure: ${problems.join('; ')}")
+            if (records.size() != 34) throw new GradleException("Expected 28 production and six test-fixture classpaths, got ${records.size()}")
+            println('PASS: 28 resolved production variant classpaths exclude core:data; six real-data test classpaths retain it')
+        }
+    }
+}

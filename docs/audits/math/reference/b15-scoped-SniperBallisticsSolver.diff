@@ -1,0 +1,19 @@
+--- docs\audits\math\reference\b15-before-SniperBallisticsSolver.kt
++++ core\domain\src\main\java\com\eli\ballisticspec\domain\util\SniperBallisticsSolver.kt
+@@ -187,14 +187,11 @@
+             zeroTemperatureCelsius = zeroConditions.temperatureCelsius,
+             zeroStationPressureHpa = zeroConditions.stationPressureHpa
+         )
+-        val boreVector = VectorBallisticsEngine.solveBoreVector(
++        val boreVector = VectorBallisticsEngine.solveBoreVectorAtDryZeroAtmosphere(
+             zeroParams = zeroParams,
+             v0Mps = calibratedMuzzleVelocityMps,
+             dragModel = dragModel,
+-            bc = bc,
+-            bulletMassKg = bulletMassKg,
+-            bulletDiameterM = caliberDiameterInches * INCH_TO_METER,
+-            barrelTwistInches = barrelTwistInches ?: 10.0f
++            bc = bc
+         )
+         val thetaBore = boreVector.elevationRad
+ 

@@ -1,0 +1,2989 @@
+{
+  "docs/audits/math/reference/a08-decimal-v1-combined-review-packet-v2.json": {
+    "pin_count": 164,
+    "unresolved": [],
+    "pins": [
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-after-full.diff",
+        "sha256": "8F1335BD6EF68902CB6469D2F8E283B780778F084C6AEA64360315FFB92A43A0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-after-ParTimeDialog.kt.snapshot",
+        "sha256": "0FAC595F112CC01B14741959B329E15E57F79205BD9469575FEC9FBD8427C6DC",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-after-status.snapshot",
+        "sha256": "CE31F4D7233567CA4628F9EB5FD6F7F23146CA4276CED2DE0587FCC4D9E6A219",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline-exit.json",
+        "sha256": "B83C42EE908A5BD29C0A4FD86327BF2AA9954FF8FC3B40CEE05561105F0C52BE",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline.init.gradle",
+        "sha256": "A82F429229177E134DB2BA4DF03076768084FB91F92D5103F127820C9F3AAFBF",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline.log",
+        "sha256": "C138C8C5D70BA5647D36451CD62B96E724C11D8F17AEDC9D0E823716D009001B",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_app_compileDebugKotlin.json",
+        "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_app_compileDebugUnitTestKotlin.json",
+        "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_core_data_compileDebugKotlin.json",
+        "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_core_designsystem_compileDebugKotlin.json",
+        "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_core_navigation_compileDebugKotlin.json",
+        "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_core_ui_compileDebugKotlin.json",
+        "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_feature_ballistics_api_compileDebugKotlin.json",
+        "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_feature_ballistics_impl_compileDebugKotlin.json",
+        "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_feature_favorites_api_compileDebugKotlin.json",
+        "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_feature_favorites_impl_compileDebugKotlin.json",
+        "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_feature_hitfactor_api_compileDebugKotlin.json",
+        "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+        "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_feature_settings_api_compileDebugKotlin.json",
+        "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_feature_settings_impl_compileDebugKotlin.json",
+        "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_feature_shottimer_api_compileDebugKotlin.json",
+        "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_feature_shottimer_impl_compileDebugKotlin.json",
+        "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_feature_sniper_api_compileDebugKotlin.json",
+        "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_feature_sniper_impl_compileDebugKotlin.json",
+        "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_feature_target_api_compileDebugKotlin.json",
+        "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-executed_feature_target_impl_compileDebugKotlin.json",
+        "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-exit.json",
+        "sha256": "3B00EBAE1541B2F8147E9AF7DA7F525F577C1E1DFBFADE540D0CAACA9884AD6D",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-koin_app-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-koin_feature_shottimer_impl-diagnostic.json",
+        "sha256": "41BF4A8E30A5322076791B378BC5C3877E4A9A37EB38054427422CA249E9409A",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2-selected.json",
+        "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2.init.gradle",
+        "sha256": "3B6E5DBCE5701A426C21320EAD784B44C3BB78A700BF21504B51CDF168FD3BC5",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2.log",
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-baseline2.xml",
+        "sha256": "48CB125BC3FC22AF9E15B712C148E36DA6974CDB39805FF96362A24ED587D568",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-before-docs_architecture_implementation-status.md.snapshot",
+        "sha256": "C9863FC038C5DB52C10A2E5C86EFAD19E6643C16A1432D9285CF75A161D30B74",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-before-docs_audit-remediation.md.snapshot",
+        "sha256": "85DE5F235AD27EDE72C6EED96C81DC38FD5E436FF14F0770A099D005A8B20AC6",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-before-docs_audits_math_evidence.md.snapshot",
+        "sha256": "4F60A0810F7F8BD4EEF444E8C52CCA0FFCBFFCBD13C5CE46E666EDAC6B433F04",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-before-docs_audits_math_inventory.md.snapshot",
+        "sha256": "4D28D9B464F6CB294A14E0439971D94ADCF9D99D906E6F65510183AB42DDC79C",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-before-docs_audits_math_report.md.snapshot",
+        "sha256": "9659260A91ADD294B0C84731E68D242B0B958FB2640DC821BBF5910C6A14F839",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-before-docs_features_shot-timer.md.snapshot",
+        "sha256": "0B91619F91EBE5F6427C9A813782F4F05C3FE0CFA0FFE1C8C9F928DC7F73E344",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-before-feature_shottimer_impl_src_main_java_com_eli_ballisticspec_shottimer_ui_components_ParTimeDialog.kt.snapshot",
+        "sha256": "472EE9B8E5BC3B2DB9F031F8243ADB5F1550029F5471AE26B6F1A731C83F7B76",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-before-full.diff",
+        "sha256": "28E6787D8B14836F137C4E0C8CF5B84D14684AA836ED185620B3117AD212BD0E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-before-status.snapshot",
+        "sha256": "CE31F4D7233567CA4628F9EB5FD6F7F23146CA4276CED2DE0587FCC4D9E6A219",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_app_compileDebugKotlin.json",
+        "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_app_compileDebugUnitTestKotlin.json",
+        "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_core_data_compileDebugKotlin.json",
+        "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_core_designsystem_compileDebugKotlin.json",
+        "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_core_navigation_compileDebugKotlin.json",
+        "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_core_ui_compileDebugKotlin.json",
+        "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+        "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+        "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_feature_favorites_api_compileDebugKotlin.json",
+        "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+        "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+        "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+        "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_feature_settings_api_compileDebugKotlin.json",
+        "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_feature_settings_impl_compileDebugKotlin.json",
+        "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+        "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+        "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_feature_sniper_api_compileDebugKotlin.json",
+        "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+        "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_feature_target_api_compileDebugKotlin.json",
+        "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-executed_feature_target_impl_compileDebugKotlin.json",
+        "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-exit.json",
+        "sha256": "05F8DD9FD674B071123DFEF65C84F3781E8FB02F607CC8AF59AC01899B4B38CF",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-koin_app-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-koin_feature_shottimer_impl-diagnostic.json",
+        "sha256": "41BF4A8E30A5322076791B378BC5C3877E4A9A37EB38054427422CA249E9409A",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green-selected.json",
+        "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green.init.gradle",
+        "sha256": "AC4ABE0B3E504392C71D19E766239B2639C1A9700174F2D0C4E4A1235CA04D81",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green.log",
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-dialog-green.xml",
+        "sha256": "4D635F7EBD5723958BBF1654C99642D97EE734B988343F1FBEFF3E54B1969BEC",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-doc-audit-remediation.md.diff",
+        "sha256": "4548C3B1C58C572CFFB89D947AC4FD934402DE1D6441015767F7E9326285CEC5",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-doc-evidence.md.diff",
+        "sha256": "37C5ADFFDB77D4F8B564533591A26B804315BEAB1844DCD3B5AA3715D56B8C57",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-doc-implementation-status.md.diff",
+        "sha256": "1DC90B8DA80AAED993E87799B8F3D7F05C292711E856B02274823E4C9FAE1BC4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-doc-inventory.md.diff",
+        "sha256": "57CA3E0FB5C9F936A0ED4CEA147D12FF3A06E769E6551DBF709E41A42C6FB41A",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-doc-report.md.diff",
+        "sha256": "2EE2D6B35898305894C751DF36E393E5BE020B5469649E7A5E848E6AA15DD1EC",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-doc-shot-timer.md.diff",
+        "sha256": "312E7779814F3B8E58E5E6468F92779DE18F7998CBFEB86536BF76F5E884202C",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-docs-exit.json",
+        "sha256": "5C942A17E60E3063D2DCCDFDD15FA2EC5BA52DAC67A4AAAB319AFE865C67D93B",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-docs.log",
+        "sha256": "BA5048A8F9E667230FF3804CEE47D32C513A085F51D7B1867DBA42C263974FB5",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-execution-results.json",
+        "sha256": "D1F73A289ED32D147345EF95ECF2D4058DCC2449C7A20B7B1F679548A3F7F8A5",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-freeze.json",
+        "sha256": "B47FF64519F9C9456067775B7D7DBBB8475BB86B23796C841518F863AEE23451",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-frozen-ParTimeDecimalExpansionBoundaryTest.kt.snapshot",
+        "sha256": "910EEFFA7FB0C603138D5A450330AF0900D01AF9B2397A5031268C069C5642BA",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_app_compileDebugKotlin.json",
+        "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_app_compileDebugUnitTestKotlin.json",
+        "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_core_data_compileDebugKotlin.json",
+        "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_core_designsystem_compileDebugKotlin.json",
+        "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_core_navigation_compileDebugKotlin.json",
+        "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_core_ui_compileDebugKotlin.json",
+        "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+        "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+        "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_feature_favorites_api_compileDebugKotlin.json",
+        "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+        "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+        "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+        "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_feature_settings_api_compileDebugKotlin.json",
+        "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_feature_settings_impl_compileDebugKotlin.json",
+        "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+        "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+        "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_feature_sniper_api_compileDebugKotlin.json",
+        "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+        "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_feature_target_api_compileDebugKotlin.json",
+        "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-executed_feature_target_impl_compileDebugKotlin.json",
+        "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-exit.json",
+        "sha256": "EB88F4AA0926250A51DAA07430C5F989066EEFD4806855CB50CDB79062B14685",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-koin_app-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-koin_feature_shottimer_impl-diagnostic.json",
+        "sha256": "41BF4A8E30A5322076791B378BC5C3877E4A9A37EB38054427422CA249E9409A",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green-selected.json",
+        "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green.init.gradle",
+        "sha256": "596C0C63C3D21051E518AB954B73C155EACC6687C9C77F284A6D8088C2CBF407",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green.log",
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green.xml",
+        "sha256": "B166D6F08769759EDA8EBAEDFECC3E1478CAD7A426872FF901C00F99613DE53E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_app_compileDebugKotlin.json",
+        "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_app_compileDebugUnitTestKotlin.json",
+        "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_core_data_compileDebugKotlin.json",
+        "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_core_designsystem_compileDebugKotlin.json",
+        "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_core_navigation_compileDebugKotlin.json",
+        "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_core_ui_compileDebugKotlin.json",
+        "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_feature_ballistics_api_compileDebugKotlin.json",
+        "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_feature_ballistics_impl_compileDebugKotlin.json",
+        "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_feature_favorites_api_compileDebugKotlin.json",
+        "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_feature_favorites_impl_compileDebugKotlin.json",
+        "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_feature_hitfactor_api_compileDebugKotlin.json",
+        "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+        "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_feature_settings_api_compileDebugKotlin.json",
+        "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_feature_settings_impl_compileDebugKotlin.json",
+        "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_feature_shottimer_api_compileDebugKotlin.json",
+        "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_feature_shottimer_impl_compileDebugKotlin.json",
+        "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_feature_sniper_api_compileDebugKotlin.json",
+        "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_feature_sniper_impl_compileDebugKotlin.json",
+        "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_feature_target_api_compileDebugKotlin.json",
+        "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-executed_feature_target_impl_compileDebugKotlin.json",
+        "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-exit.json",
+        "sha256": "4329E414455F8EFA635828D662B5AD0812F783823761A772AED86BEE31ED75F1",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-koin_app-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-koin_feature_shottimer_impl-diagnostic.json",
+        "sha256": "41BF4A8E30A5322076791B378BC5C3877E4A9A37EB38054427422CA249E9409A",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2-selected.json",
+        "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2.init.gradle",
+        "sha256": "29BC7A91E2F58595E28E0DF39432C9A2740DC528874B1C72A0D5F211A199CAFD",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2.log",
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-green2.xml",
+        "sha256": "481338B5C7F91EAF48D667E0F0E0138FF886886118988C8777D0FD69989AA3DD",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-history-pins.json",
+        "sha256": "F322DB1105687B69AB000DD07955D927D3F6518A2BBD93161BF1D389433B5520",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-okf-exit.json",
+        "sha256": "5C942A17E60E3063D2DCCDFDD15FA2EC5BA52DAC67A4AAAB319AFE865C67D93B",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-okf.log",
+        "sha256": "BA5048A8F9E667230FF3804CEE47D32C513A085F51D7B1867DBA42C263974FB5",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-old-packet-resolution.json",
+        "sha256": "2843FE6C1932B1815A499097D4D03C311BE9D8DD02848EC2EFABD831E7F4ADBB",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-owned-ParTimeDialog.kt.diff",
+        "sha256": "9FDF3003F7AA472A2E8DBB3BC50635A525FF3D86B959DE9072111ABB49D5C4DC",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-preparation-diagnostics.json",
+        "sha256": "A4573C7286B19D7F4DCE24401588C04926CAC362BCB6B41779273D643CD8B139",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-preservation.json",
+        "sha256": "70FC7684FBEAA941ACF77DAFD3A7F624F51BC47ED0C8B0DB97546FFC8129D171",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-raw-probes.json",
+        "sha256": "45072C1B6F34A2984C05D4712922BAA420A751C0C0D0F4ACD71C54DAB7C65DD6",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-run.ps1",
+        "sha256": "B7D19D9A64417A789DDA66062D8A5B03A5BF6A85294BC007BF437BDBA62BD8C9",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-source-proof.json",
+        "sha256": "D78C7B78077DE0B4A5C2F0BE5E95F0DB6C688ED51C82D96A5BD728CA9DAA7005",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-unrelated-after.diff",
+        "sha256": "0088A328CEC466C44BB9A9B4CDF92449B4E89C1E7339ED224DB1BB1D4722F959",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-unrelated-before.diff",
+        "sha256": "0088A328CEC466C44BB9A9B4CDF92449B4E89C1E7339ED224DB1BB1D4722F959",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/report.md",
+        "sha256": "27ACA3C554DE770A336C70D2780403D6055E572C3CFAB191D01ABB42FB0BBABC",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/b10-apex-prefix-report-v1.snapshot",
+          "docs/audits/math/reference/b10-apex-recovery-prefix-report-v1.snapshot"
+        ]
+      },
+      {
+        "path": "docs/audits/math/evidence.md",
+        "sha256": "9BCB790F20463CD87F70F10CFB09C386C1F8589ED124E70719BF11B8EF4E59DE",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/b10-apex-prefix-evidence-v1.snapshot",
+          "docs/audits/math/reference/b10-apex-recovery-prefix-evidence-v1.snapshot"
+        ]
+      },
+      {
+        "path": "docs/audits/math/inventory.md",
+        "sha256": "89D4A5FFD03EAA3C9AEF68FC3AEA31BF82A724813D16692789AE622F48A89921",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/b10-apex-prefix-inventory-v1.snapshot",
+          "docs/audits/math/reference/b10-apex-recovery-prefix-inventory-v1.snapshot"
+        ]
+      },
+      {
+        "path": "docs/features/shot-timer.md",
+        "sha256": "50EE260F42B0DB4FF4EC686B540666AE20F0A336890015181B40AD6AD7D425D5",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/architecture/implementation-status.md",
+        "sha256": "97F7A7324698BE39B6B7A20B628C30F3716FBCF5A238D9721C2AB7A9C6F7921A",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/b10-apex-prefix-implementation-status-v1.snapshot",
+          "docs/audits/math/reference/b10-apex-recovery-prefix-implementation-status-v1.snapshot"
+        ]
+      },
+      {
+        "path": "docs/audit-remediation.md",
+        "sha256": "25815DF4D8534E098D530ACF0C0383EC9945D218B51335DA95BD02527175846D",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/b10-apex-prefix-audit-remediation-v1.snapshot",
+          "docs/audits/math/reference/b10-apex-recovery-prefix-audit-remediation-v1.snapshot"
+        ]
+      },
+      {
+        "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ParTimeDialog.kt",
+        "sha256": "0FAC595F112CC01B14741959B329E15E57F79205BD9469575FEC9FBD8427C6DC",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "app/src/test/java/com/eli/ballisticspec/ui/shottimer/ParTimeDecimalExpansionBoundaryTest.kt",
+        "sha256": "910EEFFA7FB0C603138D5A450330AF0900D01AF9B2397A5031268C069C5642BA",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-qualification.json",
+        "sha256": "304FF559FCFC90BB3214C642C5F96E54D8451674A3CE000F565B26D7C3EC4CDC",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/a08-decimal-v1-combined-review-packet.json",
+        "sha256": "5BA471A8E64F2CFA50D2280132469FF3AB16E2F550FB73A56E71D3910BE759EE",
+        "current_exact": true,
+        "exact_archives": []
+      }
+    ]
+  },
+  "docs/audits/math/reference/b10-apex-recovery-review-packet-v2.json": {
+    "pin_count": 81,
+    "unresolved": [],
+    "pins": [
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-apex-access-v1-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-apex-access-v1-executed_core_domain_compileDebugUnitTestKotlin.json",
+        "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-apex-access-v1-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-apex-access-v1-exit.json",
+        "sha256": "6129748654DACBCD7ADA1C5429F55C8B72393B9FB0F666E1DF69D99D329D6428",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-apex-access-v1-koin-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-apex-access-v1-selected.json",
+        "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-apex-access-v1-stdout.txt",
+        "sha256": "E7BEDFF902C13EC807F0D7702D397FC4B97E7967EB514D3D987602C8EE289B9B",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-apex-access-v1-testDebugUnitTest.xml",
+        "sha256": "B202A9069937DA43932E11E4E079D846C6CCFD52F0A9261DEBC6CF80E5C9691D",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-apex-access-v1.init.gradle",
+        "sha256": "17F73FBBCBCC631D06D42080A0F1D89D02338DD0B7466E86883DFA2DECCF10B7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-apex-v1-exit.json",
+        "sha256": "8C5077D78DA02F495988A8CADA62D2E598C430E54C69679B3F01C18CD61D7C23",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-apex-v1-stdout.txt",
+        "sha256": "E16D8550BE363079CC84189F423AFA9B38B19FECF370AD5D15B001F11B84A674",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-apex-v1.init.gradle",
+        "sha256": "3958CB48C7148AE93D57959B33B245D9F19E0364B57F321E934F3DA43BC96684",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-approved-correction-v1.diff",
+        "sha256": "138108BAD5E17FA30619E1D76D15E2BB080250B0B385E3184AB79910D72440F0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-baseline-pins-v1.json",
+        "sha256": "45D3C9A85BF536518F09C99E6A646673E2C6C9ECCBF40CCF6534D4C841E7052F",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-baseline-raw-v1.diff",
+        "sha256": "8F1335BD6EF68902CB6469D2F8E283B780778F084C6AEA64360315FFB92A43A0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-baseline-status-v1.snapshot",
+        "sha256": "6AB8899F2312A9A97BBF0129995499E2C5BA65ABDCDF7628A8819A8BEFB80221",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-complete-v1.py",
+        "sha256": "B7CCA674EF223F4959CD26DFCCE67B3F95974AC226662E1169F8B8D5F4AE44FC",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-correction-manifest-v1.json",
+        "sha256": "1A343FF95E5A96DAE613619A0F71710A19E8FE0D5474A43A91764A9F51793D52",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-doc-append-v2.diff",
+        "sha256": "E1789BE80B6FD5AC52EC154C0A216CDF6007F6EDBE7CED7E4A70556F2BC9A605",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-docs-gate-exit-v1.json",
+        "sha256": "57559BF5DA3FC4C346F920F21C5C0388531DBC2DA5833B1A6E748B8977CF1E32",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-docs-gate-exit-v2.json",
+        "sha256": "2E886A88570DABA9762332725DF2788A3464403556CC60FEE978903734B6DB90",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-docs-gate-v1.snapshot",
+        "sha256": "5E69ADDD9D5C6BAE8690F48297129500318BF7836205C8028769CDDD1C3A7DBA",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-docs-gate-v2.snapshot",
+        "sha256": "5ABC3D5E8A49CEF721329E3387C8EF5ECDD2BA43C2AE1F5A5654ADA86F08A187",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-execution-freeze-v1.json",
+        "sha256": "9FDA439FF5D25B3DB65B66AFB876A8BB4A266A48D12E12A7E7480A3D11A22F23",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-execution-results-v1.json",
+        "sha256": "5DD1E18CBC47EACD29EC2B52282F0464CCA73C3D8859C1556A748ECEFCF6BFE4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-final-archive-diagnostics-v2.json",
+        "sha256": "E174E1576544F9A4788A4DCBE3935ABE252C61317E18ED21248C893B8F9B69D1",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-final-archives-v1.py",
+        "sha256": "7D7FE986318C1921AA398DEB08E3AB7DA3EEF84211EC63D523F309D7AD6D3DDF",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-final-audit-remediation-v2.snapshot",
+        "sha256": "9556C264A5B30C29F889FA4921C23ED031C62E8025EF994B2C51A7ED78F47BC1",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-final-ballistic-table-v2.snapshot",
+        "sha256": "AAF3DD4123A6A60454390AFEBEAE01DBC739589541AD397BB9FE2FAA8A12F4DE",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-final-corrected-test-v2.snapshot",
+        "sha256": "54A27655D0A1B61432080962D9CA0C2F144B0F1ECB594BC347BC7C465ED8D299",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-final-evidence-v2.snapshot",
+        "sha256": "C635A6CE24C1577D2A4217ACD63C1E4628269D71231F5CBF07BA625246594B73",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-final-implementation-status-v2.snapshot",
+        "sha256": "FB004D3944A8666655E2B477E6B3DE459897B6228B57EC1D4539D6BF09502B4A",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-final-inventory-v2.snapshot",
+        "sha256": "463D5FF04CBD5F28C69F2EC034BAB19B88006EB69F71ACDA4AD778910A7ADD5D",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-final-outcomes-v2.json",
+        "sha256": "DE0C874C0A1F17BE0EC7B8880D8A0716FBAA720C553E5E6ED54ED76B164B9981",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-final-report-v1.snapshot",
+        "sha256": "1C2716DBF4F98F4C97B16C9B4196B8B9A754C37AA4635C335B08B99929B096F0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-final-report-v2.snapshot",
+        "sha256": "1C2716DBF4F98F4C97B16C9B4196B8B9A754C37AA4635C335B08B99929B096F0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-final-status-v2.snapshot",
+        "sha256": "6AB8899F2312A9A97BBF0129995499E2C5BA65ABDCDF7628A8819A8BEFB80221",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-final-task-v1.diff",
+        "sha256": "D0871C8463B5FD67BCB9EA74B97C7B38A59908AA8A3000D3CE7A76212A5E1187",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-finalize-v2.py",
+        "sha256": "706869D55A9871116935991900BF33F997E0C14CE76C42296FB8EF8A3814BD16",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-gate-v1.ps1",
+        "sha256": "12AF480626080A5E4D9C94FEA340A10ECF54FC4B2861B84053997E9E102FE7E5",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-gate-v2.ps1",
+        "sha256": "90ED50C11C77B3B3DD8AE13DC7B3ADCD8BBF994E334580ABA3D2247B6D9FB163",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-guard-classification-v1.json",
+        "sha256": "28CE97FCDA8EE3E17C2E9F8F4AA4331FE144A19BD14DE2005BF817251E82F1FE",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-guard-handoff-v1.py",
+        "sha256": "19F6C2B9D16C494512986DE17A05CD36120D06397E173551095D55748A14D0BC",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-high-handoff-v1.json",
+        "sha256": "4E405EEE715F426414378F019D909010275A53D8337894BE2102CD1269D1FF29",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-okf-gate-exit-v2.json",
+        "sha256": "03821C3D39592262E8FCAAFEBDF99B77B8D56BF454E17B19FE5B3B1ECD32F7B8",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-okf-gate-v2.snapshot",
+        "sha256": "F54FA6A12D1C68D0D7B49E10A3784ADBC63AB0B3FDA625D85408A29E8CDF4699",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-original-test-v1.snapshot",
+        "sha256": "C9DADDE3CE1754900B36F1514BBF9681E42A3E008FC890B535E82CD14402A984",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-prefix-audit-remediation-v1.snapshot",
+        "sha256": "25815DF4D8534E098D530ACF0C0383EC9945D218B51335DA95BD02527175846D",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-prefix-ballistic-table-v1.snapshot",
+        "sha256": "4C34874C6578767D26297DB39741ED4BA7FE2FDF3BC8A0DDC4720030816186D7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-prefix-evidence-v1.snapshot",
+        "sha256": "9BCB790F20463CD87F70F10CFB09C386C1F8589ED124E70719BF11B8EF4E59DE",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-prefix-implementation-status-v1.snapshot",
+        "sha256": "97F7A7324698BE39B6B7A20B628C30F3716FBCF5A238D9721C2AB7A9C6F7921A",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-prefix-inventory-v1.snapshot",
+        "sha256": "89D4A5FFD03EAA3C9AEF68FC3AEA31BF82A724813D16692789AE622F48A89921",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-prefix-report-v1.snapshot",
+        "sha256": "27ACA3C554DE770A336C70D2780403D6055E572C3CFAB191D01ABB42FB0BBABC",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-prepare-v1.py",
+        "sha256": "77D9169EFA7F3F5AD0CF8610D7EF5C05133FECBA5C4BF6EF1BE8F79E349D333A",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-preservation-v1.json",
+        "sha256": "6ADF7AE432F5C534B89564F518E3B483E4EC9F4CEF73E822D6E5F764E3C01884",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-reference-v1-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-reference-v1-executed_core_domain_compileDebugUnitTestKotlin.json",
+        "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-reference-v1-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-reference-v1-exit.json",
+        "sha256": "C362940DD132998ADBF8C9168BDF0CDABF709BF237640FCA74F8E154603CE1BA",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-reference-v1-koin-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-reference-v1-selected.json",
+        "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-reference-v1-stdout.txt",
+        "sha256": "9F7C8D239F4989EC8CEA25B6E9ADE46FEDBFCE7B87257617ECB37391F2FEBC86",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-reference-v1-testDebugUnitTest.xml",
+        "sha256": "00DCFE968E3FC9E470BD002351807BD9701649AF20B9FA20FF9F81914ABBDBC2",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-reference-v1.init.gradle",
+        "sha256": "2B6D33EEFE6057BCAA1193937F9D7E6899226AD86FC5D19F0658EA466A606F6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-review-packet-v1.json",
+        "sha256": "D9403A8CBE29A197C98B2983AEF0FF654246E372B6D73A429EDE80460AD97B13",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-recovery-run-v1.ps1",
+        "sha256": "D5F03E16603781EFA3EC0F1AC422094F55A6249096A4DE4D37611CF76AA1ABF0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/report.md",
+        "sha256": "1C2716DBF4F98F4C97B16C9B4196B8B9A754C37AA4635C335B08B99929B096F0",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/b10-apex-recovery-final-report-v1.snapshot",
+          "docs/audits/math/reference/b10-apex-recovery-final-report-v2.snapshot",
+          "docs/audits/math/reference/b10-horizon-support-prefix-report-v1.snapshot"
+        ]
+      },
+      {
+        "path": "docs/audits/math/evidence.md",
+        "sha256": "C635A6CE24C1577D2A4217ACD63C1E4628269D71231F5CBF07BA625246594B73",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/b10-apex-recovery-final-evidence-v2.snapshot",
+          "docs/audits/math/reference/b10-horizon-support-prefix-evidence-v1.snapshot"
+        ]
+      },
+      {
+        "path": "docs/audits/math/inventory.md",
+        "sha256": "463D5FF04CBD5F28C69F2EC034BAB19B88006EB69F71ACDA4AD778910A7ADD5D",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/b10-apex-recovery-final-inventory-v2.snapshot",
+          "docs/audits/math/reference/b10-horizon-support-prefix-inventory-v1.snapshot"
+        ]
+      },
+      {
+        "path": "docs/features/ballistic-table.md",
+        "sha256": "AAF3DD4123A6A60454390AFEBEAE01DBC739589541AD397BB9FE2FAA8A12F4DE",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/b10-apex-recovery-final-ballistic-table-v2.snapshot",
+          "docs/audits/math/reference/b10-horizon-support-prefix-ballistic-table-v1.snapshot"
+        ]
+      },
+      {
+        "path": "docs/architecture/implementation-status.md",
+        "sha256": "FB004D3944A8666655E2B477E6B3DE459897B6228B57EC1D4539D6BF09502B4A",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/b10-apex-recovery-final-implementation-status-v2.snapshot",
+          "docs/audits/math/reference/b10-horizon-support-prefix-implementation-status-v1.snapshot"
+        ]
+      },
+      {
+        "path": "docs/audit-remediation.md",
+        "sha256": "9556C264A5B30C29F889FA4921C23ED031C62E8025EF994B2C51A7ED78F47BC1",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/b10-apex-recovery-final-audit-remediation-v2.snapshot",
+          "docs/audits/math/reference/b10-horizon-support-prefix-audit-remediation-v1.snapshot"
+        ]
+      },
+      {
+        "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryApexOriginReachabilityTest.kt",
+        "sha256": "54A27655D0A1B61432080962D9CA0C2F144B0F1ECB594BC347BC7C465ED8D299",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryNearZeroReferenceTest.kt",
+        "sha256": "33261E903D8BAADD60953661DF5DF7942098D149368BA12F21120F8EB8807FAE",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-normal-raw-v1.json",
+        "sha256": "FA512E92EA43D237414A174542BAAC6AD6ACE3D1467B86ECEF4668E5452B5AA5",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-strict-raw-v1.json",
+        "sha256": "F7603C203E38CFA1C4EE087B977764AD0F14F562F031210B45772674963AB067",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-root-trials-v1.json",
+        "sha256": "CF229E8AF6ED7E0D4AB84625A744B3A0A9D40ED3AE479B0C1D42320407D7A3FA",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-reference-environment-v1.json",
+        "sha256": "48FAA22CED16EA1C346E418121BB873AD77E5784FC098F6DFDAFA5F5E405F4B3",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-reference-outcome-v1.json",
+        "sha256": "9A7B9049A700EAB42D463680EB0F761D1D7130B07E25C1579C7627DE24FFFEF0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-protocol-v1.json",
+        "sha256": "AE46C8F9AAB97A0D00593A1A2478872C322A8F9EC61D62BDE2DAD339835B7F35",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-apex-review-packet-v1.json",
+        "sha256": "66278084940B8DD30C82C8C574FDE05B61B70575A500298FC1789D90F7FECB93",
+        "current_exact": true,
+        "exact_archives": []
+      }
+    ]
+  },
+  "docs/audits/math/reference/b10-nearzero-execution-review-packet-v2.json": {
+    "pin_count": 242,
+    "unresolved": [],
+    "pins": [
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticEnergyBoundaryTest-v2-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticEnergyBoundaryTest-v2-executed_core_domain_compileDebugUnitTestKotlin.json",
+        "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticEnergyBoundaryTest-v2-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticEnergyBoundaryTest-v2-exit.json",
+        "sha256": "26FA62D7AEA23C34638DB3679DA863B76D3B5183C1197C98CA074575A4BAFA95",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticEnergyBoundaryTest-v2-koin-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticEnergyBoundaryTest-v2-selected.json",
+        "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticEnergyBoundaryTest-v2-stdout.txt",
+        "sha256": "B411178F204B1F6D71676297D49B9B98BA752DF7BC55AC73C584A10CE455C2B6",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticEnergyBoundaryTest-v2-testDebugUnitTest.xml",
+        "sha256": "9A1E2807E597DD2EEC4AFC941B489162572F3B0A92BAB88C037D31D1DBEE124E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticEnergyBoundaryTest-v2.init.gradle",
+        "sha256": "7A32CCB128B238BCC3C27FCD90978C761FB188A037186A73B201C65924E116CB",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticMathTest-v2-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticMathTest-v2-executed_core_domain_compileDebugUnitTestKotlin.json",
+        "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticMathTest-v2-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticMathTest-v2-exit.json",
+        "sha256": "5C1E3B8122052DBEDF33CF86A9CD72C339FD9349AAFE636B020FA999B9450F66",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticMathTest-v2-koin-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticMathTest-v2-selected.json",
+        "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticMathTest-v2-stdout.txt",
+        "sha256": "8CF6CCAAA9681933DFD224C901697BF4B3F0F8368D6F33D4E6A43D07185FBA25",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticMathTest-v2-testDebugUnitTest.xml",
+        "sha256": "10CD2887C275A0702F3910B056595E9BCD6A15E21C02A3B3C950ABF98CC32390",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticMathTest-v2.init.gradle",
+        "sha256": "9508700269D5A813FB683D07E968FC1E0328C3FEBB87AFA81E0014A0C2D61624",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryMathTest-v2-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryMathTest-v2-executed_core_domain_compileDebugUnitTestKotlin.json",
+        "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryMathTest-v2-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryMathTest-v2-exit.json",
+        "sha256": "8D7819562C96567FF79EA2E2DE44AE5F99025B51712ED3FF99757643D62825A8",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryMathTest-v2-koin-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryMathTest-v2-selected.json",
+        "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryMathTest-v2-stdout.txt",
+        "sha256": "DACA35945BFE37DF92AC87669D06A63A7AEA0C70EA53CDA84224C59AA374AD87",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryMathTest-v2-testDebugUnitTest.xml",
+        "sha256": "0671787E51D1399B4A3F6C7223479E561BE8FDD53187ABF967D2B7EA61C53D65",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryMathTest-v2.init.gradle",
+        "sha256": "64AF3CDC1A097E1D1D495297EB8A3A0C4CEE9DA3B91C89DB83037ECA3AF1712F",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryReferenceTest-v2-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryReferenceTest-v2-executed_core_domain_compileDebugUnitTestKotlin.json",
+        "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryReferenceTest-v2-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryReferenceTest-v2-exit.json",
+        "sha256": "5476147FEEA15C2CA062E3913C086B8427FDC1D50160843CC21FD18F0F071DD9",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryReferenceTest-v2-koin-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryReferenceTest-v2-selected.json",
+        "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryReferenceTest-v2-stdout.txt",
+        "sha256": "CC55A1230C6215EE543F40B28FDBB81F0F1CB085235F172A1CBE16B44D920A2F",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryReferenceTest-v2-testDebugUnitTest.xml",
+        "sha256": "5144E18FE6B3A9C7AF7F50EB9567F7ECBCABD935EF24CC5BFA4C18BAF2D4F0E6",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryReferenceTest-v2.init.gradle",
+        "sha256": "581133E899CCD7872B48487360C758A730F6B844D05ADBB4932099F8B22FFFA4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryUnreachableTest-v2-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryUnreachableTest-v2-executed_core_domain_compileDebugUnitTestKotlin.json",
+        "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryUnreachableTest-v2-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryUnreachableTest-v2-exit.json",
+        "sha256": "684BDB16A8FB7404636086E4C2A26378886EB6F70D171B30661B849AAEF2F39D",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryUnreachableTest-v2-koin-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryUnreachableTest-v2-selected.json",
+        "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryUnreachableTest-v2-stdout.txt",
+        "sha256": "6292A0E64E1CED478ABFF2D1682D9F1090E426ABEDD5E36F8502ED6ACF8D4DDA",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryUnreachableTest-v2-testDebugUnitTest.xml",
+        "sha256": "ADF468BEF6A35642BE1B440562E045BC6736EFF7450682792B7134D0A23AD8C8",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-BallisticTrajectoryUnreachableTest-v2.init.gradle",
+        "sha256": "7D77A90C17019C6C5102D239F04BED594041C9AA40DD454BC15EA36164C728A2",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-CalculateBallisticTrajectoryUseCaseTest-v2-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-CalculateBallisticTrajectoryUseCaseTest-v2-executed_core_domain_compileDebugUnitTestKotlin.json",
+        "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-CalculateBallisticTrajectoryUseCaseTest-v2-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-CalculateBallisticTrajectoryUseCaseTest-v2-exit.json",
+        "sha256": "40DB74602B241A7A2EBD0376FCF48DFEB8E73B9A7D73B4090DCFD592836CBDBE",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-CalculateBallisticTrajectoryUseCaseTest-v2-koin-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-CalculateBallisticTrajectoryUseCaseTest-v2-selected.json",
+        "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-CalculateBallisticTrajectoryUseCaseTest-v2-stdout.txt",
+        "sha256": "B7F61CE94B1A43549BA80B44F89475670A682C88A0E2B0CA4A5B02EB571ED9B9",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-CalculateBallisticTrajectoryUseCaseTest-v2-testDebugUnitTest.xml",
+        "sha256": "92385FFA3C9BC463AB178E39C5503185D0C1D4C1BA9ADC103DDF748C7D86043C",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compat-CalculateBallisticTrajectoryUseCaseTest-v2.init.gradle",
+        "sha256": "68B7D16EEB82CFDE75BF24D2B9AC76EF72D01175F9BCCFD5A7ADFC64F0F090F7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-baseline-v2-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-baseline-v2-executed_core_domain_compileDebugUnitTestKotlin.json",
+        "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-baseline-v2-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-baseline-v2-exit.json",
+        "sha256": "715FDDCEF55E2A29D7E0AE2E8C84AEDF6EEDB06C5413204C26CE4A13812F78D5",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-baseline-v2-koin-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-baseline-v2-selected.json",
+        "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-baseline-v2-stdout.txt",
+        "sha256": "4A89EED84F5F099A9AA0C974F2982C0C9F929E1216DA990FC5B7EFDD5D4C67E4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-baseline-v2-testDebugUnitTest.xml",
+        "sha256": "703E6916B941F030B89D71393CB9C5B8CDDA7D10D1D0956ACA1CCD1D4F76DEA5",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-baseline-v2.init.gradle",
+        "sha256": "602EE06F4833025D1A8CEC0ADD47225A35770AA25A0C9B68FA8D155EB2C947D4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-green-v2-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-green-v2-executed_core_domain_compileDebugUnitTestKotlin.json",
+        "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-green-v2-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-green-v2-exit.json",
+        "sha256": "F499A26C63D7FAE113034BED2F9AFA3C74B20FD5E5D55D380371A136D894064A",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-green-v2-koin-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-green-v2-selected.json",
+        "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-green-v2-stdout.txt",
+        "sha256": "4A89EED84F5F099A9AA0C974F2982C0C9F929E1216DA990FC5B7EFDD5D4C67E4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-green-v2-testDebugUnitTest.xml",
+        "sha256": "A90122569671F5AD3643BD73D733D0B0EE8F36EE9E1C2634EBFDDC58F07F7D30",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-compatibility-green-v2.init.gradle",
+        "sha256": "9662FAA1573273CA0AEA73AD483D615E89DEA199186FD53601D8ED5F32F662B7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableExporterTest-v2-executed_core_data_compileDebugKotlin.json",
+        "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableExporterTest-v2-executed_core_designsystem_compileDebugKotlin.json",
+        "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableExporterTest-v2-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableExporterTest-v2-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableExporterTest-v2-executed_core_navigation_compileDebugKotlin.json",
+        "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableExporterTest-v2-executed_core_ui_compileDebugKotlin.json",
+        "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableExporterTest-v2-executed_feature_ballistics_api_compileDebugKotlin.json",
+        "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableExporterTest-v2-executed_feature_ballistics_impl_compileDebugKotlin.json",
+        "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableExporterTest-v2-executed_feature_ballistics_impl_compileDebugUnitTestKotlin.json",
+        "sha256": "935FDF70E6B148007547360396E7EFAF0953465F3FAC726CE83463C46BCD5D85",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableExporterTest-v2-exit.json",
+        "sha256": "B945ABBA3C2037CC087063C369D000164F5D048B18ABB502CAA4366B60BF3AC1",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableExporterTest-v2-koin-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableExporterTest-v2-selected.json",
+        "sha256": "2CC0E2B72CE538C39F051158458359D445BDD7B22CA0A781C512E6F82261E7A3",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableExporterTest-v2-stdout.txt",
+        "sha256": "275947C7AA3FD5547C6CD9B3A1657970493AA35F799F006939079BA1F13E0F06",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableExporterTest-v2-testDebugUnitTest.xml",
+        "sha256": "41179428701FA66CB4E00CFF47947425E43825063A0B12604E6F33ADD89207F1",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableExporterTest-v2.init.gradle",
+        "sha256": "1023E4FF3407C726BB6083500A136154123E04755BBE95799D8D4DA49772EBA9",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableScreenTest-v2-executed_core_data_compileDebugKotlin.json",
+        "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableScreenTest-v2-executed_core_designsystem_compileDebugKotlin.json",
+        "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableScreenTest-v2-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableScreenTest-v2-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableScreenTest-v2-executed_core_navigation_compileDebugKotlin.json",
+        "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableScreenTest-v2-executed_core_ui_compileDebugKotlin.json",
+        "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableScreenTest-v2-executed_feature_ballistics_api_compileDebugKotlin.json",
+        "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableScreenTest-v2-executed_feature_ballistics_impl_compileDebugKotlin.json",
+        "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableScreenTest-v2-executed_feature_ballistics_impl_compileDebugUnitTestKotlin.json",
+        "sha256": "935FDF70E6B148007547360396E7EFAF0953465F3FAC726CE83463C46BCD5D85",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableScreenTest-v2-exit.json",
+        "sha256": "50D97E1D3D1D0856338C49384C371549174BB6FF5712D538A01DDEF9748BC89B",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableScreenTest-v2-koin-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableScreenTest-v2-selected.json",
+        "sha256": "2CC0E2B72CE538C39F051158458359D445BDD7B22CA0A781C512E6F82261E7A3",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableScreenTest-v2-stdout.txt",
+        "sha256": "6C1493785BD827ACD26102A5945E79E2D3ECBE81173A3AEFC2DF7121653AE8E1",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableScreenTest-v2-testDebugUnitTest.xml",
+        "sha256": "2E363FD1213F4F6FE5C2C026012EB05D3DE7F25A7B4B664EE16B9E026E1BC95D",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableScreenTest-v2.init.gradle",
+        "sha256": "4D311F55A7BD2E373E07546EA5CABF5DAE0CBF890787224115B0DBD8E271F628",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableViewModelTest-v2-executed_core_data_compileDebugKotlin.json",
+        "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableViewModelTest-v2-executed_core_designsystem_compileDebugKotlin.json",
+        "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableViewModelTest-v2-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableViewModelTest-v2-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableViewModelTest-v2-executed_core_navigation_compileDebugKotlin.json",
+        "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableViewModelTest-v2-executed_core_ui_compileDebugKotlin.json",
+        "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableViewModelTest-v2-executed_feature_ballistics_api_compileDebugKotlin.json",
+        "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableViewModelTest-v2-executed_feature_ballistics_impl_compileDebugKotlin.json",
+        "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableViewModelTest-v2-executed_feature_ballistics_impl_compileDebugUnitTestKotlin.json",
+        "sha256": "935FDF70E6B148007547360396E7EFAF0953465F3FAC726CE83463C46BCD5D85",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableViewModelTest-v2-exit.json",
+        "sha256": "CFFB1E08F5DE0BA4F0938AB8555764A8B50057247F15C8BBE5687E7CF3504D49",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableViewModelTest-v2-koin-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableViewModelTest-v2-selected.json",
+        "sha256": "2CC0E2B72CE538C39F051158458359D445BDD7B22CA0A781C512E6F82261E7A3",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableViewModelTest-v2-stdout.txt",
+        "sha256": "729214EAD6F2D393E5899323DE618B196ED96962B4C61E11EB93C3E93CE2FC4E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableViewModelTest-v2-testDebugUnitTest.xml",
+        "sha256": "516B1B435992C2A7823DD905738922F2E080E13275CDD4DE6A92CFDC22A98364",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-downstream-BallisticTableViewModelTest-v2.init.gradle",
+        "sha256": "CAF465B141ECF894937404ADF6197B184920CECD85B452E7D3B512E6E224154B",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-execution-after-math-v2.snapshot",
+        "sha256": "9A917C1993D4E00792775358BFF004AF42530224CAA36DF129019D3956AEFA13",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-execution-baseline-v2.diff",
+        "sha256": "E1BD6E71CD5DF6917059DC3E356B53E07E9D6F80DF74EBC1A80E2ADCFA90D50E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-execution-before-math-v2.snapshot",
+        "sha256": "159155CF31DEC452534A84FDDADFD223FFC5A255E3D932CFD393C6BE19DAD695",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-execution-close-v2.py",
+        "sha256": "B6112CDAC88019104F179A461C8166B8AA2525169645195D2562BD4E577FF8A7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-execution-final-status-v2.txt",
+        "sha256": "D00508B19E8AFD32D48B1920CF2C77865BD09BFA9BFF9DD0878CD84959E5DFE5",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-execution-final-v2.diff",
+        "sha256": "8F711E922027A0A96EE236D97A3871B5AD9F085AE88D7FDB8DEA1A1BC904FA9E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-execution-freeze-v2.json",
+        "sha256": "17E9A7EC477BAFABBACDADC9918DEFFDF0A888BB06F76AA3DF99105498704017",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-execution-history-pins-v2.json",
+        "sha256": "91307D4445A6DB0DEA3D1929A6033923F0CCBBAB7AFB74F66AB0A60F9050CA14",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-execution-prepare-v2.py",
+        "sha256": "E4E7780462C816918C2B0FA26D6D93D4A577B5A380E4F5853D0B052AF8B09C75",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-execution-preservation-v2.json",
+        "sha256": "DED7A4D7F3F67C18BC8238F32F0F2E6B5EEBBC47C57D6705C75EFD3D04D5A03E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-execution-results-v2.json",
+        "sha256": "96EAA0FBEE45EA0725C48859499A23922F2ADC08BF07BABC54BF52FD27E7E5B4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-execution-source-v2.diff",
+        "sha256": "532CE651CE1C358013FB404A231BFBA4242CA3988458BFC901CDB4B1B959B6AF",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-execution-status-v2.txt",
+        "sha256": "6DE0A8AD2B37725A8BE260DD0E2DA60A090AB4E0B38F274F9A28F67412C233D6",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-execution-unrelated-diff-v2.json",
+        "sha256": "11337CA81CE045A3ECEA2616305B5766D5F0AD038991AF4B1508F908E9030960",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-final-docs-exit-v2.json",
+        "sha256": "FB20E1B6868A185ADCA3015E702F1388B427AAFACD76E04749A1826CCC75107C",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-final-docs-exit-v3.json",
+        "sha256": "AFCB5DE449167A45DCA0D930BD8C789BC4BF6FB7F0075E11F4AEC0923FBE4439",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-final-docs-v2.txt",
+        "sha256": "4B524C500BC0A268EFFB5D7F9A2FF12EBE82F2ED9FF070EBA7E8BE45FEA12808",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-final-docs-v3.txt",
+        "sha256": "531A23BCC44B492E5483B7F1F71F6FE46B5C672A51A8A0931D03C9F5A704BC5C",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-final-okf-exit-v3.json",
+        "sha256": "AFCB5DE449167A45DCA0D930BD8C789BC4BF6FB7F0075E11F4AEC0923FBE4439",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-final-okf-v3.txt",
+        "sha256": "F54FA6A12D1C68D0D7B49E10A3784ADBC63AB0B3FDA625D85408A29E8CDF4699",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-frozen-BallisticTrajectoryNearZeroCompatibilityTest-v2.snapshot",
+        "sha256": "C1BBCCF0726E55A8968E45E6DA86452330DAE005FD51E86C67C50B5139BC44CA",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-frozen-BallisticTrajectoryNearZeroInterpolationTest-v2.snapshot",
+        "sha256": "5F6054774701CDE0C565590E0EF4E984286F092247A35B1C238953C2ECC8E1C8",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-frozen-BallisticTrajectoryNearZeroReferenceTest-v2.snapshot",
+        "sha256": "33261E903D8BAADD60953661DF5DF7942098D149368BA12F21120F8EB8807FAE",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-full-IMPERIAL-100-baseline-v2.snapshot",
+        "sha256": "E2676464CEA67FDF351413F5B4F86411A426006FB43D3147E6F9CAFF64BB65F9",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-full-IMPERIAL-100-green-v2.snapshot",
+        "sha256": "08E20121D1B86D4102F0ED6A641B6C971ADA2018BE8A28146859D28844065C18",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-full-IMPERIAL-200-baseline-v2.snapshot",
+        "sha256": "8B3AC88F489C63446ED366AD2C1057D53C616652A4A17C6B109833781D1C228D",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-full-IMPERIAL-200-green-v2.snapshot",
+        "sha256": "AF6A3385F3407994083EFEC9A02E3AA7F0696FE15BFC22FEE463F5947B6C2021",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-full-METRIC-100-baseline-v2.snapshot",
+        "sha256": "9EB700FA3A24B6F218B51E1C39A04782744D04D72781D1376417E87BD05095E3",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-full-METRIC-100-green-v2.snapshot",
+        "sha256": "4D5F97AC522FD0F7ECA211976B04CA3F7EDB7509E3EA0EAE829A6A0E2EE73DDB",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-full-METRIC-200-baseline-v2.snapshot",
+        "sha256": "C0B775AB701D53C0872148CB9BE62F70998E66A2E084250FA2D3B0F358A05447",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-full-METRIC-200-green-v2.snapshot",
+        "sha256": "88A484B2FAFAB2CAADE831630C549C3B21F420CBC2E14E4C295A35B45AAA7F72",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-green-v2-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-green-v2-executed_core_domain_compileDebugUnitTestKotlin.json",
+        "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-green-v2-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-green-v2-exit.json",
+        "sha256": "6C30D4072FA55225788E56FF30497BE638DB4D66209B132D3DF5DB2298BD7CEC",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-green-v2-koin-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-green-v2-selected.json",
+        "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-green-v2-stdout.txt",
+        "sha256": "4AC14B4437CAEF858B24D3384EAC08DF5AC808954487230272F48001C7B6ACD6",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-green-v2-testDebugUnitTest.xml",
+        "sha256": "EEE00F005ED7E3F05790164C7F38E6F093D87AD8338DE97D16F632E7F561886F",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-green-v2.init.gradle",
+        "sha256": "5789B07D0EB55C31C50DB8566163D2E604FAF040E9E4ADE4B5486B36DC7F9EB4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-red-access-v2-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-red-access-v2-executed_core_domain_compileDebugUnitTestKotlin.json",
+        "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-red-access-v2-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-red-access-v2-exit.json",
+        "sha256": "26996BB9E9B04839A05350C420CF27BBFA5BB2BDE9E32A7A3BD0C54BA718D0DB",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-red-access-v2-koin-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-red-access-v2-selected.json",
+        "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-red-access-v2-stdout.txt",
+        "sha256": "C6E482D32D90B4A2F803E7413471BA68D33304F347EE3A900B9740CA29F4285D",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-red-access-v2-testDebugUnitTest.xml",
+        "sha256": "9738BBC71338B7B95AE08E244FFAE9FD442FAF255E1682EFD62FE178302EF0C3",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-red-access-v2.init.gradle",
+        "sha256": "D2E44EB5C111D9B286541F381C30F3DCDD83941AD04579FD2E058C128F4892B2",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-red-v2-exit.json",
+        "sha256": "99D2A96D0306036B878F9411AE7FA0EFC382F7B49318D09277FC596411C2D198",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-red-v2-stdout.txt",
+        "sha256": "562FCFF690C1565E356B10B39108048C4295DF9C1A0F1A64114F17DB4262F953",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-interpolation-red-v2.init.gradle",
+        "sha256": "736C95F2B53BFE2151068064D23E38CEA75F8FA9AF4A36E7BB86A096A922D4D2",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-preappend-docs-exit-v2.json",
+        "sha256": "424148A6C22CCBA64BFCD1E53626329443552D1CE5A254F5636EE12417CCF16C",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-preappend-docs-v2.txt",
+        "sha256": "A57DF6B83E78D915013C67AA7438D897E9ABF5BDBCF66C5D2F3E38C607A553C8",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-prefix-audit-remediation-v2.snapshot",
+        "sha256": "D1BD929A09AE5E3716436B50931B70F54052BFD57B3BC3D89ADB7C8E67A5194B",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-prefix-ballistic-table-v2.snapshot",
+        "sha256": "E026DFBF66D48A0576343569D698AEA77EE20CAC7665193D56FB28DBFB031F15",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-prefix-evidence-v2.snapshot",
+        "sha256": "653C3EEEA42D9A283582A38BAEAFBF725984CC608BBCADC35DF4903609E9AAA5",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-prefix-implementation-status-v2.snapshot",
+        "sha256": "ED5C85673C26FF5CDD8E775C1779CFA3A905A8CD0308169E35C2D0FA59BE0688",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-prefix-inventory-v2.snapshot",
+        "sha256": "60F8AFA198AE07591B7100ECBC385D7FC177BA6326BEE360415B25AB6908A5A6",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-prefix-report-v2.snapshot",
+        "sha256": "0BCF9549CC729D296B6CCA1708C327D3A262367D1E980886BEE65857552CA267",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-reference-green-v2-executed_core_domain_compileDebugKotlin.json",
+        "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-reference-green-v2-executed_core_domain_compileDebugUnitTestKotlin.json",
+        "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-reference-green-v2-executed_core_model_compileDebugKotlin.json",
+        "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-reference-green-v2-exit.json",
+        "sha256": "916456A93DBBF10A9284B0E180BCD45147F05744ECA3AC91B446CA62507161E3",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-reference-green-v2-koin-diagnostic.json",
+        "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-reference-green-v2-selected.json",
+        "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-reference-green-v2-stdout.txt",
+        "sha256": "9F7C8D239F4989EC8CEA25B6E9ADE46FEDBFCE7B87257617ECB37391F2FEBC86",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-reference-green-v2-testDebugUnitTest.xml",
+        "sha256": "48D5C3D0B862AAC3734EA3258B3B97029DB876A91FD5AF9E762267042B7DD18B",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-reference-green-v2.init.gradle",
+        "sha256": "4C14C0DE12BF5678AC4F9E432D355E7EB8E8DD74076FF07257BCC65F27820B94",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-run-v2.ps1",
+        "sha256": "83FB647E2E691545A7D8A89CE29B14F2C5A09B1133F4F078EDE70D4E58C3F215",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/report.md",
+        "sha256": "A6D8EF89E097AC4844B21A713B88FF57570E4E7095B003F1D52538F03C9581A5",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/a08-direct-v1-before-docs_audits_math_report.md.snapshot"
+        ]
+      },
+      {
+        "path": "docs/audits/math/evidence.md",
+        "sha256": "8A7FD638113AE0BC3695E3B2514A4FC150D68B26317B96DC15A16FFB2D8E46D9",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/a08-direct-v1-before-docs_audits_math_evidence.md.snapshot"
+        ]
+      },
+      {
+        "path": "docs/audits/math/inventory.md",
+        "sha256": "606EF46F646CBC7AF6B6E4A43FC4DCAB007BD2F1EA959A7244F770046565EB2B",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/a08-direct-v1-before-docs_audits_math_inventory.md.snapshot"
+        ]
+      },
+      {
+        "path": "docs/features/ballistic-table.md",
+        "sha256": "4C34874C6578767D26297DB39741ED4BA7FE2FDF3BC8A0DDC4720030816186D7",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/b10-apex-prefix-ballistic-table-v1.snapshot",
+          "docs/audits/math/reference/b10-apex-recovery-prefix-ballistic-table-v1.snapshot"
+        ]
+      },
+      {
+        "path": "docs/architecture/implementation-status.md",
+        "sha256": "3F4BE9868A6FA6AF2E54BC5D57EB697B6BF5BD5923F9D5FBC7FA082CB63FFF8D",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/a08-direct-v1-before-docs_architecture_implementation-status.md.snapshot"
+        ]
+      },
+      {
+        "path": "docs/audit-remediation.md",
+        "sha256": "037DDE7C942DF00E38045BAB79C279054CD657EC4D4939B9A104D15139AD4B3D",
+        "current_exact": false,
+        "exact_archives": [
+          "docs/audits/math/reference/a08-direct-v1-before-docs_audit-remediation.md.snapshot"
+        ]
+      },
+      {
+        "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt",
+        "sha256": "9A917C1993D4E00792775358BFF004AF42530224CAA36DF129019D3956AEFA13",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/index.md",
+        "sha256": "3242A7CE645ED1EB3A440025AC34679012D7A132629F345DCFC35981036149D4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/index.md",
+        "sha256": "CE2277D99CCF8EDDE30BF45A8BA1FD8832A0F27CE761EBF0EB13F6E455B9179B",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryNearZeroCompatibilityTest.kt",
+        "sha256": "C1BBCCF0726E55A8968E45E6DA86452330DAE005FD51E86C67C50B5139BC44CA",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryNearZeroInterpolationTest.kt",
+        "sha256": "5F6054774701CDE0C565590E0EF4E984286F092247A35B1C238953C2ECC8E1C8",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryNearZeroReferenceTest.kt",
+        "sha256": "33261E903D8BAADD60953661DF5DF7942098D149368BA12F21120F8EB8807FAE",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-after-BallisticTrajectoryMath.kt.snapshot",
+        "sha256": "159155CF31DEC452534A84FDDADFD223FFC5A255E3D932CFD393C6BE19DAD695",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-baseline-docs-exit-v1.json",
+        "sha256": "B728541DE9166F7843E04CEE774BF205B8D10FBB33EA0A9AF99F592890360082",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-baseline-docs-v1.txt",
+        "sha256": "95F0C27AC6E55407AF311ED8C43D6F430A77ABAC5B30B8F7EC92A0D49AE29E10",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-baseline-inventory-v1.json",
+        "sha256": "EA2FA7E5DADB8E1E7C7ECF1A2CF5C0704A1645BACBA861EF9AF8429AAA8F8F27",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-baseline-status-v1.txt",
+        "sha256": "C8429CCA44406E422408E4F3699D9FB977A09C3B22C4A65B6900E1FFC81DDBEE",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-baseline-v1.diff",
+        "sha256": "CECC36F5718205F6A2041296C03B623E0481481B89AD3501C9316E8CD82DE8F7",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-before-BallisticTrajectoryMath.kt.snapshot",
+        "sha256": "0DA48688D87186688E8AFA72D3C3CAAA1ECD3787FA0FD49899F39731D9F48D9E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-before-VectorBallisticsEngine.kt.snapshot",
+        "sha256": "A710B34CA1A19A37B380A5CD25D19242231A7666486C0DBCD2957F7195616534",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-environment-v1.json",
+        "sha256": "5E8171E18853A672C907DB9DE8E089E75A964257FA3C63F0018BAD06732549C2",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-extract-v1.py",
+        "sha256": "CEC68ADA58356BA0F64E0A0AFA18EB7F1844D776ED2AFA75D2C3138C263D6A17",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-final-docs-exit-v1.json",
+        "sha256": "E81BC160C0843EE56F31F12997BB3AFF50528D596002D4866676CB8A1B19195A",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-final-docs-v1.txt",
+        "sha256": "61A4612FB686D07D10EBC89DF51A143336221C8672CEEC16DDB683A08E7698AE",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-final-status-v1.txt",
+        "sha256": "00C1839E703D18E867C773A8B0355F8883E2F33441E32B89D8A0329A67D62DEB",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-final-v1.diff",
+        "sha256": "E1BD6E71CD5DF6917059DC3E356B53E07E9D6F80DF74EBC1A80E2ADCFA90D50E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-frozen-expectations-v1.json",
+        "sha256": "21E381C2C30A6C50C31F74E69E9ABEFAC6A5BC56CF39ED12A51C667540602A60",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-mechanical-v1.diff",
+        "sha256": "0A8771932B323A057B13E7401296C80C176432316D02D15E1B20B76DB70CEBA8",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-normal-raw-v1.json",
+        "sha256": "319FF9CE03406706B57820B731814BDDE272B2B2AA5A5273ED1E917FF66D903C",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-packet-v1.py",
+        "sha256": "41A3C3E2A9CE6F315E1BB85CD0E890FB060313DB7C99DDB493478E33C2EEC3D3",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-prepare-v1.py",
+        "sha256": "6D5D4342C160D950471BE0134CD8CAF44B22DA61CD109D4EA88741F1110ECC5D",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-preservation-v1.json",
+        "sha256": "9494EBFCAC79482176A3F47024F80FBA30CE14ACB6A8961D4EC04D3540984689",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-protected-pins-v1.json",
+        "sha256": "3240ACE01C3C210CD52D741585672A494116EE4BF738A3FA0F29207C23E21527",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-protocol-v1.json",
+        "sha256": "9BEFA5FD3BB40545C214260FFF6F65E1BA846B300B3129C45256A2F20B172A23",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-protocol-v1.md",
+        "sha256": "782BA99D24DD629D9C4A59906796B65299CAFB5FBEB4E2B07B36F879CB841AF5",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-reference-exit-v1.json",
+        "sha256": "E81BC160C0843EE56F31F12997BB3AFF50528D596002D4866676CB8A1B19195A",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-reference-outcome-v1.json",
+        "sha256": "D1A08554341A5AD9BF96D88870AEE90028E289653F83F1ED987251264DD71910",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-reference-stdout-v1.txt",
+        "sha256": "FBB3D9785D7CD24D6557936A590DCD7702ED26C6923D0D63DA412F22A86A279E",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-reference-v1.py",
+        "sha256": "C0A4563853E9609862DB34D6D549C31A4ED1AE6D87361ABD188C2742FD3CF10D",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-root-trials-v1.json",
+        "sha256": "8463ABA191D6AB67F8546B2F91D700AF2D10D64871E6507486C980600C361B37",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-strict-raw-v1.json",
+        "sha256": "50ED5AC893946512AF2CA76BCE94A15DBD71AE56305F79986A09AAFA21B1AD20",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-untouched-middle-after-v1.snapshot",
+        "sha256": "0D953A3280C7CAF25EA8A852CC6723592271C874563F7894982BE19157BA2813",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-untouched-middle-before-v1.snapshot",
+        "sha256": "0D953A3280C7CAF25EA8A852CC6723592271C874563F7894982BE19157BA2813",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-untouched-prefix-after-v1.snapshot",
+        "sha256": "1C4BAE992BC71BE44F71C277AAE60C316EF9AF1C2671B69E833CEB6CE98118A4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-untouched-prefix-before-v1.snapshot",
+        "sha256": "1C4BAE992BC71BE44F71C277AAE60C316EF9AF1C2671B69E833CEB6CE98118A4",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-untouched-segments-v1.json",
+        "sha256": "03391845EBD43A7B5BA780E9520D1198057DAA68863329154467490827E52CD5",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-untouched-suffix-after-v1.snapshot",
+        "sha256": "6D5B9C0501DC0B80C73C4535BB6AE4492C620D44E8B7D619AB59B9C6D81643D0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-untouched-suffix-before-v1.snapshot",
+        "sha256": "6D5B9C0501DC0B80C73C4535BB6AE4492C620D44E8B7D619AB59B9C6D81643D0",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt",
+        "sha256": "A710B34CA1A19A37B380A5CD25D19242231A7666486C0DBCD2957F7195616534",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/jbm_mcg1.txt",
+        "sha256": "0E40F44240ABC62427065D5BF2DB67FE4522A093E8A9A6C839F2ACC930074635",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/point_mass_reference.py",
+        "sha256": "D6C8FB3A72D19C265ECAF27AA5DFE99406E55E8F12752095FF8B19A0116894E6",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/point_mass_fixture.json",
+        "sha256": "7AB4C966EE1B85B1F30E3080949F53D1A0DEE5874470908BDF3C2027517C33D6",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b15_zero_atmosphere_review_manifest.json",
+        "sha256": "34F1EA6B7AF9AC45E3AE7F75AD0354B48BCC8090DB139B87B884C2E4DEFBD6CC",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b20-predeclared-reference-policy.json",
+        "sha256": "31B46FA0215525A80D0CDDCA9782B9475F9CE9D14A4D261E4A5806D2720CE069",
+        "current_exact": true,
+        "exact_archives": []
+      },
+      {
+        "path": "docs/audits/math/reference/b10-nearzero-review-packet-v1.json",
+        "sha256": "E32147D7E21D2CEE8A91586F76CFDD09484DE951631C5A0CBF0FD73C97E2E25A",
+        "current_exact": true,
+        "exact_archives": []
+      }
+    ]
+  }
+}

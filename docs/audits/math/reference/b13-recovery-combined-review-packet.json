@@ -1,0 +1,416 @@
+{
+  "scope": "B13 combined source/test/docs handoff; two approved recovery-counter spans and six append-only docs",
+  "utc": "2026-10-12T06:08:44.254425+00:00",
+  "prior_source_HIGH": "PASS 6AA94137ED343CAAB8FAD9752A9F73AA1005E5DFC0909D103C82D5B0A7A5EFAB / 195 pins",
+  "repair_attempts": 1,
+  "recovery_fixture_correction_attempts": 1,
+  "original_RED": {
+    "interpolator": "12 tests, 6 failures",
+    "save": "14 tests, 1 grouped first failure",
+    "viewmodel": "81 tests, 3 failures; actual NaN JsonEncodingException for Add and unrelated edit of stored nonfinite nodes"
+  },
+  "first_GREEN_attempt": "FAIL81/2 incorrect expected-one fixture counters, immutable archive; not application math defects",
+  "correction_authority": "Independent HIGH callgraph source review authorized exactly assertEquals(1,repository.saveWrites)->2 and assertEquals(writes+1,repository.saveWrites)->writes+2. SaveFavoriteProfileUseCase initial save plus real SelectActiveProfileUseCase second save. Fake per-call increments; addSync no increment. No numerical oracle/tolerance/fake/source/other assertion change.",
+  "final_runtime": {
+    "utc": "2026-10-12T06:05:04.388098+00:00",
+    "command": "& ./scripts/agent/run_test.ps1 -Class AddEditProfileViewModelTest -Module :feature:favorites:impl -q -InitScript docs/audits/math/reference/b13-recovery-viewmodel-green.init.gradle -NoConfigurationCache",
+    "sandbox_launcher_denial": "Access denied before Gradle; excluded, no stale XML accepted",
+    "escalated_native_exit": 0,
+    "suite": {
+      "name": "com.eli.ballisticspec.ui.favorites.AddEditProfileViewModelTest",
+      "tests": "81",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-12T06:04:11.545Z",
+      "hostname": "ELIYAHUOST",
+      "time": "3.857"
+    },
+    "actual_compiler_doFirst_incremental_false": 9,
+    "selected_tasks_are_not_execution": true,
+    "DI": "NOT_RUN, invocation-only conditional Koin compileSafety=false",
+    "previous_passed_classes": {
+      "interpolator": 12,
+      "save": 14,
+      "validator_first": 14,
+      "dormancy_first": 1,
+      "PrepareDraft": 4,
+      "Snapshot": 4,
+      "ProfileMapper": 5,
+      "ComposeButton": 2,
+      "Solver": 17,
+      "Pointmass": 3,
+      "Integration": 2
+    },
+    "previous_passed_total": 78,
+    "final_vm_passed": 81,
+    "combined_selected_passed": 159
+  },
+  "freeze_chronology": "Numerical expectations were predeclared by the approved HIGH plan and represented by frozen tests before any numerical output. Interpolator/save tests frozen before original outputs. Final VM matrix additions were frozen before the first VM output, after earlier class outputs. Internal validator method coverage added after repair to avoid noncompilable original baseline and frozen before its first output. No frozen assertion or tolerance changed after its output. Later authorized source-derived correction changes only the two nonnumerical recovery counters; original erroneous fixture retained.",
+  "guard_contract": "Finite node Celsius, positive finite FPS, exact duplicate temperatures rejected including +/-0, empty/single valid. Shared internal domain predicate; internal validator delegate; save guard independent of enabled flag before profile/write/activate. Feature private equivalent guards Add, JSON persistence and save entry. No new error/validator public API.",
+  "interpolation_contract": "Require finite query/sensitivity and positive finite fallback plus all valid nodes. Sort copy, represented equality instead of .001 snap, Double differences/ratio/result with one final Float conversion requiring finite positive. Celsius/FPS/FPS per F; empty baseline15C, single node own baseline, signed sensitivity permitted, multi enclosing/endpair extrapolation. No caps/clamp/discard/dedupe/fallback-on-invalid.",
+  "reference_limits": "Independent elementary piecewise affine fixtures and exact represented Float boundaries establish bounded mathematical/software conformance, not empirical thermal/chronograph accuracy or a physical temperature operating range.",
+  "unmodified_behavior": "Live ambient/powder solver path remains unchanged; real profile CalculateSniperSolutionUseCase dormancy test compares all four empty/nonempty x flag combinations. Profile/public types/PrepareDraft/JSON schema/UI state/string resources unchanged.",
+  "open": "Live node consumption, ambient-versus-powder context/full zero-temperature handoff, node-specific user feedback, empirical thermal calibration and atomic title/save/selection remain open.",
+  "performance": "Expected validation O(n) with O(n) set; multi interpolation sort-copy O(n log n). Timing/allocation/device/hardware NOT_RUN.",
+  "preservation": {
+    "utc": "2026-10-12T06:08:44.253034+00:00",
+    "historical_artifacts_preserved": 5208,
+    "unrelated_baseline_leaves_preserved": 5869,
+    "two_literal_spans_exact": true,
+    "corrected_vm_sha256": "1EE80B0789EC605BF68DA035B17E8FA246EEB686F1E3442D124FFAC71E0476AC",
+    "unchanged_other_source_test_pins": [
+      {
+        "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MvTempInterpolator.kt",
+        "sha256": "AB20C0EB110193F8EF59775520195084367221DAD0C06541E2CAF749D3547E97"
+      },
+      {
+        "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCase.kt",
+        "sha256": "728A1A56918A199F17FA7E1F3C1E91E9DEF86C80E3A152F404DC3BEB86456E01"
+      },
+      {
+        "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCase.kt",
+        "sha256": "1EF720FDB779114B1776B17A6E39A9C3EBEBEFC0C76FD73D9C230AFBF4E9A69F"
+      },
+      {
+        "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+        "sha256": "83D96D6D2FA19514E3157CDB51536CE0F5DCDEC919E8CA093DE299AF3B052DA7"
+      },
+      {
+        "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/MvTempInterpolatorTest.kt",
+        "sha256": "820EADDCC6A9C7CF7BEF82316021A607AD12E6EB8781A82B9490EA1D4804978E"
+      },
+      {
+        "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCaseTest.kt",
+        "sha256": "D4E987A807D674CF67918560187F0850A20447D8CEBFEEA8910642715D3B94B0"
+      },
+      {
+        "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCaseTest.kt",
+        "sha256": "2967AB0FF4F9DFD2A7C3ED4AC9A9C69B097D039D9CECDC9D37502C6C4CEE29CA"
+      },
+      {
+        "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/MvTemperatureDormancyBoundaryTest.kt",
+        "sha256": "D0F24BC63A0A31AD06855EA046B5EE1600C37F56238DBB036D42968B09F122B4"
+      }
+    ],
+    "six_docs_exact_prefixes": [
+      {
+        "path": "docs/audits/math/report.md",
+        "prefix_bytes": 270513,
+        "prefix_sha256": "45845E958A2C82B1669EFDFA3F077DB832FDA8D867751118057CD41FF989711B",
+        "final_bytes": 275170,
+        "final_sha256": "0BCF9549CC729D296B6CCA1708C327D3A262367D1E980886BEE65857552CA267",
+        "exact_prefix": true
+      },
+      {
+        "path": "docs/audits/math/inventory.md",
+        "prefix_bytes": 91287,
+        "prefix_sha256": "BE19F43EA022161834374CE09619A996818D579C2AF936DEB22532A35A5BFA8B",
+        "final_bytes": 92583,
+        "final_sha256": "60F8AFA198AE07591B7100ECBC385D7FC177BA6326BEE360415B25AB6908A5A6",
+        "exact_prefix": true
+      },
+      {
+        "path": "docs/audits/math/evidence.md",
+        "prefix_bytes": 131955,
+        "prefix_sha256": "67FEB8A7D5D1754E2BF4E4202299CD83573E2D4EFFF986A02485FA535FFD754D",
+        "final_bytes": 134661,
+        "final_sha256": "653C3EEEA42D9A283582A38BAEAFBF725984CC608BBCADC35DF4903609E9AAA5",
+        "exact_prefix": true
+      },
+      {
+        "path": "docs/audit-remediation.md",
+        "prefix_bytes": 44734,
+        "prefix_sha256": "816B56D2B08540D04982DB343FEF9ECB3287FD3618C6C4A450E3883B7FA03E4C",
+        "final_bytes": 46365,
+        "final_sha256": "D1BD929A09AE5E3716436B50931B70F54052BFD57B3BC3D89ADB7C8E67A5194B",
+        "exact_prefix": true
+      },
+      {
+        "path": "docs/architecture/implementation-status.md",
+        "prefix_bytes": 63102,
+        "prefix_sha256": "DC29D654C3BB4726C08EDCEFA449F81A3852C14D09211A16916340C7EE8CD34A",
+        "final_bytes": 65000,
+        "final_sha256": "ED5C85673C26FF5CDD8E775C1779CFA3A905A8CD0308169E35C2D0FA59BE0688",
+        "exact_prefix": true
+      },
+      {
+        "path": "docs/features/sniper-mode.md",
+        "prefix_bytes": 32753,
+        "prefix_sha256": "68FA7F213B685C8AA47202B80E408C2D61F3AB2CE6FA5F1C4EF2FFFCF8FD7A6A",
+        "final_bytes": 34665,
+        "final_sha256": "A541E7BE008DBE67C1FC1679D166E4488545393E5A2A0FD63F8DBD8CA99003D2",
+        "exact_prefix": true
+      }
+    ],
+    "original_fixture_preserved": "EE6467814CA9D3CC36FCBBE5A4B40F381F6084EB330111B79ABB42FAB3A8CBEE",
+    "old_first_green_remains_FAIL": {
+      "name": "com.eli.ballisticspec.ui.favorites.AddEditProfileViewModelTest",
+      "tests": "81",
+      "skipped": "0",
+      "failures": "2",
+      "errors": "0",
+      "timestamp": "2026-10-12T05:52:23.089Z",
+      "hostname": "ELIYAHUOST",
+      "time": "4.701"
+    },
+    "PrepareDraft_unchanged": "F374E5FAE1F84A40A8BA7FCECE46A5BC152C07CAEC577395CBA4AEEA1A8683B2",
+    "W20_historical_closure_unchanged": "98F73C666D849D5D0CDE251941DA49EA57EA105D6A254BBC765EEC6C9F2379C0"
+  },
+  "gates": {
+    "docs": {
+      "command": "& ./scripts/agent/verify_docs.ps1",
+      "native_exit": 0,
+      "documents": 313,
+      "okf_concepts": 34,
+      "log": "docs/audits/math/reference/b13-recovery-verify-docs.log"
+    },
+    "OKF": {
+      "command": "& ./scripts/agent/verify_okf.ps1 -Python ./.venv-docs/Scripts/python.exe",
+      "native_exit": 0,
+      "concepts": 34,
+      "failures": 0,
+      "log": "docs/audits/math/reference/b13-recovery-verify-okf.log"
+    },
+    "scoped_git_diff_check": {
+      "exit": 0,
+      "qualification": "Only ordinary CRLF normalization warnings"
+    },
+    "helper_and_strings_gates": "NOT_RUN: helpers/resources unchanged; no new helper/string tests"
+  },
+  "history": "Current 102 inventory/original 99 matrices and old packets untouched. W20 historical source HIGH 7CEDB6FF... remains 38 original live + exact rawdiff archive; doc HIGH C7153518... is a historical 66 live + archive record, not a new claim that all old live docs hashes match future appends. Existing final closure HIGH packet 98F73C666D849D5D0CDE251941DA49EA57EA105D6A254BBC765EEC6C9F2379C0 has its historical 29 pins/docs0/308/OKF0/34 preserved.",
+  "historical_artifact_manifest": "docs/audits/math/reference/b13-recovery-start-freeze.json",
+  "source_test_pins": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MvTempInterpolator.kt",
+      "sha256": "AB20C0EB110193F8EF59775520195084367221DAD0C06541E2CAF749D3547E97"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCase.kt",
+      "sha256": "728A1A56918A199F17FA7E1F3C1E91E9DEF86C80E3A152F404DC3BEB86456E01"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCase.kt",
+      "sha256": "1EF720FDB779114B1776B17A6E39A9C3EBEBEFC0C76FD73D9C230AFBF4E9A69F"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "sha256": "83D96D6D2FA19514E3157CDB51536CE0F5DCDEC919E8CA093DE299AF3B052DA7"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/MvTempInterpolatorTest.kt",
+      "sha256": "820EADDCC6A9C7CF7BEF82316021A607AD12E6EB8781A82B9490EA1D4804978E"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCaseTest.kt",
+      "sha256": "D4E987A807D674CF67918560187F0850A20447D8CEBFEEA8910642715D3B94B0"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCaseTest.kt",
+      "sha256": "2967AB0FF4F9DFD2A7C3ED4AC9A9C69B097D039D9CECDC9D37502C6C4CEE29CA"
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt",
+      "sha256": "1EE80B0789EC605BF68DA035B17E8FA246EEB686F1E3442D124FFAC71E0476AC"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/MvTemperatureDormancyBoundaryTest.kt",
+      "sha256": "D0F24BC63A0A31AD06855EA046B5EE1600C37F56238DBB036D42968B09F122B4"
+    }
+  ],
+  "six_doc_pins": [
+    {
+      "path": "docs/audits/math/report.md",
+      "sha256": "0BCF9549CC729D296B6CCA1708C327D3A262367D1E980886BEE65857552CA267"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "sha256": "60F8AFA198AE07591B7100ECBC385D7FC177BA6326BEE360415B25AB6908A5A6"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "sha256": "653C3EEEA42D9A283582A38BAEAFBF725984CC608BBCADC35DF4903609E9AAA5"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "sha256": "D1BD929A09AE5E3716436B50931B70F54052BFD57B3BC3D89ADB7C8E67A5194B"
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "sha256": "ED5C85673C26FF5CDD8E775C1779CFA3A905A8CD0308169E35C2D0FA59BE0688"
+    },
+    {
+      "path": "docs/features/sniper-mode.md",
+      "sha256": "A541E7BE008DBE67C1FC1679D166E4488545393E5A2A0FD63F8DBD8CA99003D2"
+    }
+  ],
+  "selector_pin": {
+    "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt",
+    "sha256": "01429016B66C4632CD506C06B1624BED204B194B64EE0D1FAE2061CA4CF017CC"
+  },
+  "prior_packet_pin": {
+    "path": "docs/audits/math/reference/b13-review-packet.json",
+    "sha256": "6AA94137ED343CAAB8FAD9752A9F73AA1005E5DFC0909D103C82D5B0A7A5EFAB"
+  },
+  "fresh_artifact_pins": [
+    {
+      "path": "docs/audits/math/reference/b13-recovery-callgraph.json",
+      "sha256": "0FC84888119CC3D475C375210584EDA8B8C790221C5A3FB4D2AF98ACBA79D16D"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-corrected.snapshot",
+      "sha256": "1EE80B0789EC605BF68DA035B17E8FA246EEB686F1E3442D124FFAC71E0476AC"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-current-rawdiff.diff",
+      "sha256": "7EF442D8E63F61C6E9543082A9175FA97CAC24E97BEC6E0C0C7EF1A713A644E3"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-final-00.snapshot",
+      "sha256": "AB20C0EB110193F8EF59775520195084367221DAD0C06541E2CAF749D3547E97"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-final-01.snapshot",
+      "sha256": "728A1A56918A199F17FA7E1F3C1E91E9DEF86C80E3A152F404DC3BEB86456E01"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-final-02.snapshot",
+      "sha256": "1EF720FDB779114B1776B17A6E39A9C3EBEBEFC0C76FD73D9C230AFBF4E9A69F"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-final-03.snapshot",
+      "sha256": "83D96D6D2FA19514E3157CDB51536CE0F5DCDEC919E8CA093DE299AF3B052DA7"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-final-04.snapshot",
+      "sha256": "0BCF9549CC729D296B6CCA1708C327D3A262367D1E980886BEE65857552CA267"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-final-05.snapshot",
+      "sha256": "60F8AFA198AE07591B7100ECBC385D7FC177BA6326BEE360415B25AB6908A5A6"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-final-06.snapshot",
+      "sha256": "653C3EEEA42D9A283582A38BAEAFBF725984CC608BBCADC35DF4903609E9AAA5"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-final-07.snapshot",
+      "sha256": "D1BD929A09AE5E3716436B50931B70F54052BFD57B3BC3D89ADB7C8E67A5194B"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-final-08.snapshot",
+      "sha256": "ED5C85673C26FF5CDD8E775C1779CFA3A905A8CD0308169E35C2D0FA59BE0688"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-final-09.snapshot",
+      "sha256": "A541E7BE008DBE67C1FC1679D166E4488545393E5A2A0FD63F8DBD8CA99003D2"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-final-10.snapshot",
+      "sha256": "820EADDCC6A9C7CF7BEF82316021A607AD12E6EB8781A82B9490EA1D4804978E"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-final-11.snapshot",
+      "sha256": "D4E987A807D674CF67918560187F0850A20447D8CEBFEEA8910642715D3B94B0"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-final-12.snapshot",
+      "sha256": "2967AB0FF4F9DFD2A7C3ED4AC9A9C69B097D039D9CECDC9D37502C6C4CEE29CA"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-final-13.snapshot",
+      "sha256": "1EE80B0789EC605BF68DA035B17E8FA246EEB686F1E3442D124FFAC71E0476AC"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-fixture-diff.diff",
+      "sha256": "A9367CB1EDDED3C66B2DD63E4D7E9B18991EBDD76C4EBE405BBC61A836CE6F09"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-gates.json",
+      "sha256": "28F2E42DCDF7CF32E41EF0FDE6F2EB428C29E4EAF773F01BCEF75B67C921BDF3"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-original.snapshot",
+      "sha256": "EE6467814CA9D3CC36FCBBE5A4B40F381F6084EB330111B79ABB42FAB3A8CBEE"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-preservation.json",
+      "sha256": "8D90616EA6A22F7E97389933B5535BFE9C76D6FD1C282A0F74413324E663C632"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-runtime.json",
+      "sha256": "361558B1539633DC1FEFBD616C4A6D38E1CCDEF68ECA51DDA39227A7EF2D2125"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-start-freeze.json",
+      "sha256": "1B01C3D913E86A0844F7C47E2325923B214BC922244821F42E88470D12E5EF7A"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-status.txt",
+      "sha256": "224E0882D9F3C4D2EC3E9311302334FA599EDCADC97E5A3673BB2C62B2C8026F"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-verify-docs.log",
+      "sha256": "DF45123F4E14B1032E9401A9109C8B942314C7000FE7B02B118135DD4EE1A65B"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-verify-okf.log",
+      "sha256": "DF45123F4E14B1032E9401A9109C8B942314C7000FE7B02B118135DD4EE1A65B"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-viewmodel-green-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-viewmodel-green-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-viewmodel-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-viewmodel-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-viewmodel-green-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-viewmodel-green-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-viewmodel-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-viewmodel-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-viewmodel-green-executed_feature_favorites_impl_compileDebugUnitTestKotlin.json",
+      "sha256": "441F536E36BEBD0AAEC6B32EF8B1BB93CE09B5E91E829071F869A47D16A9670B"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-viewmodel-green-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-viewmodel-green-selected.json",
+      "sha256": "7DB5AE2F1B887B9BD5CE9A6D3A4E200656E8E11E79F9642C866EB93F06A75A30"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-viewmodel-green.init.gradle",
+      "sha256": "0D67C72777FE0415E056B18F063E2185757057D4A180271FF234B4E7A7FA9BE7"
+    },
+    {
+      "path": "docs/audits/math/reference/b13-recovery-viewmodel-green.xml",
+      "sha256": "8DB509EE854D43BD82DABAAEFE1C58959C0F6523B85C1A42A5CAFD38B628C1CC"
+    }
+  ],
+  "prohibited_actions": "No children, emulator/ADB/devices/ARTEMIS/commits/reset/clean/cache deletion/shared daemon kill/unfiltered Gradle used. All production and other tests remain frozen.",
+  "review_status": "PENDING fresh independent HIGH combined source/docs review",
+  "writer_lease": "RELEASE; FINISH. No further writes until a fresh bounded writer task is assigned."
+}

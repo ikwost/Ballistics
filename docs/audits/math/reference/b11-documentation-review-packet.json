@@ -1,0 +1,95 @@
+{
+  "status": "B11 documentation frozen for highreview; boundedsource/test alreadyhighPASS; no fullauditcompletion",
+  "reviewed_source_packet_sha": "64344850A72DB44B8264A7B8E6CD122C91ABA680A995661C5AE1732FF17ED56A",
+  "scope": "Exactguards/fallback/currentcallerunits;9/4initialRED->expanded10/5RED->10/10GREEN andunreachedREDrecovery; NISTunits+analyticratio/fixedtols; rawobservationalperformanceandafterallocationoutlier; W07partialdocsPASS/externalresourcesprerequisitesnotnativeexecution. Originalhistorypacketsunchanged.",
+  "gates": {
+    "verify_docs": "PASS exit0;106docs1208refs18referencedtests22modules7roles;OKF33concepts0failures",
+    "diff_check": "PASS exit0;git-c core.safecrlf=false diff--check avoids existing normalization warnings only",
+    "source_evidence": "All87 reviewed B11 source/test/XML pins unchanged",
+    "tests_resources_native": "NOT_RUN in documentation phase; no application/test/resource/build mutations or native retries",
+    "scope": "Sixdocs; initial99/current101 preserved; W07Canvas15NOTEXECUTED/externalprerequisitechanges qualified"
+  },
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/report.md",
+      "sha256": "5C71B6F1C15AD7AEE00C9A782899BA738A4A07DAC923B684D4CB74AD9F84933F"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-doc-before-report.md.snapshot",
+      "sha256": "4ED1C80AEACC0B12D6DA72EB353BC75405836AC7444B2E6CECC1479922FB952D"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-doc-own-report.md.diff",
+      "sha256": "B52A862519B3478961AFF52551E63AE4F9DD1BD657FD552868D70466952D4055"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "sha256": "39DF2455FA609434DD45102CB7B9D53D61F015DB57A777FF825981B55319DBB2"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-doc-before-evidence.md.snapshot",
+      "sha256": "BDB72F5C26DB81809DDD9A7777B9A70AE26E8A98E02D0E1CD1549171112C78F6"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-doc-own-evidence.md.diff",
+      "sha256": "BC301664213E2B55F962ECA59808012D7EC281C72D39670C42E200658F018355"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "sha256": "DC57E179809554816A6A0549867554D7A06F8C6C914D1976A43C944BA625AE9D"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-doc-before-inventory.md.snapshot",
+      "sha256": "62F65B6E56EB043F5413C4EE508BAA0DA548D52779410BCB59E5205E931D1ADF"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-doc-own-inventory.md.diff",
+      "sha256": "640BDAC6776BD465C45D4EBA59500C792F75F99A01CD14FC2C6E2AE17FC1834A"
+    },
+    {
+      "path": "docs/features/ballistic-table.md",
+      "sha256": "E026DFBF66D48A0576343569D698AEA77EE20CAC7665193D56FB28DBFB031F15"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-doc-before-ballistic-table.md.snapshot",
+      "sha256": "986E09A87BB0E60971532F17949873E41DB9F079185E269B615FE8418453AB5A"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-doc-own-ballistic-table.md.diff",
+      "sha256": "2766E2E859810A58527A2EB734C46FE5DC16FD174CBA59A4042E056A974A5DC5"
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "sha256": "FF71B10F5A0E0F2068BE041D976D088D7B57AF8AFD9209F9D8C8C0FB5472AA82"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-doc-before-implementation-status.md.snapshot",
+      "sha256": "37034B9F60FAACA03C48DDB9F050DD83F44FEF04C18CECCE3E3CCA9C5AEFD0C5"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-doc-own-implementation-status.md.diff",
+      "sha256": "6D77B9F5A072FA0E34A0A93F349442EC7E440B253CAE5A3BB4FDFF324A5B7B4C"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "sha256": "82EE3610216E8C382BA8AD7778E2CDB25E011B116C46F044192AA6F747FCC4D8"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-doc-before-audit-remediation.md.snapshot",
+      "sha256": "B3FB194064BC45702059FBBE1FCEF995D63AD93315BA597C561D3FC97E029958"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-doc-own-audit-remediation.md.diff",
+      "sha256": "BFFAD397B3DA75AFFFB156C34B95C1FE6CE70048CEE1414DB9C57BE56C31F4AE"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-doc-gates.json",
+      "sha256": "B0670729095F62E331C2854D6BF363DB46286AEB0C2CDE4D5D0935A9DC39ECAD"
+    },
+    {
+      "path": "docs/audits/math/reference/b11-final-source-review-packet.json",
+      "sha256": "64344850A72DB44B8264A7B8E6CD122C91ABA680A995661C5AE1732FF17ED56A"
+    }
+  ],
+  "protected_source_evidence_count": 87
+}

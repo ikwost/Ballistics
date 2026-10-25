@@ -1,0 +1,13 @@
+--- docs/audits/math/inventory.md before
++++ docs/audits/math/inventory.md appended
+@@ -353,3 +353,10 @@
+ Existing T02 now attaches `feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasPanClamp.kt:clampTargetCanvasPan`, actual `TargetCanvasOverlay` owner zoom/sidebar/size callbacks and both `TargetCanvasGestureHandler.detectTargetCanvasGestures` clamp sites. Units are viewport/pan physical px and dimensionless zoom; unchanged Float centered bounds produce clamped Offset. The tightly coupled shared expression replaces the existing T02 bounds, without a new inventory ID. Read-only internal semantics metadata exposes existing owner values for regression; it does not create a public state/action API.
+ 
+ Actual nine-case native baseline 9/3 becomes unchanged 9 PASS; six new helper FIRST references and existing coordinate 4/metrics 8 pass, total 27. Three first panX deficits are reproduced, with later panY coverage qualified; six controls already pass. Source arithmetic is constant, inherited gesture hit checks remain O(impacts), and runtime/allocation/device/DI/pinch execution is NOT_RUN. Current 102/original 99 and dated O05/W21/W22 history remain unchanged. Invalid viewport/zoom policies, T03/T15 and final-source reconciliation remain open.
++
++
++## T03 current centered-crop attachment, 2026-10-11
++
++Existing T03 attaches `feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetTouchPreviewLoupeDrawer.kt:drawTouchPreviewIndicator`, consumed by the separate unscaled loupe Canvas in `TargetCanvasOverlay`. Units are already-local Canvas touch px, bitmap px, dimensionless aspect-fit/zoom magnification and lens px. The active affine draw maps touched source position to the fixed lens center, retaining padding rather than clamping/stretching a smaller source region. No new independent helper or inventory ID is introduced.
++
++Actual native 19/16 first-channel RED becomes 19 PASS plus unchanged coordinate 4 PASS. Sixteen rendering cases cover one capability; three controls already pass. Bitmap ownership/background/clip/reticle/title/caller and pointer-local semantics are preserved. Constant affine arithmetic and absence of new bitmap-copy calls are source findings, not runtime allocation/performance certification. Direct drawer evidence does not cover physical-device/full Overlay lifecycle; broader hit-radius/annotation policies remain open. Current 102/original 99 and dated O05/W21/W22 history are unchanged; T15 and final source reconciliation remain pending.

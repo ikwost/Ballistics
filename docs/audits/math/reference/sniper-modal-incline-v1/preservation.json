@@ -1,0 +1,34 @@
+{
+  "inherited_records": 11614,
+  "unchanged": 11613,
+  "changed": [
+    {
+      "before": {
+        "path": "docs/audits/math/reference/index.md",
+        "bytes": 6528,
+        "sha256": "427F816FDF4BCBCD54C0EF44A2662C902CD74E87BF5E02E385CF04F4617FBA5E"
+      },
+      "after": {
+        "path": "docs/audits/math/reference/index.md",
+        "bytes": 6633,
+        "sha256": "4BCD95667DA610DA488E9AF53F7A9F03FD51245660269497468C5B3F840A31D2"
+      }
+    }
+  ],
+  "missing": [],
+  "new_outside_packet": [
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperRangeCardInclinePresentationTest.kt",
+      "bytes": 3609,
+      "sha256": "1F07D5FEA3C2D365F8616A1BD3242D49E59554B9F71C0EFD7546C37D506D4CB4"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperRangeCardModalCoverageTest.kt",
+      "bytes": 23771,
+      "sha256": "19E08D5FDBA1352114066C2DA2B869C0E2DF86AC65F60E63A0738AE693CBF9E1"
+    }
+  ],
+  "head_unchanged": true,
+  "staged_diff_unchanged": true,
+  "source_scan": "STALE; final publication remains last"
+}

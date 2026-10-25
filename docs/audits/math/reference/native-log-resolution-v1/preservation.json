@@ -1,0 +1,20 @@
+{
+  "baselineFileCount": 8019,
+  "unchanged": 8008,
+  "missing": [],
+  "changedAuthorizedPaths": [
+    "scripts/agent/verify_docs.ps1",
+    "scripts/agent/test_agent_tools.ps1",
+    "scripts/agent/documentation.psd1",
+    "scripts/agent/common.ps1",
+    "docs/audits/math/reference/hitfactor-share-long-v1/red-normal-runner.txt",
+    "docs/audits/math/reference/hitfactor-share-long-v1/red-normal-elevated-runner.txt",
+    "docs/audits/math/reference/hitfactor-share-long-v1/green-runner.txt",
+    "docs/audits/math/reference/hitfactor-share-long-v1/compat-HitFactorViewModelTest-runner.txt",
+    "docs/audits/math/reference/hitfactor-share-long-v1/compat-HitFactorUseCasesTest-runner.txt",
+    "docs/audits/math/reference/hitfactor-share-long-v1/compat-HitFactorTimeBoundaryTest-runner.txt",
+    "docs/audits/math/reference/hitfactor-share-long-v1/compat-HitFactorScoreTest-runner.txt"
+  ],
+  "applicationResourcesTestsEvidenceUnchanged": true,
+  "originalH01OtherEntriesUnchanged": 24
+}

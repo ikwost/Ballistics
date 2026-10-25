@@ -1,0 +1,1 @@
+PASS: com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest (unit, :feature:target:impl)

@@ -1,0 +1,21 @@
+diff --git "a/C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-before-sniper-mode.md.snapshot" b/docs/features/sniper-mode.md
+index 60093ad..f9257e9 100644
+--- "a/C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-before-sniper-mode.md.snapshot"
++++ b/docs/features/sniper-mode.md
+@@ -225,3 +225,16 @@ The [W17 checkpoint](../audits/math/report.md#w17-primary-aerodynamic-jump-publi
+ The [B18/B19 checkpoint](../audits/math/report.md#b18b19-profile-handedness-handoff-checkpoint-2026-10-12) supersedes the earlier LEFT_HAND handoff limitation. The profile overload now forwards the existing typed twist direction to the raw solver Boolean. Existing LH/LEFT aliases select left-hand behavior; RIGHT_HAND, unknown/empty names and null profile retain the right-hand fallback. The unchanged solver supplies signed spin drift/AJ and W17 publishes its primary AJ exactly. Profile persistence, stored inches/grains/FPS, formulas and public contracts remain unchanged.
+ 
+ HIGH source/test PASS C2905A41 and99 named software tests verify forwarding and publication; they do not establish empirical spin/AJ accuracy. Atmospheric density still recomputes from model T/P/RH. Physical-device/lifecycle parity, DI correctness and runtime/allocation remain NOT_RUN; device verification is TODO after software tasks with no emulator/ADB run. W17 documentation has final HIGH26569C08 while all historical snapshots remain.
++
++
++## W20 unsupported turret revolution display checkpoint, 2026-10-12
++
++[W20 checkpoint](../audits/math/report.md#w20-unsupported-turret-revolution-display-checkpoint-2026-10-12) has bounded source/test HIGH PASS7CEDB6FF/39 pins and unchanged native6/6 PASS, exit0 (baseline6/5FAIL/1 compatibility PASS).
++
++The existing click-size preference supplies angular value per click, but no actual turret revolution capacity. W20 withdraws the elevation REV calculation based on assumed 100 MIL/60 MOA clicks per turn and both knobs' modulo-100 progress arcs. Counts, angular values, gust text, dialed toggle/reset, neutral rims and twelve fixed grooves remain. No physical capacity, calibration, new API/schema, solver formula or unit change is introduced.
++
++The measured desktop annuli33..46dp/density1 retain neutral rims672 each with zero primary-blue pixels; original blue336/94 demonstrates the withdrawn arcs. Counts/angles/gust/toggle/reset compatibility already passed baseline and stays GREEN. Five hunks/six operations preserve public/private contracts; strict byte-equality evidence replaces stopped inverse-preparation attempts. Compiler records distinguish23 selected from22 executed incremental=false.
++
++This supersedes only the unsupported revolution-display subset. Physical rotation/calibration remains scoped and unverified. Desktop native software conformance does not establish field/scientific accuracy, runtime/allocation or physical-device behavior; DI correctness under invocation-only Koin compileSafety=false is NOT_RUN. Crucial device paint/touch/toggle/reset parity remains TODO after software work; no emulator/ADB/device/ARTEMIS ran. Current 102 cases/original 99 matrices and historical findings remain unchanged; current-source reconciliation is NOT_RUN, with B13/B10 near-range and A08 still open.
++
++B18/B19 source C2905A41/141 pins,99 PASS and documentation035B18FC/24 pins remain historical closures. This append preserves old prefixes and awaits separate HIGH documentation review.

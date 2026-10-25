@@ -1,0 +1,9 @@
+{
+    "pid":  58624,
+    "parent_pid":  61896,
+    "created_utc":  "2026-10-11T16:41:00.6724470Z",
+    "executor":  "Gradle Test Executor 2",
+    "fixture_stack":  "TargetMillingBoundaryTest",
+    "qualification":  "ABORTED task-owned worker only; no finalized numerical RED",
+    "authorized_by":  "root explicit bounded cancellation"
+}

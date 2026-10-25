@@ -1,0 +1,37 @@
+[
+  {
+    "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ParTimeDialog.kt",
+    "old": "import java.util.Locale",
+    "new": "import java.math.BigDecimal\nimport java.math.RoundingMode\nimport java.util.Locale"
+  },
+  {
+    "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ParTimeDialog.kt",
+    "old": "mutableStateOf(if (currentParTimeMillis != null) String.format(Locale.US, \"%.2f\", currentParTimeMillis / 1000.0) else \"\")",
+    "new": "mutableStateOf(currentParTimeMillis?.let(::formatParSeconds) ?: \"\")"
+  },
+  {
+    "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ParTimeDialog.kt",
+    "old": "        onConfirm = {\n            val cleaned = textValue.replace(',', '.').trim()\n            val parsed = cleaned.toDoubleOrNull()\n            val parMs = if (parsed != null && parsed > 0.0) (parsed * 1000).toLong() else null",
+    "new": "        confirmEnabled = textValue.isBlank() || parseParMillis(textValue) != null,\n        onConfirm = confirm@ {\n            val parMs = if (textValue.isBlank()) null else parseParMillis(textValue) ?: return@confirm"
+  },
+  {
+    "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ParTimeDialog.kt",
+    "old": "@Preview(name = \"Light Mode\", showBackground = true)",
+    "new": "private fun formatParSeconds(millis: Long): String =\n    BigDecimal.valueOf(millis, 3).stripTrailingZeros().toPlainString()\n\nprivate fun parseParMillis(raw: String): Long? = try {\n    val millis = BigDecimal(raw.trim().replace(',', '.')).movePointRight(3)\n    if (millis < BigDecimal.ONE || millis > BigDecimal.valueOf(Long.MAX_VALUE)) null\n    else millis.setScale(0, RoundingMode.DOWN).longValueExact()\n} catch (_: NumberFormatException) {\n    null\n} catch (_: ArithmeticException) {\n    null\n}\n\n@Preview(name = \"Light Mode\", showBackground = true)"
+  },
+  {
+    "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerService.kt",
+    "old": "    fun startSensitivityMonitoring(sensitivity: Float) {\n        shotDetector.sensitivityThreshold = sensitivity",
+    "new": "    fun startSensitivityMonitoring(sensitivity: Float) {\n        if (!sensitivity.isFinite()) return\n        shotDetector.sensitivityThreshold = sensitivity"
+  },
+  {
+    "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerService.kt",
+    "old": "    ) {\n        stageJob?.cancel()\n        shotsList.clear()",
+    "new": "    ) {\n        if (!sensitivity.isFinite() || lockoutMs < 0 || (parTimeMs != null && parTimeMs < 0L)) return\n        stageJob?.cancel()\n        shotsList.clear()"
+  },
+  {
+    "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt",
+    "old": "    @Volatile var sensitivityThreshold: Float = 0.80f\n    @Volatile var echoLockoutMs: Int = 100",
+    "new": "    @Volatile var sensitivityThreshold: Float = 0.80f\n        set(value) {\n            if (value.isFinite()) field = value\n        }\n    @Volatile var echoLockoutMs: Int = 100\n        set(value) {\n            if (value >= 0) field = value\n        }"
+  }
+]

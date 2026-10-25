@@ -1,0 +1,14 @@
+{
+  "command": [
+    "./.venv-docs/Scripts/python.exe",
+    "-B",
+    "scripts/agent/test_math_source_scan.py",
+    "MathSourceScanTests.test_historical_archive_contexts_not_production",
+    "MathSourceScanTests.test_archive_context_discovery_sources_and_renames"
+  ],
+  "startedUtc": "2026-10-15T17:17:51.374231+00:00",
+  "endedUtc": "2026-10-15T17:17:51.792672+00:00",
+  "exitCode": 1,
+  "stdout": "baseline-red.stdout.log",
+  "stderr": "baseline-red.stderr.log"
+}

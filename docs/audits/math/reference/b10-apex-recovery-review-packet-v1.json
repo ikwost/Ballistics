@@ -1,0 +1,399 @@
+{
+  "status": "COMPLETE_EVIDENCE_AWAITS_FRESH_HIGH",
+  "writer_lease": "RELEASED at final handoff",
+  "disposition": "UNVERIFIED_SOURCE_LEAD; finite-cohort NO_REPRODUCTION, no production patch",
+  "coverage": "FIRST_CORRECTED_COVERAGE16 plus unchanged4 reference =20 PASS, two native exits0",
+  "all_input_bound": "NOT_RUN; no rigorous transfer for every accepted successful input",
+  "dedicated_reference_stdout": "NOT_RUN; missing capture acknowledged, retained tool/native0 and raw JSON",
+  "original_fixture": "11/2 fixture failures/9 PASS historical and archived; no retcon",
+  "production_changes": false,
+  "pins": {
+    "docs/audits/math/reference/b10-apex-recovery-apex-access-v1-executed_core_domain_compileDebugKotlin.json": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+    "docs/audits/math/reference/b10-apex-recovery-apex-access-v1-executed_core_domain_compileDebugUnitTestKotlin.json": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+    "docs/audits/math/reference/b10-apex-recovery-apex-access-v1-executed_core_model_compileDebugKotlin.json": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+    "docs/audits/math/reference/b10-apex-recovery-apex-access-v1-exit.json": "6129748654DACBCD7ADA1C5429F55C8B72393B9FB0F666E1DF69D99D329D6428",
+    "docs/audits/math/reference/b10-apex-recovery-apex-access-v1-koin-diagnostic.json": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+    "docs/audits/math/reference/b10-apex-recovery-apex-access-v1-selected.json": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+    "docs/audits/math/reference/b10-apex-recovery-apex-access-v1-stdout.txt": "E7BEDFF902C13EC807F0D7702D397FC4B97E7967EB514D3D987602C8EE289B9B",
+    "docs/audits/math/reference/b10-apex-recovery-apex-access-v1-testDebugUnitTest.xml": "B202A9069937DA43932E11E4E079D846C6CCFD52F0A9261DEBC6CF80E5C9691D",
+    "docs/audits/math/reference/b10-apex-recovery-apex-access-v1.init.gradle": "17F73FBBCBCC631D06D42080A0F1D89D02338DD0B7466E86883DFA2DECCF10B7",
+    "docs/audits/math/reference/b10-apex-recovery-apex-v1-exit.json": "8C5077D78DA02F495988A8CADA62D2E598C430E54C69679B3F01C18CD61D7C23",
+    "docs/audits/math/reference/b10-apex-recovery-apex-v1-stdout.txt": "E16D8550BE363079CC84189F423AFA9B38B19FECF370AD5D15B001F11B84A674",
+    "docs/audits/math/reference/b10-apex-recovery-apex-v1.init.gradle": "3958CB48C7148AE93D57959B33B245D9F19E0364B57F321E934F3DA43BC96684",
+    "docs/audits/math/reference/b10-apex-recovery-approved-correction-v1.diff": "138108BAD5E17FA30619E1D76D15E2BB080250B0B385E3184AB79910D72440F0",
+    "docs/audits/math/reference/b10-apex-recovery-baseline-pins-v1.json": "45D3C9A85BF536518F09C99E6A646673E2C6C9ECCBF40CCF6534D4C841E7052F",
+    "docs/audits/math/reference/b10-apex-recovery-baseline-raw-v1.diff": "8F1335BD6EF68902CB6469D2F8E283B780778F084C6AEA64360315FFB92A43A0",
+    "docs/audits/math/reference/b10-apex-recovery-baseline-status-v1.snapshot": "6AB8899F2312A9A97BBF0129995499E2C5BA65ABDCDF7628A8819A8BEFB80221",
+    "docs/audits/math/reference/b10-apex-recovery-complete-v1.py": "B7CCA674EF223F4959CD26DFCCE67B3F95974AC226662E1169F8B8D5F4AE44FC",
+    "docs/audits/math/reference/b10-apex-recovery-correction-manifest-v1.json": "1A343FF95E5A96DAE613619A0F71710A19E8FE0D5474A43A91764A9F51793D52",
+    "docs/audits/math/reference/b10-apex-recovery-docs-gate-exit-v1.json": "57559BF5DA3FC4C346F920F21C5C0388531DBC2DA5833B1A6E748B8977CF1E32",
+    "docs/audits/math/reference/b10-apex-recovery-docs-gate-exit-v2.json": "2E886A88570DABA9762332725DF2788A3464403556CC60FEE978903734B6DB90",
+    "docs/audits/math/reference/b10-apex-recovery-docs-gate-v1.snapshot": "5E69ADDD9D5C6BAE8690F48297129500318BF7836205C8028769CDDD1C3A7DBA",
+    "docs/audits/math/reference/b10-apex-recovery-docs-gate-v2.snapshot": "5ABC3D5E8A49CEF721329E3387C8EF5ECDD2BA43C2AE1F5A5654ADA86F08A187",
+    "docs/audits/math/reference/b10-apex-recovery-execution-freeze-v1.json": "9FDA439FF5D25B3DB65B66AFB876A8BB4A266A48D12E12A7E7480A3D11A22F23",
+    "docs/audits/math/reference/b10-apex-recovery-execution-results-v1.json": "5DD1E18CBC47EACD29EC2B52282F0464CCA73C3D8859C1556A748ECEFCF6BFE4",
+    "docs/audits/math/reference/b10-apex-recovery-final-archives-v1.py": "7D7FE986318C1921AA398DEB08E3AB7DA3EEF84211EC63D523F309D7AD6D3DDF",
+    "docs/audits/math/reference/b10-apex-recovery-final-report-v1.snapshot": "1C2716DBF4F98F4C97B16C9B4196B8B9A754C37AA4635C335B08B99929B096F0",
+    "docs/audits/math/reference/b10-apex-recovery-final-task-v1.diff": "D0871C8463B5FD67BCB9EA74B97C7B38A59908AA8A3000D3CE7A76212A5E1187",
+    "docs/audits/math/reference/b10-apex-recovery-gate-v1.ps1": "12AF480626080A5E4D9C94FEA340A10ECF54FC4B2861B84053997E9E102FE7E5",
+    "docs/audits/math/reference/b10-apex-recovery-gate-v2.ps1": "90ED50C11C77B3B3DD8AE13DC7B3ADCD8BBF994E334580ABA3D2247B6D9FB163",
+    "docs/audits/math/reference/b10-apex-recovery-guard-classification-v1.json": "28CE97FCDA8EE3E17C2E9F8F4AA4331FE144A19BD14DE2005BF817251E82F1FE",
+    "docs/audits/math/reference/b10-apex-recovery-guard-handoff-v1.py": "19F6C2B9D16C494512986DE17A05CD36120D06397E173551095D55748A14D0BC",
+    "docs/audits/math/reference/b10-apex-recovery-high-handoff-v1.json": "4E405EEE715F426414378F019D909010275A53D8337894BE2102CD1269D1FF29",
+    "docs/audits/math/reference/b10-apex-recovery-okf-gate-exit-v2.json": "03821C3D39592262E8FCAAFEBDF99B77B8D56BF454E17B19FE5B3B1ECD32F7B8",
+    "docs/audits/math/reference/b10-apex-recovery-okf-gate-v2.snapshot": "F54FA6A12D1C68D0D7B49E10A3784ADBC63AB0B3FDA625D85408A29E8CDF4699",
+    "docs/audits/math/reference/b10-apex-recovery-original-test-v1.snapshot": "C9DADDE3CE1754900B36F1514BBF9681E42A3E008FC890B535E82CD14402A984",
+    "docs/audits/math/reference/b10-apex-recovery-prefix-audit-remediation-v1.snapshot": "25815DF4D8534E098D530ACF0C0383EC9945D218B51335DA95BD02527175846D",
+    "docs/audits/math/reference/b10-apex-recovery-prefix-ballistic-table-v1.snapshot": "4C34874C6578767D26297DB39741ED4BA7FE2FDF3BC8A0DDC4720030816186D7",
+    "docs/audits/math/reference/b10-apex-recovery-prefix-evidence-v1.snapshot": "9BCB790F20463CD87F70F10CFB09C386C1F8589ED124E70719BF11B8EF4E59DE",
+    "docs/audits/math/reference/b10-apex-recovery-prefix-implementation-status-v1.snapshot": "97F7A7324698BE39B6B7A20B628C30F3716FBCF5A238D9721C2AB7A9C6F7921A",
+    "docs/audits/math/reference/b10-apex-recovery-prefix-inventory-v1.snapshot": "89D4A5FFD03EAA3C9AEF68FC3AEA31BF82A724813D16692789AE622F48A89921",
+    "docs/audits/math/reference/b10-apex-recovery-prefix-report-v1.snapshot": "27ACA3C554DE770A336C70D2780403D6055E572C3CFAB191D01ABB42FB0BBABC",
+    "docs/audits/math/reference/b10-apex-recovery-prepare-v1.py": "77D9169EFA7F3F5AD0CF8610D7EF5C05133FECBA5C4BF6EF1BE8F79E349D333A",
+    "docs/audits/math/reference/b10-apex-recovery-preservation-v1.json": "6ADF7AE432F5C534B89564F518E3B483E4EC9F4CEF73E822D6E5F764E3C01884",
+    "docs/audits/math/reference/b10-apex-recovery-reference-v1-executed_core_domain_compileDebugKotlin.json": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+    "docs/audits/math/reference/b10-apex-recovery-reference-v1-executed_core_domain_compileDebugUnitTestKotlin.json": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+    "docs/audits/math/reference/b10-apex-recovery-reference-v1-executed_core_model_compileDebugKotlin.json": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+    "docs/audits/math/reference/b10-apex-recovery-reference-v1-exit.json": "C362940DD132998ADBF8C9168BDF0CDABF709BF237640FCA74F8E154603CE1BA",
+    "docs/audits/math/reference/b10-apex-recovery-reference-v1-koin-diagnostic.json": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+    "docs/audits/math/reference/b10-apex-recovery-reference-v1-selected.json": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+    "docs/audits/math/reference/b10-apex-recovery-reference-v1-stdout.txt": "9F7C8D239F4989EC8CEA25B6E9ADE46FEDBFCE7B87257617ECB37391F2FEBC86",
+    "docs/audits/math/reference/b10-apex-recovery-reference-v1-testDebugUnitTest.xml": "00DCFE968E3FC9E470BD002351807BD9701649AF20B9FA20FF9F81914ABBDBC2",
+    "docs/audits/math/reference/b10-apex-recovery-reference-v1.init.gradle": "2B6D33EEFE6057BCAA1193937F9D7E6899226AD86FC5D19F0658EA466A606F6E",
+    "docs/audits/math/reference/b10-apex-recovery-run-v1.ps1": "D5F03E16603781EFA3EC0F1AC422094F55A6249096A4DE4D37611CF76AA1ABF0",
+    "docs/audits/math/report.md": "1C2716DBF4F98F4C97B16C9B4196B8B9A754C37AA4635C335B08B99929B096F0",
+    "docs/audits/math/evidence.md": "C635A6CE24C1577D2A4217ACD63C1E4628269D71231F5CBF07BA625246594B73",
+    "docs/audits/math/inventory.md": "463D5FF04CBD5F28C69F2EC034BAB19B88006EB69F71ACDA4AD778910A7ADD5D",
+    "docs/features/ballistic-table.md": "AAF3DD4123A6A60454390AFEBEAE01DBC739589541AD397BB9FE2FAA8A12F4DE",
+    "docs/architecture/implementation-status.md": "FB004D3944A8666655E2B477E6B3DE459897B6228B57EC1D4539D6BF09502B4A",
+    "docs/audit-remediation.md": "9556C264A5B30C29F889FA4921C23ED031C62E8025EF994B2C51A7ED78F47BC1",
+    "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryApexOriginReachabilityTest.kt": "54A27655D0A1B61432080962D9CA0C2F144B0F1ECB594BC347BC7C465ED8D299",
+    "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryNearZeroReferenceTest.kt": "33261E903D8BAADD60953661DF5DF7942098D149368BA12F21120F8EB8807FAE",
+    "docs/audits/math/reference/b10-apex-normal-raw-v1.json": "FA512E92EA43D237414A174542BAAC6AD6ACE3D1467B86ECEF4668E5452B5AA5",
+    "docs/audits/math/reference/b10-apex-strict-raw-v1.json": "F7603C203E38CFA1C4EE087B977764AD0F14F562F031210B45772674963AB067",
+    "docs/audits/math/reference/b10-apex-root-trials-v1.json": "CF229E8AF6ED7E0D4AB84625A744B3A0A9D40ED3AE479B0C1D42320407D7A3FA",
+    "docs/audits/math/reference/b10-apex-reference-environment-v1.json": "48FAA22CED16EA1C346E418121BB873AD77E5784FC098F6DFDAFA5F5E405F4B3",
+    "docs/audits/math/reference/b10-apex-reference-outcome-v1.json": "9A7B9049A700EAB42D463680EB0F761D1D7130B07E25C1579C7627DE24FFFEF0",
+    "docs/audits/math/reference/b10-apex-protocol-v1.json": "AE46C8F9AAB97A0D00593A1A2478872C322A8F9EC61D62BDE2DAD339835B7F35",
+    "docs/audits/math/reference/b10-apex-review-packet-v1.json": "66278084940B8DD30C82C8C574FDE05B61B70575A500298FC1789D90F7FECB93"
+  },
+  "preservation": {
+    "production": {
+      "status": "PASS",
+      "count": 750,
+      "changed": []
+    },
+    "history": {
+      "status": "PASS",
+      "count": 5999,
+      "changed": []
+    },
+    "docs_prefix": {
+      "docs/audits/math/report.md": true,
+      "docs/audits/math/evidence.md": true,
+      "docs/audits/math/inventory.md": true,
+      "docs/features/ballistic-table.md": true,
+      "docs/architecture/implementation-status.md": true,
+      "docs/audit-remediation.md": true
+    },
+    "candidate_exact": true,
+    "reference_test_unchanged": true,
+    "prior_packet_pin_resolution": {
+      "count": 41,
+      "all_match": true,
+      "pins": {
+        "b10-apex-baseline-diff-v1.diff": {
+          "target": "docs/audits/math/reference/b10-apex-baseline-diff-v1.diff",
+          "expected": "8F1335BD6EF68902CB6469D2F8E283B780778F084C6AEA64360315FFB92A43A0",
+          "actual": "8F1335BD6EF68902CB6469D2F8E283B780778F084C6AEA64360315FFB92A43A0",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-baseline-pins-v1.json": {
+          "target": "docs/audits/math/reference/b10-apex-baseline-pins-v1.json",
+          "expected": "45D3C9A85BF536518F09C99E6A646673E2C6C9ECCBF40CCF6534D4C841E7052F",
+          "actual": "45D3C9A85BF536518F09C99E6A646673E2C6C9ECCBF40CCF6534D4C841E7052F",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-baseline-status-v1.txt": {
+          "target": "docs/audits/math/reference/b10-apex-baseline-status-v1.txt",
+          "expected": "CE31F4D7233567CA4628F9EB5FD6F7F23146CA4276CED2DE0587FCC4D9E6A219",
+          "actual": "CE31F4D7233567CA4628F9EB5FD6F7F23146CA4276CED2DE0587FCC4D9E6A219",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-close-incomplete-v1.py": {
+          "target": "docs/audits/math/reference/b10-apex-close-incomplete-v1.py",
+          "expected": "0D664F88287F0504BF1174609348FB8F9321C9967B46DD58C4C58D5FA72BF11C",
+          "actual": "0D664F88287F0504BF1174609348FB8F9321C9967B46DD58C4C58D5FA72BF11C",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-correction-proposal-v1.json": {
+          "target": "docs/audits/math/reference/b10-apex-correction-proposal-v1.json",
+          "expected": "F4F17744D3ACAB61170367706F274AC6ABFFD9432426221351308D3A76403DC7",
+          "actual": "F4F17744D3ACAB61170367706F274AC6ABFFD9432426221351308D3A76403DC7",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-correction-proposal-v1.py": {
+          "target": "docs/audits/math/reference/b10-apex-correction-proposal-v1.py",
+          "expected": "FE5F5C899FB1B7741406E70CD1363D1A9391E15FAB0863F7AC2E93E11641CBEF",
+          "actual": "FE5F5C899FB1B7741406E70CD1363D1A9391E15FAB0863F7AC2E93E11641CBEF",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-execution-freeze-v1.json": {
+          "target": "docs/audits/math/reference/b10-apex-execution-freeze-v1.json",
+          "expected": "39EC835DFF855BB4A0A7F02F73B0FA48C7E4B3E7F6092DF5DB9636D0B0F96E93",
+          "actual": "39EC835DFF855BB4A0A7F02F73B0FA48C7E4B3E7F6092DF5DB9636D0B0F96E93",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-freeze-v1.json": {
+          "target": "docs/audits/math/reference/b10-apex-freeze-v1.json",
+          "expected": "0FEBA59E50317B654C7E7E556B2D19A19099532248C08C504A6CB1E8B257A5BD",
+          "actual": "0FEBA59E50317B654C7E7E556B2D19A19099532248C08C504A6CB1E8B257A5BD",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-normal-raw-v1.json": {
+          "target": "docs/audits/math/reference/b10-apex-normal-raw-v1.json",
+          "expected": "FA512E92EA43D237414A174542BAAC6AD6ACE3D1467B86ECEF4668E5452B5AA5",
+          "actual": "FA512E92EA43D237414A174542BAAC6AD6ACE3D1467B86ECEF4668E5452B5AA5",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-original-test-v1.snapshot": {
+          "target": "docs/audits/math/reference/b10-apex-original-test-v1.snapshot",
+          "expected": "C9DADDE3CE1754900B36F1514BBF9681E42A3E008FC890B535E82CD14402A984",
+          "actual": "C9DADDE3CE1754900B36F1514BBF9681E42A3E008FC890B535E82CD14402A984",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-prefix-audit-remediation-v1.snapshot": {
+          "target": "docs/audits/math/reference/b10-apex-prefix-audit-remediation-v1.snapshot",
+          "expected": "25815DF4D8534E098D530ACF0C0383EC9945D218B51335DA95BD02527175846D",
+          "actual": "25815DF4D8534E098D530ACF0C0383EC9945D218B51335DA95BD02527175846D",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-prefix-ballistic-table-v1.snapshot": {
+          "target": "docs/audits/math/reference/b10-apex-prefix-ballistic-table-v1.snapshot",
+          "expected": "4C34874C6578767D26297DB39741ED4BA7FE2FDF3BC8A0DDC4720030816186D7",
+          "actual": "4C34874C6578767D26297DB39741ED4BA7FE2FDF3BC8A0DDC4720030816186D7",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-prefix-evidence-v1.snapshot": {
+          "target": "docs/audits/math/reference/b10-apex-prefix-evidence-v1.snapshot",
+          "expected": "9BCB790F20463CD87F70F10CFB09C386C1F8589ED124E70719BF11B8EF4E59DE",
+          "actual": "9BCB790F20463CD87F70F10CFB09C386C1F8589ED124E70719BF11B8EF4E59DE",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-prefix-implementation-status-v1.snapshot": {
+          "target": "docs/audits/math/reference/b10-apex-prefix-implementation-status-v1.snapshot",
+          "expected": "97F7A7324698BE39B6B7A20B628C30F3716FBCF5A238D9721C2AB7A9C6F7921A",
+          "actual": "97F7A7324698BE39B6B7A20B628C30F3716FBCF5A238D9721C2AB7A9C6F7921A",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-prefix-inventory-v1.snapshot": {
+          "target": "docs/audits/math/reference/b10-apex-prefix-inventory-v1.snapshot",
+          "expected": "89D4A5FFD03EAA3C9AEF68FC3AEA31BF82A724813D16692789AE622F48A89921",
+          "actual": "89D4A5FFD03EAA3C9AEF68FC3AEA31BF82A724813D16692789AE622F48A89921",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-prefix-report-v1.snapshot": {
+          "target": "docs/audits/math/reference/b10-apex-prefix-report-v1.snapshot",
+          "expected": "27ACA3C554DE770A336C70D2780403D6055E572C3CFAB191D01ABB42FB0BBABC",
+          "actual": "27ACA3C554DE770A336C70D2780403D6055E572C3CFAB191D01ABB42FB0BBABC",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-prepare-v1.py": {
+          "target": "docs/audits/math/reference/b10-apex-prepare-v1.py",
+          "expected": "240AC4C3FACBCA0BCDEC5DFF3B5B5356666131002C0F7FDD76688090ECD56A4F",
+          "actual": "240AC4C3FACBCA0BCDEC5DFF3B5B5356666131002C0F7FDD76688090ECD56A4F",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-preservation-v1.json": {
+          "target": "docs/audits/math/reference/b10-apex-preservation-v1.json",
+          "expected": "04570F8576A7A628C628C525A176596FF3C6625E6F93ED4CF2BAC5CF8016B9C0",
+          "actual": "04570F8576A7A628C628C525A176596FF3C6625E6F93ED4CF2BAC5CF8016B9C0",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-proposed-test-v2.snapshot": {
+          "target": "docs/audits/math/reference/b10-apex-proposed-test-v2.snapshot",
+          "expected": "54A27655D0A1B61432080962D9CA0C2F144B0F1ECB594BC347BC7C465ED8D299",
+          "actual": "54A27655D0A1B61432080962D9CA0C2F144B0F1ECB594BC347BC7C465ED8D299",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-protocol-v1.json": {
+          "target": "docs/audits/math/reference/b10-apex-protocol-v1.json",
+          "expected": "AE46C8F9AAB97A0D00593A1A2478872C322A8F9EC61D62BDE2DAD339835B7F35",
+          "actual": "AE46C8F9AAB97A0D00593A1A2478872C322A8F9EC61D62BDE2DAD339835B7F35",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reachability-access-v1-executed_core_domain_compileDebugKotlin.json": {
+          "target": "docs/audits/math/reference/b10-apex-reachability-access-v1-executed_core_domain_compileDebugKotlin.json",
+          "expected": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+          "actual": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reachability-access-v1-executed_core_domain_compileDebugUnitTestKotlin.json": {
+          "target": "docs/audits/math/reference/b10-apex-reachability-access-v1-executed_core_domain_compileDebugUnitTestKotlin.json",
+          "expected": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+          "actual": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reachability-access-v1-executed_core_model_compileDebugKotlin.json": {
+          "target": "docs/audits/math/reference/b10-apex-reachability-access-v1-executed_core_model_compileDebugKotlin.json",
+          "expected": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+          "actual": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reachability-access-v1-exit.json": {
+          "target": "docs/audits/math/reference/b10-apex-reachability-access-v1-exit.json",
+          "expected": "B4FCF6DCD8BCA511E1EB2EFC3BF1E25BAC70F9574B984AC3C07A4CA2485A354E",
+          "actual": "B4FCF6DCD8BCA511E1EB2EFC3BF1E25BAC70F9574B984AC3C07A4CA2485A354E",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reachability-access-v1-koin-diagnostic.json": {
+          "target": "docs/audits/math/reference/b10-apex-reachability-access-v1-koin-diagnostic.json",
+          "expected": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+          "actual": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reachability-access-v1-selected.json": {
+          "target": "docs/audits/math/reference/b10-apex-reachability-access-v1-selected.json",
+          "expected": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+          "actual": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reachability-access-v1-stdout.txt": {
+          "target": "docs/audits/math/reference/b10-apex-reachability-access-v1-stdout.txt",
+          "expected": "BFEF007A7D52B7036A06D6AE19EA9CE27BBFA9ADB29E5192CA420CEBF013DFE1",
+          "actual": "BFEF007A7D52B7036A06D6AE19EA9CE27BBFA9ADB29E5192CA420CEBF013DFE1",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reachability-access-v1-testDebugUnitTest.xml": {
+          "target": "docs/audits/math/reference/b10-apex-reachability-access-v1-testDebugUnitTest.xml",
+          "expected": "3F84B359C714709C85B6E5A9CFABC4E7258030FBEB214DC1DAF01C60CDFBCDC7",
+          "actual": "3F84B359C714709C85B6E5A9CFABC4E7258030FBEB214DC1DAF01C60CDFBCDC7",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reachability-access-v1.init.gradle": {
+          "target": "docs/audits/math/reference/b10-apex-reachability-access-v1.init.gradle",
+          "expected": "941330910293A64912BC4E8696C5436EA2F265B686A8AA15B2BA40695FAFA7E4",
+          "actual": "941330910293A64912BC4E8696C5436EA2F265B686A8AA15B2BA40695FAFA7E4",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reachability-v1-exit.json": {
+          "target": "docs/audits/math/reference/b10-apex-reachability-v1-exit.json",
+          "expected": "4A9B4BF94FA7F4DAB0679760B3BB7009E4BAB0DDE0147E08CF991A898ABFBD0D",
+          "actual": "4A9B4BF94FA7F4DAB0679760B3BB7009E4BAB0DDE0147E08CF991A898ABFBD0D",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reachability-v1-stdout.txt": {
+          "target": "docs/audits/math/reference/b10-apex-reachability-v1-stdout.txt",
+          "expected": "E16D8550BE363079CC84189F423AFA9B38B19FECF370AD5D15B001F11B84A674",
+          "actual": "E16D8550BE363079CC84189F423AFA9B38B19FECF370AD5D15B001F11B84A674",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reachability-v1.init.gradle": {
+          "target": "docs/audits/math/reference/b10-apex-reachability-v1.init.gradle",
+          "expected": "0374EC749FDBD7282F3AC0C259B6A37211BAAD812334D0A64025D325FCF493FE",
+          "actual": "0374EC749FDBD7282F3AC0C259B6A37211BAAD812334D0A64025D325FCF493FE",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reference-access-v1.init.gradle": {
+          "target": "docs/audits/math/reference/b10-apex-reference-access-v1.init.gradle",
+          "expected": "80493E2CCBC3695B5BA213CC598AA4470E1A78011A45730CD8340DD00C4BCA6C",
+          "actual": "80493E2CCBC3695B5BA213CC598AA4470E1A78011A45730CD8340DD00C4BCA6C",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reference-environment-v1.json": {
+          "target": "docs/audits/math/reference/b10-apex-reference-environment-v1.json",
+          "expected": "48FAA22CED16EA1C346E418121BB873AD77E5784FC098F6DFDAFA5F5E405F4B3",
+          "actual": "48FAA22CED16EA1C346E418121BB873AD77E5784FC098F6DFDAFA5F5E405F4B3",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reference-outcome-v1.json": {
+          "target": "docs/audits/math/reference/b10-apex-reference-outcome-v1.json",
+          "expected": "9A7B9049A700EAB42D463680EB0F761D1D7130B07E25C1579C7627DE24FFFEF0",
+          "actual": "9A7B9049A700EAB42D463680EB0F761D1D7130B07E25C1579C7627DE24FFFEF0",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reference-v1.init.gradle": {
+          "target": "docs/audits/math/reference/b10-apex-reference-v1.init.gradle",
+          "expected": "D7E6D73962CA65E8FA67AFC04D8E518412D457C74C1C6052B86522AFD2C72A61",
+          "actual": "D7E6D73962CA65E8FA67AFC04D8E518412D457C74C1C6052B86522AFD2C72A61",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-reference-v1.py": {
+          "target": "docs/audits/math/reference/b10-apex-reference-v1.py",
+          "expected": "9AEDC80080768EC06BEBA433A71D3F2F317C53B2F4DDF0573D47AE35839917AF",
+          "actual": "9AEDC80080768EC06BEBA433A71D3F2F317C53B2F4DDF0573D47AE35839917AF",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-root-trials-v1.json": {
+          "target": "docs/audits/math/reference/b10-apex-root-trials-v1.json",
+          "expected": "CF229E8AF6ED7E0D4AB84625A744B3A0A9D40ED3AE479B0C1D42320407D7A3FA",
+          "actual": "CF229E8AF6ED7E0D4AB84625A744B3A0A9D40ED3AE479B0C1D42320407D7A3FA",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-run-v1.ps1": {
+          "target": "docs/audits/math/reference/b10-apex-run-v1.ps1",
+          "expected": "BD7F5738114954DBC1E94D1B4CB9686A3236F8B3FDDD9507BF695B9A92D3D388",
+          "actual": "BD7F5738114954DBC1E94D1B4CB9686A3236F8B3FDDD9507BF695B9A92D3D388",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "b10-apex-strict-raw-v1.json": {
+          "target": "docs/audits/math/reference/b10-apex-strict-raw-v1.json",
+          "expected": "F7603C203E38CFA1C4EE087B977764AD0F14F562F031210B45772674963AB067",
+          "actual": "F7603C203E38CFA1C4EE087B977764AD0F14F562F031210B45772674963AB067",
+          "matched": true,
+          "resolution": "immutable live history"
+        },
+        "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryApexOriginReachabilityTest.kt": {
+          "target": "docs/audits/math/reference/b10-apex-recovery-original-test-v1.snapshot",
+          "expected": "C9DADDE3CE1754900B36F1514BBF9681E42A3E008FC890B535E82CD14402A984",
+          "actual": "C9DADDE3CE1754900B36F1514BBF9681E42A3E008FC890B535E82CD14402A984",
+          "matched": true,
+          "resolution": "archived original test; corrected live test intentionally changed"
+        }
+      }
+    },
+    "unrelated_tracked_dirty_diff": {
+      "status": "PASS"
+    }
+  },
+  "remaining": "Fresh HIGH combined review; device/field/runtime/allocation/DI/current-source reconciliation NOT_RUN;A04/A06 separate"
+}

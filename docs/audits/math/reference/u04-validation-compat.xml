@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-10-09T10:51:35.423Z" hostname="ELIYAHUOST" time="0.023">
+  <properties/>
+  <testcase name="ssf windage validation respects 0_5000 to 1_5000 range" classname="com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest" time="0.006"/>
+  <testcase name="out of range bullet grain returns grain error" classname="com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest" time="0.001"/>
+  <testcase name="zero offset validation respects 0_0 to 100_0 inches range" classname="com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest" time="0.0"/>
+  <testcase name="zero height validation respects 0_0 to 100_0 inches range" classname="com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest" time="0.0"/>
+  <testcase name="valid profile inputs pass validation with clean result" classname="com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest" time="0.007"/>
+  <testcase name="velocity validation respects mps vs fps velocity limits" classname="com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest" time="0.001"/>
+  <testcase name="notes longer than 300 characters returns notes error" classname="com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest" time="0.0"/>
+  <testcase name="bullet length validation respects 0_20 to 3_00 inches range" classname="com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest" time="0.0"/>
+  <testcase name="invalid barrel twist invalidates full profile result" classname="com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest" time="0.0"/>
+  <testcase name="empty title returns title error" classname="com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest" time="0.0"/>
+  <testcase name="ssf elevation validation respects 0_5000 to 1_5000 range" classname="com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest" time="0.0"/>
+  <testcase name="out of range ballistic coefficient returns BC error" classname="com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest" time="0.0"/>
+  <testcase name="barrel twist validation respects 5 to 35 inches range" classname="com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,8 @@
+{
+  "utc": "2026-10-14T15:35:26.222293+00:00",
+  "provenance": "After generation byte reconstruction, not contemporaneous raw capture. Remove only deterministic newly added Timer directory entry and require exact pre-write baseline byte SHA.",
+  "expectedBeforeSha256": "0CA0B386094AC36A41B436C23FC37B09929E8F91AFFEBD5F9AFA4FA52AA586C0",
+  "reconstructedSha256": "0CA0B386094AC36A41B436C23FC37B09929E8F91AFFEBD5F9AFA4FA52AA586C0",
+  "exactByteMatch": true,
+  "newLiveSha256": "1CE5CE17112C5866C98239FE3C230FBDEDAB75CEB6AE5BDC3AAE0466EBA36B38"
+}

@@ -1,0 +1,206 @@
+{
+  "reviewer": "/root/consolidation_high_preflight",
+  "review_scope": "Complete current source files; source routing only",
+  "context": "Reused HIGH context after fresh-agent creation was unavailable",
+  "provenance": "New direct reads of all 3422 lines across ten files, current inventory/routing and retained cancellation/countdown receipts. Final current hashes checked again before handback. No original-message byte identity is asserted by a later parent transcription.",
+  "rows": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
+      "source_sha256": "e9697f8f3e81a2a98a33e707ca8044738481a3f832c905496654c26177fe3b95",
+      "decision": "APPROVE",
+      "whole_file_branches_reviewed": true,
+      "role": "implementation",
+      "ids": ["B01", "B02", "B03", "B13", "B14", "B15", "B16", "B18", "B19", "B20", "B22", "O02", "O03"],
+      "anchors": [
+        "internal fun solveCancellable(",
+        "solveBoreVectorAtDryZeroAtmosphereCancellable(",
+        "while (buf.state[0] < targetDistM && t < 10.0)",
+        "fun calculateGyroscopicStabilitySg(",
+        "fun calculateSpinDriftMil(",
+        "fun calculateCoriolisAndEotvosMil(",
+        "fun calculateAerodynamicJumpMil(",
+        "fun calculateMovingTargetLeadMil(",
+        "fun calculateDragAcceleration(",
+        "private fun solveBoreAngle("
+      ],
+      "reason": "Entire file reviewed, including constants and dormant local drag tables, clock-wind conversion, delegated drag and atmosphere helpers, public synchronous no-op checker adapter, shared cancellable solve, clamped profile quantities, ambient-derived velocity shift, dry SIMPLE zero handoff, moist live density, slant geometry, finite-progress RK4 loop and terminal interpolation, apex and danger-space outputs, ground-speed energy versus air-relative Mach, wind lag, cant, stability, spin, Coriolis/Eotvos, aerodynamic jump, moving lead, optic-unit click branches, directions and all result fields. Public correction helpers and the guarded drag helper are routed, while private legacy Euler zeroing remains separately dormant. O02/O03 additions explicitly route the new shared cancellation boundaries used by solution and truing dispatch. This approval establishes source routing only; empirical models, unsupported inputs, physical accuracy and current performance remain separately qualified."
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt",
+      "source_sha256": "a3f4fc96ad31953e8f08307228e746784c2dbf9ba4ac8edd392b44d1913a6ec9",
+      "decision": "APPROVE",
+      "whole_file_branches_reviewed": true,
+      "role": "implementation",
+      "ids": ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "O02", "O03"],
+      "anchors": [
+        "data class Vector3D(",
+        "class Rk4TrajectoryBuffer {",
+        "fun getDragCoefficient(",
+        "fun computeMoistAtmosphere(",
+        "fun computeMoistAirDensity(",
+        "fun computeCoriolisOmega(",
+        "private fun evaluateDerivativesArray(",
+        "fun stepRk4(",
+        "internal fun solveBoreVectorCancellable(",
+        "internal fun solveBoreVectorAtDryZeroAtmosphereCancellable(",
+        "private fun solveBoreElevationSimple(",
+        "private fun solveBoreVectorComplex("
+      ],
+      "reason": "Entire file reviewed: Vector3D operators and magnitude, bore representation, reusable state and RK4 buffers, constants and complete G1/G7 tables, finite Mach lookup and endpoint/interpolation branches, bounded moist atmosphere and density, slant-frame Earth rotation, air-relative derivatives with drag-model and Mach multipliers, gravity and Coriolis, and every RK4 stage/update. Both synchronous no-op adapters and cancellable zero entry points were reviewed, including validation, legacy public SIMPLE constants, dry represented zero atmosphere, SIMPLE finite-progress crossing integration and bracket/residual termination, and COMPLEX atmosphere/wind/offset integration with coupled azimuth/elevation iterations and failure paths. O02/O03 additions route cancellation checks through active zero roots shared by solution and truing. Existing B04 vector helpers remain source-routed without a new live-consumer claim. Mapping does not certify empirical physics, universal numerical accuracy or current runtime/allocation."
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+      "source_sha256": "a5ebfc8a47c66ac32b218bf1e2ab87b38fc1fece0ce1066b3bea8c52e410c71b",
+      "decision": "APPROVE",
+      "whole_file_branches_reviewed": true,
+      "role": "implementation",
+      "ids": ["W03", "W04", "W05", "W06", "W07", "W08", "W09", "O03"],
+      "anchors": [
+        "fun simulate(",
+        "internal fun simulateCancellable(",
+        "TargetContour.prepare(targetDimensions)",
+        "val pureWindMil =",
+        "for (i in 0 until totalRounds) {",
+        "calculateWezWilsonInterval(",
+        "sampleMoments.finish(totalRounds)",
+        "rangeDisplacementVariance(",
+        "selectWezVarianceDriver(",
+        "fun calculateDistanceCurve(",
+        "return emptyList()",
+        "private fun validateUncertainties("
+      ],
+      "reason": "Entire file reviewed: public synchronous no-op adapter and cancellable simulation, input/uncertainty/target/nominal validation, prepared contour and calm-wind guard, fixed sample count and seed, dimensional gains and target floors, signed wind-only recovery, weighted wind variance, heuristic jump/atmosphere/azimuth/transonic terms, precision conversion and turret discretization, all Gaussian draws and clutter branches in preserved order, represented samples and finite statistics, contour hit and miss accounting, Wilson/moment/ellipse results, analytical variance/Pareto/driver summaries, every result field and final checks. Distance-curve compatibility validates inputs and remains withdrawn as an empty list. O03 explicitly routes entry/sample/completion cancellation boundaries. Wind-angle SD validation without an implemented angle contribution, default nominal wind and empirical sensitivity assumptions remain qualified; this is source routing rather than calibrated field probability or current performance approval."
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt",
+      "source_sha256": "4e9dd0a93293d82952e898bc9a5201e7133f0ed1a47ef9463cef2c9daebc8ef2",
+      "decision": "APPROVE",
+      "whole_file_branches_reviewed": true,
+      "role": "caller",
+      "ids": ["O02", "U06", "U11", "B13", "B14", "B15", "B16", "B18", "B19", "B21", "B22"],
+      "anchors": [
+        "class CalculateSniperSolutionUseCase(",
+        "val v0Mps = profile?.velocityMps",
+        "val totalSightHeight = baseSightHeight +",
+        "return invoke(",
+        "): SniperFiringSolution = withContext(defaultDispatcher) {",
+        "val checkActive: () -> Unit = { context.ensureActive() }",
+        "SniperBallisticsSolver.solveCancellable("
+      ],
+      "reason": "Entire file reviewed, covering nullable-profile defaults, declared-unit velocity normalization and legacy fallback, drag/BC/weight/sensitivity extraction, gun baseline plus riser sight height, click ratio/increment, caliber and twist transport, both invoke overloads and all forwarded solver parameters. The raw overload captures its actual dispatched coroutine context and supplies ensureActive to the shared cancellable solver without replacing the public solver's synchronous compatibility API. This file is a caller and normalization boundary for all retained IDs, not an independent trajectory implementation. Stored temperature nodes and powder-zero temperature are not newly consumed; physical calibration and broader invalid-input/default policies remain separate."
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SimulateWezHitProbabilityUseCase.kt",
+      "source_sha256": "207b70df7e168c517f8f14e0afe6ba4ef7d34b2d58854afcf0e97254461534d7",
+      "decision": "APPROVE",
+      "whole_file_branches_reviewed": true,
+      "role": "caller",
+      "ids": ["O03", "W03", "W04", "W05", "W06", "W07", "W08", "W09"],
+      "anchors": [
+        "class SimulateWezHitProbabilityUseCase(",
+        "): WezSimulationResult = withContext(defaultDispatcher) {",
+        "val checkActive: () -> Unit = { context.ensureActive() }",
+        "MonteCarloWezSimulator.simulateCancellable(",
+        "targetDistanceMeters = targetDistanceMeters,"
+      ],
+      "reason": "Entire file reviewed: dispatcher default, complete public input/default contract, actual coroutine-context capture and ensureActive callback, and forwarding of nominal solution, range, target and uncertainties to the cancellable simulator. Nominal wind speed and random seed remain simulator defaults because this adapter supplies neither. Retained IDs describe the caller boundary, including the compatible withdrawn distance-curve result field, not new implementation of those calculations. Cooperative cancellation and deterministic software observations do not establish field probability, wind-context completeness or performance."
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ValidateTrajectoryTruingUseCase.kt",
+      "source_sha256": "123c53f41a8fe896c2c438dea6cc46eb16828c5191216295d63e1fe86ec2abc2",
+      "decision": "APPROVE",
+      "whole_file_branches_reviewed": true,
+      "role": "implementation",
+      "ids": ["O03", "W01", "U02", "U06", "U11", "B14", "B18", "B19"],
+      "anchors": [
+        "data class TruingInput(",
+        "data class TruingResult(",
+        "class ValidateTrajectoryTruingUseCase(",
+        "val clickMil = input.turretIncrement.stepMOA / 3.43775f * clickRatio",
+        "fun solveAt(velocityMps: Float, bc: Float) = SniperBallisticsSolver.solveCancellable(",
+        "private fun findRoot(",
+        "if (abs(highElevation - lowElevation) <= 0.005f) {",
+        "repeat(41) {"
+      ],
+      "reason": "Entire file reviewed: truing mode/input/result contracts, finite-positive range and profile/zero/atmosphere validation, legacy blank-weight fallback, tagged FPS/MPS access, sight/zero/caliber/twist/click transport, precedence of observed MIL then MOA then clicks, and finite observed elevation. All baseline and endpoint/bisection forward solves use the dispatched coroutine-context checker through the shared cancellable solver. MV Mach eligibility, separate MV/BC brackets and outputs, endpoint/flat-response/unbracketed fallback, represented midpoint stagnation, finite residual, 41-iteration limit and convergence flag were reviewed. The inverse's 0.005 MIL acceptance is not a universal parameter-error or physical-calibration guarantee; HUD/environment/COMPLEX-zero completeness remains independently qualified."
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+      "source_sha256": "d959460e0a02230cf0184832294f035289cb5096fac1f1e97b077a6afb9b12d7",
+      "decision": "APPROVE",
+      "whole_file_branches_reviewed": true,
+      "role": "implementation",
+      "ids": ["O02", "O03", "U01", "U06", "U19", "B02", "B13", "B15", "B16", "B18", "B19", "W01", "W04", "W05", "W10", "W11", "W12", "W13", "W14", "W15", "W16", "W17", "W18", "W20", "W23", "W24"],
+      "anchors": [
+        "class SniperViewModel(",
+        "private val stageCountdown = StageCountdownController(viewModelScope, stageCountdownClock)",
+        "private fun validRange(distanceMeters: Float): Boolean = distanceMeters.isFinite() && distanceMeters > 0f",
+        "private fun movingTargetSpeed(",
+        "private inline fun updateStopwatchInputs(",
+        "fun onAction(action: SniperUiAction) {",
+        "is SniperUiAction.ToggleStageTimer -> stageCountdown.toggle()",
+        "is SniperUiAction.ResetStageTimer -> stageCountdown.reset()",
+        "is SniperUiAction.ApplyDensityAltitude -> {",
+        "private fun updateRelativeWindAndAerodynamicJump() {",
+        "private fun windForCard(",
+        "private fun fetchOnlineWeather() {",
+        "private fun hasSameCalculationInputs(",
+        "private fun recalculateSolution() {"
+      ],
+      "reason": "Entire file reviewed, not only W24: constructor/default dependencies and immutable state exposure; reticle/settings/profile initialization and tagged zero handoff; sensor dead bands, provenance and BLE range/advance branches; finite range/incline/azimuth ingress; every onAction branch for target/card/stage identity and edits, wind/sensors/atmosphere, display/reticle/illumination, magnification, WEZ and modal visibility, trued parameter application and optional persistence, shot delay, moist-model density-altitude inversion with CAS retry, wind reference/locking, moving-target stopwatch and speed application, and dial state. Wind/card/global-gust helpers, fixed-coordinate weather success/error handling, calculation-input equality, delayed sequential primary/card solves, generation/identity publication guards and cancellation versus ordinary-failure branches were reviewed. W24 now delegates to the independent injected elapsed countdown, while W18 remains a separate monotonic stopwatch and stored stage time limits remain unwired. All 26 retained IDs remain routed. Wider input/error/persistence policies, scientific models, physical/UI behavior and protected W11 history are not closed by mapping."
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/di/SniperFeatureModule.kt",
+      "source_sha256": "8840a9423dbd52ec37536a7671ba0058385e9716e8bb273119c50ab8800af291",
+      "decision": "APPROVE",
+      "whole_file_branches_reviewed": true,
+      "role": "caller",
+      "ids": ["O02", "O03", "U09", "W01", "W04", "W05", "W14", "W15", "W24"],
+      "anchors": [
+        "val sniperFeatureModule = module {",
+        "single<StageCountdownClock> { AndroidStageCountdownClock }",
+        "factory { CalculateSniperSolutionUseCase(",
+        "factory { SimulateWezHitProbabilityUseCase(",
+        "factory { ValidateTrajectoryTruingUseCase(",
+        "viewModelOf(::SniperViewModel)",
+        "viewModelOf(::MatchManagementViewModel)"
+      ],
+      "reason": "Entire module reviewed: monotonic countdown-clock singleton; Android sensor, weather and BLE repository bindings with Android context and named application scope; named DefaultDispatcher factories for solver, WEZ and truing; reticle/weather factories; and both ViewModel registrations. Existing attached IDs are preserved as integration/caller routing. W24 is added explicitly for the new clock binding and constructor resolution. This is source-level registration approval, not proof of every runtime root, Gradle boundary, hardware adapter or universal DI correctness."
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/StageCountdownClock.kt",
+      "source_sha256": "3d26f0df71fa81f25d0382387d7eb754bcde89740b2ee262cbe286e55fc3cc45",
+      "decision": "APPROVE",
+      "whole_file_branches_reviewed": true,
+      "role": "caller",
+      "ids": ["W24"],
+      "anchors": [
+        "interface StageCountdownClock {",
+        "fun elapsedRealtimeMillis(): Long",
+        "internal object AndroidStageCountdownClock : StageCountdownClock {",
+        "override fun elapsedRealtimeMillis(): Long = android.os.SystemClock.elapsedRealtime()"
+      ],
+      "reason": "Entire new file reviewed. The public clock interface exposes monotonic elapsed milliseconds; its internal Android singleton delegates directly to SystemClock.elapsedRealtime, including device sleep in the platform time base. Classify as the W24 platform-clock caller/adapter, with no independent trajectory or stopwatch formula and no physical timing-accuracy claim."
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/StageCountdownController.kt",
+      "source_sha256": "205b930da7af43e3884bbcbdfb9dc51c02b10f79c06534ce7d3f8a9925b02d2e",
+      "decision": "APPROVE",
+      "whole_file_branches_reviewed": true,
+      "role": "implementation",
+      "ids": ["W24"],
+      "anchors": [
+        "internal class StageCountdownController(",
+        "private var remainingMillis = 90_000L",
+        "fun toggle() = synchronized(lock) {",
+        "deadlineMillis = clock.elapsedRealtimeMillis() + remainingMillis",
+        "if (generation != currentGeneration || !running) return@launch",
+        "(remainingMillis - 1L) % 1000L + 1L",
+        "fun reset() = synchronized(lock) {",
+        "private fun remainingAt(nowMillis: Long): Long =",
+        "private fun seconds(millis: Long): Int = ((millis + 999L) / 1000L).toInt()"
+      ],
+      "reason": "Entire new state holder reviewed: scope/clock/publication dependencies; synchronized exact remaining duration, deadline, running, generation and job state; cancellation on every toggle/reset; pause-time recomputation; stopped-zero branch; action-time deadline before coroutine launch; active/generation guards; elapsed recomputation and completion; ceiling-second boundary scheduling; reset to stopped90; bounded remaining duration and ceiling conversion. Classify as W24 implementation. It implements the accepted independent 90-second elapsed-running policy with preserved pause fractions; it does not connect Stage.timeLimitSeconds, alter W18, guarantee device scheduling delivery or establish measured physical timing accuracy."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "attempt": "First freeze preflight",
+  "status": "FAIL before native execution",
+  "exception": "TypeError: unsupported operand type(s) for +: 'WindowsPath' and 'str'",
+  "location": "packet_tools.py freeze source-path list construction",
+  "scope": "Production raw inverse and test-addition inverse had already passed; no frozen output or native invocation was created before the error.",
+  "correction": "Parenthesize TESTROOT+name before joining to ROOT; evidence helper path construction only, no source/test/oracle changes."
+}

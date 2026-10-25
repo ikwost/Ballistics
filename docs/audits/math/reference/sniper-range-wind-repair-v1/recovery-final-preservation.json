@@ -1,0 +1,24 @@
+{
+  "baseline-pins.json": {
+    "total": 8649,
+    "changed": [
+      "docs/audits/math/reference/index.md",
+      "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+      "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MultiTargetRangeCardView.kt",
+      "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperHudLayouts.kt",
+      "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WindRoseDial.kt"
+    ],
+    "missing": [],
+    "unexpected": [],
+    "result": "PASS"
+  },
+  "recovery-baseline-pins.json": {
+    "total": 8789,
+    "changed": [
+      "docs/audits/math/reference/index.md"
+    ],
+    "missing": [],
+    "unexpected": [],
+    "result": "PASS"
+  }
+}

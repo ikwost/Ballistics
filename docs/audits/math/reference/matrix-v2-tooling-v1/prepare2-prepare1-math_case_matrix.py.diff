@@ -1,0 +1,13 @@
+diff --git a/docs/audits/math/reference/matrix-v2-tooling-v1/prepare1-math_case_matrix.py.snapshot b/scripts/agent/math_case_matrix.py
+index da85cf4..0c42b78 100644
+--- a/docs/audits/math/reference/matrix-v2-tooling-v1/prepare1-math_case_matrix.py.snapshot
++++ b/scripts/agent/math_case_matrix.py
+@@ -241,7 +241,7 @@ def render(data):
+             lines.append('| '+g['group']+' | '+g['current_status']+' | '+g['reason'].replace('|','\\|').replace('\n',' ')+' |')
+         lines+=['','Affected cases retain HISTORICAL performance with explicit current NOT_RUN; unchanged groups retain at most QUALIFIED applicability and their original caveats.','']
+         for c in sorted(data['cases'],key=lambda c:c['id']):
+-            if c['performance'].get('current_status')=='NOT_RUN':lines+=['- '+c['id']+': performance HISTORICAL; current NOT_RUN.']
++            if c['performance'].get('current_status')=='NOT_RUN':lines+=['- '+c['id']+': performance '+c['performance']['status']+'; current NOT_RUN.']
+         lines+=['']
+     return '\n'.join(lines)
+ 

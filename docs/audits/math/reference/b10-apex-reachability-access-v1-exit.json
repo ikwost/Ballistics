@@ -1,0 +1,18 @@
+{
+    "class":  "BallisticTrajectoryApexOriginReachabilityTest",
+    "native_exit":  1,
+    "di_correctness":  "NOT_RUN invocation-only Koin bypass",
+    "module":  ":core:domain",
+    "fresh_xml":  [
+                      {
+                          "tests":  "11",
+                          "skipped":  "0",
+                          "errors":  "0",
+                          "file":  "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\b10-apex-reachability-access-v1-testDebugUnitTest.xml",
+                          "failures":  "2"
+                      }
+                  ],
+    "started":  "2026-10-12T11:29:26.5188727Z",
+    "completed":  "2026-10-12T11:29:47.3480658Z",
+    "stdout_scope":  "runner summaries and emitted excerpts, not complete Gradle stdout/stderr"
+}

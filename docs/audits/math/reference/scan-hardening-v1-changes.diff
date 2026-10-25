@@ -1,0 +1,259 @@
+--- docs/audits/math/reference/scan-hardening-v1-build_source_scan.py.snapshot
++++ docs/audits/math/build_source_scan.py
+@@ -31,24 +31,66 @@
+     return sorted(ids)
+ 
+ 
++def exact_relative_path(value):
++    # POSIX spelling is required even when validation runs on a POSIX host.
++    if not isinstance(value, str) or not value or '\\' in value or ':' in value:
++        raise ValueError('Route paths must be exact workspace-relative POSIX paths')
++    if any(part in ('', '.', '..') for part in value.split('/')):
++        raise ValueError('Unsafe route path: ' + value)
++    return value
++
++
+ def load_routing(data, ids):
+     routing = json.loads(data.decode('utf-8', errors='strict'))
+-    seen = set()
++    if not isinstance(routing, dict) or type(routing.get('schema_version')) is not int or routing['schema_version'] != 1:
++        raise ValueError('Routing schema_version must be 1')
++    if not isinstance(routing.get('routes'), list):
++        raise ValueError('Routing routes must be a list')
++    if 'scope' in routing and not isinstance(routing['scope'], str):
++        raise ValueError('Routing scope must be a string')
++    seen, known_ids = {}, set(ids)
+     for route in routing['routes']:
+-        path = route['path']
+-        if path in seen or path.startswith('/') or '\\' in path or '..' in Path(path).parts:
+-            raise ValueError('Duplicate/unsafe route path: ' + path)
+-        seen.add(path)
+-        if not set(route['ids']) <= set(ids):
++        if not isinstance(route, dict):
++            raise ValueError('Route must be an object')
++        path = exact_relative_path(route.get('path'))
++        if path in seen or not production_path(path):
++            raise ValueError('Duplicate/non-production route path: ' + path)
++        seen[path] = route
++        for key in ('ids', 'anchors', 'evidence'):
++            values = route.get(key)
++            if not isinstance(values, list) or any(not isinstance(v, str) or not v for v in values):
++                raise ValueError('Route field must contain nonempty strings: ' + key)
++        if len(route['ids']) != len(set(route['ids'])):
++            raise ValueError('Duplicate inventory IDs: ' + path)
++        if not set(route['ids']) <= known_ids:
+             raise ValueError('Unknown inventory ID: ' + path)
+-        for key in ('reviewed_source_sha256', 'role', 'reason', 'evidence', 'anchors'):
+-            if key not in route:
+-                raise ValueError('Missing route field: ' + key)
++        for evidence in route['evidence']:
++            exact_relative_path(evidence)
++        if not isinstance(route.get('reviewed_source_sha256'), str) or not re.fullmatch(r'[0-9a-fA-F]{64}', route['reviewed_source_sha256']):
++            raise ValueError('Invalid reviewed source SHA-256: ' + path)
++        for key in ('role', 'reason', 'decision'):
++            if not isinstance(route.get(key), str) or not route[key]:
++                raise ValueError('Missing/invalid route field: ' + key)
+         if route['role'] not in ('implementation', 'caller', 'alias', 'resource', 'cosmetic'):
+             raise ValueError('Unknown role')
++        if route['decision'] not in ('proposed-review', 'reviewed-exclusion'):
++            raise ValueError('Unknown decision')
++        if 'review_qualification' in route and not isinstance(route['review_qualification'], str):
++            raise ValueError('Invalid review qualification')
++        if route['role'] == 'alias':
++            exact_relative_path(route.get('alias_target'))
++        elif 'alias_target' in route:
++            raise ValueError('Only aliases may have an alias target')
+     for route in routing['routes']:
+-        if route['role'] == 'alias' and route.get('alias_target') not in seen:
+-            raise ValueError('Alias target is not routed: ' + route['path'])
++        visited, current = set(), route
++        while current['role'] == 'alias':
++            if current['path'] in visited:
++                raise ValueError('Alias cycle: ' + route['path'])
++            visited.add(current['path'])
++            target = current['alias_target']
++            if target not in seen:
++                raise ValueError('Alias target is not routed: ' + target)
++            current = seen[target]
+     return routing
+ 
+ 
+@@ -119,6 +161,7 @@
+ 
+ def validate_destination(root, relative):
+     root = Path(root).absolute()
++    exact_relative_path(relative)
+     path = root / relative
+     if not path.is_relative_to(root) or '..' in Path(relative).parts:
+         raise ValueError('Destination escapes workspace')
+@@ -166,18 +209,25 @@
+             record.update(route_hash_matches=unchanged, route_anchors_match=anchors_ok)
+             if unchanged and anchors_ok and route.get('decision') == 'reviewed-exclusion' and route['role'] in ('resource', 'cosmetic'):
+                 record['disposition'] = 'EXCLUDED'
++                record['exclusion_scope'] = 'executable-formula screening only'
++                if route['role'] == 'resource':
++                    record['resource_data_presentation_review'] = 'REVIEW'
++                    record['reason'] = 'Exact resource path/hash excludes executable-formula screening only; math data, labels and physical bounds require REVIEW handoff'
+             elif not unchanged or not anchors_ok:
+                 record['reason'] = 'Route source hash/anchor mismatch; fresh review required'
++            if record['read_status'] != 'utf8':
++                record.update(disposition='REVIEW', reason=record['read_status'] + '; coverage cannot be inferred')
++                record.pop('exclusion_scope', None)
+             for case in route['ids']:
+                 inverse[case].append({'path': record['path'], 'role': route['role'], 'anchors': route['anchors'], 'disposition': record['disposition']})
+-        if record['read_status'] in ('deleted', 'unreadable'):
++        if record['read_status'] != 'utf8':
+             record.update(disposition='REVIEW', reason=record['read_status'] + '; coverage cannot be inferred')
+     return inverse
+ 
+ 
+ def render_markdown(records, inverse, snapshot):
+     counts = {k: sum(r['disposition'] == k for r in records) for k in ('REVIEW', 'EXCLUDED')}
+-    lines = ['---', 'type: Audit Source Scan', 'title: Current worktree source reconciliation', 'description: Conservatively records current production paths and proposed calculation routing.', 'tags: [audit, math, source-scan]', 'sources:', '  - resource: inventory.md', '  - resource: source-scan-routing.json', 'status: draft', '---', '', '# Current worktree source reconciliation', '', 'HEAD `' + snapshot['head'] + '`. This is a dirty-worktree snapshot, not a clean revision claim.', '', 'Every REVIEW requires fresh source review. Proposed IDs and anchors are caller leads, not numerical PASS or complete branch coverage. Numeric regex screening is incomplete. Exact resource exclusions concern non-executable artifacts only. Validate the markdown/manifest coherence marker with `--check-current`.', '', f"Production paths: {len(records)}; REVIEW: {counts['REVIEW']}; EXCLUDED: {counts['EXCLUDED']}; inventory IDs: {len(inverse)}.", '', 'W23 is proposed for Mirage wind guidance and the 1.4 gust multiplier; it is outside the inventory and remains REVIEW pending a separate audit.', '', '| Production path | Read status | Signature | Decision | Proposed IDs | Reason |', '| --- | --- | --- | --- | --- | --- |']
++    lines = ['---', 'type: Audit Source Scan', 'title: Current worktree source reconciliation', 'description: Conservatively records current production paths and proposed calculation routing.', 'tags: [audit, math, source-scan]', 'sources:', '  - resource: inventory.md', '  - resource: source-scan-routing.json', 'status: draft', '---', '', '# Current worktree source reconciliation', '', 'HEAD `' + snapshot['head'] + '`. This is a dirty-worktree snapshot, not a clean revision claim.', '', 'Every REVIEW requires fresh source review. Proposed IDs and anchors are caller leads, not numerical PASS or complete branch coverage. Numeric regex screening is incomplete. Exact resource exclusions concern executable-formula screening only; they do not prove absence of math data or presentation. Resource labels and physical bounds require a separate REVIEW handoff. Validate the markdown/manifest coherence marker with `--check-current`.', '', f"Production paths: {len(records)}; REVIEW: {counts['REVIEW']}; EXCLUDED: {counts['EXCLUDED']}; inventory IDs: {len(inverse)}.", '', 'W23 is proposed for Mirage wind guidance and the 1.4 gust multiplier; it is outside the inventory and remains REVIEW pending a separate audit.', '', '| Production path | Read status | Signature | Decision | Proposed IDs | Reason |', '| --- | --- | --- | --- | --- | --- |']
+     for record in records:
+         cells = [record['path'], record['read_status'], str(record['numeric_signature']), record['disposition'], ', '.join(record['ids']), record['reason']]
+         lines.append('| ' + ' | '.join(c.replace('|', '\\|').replace('\n', ' ') for c in cells) + ' |')
+@@ -226,10 +276,14 @@
+         for rel, path in zip(OUTPUTS, destinations):
+             validate_destination(root, rel)
+             if fingerprint(path) != manifest['prior_outputs'][rel]:
+-                raise ValueError('Output compare-and-swap failed: ' + rel)
+-        # Ordered replacements are not an atomic pair: manifest is the final coherence marker.
+-        os.replace(owned[0], destinations[0])
+-        os.replace(owned[1], destinations[1])
++                raise ValueError('Output prior-hash preflight failed: ' + rel)
++        # Optimistic checks under coordinated one-writer ownership, not atomic CAS.
++        # A race after the final hash check is unsupported. Preserve interrupted pairs.
++        for rel, staged, destination in zip(OUTPUTS, owned, destinations):
++            validate_destination(root, rel)
++            if fingerprint(destination) != manifest['prior_outputs'][rel]:
++                raise ValueError('Output prior-hash changed before replacement: ' + rel)
++            os.replace(staged, destination)
+     finally:
+         for path in owned:
+             if path.exists():
+--- docs/audits/math/reference/scan-hardening-v1-test_math_source_scan.py.snapshot
++++ scripts/agent/test_math_source_scan.py
+@@ -135,9 +135,65 @@
+ 
+     def test_alias_target_and_duplicate_path_validation(self):
+         for routes in ([self.route(role='alias', alias_target='missing')], [self.route(), self.route()]):
+-            with self.assertRaises(ValueError): scan.load_routing(scan.json_bytes({'routes': routes}), ['U01'])
++            with self.assertRaises(ValueError): scan.load_routing(scan.json_bytes({'schema_version': 1, 'routes': routes}), ['U01'])
+         routes = [self.route(), self.route('alias/src/main/a.kt', role='alias', alias_target='src/main/a.kt')]
+-        self.assertEqual(len(scan.load_routing(scan.json_bytes({'routes': routes}), ['U01'])['routes']), 2)
++        self.assertEqual(len(scan.load_routing(scan.json_bytes({'schema_version': 1, 'routes': routes}), ['U01'])['routes']), 2)
++
++    def load_routes(self, routes):
++        return scan.load_routing(scan.json_bytes({'schema_version': 1, 'routes': routes}), ['U01'])
++
++    def test_route_schema_types_and_required_fields(self):
++        for payload in ([], {}, {'schema_version': True, 'routes': []}, {'schema_version': 2, 'routes': []}, {'schema_version': 1, 'routes': {}}, {'schema_version': 1, 'routes': [None]}):
++            with self.subTest(payload=payload), self.assertRaises(ValueError):
++                scan.load_routing(scan.json_bytes(payload), ['U01'])
++        for field, values in {'ids': [None, 'U01', [1], ['U01', 'U01'], ['W99']], 'anchors': [None, 'x', [1], ['']], 'evidence': [None, 'x', ['../outside']], 'reviewed_source_sha256': [None, 'a'*63, 'g'*64, 1], 'role': [None, [], 'unknown'], 'reason': [None, ''], 'decision': [None, 'unknown'], 'review_qualification': [False]}.items():
++            for value in values:
++                with self.subTest(field=field, value=value), self.assertRaises(ValueError):
++                    self.load_routes([self.route(**{field: value})])
++
++    def test_repeated_anchors_are_valid_caller_leads(self):
++        self.assertEqual(self.load_routes([self.route(anchors=['fun a()', 'fun a()'])])['routes'][0]['anchors'], ['fun a()', 'fun a()'])
++
++    def test_cross_platform_route_and_destination_paths(self):
++        for path in ('C:/src/main/a.kt', 'C:src/main/a.kt', '/src/main/a.kt', '//host/src/main/a.kt', 'x\\src\\main\\a.kt', '../src/main/a.kt', 'x/src/main/../a.kt', 'x//src/main/a.kt', 'x/./src/main/a.kt', ''):
++            with self.subTest(path=path):
++                with self.assertRaises(ValueError): self.load_routes([self.route(path)])
++                with self.assertRaises(ValueError): scan.validate_destination(self.root, path)
++        with self.assertRaises(ValueError): self.load_routes([self.route('outside/a.kt')])
++
++    def test_alias_cycles_unknown_target_and_valid_chain(self):
++        a, b, c = 'a/src/main/a.kt', 'b/src/main/a.kt', 'c/src/main/a.kt'
++        for routes in ([self.route(a, role='alias', alias_target=a)], [self.route(a, role='alias', alias_target=b), self.route(b, role='alias', alias_target=a)], [self.route(a, role='alias', alias_target='missing/src/main/a.kt')], [self.route(a, role='alias', alias_target=[])], [self.route(a, alias_target=b)]):
++            with self.assertRaises(ValueError): self.load_routes(routes)
++        self.assertEqual(len(self.load_routes([self.route(a, role='alias', alias_target=b), self.route(b, role='alias', alias_target=c), self.route(c)])['routes']), 3)
++
++    def test_bad_read_status_finalizes_before_inverse_even_malformed_null_hash(self):
++        for status in ('deleted', 'unreadable', 'binary'):
++            record = {'path': 'src/main/a.kt', 'sha256': None, 'read_status': status}
++            route = self.route(role='resource', reviewed_source_sha256=None, anchors=[], decision='reviewed-exclusion')
++            inverse = scan.reconcile_routes([record], {}, {'routes': [route]}, ['U01'])
++            self.assertEqual(record['disposition'], 'REVIEW')
++            self.assertEqual(inverse['U01'][0]['disposition'], 'REVIEW')
++            self.assertNotIn('exclusion_scope', record)
++        # Real undecodable bytes still match the raw SHA, but never qualify as excluded.
++        for data in (b'\xff', b'x\0y'):
++            self.write('src/main/a.kt', data)
++            record, text = scan.read_source_record(self.root, 'src/main/a.kt')
++            route = self.route(role='cosmetic', reviewed_source_sha256=scan.digest(data), anchors=[], decision='reviewed-exclusion')
++            inverse = scan.reconcile_routes([record], {'src/main/a.kt': text}, {'routes': [route]}, ['U01'])
++            self.assertEqual(inverse['U01'][0]['disposition'], 'REVIEW')
++
++    def test_resource_exclusion_is_formula_only_with_review_handoff(self):
++        data = b'<string name="physical_bound">1.4</string>'
++        path = 'core/src/main/res/values/strings.xml'
++        self.write(path, data)
++        record, text = scan.read_source_record(self.root, path)
++        route = self.route(path, role='resource', reviewed_source_sha256=scan.digest(data), anchors=[], decision='reviewed-exclusion')
++        scan.reconcile_routes([record], {path: text}, {'routes': [route]}, ['U01'])
++        self.assertEqual(record['disposition'], 'EXCLUDED')
++        self.assertEqual(record['exclusion_scope'], 'executable-formula screening only')
++        self.assertEqual(record['resource_data_presentation_review'], 'REVIEW')
++        self.assertIn('physical bounds', record['reason'])
+ 
+     def test_unknown_branch_mapped_file_and_changed_hash_remain_review(self):
+         for data in (b'fun a() = 1', b'fun a() = 1\nfun unknown() = 5 / 0'):
+@@ -208,12 +264,33 @@
+         self.assertEqual(foreign.read_bytes(), b'foreign')
+         self.assertEqual(list((self.root / scan.BASE).glob('.current-scan-*')), [foreign])
+ 
+-    def test_compare_and_swap_preserves_existing_output(self):
++    def test_prior_hash_preflight_preserves_existing_output(self):
+         git = FakeGit(self.root)
+         frozen = self.freeze(git)
+         self.write(scan.OUTPUTS[0], b'user edit')
+         with patch.object(scan, 'recheck_snapshot'), self.assertRaises(ValueError): scan.publish_pair(self.root, b'markdown\n', frozen)
+         self.assertEqual((self.root / scan.OUTPUTS[0]).read_bytes(), b'user edit')
++        self.assertEqual(list((self.root / scan.BASE).glob('.current-scan-*')), [])
++
++    def test_manifest_edit_during_markdown_replace_is_preserved(self):
++        git = FakeGit(self.root)
++        self.write(scan.OUTPUTS[1], b'prior manifest')
++        frozen = self.freeze(git)
++        original = os.replace
++        calls = []
++        def intervening_edit(source, destination):
++            calls.append(destination)
++            result = original(source, destination)
++            if len(calls) == 1:
++                self.write(scan.OUTPUTS[1], b'user intervening manifest edit')
++            return result
++        with patch.object(scan, 'recheck_snapshot'), patch.object(scan.os, 'replace', side_effect=intervening_edit), self.assertRaisesRegex(ValueError, 'before replacement'):
++            scan.publish_pair(self.root, b'markdown\n', frozen)
++        self.assertEqual(len(calls), 1)
++        self.assertEqual((self.root / scan.OUTPUTS[1]).read_bytes(), b'user intervening manifest edit')
++        self.assertEqual((self.root / scan.OUTPUTS[0]).read_bytes(), b'markdown\n')
++        with self.assertRaises((ValueError, json.JSONDecodeError)):
++            scan.validate_output_pair(self.root, False)
+         self.assertEqual(list((self.root / scan.BASE).glob('.current-scan-*')), [])
+ 
+     def test_ordered_pair_interruption_detected_without_restore(self):
+--- docs/audits/math/reference/scan-hardening-v1-agent-workflows.md.snapshot
++++ docs/agent-workflows.md
+@@ -150,14 +150,14 @@
+ state. The historical scan and archived generator stay unchanged. Routes identify
+ exact paths, source hashes, anchors and proposed roles; REVIEW is required for
+ unclassified code, changed hashes and unknown branches, including mapped files.
+-Resource exclusions are exact recorded paths. Regex screening never proves full
++Resource exclusions use exact recorded paths and hashes for executable-formula screening only; absence of Kotlin/Java does not prove absence of math data, labels or physical bounds. These resource concerns remain a separate REVIEW handoff. Regex screening never proves full
+ calculation coverage or scientific correctness. The dynamic inventory inverse
+ shows missing routes explicitly. The named stdlib regression command is
+ `.venv-docs/Scripts/python.exe -B scripts/agent/test_math_source_scan.py`.
+ 
+ Publication creates two unique staging leaves, rechecks sources, inputs, HEAD,
+ index/stage/shared-index hashes and full status, then compares prior output
+-existence/hashes. Markdown replaces first and the manifest last; an interrupted
++existence/hashes and rehashes each target immediately before its replacement. These are optimistic prior-hash/preflight checks under coordinated one-writer ownership, not atomic compare-and-swap or preservation against arbitrary concurrent editors. A race after the last hash check remains unsupported. Markdown replaces first and the manifest last; an interrupted
+ pair fails validation and is preserved for inspection. Only the exact two output
+ paths and owned staging leaves are removed from status comparison. A later
+ unrelated status change, including a new review packet, invalidates freshness;

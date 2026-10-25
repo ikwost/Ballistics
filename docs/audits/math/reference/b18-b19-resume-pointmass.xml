@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.SniperPointMassReferenceTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-12T04:41:08.924Z" hostname="ELIYAHUOST" time="0.043">
+  <properties/>
+  <testcase name="clockNineCrosswindAt1000MetersMatchesIndependentThreeAxisOutputs" classname="com.eli.ballisticspec.domain.util.SniperPointMassReferenceTest" time="0.032"/>
+  <testcase name="clockThreeCrosswindAt1000MetersMatchesIndependentNegativeLateralAirVelocity" classname="com.eli.ballisticspec.domain.util.SniperPointMassReferenceTest" time="0.004"/>
+  <testcase name="humidAirAt800MetersMatchesIndependentPointMassOutputs" classname="com.eli.ballisticspec.domain.util.SniperPointMassReferenceTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,117 @@
+"""Hermetic source/evidence/claim joins; no Android, Git writes or commits."""
+from pathlib import Path
+import contextlib, copy, importlib.util, io, json, tempfile, unittest
+from unittest.mock import patch
+ROOT=Path(__file__).resolve().parents[2]
+spec=importlib.util.spec_from_file_location('matrix',ROOT/'scripts/agent/math_case_matrix.py');matrix=importlib.util.module_from_spec(spec);spec.loader.exec_module(matrix)
+SCAN=matrix.scanner(ROOT)
+
+class MatrixTests(unittest.TestCase):
+ def setUp(self):
+  self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name)
+  self.mock=patch.object(matrix,'scanner',return_value=SCAN);self.mock.start();self.addCleanup(self.mock.stop)
+  self.inputs={};self.paths=['one/src/main/a.kt','two/src/main/a.kt']
+  def put(path,data):
+   p=self.root/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data);return {'path':path,'bytes':len(data),'sha256':matrix.digest(data)}
+  self.put=put
+  def authority(path,obj):
+   self.inputs[path]=put(path,(json.dumps(obj)+'\n').encode());return path
+  self.authority=authority
+  inventory='docs/audits/math/inventory.md';self.inputs[inventory]=put(inventory,b'| A04 | timing |\n| U24 | units |\n')
+  sources=[put(p,b'fun a() = 1\n') for p in self.paths]
+  rows=[{'path':p,'decision':'APPROVE','source_sha256':s['sha256'],'whole_file_branches_reviewed':True,'ids':[id],'anchors':['fun a()'],'reason':'bounded fixture'} for p,s,id in zip(self.paths,sources,['A04','U24'])]
+  proof=authority('proof.json',{'rows':rows})
+  routes=[{'path':row['path'],'ids':row['ids'],'anchors':row['anchors'],'reason':row['reason'],'role':'implementation','decision':'reviewed-mapping','reviewed_source_sha256':row['source_sha256'],'evidence':[proof],'mapping_review':{'reference':proof,'sha256':self.inputs[proof]['sha256'],'whole_file_branches_reviewed':True,'provenance':'independent fixed fixture'}} for row in rows]
+  routing=authority('docs/audits/math/source-scan-routing.json',{'schema_version':1,'routes':routes})
+  archived='docs/audits/math/reference/target-async-red-v1/sources-v1/module/src/main/a.kt'
+  archivepin=put(archived,b'archived original\n')
+  historical=authority('historical.json',{'applicationRoots':self.paths,'historicalCopies':[archived],'discovered':self.paths+[archived]})
+  preservation=authority('preservation.json',{'protected':[archivepin]})
+  groups=[{'group':g,'qualification':'bounded fixed fixture'} for g in ['trajectory_table','sniper_solving','WEZ','group_size_scaling','audio_chunks','bitmap_warping']]
+  perf=authority('performance.json',{'sixGroups':groups,'authoritativeCorrection':'literal part2 correction'})
+  xmlpin=put('suite.xml',b'<testsuite name="Fixture" tests="1" failures="1" errors="0" skipped="0"/>\n');self.inputs['suite.xml']=xmlpin
+  def axis():return {'status':'UNVERIFIED','scope':'bounded fixture','evidence_refs':['initial'],'reason':'No current scientific acceptance','next_action':'Freeze independent reference','qualification':'history retained'}
+  cases=[{'id':id,'name':'fixture','initial_review':{'summary':'Historical source review','evidence_refs':['initial']},'route_refs':[p],**{k:axis() for k in matrix.AXES},'repairs':[],'regressions':[],'independent_reviews':[],'finding_refs':[],'hardware_refs':['physical'] if id=='A04' else [],'disposition':'STOPPED3' if id=='A04' else 'QUALIFIED_OPEN','allowed_next_action':'Separate HIGH plan'} for id,p in zip(['A04','U24'],self.paths)]
+  cases[0]['regressions']=[{'class':'Fixture','XMLpin':xmlpin,'suite':{'name':'Fixture','tests':'1','failures':'1','errors':'0','skipped':'0'},'native_exit':None,'evidence_refs':['initial']}]
+  self.data={'schema_version':1,'recorded_at':'2026-10-15T00:00:00Z','recorder':'fixed fixture','inputs':list(self.inputs.values()),'sources':sources,'routes':routes,'evidence':[{'key':'initial','path':inventory,'sha256':self.inputs[inventory]['sha256'],'selector':'initial rows','origin':'attributed historical fixture','qualification':'not renewed approval'}],'cases':cases,'findings':[],'hardware_todos':[{'key':'physical','ids':['A04'],'status':'TODO_AFTER_SOFTWARE','output':'capture timing','steps':['pin device','independent clock'],'expected_observation':'reference tolerance','indispensable_physical_evidence':'microphone cannot be mocked as physical truth','software_prerequisites':'separate HIGH stop-rule plan','evidence_refs':['initial']}],'historical_packet_resolution':{'qualification':'Historical counts not asserted current'},'validation':{'inventory_path':inventory,'routing_path':routing,'current_discovery':2,'historical_discovery':{'record':historical,'preservation_record':preservation,'current':2,'archival':1,'total':3},'retained_limits':{'A04':{'status':'STOPPED3'},'A06_OVERFLOW_WITHDRAWN':'withdrawn','BRYAN_LITZ_2_OF_5_FAILURES':'failures retained','APP02':'software policy','APP16':'lifetime policy'},'resource_review':{'physical_status':'AUDITED_OPEN','generator_physical_status':'REVIEW','typed_reachable':64,'resource_only':35},'performance_record':perf,'performance_groups':groups,'performance_part2_correction':'literal part2 correction','device_availability_summary':'NOT_RUN; no authorized target'}}
+ def validate(self,d=None,paths=None):return matrix.validate(self.data if d is None else d,self.root,self.paths if paths is None else paths)
+ def test_valid_complete_join(self):self.assertEqual(self.validate()['cases'],2)
+ def test_duplicate_missing_unknown_case(self):
+  for cases in [self.data['cases']*2,self.data['cases'][:1],[dict(self.data['cases'][0],id='X99'),self.data['cases'][1]]]:
+   d=copy.deepcopy(self.data);d['cases']=cases
+   with self.assertRaises(ValueError):self.validate(d)
+ def test_omitted_orphan_route_source_inverse(self):
+  for field in ['routes','sources']:
+   d=copy.deepcopy(self.data);d[field]=d[field][:1]
+   with self.assertRaises(ValueError):self.validate(d)
+  d=copy.deepcopy(self.data);d['cases'][0]['route_refs']=[]
+  with self.assertRaises(ValueError):self.validate(d)
+  with self.assertRaises(ValueError):self.validate(paths=self.paths+['unknown/src/main/a.kt'])
+ def test_altered_source_input_proof_pins(self):
+  for field in ['sources','inputs']:
+   d=copy.deepcopy(self.data);d[field][0]['sha256']='0'*64
+   with self.assertRaises(ValueError):self.validate(d)
+  proof=self.root/'proof.json';proof.write_bytes(b'{"rows":[]}\n')
+  d=copy.deepcopy(self.data)
+  for rec in d['inputs']:
+   if rec['path']=='proof.json':rec.update(bytes=len(proof.read_bytes()),sha256=matrix.digest(proof.read_bytes()))
+  with self.assertRaisesRegex(ValueError,'proof hash mismatch'):self.validate(d)
+ def test_pass_without_bounded_evidence_and_nonpass_without_next(self):
+  d=copy.deepcopy(self.data);d['cases'][0]['science'].update(status='PASS',evidence_refs=[])
+  with self.assertRaises(ValueError):self.validate(d)
+  d=copy.deepcopy(self.data);d['cases'][0]['correctness']['next_action']=''
+  with self.assertRaises(ValueError):self.validate(d)
+ def test_stopped3_hardware_status_and_evidence_links(self):
+  mutations=[lambda d:d['cases'][0].update(disposition='PASS'),lambda d:d['cases'][0].update(hardware_refs=['unknown']),lambda d:d['hardware_todos'][0].update(ids=['X99']),lambda d:d['cases'][0]['science'].update(status='UNSUPPORTED'),lambda d:d['evidence'][0].update(sha256='0'*64)]
+  for mutation in mutations:
+   d=copy.deepcopy(self.data);mutation(d)
+   with self.assertRaises(ValueError):self.validate(d)
+ def test_unknown_archive_context_and_changed_archived_bytes(self):
+  original=self.root/'historical.json';capture=json.loads(original.read_bytes());capture['historicalCopies']=['unfamiliar/archive/src/main/a.kt'];capture['discovered']=self.paths+capture['historicalCopies'];self.authority('historical.json',capture)
+  d=copy.deepcopy(self.data);d['inputs']=list(self.inputs.values())
+  with self.assertRaisesRegex(ValueError,'Unknown historical archive'):self.validate(d)
+ def test_changed_archived_bytes_fail_pin(self):
+  preservation=json.loads((self.root/'preservation.json').read_bytes())
+  (self.root/preservation['protected'][0]['path']).write_bytes(b'changed historical original')
+  with self.assertRaisesRegex(ValueError,'Stale evidence/source pin'):self.validate()
+ def test_regression_xml_counts_pin_and_native_exit_bound(self):
+  for mutate in [lambda r:r['suite'].update(failures='0'),lambda r:r['XMLpin'].update(sha256='0'*64),lambda r:r.update(native_exit=0),lambda r:r.update(**{'class':'Invented'})]:
+   d=copy.deepcopy(self.data);mutate(d['cases'][0]['regressions'][0])
+   with self.assertRaises(ValueError):self.validate(d)
+ def test_hardware_inverse_cannot_be_dropped(self):
+  d=copy.deepcopy(self.data);d['cases'][0]['hardware_refs']=[]
+  with self.assertRaisesRegex(ValueError,'inverse incomplete'):self.validate(d)
+ def test_historical_capture_independent_of_future_reviewed_route(self):
+  d=copy.deepcopy(self.data);newpath='future/src/main/new.kt';pin=self.put(newpath,b'fun a() = 1\n')
+  proof=json.loads((self.root/'proof.json').read_bytes());proof['rows'].append(dict(proof['rows'][0],path=newpath))
+  self.authority('proof.json',proof)
+  route=copy.deepcopy(d['routes'][0]);route['path']=newpath;d['routes'].append(route)
+  for row in d['routes']:row['mapping_review']['sha256']=self.inputs['proof.json']['sha256']
+  self.authority('docs/audits/math/source-scan-routing.json',{'schema_version':1,'routes':d['routes']})
+  d['inputs']=list(self.inputs.values());d['sources'].append(pin);d['cases'][0]['route_refs']=sorted([self.paths[0],newpath]);d['validation']['current_discovery']=3
+  self.assertEqual(self.validate(d,self.paths+[newpath])['routes'],3)
+ def test_render_uses_destination_guard(self):
+  self.put(matrix.JSON_PATH,(json.dumps(self.data)+'\n').encode())
+  original=SCAN.validate_destination
+  def destination(root,path):
+   if path==matrix.MD_PATH:raise ValueError('Reparse output refused')
+   return original(root,path)
+  with patch.object(matrix,'ROOT',self.root),patch.object(SCAN,'enumerate_production_paths',return_value=self.paths),patch.object(SCAN,'validate_destination',side_effect=destination),patch.object(Path,'write_bytes',side_effect=AssertionError('write')),contextlib.redirect_stdout(io.StringIO()):
+   self.assertEqual(matrix.main(['--render']),1)
+ def test_performance_resource_and_correction_limits(self):
+  for mutate in [lambda d:d['validation']['performance_groups'].pop(),lambda d:d['validation'].update(performance_part2_correction='lost'),lambda d:d['validation']['resource_review'].update(typed_reachable=99),lambda d:d['validation']['retained_limits'].pop('APP16')]:
+   d=copy.deepcopy(self.data);mutate(d)
+   with self.assertRaises(ValueError):self.validate(d)
+ def test_render_deterministic_and_check_no_write(self):
+  text=matrix.render(self.data);self.assertEqual(text,matrix.render(copy.deepcopy(self.data)))
+  self.put(matrix.JSON_PATH,(json.dumps(self.data)+'\n').encode());self.put(matrix.MD_PATH,text.encode())
+  with patch.object(matrix,'ROOT',self.root),patch.object(SCAN,'enumerate_production_paths',return_value=self.paths),patch.object(Path,'write_bytes',side_effect=AssertionError('write')),patch.object(Path,'write_text',side_effect=AssertionError('write')):
+   self.assertEqual(matrix.main(['--check']),0)
+ def test_import_and_default_no_writes_or_subprocess(self):
+  code=compile((ROOT/'scripts/agent/math_case_matrix.py').read_bytes(),'matrix','exec');namespace={'__file__':str(ROOT/'scripts/agent/math_case_matrix.py'),'__name__':'inert_import'}
+  with patch.object(Path,'read_bytes',side_effect=AssertionError('read')),patch.object(Path,'write_bytes',side_effect=AssertionError('write')),patch('subprocess.run',side_effect=AssertionError('process')),contextlib.redirect_stderr(io.StringIO()):
+   exec(code,namespace)
+   with self.assertRaises(SystemExit) as raised:namespace['main']([])
+   self.assertEqual(raised.exception.code,2)
+
+if __name__=='__main__':unittest.main(verbosity=2)

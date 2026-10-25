@@ -1,0 +1,12 @@
+{
+  "checked_utc": "2026-10-16T13:50:36.363504+00:00",
+  "status": "PASS",
+  "errors": [],
+  "scope": "New-leaf UTF8/noBOM/JSON/frontmatter/links/static inverse and bindings/deterministic leaf index only; no test rerun/scientific/old-checker/broad gate execution",
+  "preservation": "PASS",
+  "actual_stub_tests": {
+    "tests": 5,
+    "passed": 5,
+    "native_exit": 0
+  }
+}

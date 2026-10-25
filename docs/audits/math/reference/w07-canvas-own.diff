@@ -1,0 +1,61 @@
+--- docs\audits\math\reference\w07-before-WezSimulationSheet.kt.snapshot
++++ feature\sniper\impl\src\main\java\com\eli\ballisticspec\feature\sniper\ui\components\WezSimulationSheet.kt
+@@ -599,6 +599,8 @@
+     val centerLineColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
+     val ellipse50Color = MaterialTheme.colorScheme.tertiary
+     val ellipse90Color = MaterialTheme.colorScheme.error.copy(alpha = 0.70f)
++    val packed = simulationResult.impactCoordinatesPacked
++    val centroid = remember(packed) { validatedWezCentroid(packed) }
+ 
+     Canvas(modifier = modifier.testTag("wez_target_plot")) {
+         val center = Offset(size.width / 2f, size.height / 2f)
+@@ -633,32 +635,27 @@
+             }
+         }
+ 
+-        // Draw 50% and 90% Confidence Dispersion Ellipses
+-        val e50 = simulationResult.ellipse50
+-        val e90 = simulationResult.ellipse90
+-        if (e90.semiMajorAxisCm > 0.1f) {
+-            withTransform({
+-                rotate(degrees = e90.tiltAngleDegrees, pivot = center)
+-            }) {
+-                // 90% Ellipse
+-                drawOval(
+-                    color = ellipse90Color,
+-                    topLeft = Offset(center.x - (e90.semiMajorAxisCm * pixelsPerCm).toFloat(), center.y - (e90.semiMinorAxisCm * pixelsPerCm).toFloat()),
+-                    size = Size((e90.semiMajorAxisCm * 2.0 * pixelsPerCm).toFloat(), (e90.semiMinorAxisCm * 2.0 * pixelsPerCm).toFloat()),
+-                    style = Stroke(1.5.dp.toPx())
+-                )
+-                // 50% Ellipse
+-                drawOval(
+-                    color = ellipse50Color,
+-                    topLeft = Offset(center.x - (e50.semiMajorAxisCm * pixelsPerCm).toFloat(), center.y - (e50.semiMinorAxisCm * pixelsPerCm).toFloat()),
+-                    size = Size((e50.semiMajorAxisCm * 2.0 * pixelsPerCm).toFloat(), (e50.semiMinorAxisCm * 2.0 * pixelsPerCm).toFloat()),
+-                    style = Stroke(1.5.dp.toPx())
+-                )
++        // Each ellipse has its own validated geometry and signed local-frame rotation.
++        fun drawEllipse(ellipse: WezConfidenceEllipse, color: Color) {
++            val mean = centroid ?: return
++            val projected = projectWezEllipse(mean, ellipse, center.x.toDouble(), center.y.toDouble(), pixelsPerCm) ?: return
++            if (projected.isLine) {
++                drawLine(color, Offset(projected.lineStartX, projected.lineStartY),
++                    Offset(projected.lineEndX, projected.lineEndY), 1.5.dp.toPx())
++            } else {
++                withTransform({
++                    translate(projected.centerX, projected.centerY)
++                    rotate(projected.canvasAngleDeg, pivot = Offset.Zero)
++                }) {
++                    drawOval(color, Offset(projected.localLeft, projected.localTop),
++                        Size(projected.fullWidthPx, projected.fullHeightPx), style = Stroke(1.5.dp.toPx()))
++                }
+             }
+         }
++        drawEllipse(simulationResult.ellipse90, ellipse90Color)
++        drawEllipse(simulationResult.ellipse50, ellipse50Color)
+ 
+         // Draw Monte Carlo Dispersion Impact Dots
+-        val packed = simulationResult.impactCoordinatesPacked
+         val numPoints = packed.size / 2
+ 
+         for (i in 0 until numPoints) {

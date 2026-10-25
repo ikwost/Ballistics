@@ -1,0 +1,14 @@
+{
+  "checked_utc": "2026-10-16T03:37:05.479263+00:00",
+  "status": "PASS",
+  "checks": [
+    "packet strict UTF8 and no BOM",
+    "new report/protocol metadata and local links",
+    "all preexecution source/test/API pins unchanged",
+    "fresh XML within native UTC bounds",
+    "actual native counters19/3/0 exit1"
+  ],
+  "errors": [],
+  "full_docs_gate": "NOT_RUN parent consolidation",
+  "device_gate": "DEFERRED"
+}

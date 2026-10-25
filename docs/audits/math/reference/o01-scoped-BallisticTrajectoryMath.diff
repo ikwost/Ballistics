@@ -1,0 +1,11 @@
+--- docs\audits\math\reference\o01-before-BallisticTrajectoryMath.kt
++++ core\domain\src\main\java\com\eli\ballisticspec\domain\util\BallisticTrajectoryMath.kt
+@@ -75,7 +75,7 @@
+                 distanceMeters = distM,
+                 displayDistance = userDist,
+                 isZeroDistance = abs(userDist - params.zeroDistance) < 0.05f,
+-                isCustomDistance = params.customDistances.any { abs(it - userDist) < 0.05f }
++                isCustomDistance = userDist in params.customDistances
+             )
+         }
+ 

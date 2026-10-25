@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "transform": "original relative link parent only; physical snapshot retained",
+  "provenance": "Root-relayed fresh Sol6.1 HIGH source-context plan; u06 execution-report.md line31 identifies archived reference navigation from original parent. This resolves relative link bases only, never historical target identities.",
+  "snapshot": {
+    "path": "docs/audits/math/reference/u06-saved-image-discard-reg-v1/historical-reference-index.md.txt",
+    "bytes": 4686,
+    "sha256": "5C85A2CA232A1EF5E5DBC639F70A667D6C12395CA298D43CC552AAF715CA9A89"
+  },
+  "originalLogicalPath": "docs/audits/math/reference/index.md",
+  "sourceContainer": {
+    "path": "docs/audits/math/reference/u06-saved-image-discard-reg-v1/packet-manifest.json",
+    "bytes": 13286,
+    "sha256": "3F494FF062B2326C8F7940457233B9C7D9411B06B61DA47246A2A67AD21D660F"
+  },
+  "sourceSidecar": {
+    "path": "docs/audits/math/reference/u06-saved-image-discard-reg-v1/packet-sha256.txt",
+    "bytes": 87,
+    "sha256": "565EA1EE44C6C60A703F3D1BC28F6FEA976189FA1B66905AD4CB3E23A9E173C9"
+  },
+  "sourceContract": "u06-saved-image-discard-reg-v1",
+  "sourceRecord": {
+    "path": "docs/audits/math/reference/u06-saved-image-discard-reg-v1/historical-reference-index.md.txt",
+    "bytes": 4686,
+    "sha256": "5C85A2CA232A1EF5E5DBC639F70A667D6C12395CA298D43CC552AAF715CA9A89"
+  }
+}

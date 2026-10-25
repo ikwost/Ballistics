@@ -1,0 +1,12 @@
+{
+    "utc":  "2026-10-16T03:46:20.2539333Z",
+    "prior_preservation_index_unchanged":  false,
+    "prior_baseline_staged_diff_path":  "docs/audits/math/reference/u06-saved-image-discard-repair-v1/baseline-index.diff",
+    "prior_baseline_staged_diff_bytes":  0,
+    "current_staged_diff_path":  "docs/audits/math/reference/u06-saved-image-evidence-correction-v1/baseline-staged-diff.txt",
+    "current_staged_diff_bytes":  0,
+    "head":  "3550f35125667b7a87838c52bb5f1c2a674834af",
+    "semantic_empty_staged_diff_equality":  true,
+    "historical_raw_git_index_identity":  "NOT_ESTABLISHED: no baseline raw index pin",
+    "original_false_preserved":  true
+}

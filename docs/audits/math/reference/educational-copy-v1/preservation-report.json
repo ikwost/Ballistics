@@ -1,0 +1,714 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exactly three educational copy resource keys in all discovered files",
+  "fileCount": 75,
+  "ownedKeys": [
+    "exp_gun_type_influence",
+    "exp_caliber_influence",
+    "exp_caliber_preset_specs"
+  ],
+  "structuralChecks": {
+    "result": "PASS",
+    "exactOwnedChangePerFile": "2 existing key bodies replaced; 1 key inserted directly after exp_caliber_influence",
+    "nonOwnedBytes": "Every byte outside the three owned string elements and the newly inserted line is identical to the baseline raw file",
+    "baselineKeyCount": 760,
+    "resultKeyCount": 761,
+    "newKeyFormatSignature": [
+      "%1$s",
+      "%2$.3f",
+      "%3$.2f"
+    ],
+    "aliasesEqual": [
+      "iw/he",
+      "in/id",
+      "no/nb",
+      "tl/fil"
+    ],
+    "encoding": "UTF-8 without BOM; original line endings retained",
+    "englishFallbackLocales": [],
+    "nativeFluency": "UNVERIFIED",
+    "rtlRendering": "NOT_RUN"
+  },
+  "gates": {
+    "verify_strings": "NOT_RUN",
+    "AllLanguagesStringParityTest": "NOT_RUN",
+    "AndroidResourceCompilation": "NOT_RUN"
+  },
+  "files": [
+    {
+      "path": "core/common/src/main/res/values/strings.xml",
+      "beforeSha256": "d13ad2f0ebc61240623c235152ba33ea34d3a3b13355d72856411eaf6070bca6",
+      "afterSha256": "907a83087a2c4d6f304e0c4a2ca96fa0c84f65070fca9f79fec7acaf3006ee5c",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-af/strings.xml",
+      "beforeSha256": "5e38e4ba1ad78bcc3d010259825616ff87ed8008b72c5022979d521cc96315d9",
+      "afterSha256": "890e527f343694bd239251d8d50be13ab7cd17a6598762194f4f5f9d04e50993",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-am/strings.xml",
+      "beforeSha256": "33a994f45b7400bf6e7f14ade14a163d01d140d3534001d34b311ce8565bece5",
+      "afterSha256": "c668b7dfc39ad2dc38af1a37253a874b1095ee84b429e74ec166f53973d97cae",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ar/strings.xml",
+      "beforeSha256": "0f6faf2c2d49481bc81fdb999d24d51b8eb757d36cca298f83c299a9ed75ec05",
+      "afterSha256": "d2603efa2c57c86a742f8d5122a4485d527aa4d36bc3027dac49ae00096a9e02",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rEG/strings.xml",
+      "beforeSha256": "0f6faf2c2d49481bc81fdb999d24d51b8eb757d36cca298f83c299a9ed75ec05",
+      "afterSha256": "d2603efa2c57c86a742f8d5122a4485d527aa4d36bc3027dac49ae00096a9e02",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rIL/strings.xml",
+      "beforeSha256": "0f6faf2c2d49481bc81fdb999d24d51b8eb757d36cca298f83c299a9ed75ec05",
+      "afterSha256": "d2603efa2c57c86a742f8d5122a4485d527aa4d36bc3027dac49ae00096a9e02",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rIQ/strings.xml",
+      "beforeSha256": "0f6faf2c2d49481bc81fdb999d24d51b8eb757d36cca298f83c299a9ed75ec05",
+      "afterSha256": "d2603efa2c57c86a742f8d5122a4485d527aa4d36bc3027dac49ae00096a9e02",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rLB/strings.xml",
+      "beforeSha256": "0f6faf2c2d49481bc81fdb999d24d51b8eb757d36cca298f83c299a9ed75ec05",
+      "afterSha256": "d2603efa2c57c86a742f8d5122a4485d527aa4d36bc3027dac49ae00096a9e02",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rMA/strings.xml",
+      "beforeSha256": "0f6faf2c2d49481bc81fdb999d24d51b8eb757d36cca298f83c299a9ed75ec05",
+      "afterSha256": "d2603efa2c57c86a742f8d5122a4485d527aa4d36bc3027dac49ae00096a9e02",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ar-rSD/strings.xml",
+      "beforeSha256": "0f6faf2c2d49481bc81fdb999d24d51b8eb757d36cca298f83c299a9ed75ec05",
+      "afterSha256": "d2603efa2c57c86a742f8d5122a4485d527aa4d36bc3027dac49ae00096a9e02",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-az/strings.xml",
+      "beforeSha256": "2b330554713cbe6ed329e60f327ce987367e5e58c3ee4b52aec186089a4f3578",
+      "afterSha256": "dcb21a5ebb58ac35ef5cc594768841c4d35752cd1729299889a5f5bf13e43515",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-be/strings.xml",
+      "beforeSha256": "040787588cc1c4be3c07222ab952765245300d4cf874b7018cab8831c17b1ab8",
+      "afterSha256": "6f214e20ab6c9622f2660f44999c5111322f2d68260b4346f3bbc33d41c413ab",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-bg/strings.xml",
+      "beforeSha256": "e65b8571e53f2dae9ec5e0445192e8857d7cfe844c4eb7bde96517c88fa2c9fb",
+      "afterSha256": "cbec5334ca150de00ca11fb1ca18c59926814f803067552164b6e263fc35f1d2",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-bn/strings.xml",
+      "beforeSha256": "eee2f759910ea8553fcf89f7b4cda443769179edf23d8688b0ddf4a9ca87350e",
+      "afterSha256": "58a666d27c4a79223fc4e70ebd391ffca4d523aeb0a1a07b603e17fad17861a2",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ca/strings.xml",
+      "beforeSha256": "ec032a6af992ff0f0b4da0301759caa49efbc96350b96d19ee1605da7b5834b4",
+      "afterSha256": "2fe91a4575688566fa705c525d1effb529fe38de926c1ddfe8a877f91ad29b07",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-cs/strings.xml",
+      "beforeSha256": "6388d5c7caa594edfad8a611dd6a596e93999a1f28bfe5f00ca50672e90b99f6",
+      "afterSha256": "5402f67e3e23e1f1d82271cc542399dae626d17addaf6ccb664406c0a11ef8da",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-da/strings.xml",
+      "beforeSha256": "1bb9474e4c50949d943dc0624632c178973b2fe9454795c7497209348c35053e",
+      "afterSha256": "d7a7963d73066efe6dffa8bb31e37fbf7a717a63904601e6e2128c0848adae41",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-de/strings.xml",
+      "beforeSha256": "a5a08b1f97862e8e3a673f91f3f668173c7e74383b019b58efec089cd0b07871",
+      "afterSha256": "92c6d9ed26cc7eaa8ed1cef4cb8755f60bec17371dc6585be8a941ecbe4b288e",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-el/strings.xml",
+      "beforeSha256": "c543fa0d754e734c8ef6127c7da04bcf32f0927036d5c01e89bc53bfad44ee1a",
+      "afterSha256": "b8a25f4c0d8f5d2c0abbe24e41b6f2b5393173fac21396cc029749f432e7cea9",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-en-rGB/strings.xml",
+      "beforeSha256": "10f477ee9612dc48e5d5033cb5150570f8d84b7789e346b95915b0304684c729",
+      "afterSha256": "44e7c1e447f1efad698a657fc9792c78eb4d0bece43a66a1782d30bc1c0e094d",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-en-rUS/strings.xml",
+      "beforeSha256": "d13ad2f0ebc61240623c235152ba33ea34d3a3b13355d72856411eaf6070bca6",
+      "afterSha256": "907a83087a2c4d6f304e0c4a2ca96fa0c84f65070fca9f79fec7acaf3006ee5c",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-es/strings.xml",
+      "beforeSha256": "c57d14c1a200510e6b469c01a524c56169e529a0f9f3a7f6f6fb4c5373f34f3d",
+      "afterSha256": "16cf916fe7149e2813a84d2548974ca8f49e36374497876bf20ec8cd06d697f2",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-et/strings.xml",
+      "beforeSha256": "e71bae9749f58a8c5685067140ab049611fed7141f72a465acb9de10edba7c42",
+      "afterSha256": "174ac851c96d25672603a834bb153ea6b988a768cd35dfc966becb05550e1625",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-fa/strings.xml",
+      "beforeSha256": "627615e28842d90debc67a47a2f73c61ba9db5f91c2ac2d2f77154a6e6353510",
+      "afterSha256": "af3323996f389c16b04ee57ecb7a8da8b7cf263e1a1485b30622252f3d2aa330",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-fi/strings.xml",
+      "beforeSha256": "53f0502dbff677ec6956f13861c00ff13ade90206b9bea3772e30f84683bad13",
+      "afterSha256": "bc9b35b81796544876245a02587b7f8400e21165d2b4a14bede429c97dee1c8c",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-fil/strings.xml",
+      "beforeSha256": "d003e4d35fd884322db27fbb98a18ca75dd374f32ce371c4a7a5ca3cab184943",
+      "afterSha256": "04fbe5413be9d592820ea81b19adefe9c706551000e394d403e9e1b0e91678bb",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-fr/strings.xml",
+      "beforeSha256": "77cd6b650794e3040bde06f73218d11c1fe9ba4d9c4593e825f3423838666687",
+      "afterSha256": "25bb03edf42275871522685985ab99d52fb15da3352a6566294c38e2e02851a8",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-gu/strings.xml",
+      "beforeSha256": "c58e1eed34186a350bfbcdc0aeb975e06257b0b73f406553dd1d855d96b1d369",
+      "afterSha256": "512ef0de60bbcee66ae0cdfdd1e634a319a88a6aa6dca133e51e6f52126f9038",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-he/strings.xml",
+      "beforeSha256": "6a8ad3ccb137f8ee5095bf1c50f75bc89c5f0ce2a796bf2668cbc25169c67071",
+      "afterSha256": "43324bea8d571a4790e135e27c8d185cbe6ee6194f1b10fdbfdf7be825bf304a",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-hi/strings.xml",
+      "beforeSha256": "eaa61cb75b09a11506495627274e24ae8a571c724e93826a6aa6541c989c0f31",
+      "afterSha256": "c2b2c730ed14df2da8763d0461a60280baa61d79f2853bad666a90587d587eb3",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-hr/strings.xml",
+      "beforeSha256": "8815be30bd27f3a24bf95a603c3894636ed22f66a01a2efabcf938bf011ea5c7",
+      "afterSha256": "f7d0e832bea6717e39834928d7424a606c6cb91d72ceddc77f489b020b974893",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-hu/strings.xml",
+      "beforeSha256": "64907f2a3d455cd5a1aac189e6f8233dbf5f3e9bd2fdbabfb66b421c5d9d3859",
+      "afterSha256": "299db171c8d79cee32c60a70affd544df006c33c2461957b70d69a703ff212be",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-hy/strings.xml",
+      "beforeSha256": "8b8894b0bf58e29317dfbc16791f88085d5f79e61584f9d4b31e83626bf42533",
+      "afterSha256": "0c771c9591722f9d69eef57270b1b1d3fa87e4e1e9faedad01b9878f1e2788a9",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-id/strings.xml",
+      "beforeSha256": "1ced0f19f09abafd8141be658b205c54a0b1a8171aee57ab6ce324de19495524",
+      "afterSha256": "74e500536873b5e4739a6e023aed0dfc3d3626014c051931add9d8fefc3b43d4",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-in/strings.xml",
+      "beforeSha256": "1ced0f19f09abafd8141be658b205c54a0b1a8171aee57ab6ce324de19495524",
+      "afterSha256": "74e500536873b5e4739a6e023aed0dfc3d3626014c051931add9d8fefc3b43d4",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-it/strings.xml",
+      "beforeSha256": "ab2c1eb2822e01ce244b1abee17c49cf8c55eca41e8474de113e8a55ad29ea7a",
+      "afterSha256": "f8931ad8b2549deea3b2630abfb4c2e3a2b142da0504385abbf31507dfb0f635",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-iw/strings.xml",
+      "beforeSha256": "6a8ad3ccb137f8ee5095bf1c50f75bc89c5f0ce2a796bf2668cbc25169c67071",
+      "afterSha256": "43324bea8d571a4790e135e27c8d185cbe6ee6194f1b10fdbfdf7be825bf304a",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ja/strings.xml",
+      "beforeSha256": "3c2e96dd8178825f22f9a734fa6a0f5783a77a800b26b12cc66ad034a0e05471",
+      "afterSha256": "4e06e2ca3040a24c4e028a2cc16037cbb02dd94b6a6affc7349570c91ca1aae6",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ka/strings.xml",
+      "beforeSha256": "a8658f406d87a7b82c4d5dd6958a26624bad8e2c87d90472d5c09caba4d7b503",
+      "afterSha256": "7628f7f9055fcdb4acd1c9eec533fc850718969618b6301b2bef90431510e1ec",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-kk/strings.xml",
+      "beforeSha256": "03cc17e063d55d4af0d0d6d48406bdcc4cd1579484c9db2e6a201c25755c7071",
+      "afterSha256": "1707aaced21c490f38db31792453c4e3a5ac36eb75b328faf026b6d4c544e1b8",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-km/strings.xml",
+      "beforeSha256": "59a1a0fadc121af634d18e8308fd898323bc59663ae314201705070e4a61beb4",
+      "afterSha256": "cb795346c703c0377a2909a3155c56bf8373b42be27894d83bfadae79ac8de3a",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-kn/strings.xml",
+      "beforeSha256": "d89694d44268fb4de9aa80eb7210ccc9b30ec40ede8661ba694aff2af32c7391",
+      "afterSha256": "f0843c725b2eb2a91517d5c2aae782e06537ab725267464f81bd225a8546e4a2",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ko/strings.xml",
+      "beforeSha256": "7adb77994d4c418cad6e95f73824d63f3fedc3e164ad3e30fabf009290181934",
+      "afterSha256": "28b5cdab7f6bf7b05421efc6e99f2f217850db12ef51ec8a5143429fa46b4d08",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-lt/strings.xml",
+      "beforeSha256": "9ffeca0312892027a44b1f811de619a43b234b022505fcffb7d2072f9c35fa45",
+      "afterSha256": "e2f01baa89dcccc94bd4401a11c1535014eeffa4de96b7f1b2981d6f63e16526",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-lv/strings.xml",
+      "beforeSha256": "945923098e29d035a9eb9e048bcab7316a77c536e2979183105ba7d6261423bd",
+      "afterSha256": "b0586d98df0c97c0c59380d17d3bba4ade6aab34a6f227322dea8a997afaa7c3",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ml/strings.xml",
+      "beforeSha256": "c9863a07c09e077977b6b41d3da0fbd3f96de72590dc3dbf35f4c510931a6721",
+      "afterSha256": "62ef7963275e3b2da1fe8b4b80f5455f5e3ff7a313fba318fccb6d7b790595c8",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-mr/strings.xml",
+      "beforeSha256": "5610d02859b8c264738667c1be58a7315ae5a397f8584a39feffb49dacd1c493",
+      "afterSha256": "1a8d36ae7d9c82e6e958f93ae3858bd2dc168b19770b3853b3a9fe8a7c2e37d0",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ms/strings.xml",
+      "beforeSha256": "fd02d719288a1a672a85b19c49536771559294068b7d4fa381cc81e08b60a406",
+      "afterSha256": "b5991c0202455980c439c86ba9e2aa55c563088e11110476c6ebff49c340980a",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-my/strings.xml",
+      "beforeSha256": "77668d3fb22d9197a329935dc398e99907d6f8a1c8d9f7baebf13c2d1bb74ed7",
+      "afterSha256": "45b8b3ec8a523ee16e859486301d247886646ad0e23e45773dac858e663d0597",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-nb/strings.xml",
+      "beforeSha256": "14250e6749043a38005e18d3873a6bd90ef0575f3dce840b303c05d987fdc15d",
+      "afterSha256": "8429edd8edc7df685b8123151a6dd1cb13595a876ccd4a41e684535ce8d6088a",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ne/strings.xml",
+      "beforeSha256": "0ea2711739781b6ccf50c853d01d93505aacc27cc350126205755d3017cf7fa9",
+      "afterSha256": "c2567c21a292594b1c15c3ce3df98a99baaf27d649ff0f1a6f1662eeb5477d91",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-nl/strings.xml",
+      "beforeSha256": "f35bc46f8d1adf37fc8bd3d11f6192b19368762fbb4b07c52279256d31500f41",
+      "afterSha256": "4056d1dd91fe68d6b2ccda2dd4eaa882f6b8b14a772f6a1c0d7b2741e3fd0dd2",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-no/strings.xml",
+      "beforeSha256": "14250e6749043a38005e18d3873a6bd90ef0575f3dce840b303c05d987fdc15d",
+      "afterSha256": "8429edd8edc7df685b8123151a6dd1cb13595a876ccd4a41e684535ce8d6088a",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-pa/strings.xml",
+      "beforeSha256": "7c7ed7c26d52a90491a023c185146ecae3ac0b40d9c80b4ef97712f1af0f400b",
+      "afterSha256": "1b0b746d71973be278a6f49fcd88d3c643eddcb98a03501c3c963b71e788daae",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-pl/strings.xml",
+      "beforeSha256": "7ef6eaea54265c8a397d85bf2334744601b8e18c4d9ba5575fe83330a6546f07",
+      "afterSha256": "766cd785d1b7c6c15c3af29028e11e31bb82471317fb0bef1206f510ca9fb4af",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-pt/strings.xml",
+      "beforeSha256": "79a604e3d927b043fa87226d3aced5fd534e2c37282adc567df13d26e64eb9e2",
+      "afterSha256": "e27a7e3b38df2f787ed5464d6cb7d98abb25f3c78f4d3046cf07b9b0c960d772",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ro/strings.xml",
+      "beforeSha256": "ff7c1e09ddbe6447cf2fcd636fd1aa665ca330d5c739c8298b79468fff32d386",
+      "afterSha256": "750134f8fa41e9d145b8a8dc5a3c185d077f3430506897397da5b9215814f870",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ru/strings.xml",
+      "beforeSha256": "567fac4c3fdf11786394952e32d81a861de40c7f9debae12a5796a52584633b8",
+      "afterSha256": "9169bcdfdcec97d1b86900e6a45f8f54fa1a6e8b4861902fe370674afc507343",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-si/strings.xml",
+      "beforeSha256": "630b44188ed0dcd2eafb84c9467246bba734b1d54106d1d549ee2bdfc18abdd7",
+      "afterSha256": "e86daeb11d679c8006f5e7b79793ad69f2034c913594761a6c3577857f983070",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-sk/strings.xml",
+      "beforeSha256": "13f950f56bb04b46f181c82e6174e1f00479fa5d884a7687cb1216f64f95be3c",
+      "afterSha256": "17c05b24997652bd9d83a5522ac88e49e5f79e1903db3d0dec722a44ac7cb72a",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-sl/strings.xml",
+      "beforeSha256": "1cf5a10a43b96d298ef2ce04b1371f7200828fd9b1f34b5ffeeaa610f02c8224",
+      "afterSha256": "ffe8c4898f9b03855f0c034da86249391f05e961b115e53788ee07c85b683e02",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-sr/strings.xml",
+      "beforeSha256": "b890cd3310b72dbea15d722534bf80fcebb81fd38488744170ed9318f4c056e9",
+      "afterSha256": "d77798f0acc0957a477895747465902a34c61f959f087914c398ee10b96974e3",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-sv/strings.xml",
+      "beforeSha256": "754ba7045cdc70825e61dbf86cc646ccc18af3010418b8ca336b60d3838dcf45",
+      "afterSha256": "14352dd92782659d52070a9d41b61427918b174c2c56da5b0289da2e94b352a0",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-sw/strings.xml",
+      "beforeSha256": "b97c7df3615a292588c308fe0b87a73cf733d484ab16baac128e29db3cac350f",
+      "afterSha256": "4f490056322fc4e7ae439c423135399d2c7e97702d855002db418ebd96373bd4",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ta/strings.xml",
+      "beforeSha256": "f2ee9f35a97a23a458b8af54e78c91ac47d9dbc4193bb1f824cf8c6f932c536d",
+      "afterSha256": "46908fd5043e92786d6524feafddf691465d2bd53831cbcdfe9b08b91f18d3ee",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-te/strings.xml",
+      "beforeSha256": "c65ea29cded78e08e1f1cd515db3e2dadd4e689285ca503f314254451ac52ed9",
+      "afterSha256": "813f2454a6abe34b3691b4ce87ea164742cb9bedc77d65bbd21f53f6ca5ab0af",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-th/strings.xml",
+      "beforeSha256": "11acf78ae52fcd954dc623837ffafb6f08277439c7cad47e590f443ffe912466",
+      "afterSha256": "d09be301e5fc7fcf500954e97ddbc9bcf6ac22b8453008355e80e62683aaa8f5",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-tl/strings.xml",
+      "beforeSha256": "d003e4d35fd884322db27fbb98a18ca75dd374f32ce371c4a7a5ca3cab184943",
+      "afterSha256": "04fbe5413be9d592820ea81b19adefe9c706551000e394d403e9e1b0e91678bb",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-tr/strings.xml",
+      "beforeSha256": "0cf6b25ee49a864d01569fe65ba86adc3a2a3baf38b1e6a690627f3fe39d3dbe",
+      "afterSha256": "4c5d0542be12f995b911abe7e3a5f5186c78a975f52f73ad74c26dc1fa5397a2",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-uk/strings.xml",
+      "beforeSha256": "5df2510c5fc5a8aaa5795ebd42836084c2e7aa0267352f0682fe7aabe5131f6f",
+      "afterSha256": "6e9537dea9ff5c90ec9a936112d5d76b868c13ccb1b7444986bb3a9a83619b38",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-ur/strings.xml",
+      "beforeSha256": "054d0e89228b94aa6ae20950ff0b89fe994a33c924c7244e0f3be6ba3bffc5eb",
+      "afterSha256": "dd36eadbf8d8b83499a3e4b14bc1dfceb679b3ef8741f872cc4c41601fd73bbe",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-uz/strings.xml",
+      "beforeSha256": "9e2d3f5b666e79ce46da06786c668197887bc92550bce8a0ee34756e5f9ea81d",
+      "afterSha256": "21fbdcf43ecd28c5b7d94cf987fa9c2aeb9f3f700add3e855bf7276518114497",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-vi/strings.xml",
+      "beforeSha256": "e3f8f0df0237d97869749e775636787d4f9758bdae10605388720ed0ce269e99",
+      "afterSha256": "31566d01dc59f939d231fe6de24e9b7a8790f89908fa715121feeb0f96eda255",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-zh-rCN/strings.xml",
+      "beforeSha256": "92ebc17c65f3a04cc1e86dfa6f9d24831349daa0871156edc9996955f15a67de",
+      "afterSha256": "cfa06954db3ea76c9cf4588caa8a578b89ee00a2ab014b3937abc38423426152",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    },
+    {
+      "path": "core/common/src/main/res/values-zh-rTW/strings.xml",
+      "beforeSha256": "d72ac80f962723913292ce53ba76475ef298c00e4766a52b41867112cf6b2199",
+      "afterSha256": "dfcbdf974cd822165cd3a244e8a9276bd2dcc471a06b333784215e3965c5737b",
+      "keyCountBefore": 760,
+      "keyCountAfter": 761,
+      "lineEndings": "CRLF",
+      "nonOwnedBytesUnchanged": true
+    }
+  ]
+}

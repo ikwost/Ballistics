@@ -1,0 +1,36 @@
+{
+  "class": "PrepareProfileDraftUseCaseTest",
+  "module": ":core:domain",
+  "command": "& ./scripts/agent/run_test.ps1 -Class PrepareProfileDraftUseCaseTest -Module :core:domain -q",
+  "native_exit": 0,
+  "started_utc": "2026-10-13T11:27:35.2435458Z",
+  "ended_utc": "2026-10-13T11:27:37.4815395Z",
+  "init_script": false,
+  "di_bypass": false,
+  "tests": 4,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "timestamp": "2026-10-13T11:27:37.312Z",
+  "xml_source": "core\\domain\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.domain.usecase.PrepareProfileDraftUseCaseTest.xml",
+  "xml_sha256": "d21a2f2557c5c8ffe0028c0cbe7dbbba3a005661e809d7fc73b60725004ff63a",
+  "xml_snapshot": "compatibility-prepare-1.xml.snapshot",
+  "testcases": [
+    {
+      "name": "resolves defaults from editing profile when provided",
+      "outcome": "PASS"
+    },
+    {
+      "name": "resolves defaults from saved draft when draft is present",
+      "outcome": "PASS"
+    },
+    {
+      "name": "resolves defaults from active calibration when no editing profile",
+      "outcome": "PASS"
+    },
+    {
+      "name": "metric calibration distance remains metric when preparing profile draft",
+      "outcome": "PASS"
+    }
+  ]
+}

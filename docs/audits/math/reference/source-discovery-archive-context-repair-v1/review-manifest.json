@@ -1,0 +1,169 @@
+{
+  "artifacts": [
+    {
+      "bytes": 5721421,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/baseline-diff.patch",
+      "sha256": "8ae2e4ee4dfc61c0c3d5f0168201c456b7a3aeef4e8733a9a0ca252a95f7b8c0"
+    },
+    {
+      "bytes": 12886,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/baseline-diff.patch.stderr.log",
+      "sha256": "10692e9ad7661fde095fd6425097dc0c771e4207b88422ac08159d77bc690c7d"
+    },
+    {
+      "bytes": 467,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/baseline-red.json",
+      "sha256": "cd9d6e00887aacbec8a5c60368ea5288b59a135f123227ec0d57080b83f9a1ff"
+    },
+    {
+      "bytes": 69856,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/baseline-red.stderr.log",
+      "sha256": "f49a91eef4e7f78c976ec7a5c9899b7b3307e71168ca2248a96a5de92a24ef93"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/baseline-red.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 28724,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/baseline-status.txt",
+      "sha256": "ddf674c1ae9c3e068625332195aa97baf3c02996ab583c8cec1b38fb069c5ac2"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/baseline-status.txt.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 187685,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/baseline.json",
+      "sha256": "95c31c886fd94de75651755de741c04d92ea11246fcc1c14670759c0a90a26a3"
+    },
+    {
+      "bytes": 22909,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/build_source_scan.py.original.snapshot",
+      "sha256": "99681022d44cc65528255e1c226335b6c1a8848b8ae4c7aa9de5333f0d13a79a"
+    },
+    {
+      "bytes": 1511,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/build_source_scan.py.task.diff",
+      "sha256": "72302a62e101904f8dd623ebd6ac732827ddb2941a05deac41cdc9ed91abfe01"
+    },
+    {
+      "bytes": 978,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/capture_command.py",
+      "sha256": "fd9bb53dc4b06d14938e7a82edb1e830d9680c539e8405adb220f64cf337b1b0"
+    },
+    {
+      "bytes": 194493,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/discovery-comparison.json",
+      "sha256": "3ca36b0f0c97acff5a28408683825998b1ad3ac8e80138ed0f764288c09f25d1"
+    },
+    {
+      "bytes": 461,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/docs-gate-diagnostic.json",
+      "sha256": "29e5f35c5043de8cecb143b71b6f6907cd7d99672db8af8be1c7d5c6c1551bcc"
+    },
+    {
+      "bytes": 258,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/docs-gate.failure-transcription.log",
+      "sha256": "d46513555212a398c7991b80ba453a71ccfa99152f5aec91cac7fc79aa9fd059"
+    },
+    {
+      "bytes": 900,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/docs-gate.json",
+      "sha256": "240716687cf9a394956a00d153d83694ffbf2ec94dd58c96075dfe2a44e67ff1"
+    },
+    {
+      "bytes": 3761,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/freeze_packet.py",
+      "sha256": "c34dfdb98af7ae44545bf3be3edcb2d18a3ffb4f3b0d3162cd3effd43d8f4e9c"
+    },
+    {
+      "bytes": 2440,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/gate-outcomes.json",
+      "sha256": "5d3133423e7a82ff6feb5c440cec2f96321bc0a74d3355c75b0b9471ab2ab2cb"
+    },
+    {
+      "bytes": 37945,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/independent-tests.preimplementation.snapshot",
+      "sha256": "a6ef96eb35f3939c87b4f2cd8c1e1626224108a3e0ee932adfca252830e985e1"
+    },
+    {
+      "bytes": 249,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/index.md",
+      "sha256": "8132cfc56012cb7697e7efc7c88c001ae55bfc0d3b770ed84bbf69975f06178a"
+    },
+    {
+      "bytes": 3364,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/preimplementation-oracles.json",
+      "sha256": "ea751ca32a2d520f3f734a0d13d7169869fd6d0a4b10882f0985bac08554c641"
+    },
+    {
+      "bytes": 7600,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/prepare_evidence.py",
+      "sha256": "a06b7cbcb9d6a62a41f52428faef780ccef16fb0d5a0e5489d5718869481d2d2"
+    },
+    {
+      "bytes": 129919,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/preservation.json",
+      "sha256": "cee9d1105e84d18811c3e7fd3962387970bd68d2118261d0518679a6d711c034"
+    },
+    {
+      "bytes": 3834,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/reference-index.original.snapshot",
+      "sha256": "7113025e1fea18f0b25341b9cecfac2cab90013317e517e1e8ebb921fd807cd4"
+    },
+    {
+      "bytes": 3955,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/resolution-report.md",
+      "sha256": "c3c35b69c0cf460f49dfade0758628a7b824d9654b8e490329362b55de9d3375"
+    },
+    {
+      "bytes": 316,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/scanner-green.json",
+      "sha256": "024ab8d981e1f8cf9284fc0ace5087bc20f7e5d33988a6889a2abe07a3ee1720"
+    },
+    {
+      "bytes": 7528,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/scanner-green.stderr.log",
+      "sha256": "4b47ba1f9c6b23b995734918f41253d7f271de2671efeb91fc82b813964a021d"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/scanner-green.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 31940,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/test_math_source_scan.py.original.snapshot",
+      "sha256": "ca6a50498ab1ffe5ef80fd8d730d9fb9df77d94ff3537db8364f76d274daad6b"
+    },
+    {
+      "bytes": 6928,
+      "path": "docs/audits/math/reference/source-discovery-archive-context-repair-v1/test_math_source_scan.py.task.diff",
+      "sha256": "cba7ee629439b7d604e5b70b5a23c497d6e256f4c1d157824455981a1a839e14"
+    }
+  ],
+  "frozenUtc": "2026-10-15T17:21:30.089487+00:00",
+  "ordinaryReferenceIndex": {
+    "bytes": 3996,
+    "path": "docs/audits/math/reference/index.md",
+    "sha256": "fd8f6542c3811aeb5dfefdd2dfc69c0aca26de09ad6916af8766f94e479f4ffd"
+  },
+  "schemaVersion": 1,
+  "scope": "Exact eight archival-context production classification repair; HIGH review pending",
+  "sources": [
+    {
+      "bytes": 23657,
+      "path": "docs/audits/math/build_source_scan.py",
+      "sha256": "95121e9b1d3c8fef9e0517aec4fdbde7f090d447127f8b39ae0f291568e68942"
+    },
+    {
+      "bytes": 37945,
+      "path": "scripts/agent/test_math_source_scan.py",
+      "sha256": "a6ef96eb35f3939c87b4f2cd8c1e1626224108a3e0ee932adfca252830e985e1"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-13T22:54:01.613Z" hostname="ELIYAHUOST" time="9.099">
+  <properties/>
+  <testcase name="ordinaryMetricKeepsNearestRounding" classname="com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest" time="8.342"/>
+  <testcase name="ordinaryYardsKeepsNearestRounding" classname="com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest" time="0.096"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

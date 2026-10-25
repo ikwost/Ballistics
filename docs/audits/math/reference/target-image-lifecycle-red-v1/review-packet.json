@@ -1,0 +1,372 @@
+{
+    "type":  "target-image-lifecycle-structural-red-v1",
+    "createdUtc":  "2026-10-14T05:42:00.3927204Z",
+    "manifestRecords":  72,
+    "artifactCountIncludingManifestAndPin":  74,
+    "selfHashExclusions":  [
+                               "review-packet.json",
+                               "packet-pin.txt"
+                           ],
+    "files":  [
+                  {
+                      "path":  "baseline.diff",
+                      "bytes":  5619033,
+                      "sha256":  "3A131FE275FF3E0E6480083A51B192870B6234AE88BFA2BFC121FE5D4F37B844"
+                  },
+                  {
+                      "path":  "baseline-status.txt",
+                      "bytes":  748269,
+                      "sha256":  "F0D75EB8AEAE6CF43EE17679C53A6C70F8EA568B16F7F28BBB3E4929AF02670D"
+                  },
+                  {
+                      "path":  "completion.json",
+                      "bytes":  20508,
+                      "sha256":  "09496F2DE36710DD42F4BD1305DC1B026AC82C2BA3B33B78D383088F7CF0D2C9"
+                  },
+                  {
+                      "path":  "execution-report.md",
+                      "bytes":  7833,
+                      "sha256":  "9CE297E463E11B4ADE1861AB81D4766B17ED9683555CF8410DF7B9A5DEF86037"
+                  },
+                  {
+                      "path":  "fixture-attempt-3.kt",
+                      "bytes":  7628,
+                      "sha256":  "95F28DE5148C5100109DBBBD1584553A5E4F9E397CF261E15546F834B91A79A2"
+                  },
+                  {
+                      "path":  "fixture-saved-write-observation.kt",
+                      "bytes":  8073,
+                      "sha256":  "1EE9E6C70280A1BCCD07928D944E0687E38CBA34AE5FEF14541F3B3168F388F5"
+                  },
+                  {
+                      "path":  "gate-capture-setup-failure.txt",
+                      "bytes":  216,
+                      "sha256":  "6C22A371162DDF890892EBA6C62642CAAE1E3B70C0BDA357F48866E4C71C30F3"
+                  },
+                  {
+                      "path":  "index.md",
+                      "bytes":  256,
+                      "sha256":  "CFAE57D6E4696D68A5B5FE4751BCEDCE8C08118A7CAE494C98F3088E834CFFFA"
+                  },
+                  {
+                      "path":  "occurrence-attempt-1.xml",
+                      "bytes":  22665,
+                      "sha256":  "112C5A73249C907FAE76E5A4E0EF8F30FCF3848F4283AE750419F38C3391F03A"
+                  },
+                  {
+                      "path":  "occurrence-attempt-1-exit.txt",
+                      "bytes":  1,
+                      "sha256":  "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+                  },
+                  {
+                      "path":  "occurrence-attempt-1-runner.txt",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "occurrence-attempt-1-start.txt",
+                      "bytes":  28,
+                      "sha256":  "A865FC8FAAFB125C268666E8ED41FAB85A9B4A1BAD7FAB6A5A521A53BE7C9FC4"
+                  },
+                  {
+                      "path":  "occurrence-observed.xml",
+                      "bytes":  23989,
+                      "sha256":  "E624A0EF85672026290D6A199B76C24A1FC0F892FE9729B2ED23DEEFA053EEDE"
+                  },
+                  {
+                      "path":  "occurrence-observed-exit.txt",
+                      "bytes":  1,
+                      "sha256":  "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+                  },
+                  {
+                      "path":  "occurrence-observed-runner.txt",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "occurrence-observed-start.txt",
+                      "bytes":  28,
+                      "sha256":  "FD8C01B52894106D7DD4B0B0B998F00EF5D54A05E06D692731B1B8E9974276A4"
+                  },
+                  {
+                      "path":  "occurrence-observed-stderr.txt",
+                      "bytes":  521,
+                      "sha256":  "77802D4AC1A4CEA450B55386F763C318FCD1F0E3D9A8263A48BCC6D83B33FDC0"
+                  },
+                  {
+                      "path":  "occurrence-observed-stdout.txt",
+                      "bytes":  21915,
+                      "sha256":  "A2AACC03DB264FB89D9D3757DE2FC98E1F9016234FF3EB94C53CA4A5C7C90A5E"
+                  },
+                  {
+                      "path":  "occurrence-plan.json",
+                      "bytes":  333,
+                      "sha256":  "91BBFFC6B683F0FBF87A6A66A1C28B51B7BCE7A6E45750434D68360B24AD26E0"
+                  },
+                  {
+                      "path":  "occurrence-runtime-stderr.txt",
+                      "bytes":  521,
+                      "sha256":  "77802D4AC1A4CEA450B55386F763C318FCD1F0E3D9A8263A48BCC6D83B33FDC0"
+                  },
+                  {
+                      "path":  "occurrence-runtime-stdout.txt",
+                      "bytes":  20591,
+                      "sha256":  "F8E58CF71E09355362A95F6E5BDBCE192C68B2D44C2171F8EB3A1005710937D2"
+                  },
+                  {
+                      "path":  "oracles.json",
+                      "bytes":  1430,
+                      "sha256":  "BA429EED24D2E4FF2EA07211EE3F5A9B2C2648E85EC090C48002F34648C85537"
+                  },
+                  {
+                      "path":  "owned.diff",
+                      "bytes":  22975,
+                      "sha256":  "59F3A33EEDB2B30D01E207AC35B73D106D1948935187086F489BB6AFFB1595FB"
+                  },
+                  {
+                      "path":  "preservation-after.json",
+                      "bytes":  3266587,
+                      "sha256":  "99166C7CC8BDC18BF2690A1892BA45778BB6A5F2B4B573CB1809EE216CC4AC38"
+                  },
+                  {
+                      "path":  "preservation-before.json",
+                      "bytes":  1895959,
+                      "sha256":  "DEA9375246EB1AC3D83BEC7C1501285F41487C629B190848CD1C97739BD82C20"
+                  },
+                  {
+                      "path":  "registration-attempt-1-exit.txt",
+                      "bytes":  1,
+                      "sha256":  "EF2D127DE37B942BAAD06145E54B0C619A1F22327B2EBBCFBEC78F5564AFE39D"
+                  },
+                  {
+                      "path":  "registration-attempt-1-runner.txt",
+                      "bytes":  383,
+                      "sha256":  "93C3C447003CE1C61EF2D4E256152AEFD195B8472A757B80ED4085C69C996307"
+                  },
+                  {
+                      "path":  "registration-attempt-1-start.txt",
+                      "bytes":  28,
+                      "sha256":  "2201C0E428E9CD30DE0417B0992850C23F0329641203CB12959A65CB9F7FBCA9"
+                  },
+                  {
+                      "path":  "registration-attempt-2-exit.txt",
+                      "bytes":  1,
+                      "sha256":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B"
+                  },
+                  {
+                      "path":  "registration-attempt-2-runner.txt",
+                      "bytes":  1831,
+                      "sha256":  "3627E2F98BFE3C70AA90DD8AF237526CC7E1346343CA1EEBEDA2A0932C022984"
+                  },
+                  {
+                      "path":  "registration-attempt-2-start.txt",
+                      "bytes":  28,
+                      "sha256":  "C1782F0E74C779CC09411936DB97C246135E7D907888BA99CB2EC555952E93BB"
+                  },
+                  {
+                      "path":  "registration-attempt-3.xml",
+                      "bytes":  96272,
+                      "sha256":  "C9508155A1F608E466F99C91892E5E1AA8C2B6100D0951922542E5368D4C317B"
+                  },
+                  {
+                      "path":  "registration-attempt-3-exit.txt",
+                      "bytes":  1,
+                      "sha256":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B"
+                  },
+                  {
+                      "path":  "registration-attempt-3-runner.txt",
+                      "bytes":  942,
+                      "sha256":  "7CE89B5CB9255E64B63D4CC1F159F7A1D43A73BA41FF72AA0C26C22E7AFF2925"
+                  },
+                  {
+                      "path":  "registration-attempt-3-start.txt",
+                      "bytes":  28,
+                      "sha256":  "2A4534B6376E957D0D2BA345C6063A378FFAE253FE2583C8682533AB95607A1C"
+                  },
+                  {
+                      "path":  "registration-observed.xml",
+                      "bytes":  99590,
+                      "sha256":  "72FC2EB8F5D2EB42879B1F0C710AC3D6BF387CECFB092A9600D0F89C66974C82"
+                  },
+                  {
+                      "path":  "registration-observed-exit.txt",
+                      "bytes":  1,
+                      "sha256":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B"
+                  },
+                  {
+                      "path":  "registration-observed-runner.txt",
+                      "bytes":  942,
+                      "sha256":  "A760BB585AF3ACA3C06C94ADEE6F0C05AFB63313BF9226406E5540956104F6A5"
+                  },
+                  {
+                      "path":  "registration-observed-start.txt",
+                      "bytes":  28,
+                      "sha256":  "F34A8214E3D2FE8B135A102F10CB1618A5FF5F1F5A17119C93252B0957A7AA60"
+                  },
+                  {
+                      "path":  "registration-observed-stderr.txt",
+                      "bytes":  8926,
+                      "sha256":  "207D1EC1BABD9B22FDB4A0FDC0C4CC08CCF7452364DBA87C48BB7AA378AEB8AC"
+                  },
+                  {
+                      "path":  "registration-observed-stdout.txt",
+                      "bytes":  48658,
+                      "sha256":  "803E5A044BFEAD94871ACC4B8191A5551A95CFDD323C64696906C890F7618BD0"
+                  },
+                  {
+                      "path":  "registration-plan.json",
+                      "bytes":  340,
+                      "sha256":  "8A0F6E25CD515113301AF7B3EEB9E8F9F5EDE98B7297756B4FE37373472687E3"
+                  },
+                  {
+                      "path":  "registration-runtime-stderr.txt",
+                      "bytes":  8926,
+                      "sha256":  "F8FDC5716CAB9C3CE6F581C87EC2D8316DD3782075ECE62FEF0BA99E432001F5"
+                  },
+                  {
+                      "path":  "registration-runtime-stdout.txt",
+                      "bytes":  45338,
+                      "sha256":  "71F1082DF181011B740C3B03EACE48576DA52B2922E26C6F310C7272C3DD3461"
+                  },
+                  {
+                      "path":  "tested-versions-attempt-1.json",
+                      "bytes":  2149,
+                      "sha256":  "B80892D45EB06E554B3819599C74206B740C7BA917FC48C101A09556D5751DE2"
+                  },
+                  {
+                      "path":  "tested-versions-attempt-1.zip",
+                      "bytes":  24853,
+                      "sha256":  "3F24D436C59E09A8F462CE36C640910EF3B91FCEDAEAE400763E025660E784C1"
+                  },
+                  {
+                      "path":  "tested-versions-final.json",
+                      "bytes":  2149,
+                      "sha256":  "5C27D8ED08E4BBC808F1D801D77AD9E883053D0EE6D8C200285DD926CDB87F6C"
+                  },
+                  {
+                      "path":  "tested-versions-final.zip",
+                      "bytes":  24922,
+                      "sha256":  "ACE437964D6EF5845261D9D97D46667459009CB81318C4883C0AF2B343243BBB"
+                  },
+                  {
+                      "path":  "tested-versions-observed.json",
+                      "bytes":  2149,
+                      "sha256":  "E8028B0E424BBDDD4B97D95ADD50790A4CF132ED8A130B39A80BFF34AB54F599"
+                  },
+                  {
+                      "path":  "tested-versions-observed.zip",
+                      "bytes":  25084,
+                      "sha256":  "F927DD86531AFDDEEBF50ED5B981774FC111C010D88E4CE28A61E76BAA973E42"
+                  },
+                  {
+                      "path":  "verify-docs.txt",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "verify-docs-allstreams.txt",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "verify-docs-allstreams-exit.txt",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "verify-docs-allstreams-start.txt",
+                      "bytes":  28,
+                      "sha256":  "F7D549E938B3205D008F47A7F41AB3308CDDD5354E5EFB820BFBCA546498D9E2"
+                  },
+                  {
+                      "path":  "verify-docs-allstreams-stderr.bin",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "verify-docs-allstreams-stdout.bin",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "verify-docs-capture.bin",
+                      "bytes":  254,
+                      "sha256":  "429802CD7621CD9AE6D5D381804B799E7C7CA17C771F29D22D546CDE8BBC2BA3"
+                  },
+                  {
+                      "path":  "verify-docs-capture.txt",
+                      "bytes":  254,
+                      "sha256":  "429802CD7621CD9AE6D5D381804B799E7C7CA17C771F29D22D546CDE8BBC2BA3"
+                  },
+                  {
+                      "path":  "verify-docs-capture-exit.txt",
+                      "bytes":  1,
+                      "sha256":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B"
+                  },
+                  {
+                      "path":  "verify-docs-capture-start.txt",
+                      "bytes":  28,
+                      "sha256":  "F05E338EBE1B07EBCD946257572F2F8618F7F85CDEF270CB7EC3943139D62B68"
+                  },
+                  {
+                      "path":  "verify-docs-exit.txt",
+                      "bytes":  1,
+                      "sha256":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B"
+                  },
+                  {
+                      "path":  "verify-okf.txt",
+                      "bytes":  108,
+                      "sha256":  "2A0A3D792CB7B0E01AC8870F2CBEF9B96B7D68DE99AC97CEF1F837CD9B28DDE3"
+                  },
+                  {
+                      "path":  "verify-okf-allstreams.txt",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "verify-okf-allstreams-exit.txt",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "verify-okf-allstreams-start.txt",
+                      "bytes":  28,
+                      "sha256":  "21841C8538A47B5F22100529AE89CBDEAB6A870CF19D327C4B11648093D3E339"
+                  },
+                  {
+                      "path":  "verify-okf-allstreams-stderr.bin",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "verify-okf-allstreams-stdout.bin",
+                      "bytes":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "verify-okf-capture.bin",
+                      "bytes":  108,
+                      "sha256":  "2A0A3D792CB7B0E01AC8870F2CBEF9B96B7D68DE99AC97CEF1F837CD9B28DDE3"
+                  },
+                  {
+                      "path":  "verify-okf-capture.txt",
+                      "bytes":  108,
+                      "sha256":  "2A0A3D792CB7B0E01AC8870F2CBEF9B96B7D68DE99AC97CEF1F837CD9B28DDE3"
+                  },
+                  {
+                      "path":  "verify-okf-capture-exit.txt",
+                      "bytes":  1,
+                      "sha256":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B"
+                  },
+                  {
+                      "path":  "verify-okf-capture-start.txt",
+                      "bytes":  28,
+                      "sha256":  "DF28C68CB98B5227D7424FA26F841D8ACDB73AE119696768D6E27F778B631A2A"
+                  },
+                  {
+                      "path":  "verify-okf-exit.txt",
+                      "bytes":  1,
+                      "sha256":  "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B"
+                  }
+              ]
+}

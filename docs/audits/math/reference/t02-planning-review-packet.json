@@ -1,0 +1,87 @@
+{
+  "status": "T02 HIGH planning pending; production/tests NOT_RUN",
+  "protected": [
+    {
+      "packet": "t13-final-source-review-packet.json",
+      "sha256": "B544FBF45311EDF9618353B6BEEA0E72737A0597A8A004FD76461403A0BD8470",
+      "pins_checked": 76,
+      "mismatches": 0
+    },
+    {
+      "packet": "t13-documentation-final-review-packet.json",
+      "sha256": "497E99017FA9565243E9C3D1D566123920C1B8A96E3BA82A4C5A16EB4C4A44AF",
+      "pins_checked": 29,
+      "mismatches": 0
+    },
+    {
+      "packet": "t05-final-source-review-packet.json",
+      "sha256": "E2A1B5460AB2C74965014B4B347E299D109AEB358FE7A8BD765000820FDD0F7F",
+      "pins_checked": 38,
+      "mismatches": 0
+    },
+    {
+      "packet": "t17-final-source-review-packet.json",
+      "sha256": "5C9A1F350529A6BE5DC74085BE964D876DF6425D7D3186301E35FC0C2C8C8F17",
+      "pins_checked": 93,
+      "mismatches": 0
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/t02-before-TargetCanvasOverlay.kt.snapshot",
+      "sha256": "887240572D48D7A339FAEAD2BEBBF7D823F2FF892680822F0C9EACB427A14AF4"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-before-TargetCanvasGestureHandler.kt.snapshot",
+      "sha256": "B107FCDE91F3546B4434971C4A5ED982EC867069632B7F891D0F05AE40C9B99F"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-before-TargetCanvasActionSidebar.kt.snapshot",
+      "sha256": "8CD5C304ECA3D70EEFC344D198BCA11EACEAD47793DDC209DEC9749A2DFE133F"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-before-TargetImageCoordinateUtilTest.kt.snapshot",
+      "sha256": "C6DF975BBF435ABE7C8E09543AFE855470076645A4D7DD6C7276A4A38191D892"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-before-TargetZoomMetricsTest.kt.snapshot",
+      "sha256": "6496D780460C3B3D5F69B381505BA70DF5CF0F47BBF82F8E8D89D4723928F6E6"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-predeclared-planning.json",
+      "sha256": "996FA13C1F3E1AD679B919427BEEF3DE82BE06063C3AC55FBFCC6A5193E07963"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-before-worktree-status.raw",
+      "sha256": "16B1FBAD5B6A9D13088B4B20B291A7C3F16A4437E9032F000F06F3A99112EB25"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-before-owned-source-diff.txt",
+      "sha256": "9DF9E346CC2AB75C203C8E084BF4B5AC83F6AF0030F0BFD0F0287BCC94806DE8"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-freeze-planning.py",
+      "sha256": "324E9609961C4B7F5CD4F2A400C6483A6A6CE872D08F7FA2826628D4EE9CA1D0"
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasOverlay.kt",
+      "sha256": "887240572D48D7A339FAEAD2BEBBF7D823F2FF892680822F0C9EACB427A14AF4"
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasGestureHandler.kt",
+      "sha256": "B107FCDE91F3546B4434971C4A5ED982EC867069632B7F891D0F05AE40C9B99F"
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasActionSidebar.kt",
+      "sha256": "8CD5C304ECA3D70EEFC344D198BCA11EACEAD47793DDC209DEC9749A2DFE133F"
+    },
+    {
+      "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/util/TargetImageCoordinateUtilTest.kt",
+      "sha256": "C6DF975BBF435ABE7C8E09543AFE855470076645A4D7DD6C7276A4A38191D892"
+    },
+    {
+      "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/util/TargetZoomMetricsTest.kt",
+      "sha256": "6496D780460C3B3D5F69B381505BA70DF5CF0F47BBF82F8E8D89D4723928F6E6"
+    }
+  ]
+}

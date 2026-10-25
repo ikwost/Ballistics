@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "transform": "UTF-8 prefix bytes + byte-exact archived body",
+  "provenance": "2026-10-13 separately registered H01 historical metadata view; no native tests rerun and no scientific claim",
+  "parentManifest": "docs/audits/math/reference/native-log-resolution-v1/resolution-manifest.json",
+  "parentManifestSha256": "29BCFFE954F2A4A0D5334DFB14BE48112E5AD58C892905D4E84A6EFF18FEB5B8",
+  "archivePath": "docs/audits/math/reference/native-log-resolution-v1/original-h01.zip",
+  "archiveSha256": "CC00DDB9877A7DE3D73A7666DBF64CA108AFFDAE43CA95E34664183035928122",
+  "sourceManifestSha256": "58A75648F4D956EC17DCE85D04636A01169FD81AF3A26E1F9AC1FB4002A30E50",
+  "views": [
+    {
+      "archiveEntry": "execution-report.md",
+      "rawBytes": 3812,
+      "rawSha256": "D099F482BDECAF7E659186B535DEC745CCAFE5B436A071EFFE6CBB660F36CFB5",
+      "prefixPath": "docs/audits/math/reference/native-log-metadata-v1/metadata-prefix.txt",
+      "prefixBytes": 986,
+      "prefixSha256": "116E95B6C8A5EDD0FF293D56895A9D68B544D92EE14A660189A510D707A798AA",
+      "livePath": "docs/audits/math/reference/hitfactor-share-long-v1/execution-report.md",
+      "liveBytes": 4798,
+      "liveSha256": "622797B1853AA3855FC31DFAFA7842B11881F9D6B1EA7968D02FD41F4CB2AB05"
+    }
+  ]
+}

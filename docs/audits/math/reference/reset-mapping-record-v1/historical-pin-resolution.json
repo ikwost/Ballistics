@@ -1,0 +1,88 @@
+{
+  "changed_live_paths_exact_archives": {
+    "docs/audits/math/evidence.md": {
+      "bytes": 171679,
+      "reference": "docs/audits/math/reference/reset-mapping-record-v1/before-02-evidence.md.snapshot",
+      "sha256": "eef5d2e5a469baf088fe934e3c594cd758b8c456f71fc4130601bea8a0ddc76f"
+    },
+    "docs/audits/math/report.md": {
+      "bytes": 307951,
+      "reference": "docs/audits/math/reference/reset-mapping-record-v1/before-01-report.md.snapshot",
+      "sha256": "b87261c861de5610893165a3209d2303d2f50fed7b84a83fcb35374339dbc85d"
+    },
+    "docs/audits/math/source-scan-current.manifest.json": {
+      "bytes": 1822432,
+      "reference": "docs/audits/math/reference/reset-mapping-record-v1/before-04-source-scan-current.manifest.json.snapshot",
+      "sha256": "33818f7801980faa533593a8848988e466a11e5a517f79fadc5cb0ce1cfd318b"
+    },
+    "docs/audits/math/source-scan-current.md": {
+      "bytes": 174342,
+      "reference": "docs/audits/math/reference/reset-mapping-record-v1/before-03-source-scan-current.md.snapshot",
+      "sha256": "184e925faf2f13a7a60cfc4d6ff98327526f24ff5d9e15837cdf05a48c5412b7"
+    },
+    "docs/audits/math/source-scan-routing.json": {
+      "bytes": 461223,
+      "reference": "docs/audits/math/reference/reset-mapping-record-v1/before-00-source-scan-routing.json.snapshot",
+      "sha256": "ddf718ba6b76a91a1698d859a00aaf6529e750e1e4a4dbd2bc157ad651479200"
+    }
+  },
+  "exact_matching_historical_input_resolutions": [
+    {
+      "archive": "docs/audits/math/reference/reset-mapping-record-v1/before-02-evidence.md.snapshot",
+      "path": "docs/audits/math/evidence.md",
+      "prior_field": "inputs_sha256",
+      "sha256": "eef5d2e5a469baf088fe934e3c594cd758b8c456f71fc4130601bea8a0ddc76f"
+    },
+    {
+      "archive": "docs/audits/math/reference/reset-mapping-record-v1/before-01-report.md.snapshot",
+      "path": "docs/audits/math/report.md",
+      "prior_field": "inputs_sha256",
+      "sha256": "b87261c861de5610893165a3209d2303d2f50fed7b84a83fcb35374339dbc85d"
+    },
+    {
+      "archive": "docs/audits/math/reference/reset-mapping-record-v1/before-00-source-scan-routing.json.snapshot",
+      "path": "docs/audits/math/source-scan-routing.json",
+      "prior_field": "inputs_sha256",
+      "sha256": "ddf718ba6b76a91a1698d859a00aaf6529e750e1e4a4dbd2bc157ad651479200"
+    },
+    {
+      "archive": "docs/audits/math/reference/reset-mapping-record-v1/before-02-evidence.md.snapshot",
+      "path": "docs/audits/math/evidence.md",
+      "prior_field": "live_nonoutput_documents_and_routing_sha256",
+      "sha256": "eef5d2e5a469baf088fe934e3c594cd758b8c456f71fc4130601bea8a0ddc76f"
+    },
+    {
+      "archive": "docs/audits/math/reference/reset-mapping-record-v1/before-01-report.md.snapshot",
+      "path": "docs/audits/math/report.md",
+      "prior_field": "live_nonoutput_documents_and_routing_sha256",
+      "sha256": "b87261c861de5610893165a3209d2303d2f50fed7b84a83fcb35374339dbc85d"
+    },
+    {
+      "archive": "docs/audits/math/reference/reset-mapping-record-v1/before-00-source-scan-routing.json.snapshot",
+      "path": "docs/audits/math/source-scan-routing.json",
+      "prior_field": "live_nonoutput_documents_and_routing_sha256",
+      "sha256": "ddf718ba6b76a91a1698d859a00aaf6529e750e1e4a4dbd2bc157ad651479200"
+    },
+    {
+      "archive": "docs/audits/math/reference/reset-mapping-record-v1/before-02-evidence.md.snapshot",
+      "path": "docs/audits/math/evidence.md",
+      "prior_field": "before-current-manifest-input",
+      "sha256": "eef5d2e5a469baf088fe934e3c594cd758b8c456f71fc4130601bea8a0ddc76f"
+    },
+    {
+      "archive": "docs/audits/math/reference/reset-mapping-record-v1/before-01-report.md.snapshot",
+      "path": "docs/audits/math/report.md",
+      "prior_field": "before-current-manifest-input",
+      "sha256": "b87261c861de5610893165a3209d2303d2f50fed7b84a83fcb35374339dbc85d"
+    },
+    {
+      "archive": "docs/audits/math/reference/reset-mapping-record-v1/before-00-source-scan-routing.json.snapshot",
+      "path": "docs/audits/math/source-scan-routing.json",
+      "prior_field": "before-current-manifest-input",
+      "sha256": "ddf718ba6b76a91a1698d859a00aaf6529e750e1e4a4dbd2bc157ad651479200"
+    }
+  ],
+  "prior_packet": "docs/audits/math/reference/domain-registration-recovery-v1/review-packet.json",
+  "prior_packet_original_references_unchanged": true,
+  "prior_packet_sha256": "b8d26c37b7918136de37589d6dd78ccbcf735496f5b0e111599f37e59be0a6ee"
+}

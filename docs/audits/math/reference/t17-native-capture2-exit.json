@@ -1,0 +1,5 @@
+{
+    "qualification":  "Helper output excerpt/PASS only, not full Gradle stdout. Check XML timestamp for freshness.",
+    "xml_present":  true,
+    "native_helper_exit":  1
+}

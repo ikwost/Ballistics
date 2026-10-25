@@ -1,0 +1,25 @@
+{
+  "status": "Frozen before any output or production patch",
+  "test": "app/src/test/java/com/eli/ballisticspec/ui/shottimer/ParTimeDecimalExpansionBoundaryTest.kt",
+  "sha256": "910EEFFA7FB0C603138D5A450330AF0900D01AF9B2397A5031268C069C5642BA",
+  "fixtures": [
+    "1e1000 -> null",
+    "1e-1000 -> null",
+    "1e-3 -> 1",
+    "1.5009e0 -> 1500",
+    "9223372036854775807e-3 -> MAX",
+    "9223372036854775808e-3 -> null",
+    "9223372036854775807.1e-3 -> null",
+    "0.000999999999999999999 -> null",
+    "0.001 -> 1"
+  ],
+  "structural_probe": {
+    "input": "1e1000",
+    "parsed_precision": 1,
+    "parsed_scale": -1000,
+    "legacy_expanded_precision": 1004,
+    "legacy_expanded_scale": 0,
+    "precheck_exceeds_MAX_seconds": true
+  },
+  "protocol": "Same frozen class before/after actual private parser via test-only reflection. Bounded 1000 exponent; no giant exponents, caps, timing assertions or oracle tuning. Structural evidence only; microbenchmark/allocations/OOM NOT_RUN. Baseline compatibility expected PASS, not behavioral RED."
+}

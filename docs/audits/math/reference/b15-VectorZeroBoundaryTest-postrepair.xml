@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.VectorZeroBoundaryTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-07T13:29:21.216Z" hostname="ELIYAHUOST" time="0.068">
+  <properties/>
+  <testcase name="complexZeroUsesNormalizedAtmosphereAndMeetsBothOffsetCoordinates" classname="com.eli.ballisticspec.domain.util.VectorZeroBoundaryTest" time="0.038"/>
+  <testcase name="unreachablePositiveZeroFailsAndValidRequestRecovers" classname="com.eli.ballisticspec.domain.util.VectorZeroBoundaryTest" time="0.015"/>
+  <testcase name="tallSightAndNonfiniteInputsFailExplicitly" classname="com.eli.ballisticspec.domain.util.VectorZeroBoundaryTest" time="0.001"/>
+  <testcase name="shortPositiveZeroAtMinimumTableVelocityConverges" classname="com.eli.ballisticspec.domain.util.VectorZeroBoundaryTest" time="0.008"/>
+  <testcase name="returnedBoreMatchesIndependentReferenceAngleAndNearZeroGeometry" classname="com.eli.ballisticspec.domain.util.VectorZeroBoundaryTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

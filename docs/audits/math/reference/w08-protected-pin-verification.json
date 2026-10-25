@@ -1,0 +1,38 @@
+[
+  {
+    "packet": "w08-preparation-review-packet.json",
+    "count": 50,
+    "authorized_exceptions": [
+      {
+        "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+        "before": "1CE03D322C2CF1711B23BFF7AA54EC9F75C299D0B94BB282A116C21A62F172A0",
+        "current": "6921AFA81DD3D52858E6A7DE5CE183973D8F8B9793424A30571A1AC339B1FEA3"
+      }
+    ],
+    "unapproved_changes": 0
+  },
+  {
+    "packet": "w21-final-source-review-packet.json",
+    "count": 50,
+    "authorized_exceptions": [],
+    "unapproved_changes": 0
+  },
+  {
+    "packet": "w21-documentation-review-packet.json",
+    "count": 22,
+    "authorized_exceptions": [],
+    "unapproved_changes": 0
+  },
+  {
+    "packet": "w07-w22-final-source-review-packet.json",
+    "count": 190,
+    "authorized_exceptions": [],
+    "unapproved_changes": 0
+  },
+  {
+    "packet": "b20-final-source-review-packet.json",
+    "count": 42,
+    "authorized_exceptions": [],
+    "unapproved_changes": 0
+  }
+]

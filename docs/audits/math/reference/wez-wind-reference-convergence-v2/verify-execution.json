@@ -1,0 +1,33 @@
+{
+  "command_argv": [
+    "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\.venv-math\\Scripts\\python.exe",
+    "-B",
+    "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\wez-wind-reference-convergence-v2\\independent_reference.py",
+    "--verify"
+  ],
+  "cwd": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec",
+  "started_utc": "2026-10-16T09:01:55.534129+00:00",
+  "ended_utc": "2026-10-16T09:02:24.212534+00:00",
+  "native_exit_code": 0,
+  "script_pin": {
+    "bytes": 13997,
+    "sha256": "8910705DC62A05D5139AA2D4C25CA402C5F89A1331FAE2848994E714A0F3C6A7"
+  },
+  "protocol_pin": {
+    "bytes": 11471,
+    "sha256": "F49F4EFF8D1DB1CD1E9A674CC98F61BC858C07B032F363A246039168C9940DAB"
+  },
+  "source_register_pin": {
+    "bytes": 24043,
+    "sha256": "A8001F05A85D11CBC9485F660FE562F27EC5021A63DF11280317EE1C9DC56920"
+  },
+  "stdout_pin": {
+    "bytes": 4672,
+    "sha256": "A61AA51DCA8AFEACD715BC57C1367FE36F722E04430B6384B0D11EE5E1B0234A"
+  },
+  "stderr_pin": {
+    "bytes": 0,
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  "capture_scope": "Complete independent Python OS stdout/stderr; no Gradle/application/native/device process"
+}

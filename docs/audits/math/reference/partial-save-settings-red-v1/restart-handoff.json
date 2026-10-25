@@ -1,0 +1,20 @@
+{
+  "status": "COMPLETE_BOUNDED_RED_CHECKPOINT",
+  "feature": "NOT_IMPLEMENTED",
+  "next": "Independent review and separately authorized repair of partial-save/error/retry/global-velocity policies; preserve exact RED assertions and old captures",
+  "remaining": [
+    "APP02/U07 repair and GREEN protection",
+    "H04 desktop fresh-owner restore",
+    "B13 docs",
+    "U19/U24 copy",
+    "Final consolidation"
+  ],
+  "source_publication": "STALE; LAST",
+  "physical": "DEFERRED",
+  "science": "NOT_ASSESSED",
+  "performance": "NOT_ASSESSED",
+  "protected": "A04/W11/W20 STOPPED3 unchanged",
+  "external_scope": "Current test/global-index identities are historical freeze pins; source ZIPs retain exact payloads for future authorized compatibility changes",
+  "application_contracts": "Deferred to final parent consolidation",
+  "prohibited": "No commits/devices/ARTEMIS/cache deletion/reset"
+}

@@ -1,0 +1,8 @@
+{
+    "prepared_python":  ".venv-docs/Scripts/python.exe",
+    "started":  "2026-10-12T11:44:45.1306638Z",
+    "gate":  "docs",
+    "completed":  "2026-10-12T11:45:24.1278106Z",
+    "native_exit":  0,
+    "status":  "PASS"
+}

@@ -1,0 +1,132 @@
+{
+  "counts": {
+    "EXCLUDED": 98,
+    "REVIEW": 345,
+    "candidate_mapped_paths": 174,
+    "inventory_ids": 102,
+    "numeric_without_case": 91,
+    "production_paths": 443
+  },
+  "follow_on_live_publication": "After packet creation regenerate and check live outputs, so the full-status snapshot includes archive/packet paths. Live manifest differs through raw status and prior output hashes. Parent reports actual final check/live hashes separately; packet pins its archived coherent pair and has no self-hash.",
+  "gates": {
+    "agent_helpers": {
+      "assertions": 85,
+      "exit": 0
+    },
+    "generation_and_check_before_archival": {
+      "exit": 0
+    },
+    "hermetic_suite": {
+      "exit": 0,
+      "tests": 20
+    },
+    "verify_docs": {
+      "documents": 353,
+      "exit": 0
+    },
+    "verify_okf": {
+      "concepts": 36,
+      "exit": 0
+    }
+  },
+  "module_review_counts": {
+    "app": 8,
+    "core/data": 21,
+    "core/designsystem": 34,
+    "core/domain": 70,
+    "core/model": 21,
+    "core/navigation": 1,
+    "core/ui": 24,
+    "feature/ballistics/api": 1,
+    "feature/ballistics/impl": 12,
+    "feature/favorites/api": 2,
+    "feature/favorites/impl": 21,
+    "feature/hitfactor/api": 1,
+    "feature/hitfactor/impl": 10,
+    "feature/settings/api": 1,
+    "feature/settings/impl": 12,
+    "feature/shottimer/api": 1,
+    "feature/shottimer/impl": 28,
+    "feature/sniper/api": 1,
+    "feature/sniper/impl": 36,
+    "feature/target/api": 1,
+    "feature/target/impl": 39
+  },
+  "not_run": [
+    "emulator",
+    "ADB",
+    "ARTEMIS",
+    "Gradle",
+    "application math tests",
+    "installs",
+    "commits",
+    "reset",
+    "cache deletion",
+    "process killing"
+  ],
+  "pinned_paths_sha256": {
+    "docs/agent-workflows.md": "230d3160d65db4df46f4887a730570c125f3fb8c10728cfc8aece0ae987e6591",
+    "docs/audits/math/build_source_scan.py": "e89fe33547ef833e2c3625b8a0979b54e76e9895b75b4776d254968f1bdc4a14",
+    "docs/audits/math/index.md": "52f1c1999fa34e7fe642f4bd983c15b4a6da6fd5eade227c8b0892d369a318ab",
+    "docs/audits/math/reference/build_source_scan-3550f351.py.snapshot": "1f0917b5aa978fbddceb11750664fa0aff3e4275c691cc0f3c2e63f359e523bb",
+    "docs/audits/math/reference/current-scan-before-rawdiff.diff": "560b8165c891c4d996c02f21663a1af5ab10d5096a9a8024e0ff98b0e609e09c",
+    "docs/audits/math/reference/current-scan-before-staged.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/audits/math/reference/current-scan-before-status.bin": "9b0fe26cbda3460d1a020cf533a87d331ce4c189c126f3b75067e1dd576743c0",
+    "docs/audits/math/reference/current-scan-current-rawdiff.diff": "08f3445bab4ba1b9511065c7931d99b905f791f58482093fdc5092fcfaa3ded0",
+    "docs/audits/math/reference/current-scan-current-status.bin": "f5f25ab5c94279e3f6b73189be076543628a8a0bfe05c7269d2d1dcc32d481c5",
+    "docs/audits/math/reference/current-scan-docs.log": "33b15c1a8bbc640e29c4a34d2aac0ff6e0c911533518ce58cf96ff0b5c1671b0",
+    "docs/audits/math/reference/current-scan-external-AGENTS.snapshot": "69a66f0e167574e68d0cf48de119d7d0b94919447bb1ca1e6377b411de3452c4",
+    "docs/audits/math/reference/current-scan-external-implementation-status.snapshot": "b6cd165eaed21446c7541b8b8a6c0a495c12bad8f40fb6b7cbf3dccc10596f3c",
+    "docs/audits/math/reference/current-scan-head-AGENTS.snapshot": "b6fb7a58a9996c023e33f094ad8c577671bc5fc2756a4a3f38e417931d14b0da",
+    "docs/audits/math/reference/current-scan-head-implementation-status.snapshot": "ff31a85dc970b0a03029d766c5c560fb8c638d5ac88eb3225ecdcea1dcfbb4e4",
+    "docs/audits/math/reference/current-scan-helpers.log": "d0fcb915a4b745ddce931613a1586639d314af2b593405bbd577600044972c1e",
+    "docs/audits/math/reference/current-scan-okf.log": "9f33232e7246fb704de3d5500de193f6b224aa0f2a97fd4e45e4932f5e0f07ed",
+    "docs/audits/math/reference/current-scan-preservation.json": "2ef7fbac1746ee61cbf4a469f8f74bcc876b4e1a6df97c81967e85f7c21425da",
+    "docs/audits/math/reference/current-scan-review-cohorts.json": "e4d6edd0138ddca10c78fe23ef95223f6e6395ec9de1e7cbd160aa09ce9712e2",
+    "docs/audits/math/reference/current-scan-reviewed-generator.py.snapshot": "e89fe33547ef833e2c3625b8a0979b54e76e9895b75b4776d254968f1bdc4a14",
+    "docs/audits/math/reference/current-scan-reviewed-routing.json.snapshot": "28367d1211e3885cf46177f94c8983ba92791398b0872c6c29d2bd7602f051f2",
+    "docs/audits/math/reference/current-scan-reviewed-tests.py.snapshot": "ceb793b844e7f73cf40a3ec2b080c39e8ba1805e60fe6b9d8831da299eaff612",
+    "docs/audits/math/reference/current-scan-reviewed.manifest.json.snapshot": "8a14ba749152e841622e957424b77aecf53fc22826e1a624bc044dd6b398d96c",
+    "docs/audits/math/reference/current-scan-reviewed.md.snapshot": "27c2391959eb7c4c8e3a62742966673efa6a91955e4bd64cad95fa2b26f30151",
+    "docs/audits/math/reference/current-scan-suite.log": "76ef770a3a06596fcc8d3ff352ff03b5adec528ad6ab93ae4063ad81696d2e68",
+    "docs/audits/math/source-scan-routing.json": "28367d1211e3885cf46177f94c8983ba92791398b0872c6c29d2bd7602f051f2",
+    "scripts/agent/test_math_source_scan.py": "ceb793b844e7f73cf40a3ec2b080c39e8ba1805e60fe6b9d8831da299eaff612"
+  },
+  "preservation": {
+    "agent_owned_tracked_change": "docs/agent-workflows.md",
+    "all_unrelated_tracked_diff_unchanged": false,
+    "application_config_test_tracked_diff_unchanged": true,
+    "external_concurrent_documentation_changes": [
+      {
+        "current_sha256": "69a66f0e167574e68d0cf48de119d7d0b94919447bb1ca1e6377b411de3452c4",
+        "disposition": "External concurrent documentation edit preserved; root confirms no authorized agent wrote it",
+        "exact_current_snapshot": "docs/audits/math/reference/current-scan-external-AGENTS.snapshot",
+        "initial_exact_dirty_bytes": "NOT_CAPTURED; initial raw diff preserved, HEAD original archived",
+        "last_write_utc": "2026-10-12T15:07:03.945467+00:00",
+        "path": "AGENTS.md"
+      },
+      {
+        "current_sha256": "b6cd165eaed21446c7541b8b8a6c0a495c12bad8f40fb6b7cbf3dccc10596f3c",
+        "disposition": "External concurrent documentation edit preserved; root confirms no authorized agent wrote it",
+        "exact_current_snapshot": "docs/audits/math/reference/current-scan-external-implementation-status.snapshot",
+        "initial_exact_dirty_bytes": "NOT_CAPTURED; initial raw diff preserved, HEAD original archived",
+        "last_write_utc": "2026-10-12T15:06:44.198518+00:00",
+        "path": "docs/architecture/implementation-status.md"
+      }
+    ],
+    "staged_diff_unchanged": true
+  },
+  "protected_sha256": {
+    "historical_source_scan": "f5adf3d8a52d45d5bb69087df32af07885cb72ccac7b05da922215677ed2d196",
+    "original_generator_archive": "1f0917b5aa978fbddceb11750664fa0aff3e4275c691cc0f3c2e63f359e523bb"
+  },
+  "review_handoff": "current-scan-review-cohorts.json holds every REVIEW path with exact hash, anchors, proposed IDs and reasons. 91 numeric unmatched paths remain REVIEW. Proposed W23 remains outside the 102-case inventory; historical mappings are leads and no current scientific PASS is claimed.",
+  "reviewed_pair": {
+    "manifest_snapshot": "docs/audits/math/reference/current-scan-reviewed.manifest.json.snapshot",
+    "markdown_snapshot": "docs/audits/math/reference/current-scan-reviewed.md.snapshot",
+    "qualification": "Pair coherent and check-current PASS before adding archives/packet. Archive is frozen historical evidence; full-status freshness expires after adding artifacts."
+  },
+  "schema_version": 1,
+  "scope": "Documentation/tooling only; scientific correctness and Android/runtime NOT_RUN",
+  "status": "Execution complete; fresh HIGH tooling/routing review pending"
+}

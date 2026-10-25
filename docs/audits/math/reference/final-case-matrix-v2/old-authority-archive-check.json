@@ -1,0 +1,7 @@
+{
+  "physical_records": 590,
+  "old_matrix_inputs": 249,
+  "errors": [],
+  "status": "PASS",
+  "qualification": "Exact original archive reconstruction only; no live-byte identity or historical publication-index alias inferred."
+}

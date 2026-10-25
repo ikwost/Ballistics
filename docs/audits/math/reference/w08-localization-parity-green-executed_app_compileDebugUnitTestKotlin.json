@@ -1,0 +1,5 @@
+{
+    "task": ":app:compileDebugUnitTestKotlin",
+    "incremental": false,
+    "compiler_execution": "doFirst reached"
+}

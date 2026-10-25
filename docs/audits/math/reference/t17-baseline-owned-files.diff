@@ -1,0 +1,128 @@
+diff --git a/feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt b/feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt
+index 8bc6c88..845152d 100644
+--- a/feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt
++++ b/feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt
+@@ -87,8 +87,16 @@ import com.eli.ballisticspec.core.model.ShotGroup
+ import com.eli.ballisticspec.core.model.ShotGroupResult
+ import com.eli.ballisticspec.core.model.TargetCalibration
+ import com.eli.ballisticspec.core.model.TurretIncrement
++import com.eli.ballisticspec.core.model.UnitConverterUtil
+ import com.eli.ballisticspec.core.ui.mapper.displayName
+ 
++private fun elevationPrescriptionClicks(result: ShotGroupResult, calibration: TargetCalibration): Int =
++    if (calibration.gunType == GunTypePreset.AR15 && calibration.isRiserAbsent) {
++        result.frontSightElevationClicks ?: result.elevationClicks
++    } else {
++        result.elevationClicks
++    }
++
+ /**
+  * Tactical target analysis shot group calculation statistics card & HUD.
+  * Supports dual display states:
+@@ -327,7 +335,7 @@ fun TargetGroupStatsCard(
+                         }
+ 
+                         // 2. Hero Adjustments Section: Perfect Zero OR Dual Turret Dial Tiles
+-                        if (result.elevationClicks == 0 && result.windageClicks == 0) {
++                        if (elevationPrescriptionClicks(result, calibration) == 0 && result.windageClicks == 0) {
+                             TurretZeroedBanner()
+                         } else {
+                             TacticalTurretDialsSection(
+@@ -489,6 +497,7 @@ private fun CompactMiniHudRow(
+     onExpand: () -> Unit
+ ) {
+     val interactionSource = remember { MutableInteractionSource() }
++    val elevationClicks = elevationPrescriptionClicks(result, calibration)
+ 
+     Row(
+         modifier = Modifier
+@@ -501,7 +510,7 @@ private fun CompactMiniHudRow(
+         horizontalArrangement = Arrangement.SpaceBetween,
+         verticalAlignment = Alignment.CenterVertically
+     ) {
+-        if (result.elevationClicks == 0 && result.windageClicks == 0) {
++        if (elevationClicks == 0 && result.windageClicks == 0) {
+             Surface(
+                 shape = RoundedCornerShape(8.dp),
+                 color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+@@ -532,8 +541,8 @@ private fun CompactMiniHudRow(
+                 verticalAlignment = Alignment.CenterVertically
+             ) {
+                 // Elevation Pill
+-                val elevColor = if (result.elevationClicks >= 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary
+-                val elevIcon = if (result.elevationClicks >= 0) Icons.Default.ArrowUpward else Icons.Default.ArrowDownward
++                val elevColor = if (elevationClicks >= 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary
++                val elevIcon = if (elevationClicks >= 0) Icons.Default.ArrowUpward else Icons.Default.ArrowDownward
+                 Surface(
+                     shape = RoundedCornerShape(8.dp),
+                     color = elevColor.copy(alpha = 0.12f),
+@@ -551,7 +560,7 @@ private fun CompactMiniHudRow(
+                         )
+                         Spacer(modifier = Modifier.width(3.dp))
+                         Text(
+-                            text = kotlin.math.abs(result.elevationClicks).toString(),
++                            text = kotlin.math.abs(elevationClicks).toString(),
+                             style = MaterialTheme.typography.labelMedium.copy(
+                                 fontSize = 12.sp,
+                                 fontFamily = FontFamily.Monospace
+@@ -561,7 +570,7 @@ private fun CompactMiniHudRow(
+                         )
+                         Spacer(modifier = Modifier.width(3.dp))
+                         Text(
+-                            text = if (result.elevationClicks >= 0) stringResource(R.string.direction_up) else stringResource(R.string.direction_down),
++                            text = if (elevationClicks >= 0) stringResource(R.string.direction_up) else stringResource(R.string.direction_down),
+                             style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
+                             fontWeight = FontWeight.Bold,
+                             color = elevColor
+@@ -641,14 +650,13 @@ private fun TacticalTurretDialsSection(
+     onToggleWindageConfirm: () -> Unit
+ ) {
+     val isArIronSights = calibration.gunType == GunTypePreset.AR15 && calibration.isRiserAbsent
+-    val frontClicks = result.frontSightElevationClicks
+ 
+     Row(
+         modifier = Modifier.fillMaxWidth(),
+         horizontalArrangement = Arrangement.spacedBy(10.dp)
+     ) {
+         // --- ELEVATION DIAL (LEFT) ---
+-        val elevClicks = frontClicks ?: result.elevationClicks
++        val elevClicks = elevationPrescriptionClicks(result, calibration)
+         val elevDirection = when {
+             elevClicks > 0 -> TurretDirection.UP
+             elevClicks < 0 -> TurretDirection.DOWN
+@@ -676,7 +684,7 @@ private fun TacticalTurretDialsSection(
+         val elevSubtension = if (calibration.unit == MeasurementUnit.INCHES) {
+             "${String.format(java.util.Locale.US, "%+.2f MOA", result.elevationOffsetMOA)} (${String.format(java.util.Locale.US, "%.2f\"", kotlin.math.abs(result.meanPointOfImpactYInches))})"
+         } else {
+-            "${String.format(java.util.Locale.US, "%+.2f MIL", result.extremeSpreadMIL)} (${String.format(java.util.Locale.US, "%.2f cm", kotlin.math.abs(result.meanPointOfImpactYInches * 2.54f))})"
++            "${String.format(java.util.Locale.US, "%+.2f MIL", UnitConverterUtil.moaToMil(result.elevationOffsetMOA))} (${String.format(java.util.Locale.US, "%.2f cm", kotlin.math.abs(result.meanPointOfImpactYInches * 2.54f))})"
+         }
+ 
+         TurretDialTile(
+@@ -715,7 +723,7 @@ private fun TacticalTurretDialsSection(
+         val windSubtension = if (calibration.unit == MeasurementUnit.INCHES) {
+             "${String.format(java.util.Locale.US, "%+.2f MOA", result.windageOffsetMOA)} (${String.format(java.util.Locale.US, "%.2f\"", kotlin.math.abs(result.meanPointOfImpactXInches))})"
+         } else {
+-            "${String.format(java.util.Locale.US, "%+.2f MIL", result.windageOffsetMOA * 0.2909f)} (${String.format(java.util.Locale.US, "%.2f cm", kotlin.math.abs(result.meanPointOfImpactXInches * 2.54f))})"
++            "${String.format(java.util.Locale.US, "%+.2f MIL", UnitConverterUtil.moaToMil(result.windageOffsetMOA))} (${String.format(java.util.Locale.US, "%.2f cm", kotlin.math.abs(result.meanPointOfImpactXInches * 2.54f))})"
+         }
+ 
+         TurretDialTile(
+@@ -950,14 +958,15 @@ private fun buildAdjustmentsReport(
+     turretName: String
+ ): String {
+     val groupName = activeGroup?.name ?: "A"
+-    val elevDir = if (result.elevationClicks >= 0) "UP" else "DOWN"
++    val elevationClicks = elevationPrescriptionClicks(result, calibration)
++    val elevDir = if (elevationClicks >= 0) "UP" else "DOWN"
+     val windDir = if (result.windageClicks >= 0) "RIGHT" else "LEFT"
+ 
+     return buildString {
+         appendLine("BallisticSpec Target Zero Report: Group $groupName (${result.shotCount} shots)")
+         appendLine("Range: ${calibration.distanceValue.toInt()} ${calibration.distanceUnit.name.lowercase()} | Turret: $turretName")
+         appendLine("----------------------------------------")
+-        appendLine("ELEVATION: ${kotlin.math.abs(result.elevationClicks)} CLICKS $elevDir (${String.format(java.util.Locale.US, "%+.2f MOA", result.elevationOffsetMOA)})")
++        appendLine("ELEVATION: ${kotlin.math.abs(elevationClicks)} CLICKS $elevDir (${String.format(java.util.Locale.US, "%+.2f MOA", result.elevationOffsetMOA)})")
+         appendLine("WINDAGE:   ${kotlin.math.abs(result.windageClicks)} CLICKS $windDir (${String.format(java.util.Locale.US, "%+.2f MOA", result.windageOffsetMOA)})")
+         appendLine("----------------------------------------")
+         appendLine("Extreme Spread: ${String.format(java.util.Locale.US, "%.2f in", result.extremeSpreadInches)} (${String.format(java.util.Locale.US, "%.2f MOA", result.extremeSpreadMOA)})")

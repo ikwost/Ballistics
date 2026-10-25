@@ -1,0 +1,7 @@
+{
+    "endUtc":  "2026-10-14T15:22:28.8730021Z",
+    "startUtc":  "2026-10-14T15:22:17.3289610Z",
+    "command":  "run_test.ps1 -Module :feature:shottimer:impl -Class ShotTimerDraftOwnershipTest -q",
+    "nativeExit":  1,
+    "capture":  "Derived UTF8 PowerShell-rendered streams; not native process byte stream or complete Gradle stdout"
+}

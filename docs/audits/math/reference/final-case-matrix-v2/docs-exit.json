@@ -1,0 +1,46 @@
+{
+  "archive": {
+    "bytes": 376,
+    "path": "docs/audits/math/reference/final-case-matrix-v2/docs-raw.zip",
+    "sha256": "8a0578e0879920ec3dda1216ad3960475a6a8b1f3295bd6ddef6859e00e70c98"
+  },
+  "command": [
+    "C:\\WINDOWS\\System32/WindowsPowerShell/v1.0/powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "scripts/agent/verify_docs.ps1"
+  ],
+  "ended_at": "2026-10-19T11:10:08.019885+00:00",
+  "native_exit": 1,
+  "qualification": "Closed subprocess streams retained after exit; no native app execution. SYSTEMTEMP files removed only after archival.",
+  "started_at": "2026-10-19T11:09:15.627101+00:00",
+  "status": "FAIL",
+  "streams": [
+    {
+      "bytes": 227,
+      "encoding": "utf-8",
+      "entry": "stdout.raw",
+      "qualification": "Strict decoded view; not raw-byte identity.",
+      "sha256": "047705bad0cf906c8c7ecdabb20ca73f3ea5d3ee5d18c22f8d2228dffc831399",
+      "view": {
+        "bytes": 227,
+        "path": "docs/audits/math/reference/final-case-matrix-v2/docs-stdout-view.txt",
+        "sha256": "047705bad0cf906c8c7ecdabb20ca73f3ea5d3ee5d18c22f8d2228dffc831399"
+      }
+    },
+    {
+      "bytes": 0,
+      "encoding": "utf-8",
+      "entry": "stderr.raw",
+      "qualification": "Strict decoded view; not raw-byte identity.",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "view": {
+        "bytes": 0,
+        "path": "docs/audits/math/reference/final-case-matrix-v2/docs-stderr-view.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}

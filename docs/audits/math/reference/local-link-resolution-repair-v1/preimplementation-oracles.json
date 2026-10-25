@@ -1,0 +1,13 @@
+{
+  "utc": "2026-10-15T17:26:30.797707+00:00",
+  "testsSHA256": "7a45346da7bae8adc87e0adf277010571b7aef4e68c100ab0aa10c4546c2680b",
+  "helperSHA256": "accdb6e17857a9bed89082131516e9b33c5198f8927fd75854cd21c8a0ea42fc",
+  "oracles": [
+    "Observed workspace absolute existing file and anchors pass",
+    "Outside/prefixsibling/traversal/provider/drive-relative/UNC/device/ADS/malformed diagnostic without reads or throw",
+    "relative/repo/bundle/fragment/URL preserved",
+    "MD and TXT malformed targets remain diagnosed; later targets reached",
+    "llms TXT discovered; junction refused"
+  ],
+  "baselineExpected": "Actual helper absolute-path assertion failures; no setup failure permitted."
+}

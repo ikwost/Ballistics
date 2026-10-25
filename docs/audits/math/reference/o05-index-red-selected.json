@@ -1,0 +1,197 @@
+{
+    "project_properties": [
+        {
+            "project": ":",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":app",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":core",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":core:common",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":core:data",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":core:designsystem",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":core:domain",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":core:model",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":core:navigation",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":core:ui",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:ballistics",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:favorites",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:hitfactor",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:settings",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:shottimer",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:sniper",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:target",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:ballistics:api",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:ballistics:impl",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:favorites:api",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:favorites:impl",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:hitfactor:api",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:hitfactor:impl",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:settings:api",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:settings:impl",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:shottimer:api",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:shottimer:impl",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:sniper:api",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:sniper:impl",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:target:api",
+            "prior": null,
+            "effective_project_property": "false"
+        },
+        {
+            "project": ":feature:target:impl",
+            "prior": null,
+            "effective_project_property": "false"
+        }
+    ],
+    "selected_compilers": [
+        {
+            "task": ":core:common:compileDebugKotlin",
+            "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+            "incremental": false
+        },
+        {
+            "task": ":core:designsystem:compileDebugKotlin",
+            "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+            "incremental": false
+        },
+        {
+            "task": ":core:model:compileDebugKotlin",
+            "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+            "incremental": false
+        },
+        {
+            "task": ":core:domain:compileDebugKotlin",
+            "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+            "incremental": false
+        },
+        {
+            "task": ":core:ui:compileDebugKotlin",
+            "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+            "incremental": false
+        },
+        {
+            "task": ":core:ui:compileDebugUnitTestKotlin",
+            "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+            "incremental": false
+        }
+    ],
+    "qualification": "Selected task mode is not execution; doFirst artifacts separately prove execution"
+}

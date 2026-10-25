@@ -1,0 +1,14 @@
+System.Management.Automation.RemoteException
+10 tests completed, 2 failed
+System.Management.Automation.RemoteException
+FAILURE: Build failed with an exception.
+System.Management.Automation.RemoteException
+* What went wrong:
+Execution failed for task ':app:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/app/build/reports/tests/testDebugUnitTest/index.html
+System.Management.Automation.RemoteException
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+System.Management.Automation.RemoteException
+BUILD FAILED in 33s
+FAIL: BallisticTrajectoryChartCacheRetentionTest (unit)

@@ -1,0 +1,10 @@
+{
+    "class":  "ParTimeDecimalExpansionBoundaryTest",
+    "di_correctness":  "NOT_RUN under invocation-only compileSafety bypass",
+    "exit":  5,
+    "module":  ":app",
+    "fresh_xml":  false,
+    "counts":  null,
+    "started_utc":  "2026-10-12T11:07:01.0144805Z",
+    "runner_log":  "emitted summaries/excerpts, not complete Gradle stdout/stderr"
+}

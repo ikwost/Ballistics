@@ -1,0 +1,1 @@
+PASS: com.eli.ballisticspec.feature.sniper.ui.SniperViewModelTest (unit, :feature:sniper:impl)

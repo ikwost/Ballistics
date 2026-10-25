@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.favorites.ProfileRetryOwnershipPolicyTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-19T03:38:21.979Z" hostname="ELIYAHUOST" time="0.037">
+  <properties/>
+  <testcase name="failedNewSave_keepsIdentityAcrossEdit_andResetCreatesNewIdentity" classname="com.eli.ballisticspec.ui.favorites.ProfileRetryOwnershipPolicyTest" time="0.023"/>
+  <testcase name="genericPersistenceFailure_allowsRetry_butFieldErrorsStillBlock" classname="com.eli.ballisticspec.ui.favorites.ProfileRetryOwnershipPolicyTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

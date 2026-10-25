@@ -1,0 +1,1 @@
+PASS: com.eli.ballisticspec.ui.favorites.ProfileDraftStabilityCoherenceTest (unit, :feature:favorites:impl)

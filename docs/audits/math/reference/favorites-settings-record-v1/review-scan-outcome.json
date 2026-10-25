@@ -1,0 +1,11 @@
+{
+  "check_native_exit_code": 0,
+  "counts": {
+    "EXCLUDED": 130,
+    "MAPPED": 159,
+    "REVIEW": 154,
+    "inventory_ids": 108,
+    "sources": 443
+  },
+  "generation_native_exit_code": 0
+}

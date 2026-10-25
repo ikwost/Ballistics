@@ -1,0 +1,48 @@
+{
+    "utc":  "2026-10-16T03:40:22.2206088Z",
+    "expected_tests":  21,
+    "pins":  [
+                 {
+                     "path":  "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+                     "sha256":  "2F4B89CC8A527DAF7A63BD33B454B56F4D576EB62E68B19A36FA2198FA65E97B",
+                     "snapshot":  "docs/audits/math/reference/u06-saved-image-discard-repair-v1/frozen-ProfileFormOperationOwnership.kt",
+                     "snapshot_sha256":  "2F4B89CC8A527DAF7A63BD33B454B56F4D576EB62E68B19A36FA2198FA65E97B"
+                 },
+                 {
+                     "path":  "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileAsyncPublicationTest.kt",
+                     "sha256":  "C96313A1AE9409E67E73E860F7222DB6EED3F2DEC499A676BA57D4E6512EE36D",
+                     "snapshot":  "docs/audits/math/reference/u06-saved-image-discard-repair-v1/frozen-ProfileAsyncPublicationTest.kt",
+                     "snapshot_sha256":  "C96313A1AE9409E67E73E860F7222DB6EED3F2DEC499A676BA57D4E6512EE36D"
+                 },
+                 {
+                     "path":  "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+                     "sha256":  "D3B8850E14BEB63838F2820C85F6C998514AE4C9442D3547D2E5106E149701BB",
+                     "snapshot":  "docs/audits/math/reference/u06-saved-image-discard-repair-v1/frozen-ProfilePublicationFixture.kt",
+                     "snapshot_sha256":  "D3B8850E14BEB63838F2820C85F6C998514AE4C9442D3547D2E5106E149701BB"
+                 },
+                 {
+                     "path":  "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+                     "sha256":  "86E09A213905FC066164714D3D09CF6C63DC74EE41F2B8B6E7F30B0C33E507BD",
+                     "snapshot":  "docs/audits/math/reference/u06-saved-image-discard-repair-v1/frozen-AddEditProfileViewModel.kt",
+                     "snapshot_sha256":  "86E09A213905FC066164714D3D09CF6C63DC74EE41F2B8B6E7F30B0C33E507BD"
+                 },
+                 {
+                     "path":  "scripts/agent/run_test.ps1",
+                     "sha256":  "60082B91CA38F1BDF6CE35D75304E3F88B9755D5C8267673DB664B9B7E14EDD1",
+                     "snapshot":  "docs/audits/math/reference/u06-saved-image-discard-repair-v1/frozen-run_test.ps1",
+                     "snapshot_sha256":  "60082B91CA38F1BDF6CE35D75304E3F88B9755D5C8267673DB664B9B7E14EDD1"
+                 },
+                 {
+                     "path":  "scripts/agent/common.ps1",
+                     "sha256":  "DD50D99639FD4152C14140ED6B49EE1DFFB6719A0F7957F07FD7B857372EBD4D",
+                     "snapshot":  "docs/audits/math/reference/u06-saved-image-discard-repair-v1/frozen-common.ps1",
+                     "snapshot_sha256":  "DD50D99639FD4152C14140ED6B49EE1DFFB6719A0F7957F07FD7B857372EBD4D"
+                 },
+                 {
+                     "path":  "docs/audits/math/reference/u06-saved-image-discard-repair-v1/protocol.md",
+                     "sha256":  "585B484A0C13FF492A982B01F0ABDBF591C5292E30E4134A80865A6999265476",
+                     "snapshot":  null,
+                     "snapshot_sha256":  null
+                 }
+             ]
+}

@@ -1,0 +1,11 @@
+{
+    "Module":  ":core:domain",
+    "Kind":  "unit",
+    "Task":  ":core:domain:testDebugUnitTest",
+    "Arguments":  [
+                      ":core:domain:testDebugUnitTest",
+                      "--tests",
+                      "com.eli.ballisticspec.domain.util.CooperativeCancellationCompatibilityCaptureTest",
+                      "-q"
+                  ]
+}

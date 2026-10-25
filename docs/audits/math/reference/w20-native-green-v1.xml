@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.sniper.TurretCapacityWithdrawalTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-12T05:10:37.688Z" hostname="ELIYAHUOST" time="19.867">
+  <properties/>
+  <testcase name="elevationAnnulusRetainsRimWithoutProgress" classname="com.eli.ballisticspec.ui.sniper.TurretCapacityWithdrawalTest" time="16.328"/>
+  <testcase name="halfTenthMil100HasNoInventedRevolution" classname="com.eli.ballisticspec.ui.sniper.TurretCapacityWithdrawalTest" time="0.216"/>
+  <testcase name="windageAnnulusRetainsRimWithoutProgress" classname="com.eli.ballisticspec.ui.sniper.TurretCapacityWithdrawalTest" time="0.877"/>
+  <testcase name="eighthMoa60HasNoInventedRevolution" classname="com.eli.ballisticspec.ui.sniper.TurretCapacityWithdrawalTest" time="0.162"/>
+  <testcase name="quarterMoa30HasNoInventedRevolution" classname="com.eli.ballisticspec.ui.sniper.TurretCapacityWithdrawalTest" time="0.151"/>
+  <testcase name="countsAnglesGustAndToggleResetRemainAvailable" classname="com.eli.ballisticspec.ui.sniper.TurretCapacityWithdrawalTest" time="1.518"/>
+  <system-out><![CDATA[W20_ANNULUS knob=0 density=1.0 center=133.0,138.0 neutral=672 blue=0
+W20_ANNULUS knob=1 density=1.0 center=348.0,138.0 neutral=672 blue=0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,36 @@
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1072:59 Syntax error: Expecting ')'.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1075:70 Syntax error: Expecting '"'.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1076:9 Unresolved reference 'viewModel' on receiver of type 'String'.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1076:18 Syntax error: Expecting an element.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1077:63 Syntax error: Expecting '"'.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1078:9 Unresolved reference 'assertTrue' on receiver of type 'String'.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1080:74 Syntax error: Expecting ')'.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1080:76 Too many arguments for 'constructor(velocity: String): AddEditProfileUiAction.VelocityChanged'.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1080:121 Syntax error: Expecting ')'.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1082:97 Unresolved reference 'NaN'.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1083:110 Unresolved reference 'Infinity'.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1084:111 Unresolved reference 'Infinity'.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1085:108 Argument type mismatch: actual type is 'Double', but 'String' was expected.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1086:101 Unresolved reference 'NaN'.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1087:114 Unresolved reference 'Infinity'.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1088:115 Unresolved reference 'Infinity'.
+e: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt:1089:112 Argument type mismatch: actual type is 'Double', but 'String' was expected.
+System.Management.Automation.RemoteException
+FAILURE: Build failed with an exception.
+System.Management.Automation.RemoteException
+* What went wrong:
+Execution failed for task ':feature:favorites:impl:compileDebugUnitTestKotlin' (registered by plugin 'com.android.internal.library').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: UNRESOLVED_REFERENCE
+       Kotlin compiler error
+         Unresolved reference 'CENTIMETERS'.
+         Location: C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt line 1010
+System.Management.Automation.RemoteException
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+System.Management.Automation.RemoteException
+BUILD FAILED in 45s
+FAIL: AddEditProfileViewModelTest (unit)

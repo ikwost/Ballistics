@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.data.scanner.PerspectiveWarpUtilTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-10-11T05:01:05.816Z" hostname="ELIYAHUOST" time="6.596">
+  <properties/>
+  <testcase name="applyDocumentScan_preservesOrderedCyclicAndReverseCorners" classname="com.eli.ballisticspec.data.scanner.PerspectiveWarpUtilTest" time="5.783"/>
+  <testcase name="applyDocumentScan_warpsAndSavesOutputJpg" classname="com.eli.ballisticspec.data.scanner.PerspectiveWarpUtilTest" time="0.05"/>
+  <testcase name="applyDocumentScan_rejectsNonfiniteCoordinatesDimensionsAndRotation" classname="com.eli.ballisticspec.data.scanner.PerspectiveWarpUtilTest" time="0.027"/>
+  <testcase name="applyDocumentScan_keepsPositiveSubpixelQuadUnderExistingRasterPolicy" classname="com.eli.ballisticspec.data.scanner.PerspectiveWarpUtilTest" time="0.039"/>
+  <testcase name="applyDocumentScan_preservesClippingAndLetterboxMapping" classname="com.eli.ballisticspec.data.scanner.PerspectiveWarpUtilTest" time="0.078"/>
+  <testcase name="applyDocumentScan_rejectsDegenerateAndCrossedQuadsBeforeExport" classname="com.eli.ballisticspec.data.scanner.PerspectiveWarpUtilTest" time="0.021"/>
+  <testcase name="createWarpPlan_mapsTrapezoidInteriorToIndependentProjectiveReference" classname="com.eli.ballisticspec.data.scanner.PerspectiveWarpUtilTest" time="0.011"/>
+  <testcase name="applyDocumentScan_withRotationDegrees_warpsRotatedImageSuccessfully" classname="com.eli.ballisticspec.data.scanner.PerspectiveWarpUtilTest" time="0.06"/>
+  <testcase name="canvasToBitmapQuad_scalesAndOffsetsPointsCorrectly" classname="com.eli.ballisticspec.data.scanner.PerspectiveWarpUtilTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

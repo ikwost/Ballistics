@@ -1,0 +1,13 @@
+--- docs/architecture/implementation-status.md before
++++ docs/architecture/implementation-status.md appended
+@@ -242,3 +242,10 @@
+ [T02 checkpoint](../audits/math/report.md#t02-synchronized-pan-bounds-checkpoint-2026-10-11) has bounded high source/test PASS EAE693C8. The remembered Canvas owner now synchronizes zoom/pan and size/pan through the same clamp used at both gesture sites. Sidebar zoom-out and resize reproduce three first panX failures, then unchanged native nine pass; six helper FIRST references and existing coordinate four/metrics eight bring the total to 27. The old Float bounds, factor 2, cached/local gesture state, callbacks, reset/zoom policy and public contracts are retained.
+ 
+ T13 documentation now has final high PASS, with prior pending snapshots retained. Current 102 cases remain unchanged. Constant clamp source arithmetic does not measure overall image/gesture cost. DI correctness, actual multi-pointer pinch, timing/allocation and physical-device gesture/resize parity are NOT_RUN; device checks are TODO after software work. Unsupported geometry, T03/T15, wider APP-01/APP-08 and final audit reconciliation remain open; this is a bounded subset closure.
++
++
++## APP-01 centered edge-loupe rendering, 2026-10-11
++
++[T03 checkpoint](../audits/math/report.md#t03-centered-edge-loupe-checkpoint-2026-10-11) has bounded high source/test PASS 9C57E70F. The original-bitmap affine draw preserves logical centered crops and background padding, replacing only the clamped-crop/stretch spans and imports. Existing crosshair, title, clip, source lifetime, caller and local-pointer semantics remain exact. Actual direct drawer 19/16 first-channel RED becomes 19 PASS; coordinate four pass, total 23. Three controls already passed, and later color/probe assertions are GREEN coverage. The capture prefix-only fixture exception is independently reversible.
++
++T02 documentation now has final high PASS, preserving all historical pending snapshots. Current 102 cases remain. No per-frame bitmap copy is added by source inspection; image drawing, existing Path/text work and runtime allocation/latency are not measured. Full Overlay input/lifecycle, every style/title, DI and physical-device loupe behavior remain NOT_RUN. T03 wider annotation/hit-radius policy, T15, whole APP-01 and final reconciliation remain open; this is a bounded presentation subset.

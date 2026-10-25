@@ -1,0 +1,30 @@
+{
+    "verification":  {
+                         "test_agent_tools":  "NOT_RUN: bounded parent assignment authorizes focused tooling test only",
+                         "canonical_v2_publication":  "NOT_RUN: separate integration and HIGH review required",
+                         "verify_docs":  "NOT_RUN: bounded parent assignment authorizes focused tooling test only",
+                         "verify_okf":  "NOT_RUN: separate integration responsibility",
+                         "devices":  "NOT_RUN",
+                         "native_application_Gradle":  "NOT_RUN: no authorization in tooling assignment"
+                     },
+    "schema_version":  1,
+    "contract":  "contract.json",
+    "changed_source_count":  3,
+    "table":  "reviewed-performance-table.json",
+    "writer_status":  "STOPPED for HIGH diff review",
+    "scope":  "scripts/agent/math_case_matrix.py; scripts/agent/test_math_case_matrix.py; this new evidence leaf only",
+    "baseline":  "Both existing tools were untracked; exact original bytes preserved with baseline-pins.json before edits. No reset, restoration or commit.",
+    "focused_tests":  {
+                          "original_v1_tests":  15,
+                          "log":  "focused-tests-final.snapshot",
+                          "test_count":  27,
+                          "exit":  "focused-tests-final-exit.json",
+                          "native_exit_code":  0,
+                          "new_v2_tests":  12,
+                          "outcome":  "PASS",
+                          "qualification":  "PowerShell stderr ErrorRecord formatting includes RemoteException wrapper lines; these are capture wrappers, not failing unittest outcomes. Original attempt1 log was decoded and transcoded from PowerShell UTF-16 to UTF-8 without BOM; content retained."
+                      },
+    "limitations":  "Reviewed dependency table is twelve historically tracked dependencies, not full transitive certification. Historical distributions/sixGroups/correction remain unchanged. No source/routing/application/resource/doc-authority publication.",
+    "source_continuity":  "source-continuity-observation.json",
+    "original_15_tests_exact_text_preserved":  true
+}

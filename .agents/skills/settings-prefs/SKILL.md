@@ -18,3 +18,5 @@ fields synchronize repositories, while added granular units update settings dire
 ## Verification
 
 Review APP-02 through APP-04; test partial write failures, profile selection, first install versus reset, and value/unit pairing.
+
+Optional supplements when installed (local OKF contracts take precedence): android-localization, android-data-layer.

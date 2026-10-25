@@ -1,0 +1,377 @@
+{
+  "scope": "Independent G1 point-mass zero-atmosphere numerical reference; no app comparison/field certification",
+  "frame": "right-handed x forward/north, y up, z right/east",
+  "constants": {
+    "g_m_s2": 9.80665,
+    "bc_lb_in2": 0.5,
+    "bc_kg_m2": 351.53478981957966,
+    "zero_and_live_muzzle_mps": 800.0,
+    "bullet_mass_grains": 168.0,
+    "bullet_mass_kg": 0.010886216879999999,
+    "sight_m": 0.0381,
+    "zero_range_m": 300.0,
+    "live_range_m": 800.0,
+    "wind_xyz_mps": [
+      0,
+      0,
+      0
+    ],
+    "zero_omega_xyz_s_inverse": [
+      0,
+      0,
+      0
+    ],
+    "live_omega_xyz_s_inverse": [
+      7.2921159e-05,
+      0.0,
+      0.0
+    ],
+    "latitude_deg": 0,
+    "azimuth_deg": 0,
+    "look_deg": 0,
+    "cant_deg": 0,
+    "target_speed_mps": 0,
+    "powder_sensitivity_fps_per_f": 0,
+    "live_temp_c": 15,
+    "live_pressure_hpa": 1013.25,
+    "live_rh_percent": 0
+  },
+  "force_law": "a_drag=-pi*rho/(8*BC_SI)*Cd(|v_air|/c)*|v_air|*v_air; a_Coriolis=-2*Omega cross v_ground; gravity=(0,-g,0)",
+  "dry_atmosphere": "rho=100*P_hPa/(287.058*(T_C+273.15)); c=20.047*sqrt(T_C+273.15)",
+  "versions": {
+    "python": "3.14.7",
+    "scipy": "1.18.0",
+    "numpy": "2.5.3",
+    "platform": "Windows-11-10.0.22631-SP0"
+  },
+  "normal": {
+    "rtol": 1e-10,
+    "atol": 1e-11,
+    "max_step": 0.005
+  },
+  "strict": {
+    "rtol": 1e-12,
+    "atol": 1e-13,
+    "max_step": 0.0025
+  },
+  "brent": {
+    "bracket_rad": [
+      -0.05,
+      0.15
+    ],
+    "xtol": 1e-14,
+    "rtol": 9e-16
+  },
+  "reference_convergence_limits": {
+    "bore_rad": 1e-10,
+    "zero_residual_m": 1e-08,
+    "y_m": 1e-06,
+    "z_m": 1e-06,
+    "ground_speed_mps": 1e-06,
+    "air_relative_speed_mps": 1e-06,
+    "time_s": 1e-08,
+    "mach": 1e-08,
+    "energy_j": 0.0001
+  },
+  "normal_strict_max_abs_difference": {
+    "bore_rad": 3.727925954044586e-12,
+    "zero_residual_m": 2.8634720376091716e-10,
+    "y_m": 2.827917544578895e-08,
+    "z_m": 2.2147982232934016e-12,
+    "ground_speed_mps": 2.312132608039974e-06,
+    "air_relative_speed_mps": 2.312132608039974e-06,
+    "time_s": 3.2947211625611317e-09,
+    "mach": 6.794445672753113e-09,
+    "energy_j": 1.0185038718191208e-05
+  },
+  "convergence_violations": {
+    "ground_speed_mps": 2.312132608039974e-06,
+    "air_relative_speed_mps": 2.312132608039974e-06
+  },
+  "future_app_limits_NOT_COMPARED": {
+    "signed_y_m": {
+      "absolute": 0.002,
+      "relative": 2e-05
+    },
+    "speed_mps": {
+      "absolute": 0.02,
+      "relative": 2e-05
+    },
+    "time_s": {
+      "absolute": 2e-05,
+      "relative": 1e-05
+    },
+    "mach": {
+      "absolute": 0.0001,
+      "relative": 2e-05
+    },
+    "energy_j": {
+      "absolute": 0.15,
+      "relative": 4e-05
+    },
+    "elevation_mil_absolute": 0.003,
+    "bore_rad_absolute": 3e-06,
+    "zero_ordinate_m_absolute": 0.0005,
+    "combination": "max(absolute, relative*abs(reference)); former bore1e-7 rad withdrawn"
+  },
+  "normal_cases": [
+    {
+      "id": "zero_standard",
+      "diagnostic_public_simple_only": false,
+      "zero_temp_c": 15.0,
+      "zero_pressure_hpa": 1013.25,
+      "zero_rh_percent": 0.0,
+      "zero_rho_kg_m3": 1.2249781262066513,
+      "zero_sound_mps": 340.29745594604435,
+      "live_rho_kg_m3": 1.2249781262066513,
+      "live_sound_mps": 340.29745594604435,
+      "zero_bracket_signed_ordinates_m": [
+        -15.863157673912786,
+        44.47200955028854
+      ],
+      "bore_rad": 0.0028281322978048365,
+      "zero_residual_m": 1.5115718138974943e-10,
+      "x_m": 800.0,
+      "y_m": -5.745230249780521,
+      "z_m": 0.00028294123758426995,
+      "vx_mps": 404.536930562995,
+      "vy_mps": -9.24438035157468,
+      "vz_mps": 0.000718416060787276,
+      "time_s": 1.4195179576455916,
+      "ground_speed_mps": 404.6425419526846,
+      "air_relative_speed_mps": 404.6425419526846,
+      "mach": 1.189084828235808,
+      "energy_j": 891.2305542104416,
+      "application_mapping": {
+        "linearDropCm": 574.5230249780521,
+        "elevationMIL": 7.18141435467376
+      }
+    },
+    {
+      "id": "zero_low_pressure",
+      "diagnostic_public_simple_only": false,
+      "zero_temp_c": 15.0,
+      "zero_pressure_hpa": 650.0,
+      "zero_rh_percent": 0.0,
+      "zero_rho_kg_m3": 0.7858236190814935,
+      "zero_sound_mps": 340.29745594604435,
+      "live_rho_kg_m3": 1.2249781262066513,
+      "live_sound_mps": 340.29745594604435,
+      "zero_bracket_signed_ordinates_m": [
+        -15.81549726787903,
+        44.52124358911235
+      ],
+      "bore_rad": 0.002669914409494383,
+      "zero_residual_m": 4.538357536998383e-13,
+      "x_m": 799.9999999999999,
+      "y_m": -5.871798973064318,
+      "z_m": 0.0002945465201313546,
+      "vx_mps": 404.5367900031035,
+      "vy_mps": -9.308377047439235,
+      "vz_mps": 0.0007316657241247823,
+      "time_s": 1.4195175250902519,
+      "ground_speed_mps": 404.64386854344855,
+      "air_relative_speed_mps": 404.64386854344855,
+      "mach": 1.189088726562818,
+      "energy_j": 891.2363978874514,
+      "application_mapping": {
+        "linearDropCm": 587.1798973064318,
+        "elevationMIL": 7.33961691849342
+      }
+    },
+    {
+      "id": "zero_hot",
+      "diagnostic_public_simple_only": false,
+      "zero_temp_c": 40.0,
+      "zero_pressure_hpa": 1013.25,
+      "zero_rh_percent": 0.0,
+      "zero_rho_kg_m3": 1.1271832893707379,
+      "zero_sound_mps": 354.7526092199323,
+      "live_rho_kg_m3": 1.2249781262066513,
+      "live_sound_mps": 340.29745594604435,
+      "zero_bracket_signed_ordinates_m": [
+        -15.85441410264957,
+        44.48104559597791
+      ],
+      "bore_rad": 0.002799108186379855,
+      "zero_residual_m": -2.696332089893727e-10,
+      "x_m": 799.9999999999999,
+      "y_m": -5.768448464118793,
+      "z_m": 0.00028507015312166146,
+      "vx_mps": 404.5369074124696,
+      "vy_mps": -9.256120131994566,
+      "vz_mps": 0.0007208466270629475,
+      "time_s": 1.4195178722746649,
+      "ground_speed_mps": 404.64278718304433,
+      "air_relative_speed_mps": 404.64278718304433,
+      "mach": 1.1890855488711094,
+      "energy_j": 891.2316344569949,
+      "application_mapping": {
+        "linearDropCm": 576.8448464118793,
+        "elevationMIL": 7.210435619782793
+      }
+    },
+    {
+      "id": "public_simple_diagnostic",
+      "diagnostic_public_simple_only": true,
+      "zero_temp_c": 15.0,
+      "zero_pressure_hpa": 1013.25,
+      "zero_rh_percent": 0.0,
+      "zero_rho_kg_m3": 1.225,
+      "zero_sound_mps": 340.29,
+      "live_rho_kg_m3": 1.2249781262066513,
+      "live_sound_mps": 340.29745594604435,
+      "zero_bracket_signed_ordinates_m": [
+        -15.863158842144978,
+        44.47200834157814
+      ],
+      "bore_rad": 0.0028281361785501362,
+      "zero_residual_m": -2.8710652518609825e-10,
+      "x_m": 800.0,
+      "y_m": -5.7452271043439165,
+      "z_m": 0.0002829409496928613,
+      "vx_mps": 404.536933611234,
+      "vy_mps": -9.244378765088555,
+      "vz_mps": 0.0007184157319278468,
+      "time_s": 1.4195179523766537,
+      "ground_speed_mps": 404.64254496388355,
+      "air_relative_speed_mps": 404.64254496388355,
+      "mach": 1.1890848370845342,
+      "energy_j": 891.2305674748528,
+      "application_mapping": {
+        "linearDropCm": 574.5227104343917,
+        "elevationMIL": 7.181410423080774
+      }
+    }
+  ],
+  "strict_cases": [
+    {
+      "id": "zero_standard",
+      "diagnostic_public_simple_only": false,
+      "zero_temp_c": 15.0,
+      "zero_pressure_hpa": 1013.25,
+      "zero_rh_percent": 0.0,
+      "zero_rho_kg_m3": 1.2249781262066513,
+      "zero_sound_mps": 340.29745594604435,
+      "live_rho_kg_m3": 1.2249781262066513,
+      "live_sound_mps": 340.29745594604435,
+      "zero_bracket_signed_ordinates_m": [
+        -15.863157674444492,
+        44.47200954946599
+      ],
+      "bore_rad": 0.0028281323000706464,
+      "zero_residual_m": 2.0459335614564367e-11,
+      "x_m": 800.0000000000001,
+      "y_m": -5.745230237184132,
+      "z_m": 0.0002829412365817482,
+      "vx_mps": 404.5369322254191,
+      "vy_mps": -9.244380352374671,
+      "vz_mps": 0.0007184160600984276,
+      "time_s": 1.4195179555809803,
+      "ground_speed_mps": 404.6425436146931,
+      "air_relative_speed_mps": 404.6425436146931,
+      "mach": 1.1890848331197956,
+      "energy_j": 891.230561531633,
+      "application_mapping": {
+        "linearDropCm": 574.5230237184132,
+        "elevationMIL": 7.181414338929085
+      }
+    },
+    {
+      "id": "zero_low_pressure",
+      "diagnostic_public_simple_only": false,
+      "zero_temp_c": 15.0,
+      "zero_pressure_hpa": 650.0,
+      "zero_rh_percent": 0.0,
+      "zero_rho_kg_m3": 0.7858236190814935,
+      "zero_sound_mps": 340.29745594604435,
+      "live_rho_kg_m3": 1.2249781262066513,
+      "live_sound_mps": 340.29745594604435,
+      "zero_bracket_signed_ordinates_m": [
+        -15.815497267786983,
+        44.521243588886996
+      ],
+      "bore_rad": 0.0026699144112115247,
+      "zero_residual_m": 2.9194697874490583e-12,
+      "x_m": 800.0,
+      "y_m": -5.871798977004116,
+      "z_m": 0.0002945465204585428,
+      "vx_mps": 404.53679231501275,
+      "vy_mps": -9.308377083741114,
+      "vz_mps": 0.000731665727328038,
+      "time_s": 1.4195175244069655,
+      "ground_speed_mps": 404.64387085558116,
+      "air_relative_speed_mps": 404.64387085558116,
+      "mach": 1.1890887333572637,
+      "energy_j": 891.2364080724901,
+      "application_mapping": {
+        "linearDropCm": 587.1798977004116,
+        "elevationMIL": 7.3396169234179025
+      }
+    },
+    {
+      "id": "zero_hot",
+      "diagnostic_public_simple_only": false,
+      "zero_temp_c": 40.0,
+      "zero_pressure_hpa": 1013.25,
+      "zero_rh_percent": 0.0,
+      "zero_rho_kg_m3": 1.1271832893707379,
+      "zero_sound_mps": 354.7526092199323,
+      "live_rho_kg_m3": 1.2249781262066513,
+      "live_sound_mps": 340.29745594604435,
+      "zero_bracket_signed_ordinates_m": [
+        -15.854414103024974,
+        44.48104559553672
+      ],
+      "bore_rad": 0.002799108186427751,
+      "zero_residual_m": 1.671399477154445e-11,
+      "x_m": 800.0,
+      "y_m": -5.768448475233434,
+      "z_m": 0.00028507015402507666,
+      "vx_mps": 404.53690788773366,
+      "vy_mps": -9.256120145757352,
+      "vz_mps": 0.0007208466288894053,
+      "time_s": 1.4195178726864457,
+      "ground_speed_mps": 404.6427876584989,
+      "air_relative_speed_mps": 404.6427876584989,
+      "mach": 1.1890855502682829,
+      "energy_j": 891.2316365513861,
+      "application_mapping": {
+        "linearDropCm": 576.8448475233434,
+        "elevationMIL": 7.210435633675371
+      }
+    },
+    {
+      "id": "public_simple_diagnostic",
+      "diagnostic_public_simple_only": true,
+      "zero_temp_c": 15.0,
+      "zero_pressure_hpa": 1013.25,
+      "zero_rh_percent": 0.0,
+      "zero_rho_kg_m3": 1.225,
+      "zero_sound_mps": 340.29,
+      "live_rho_kg_m3": 1.2249781262066513,
+      "live_sound_mps": 340.29745594604435,
+      "zero_bracket_signed_ordinates_m": [
+        -15.863158844019175,
+        44.47200834107587
+      ],
+      "bore_rad": 0.002828136182278062,
+      "zero_residual_m": -4.34957929049129e-12,
+      "x_m": 800.0,
+      "y_m": -5.745227132623092,
+      "z_m": 0.00028294095190765955,
+      "vx_mps": 404.5369322177311,
+      "vy_mps": -9.24437878291092,
+      "vz_mps": 0.0007184157351237314,
+      "time_s": 1.4195179556713748,
+      "ground_speed_mps": 404.64254357115146,
+      "air_relative_speed_mps": 404.64254357115146,
+      "mach": 1.1890848329918438,
+      "energy_j": 891.230561339831,
+      "application_mapping": {
+        "linearDropCm": 574.5227132623091,
+        "elevationMIL": 7.18141045842792
+      }
+    }
+  ]
+}

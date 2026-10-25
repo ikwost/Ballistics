@@ -1,0 +1,10 @@
+{
+    "class":  "SelectActiveProfileUseCaseTest",
+    "module":  ":core:domain",
+    "command":  "\u0026 ./scripts/agent/run_test.ps1 -Class SelectActiveProfileUseCaseTest -Module :core:domain -q",
+    "native_exit":  0,
+    "started_utc":  "2026-10-13T11:27:40.1374120Z",
+    "ended_utc":  "2026-10-13T11:27:42.4120120Z",
+    "init_script":  false,
+    "di_bypass":  false
+}

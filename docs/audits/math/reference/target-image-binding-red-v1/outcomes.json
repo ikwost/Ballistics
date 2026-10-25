@@ -1,0 +1,210 @@
+[
+    {
+        "name":  "bufferedGalleryReplacementIsObsolete",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    },
+    {
+        "name":  "bufferedPermissionClearIsObsolete",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    },
+    {
+        "name":  "bufferedScannerReplacementIsObsolete",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    },
+    {
+        "name":  "bufferedGallerySelectsAndStartsOneFreshCopy",
+        "classification":  "LEGACY_BUFFERED_RESULT_RED",
+        "failure":  "java.lang.AssertionError: LEGACY buffered valid result must select expected:\u003ccontent://reg/binding-A\u003e but was:\u003cnull\u003e",
+        "firstProductionOrFixtureLocation":  "\tat com.eli.ballisticspec.ui.target.TargetImageBindingReadinessTest.bufferedGallery(TargetImageBindingReadinessTest.kt:48)"
+    },
+    {
+        "name":  "sdkFailureAfterRecreationNotifiesOnceRequestedPolicy",
+        "classification":  "NEW_REQUESTED_SDK_POLICY_RED",
+        "failure":  "java.lang.AssertionError: NEW_REQUESTED SDK failure survives genuine config gap once expected:\u003c1\u003e but was:\u003c0\u003e",
+        "firstProductionOrFixtureLocation":  "\tat com.eli.ballisticspec.ui.target.TargetImageBindingReadinessTest.sdk(TargetImageBindingReadinessTest.kt:112)"
+    },
+    {
+        "name":  "workerPublicSetUriWaitsForMainAndNeverWritesSavedStateOnWorkerRequestedPolicy",
+        "classification":  "NEW_REQUESTED_MAIN_POLICY_RED",
+        "failure":  "java.lang.AssertionError: NEW_REQUESTED worker action submits asynchronously expected:\u003cnull\u003e but was:\u003c{\"targetImageUri\":\"content://reg/binding-A\",\"modeName\":\"CALIBRATE_SCALE\",\"activeGroupIndex\":0,\"showStatsCard\":true,\"showTargetGrid\":false,\"showGroupRow\":false}\u003e",
+        "firstProductionOrFixtureLocation":  "\tat com.eli.ballisticspec.ui.target.TargetImageBindingReadinessTest.workerPublicSetUriWaitsForMainAndNeverWritesSavedStateOnWorkerRequestedPolicy(TargetImageBindingReadinessTest.kt:185)"
+    },
+    {
+        "name":  "rootThenScreenAcrossRecreationSupersedesOldRawResult",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    },
+    {
+        "name":  "sdkSuccessBeforeNewRegistrationUsesOnlyNewReadyBindingRequestedPolicy",
+        "classification":  "NEW_REQUESTED_SDK_POLICY_RED",
+        "failure":  "java.lang.AssertionError: NEW_REQUESTED SDK success survives genuine config gap once expected:\u003c1\u003e but was:\u003c0\u003e",
+        "firstProductionOrFixtureLocation":  "\tat com.eli.ballisticspec.ui.target.TargetImageBindingReadinessTest.sdk(TargetImageBindingReadinessTest.kt:115)"
+    },
+    {
+        "name":  "bufferedScannerClearIsObsolete",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    },
+    {
+        "name":  "sdkClearBeforeRecreationRevokesPendingSuccess",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    },
+    {
+        "name":  "rootBufferedRequestSurvivesScreenDisposeDuringNewBindingRequestedPolicy",
+        "classification":  "LEGACY_BUFFERED_RESULT_RED",
+        "failure":  "java.lang.AssertionError: independent Root logical registration remains current expected:\u003ccontent://reg/binding-A\u003e but was:\u003cnull\u003e",
+        "firstProductionOrFixtureLocation":  "\tat com.eli.ballisticspec.ui.target.TargetImageBindingReadinessTest.rootBufferedRequestSurvivesScreenDisposeDuringNewBindingRequestedPolicy(TargetImageBindingReadinessTest.kt:146)"
+    },
+    {
+        "name":  "screenDisposeCannotRevokeRootPendingRequest",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    },
+    {
+        "name":  "bufferedCancelledGalleryDrainsWithoutEffectsControl",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    },
+    {
+        "name":  "sdkSuccessAfterRecreationUsesOnlyNewReadyBindingRequestedPolicy",
+        "classification":  "NEW_REQUESTED_SDK_POLICY_RED",
+        "failure":  "java.lang.AssertionError: NEW_REQUESTED SDK success survives genuine config gap once expected:\u003c1\u003e but was:\u003c0\u003e",
+        "firstProductionOrFixtureLocation":  "\tat com.eli.ballisticspec.ui.target.TargetImageBindingReadinessTest.sdk(TargetImageBindingReadinessTest.kt:115)"
+    },
+    {
+        "name":  "bufferedScannerClipSelectsResetsNotifiesAndCopiesOnce",
+        "classification":  "LEGACY_BUFFERED_RESULT_RED",
+        "failure":  "org.junit.ComparisonFailure: LEGACY scanner valid buffered result selects expected:\u003c...ntent://reg/binding-[A]\u003e but was:\u003c...ntent://reg/binding-[B]\u003e",
+        "firstProductionOrFixtureLocation":  "\tat com.eli.ballisticspec.ui.target.TargetImageBindingReadinessTest.bufferedScanner(TargetImageBindingReadinessTest.kt:58)"
+    },
+    {
+        "name":  "sdkFailureBeforeNewRegistrationNotifiesOnceRequestedPolicy",
+        "classification":  "NEW_REQUESTED_SDK_POLICY_RED",
+        "failure":  "java.lang.AssertionError: NEW_REQUESTED SDK failure survives genuine config gap once expected:\u003c1\u003e but was:\u003c0\u003e",
+        "firstProductionOrFixtureLocation":  "\tat com.eli.ballisticspec.ui.target.TargetImageBindingReadinessTest.sdk(TargetImageBindingReadinessTest.kt:112)"
+    },
+    {
+        "name":  "enteredQualifiedNonCancellableBoundaryCannotLatePromoteAfterRecreation",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    },
+    {
+        "name":  "bufferedPermissionReplacementIsObsolete",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    },
+    {
+        "name":  "sdkNewAcquisitionBeforeRecreationRevokesPendingSuccess",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    },
+    {
+        "name":  "bufferedGalleryClearIsObsolete",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    },
+    {
+        "name":  "screenDisposeReentryRevokesScreenSdkWork",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    },
+    {
+        "name":  "bufferedPermissionGrantCreatesOneFileAndLaunchesNewCamera",
+        "classification":  "LEGACY_BUFFERED_RESULT_RED",
+        "failure":  "java.lang.AssertionError: LEGACY permission grant handled during register expected:\u003c1\u003e but was:\u003c0\u003e",
+        "firstProductionOrFixtureLocation":  "\tat com.eli.ballisticspec.ui.target.TargetImageBindingReadinessTest.bufferedPermissionGrantCreatesOneFileAndLaunchesNewCamera(TargetImageBindingReadinessTest.kt:65)"
+    },
+    {
+        "name":  "sdkReplacementBeforeRecreationRevokesPendingSuccess",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    },
+    {
+        "name":  "bufferedFallbackSelectsAndStartsOneFreshCopy",
+        "classification":  "LEGACY_BUFFERED_RESULT_RED",
+        "failure":  "java.lang.AssertionError: LEGACY buffered valid result must select expected:\u003ccontent://reg/binding-A\u003e but was:\u003cnull\u003e",
+        "firstProductionOrFixtureLocation":  "\tat com.eli.ballisticspec.ui.target.TargetImageBindingReadinessTest.bufferedGallery(TargetImageBindingReadinessTest.kt:48)"
+    },
+    {
+        "name":  "mainPublicSetUriPublishesSavedStateBeforeReturn",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    },
+    {
+        "name":  "bufferedPermissionDenialNotifiesOnceWithoutFile",
+        "classification":  "LEGACY_BUFFERED_RESULT_RED",
+        "failure":  "java.lang.AssertionError: LEGACY permission denial handled during register expected:\u003c1\u003e but was:\u003c0\u003e",
+        "firstProductionOrFixtureLocation":  "\tat com.eli.ballisticspec.ui.target.TargetImageBindingReadinessTest.bufferedPermissionDenialNotifiesOnceWithoutFile(TargetImageBindingReadinessTest.kt:73)"
+    },
+    {
+        "name":  "bufferedScannerDataSelectsResetsNotifiesAndCopiesOnce",
+        "classification":  "LEGACY_BUFFERED_RESULT_RED",
+        "failure":  "org.junit.ComparisonFailure: LEGACY scanner valid buffered result selects expected:\u003c...ntent://reg/binding-[A]\u003e but was:\u003c...ntent://reg/binding-[B]\u003e",
+        "firstProductionOrFixtureLocation":  "\tat com.eli.ballisticspec.ui.target.TargetImageBindingReadinessTest.bufferedScanner(TargetImageBindingReadinessTest.kt:58)"
+    },
+    {
+        "name":  "enteredCooperativeOuterCopyCancelsOnRecreationWithoutLatePromotion",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    },
+    {
+        "name":  "screenThenRootAcrossRecreationSupersedesOldRawResult",
+        "classification":  "PASS",
+        "failure":  null,
+        "firstProductionOrFixtureLocation":  {
+
+                                             }
+    }
+]

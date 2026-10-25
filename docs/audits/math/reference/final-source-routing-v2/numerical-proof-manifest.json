@@ -1,0 +1,26 @@
+{
+  "artifacts": [
+    {
+      "bytes": 17612,
+      "path": "docs/audits/math/reference/final-source-routing-v2/numerical-whole-file-review.json",
+      "sha256": "0102a3436cb6c3e6a9d7bbe4fc29e0b8b4276a479bb34ea0b08ac01508bbd0dd"
+    },
+    {
+      "bytes": 36549,
+      "path": "docs/audits/math/reference/final-source-routing-v2/numerical-sources.zip",
+      "sha256": "8fde70d901e50e80661b16ee7f05bd490209a34a4b00140ffe181a4c2b213f6a"
+    },
+    {
+      "bytes": 7799,
+      "path": "docs/audits/math/reference/final-source-routing-v2/numerical-source-review-checks.json",
+      "sha256": "a35d63d54ee6d35e9ecdc19fb90b8840ae1d6903f74db45074afd36a517b1f66"
+    }
+  ],
+  "original_message_byte_identity": "UNAVAILABLE",
+  "recorded_utc": "2026-10-19T06:03:43.413426+00:00",
+  "schema_version": 1,
+  "scope": "Exact ten-row source-routing proof and ten current source payloads; no authority publication",
+  "self_exclusion": "This manifest excludes its own bytes; parent handoff provides its external hash",
+  "source_count": 10,
+  "whole_file_line_count": 3422
+}

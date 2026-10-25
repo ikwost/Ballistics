@@ -1,0 +1,6 @@
+{
+  "command": "& ./scripts/agent/verify_okf.ps1 -Python ./.venv-docs/Scripts/python.exe",
+  "native_exit_code": 0,
+  "outcome": "PASS",
+  "provenance": "Native exec_command and write_stdin completion observed by sole recorder; output transcribed exactly from returned chunks."
+}

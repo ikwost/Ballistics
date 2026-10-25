@@ -1,0 +1,14 @@
+{
+    "Module":  ":app",
+    "Kind":  "unit",
+    "Task":  ":app:testDebugUnitTest",
+    "Arguments":  [
+                      ":app:testDebugUnitTest",
+                      "--tests",
+                      "WezTargetContourRenderingTest",
+                      "-q",
+                      "--init-script",
+                      "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w03-koin-compile-safety.init.gradle",
+                      "--no-configuration-cache"
+                  ]
+}

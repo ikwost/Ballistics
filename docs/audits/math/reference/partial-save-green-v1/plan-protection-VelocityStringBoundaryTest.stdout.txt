@@ -1,0 +1,11 @@
+{
+    "Module":  ":core:model",
+    "Kind":  "unit",
+    "Task":  ":core:model:testDebugUnitTest",
+    "Arguments":  [
+                      ":core:model:testDebugUnitTest",
+                      "--tests",
+                      "com.eli.ballisticspec.core.model.VelocityStringBoundaryTest",
+                      "-q"
+                  ]
+}

@@ -1,0 +1,6 @@
+{
+  "status": "INTERRUPTED_BEFORE_MANIFEST",
+  "reason": "Incoming root prospective archival handoff saved before final manifest freeze",
+  "partial_artifacts": "freeze-attempt1-partial",
+  "gate_runs_repeated": false
+}

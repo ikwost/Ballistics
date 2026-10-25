@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.MonteCarloWezSimulatorTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-08T05:16:46.278Z" hostname="ELIYAHUOST" time="0.065">
+  <properties/>
+  <testcase name="simulate identifies wind uncertainty as primary miss factor when wind SD is high" classname="com.eli.ballisticspec.domain.util.MonteCarloWezSimulatorTest" time="0.052"/>
+  <testcase name="simulate executes 1000 passes and calculates higher hit probability at closer range" classname="com.eli.ballisticspec.domain.util.MonteCarloWezSimulatorTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

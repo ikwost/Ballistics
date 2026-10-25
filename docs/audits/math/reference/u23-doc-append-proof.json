@@ -1,0 +1,53 @@
+{
+  "records": [
+    {
+      "path": "docs/audits/math/report.md",
+      "before_snapshot": "docs/audits/math/reference/u23-doc-before-report.md.snapshot",
+      "before_sha256": "308489AA4C692352A165859F0A4ECBD34FB8341BD648C952FA9AD1F19F8074AF",
+      "after_sha256": "9C69FFE76C7E324085B33138655B45672574DA308450306A0F1B381C695E819F",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u23-doc-report.md.diff"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "before_snapshot": "docs/audits/math/reference/u23-doc-before-evidence.md.snapshot",
+      "before_sha256": "2D75106DF430C1224AC0FF8BB99323E5F303C4E4C7CCF188BE57A7CADF8E8654",
+      "after_sha256": "C1E36B9A854C702EB34A99823B5B31555D5E5E7B7A3FD05F88C9D8CC0E2BD899",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u23-doc-evidence.md.diff"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "before_snapshot": "docs/audits/math/reference/u23-doc-before-inventory.md.snapshot",
+      "before_sha256": "E037FBE76FA9ACFBE5C3625BBE4F7D4E84C1EC4DBD30F952ACEFBA617D1B2597",
+      "after_sha256": "284EC1F24BD124007EF0399D2D122447F44D55B582989B3C29B69C8615474B4F",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u23-doc-inventory.md.diff"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "before_snapshot": "docs/audits/math/reference/u23-doc-before-audit-remediation.md.snapshot",
+      "before_sha256": "09F38BA3868C607CD82BB3EC83E1F3474F77B2778233B1351772479B44F89AAA",
+      "after_sha256": "FC5D2A43F1654A84338696E653F73845B879F5A48F4C06151ED343E05AE44A1A",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u23-doc-audit-remediation.md.diff"
+    },
+    {
+      "path": "docs/architecture/design-system.md",
+      "before_snapshot": "docs/audits/math/reference/u23-doc-before-design-system.md.snapshot",
+      "before_sha256": "1E76D9CE95BAC0AD672F80BAAE1188C487C10F3AAE9FCA5EBFA53557FA1EAA9C",
+      "after_sha256": "43EFB9866E4198EFF8E207408D436E1CC45DF6D5AF25E9FA518246AEDACE9600",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u23-doc-design-system.md.diff"
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "before_snapshot": "docs/audits/math/reference/u23-doc-before-implementation-status.md.snapshot",
+      "before_sha256": "FECD186493D2DCF2DC0796EC64321B4CB2E1EE74AD46DBE7747B2BC8A569B5B9",
+      "after_sha256": "7D9D28F7297E32628C1F1C5A4948A0ABF06630DAD48D174030208280445B7DC8",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u23-doc-implementation-status.md.diff"
+    }
+  ],
+  "status": "append-only six-doc checkpoint; gates/review pending"
+}

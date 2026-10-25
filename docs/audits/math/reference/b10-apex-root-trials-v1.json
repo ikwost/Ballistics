@@ -1,0 +1,2172 @@
+[
+  {
+    "cohort": "normal100",
+    "settings": {
+      "method": "DOP853",
+      "rtol": 1e-12,
+      "atol": 1e-13,
+      "max_step": 0.0025
+    },
+    "calls": [
+      {
+        "angle": -0.05,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.1300711399798855,
+        "last_state": [
+          100.0,
+          -5.1231399934245925,
+          739.8116755735898,
+          -38.24949589744276
+        ],
+        "nfev": 1013
+      },
+      {
+        "angle": 0.15,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.1314355579407539,
+        "last_state": [
+          99.99999999999999,
+          14.992868410496488,
+          731.8466427889283,
+          109.36733490183413
+        ],
+        "nfev": 1037
+      },
+      {
+        "angle": 0.0009359500210386965,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.12990220151685009,
+        "last_state": [
+          100.0,
+          -0.02516683766077481,
+          740.8108565487993,
+          -0.533158397995113
+        ],
+        "nfev": 920
+      },
+      {
+        "angle": 0.0011869808869287293,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.12990223709366755,
+        "last_state": [
+          100.0,
+          -6.376652531882103e-05,
+          740.810650376564,
+          -0.34719237209183873
+        ],
+        "nfev": 1064
+      },
+      {
+        "angle": 0.001187618544617646,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.12990223719618582,
+        "last_state": [
+          100.0,
+          -7.924631092125472e-10,
+          740.8106497833985,
+          -0.3467199894778205
+        ],
+        "nfev": 1076
+      },
+      {
+        "angle": 0.0011876185525422813,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.1299022371952999,
+        "last_state": [
+          99.99999999999999,
+          9.57193888360226e-13,
+          740.8106497855131,
+          -0.3467199835913322
+        ],
+        "nfev": 1040
+      },
+      {
+        "angle": 0.0011876185525327208,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.1299022371962634,
+        "last_state": [
+          100.0,
+          -1.1093495913550022e-12,
+          740.8106497823532,
+          -0.3467199836151815
+        ],
+        "nfev": 1004
+      }
+    ]
+  },
+  {
+    "cohort": "normal200",
+    "settings": {
+      "method": "DOP853",
+      "rtol": 1e-12,
+      "atol": 1e-13,
+      "max_step": 0.0025
+    },
+    "calls": [
+      {
+        "angle": -0.05,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.2707375346519879,
+        "last_state": [
+          200.00000000000003,
+          -10.387802945533748,
+          683.1574511933046,
+          -36.64670898609553
+        ],
+        "nfev": 1721
+      },
+      {
+        "angle": 0.15,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.2736917599186887,
+        "last_state": [
+          200.00000000000003,
+          29.840273736107353,
+          675.2455632412183,
+          99.56807078665943
+        ],
+        "nfev": 2009
+      },
+      {
+        "angle": 0.0016445418345065119,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.2703713811411113,
+        "last_state": [
+          200.0,
+          -0.049653142572850986,
+          684.1553101101117,
+          -1.3321401467223388
+        ],
+        "nfev": 1808
+      },
+      {
+        "angle": 0.0018921735684113616,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.27037150572408003,
+        "last_state": [
+          200.0,
+          -0.0001269507945630276,
+          684.1549878225823,
+          -1.1627227692858282
+        ],
+        "nfev": 1964
+      },
+      {
+        "angle": 0.0018928083166346117,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.27037150607046384,
+        "last_state": [
+          200.0,
+          -1.5532772200074242e-09,
+          684.1549869161245,
+          -1.1622885063321016
+        ],
+        "nfev": 1904
+      },
+      {
+        "angle": 0.0018928083244010223,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.27037150606886645,
+        "last_state": [
+          200.0,
+          1.883286061821199e-12,
+          684.1549869245852,
+          -1.1622885010027488
+        ],
+        "nfev": 1928
+      },
+      {
+        "angle": 0.0018928083243916172,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.27037150606656934,
+        "last_state": [
+          200.0,
+          5.427073504135627e-12,
+          684.1549869296947,
+          -1.1622885009758943
+        ],
+        "nfev": 1796
+      },
+      {
+        "angle": 0.0018928083205131145,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.27037150606616706,
+        "last_state": [
+          200.0,
+          -7.695859999615196e-10,
+          684.1549869312103,
+          -1.1622885036244763
+        ],
+        "nfev": 1916
+      },
+      {
+        "angle": 0.0018928083243644578,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.27037150605361765,
+        "last_state": [
+          199.99999999999997,
+          2.6458708054372115e-11,
+          684.154986975008,
+          -1.1622885008324513
+        ],
+        "nfev": 1880
+      },
+      {
+        "angle": 0.0018928083224387861,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.2703715060659614,
+        "last_state": [
+          200.0,
+          -3.852049543055791e-10,
+          684.154986939244,
+          -1.1622885023161953
+        ],
+        "nfev": 1952
+      },
+      {
+        "angle": 0.0018928083242406898,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.270371506063106,
+        "last_state": [
+          200.0,
+          -2.06184893377509e-11,
+          684.1549869479637,
+          -1.1622885010445851
+        ],
+        "nfev": 1904
+      },
+      {
+        "angle": 0.0018928083242948967,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.2703715060664416,
+        "last_state": [
+          200.00000000000003,
+          -1.2523600646102695e-11,
+          684.1549869241942,
+          -1.162288501031018
+        ],
+        "nfev": 1868
+      },
+      {
+        "angle": 0.0018928083243296772,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.2703715060676145,
+        "last_state": [
+          200.0,
+          -7.690697037543437e-12,
+          684.1549869228107,
+          -1.1622885010266832
+        ],
+        "nfev": 1880
+      },
+      {
+        "angle": 0.0018928083243470676,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.27037150606764965,
+        "last_state": [
+          200.0,
+          -5.159177772495749e-12,
+          684.1549869267934,
+          -1.1622885010216966
+        ],
+        "nfev": 1856
+      },
+      {
+        "angle": 0.0018928083243557627,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.27037150606452837,
+        "last_state": [
+          200.0,
+          1.0089377250332987e-12,
+          684.1549869446956,
+          -1.162288500987442
+        ],
+        "nfev": 2000
+      }
+    ]
+  },
+  {
+    "cohort": "slow_high_bc",
+    "settings": {
+      "method": "DOP853",
+      "rtol": 1e-12,
+      "atol": 1e-13,
+      "max_step": 0.0025
+    },
+    "calls": [
+      {
+        "angle": -0.05,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.2003609357185036,
+        "last_state": [
+          10.0,
+          -0.6997261263810408,
+          49.8823407830789,
+          -4.45998123424535
+        ],
+        "nfev": 977
+      },
+      {
+        "angle": 0.15,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.20238393887340553,
+        "last_state": [
+          10.0,
+          1.3080500835026878,
+          49.383579851793996,
+          5.479992272533956
+        ],
+        "nfev": 977
+      },
+      {
+        "angle": 0.01970160548137606,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.2001491713352191,
+        "last_state": [
+          9.999999999999993,
+          -0.0018519430154062288,
+          49.93519280748935,
+          -0.9777802957293852
+        ],
+        "nfev": 980
+      },
+      {
+        "angle": 0.019886310555794127,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.20014990334719496,
+        "last_state": [
+          9.999999999999993,
+          -5.604637758071027e-06,
+          49.93501019905359,
+          -0.9685642048859691
+        ],
+        "nfev": 980
+      },
+      {
+        "angle": 0.019886871231314846,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.20014990557963927,
+        "last_state": [
+          9.999999999999995,
+          -4.4775973402112756e-11,
+          49.93500964214611,
+          -0.9685362294326417
+        ],
+        "nfev": 980
+      },
+      {
+        "angle": 0.01988687123579417,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.20014990557965723,
+        "last_state": [
+          9.999999999999995,
+          -2.0223081022285871e-16,
+          49.93500964214165,
+          -0.9685362292091433
+        ],
+        "nfev": 980
+      },
+      {
+        "angle": 0.01988687123579918,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.20014990557965723,
+        "last_state": [
+          9.999999999999995,
+          4.9892463207731885e-14,
+          49.935009642141644,
+          -0.9685362292088932
+        ],
+        "nfev": 980
+      }
+    ]
+  },
+  {
+    "cohort": "fast_high_bc",
+    "settings": {
+      "method": "DOP853",
+      "rtol": 1e-12,
+      "atol": 1e-13,
+      "max_step": 0.0025
+    },
+    "calls": [
+      {
+        "angle": -0.05,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.022896930638029864,
+        "last_state": [
+          45.49999999999999,
+          -2.281999535467491,
+          1976.9024484085555,
+          -99.15096026299526
+        ],
+        "nfev": 149
+      },
+      {
+        "angle": 0.15,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.023129229120066333,
+        "last_state": [
+          45.5,
+          6.871498463427153,
+          1956.9453905238533,
+          295.53772927143945
+        ],
+        "nfev": 149
+      },
+      {
+        "angle": -0.00013929023105570953,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.022868167063990693,
+        "last_state": [
+          45.5,
+          -0.011433088638955627,
+          1979.4018324640308,
+          -0.49881661515738007
+        ],
+        "nfev": 149
+      },
+      {
+        "angle": 0.00011135867537728181,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.02286816698241361,
+        "last_state": [
+          45.5,
+          -2.85633162461241e-05,
+          1979.401839753134,
+          -0.0026817061826247338
+        ],
+        "nfev": 149
+      },
+      {
+        "angle": 0.00011198643273564413,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.02286816698402227,
+        "last_state": [
+          45.49999999999999,
+          -3.564436459647946e-10,
+          1979.4018396136576,
+          -0.0014391221283551678
+        ],
+        "nfev": 149
+      },
+      {
+        "angle": 0.00011198644056957017,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.022868166984022296,
+        "last_state": [
+          45.5,
+          -1.163484456348507e-17,
+          1979.4018396136553,
+          -0.0014391066218677967
+        ],
+        "nfev": 149
+      },
+      {
+        "angle": 0.00011198644057457023,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.022868166984022293,
+        "last_state": [
+          45.5,
+          2.2749131307301263e-13,
+          1979.401839613656,
+          -0.001439106611970659
+        ],
+        "nfev": 149
+      }
+    ]
+  },
+  {
+    "cohort": "fast_low_bc",
+    "settings": {
+      "method": "DOP853",
+      "rtol": 1e-12,
+      "atol": 1e-13,
+      "max_step": 0.0025
+    },
+    "calls": [
+      {
+        "angle": -0.05,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.058379227983380556,
+        "last_state": [
+          45.5,
+          -2.2898541680601974,
+          354.2752142771815,
+          -18.054633220476905
+        ],
+        "nfev": 9377
+      },
+      {
+        "angle": 0.15,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.05968456195194916,
+        "last_state": [
+          45.5,
+          6.863265332625077,
+          345.0366920424533,
+          51.81370939602073
+        ],
+        "nfev": 10253
+      },
+      {
+        "angle": 3.439904589382092e-05,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.058218506942823205,
+        "last_state": [
+          45.5,
+          -0.011338984624200346,
+          355.46721845030595,
+          -0.3129768010065205
+        ],
+        "nfev": 9932
+      },
+      {
+        "angle": 0.00028298352545189044,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.05821851010220937,
+        "last_state": [
+          45.5,
+          -2.8391700895915118e-05,
+          355.4672225321993,
+          -0.22461320032609083
+        ],
+        "nfev": 9464
+      },
+      {
+        "angle": 0.00028360751125420933,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.05821851011401301,
+        "last_state": [
+          45.5,
+          -3.491352396483438e-10,
+          355.46722251677244,
+          -0.22439139392086185
+        ],
+        "nfev": 9548
+      },
+      {
+        "angle": 0.00028360751892751165,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.05821851006502403,
+        "last_state": [
+          45.50000000000001,
+          1.4778942101416424e-11,
+          355.46722284238325,
+          -0.22439139073114633
+        ],
+        "nfev": 9848
+      },
+      {
+        "angle": 0.0002836075186158907,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.05821851011995765,
+        "last_state": [
+          45.5,
+          -1.5926657535121277e-11,
+          355.4672224697007,
+          -0.22439139135659295
+        ],
+        "nfev": 9428
+      },
+      {
+        "angle": 0.00028360751877752507,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.05821851012101003,
+        "last_state": [
+          45.5,
+          -8.75191773529722e-12,
+          355.4672224511097,
+          -0.2243913913045282
+        ],
+        "nfev": 9296
+      },
+      {
+        "angle": 0.00028360751883331015,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.05821851010113366,
+        "last_state": [
+          45.5,
+          1.7625619930586311e-13,
+          355.4672225558418,
+          -0.22439139109265646
+        ],
+        "nfev": 9812
+      },
+      {
+        "angle": 0.00028360751882831,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.058218510096589696,
+        "last_state": [
+          45.5,
+          1.478995617416759e-12,
+          355.4672226086003,
+          -0.22439139107426265
+        ],
+        "nfev": 9140
+      },
+      {
+        "angle": 0.0002836075188029176,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.058218510122230505,
+        "last_state": [
+          45.5,
+          -8.03633987782722e-12,
+          355.46722244776817,
+          -0.22439139130793243
+        ],
+        "nfev": 9584
+      },
+      {
+        "angle": 0.0002836075188233099,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.058218510123677375,
+        "last_state": [
+          45.5,
+          -7.336878785177588e-12,
+          355.4672224295177,
+          -0.22439139131533103
+        ],
+        "nfev": 9332
+      }
+    ]
+  },
+  {
+    "cohort": "slow_low_bc",
+    "settings": {
+      "method": "DOP853",
+      "rtol": 1e-12,
+      "atol": 1e-13,
+      "max_step": 0.0025
+    },
+    "calls": [
+      {
+        "angle": -0.05,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.024270574845658633,
+        "last_state": [
+          1.2,
+          -0.06545934770339908,
+          48.95385543581294,
+          -2.6854026462300697
+        ],
+        "nfev": 125
+      },
+      {
+        "angle": 0.15,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.02451792407453257,
+        "last_state": [
+          1.2,
+          0.17589436904996078,
+          48.45541224213887,
+          7.085271745547393
+        ],
+        "nfev": 125
+      },
+      {
+        "angle": 0.0042434967100939205,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.024240141983273372,
+        "last_state": [
+          1.2,
+          -0.0003099056489494741,
+          49.01599620781809,
+          -0.027375364022067267
+        ],
+        "nfev": 128
+      },
+      {
+        "angle": 0.0045010706766548106,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.024240169464508965,
+        "last_state": [
+          1.2,
+          -8.174574336049165e-07,
+          49.01594045437049,
+          -0.01475039495185404
+        ],
+        "nfev": 125
+      },
+      {
+        "angle": 0.004501751883602322,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.02424016953934227,
+        "last_state": [
+          1.2000000000000002,
+          -1.0174465079381746e-11,
+          49.01594030252181,
+          -0.014717005683816755
+        ],
+        "nfev": 125
+      },
+      {
+        "angle": 0.004501751892081054,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.024240169539343204,
+        "last_state": [
+          1.2,
+          -4.3029273720518457e-19,
+          49.015940302519915,
+          -0.01471700526823284
+        ],
+        "nfev": 125
+      },
+      {
+        "angle": 0.004501751892086056,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.02424016953934321,
+        "last_state": [
+          1.2,
+          6.002105957430073e-15,
+          49.015940302519915,
+          -0.014717005267987669
+        ],
+        "nfev": 125
+      }
+    ]
+  },
+  {
+    "cohort": "high_sight",
+    "settings": {
+      "method": "DOP853",
+      "rtol": 1e-12,
+      "atol": 1e-13,
+      "max_step": 0.0025
+    },
+    "calls": [
+      {
+        "angle": -0.05,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.13007113997919048,
+        "last_state": [
+          100.0,
+          -5.3390399934242865,
+          739.8116755815446,
+          -38.249495897840575
+        ],
+        "nfev": 977
+      },
+      {
+        "angle": 0.15,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.13143555794190898,
+        "last_state": [
+          100.0,
+          14.776968410495599,
+          731.8466427751441,
+          109.36733489975215
+        ],
+        "nfev": 989
+      },
+      {
+        "angle": 0.0030824991342109434,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.12990278036695296,
+        "last_state": [
+          100.0,
+          -0.026411689327168367,
+          740.8074685778729,
+          1.0570197502395213
+        ],
+        "nfev": 1013
+      },
+      {
+        "angle": 0.0033459275160861827,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.12990289425588405,
+        "last_state": [
+          100.0,
+          -6.871876489262206e-05,
+          740.8067992493935,
+          1.2521681973420624
+        ],
+        "nfev": 1013
+      },
+      {
+        "angle": 0.00334661469102614,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.12990289456672446,
+        "last_state": [
+          99.99999999999999,
+          -8.828633076208214e-10,
+          740.806797417991,
+          1.2526772579407728
+        ],
+        "nfev": 1025
+      },
+      {
+        "angle": 0.0033466146998547227,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.12990289456613047,
+        "last_state": [
+          99.99999999999999,
+          6.703305445443508e-13,
+          740.8067974201678,
+          1.2526772644960615
+        ],
+        "nfev": 1025
+      },
+      {
+        "angle": 0.0033466146998480245,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.12990289456631976,
+        "last_state": [
+          99.99999999999999,
+          -2.5740813560520825e-13,
+          740.8067974214355,
+          1.2526772644896802
+        ],
+        "nfev": 1013
+      }
+    ]
+  },
+  {
+    "cohort": "normal100",
+    "settings": {
+      "method": "DOP853",
+      "rtol": 1e-13,
+      "atol": 1e-14,
+      "max_step": 0.00125
+    },
+    "calls": [
+      {
+        "angle": -0.05,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.13007113998025402,
+        "last_state": [
+          99.99999999999999,
+          -5.123139993425307,
+          739.8116755745086,
+          -38.24949589749708
+        ],
+        "nfev": 1721
+      },
+      {
+        "angle": 0.15,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.1314355579428437,
+        "last_state": [
+          99.99999999999999,
+          14.992868410494902,
+          731.846642764463,
+          109.36733489813795
+        ],
+        "nfev": 1637
+      },
+      {
+        "angle": 0.0009359500210479946,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.1299022015171461,
+        "last_state": [
+          99.99999999999999,
+          -0.02516683766006596,
+          740.8108565468109,
+          -0.5331583979924707
+        ],
+        "nfev": 1652
+      },
+      {
+        "angle": 0.0011869808869309445,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.1299022370960968,
+        "last_state": [
+          100.00000000000001,
+          -6.376652739703412e-05,
+          740.8106503588365,
+          -0.34719237212818765
+        ],
+        "nfev": 1640
+      },
+      {
+        "angle": 0.001187618544640696,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.12990223719719904,
+        "last_state": [
+          100.0,
+          -7.911729199300971e-10,
+          740.8106497718524,
+          -0.34671998947461824
+        ],
+        "nfev": 1676
+      },
+      {
+        "angle": 0.0011876185525524293,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.12990223719722319,
+        "last_state": [
+          100.00000000000001,
+          -6.774176488852368e-14,
+          740.8106497735595,
+          -0.3467199836147455
+        ],
+        "nfev": 1580
+      },
+      {
+        "angle": 0.0011876185525574298,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.12990223719728364,
+        "last_state": [
+          100.00000000000001,
+          4.155806693781697e-13,
+          740.8106497711507,
+          -0.34671998361108936
+        ],
+        "nfev": 1688
+      }
+    ]
+  },
+  {
+    "cohort": "normal200",
+    "settings": {
+      "method": "DOP853",
+      "rtol": 1e-13,
+      "atol": 1e-14,
+      "max_step": 0.00125
+    },
+    "calls": [
+      {
+        "angle": -0.05,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.27073753465502143,
+        "last_state": [
+          200.00000000000017,
+          -10.387802945538882,
+          683.1574511819708,
+          -36.64670898554411
+        ],
+        "nfev": 3341
+      },
+      {
+        "angle": 0.15,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.2736917599262708,
+        "last_state": [
+          199.99999999999997,
+          29.840273736093355,
+          675.2455632104292,
+          99.56807078197876
+        ],
+        "nfev": 3341
+      },
+      {
+        "angle": 0.001644541834543406,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.2703713811392352,
+        "last_state": [
+          200.00000000000003,
+          -0.04965314256106428,
+          684.1553101129523,
+          -1.3321401466683351
+        ],
+        "nfev": 3476
+      },
+      {
+        "angle": 0.0018921735683893417,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.270371505725094,
+        "last_state": [
+          200.0,
+          -0.00012695080031177342,
+          684.1549878167979,
+          -1.1627227693101925
+        ],
+        "nfev": 3308
+      },
+      {
+        "angle": 0.0018928083166414088,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.2703715060660793,
+        "last_state": [
+          200.0,
+          -1.546220376616534e-09,
+          684.1549869422454,
+          -1.1622885062890491
+        ],
+        "nfev": 3356
+      },
+      {
+        "angle": 0.0018928083243725346,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.27037150606784627,
+        "last_state": [
+          200.0,
+          -1.495948981009021e-12,
+          684.1549869277626,
+          -1.1622885010089492
+        ],
+        "nfev": 3368
+      },
+      {
+        "angle": 0.0018928083243800217,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.270371506067774,
+        "last_state": [
+          200.0,
+          1.9258813294120714e-13,
+          684.1549869281297,
+          -1.162288501003139
+        ],
+        "nfev": 3392
+      }
+    ]
+  },
+  {
+    "cohort": "slow_high_bc",
+    "settings": {
+      "method": "DOP853",
+      "rtol": 1e-13,
+      "atol": 1e-14,
+      "max_step": 0.00125
+    },
+    "calls": [
+      {
+        "angle": -0.05,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.20036093571850344,
+        "last_state": [
+          10.0,
+          -0.6997261263810408,
+          49.88234078307895,
+          -4.45998123424535
+        ],
+        "nfev": 1937
+      },
+      {
+        "angle": 0.15,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.2023839388734054,
+        "last_state": [
+          9.999999999999998,
+          1.3080500835026878,
+          49.38357985179402,
+          5.479992272533959
+        ],
+        "nfev": 1949
+      },
+      {
+        "angle": 0.01970160548137606,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.20014917133521934,
+        "last_state": [
+          10.000000000000009,
+          -0.0018519430154064383,
+          49.93519280748943,
+          -0.9777802957293876
+        ],
+        "nfev": 1940
+      },
+      {
+        "angle": 0.019886310555794148,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.20014990334719543,
+        "last_state": [
+          10.00000000000001,
+          -5.604637758355847e-06,
+          49.93501019905357,
+          -0.9685642048859725
+        ],
+        "nfev": 1940
+      },
+      {
+        "angle": 0.019886871231314895,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.20014990557963966,
+        "last_state": [
+          10.00000000000001,
+          -4.477588289833641e-11,
+          49.93500964214608,
+          -0.9685362294326432
+        ],
+        "nfev": 1940
+      },
+      {
+        "angle": 0.01988687123579421,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.2001499055796575,
+        "last_state": [
+          10.000000000000009,
+          2.2605615296322767e-17,
+          49.935009642141615,
+          -0.9685362292091433
+        ],
+        "nfev": 1940
+      },
+      {
+        "angle": 0.0198868712357892,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.20014990557965748,
+        "last_state": [
+          10.000000000000009,
+          -5.0033734750806746e-14,
+          49.93500964214162,
+          -0.9685362292093934
+        ],
+        "nfev": 1940
+      }
+    ]
+  },
+  {
+    "cohort": "fast_high_bc",
+    "settings": {
+      "method": "DOP853",
+      "rtol": 1e-13,
+      "atol": 1e-14,
+      "max_step": 0.00125
+    },
+    "calls": [
+      {
+        "angle": -0.05,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.022896930638029864,
+        "last_state": [
+          45.49999999999999,
+          -2.2819995354674916,
+          1976.9024484085555,
+          -99.15096026299524
+        ],
+        "nfev": 257
+      },
+      {
+        "angle": 0.15,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.023129229120066243,
+        "last_state": [
+          45.49999999999985,
+          6.871498463427127,
+          1956.9453905238533,
+          295.5377292714397
+        ],
+        "nfev": 257
+      },
+      {
+        "angle": -0.00013929023105555688,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.022868167063990686,
+        "last_state": [
+          45.5,
+          -0.01143308863894868,
+          1979.4018324640313,
+          -0.4988166151570777
+        ],
+        "nfev": 257
+      },
+      {
+        "angle": 0.00011135867537728246,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.022868166982413618,
+        "last_state": [
+          45.5,
+          -2.8563316246093932e-05,
+          1979.4018397531336,
+          -0.0026817061826234882
+        ],
+        "nfev": 257
+      },
+      {
+        "angle": 0.00011198643273564412,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.022868166984022265,
+        "last_state": [
+          45.5,
+          -3.564436463044548e-10,
+          1979.401839613657,
+          -0.0014391221283551556
+        ],
+        "nfev": 257
+      },
+      {
+        "angle": 0.00011198644056957017,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.02286816698402229,
+        "last_state": [
+          45.5,
+          -1.0749059858893885e-17,
+          1979.4018396136562,
+          -0.001439106621867742
+        ],
+        "nfev": 257
+      },
+      {
+        "angle": 0.00011198644057457023,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.02286816698402229,
+        "last_state": [
+          45.49999999999999,
+          2.274914498688336e-13,
+          1979.4018396136555,
+          -0.0014391066119706624
+        ],
+        "nfev": 257
+      }
+    ]
+  },
+  {
+    "cohort": "fast_low_bc",
+    "settings": {
+      "method": "DOP853",
+      "rtol": 1e-13,
+      "atol": 1e-14,
+      "max_step": 0.00125
+    },
+    "calls": [
+      {
+        "angle": -0.05,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.058379228005489184,
+        "last_state": [
+          45.5,
+          -2.2898541680649176,
+          354.275214001598,
+          -18.05463320678387
+        ],
+        "nfev": 11417
+      },
+      {
+        "angle": 0.15,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.05968456195294536,
+        "last_state": [
+          45.5,
+          6.863265332624636,
+          345.0366920432069,
+          51.81370939612427
+        ],
+        "nfev": 11225
+      },
+      {
+        "angle": 3.439904597357657e-05,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.05821850695690878,
+        "last_state": [
+          45.50000000000001,
+          -0.011338984624712225,
+          355.46721834821676,
+          -0.31297680108075016
+        ],
+        "nfev": 11552
+      },
+      {
+        "angle": 0.0002829835255427866,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.058218510103252845,
+        "last_state": [
+          45.5,
+          -2.8391697106867667e-05,
+          355.4672225280739,
+          -0.22461320030383958
+        ],
+        "nfev": 12200
+      },
+      {
+        "angle": 0.00028360751126162175,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.05821851012215686,
+        "last_state": [
+          45.50000000000001,
+          -3.512136434273821e-10,
+          355.4672224539364,
+          -0.2243913939900256
+        ],
+        "nfev": 11072
+      },
+      {
+        "angle": 0.00028360751898060384,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.05821851012051341,
+        "last_state": [
+          45.500000000000014,
+          5.046920319813283e-13,
+          355.467222467026,
+          -0.22439139123263574
+        ],
+        "nfev": 10820
+      },
+      {
+        "angle": 0.00028360751896952763,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.05821851012197018,
+        "last_state": [
+          45.500000000000014,
+          -4.812697278460537e-13,
+          355.46722245715097,
+          -0.2243913912486196
+        ],
+        "nfev": 11588
+      },
+      {
+        "angle": 0.00028360751897493416,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.058218510123164716,
+        "last_state": [
+          45.500000000000014,
+          -5.509634699971296e-13,
+          355.46722244411103,
+          -0.22439139125553886
+        ],
+        "nfev": 11564
+      }
+    ]
+  },
+  {
+    "cohort": "slow_low_bc",
+    "settings": {
+      "method": "DOP853",
+      "rtol": 1e-13,
+      "atol": 1e-14,
+      "max_step": 0.00125
+    },
+    "calls": [
+      {
+        "angle": -0.05,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.02427057484565863,
+        "last_state": [
+          1.2,
+          -0.06545934770339909,
+          48.95385543581294,
+          -2.68540264623007
+        ],
+        "nfev": 245
+      },
+      {
+        "angle": 0.15,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.024517924074532575,
+        "last_state": [
+          1.2,
+          0.17589436904996078,
+          48.45541224213887,
+          7.085271745547391
+        ],
+        "nfev": 245
+      },
+      {
+        "angle": 0.004243496710093934,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.024240141983273372,
+        "last_state": [
+          1.2,
+          -0.00030990564894945913,
+          49.015996207818084,
+          -0.02737536402206668
+        ],
+        "nfev": 248
+      },
+      {
+        "angle": 0.004501070676654811,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.02424016946450896,
+        "last_state": [
+          1.2,
+          -8.174574336032876e-07,
+          49.01594045437049,
+          -0.01475039495185394
+        ],
+        "nfev": 248
+      },
+      {
+        "angle": 0.0045017518836023215,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.024240169539342268,
+        "last_state": [
+          1.2,
+          -1.0174467428204108e-11,
+          49.01594030252182,
+          -0.014717005683816842
+        ],
+        "nfev": 248
+      },
+      {
+        "angle": 0.004501751892081055,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.024240169539343197,
+        "last_state": [
+          1.2,
+          4.446922973085077e-19,
+          49.01594030251993,
+          -0.014717005268232775
+        ],
+        "nfev": 248
+      },
+      {
+        "angle": 0.004501751892076053,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          1,
+          1
+        ],
+        "last_time": 0.024240169539343197,
+        "last_state": [
+          1.2,
+          -6.003790705962162e-15,
+          49.01594030251993,
+          -0.014717005268478012
+        ],
+        "nfev": 248
+      }
+    ]
+  },
+  {
+    "cohort": "high_sight",
+    "settings": {
+      "method": "DOP853",
+      "rtol": 1e-13,
+      "atol": 1e-14,
+      "max_step": 0.00125
+    },
+    "calls": [
+      {
+        "angle": -0.05,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.13007113998027559,
+        "last_state": [
+          100.0,
+          -5.339039993425318,
+          739.811675574612,
+          -38.24949589750282
+        ],
+        "nfev": 1613
+      },
+      {
+        "angle": 0.15,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.13143555794291592,
+        "last_state": [
+          100.0,
+          14.77696841049483,
+          731.8466427639105,
+          109.36733489805405
+        ],
+        "nfev": 1697
+      },
+      {
+        "angle": 0.0030824991342204913,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.1299027803699994,
+        "last_state": [
+          100.00000000000001,
+          -0.026411689328895937,
+          740.8074685528092,
+          1.0570197501526546
+        ],
+        "nfev": 1661
+      },
+      {
+        "angle": 0.0033459275161130124,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.12990289425716325,
+        "last_state": [
+          100.0,
+          -6.871876346839731e-05,
+          740.8067992397365,
+          1.2521681973212675
+        ],
+        "nfev": 1661
+      },
+      {
+        "angle": 0.00334661469103869,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.12990289456656254,
+        "last_state": [
+          100.0,
+          -8.814681313421696e-10,
+          740.8067974199786,
+          1.2526772579565244
+        ],
+        "nfev": 1685
+      },
+      {
+        "angle": 0.003346614699853321,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.12990289456656617,
+        "last_state": [
+          100.0,
+          -5.760561298806532e-14,
+          740.8067974208203,
+          1.2526772644879227
+        ],
+        "nfev": 1589
+      },
+      {
+        "angle": 0.0033466146998583227,
+        "success": true,
+        "status": 1,
+        "message": "A termination event occurred.",
+        "event_counts": [
+          0,
+          1
+        ],
+        "last_time": 0.1299028945666857,
+        "last_state": [
+          100.0,
+          3.8102158028756024e-13,
+          740.8067974187907,
+          1.252677264485889
+        ],
+        "nfev": 1565
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{
+    "nativeTestsExecuted":  1,
+    "evidenceLabel":  "publication-red",
+    "nativeProductResult":  {
+                                "label":  "publication-red-escalated",
+                                "errors":  0,
+                                "tests":  2,
+                                "failures":  1,
+                                "skipped":  0,
+                                "resetControl":  "PASS",
+                                "positive":  "expected Stopped A600; actual Idle"
+                            },
+    "preparation":  [
+                        "publication-red-1 first source capture hit Windows long path before native invocation; partial copies retained.",
+                        "publication-red-1 second preparation captured flat snapshots, child shell command absent PATH before native invocation; snapshots retained.",
+                        "publication-red-2 child harness blocked at gradlew.bat AccessDenied; no tests/fresh XML; same named harness then rerun with require_escalated."
+                    ],
+    "utc":  "2026-10-15T02:04:12.3409442Z",
+    "captureLimit":  "Original preparation diagnostics appear in conversation/tool outputs; failing pre-native commands did not complete exit JSON recording."
+}

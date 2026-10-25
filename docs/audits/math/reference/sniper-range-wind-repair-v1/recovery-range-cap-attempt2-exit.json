@@ -1,0 +1,20 @@
+{
+    "class":  "com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest.tenCardUiCapRemains",
+    "startUtc":  "2026-10-13T22:54:20.2175543Z",
+    "endUtc":  "2026-10-13T22:54:33.6590159Z",
+    "nativeExit":  0,
+    "xml":  [
+                {
+                    "archive":  "recovery-range-cap-attempt2-TEST-com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest.xml",
+                    "failures":  0,
+                    "suiteTimestampUtc":  "2026-10-13T22:54:24.3200000Z",
+                    "errors":  0,
+                    "mtimeUtc":  "2026-10-13T22:54:33.5299165Z",
+                    "tests":  1,
+                    "sha256":  "73E21ECA28F5B84D788AECE40A3432000C75004B6D7587377C7824640D80292F",
+                    "suite":  "com.eli.ballisticspec.ui.sniper.SniperRangeCardPresentationTest",
+                    "fresh":  true
+                }
+            ],
+    "module":  ":app"
+}

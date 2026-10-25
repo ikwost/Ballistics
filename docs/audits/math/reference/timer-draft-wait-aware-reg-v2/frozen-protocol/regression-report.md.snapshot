@@ -1,0 +1,15 @@
+---
+type: Reference
+title: Timer draft wait-aware V2 baseline execution
+description: Records seam-corrected primitive DAO and publication baseline evidence without production repair.
+tags: [timer, persistence, regression]
+sources:
+  - resource: protocol.md
+status: stable
+---
+
+# Timer draft wait-aware V2 baseline execution
+
+Baseline execution pending independent final protocol review and source freeze.
+This V2 retains original and V1 evidence unchanged and introduces no production
+repair. Results will be added after named harness execution.

@@ -1,0 +1,102 @@
+{
+  "hypothesis": 2,
+  "prior_attempt": "sniper-red-attempt1: four forward2 OOM; NOT valid regression RED",
+  "patch": "Only import and excludeRecords(stepRk4/getDragCoefficient); exclude retained verification log only",
+  "unchanged_oracles": "17 real arguments; every answers/callOriginal; manual counts; real zero-buffer identity; marker32; strict zero extra work; all frozen compatibility data",
+  "primary_api_evidence": [
+    {
+      "jar": "C:\\Users\\ikwos\\.gradle\\caches\\modules-2\\files-2.1\\io.mockk\\mockk-jvm\\1.14.11\\baa402be9686d18bc8a4a87ae295d014a137e045\\mockk-jvm-1.14.11-sources.jar",
+      "jar_sha256": "07C080CC6AD0D7464E90DD7C2317CF497E6E95491E2288E70BAB1E8D21DE973A",
+      "entry": "jvmMain/io/mockk/MockK.kt",
+      "bytes": 3938,
+      "sha256": "FDB7520E2ECFAC674E376474B78C169A7FC4FD644E790AF1CFD689C0408AEFE9"
+    },
+    {
+      "jar": "C:\\Users\\ikwos\\.gradle\\caches\\modules-2\\files-2.1\\io.mockk\\mockk-jvm\\1.14.11\\baa402be9686d18bc8a4a87ae295d014a137e045\\mockk-jvm-1.14.11-sources.jar",
+      "jar_sha256": "07C080CC6AD0D7464E90DD7C2317CF497E6E95491E2288E70BAB1E8D21DE973A",
+      "entry": "commonMain/io/mockk/MockK.kt",
+      "bytes": 24877,
+      "sha256": "1E8313A3EAB1C275970C7224296A7C088E3B291753F7F4C996DA1027AF1CD019"
+    },
+    {
+      "jar": "C:\\Users\\ikwos\\.gradle\\caches\\modules-2\\files-2.1\\io.mockk\\mockk-jvm\\1.14.11\\baa402be9686d18bc8a4a87ae295d014a137e045\\mockk-jvm-1.14.11-sources.jar",
+      "jar_sha256": "07C080CC6AD0D7464E90DD7C2317CF497E6E95491E2288E70BAB1E8D21DE973A",
+      "entry": "commonMain/io/mockk/impl/annotations/MockK.kt",
+      "bytes": 689,
+      "sha256": "5E751C662DB24718801F12578401D4B63C3DF0374A6ECCA41B3471C321B1003E"
+    },
+    {
+      "jar": "C:\\Users\\ikwos\\.gradle\\caches\\modules-2\\files-2.1\\io.mockk\\mockk-jvm\\1.14.11\\baa402be9686d18bc8a4a87ae295d014a137e045\\mockk-jvm-1.14.11-sources.jar",
+      "jar_sha256": "07C080CC6AD0D7464E90DD7C2317CF497E6E95491E2288E70BAB1E8D21DE973A",
+      "entry": "commonMain/io/mockk/impl/recording/states/AnsweringState.kt",
+      "bytes": 1090,
+      "sha256": "00E19DB9860892D96DEAFF7DCE4B6DBFF3E8C8D5CB8A16ED582401D5C9BA6541"
+    },
+    {
+      "jar": "C:\\Users\\ikwos\\.gradle\\caches\\modules-2\\files-2.1\\io.mockk\\mockk-jvm\\1.14.11\\baa402be9686d18bc8a4a87ae295d014a137e045\\mockk-jvm-1.14.11-sources.jar",
+      "jar_sha256": "07C080CC6AD0D7464E90DD7C2317CF497E6E95491E2288E70BAB1E8D21DE973A",
+      "entry": "commonMain/io/mockk/impl/recording/states/ExclusionState.kt",
+      "bytes": 1025,
+      "sha256": "73A1B65EA3FEFC92CBF731A6D86F66A9C08D0DF5802643C0110374B377ABE3BA"
+    },
+    {
+      "jar": "C:\\Users\\ikwos\\.gradle\\caches\\modules-2\\files-2.1\\io.mockk\\mockk-jvm\\1.14.11\\baa402be9686d18bc8a4a87ae295d014a137e045\\mockk-jvm-1.14.11-sources.jar",
+      "jar_sha256": "07C080CC6AD0D7464E90DD7C2317CF497E6E95491E2288E70BAB1E8D21DE973A",
+      "entry": "commonMain/io/mockk/impl/stub/MockKStub.kt",
+      "bytes": 11469,
+      "sha256": "49B9BEE285918A3B0F4ECA84CB46DB3ACEE84769675AB55DDE9DB4F505314A96"
+    },
+    {
+      "jar": "C:\\Users\\ikwos\\.gradle\\caches\\modules-2\\files-2.1\\io.mockk\\mockk-dsl-jvm\\1.14.11\\9d4c398c798325b205fef8ab4e27799a038fb970\\mockk-dsl-jvm-1.14.11-sources.jar",
+      "jar_sha256": "401E8C51C052FF548F4ADAF4E2614664B574B2D3377C2A6016E313F8865FC8C8",
+      "entry": "commonMain/io/mockk/API.kt",
+      "bytes": 125114,
+      "sha256": "3F417192D1A6C8ED095E4780C0BF283D4BC721C8CB57A92C429EE65151BE0C5F"
+    }
+  ],
+  "api_archive": {
+    "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/memory-hypothesis2-cached-api-sources.zip",
+    "bytes": 25856,
+    "sha256": "2722AD2BA5914BA18E37E2419C658CFC9506589EAE796854CEDAA7B95C85D743"
+  },
+  "answering_path": "AnsweringState.call invokes stub.recordCall then stub.answer; exclusion suppresses retained recordCall entries without skipping stub.answer/originalCall",
+  "per_step_source": "VectorBallisticsEngine.stepRk4 calls private evaluateDerivativesArray four times; each invokes public getDragCoefficient once. Private calls are not recorded (default recordPrivateCalls=false).",
+  "test": {
+    "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperCooperativeCancellationTest.kt",
+    "bytes": 16519,
+    "sha256": "2BAB4BE89BC30FA2E39D6546E4707046BAFDAFFA43362B112C48D4E8F9866BFF"
+  },
+  "snapshot": {
+    "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/memory-hypothesis2-sniper-test.kt.snapshot",
+    "bytes": 16519,
+    "sha256": "2BAB4BE89BC30FA2E39D6546E4707046BAFDAFFA43362B112C48D4E8F9866BFF"
+  },
+  "fixture": {
+    "path": "core/domain/src/test/resources/cooperative-cancellation/uncancelled-v1.json",
+    "bytes": 229834,
+    "sha256": "804D346619C1537FB87604EEC7F71D0898997EFB4BFFFDB90D4D6A9AB0DDBD31"
+  },
+  "plan": {
+    "command": [
+      "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-Command",
+      "& ./scripts/agent/run_test.ps1 -Plan -Module :core:domain -Class com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest.velocityForward2PrimaryStopsAtRealStep32 -q"
+    ],
+    "exit": 0,
+    "route": {
+      "Module": ":core:domain",
+      "Kind": "unit",
+      "Task": ":core:domain:testDebugUnitTest",
+      "Arguments": [
+        ":core:domain:testDebugUnitTest",
+        "--tests",
+        "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest.velocityForward2PrimaryStopsAtRealStep32",
+        "-q"
+      ]
+    }
+  },
+  "native_execution": "NOT_RUN; parent command required; do not classify OOM as RED"
+}

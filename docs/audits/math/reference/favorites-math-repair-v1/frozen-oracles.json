@@ -1,0 +1,41 @@
+{
+  "phase": "Frozen before first native regression run; production untouched",
+  "science": "Input coherence/algebra only; empirical Miller accuracy UNVERIFIED",
+  "stability": {
+    "base": 2.5958573528,
+    "twist20": 0.6489643382,
+    "tolerance": 1e-05,
+    "length_ratio": "l_old*(1+l_old^2)/(l_new*(1+l_new^2)), l=length/0.308",
+    "fixture": "CAL_308_WIN,168gr,1.2in,10in,2800FPS"
+  },
+  "initialization": "Early title/twist/advanced-zero edits survive actual profile first/settings firstOrNull while existing ID, unedited metadata and stored dirty baseline hydrate; reset/reentry supersedes old success/error fallback",
+  "save": "Authorized invocation snapshot A may persist/activate; newer draft, dirty, Sg and validation cannot be overwritten by A. A alone may clear own busy; B owns its busy after reentry. Cleanup consumes captured A URIs only.",
+  "presentation": "Manual FPS/mps velocity remains enabled with optional dormant table, unsupported controlled badge absent; disabled control and toggle/add/remove callbacks retained",
+  "open": [
+    "APP-02 cross-repository atomicity",
+    "B13 live powder/ambient/zero-temperature consumption",
+    "hardware/process-death"
+  ],
+  "tests": [
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+      "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb",
+      "snapshot": "ProfilePublicationFixture.kt.before-red.snapshot"
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileDraftStabilityCoherenceTest.kt",
+      "sha256": "33a7002b067ff152290b4838e39453aae6e9ad037386268b0c9527bdefe39893",
+      "snapshot": "ProfileDraftStabilityCoherenceTest.kt.before-red.snapshot"
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileAsyncPublicationTest.kt",
+      "sha256": "d7b770c1a486cbeb5a495663781ffe83242315a2d5fd494cbf79f0afb1d71350",
+      "snapshot": "ProfileAsyncPublicationTest.kt.before-red.snapshot"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/favorites/BallisticAmmunitionTemperaturePresentationTest.kt",
+      "sha256": "3e8553895738884f54d61b0a2066c8405bebc4f1ec1ee399d0c69b26efda76ac",
+      "snapshot": "BallisticAmmunitionTemperaturePresentationTest.kt.before-red.snapshot"
+    }
+  ]
+}

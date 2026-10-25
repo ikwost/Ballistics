@@ -1,0 +1,6 @@
+{
+    "outcome":  "FAIL",
+    "command":  "\u0026 ./scripts/agent/verify_okf.ps1 -Python ./.venv-docs/Scripts/python.exe",
+    "log":  "docs/audits/math/reference/w20-doc-verify-okf-v1.txt",
+    "exit_code":  1
+}

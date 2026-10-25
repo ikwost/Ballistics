@@ -1,0 +1,7 @@
+{
+    "utcEnd":  "2026-10-15T16:39:51.3266502Z",
+    "command":  "\u0026 ./scripts/agent/verify_docs.ps1",
+    "exitCode":  1,
+    "utcStart":  "2026-10-15T16:38:57.6731471Z",
+    "capture":  "All streams UTF-8 without BOM"
+}

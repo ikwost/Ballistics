@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.WezVarianceSummaryReferenceTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-10-08T20:03:45.928Z" hostname="ELIYAHUOST" time="0.03">
+  <properties/>
+  <testcase name="linearClutterReference" classname="com.eli.ballisticspec.domain.util.WezVarianceSummaryReferenceTest" time="0.001"/>
+  <testcase name="signedCoefficientsAndInvalidInputs" classname="com.eli.ballisticspec.domain.util.WezVarianceSummaryReferenceTest" time="0.02"/>
+  <testcase name="zeroGaussianClutterReference" classname="com.eli.ballisticspec.domain.util.WezVarianceSummaryReferenceTest" time="0.0"/>
+  <testcase name="negativeCurvatureReference" classname="com.eli.ballisticspec.domain.util.WezVarianceSummaryReferenceTest" time="0.0"/>
+  <testcase name="clutterQuadraticReference" classname="com.eli.ballisticspec.domain.util.WezVarianceSummaryReferenceTest" time="0.0"/>
+  <testcase name="groupedTraceAndInvalidSelector" classname="com.eli.ballisticspec.domain.util.WezVarianceSummaryReferenceTest" time="0.001"/>
+  <testcase name="gaussianQuadraticReference" classname="com.eli.ballisticspec.domain.util.WezVarianceSummaryReferenceTest" time="0.0"/>
+  <testcase name="fixedOrderOneHotAndTies" classname="com.eli.ballisticspec.domain.util.WezVarianceSummaryReferenceTest" time="0.0"/>
+  <testcase name="signedLinearReference" classname="com.eli.ballisticspec.domain.util.WezVarianceSummaryReferenceTest" time="0.0"/>
+  <testcase name="zeroReference" classname="com.eli.ballisticspec.domain.util.WezVarianceSummaryReferenceTest" time="0.001"/>
+  <testcase name="totalsAndPercentBounds" classname="com.eli.ballisticspec.domain.util.WezVarianceSummaryReferenceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,4 @@
+Docs: 418; references: 1881; explicit resources: 205; referenced test files: 18; modules: 22; roles: 7
+FAIL: docs/audits/math/reference/index.md : Missing reference: favorites-math-repair-green-v1/index.md
+FAIL: docs/audits/math/reference/native-log-metadata-v1/resolution-report.md : Missing reference: preservation.json
+Documentation checks failed: 2

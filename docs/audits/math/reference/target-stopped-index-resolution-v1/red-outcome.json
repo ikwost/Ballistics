@@ -1,0 +1,6 @@
+{
+    "utcEnd":  "2026-10-15T05:48:54.1572211Z",
+    "command":  "\u0026 ./scripts/agent/test_agent_tools.ps1",
+    "exitCode":  1,
+    "utcStart":  "2026-10-15T05:48:50.5603230Z"
+}

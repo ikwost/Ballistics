@@ -1,0 +1,232 @@
+{
+  "schema": "ballisticspec.gaussian-sources-metadata.v1",
+  "frozen_utc": "2026-10-17T21:10:40.283856+00:00",
+  "scope": "Internal evidence; unchanged historical Gaussian manifest resolves two exact raw ZIP aliases and 53 unchanged records",
+  "records": [
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/authored-files.zip",
+      "bytes": 65809,
+      "sha256": "22EDDAB9CCB8644CB3A5FBB86EA40D3BCC1F1D38709500076C1D74E937807795"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-head.txt.stderr",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-index.diff",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-index.diff.stderr",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-launch-failure.json",
+      "bytes": 367,
+      "sha256": "C90516191454A49F47AA5D19EE45AC95FBCDA04D8970FDBD736CC3395A0178EB"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-project.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-project.stdout.txt",
+      "bytes": 256,
+      "sha256": "BB536C6C93F6B60E1CDA8C11CD51E2E453ECC3D544786EDC032B239F9547AB45"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-status-all.txt",
+      "bytes": 986165,
+      "sha256": "D48D1D160C89693CB9BBB5DBEECDA94CC676A4E49ACC31B47ECFB7762B6A9873"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-status-all.txt.stderr",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-status.txt",
+      "bytes": 29585,
+      "sha256": "A32E87E8D0CA1675A3AD92A9F67C9143498F12C9BCFB0CF4E1BF947C66DB2061"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-status.txt.stderr",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-worktree.diff",
+      "bytes": 5752281,
+      "sha256": "1FD2EB5B4900E237FC8768027E042223DED268FB8B59A33713237FCCEC0BB1A8"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline-worktree.diff.stderr",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/baseline.json",
+      "bytes": 2594840,
+      "sha256": "B4511E84A4A9C931FEDEA21ED81F87379D2309D790542C02549C1029F097DD90"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/build_views.py",
+      "bytes": 2738,
+      "sha256": "451EC7AE6196CB168168C967A967BF0D462E55B924A1B788300BB9D9C98B1B1F"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/capture_gate.py",
+      "bytes": 1922,
+      "sha256": "C03AD00094CEE73E76219D3D312AF679C7260FDF3E4D3329BDB2262C69365A97"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/check_profile_enforcement.py",
+      "bytes": 2470,
+      "sha256": "D4DD2EF2306816971230E05EEBC8E5321E3C14507A2A988BBB7162AB58E3E7D3"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/completion.json",
+      "bytes": 725,
+      "sha256": "388984B9CD8A583B0EBF51B854E5A939650D354A6A3837CC91263BD5B8FFB254"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/docs-final.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/docs-final.stdout.txt",
+      "bytes": 269,
+      "sha256": "B6164DA546D5BD6DED021E6A03F713536A3901C8A3FFFADC00582CC9A3A42240"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/finalize_packet.py",
+      "bytes": 5853,
+      "sha256": "43F8B001C7F82A015B32E3CD237F33ED4A9AAC5A07CEA6E17BD20A1684E051DB"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/focused-attempt1.stderr.txt",
+      "bytes": 827,
+      "sha256": "EB845E7BBEF511EC90F7880C953BA0AD57B1AD74EBABE605E5DFF076DD94B1DD"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/focused-attempt1.stdout.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/focused-attempt2.stderr.txt",
+      "bytes": 485,
+      "sha256": "AE4445C77C702FB47AC0C82B5C4D178D2846F7EE7A96ECFBFF151E7E08036F91"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/focused-attempt2.stdout.txt",
+      "bytes": 482,
+      "sha256": "80D0E8AE34FE5DB338673987BF3C8EE9EF01F383A742E60D86B7BA801C15E808"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/focused-attempt3.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/focused-attempt3.stdout.txt",
+      "bytes": 35,
+      "sha256": "16C07EFBE3C88282538C448613412673FD42977AC75B66CF56DF28AF12B50A40"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/full-helper-final.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/full-helper-final.stdout.txt",
+      "bytes": 15733,
+      "sha256": "C3ED275E6021AA75921301CFE49D3680188AC955EAA5F31A3E479AA38109248A"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/gate-outcomes.json",
+      "bytes": 5327,
+      "sha256": "FE41EB85426423985FFE612363302353B46F5ECC7D0C658AA50B38BF404EFD1C"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/independent-source-review.json",
+      "bytes": 1470,
+      "sha256": "F0F54614DDB6095F177C36A5C97E568661F089E94CACFE0AEA14FCAD7FB2ABD6"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/index.md",
+      "bytes": 240,
+      "sha256": "86E593C8EEFFF027222D267DF5BC8DAB3567B6800E5FD7F637D4169B1EEF3D89"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/metadata-view-manifest.json",
+      "bytes": 2140,
+      "sha256": "B3D2266B99A3377A5C3D38A9D0E37C39F349CE81DA68E4739B29755399A92109"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/next-task-handoff.json",
+      "bytes": 3256,
+      "sha256": "77C3E8C43E8CF1D1EF4C614C2F7861403F197876FE6A0B3B43F3DEC28C7B7082"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/original-documents.zip",
+      "bytes": 3577,
+      "sha256": "1DDF6B82BC12BF10DCA88D1A588F793C9F6C6297A4FC8E685765CDFE9B67011B"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/original-identity.json",
+      "bytes": 1160,
+      "sha256": "D9F47AB5F6CF7F13FE41952C4A58C14F55BF5957AA43096B56C4E492E3A872DB"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/prepare_packet.py",
+      "bytes": 2985,
+      "sha256": "9E1AA4531E2B15F10625647F3BA870BE36C4BAB3D23AE0114590BF0B0BF5F33F"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/preservation.json",
+      "bytes": 7154,
+      "sha256": "BFCD6B7CE1850474CD65C08187E50EEF830D605E249D6638405E9337D3CB7DB7"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/profile-attempt1.json",
+      "bytes": 371,
+      "sha256": "9B99902750A27C0FD8C62C072129D90A941CDD85CDA934921B3D2CD782401797"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/profile-checks.json",
+      "bytes": 3813,
+      "sha256": "E6C9A715056F9298CC7B3DF4C9DA5357361B4E6A98E0B978C2EC8972549DA1BA"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/publication-observations.json",
+      "bytes": 2034,
+      "sha256": "E9AEBFDDD65B0B24EA5ECF36A7614FC6DF24EEACC934F4A8856EB88AAD0A33CE"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/report.md",
+      "bytes": 5720,
+      "sha256": "35805C23CE4BFA860E3D9E6D2036370B7BBA924C17AAB10B98FFF6F2A67B3746"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/restart-handoff.json",
+      "bytes": 1003,
+      "sha256": "11936CC77F8AF8DB7B31F76FB06D0D6D9010EB9D9E221D84FB60C434FB97AFA9"
+    },
+    {
+      "path": "docs/audits/math/reference/gaussian-sources-metadata-v1/review-plan.json",
+      "bytes": 1779,
+      "sha256": "8E1B27B495B9D5619BD743E9E27846D0F56AF27BB36E03D883583050ACD0CD58"
+    }
+  ]
+}

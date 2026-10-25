@@ -1,0 +1,3 @@
+FAIL: Unexpected fixture error: Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'C:\Users\ikwos\AppData\Local\Temp\ballisticspec_agent_tests_652a6bd7c5ec48f6889f23668a65a999\extension-9d8f66de5c554e03be5bd10604a258b8\
+docs\audits\math\reference\timer-draft-wait-aware-reg-v2\frozen-sources\feature\shottimer\impl\src\main\java\com\eli\ballisticspec\shottimer\ui\components\OperatingModeDialog.kt'."
+1 failures across 57 assertions

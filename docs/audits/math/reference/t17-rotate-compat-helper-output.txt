@@ -1,0 +1,1 @@
+PASS: RotateTargetImageUseCaseTest (unit, :core:domain)

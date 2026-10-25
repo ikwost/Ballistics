@@ -1,0 +1,8 @@
+{
+  "check_native_exit_code": 0,
+  "check_stderr": "",
+  "check_stdout": "{\"sources\": 443, \"inventory_ids\": 110, \"EXCLUDED\": 182, \"MAPPED\": 251, \"REVIEW\": 10}\r\n",
+  "generation_native_exit_code": 0,
+  "generation_stderr": "",
+  "generation_stdout": "{\"sources\": 443, \"inventory_ids\": 110, \"MAPPED\": 251, \"REVIEW\": 10, \"EXCLUDED\": 182}\r\n"
+}

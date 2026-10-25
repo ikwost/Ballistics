@@ -1,0 +1,14 @@
+{
+  "status": "W07 Canvas geometry PRETEST policy/reference literals; new helper/tests NOT_EXECUTED, no old-helperRED",
+  "scope": "Existing15nativefixture byte-identical. New internal feature helper drives actualCanvas only after parent authorization; no publicresult/schema/resources/sampling/W08changes.",
+  "interface": "validatedWezCentroid(FloatArray):WezScatterCentroid?; projectWezEllipse(centroid,ellipse,originXDouble,originYDouble,pixelsPerCmDouble):WezEllipseProjection?;projectionfiniteFloatcenter/fullsize/localtopLeft/normalizedCanvasangle/endpoints andisLine",
+  "centroid": "Even nonempty allfinitepackedDoublemean; remember by packed-array identity in actualcomposition, freshproductionarray supported/in-place mutation unsupported. Invalidpacked suppressesellipsesonly.",
+  "angle": "EachfiniteFloattilt convertedDouble %180 normalized[-90,90), thennegated; noarbitrarycap. +225=>-45,-225=>+45,2^30=>-64,FloatMAX=>0;nonfiniteinvalid independently.",
+  "draw": "Scopedtranslate(validatedcentroid),rotate(normalizednegativeangle,pivotlocalzero),ovalatlocal(-majorPx,-minorPx)usingvalidatedfullsizes. Avoidrotateaboutabsolutehugecentroid. Rankoneusesdirectvalidatedrotateddiameterendpoints;rankzeroomit.",
+  "projection": "Each independentlyfiniteorderednonnegativeaxes/scalefinitepositive;positiveaxesincluding<.1cm eligible. ValidateDoublefiniteandFloatrepresentablecenter/fullsizes/localtopLeft/rightbottom/rankoneendpoints. Conservative rotatedcontrol-boxextents ex=abs(a*cos)+abs(b*sin),ey=abs(a*sin)+abs(b*cos);validatecenter+/-extentsbeforecast.",
+  "fixed_reference": "Centroidcm10,-20/originpx100,100/scale2=>center120,140. PRESENTATIONaxesmajor4.292cm/minor2.146cm/tilt45/e90=>majorendpoint126.0698046,133.9301954 tolerance.01px;explicitaxes are independentpresentationfixture, not rotated9/1domainellipse correspondence.",
+  "tolerances": "Ordinarycentroid1e-8cm; center/endpoint.01px; angle exactFloat controls;rankone minor0/rankzeroomit exact. Tinypositiveaxes eligibility only, nopixel/subpixelcoverageclaim.",
+  "extreme": "Center2e38,2e38px/radii20,5px/tilt90 supportsfinitelocalframedata; nooffscreenpaintprecisionclaim. Rejectfullsizes/centers/control-boxbounds/endpoints exceedingFloatMAX.",
+  "chronology": "OriginalactualCanvas15/12RED adequacyPASS9140 packet; threealreadyPASScontrolsretainqualification. Newhelperreferences firstPASS/newcoverage, not originalhelperRED.",
+  "pending": "Nohelper/drawingimplementationyet; root/highevidencegatebeforewrites"
+}

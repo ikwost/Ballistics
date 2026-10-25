@@ -1,0 +1,17 @@
+{
+  "pinned_files": [
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WindRoseDial.kt",
+      "sha256": "13292D2A73F377924C9022100E4FF3AC56FA5ABD41D47E110C46FCFBA6B70DD7",
+      "snapshot": "w13-baseline-WindRoseDial.kt.snapshot"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+      "sha256": "F4BB77A83A8B2B3DB70FBDCFEE9959D3AEE06D61539ECA61E06B318A7223C617",
+      "snapshot": "w13-baseline-SniperViewModel.kt.snapshot"
+    }
+  ],
+  "protected_reference_leaves": 4440,
+  "status_sha256": "AB2FB53EA824D3A3CCFBE5BA3D9BE2AEEC976786549B85FF0567E7A0BC761A91",
+  "diff_sha256": "45E4B933BA6FB2AFFB97E2303A2B6A7D8A582E0FF8AE58D7AEB99918CB3CAFFC"
+}

@@ -1,0 +1,138 @@
+--- feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WindRoseDial.kt
++++ feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WindRoseDial.kt
+@@ -58,8 +58,8 @@
+     val windColor = MaterialTheme.colorScheme.tertiary
+     val gustColor = MaterialTheme.colorScheme.error
+ 
+-    val currentClock = windBracket.directionClockHour
+-    val currentAngleDeg = WindClockMath.clockToDegrees(currentClock)
++    val currentClock = WindClockMath.normalizeClockHour(windBracket.directionClockHour)
++    val currentAngleDeg = currentClock?.let(WindClockMath::clockToDegrees)
+ 
+     val windSpeedLabel = if (isMetric) {
+         String.format(Locale.US, "%.1f / %.1f m/s", windBracket.speedAverageMps, windBracket.speedGustMps)
+@@ -67,8 +67,9 @@
+         String.format(Locale.US, "%.1f / %.1f mph", windBracket.speedAverageMph, windBracket.speedGustMph)
+     }
+ 
+-    val clockInt = currentClock.roundToInt().let { if (it <= 0 || it > 12) 12 else it }
++    val clockInt = currentClock?.roundToInt()?.let { if (it <= 0 || it > 12) 12 else it }
+     val directionLabel = when (clockInt) {
++        null -> "\u2014"
+         12 -> "12:00 Headwind"
+         6 -> "6:00 Tailwind"
+         3 -> "3:00 Full Crosswind (R to L)"
+@@ -168,7 +169,7 @@
+                                 val initialHour = WindClockMath.clockHourFromPoint(
+                                     down.position.x, down.position.y, center.x, center.y
+                                 )
+-                                onWindDirectionChanged(initialHour)
++                                initialHour?.let(onWindDirectionChanged)
+ 
+                                 while (true) {
+                                     val event = awaitPointerEvent()
+@@ -179,7 +180,7 @@
+                                     val hour = WindClockMath.clockHourFromPoint(
+                                         change.position.x, change.position.y, center.x, center.y
+                                     )
+-                                    onWindDirectionChanged(hour)
++                                    hour?.let(onWindDirectionChanged)
+                                 }
+                             }
+                         }
+@@ -240,50 +241,52 @@
+                     }
+                     drawPath(boreArrowPath, color = primaryColor)
+ 
+-                    // Draw Wind Vector Arrow pointing inwards from origin clock angle
+-                    val windOriginRad = (currentAngleDeg - 90.0) * (PI / 180.0)
+-                    val startX = center.x + radius * cos(windOriginRad).toFloat()
+-                    val startY = center.y + radius * sin(windOriginRad).toFloat()
+-
+-                    val endX = center.x + (radius * 0.35f) * cos(windOriginRad).toFloat()
+-                    val endY = center.y + (radius * 0.35f) * sin(windOriginRad).toFloat()
+-
+-                    // Wind 1 Average line
+-                    drawLine(
+-                        color = windColor,
+-                        start = Offset(startX, startY),
+-                        end = Offset(endX, endY),
+-                        strokeWidth = 4.dp.toPx()
+-                    )
+-
+-                    // Arrow head at target inward point
+-                    val arrowHeadRad1 = windOriginRad + PI - 0.35
+-                    val arrowHeadRad2 = windOriginRad + PI + 0.35
+-                    val headLen = 14.dp.toPx()
+-
+-                    val p1 = Offset(
+-                        endX + headLen * cos(arrowHeadRad1).toFloat(),
+-                        endY + headLen * sin(arrowHeadRad1).toFloat()
+-                    )
+-                    val p2 = Offset(
+-                        endX + headLen * cos(arrowHeadRad2).toFloat(),
+-                        endY + headLen * sin(arrowHeadRad2).toFloat()
+-                    )
+-
+-                    val arrowPath = Path().apply {
+-                        moveTo(endX, endY)
+-                        lineTo(p1.x, p1.y)
+-                        lineTo(p2.x, p2.y)
+-                        close()
++                    if (currentAngleDeg != null) {
++                        // Draw Wind Vector Arrow pointing inwards from origin clock angle
++                        val windOriginRad = (currentAngleDeg - 90.0) * (PI / 180.0)
++                        val startX = center.x + radius * cos(windOriginRad).toFloat()
++                        val startY = center.y + radius * sin(windOriginRad).toFloat()
++
++                        val endX = center.x + (radius * 0.35f) * cos(windOriginRad).toFloat()
++                        val endY = center.y + (radius * 0.35f) * sin(windOriginRad).toFloat()
++
++                        // Wind 1 Average line
++                        drawLine(
++                            color = windColor,
++                            start = Offset(startX, startY),
++                            end = Offset(endX, endY),
++                            strokeWidth = 4.dp.toPx()
++                        )
++
++                        // Arrow head at target inward point
++                        val arrowHeadRad1 = windOriginRad + PI - 0.35
++                        val arrowHeadRad2 = windOriginRad + PI + 0.35
++                        val headLen = 14.dp.toPx()
++
++                        val p1 = Offset(
++                            endX + headLen * cos(arrowHeadRad1).toFloat(),
++                            endY + headLen * sin(arrowHeadRad1).toFloat()
++                        )
++                        val p2 = Offset(
++                            endX + headLen * cos(arrowHeadRad2).toFloat(),
++                            endY + headLen * sin(arrowHeadRad2).toFloat()
++                        )
++
++                        val arrowPath = Path().apply {
++                            moveTo(endX, endY)
++                            lineTo(p1.x, p1.y)
++                            lineTo(p2.x, p2.y)
++                            close()
++                        }
++                        drawPath(arrowPath, color = windColor)
++
++                        // Wind 2 Gust indicator (outer dot)
++                        drawCircle(
++                            color = gustColor.copy(alpha = 0.85f),
++                            radius = 5.dp.toPx(),
++                            center = Offset(startX, startY)
++                        )
+                     }
+-                    drawPath(arrowPath, color = windColor)
+-
+-                    // Wind 2 Gust indicator (outer dot)
+-                    drawCircle(
+-                        color = gustColor.copy(alpha = 0.85f),
+-                        radius = 5.dp.toPx(),
+-                        center = Offset(startX, startY)
+-                    )
+                 }
+             }
+ 

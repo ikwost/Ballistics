@@ -1,0 +1,543 @@
+--- baseline/feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModel.kt
++++ candidate/feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModel.kt
+@@ -44,6 +44,7 @@
+ ) : ViewModel() {
+ 
+     private val transientStateManager = TargetTransientStateManager(savedStateHandle)
++    private val imageOwnership = TargetImageOperationOwnership()
+ 
+     private val domainStateHolder = TargetDomainStateHolder(
+         initialTargetImageUri = transientStateManager.currentState.targetImageUri,
+@@ -199,7 +200,25 @@
+     }
+ 
+     fun onAction(action: TargetAnalysisUiAction) {
++        imageOwnership.serialized { handleAction(action) }
++    }
++
++    private fun handleAction(action: TargetAnalysisUiAction) {
+         when (action) {
++            is RegisterTargetImageLease -> imageOwnership.register(action.lease)
++            is ReleaseTargetImageLease -> imageOwnership.release(action.lease)
++            is BeginTargetImageAcquisition -> imageOwnership.begin(action.lease)?.let(action.receive)
++            is RunAuthorizedTargetImageEffect -> imageOwnership.accept(action.authorization, action.effect)
++            is SelectAuthorizedTargetImage -> imageOwnership.accept(action.authorization) {
++                domainStateHolder.setTargetImageUri(action.uri)
++                transientStateManager.setTargetImageUri(action.uri)
++                scannerManager.discardScannerState()
++                if (action.resetCalibration) resetCalibration()
++            }
++            is PromoteAuthorizedTargetImageCopy -> imageOwnership.accept(action.authorization) {
++                domainStateHolder.promoteTargetImageCopy(action.uri)
++                transientStateManager.setTargetImageUri(action.uri)
++            }
+             is TargetAnalysisUiAction.CanvasTap -> handleCanvasTap(action.point)
+             is TargetAnalysisUiAction.ImageLoadFailed -> messageManager.showMessage(AppSnackbar.Target.DynamicImageLoadFailed(action.message))
+             is TargetAnalysisUiAction.MessageConsumed -> {
+@@ -229,6 +248,7 @@
+             }
+ 
+             is TargetAnalysisUiAction.SetTargetImageUri -> {
++                imageOwnership.revoke()
+                 domainStateHolder.setTargetImageUri(action.uriString)
+                 transientStateManager.setTargetImageUri(action.uriString)
+                 scannerManager.discardScannerState()
+@@ -237,8 +257,10 @@
+                 domainStateHolder.setImageAspectRatio(action.aspectRatio)
+             }
+             is TargetAnalysisUiAction.ImportImage -> {
++                val authorization = imageOwnership.begin()!!
+                 viewModelScope.launch {
+                     val result = useCases.importTargetImage(action.uriString)
++                    imageOwnership.accept(authorization) {
+                     when (result) {
+                         is Result.Success -> {
+                             domainStateHolder.setTargetImageUri(result.data)
+@@ -249,9 +271,11 @@
+                             messageManager.showMessage(AppSnackbar.Target.ImageLoadFailed)
+                         }
+                     }
++                    }
+                 }
+             }
+             is TargetAnalysisUiAction.ClearTargetImage -> {
++                imageOwnership.revoke()
+                 domainStateHolder.clearTargetImageUri()
+                 transientStateManager.clearTargetImageUri()
+                 scannerManager.discardScannerState()
+@@ -384,6 +408,7 @@
+                 }
+             }
+             is TargetAnalysisUiAction.StartScannerEdit -> {
++                imageOwnership.revoke()
+                 scannerManager.startScannerEdit(
+                     action.canvasWidth,
+                     action.canvasHeight,
+@@ -407,6 +432,7 @@
+                 val currentRotation = domainStateHolder.domainState.value.imageRotationDegrees
+ 
+                 if (quad != null && sourceUri != null) {
++                    val authorization = imageOwnership.begin()!!
+                     scannerManager.setProcessing(true)
+                     viewModelScope.launch {
+                         val result = useCases.cropTargetDocument(
+@@ -417,6 +443,7 @@
+                             imageRotationDegrees = currentRotation,
+                             applyMagicColor = magicColor
+                         )
++                        imageOwnership.accept(authorization) {
+                         when (result) {
+                             is Result.Success -> {
+                                 transientStateManager.setTargetImageUri(result.data)
+@@ -429,10 +456,12 @@
+                                 messageManager.showMessage(AppSnackbar.Target.ScannerCropFailed)
+                             }
+                         }
++                        }
+                     }
+                 }
+             }
+             is TargetAnalysisUiAction.DiscardScanner -> {
++                imageOwnership.revoke()
+                 scannerManager.discardScannerState()
+             }
+             is TargetAnalysisUiAction.SaveSession -> {
+--- baseline/feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetDomainStateHolder.kt
++++ candidate/feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetDomainStateHolder.kt
+@@ -150,6 +150,11 @@
+         }
+     }
+ 
++    /** Accepted byte-for-byte persistence changes location without reinitializing the image. */
++    internal fun promoteTargetImageCopy(uriString: String) {
++        domainState.update { it.copy(targetImageUri = uriString) }
++    }
++
+     fun setTargetImageUri(uriString: String?) {
+         domainState.update { current ->
+             val isNewImage = current.targetImageUri != uriString
+--- baseline/feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetImageOperationOwnership.kt
++++ candidate/feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetImageOperationOwnership.kt
+@@ -0,0 +1,48 @@
++package com.eli.ballisticspec.ui.target
++
++/** A composition lifetime, independent of callback identity and retained ViewModel lifetime. */
++internal class TargetImageLease
++
++/** Identity represents an occurrence, including repeated selections of the same URI. */
++internal class TargetImageAuthorization internal constructor(internal val lease: TargetImageLease?)
++
++/** Serializes revocation and accepted effect bundles without cancelling already-entered saves. */
++internal class TargetImageOperationOwnership {
++    private val leases = mutableSetOf<TargetImageLease>()
++    private var current: TargetImageAuthorization? = null
++
++    @Synchronized fun <T> serialized(block: () -> T): T = block()
++    @Synchronized fun register(lease: TargetImageLease) { leases += lease }
++    @Synchronized fun release(lease: TargetImageLease) {
++        leases -= lease
++        if (current?.lease === lease) current = null
++    }
++    @Synchronized fun revoke() { current = null }
++    @Synchronized fun begin(lease: TargetImageLease? = null): TargetImageAuthorization? {
++        if (lease != null && lease !in leases) return null
++        return TargetImageAuthorization(lease).also { current = it }
++    }
++    @Synchronized fun accept(authorization: TargetImageAuthorization, block: () -> Unit) {
++        if (current === authorization && (authorization.lease == null || authorization.lease in leases)) block()
++    }
++}
++
++internal data class RegisterTargetImageLease(val lease: TargetImageLease) : TargetAnalysisUiAction
++internal data class ReleaseTargetImageLease(val lease: TargetImageLease) : TargetAnalysisUiAction
++internal data class BeginTargetImageAcquisition(
++    val lease: TargetImageLease,
++    val receive: (TargetImageAuthorization) -> Unit
++) : TargetAnalysisUiAction
++internal data class RunAuthorizedTargetImageEffect(
++    val authorization: TargetImageAuthorization,
++    val effect: () -> Unit
++) : TargetAnalysisUiAction
++internal data class SelectAuthorizedTargetImage(
++    val authorization: TargetImageAuthorization,
++    val uri: String,
++    val resetCalibration: Boolean = false
++) : TargetAnalysisUiAction
++internal data class PromoteAuthorizedTargetImageCopy(
++    val authorization: TargetImageAuthorization,
++    val uri: String
++) : TargetAnalysisUiAction
+--- baseline/feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetImageLaunchers.kt
++++ candidate/feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetImageLaunchers.kt
+@@ -10,21 +10,29 @@
+ import androidx.activity.result.contract.ActivityResultContracts
+ import androidx.compose.material3.SnackbarHostState
+ import androidx.compose.runtime.Composable
+-import androidx.compose.runtime.getValue
+-import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.DisposableEffect
+ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.rememberCoroutineScope
+-import androidx.compose.runtime.setValue
+ import androidx.compose.ui.platform.LocalContext
+ import com.eli.ballisticspec.core.ui.AppSnackbar
+ import com.eli.ballisticspec.core.ui.AppSnackbarManager
+ import com.eli.ballisticspec.core.ui.UiSnackbar
+ import com.eli.ballisticspec.data.util.TargetImageFileHelper
+ import com.eli.ballisticspec.ui.target.TargetAnalysisUiAction
++import com.eli.ballisticspec.ui.target.TargetImageLease
++import com.eli.ballisticspec.ui.target.TargetImageAuthorization
++import com.eli.ballisticspec.ui.target.RegisterTargetImageLease
++import com.eli.ballisticspec.ui.target.ReleaseTargetImageLease
++import com.eli.ballisticspec.ui.target.BeginTargetImageAcquisition
++import com.eli.ballisticspec.ui.target.RunAuthorizedTargetImageEffect
++import com.eli.ballisticspec.ui.target.SelectAuthorizedTargetImage
++import com.eli.ballisticspec.ui.target.PromoteAuthorizedTargetImageCopy
+ import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions
+ import com.google.mlkit.vision.documentscanner.GmsDocumentScanning
+ import com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult
++import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
+ import java.io.File
+ 
+ class TargetImageLaunchersHolder(
+@@ -42,195 +50,155 @@
+ ): TargetImageLaunchersHolder {
+     val context = LocalContext.current
+     val scope = rememberCoroutineScope()
+-    var isImportingPhoto by remember { mutableStateOf(false) }
+-
++    val lease = remember { TargetImageLease() }
++    DisposableEffect(lease) {
++        onAction(RegisterTargetImageLease(lease))
++        onDispose { onAction(ReleaseTargetImageLease(lease)) }
++    }
++    fun authorized(token: TargetImageAuthorization, effect: () -> Unit) {
++        onAction(RunAuthorizedTargetImageEffect(token, effect))
++    }
++    fun acquire(effect: (TargetImageAuthorization) -> Unit) {
++        onAction(BeginTargetImageAcquisition(lease, effect))
++    }
+     fun notifyUser(snackbar: UiSnackbar) {
+-        if (appSnackbarManager != null) {
+-            appSnackbarManager.showMessage(snackbar)
+-        } else if (snackbarHostState != null) {
+-            scope.launch {
+-                snackbarHostState.showSnackbar(snackbar.text.asString(context))
+-            }
+-        }
+-    }
+-
+-    val galleryLauncher = rememberLauncherForActivityResult(
+-        contract = ActivityResultContracts.PickVisualMedia()
+-    ) { uri: Uri? ->
+-        if (uri != null) {
+-            onAction(TargetAnalysisUiAction.SetTargetImageUri(uri.toString()))
+-            scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+-                try {
+-                    val cachedUri = TargetImageFileHelper(context, kotlinx.coroutines.Dispatchers.IO)
+-                        .copyUriToCacheFile(uri, "target_photo_")
+-                    if (cachedUri != uri) {
+-                        onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
+-                    }
+-                } catch (e: Exception) {
+-                    e.printStackTrace()
++        if (appSnackbarManager != null) appSnackbarManager.showMessage(snackbar)
++        else if (snackbarHostState != null) scope.launch {
++            snackbarHostState.showSnackbar(snackbar.text.asString(context))
++        }
++    }
++    fun copyImage(token: TargetImageAuthorization, uri: Uri, prefix: String) {
++        scope.launch(Dispatchers.IO) {
++            try {
++                val cachedUri = TargetImageFileHelper(context, Dispatchers.IO).copyUriToCacheFile(uri, prefix)
++                withContext(Dispatchers.Main.immediate) {
++                    if (cachedUri != uri) onAction(PromoteAuthorizedTargetImageCopy(token, cachedUri.toString()))
+                 }
+-            }
+-        }
+-    }
+-
+-    val mlKitScannerLauncher = rememberLauncherForActivityResult(
+-        contract = ActivityResultContracts.StartIntentSenderForResult()
+-    ) { result ->
+-        if (result.resultCode == Activity.RESULT_OK) {
+-            val scanResult = GmsDocumentScanningResult.fromActivityResultIntent(result.data)
+-            val scannedUri = scanResult?.pages?.firstOrNull()?.imageUri
+-                ?: result.data?.data
+-                ?: result.data?.clipData?.let { clip ->
+-                    if (clip.itemCount > 0) clip.getItemAt(0).uri else null
+-                }
+-
+-            if (scannedUri != null) {
+-                // Immediate display on canvas without blocking on disk copy
+-                onAction(TargetAnalysisUiAction.SetTargetImageUri(scannedUri.toString()))
+-                onAction(TargetAnalysisUiAction.ResetCalibration)
+-                notifyUser(AppSnackbar.Target.ScannedSuccessfully)
+-
+-                // Asynchronous background cache persist
+-                scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+-                    try {
+-                        val cachedUri = TargetImageFileHelper(context, kotlinx.coroutines.Dispatchers.IO)
+-                            .copyUriToCacheFile(scannedUri, "scanned_target_")
+-                        if (cachedUri != scannedUri) {
+-                            onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
++            } catch (e: Exception) { e.printStackTrace() }
++        }
++    }
++
++    // Managed results contain no launch occurrence ID. Immutable slots cover one
++    // outstanding result per contract; concurrent same-contract association and
++    // configuration/process-death ownership remain unverified.
++    val pending = remember { TargetImagePendingRequests() }
++    val galleryLauncher = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
++        val request = pending.gallery.also { pending.gallery = null }
++        if (request != null && uri != null) authorized(request.authorization) {
++            onAction(SelectAuthorizedTargetImage(request.authorization, uri.toString()))
++            copyImage(request.authorization, uri, "target_photo_")
++        }
++    }
++    val mlKitScannerLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
++        val request = pending.scanner.also { pending.scanner = null }
++        if (request != null) authorized(request.authorization) {
++            if (result.resultCode == Activity.RESULT_OK) {
++                val scanResult = GmsDocumentScanningResult.fromActivityResultIntent(result.data)
++                val scannedUri = scanResult?.pages?.firstOrNull()?.imageUri
++                    ?: result.data?.data
++                    ?: result.data?.clipData?.let { clip -> if (clip.itemCount > 0) clip.getItemAt(0).uri else null }
++                if (scannedUri != null) {
++                    onAction(SelectAuthorizedTargetImage(request.authorization, scannedUri.toString(), resetCalibration = true))
++                    notifyUser(AppSnackbar.Target.ScannedSuccessfully)
++                    copyImage(request.authorization, scannedUri, "scanned_target_")
++                } else notifyUser(AppSnackbar.Target.ImageLoadFailed)
++            }
++        }
++    }
++    val onLaunchMlKitScanner: () -> Unit = {
++        acquire { token ->
++            try {
++                val options = GmsDocumentScannerOptions.Builder()
++                    .setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_BASE_WITH_FILTER)
++                    .setGalleryImportAllowed(true).setPageLimit(1)
++                    .setResultFormats(GmsDocumentScannerOptions.RESULT_FORMAT_JPEG).build()
++                val scanner = GmsDocumentScanning.getClient(options)
++                val activity = context as? Activity
++                if (activity != null) scanner.getStartScanIntent(activity)
++                    .addOnSuccessListener { intentSender ->
++                        authorized(token) {
++                            pending.scanner = TargetImageRequest(token)
++                            mlKitScannerLauncher.launch(IntentSenderRequest.Builder(intentSender).build())
+                         }
+-                    } catch (e: Exception) {
+-                        e.printStackTrace()
+-                    }
+-                }
+-            } else {
+-                notifyUser(AppSnackbar.Target.ImageLoadFailed)
+-            }
+-        }
+-    }
+-
+-    val onLaunchMlKitScanner: () -> Unit = {
+-        try {
+-            val options = GmsDocumentScannerOptions.Builder()
+-                .setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_BASE_WITH_FILTER)
+-                .setGalleryImportAllowed(true)
+-                .setPageLimit(1)
+-                .setResultFormats(GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
+-                .build()
+-
+-            val scanner = GmsDocumentScanning.getClient(options)
+-            val activity = context as? Activity
+-            if (activity != null) {
+-                scanner.getStartScanIntent(activity)
+-                    .addOnSuccessListener { intentSender ->
+-                        mlKitScannerLauncher.launch(
+-                            IntentSenderRequest.Builder(intentSender).build()
+-                        )
+                     }
+                     .addOnFailureListener { e ->
+-                        e.printStackTrace()
+-                        val errorDetail = e.localizedMessage ?: "Scanner launch failed"
+-                        notifyUser(AppSnackbar.Target.DocumentScannerError(errorDetail))
++                        authorized(token) {
++                            e.printStackTrace()
++                            notifyUser(AppSnackbar.Target.DocumentScannerError(e.localizedMessage ?: "Scanner launch failed"))
++                        }
+                     }
+-            }
+-        } catch (e: Exception) {
+-            e.printStackTrace()
+-        }
+-    }
+-
+-    var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
+-
+-    val cameraLauncher = rememberLauncherForActivityResult(
+-        contract = ActivityResultContracts.TakePicture()
+-    ) { success: Boolean ->
+-        if (success) {
+-            tempCameraUri?.let { uri ->
+-                onAction(TargetAnalysisUiAction.SetTargetImageUri(uri.toString()))
+-            }
+-        } else {
+-            tempCameraUri?.path?.let { path ->
++            } catch (e: Exception) { e.printStackTrace() }
++        }
++    }
++    val cameraLauncher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success: Boolean ->
++        val request = pending.camera.also { pending.camera = null }
++        if (request != null) authorized(request.authorization) {
++            if (success) request.cameraUri?.let { onAction(SelectAuthorizedTargetImage(request.authorization, it.toString())) }
++            else request.cameraUri?.path?.let { path -> try { File(path).delete() } catch (_: Exception) { } }
++        }
++    }
++    val launchCamera: (TargetImageAuthorization) -> Unit = { token ->
++        authorized(token) {
++            try {
++                with(context) { TargetImageFileHelper.createCameraTempUri() }?.let { (photoFile, photoUri) ->
++                    pending.camera = TargetImageRequest(token, Uri.fromFile(photoFile))
++                    cameraLauncher.launch(photoUri)
++                }
++            } catch (e: Exception) {
++                e.printStackTrace()
++                notifyUser(AppSnackbar.Target.CameraPermissionRequired)
++            }
++        }
++    }
++    val cameraPermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean ->
++        val request = pending.permission.also { pending.permission = null }
++        if (request != null) authorized(request.authorization) {
++            if (isGranted) launchCamera(request.authorization)
++            else notifyUser(AppSnackbar.Target.CameraPermissionRequired)
++        }
++    }
++    val onTakeCameraPhoto: () -> Unit = {
++        acquire { token ->
++            val hasCameraPermission = context.checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
++            if (hasCameraPermission) launchCamera(token)
++            else {
++                pending.permission = TargetImageRequest(token)
++                cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
++            }
++        }
++    }
++    val fallbackGalleryLauncher = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
++        val request = pending.fallback.also { pending.fallback = null }
++        if (request != null && uri != null) authorized(request.authorization) {
++            onAction(SelectAuthorizedTargetImage(request.authorization, uri.toString()))
++            copyImage(request.authorization, uri, "target_photo_")
++        }
++    }
++    val onPickGalleryPhoto: () -> Unit = {
++        acquire { token ->
++            try {
++                pending.gallery = TargetImageRequest(token)
++                galleryLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
++            } catch (e: Exception) {
++                pending.gallery = null
++                e.printStackTrace()
+                 try {
+-                    File(path).delete()
+-                } catch (_: Exception) {
+-                }
+-            }
+-            tempCameraUri = null
+-        }
+-    }
+-
+-    val launchCamera: () -> Unit = {
+-        try {
+-            with(context) { TargetImageFileHelper.createCameraTempUri() }?.let { (photoFile, photoUri) ->
+-                tempCameraUri = Uri.fromFile(photoFile)
+-                cameraLauncher.launch(photoUri)
+-            }
+-        } catch (e: Exception) {
+-            e.printStackTrace()
+-            notifyUser(AppSnackbar.Target.CameraPermissionRequired)
+-        }
+-    }
+-
+-    val cameraPermissionLauncher = rememberLauncherForActivityResult(
+-        contract = ActivityResultContracts.RequestPermission()
+-    ) { isGranted: Boolean ->
+-        if (isGranted) {
+-            launchCamera()
+-        } else {
+-            notifyUser(AppSnackbar.Target.CameraPermissionRequired)
+-        }
+-    }
+-
+-    val onTakeCameraPhoto: () -> Unit = {
+-        val hasCameraPermission = context.checkSelfPermission(
+-            Manifest.permission.CAMERA
+-        ) == PackageManager.PERMISSION_GRANTED
+-
+-        if (hasCameraPermission) {
+-            launchCamera()
+-        } else {
+-            cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+-        }
+-    }
+-
+-    val fallbackGalleryLauncher = rememberLauncherForActivityResult(
+-        contract = ActivityResultContracts.GetContent()
+-    ) { sourceUri: Uri? ->
+-        if (sourceUri != null) {
+-            onAction(TargetAnalysisUiAction.SetTargetImageUri(sourceUri.toString()))
+-            scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+-                try {
+-                    val cachedUri = TargetImageFileHelper(context, kotlinx.coroutines.Dispatchers.IO)
+-                        .copyUriToCacheFile(sourceUri, "target_photo_")
+-                    if (cachedUri != sourceUri) {
+-                        onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))
+-                    }
+-                } catch (e: Exception) {
+-                    e.printStackTrace()
+-                }
+-            }
+-        }
+-    }
+-
+-    val onPickGalleryPhoto: () -> Unit = {
+-        try {
+-            galleryLauncher.launch(
+-                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+-            )
+-        } catch (e: Exception) {
+-            e.printStackTrace()
+-            try {
+-                fallbackGalleryLauncher.launch("image/*")
+-            } catch (fallbackEx: Exception) {
+-                fallbackEx.printStackTrace()
+-            }
+-        }
+-    }
+-
+-    return remember(onPickGalleryPhoto, onTakeCameraPhoto, onLaunchMlKitScanner, isImportingPhoto) {
+-        TargetImageLaunchersHolder(
+-            onPickGalleryPhoto = onPickGalleryPhoto,
+-            onTakeCameraPhoto = onTakeCameraPhoto,
+-            onLaunchMlKitScanner = onLaunchMlKitScanner,
+-            isImportingPhoto = isImportingPhoto
+-        )
++                    pending.fallback = TargetImageRequest(token)
++                    fallbackGalleryLauncher.launch("image/*")
++                } catch (fallbackEx: Exception) { pending.fallback = null; fallbackEx.printStackTrace() }
++            }
++        }
++    }
++    return remember(onPickGalleryPhoto, onTakeCameraPhoto, onLaunchMlKitScanner) {
++        TargetImageLaunchersHolder(onPickGalleryPhoto, onTakeCameraPhoto, onLaunchMlKitScanner)
+     }
+ }
++
++private data class TargetImageRequest(val authorization: TargetImageAuthorization, val cameraUri: Uri? = null)
++private class TargetImagePendingRequests {
++    var gallery: TargetImageRequest? = null
++    var fallback: TargetImageRequest? = null
++    var scanner: TargetImageRequest? = null
++    var camera: TargetImageRequest? = null
++    var permission: TargetImageRequest? = null
++}

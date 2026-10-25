@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scope": "author structural checks only; not independent join",
+  "extractor_ast": "PASS",
+  "duplicate_nonfinite_rejection": "PASS",
+  "pointer_map_leaf_coverage": 919,
+  "json_type_binary64_roundtrip": "PASS",
+  "final_extractor_in_memory_byte_reproduction": "PASS",
+  "exclusive_create_refusal": "PASS",
+  "five_source_pins_unchanged": "PASS",
+  "checkpoint_manifest_and_all_records_unchanged": "PASS",
+  "tracked_and_staged_diffs_byte_unchanged": "PASS",
+  "resource_bytes": 155092,
+  "resource_sha256": "8434233630CAB71EEDBFE99E6A03E24182176926A47EF3D98B337FDF989FA155",
+  "native": "NOT_RUN",
+  "kotlin_compile": "NOT_RUN",
+  "independent_high_join": "NOT_RUN",
+  "first_extractor_attempt": "exit1 wrong status assertion; no publication",
+  "successful_extraction": {
+    "path": "core/domain/src/test/resources/wez-wind-reference-convergence-v2-strict-derived.json",
+    "bytes": 155092,
+    "sha256": "8434233630CAB71EEDBFE99E6A03E24182176926A47EF3D98B337FDF989FA155",
+    "cases": 21
+  }
+}

@@ -1,0 +1,13 @@
+--- docs/audits/math/inventory.md before
++++ docs/audits/math/inventory.md appended
+@@ -346,3 +346,10 @@
+ Existing T13 attaches the repaired BitmapFactory orientation spans in `core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt:applyDocumentScan` (all SDKs) and `feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasBitmapDecoder.kt:decodeTargetImageSafely` (legacy SDK 26-27 and newer fallback). EXIF orientation is unitless; existing manual/base rotation is degrees; bitmap dimensions/coordinates remain pixels. Horizontal reflection precedes clockwise EXIF/manual rotation. Exact symbols and outside-span proofs are in the [source packet](reference/t13-final-source-review-packet.json).
+ 
+ Actual SDK 27 decoder 10/5 and SDK 34 warp 10/5 RED become unchanged 10+10 PASS, with existing sampling 6 and warp 9 compatibility PASS. Source-inspected orientation arithmetic is constant; actual image processing scales with input/output work. Normal-path nine-sample timings are observational, not reflected-path/runtime-allocation/device certification. No new case ID: current 102, original 99 and O05/W21/W22 dated history remain unchanged. The initial nonmirrored PASS/mirror UNVERIFIED row is retained. Physical codec/provider/camera parity, modern/fallback integration and wider crop/ownership/final-source checks remain open.
++
++
++## T02 current pan-bound attachment, 2026-10-11
++
++Existing T02 now attaches `feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasPanClamp.kt:clampTargetCanvasPan`, actual `TargetCanvasOverlay` owner zoom/sidebar/size callbacks and both `TargetCanvasGestureHandler.detectTargetCanvasGestures` clamp sites. Units are viewport/pan physical px and dimensionless zoom; unchanged Float centered bounds produce clamped Offset. The tightly coupled shared expression replaces the existing T02 bounds, without a new inventory ID. Read-only internal semantics metadata exposes existing owner values for regression; it does not create a public state/action API.
++
++Actual nine-case native baseline 9/3 becomes unchanged 9 PASS; six new helper FIRST references and existing coordinate 4/metrics 8 pass, total 27. Three first panX deficits are reproduced, with later panY coverage qualified; six controls already pass. Source arithmetic is constant, inherited gesture hit checks remain O(impacts), and runtime/allocation/device/DI/pinch execution is NOT_RUN. Current 102/original 99 and dated O05/W21/W22 history remain unchanged. Invalid viewport/zoom policies, T03/T15 and final-source reconciliation remain open.

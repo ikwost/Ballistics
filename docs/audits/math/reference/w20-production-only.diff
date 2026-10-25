@@ -1,0 +1,68 @@
+--- feature\sniper\impl\src\main\java\com\eli\ballisticspec\feature\sniper\ui\components\SniperLargeTurretDialView.kt
++++ feature\sniper\impl\src\main\java\com\eli\ballisticspec\feature\sniper\ui\components\SniperLargeTurretDialView.kt
+@@ -84,9 +84,6 @@
+     val elevClicks = solution?.dialClicksElevation ?: 0
+     val elevDir = solution?.dialDirectionElevation ?: "UP"
+     val elevAngle = if (isMil) (solution?.elevationMil ?: 0f) else (solution?.elevationMoa ?: 0f)
+-    val clicksPerRev = if (isMil) 100 else 60 // 10 MIL/rev (0.1 MIL clicks) or 15 MOA/rev (1/4 MOA clicks)
+-    val elevRevs = abs(elevClicks) / clicksPerRev
+-    val elevRemainder = abs(elevClicks) % clicksPerRev
+ 
+     // Windage metrics
+     val windClicks = solution?.dialClicksWindageAvg ?: 0
+@@ -153,7 +150,7 @@
+                     clicks = abs(elevClicks),
+                     angularValue = abs(elevAngle),
+                     angularUnit = angularUnit,
+-                    revLabel = if (elevRevs > 0) "REV $elevRevs + $elevRemainder clk" else "REV 0 ($elevRemainder clk)",
++                    revLabel = "",
+                     subLabel = if (isMetric) {
+                         "${"%.1f".format(solution?.linearDropCm ?: 0f)} cm drop"
+                     } else {
+@@ -286,7 +283,6 @@
+                 contentAlignment = Alignment.Center
+             ) {
+                 val knobDiameter = (maxWidth * 0.65f).coerceIn(70.dp, 88.dp)
+-                val primaryColor = MaterialTheme.colorScheme.primary
+                 val outlineColor = MaterialTheme.colorScheme.outlineVariant
+ 
+                 Box(
+@@ -322,17 +318,6 @@
+                             )
+                         }
+ 
+-                        // Progress arc indicating fraction of revolution
+-                        val fraction = (clicks % 100) / 100f
+-                        drawArc(
+-                            color = primaryColor,
+-                            startAngle = -90f,
+-                            sweepAngle = fraction * 360f,
+-                            useCenter = false,
+-                            topLeft = Offset(center.x - radius, center.y - radius),
+-                            size = androidx.compose.ui.geometry.Size(radius * 2f, radius * 2f),
+-                            style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round)
+-                        )
+                     }
+ 
+                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
+@@ -370,12 +355,14 @@
+                 color = MaterialTheme.colorScheme.primary
+             )
+ 
+-            Text(
+-                text = revLabel,
+-                style = MaterialTheme.typography.labelSmall.withTabularDigits(),
+-                fontWeight = FontWeight.SemiBold,
+-                color = MaterialTheme.colorScheme.onSurfaceVariant
+-            )
++            if (revLabel.isNotEmpty()) {
++                Text(
++                    text = revLabel,
++                    style = MaterialTheme.typography.labelSmall.withTabularDigits(),
++                    fontWeight = FontWeight.SemiBold,
++                    color = MaterialTheme.colorScheme.onSurfaceVariant
++                )
++            }
+ 
+             Text(
+                 text = subLabel,

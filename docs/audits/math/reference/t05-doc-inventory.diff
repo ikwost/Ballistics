@@ -1,0 +1,13 @@
+--- docs/audits/math/inventory.md before
++++ docs/audits/math/inventory.md appended
+@@ -332,3 +332,10 @@
+ [Bounded checkpoint](report.md#t17-and-t04-physical-direction-glyph-checkpoint-2026-10-10) records Filled arrows/rotation for physical directions, explicit CCW flip and retained AutoMirrored navigation Undo. New actual TargetPhysicalDirectionRtlTest has 12 methods: adequate 12 / 7 RED -> 12 GREEN plus existing RotateTargetImageUseCaseTest 3/ImageTransformUtilTest 4 PASS. Seven rendering cases span three files; five controls and confirmation/photo callbacks already pass baseline. Tag-only metadata is separately reviewed, and only PNG output-prefix bytes differ between final RED/GREEN fixtures.
+ 
+ Original T17 numerical/T16 integration findings and tie/nonfinite policies are not closed by icon coverage; T04 normalized rotation and zero-canvas/reinit policies are not changed. Full/compact public component tests do not establish entire screen/device/input/language integration. Static selection is source-inspected, not measured frame latency/allocation; device evidence, remaining cases and current-source final reconciliation stay open.
++
++
++## T05 current nearest-pin attachment, 2026-10-10
++
++Existing T05 now attaches the explicit image-aware `PlaceCalibrationPointUseCase.invoke(calibration, point, imageAspectRatio)` and actual `TargetAnalysisViewModel.handleCanvasTap` CALIBRATE_SCALE caller. Units are normalized Float points plus dimensionless positive finite width/height aspect, promoted Double image-relative squared distance and selected reference-point identity. The retained two-argument overload keeps its original normalized Euclidean behavior and ABI. Independent source symbols and caller proof are in the [T05 source packet](reference/t05-final-source-review-packet.json).
++
++Actual VM 27/2 RED becomes unchanged 27 PASS; four legacy core methods plus seven new overload references pass 11. The 22 existing VM methods and all prior inventory bytes remain unchanged; tentative frozen 21 count is historical and qualified. No new case ID: current 102/original 99 and O05/W21/W22 history remain. Two-pin arithmetic is constant source cost; timing/allocation/device/field calibration NOT_RUN. Wider T05 surrogate/separation behavior and final source reconciliation remain open.

@@ -1,0 +1,35 @@
+{
+  "stored_float_products": [
+    {
+      "input": 7045550080,
+      "coefficient": 0.3048,
+      "converted": 2147483648.0
+    },
+    {
+      "input": 654553024,
+      "coefficient": 3.2808399,
+      "converted": 2147483648.0
+    },
+    {
+      "input": 299.46600341796875,
+      "coefficient": 3.2808399,
+      "converted": 982.5
+    },
+    {
+      "input": 305,
+      "coefficient": 3.2808399,
+      "converted": 1000.6561889648438
+    },
+    {
+      "input": 306,
+      "coefficient": 3.2808399,
+      "converted": 1003.93701171875
+    }
+  ],
+  "Int_bounds_exact": [
+    -2147483648,
+    2147483647
+  ],
+  "Float_Int_MAX": 2147483648,
+  "method": "Independent Python stdlib binary32 pack/unpack; exact Float operands multiply with <=48-bit significand product in binary64 then one binary32 rounding. No Kotlin/import/app output. Fixed references before tests."
+}

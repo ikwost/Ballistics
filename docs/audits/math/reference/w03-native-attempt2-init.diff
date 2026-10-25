@@ -1,0 +1,11 @@
+--- docs\audits\math\reference\w03-koin-compile-safety.init.gradle
++++ docs\audits\math\reference\w03-koin-dsl-attempt2.init.gradle
+@@ -4,7 +4,7 @@
+     if (project.path == ':app') {
+         def observed = false
+         def record = { fields ->
+-            def artifact = new File(project.rootDir, 'docs/audits/math/reference/w03-koin-dsl-attempt1-diagnostic.json')
++            def artifact = new File(project.rootDir, 'docs/audits/math/reference/w03-koin-dsl-attempt2-diagnostic.json')
+             def json = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(fields)) + '\n'
+             java.nio.file.Files.write(artifact.toPath(), json.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                 java.nio.file.StandardOpenOption.CREATE_NEW, java.nio.file.StandardOpenOption.WRITE)

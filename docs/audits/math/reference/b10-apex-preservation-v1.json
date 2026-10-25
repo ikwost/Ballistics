@@ -1,0 +1,29 @@
+{
+  "production": {
+    "status": "PASS",
+    "count": 750,
+    "changed": []
+  },
+  "history": {
+    "status": "PASS",
+    "count": 5999,
+    "changed": []
+  },
+  "docs": {
+    "status": "PASS",
+    "count": 6,
+    "changed": []
+  },
+  "docs_prefix": {
+    "docs/audits/math/report.md": true,
+    "docs/audits/math/evidence.md": true,
+    "docs/audits/math/inventory.md": true,
+    "docs/features/ballistic-table.md": true,
+    "docs/architecture/implementation-status.md": true,
+    "docs/audit-remediation.md": true
+  },
+  "unrelated_tracked_dirty_diff": {
+    "status": "PASS",
+    "note": "New untracked test/evidence are separate; tracked dirty diff remains exact"
+  }
+}

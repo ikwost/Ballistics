@@ -1,0 +1,11 @@
+{
+  "focused": "PASS70 exit0",
+  "full_helpers": "PASS576 exit0",
+  "ordinary_docs": "PASS; original46 wind errors resolved",
+  "embedded_okf_project": "FAIL2 exit1; original frozen Gaussian reports missing sources",
+  "embedded_indexes": "NOT_RUN; wrapper stopped at project failure",
+  "standalone_indexes": "PASS exit0",
+  "strings": "NOT_RUN; no resource changes",
+  "native_math_ui": "NOT_RUN; scope",
+  "next_metadata": "AUTHORIZED separate repair pending fresh HIGH plan; next-metadata-handoff.json"
+}

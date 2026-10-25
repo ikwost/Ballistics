@@ -1,0 +1,17 @@
+{
+    "completed_utc":  "2026-10-12T10:19:01.5141882Z",
+    "started_utc":  "2026-10-12T10:18:39.4601196Z",
+    "fresh_xml":  [
+                      {
+                          "tests":  "9",
+                          "skipped":  "0",
+                          "errors":  "0",
+                          "file":  "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\b10-nearzero-downstream-BallisticTableScreenTest-v2-testDebugUnitTest.xml",
+                          "failures":  "0"
+                      }
+                  ],
+    "class":  "BallisticTableScreenTest",
+    "native_exit":  0,
+    "di_correctness":  "NOT_RUN temporary Koin bypass",
+    "module":  ":feature:ballistics:impl"
+}

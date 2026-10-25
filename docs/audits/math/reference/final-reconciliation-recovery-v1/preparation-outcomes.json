@@ -1,0 +1,31 @@
+{
+  "attempts": "One assertion failure for expected delta; no product, gate or native failure claimed.",
+  "authority": "Prior reviews are recorded with original locators or attributed direct transport. Recorder has not granted fresh HIGH approval.",
+  "captureQualification": "Exit/outcome transcription from tool responses; no fabricated raw stdout stream or execution timestamps.",
+  "corrections": [
+    "Original content blocks use input_text; extractor corrected without changing archived raw bytes.",
+    "Derived JSON reparsed with explicit UTF8 after exploratory Windows default-encoding decode; original raw and complete payload bytes unchanged.",
+    "Expected95/3/348 row-delta assertion failed with actual94/3/349; exact EngagementRangeCard comparison proves reason already correct. Rejected mojibake lead; no change to that route.",
+    "First finalization renderer import exited2: OKF setup error No module named vendor. Classified prerequisite tooling NOT_EXECUTED; added existing scripts/okf module search path, no installation. Corrected finalization exit0."
+  ],
+  "gates": "NOT_RUN by bounded data-recording instruction; no helper/application changes.",
+  "recordedCommands": [
+    {
+      "command": "& ./.venv-docs/Scripts/python.exe -B docs/audits/math/reference/final-reconciliation-recovery-v1/record_recovery.py",
+      "exits": [
+        1,
+        0
+      ],
+      "meaning": "Expected delta assertion then corrected actual byte-equality projection PASS"
+    },
+    {
+      "command": "& ./.venv-docs/Scripts/python.exe -B docs/audits/math/reference/final-reconciliation-recovery-v1/finalize_recovery.py",
+      "exits": [
+        2,
+        0
+      ],
+      "meaning": "Renderer import prerequisite then corrected existing module path; targeted preservation/rendering PASS"
+    }
+  ],
+  "status": "PASS after bounded preparation corrections"
+}

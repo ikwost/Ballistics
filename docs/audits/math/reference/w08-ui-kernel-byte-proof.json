@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "kernel_original_suffix_sha256": "07032472B7ECEAB4F6C75011222773DDB7B1CB5F6D2F0378E0660C1164DAC925",
+  "kernel_bytes": 8780,
+  "kernel_definitions_byte_exact": true,
+  "active_scatter_call_byte_exact": true,
+  "scatter_call_sha256": "11C5692067682F499048C38053177CA24DB78E190BEBAA57F2C8CB51DE44DB5C",
+  "source": "Only resources/summarycaption+factor+notes and appended label helper. Shape/ellipse/H-V bars/units/physical viewport unaffected.",
+  "public19_test_unchanged": true
+}

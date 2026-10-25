@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.usecase.ResolveBallisticTrajectoryParamsUseCaseTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-10-08T13:57:28.708Z" hostname="ELIYAHUOST" time="0.068">
+  <properties/>
+  <testcase name="local metric override converts imperial profile zero distance" classname="com.eli.ballisticspec.domain.usecase.ResolveBallisticTrajectoryParamsUseCaseTest" time="0.052"/>
+  <testcase name="falls back to preset default velocity when calibration velocity is out of bounds" classname="com.eli.ballisticspec.domain.usecase.ResolveBallisticTrajectoryParamsUseCaseTest" time="0.001"/>
+  <testcase name="merges profile into params when active profile is present" classname="com.eli.ballisticspec.domain.usecase.ResolveBallisticTrajectoryParamsUseCaseTest" time="0.004"/>
+  <testcase name="honors manual overrides over profile defaults" classname="com.eli.ballisticspec.domain.usecase.ResolveBallisticTrajectoryParamsUseCaseTest" time="0.005"/>
+  <testcase name="selected ammo preset mass takes precedence over calibration mass" classname="com.eli.ballisticspec.domain.usecase.ResolveBallisticTrajectoryParamsUseCaseTest" time="0.0"/>
+  <testcase name="display unit change does not raise short physical zero to ten new units" classname="com.eli.ballisticspec.domain.usecase.ResolveBallisticTrajectoryParamsUseCaseTest" time="0.0"/>
+  <testcase name="converts calibration feet per second velocity to meters per second" classname="com.eli.ballisticspec.domain.usecase.ResolveBallisticTrajectoryParamsUseCaseTest" time="0.0"/>
+  <testcase name="selected ammo preset mass takes precedence over active profile mass" classname="com.eli.ballisticspec.domain.usecase.ResolveBallisticTrajectoryParamsUseCaseTest" time="0.001"/>
+  <testcase name="respects calibration meters per second velocity without conversion" classname="com.eli.ballisticspec.domain.usecase.ResolveBallisticTrajectoryParamsUseCaseTest" time="0.0"/>
+  <testcase name="imperial table converts metric calibration zero distance" classname="com.eli.ballisticspec.domain.usecase.ResolveBallisticTrajectoryParamsUseCaseTest" time="0.0"/>
+  <testcase name="falls back to target calibration when no profile active" classname="com.eli.ballisticspec.domain.usecase.ResolveBallisticTrajectoryParamsUseCaseTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

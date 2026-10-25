@@ -1,0 +1,12 @@
+--- docs/audits/math/reference/w02-doc-before-implementation-status.md.snapshot
++++ docs/architecture/implementation-status.md
+@@ -167,3 +167,9 @@
+ Actual controlled-theme old/repaired native 15 / 12 RED -> 15 / 15 GREEN precedes final fresh 4 / 12 / 15 / 11 / 2 (44) PASS. Original/first-repair/diagnostic failures retain background-confounded history, and a diagnostic filename configuration failure is NOT_EXECUTED, not behavioral RED. This supersedes the previous resource-blocked/native-unexecuted stage; external resource prerequisites remain outside writer ownership. Initial W22 audit adds current case 102 while preserving original 99, O05 history 100 and W21 history 101.
+ 
+ O(n) identity-cached mean and O(1) projection are source-cost evidence only; UI runtime/allocation and hardware/GPU are NOT_RUN. In-place mutation is unsupported, compensated sums do not promise universal exactness, rounded factors do not certify rank-specific/non-Gaussian coverage, and Float representability does not certify subpixel/offscreen precision. DI correctness under native Koin bypass, W08, W21, malformed private viewport policy, current-source reconciliation and empirical field accuracy remain open. W02 preparation has high PASS with source unmodified. W07 partial docs 02AFE5 and B11 docs 8CE776 have final high PASS; this new documentation batch awaits its own review.
++
++## APP-07 separate tall-target representability boundary, 2026-10-08
++
++The [W02 checkpoint](../audits/math/report.md#w02-tall-target-representability-checkpoint-2026-10-08---bounded-pass) has high bounded source/test PASS: finite positive range/observation, finite 0 < theta < PI/2 and finite positive expected/SSF/TCV are required without altering exact formulas or public types. Supported subnormal ratios remain accepted; no cap is imposed. Actual dedicated 17 / 10 RED -> 17 / 17 retained-original GREEN XML and fresh existing Vector 4 / 4 pass. Its initial dedicated-test-exists claim was inaccurate and is qualified in current inventory prose.
++
++No live caller/Koin integration or HUD/calibration claim follows. O(1) guard cost is source evidence only; timing/allocation and measured scope accuracy are NOT_RUN. Current count 102 and historical matrices remain. W07/W22 docs B934A4 have final high PASS, with original frozen pending metadata retained. W08/W21, current-source reconciliation and broader empirical/device context remain unresolved.

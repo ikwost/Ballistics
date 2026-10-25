@@ -1,0 +1,10 @@
+{
+    "class":  "VelocityStringBoundaryTest",
+    "module":  ":core:model",
+    "command":  "\u0026 ./scripts/agent/run_test.ps1 -Class VelocityStringBoundaryTest -Module :core:model -q",
+    "native_exit":  0,
+    "started_utc":  "2026-10-13T16:42:07.5814083Z",
+    "ended_utc":  "2026-10-13T16:42:08.4521963Z",
+    "init_script":  false,
+    "di_bypass":  false
+}

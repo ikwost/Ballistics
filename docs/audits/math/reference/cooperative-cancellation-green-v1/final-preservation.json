@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "inherited_count": 11918,
+  "current_count": 11918,
+  "unchanged_count": 11911,
+  "changed": [
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SimulateWezHitProbabilityUseCase.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ValidateTrajectoryTruingUseCase.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt",
+    "docs/audits/math/reference/index.md"
+  ],
+  "added": [],
+  "missing": [],
+  "state": {
+    "head": {
+      "path": "docs/audits/math/reference/cooperative-cancellation-green-v1/final-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    "staged": {
+      "path": "docs/audits/math/reference/cooperative-cancellation-green-v1/final-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "unstaged": {
+      "path": "docs/audits/math/reference/cooperative-cancellation-green-v1/final-unstaged.patch",
+      "bytes": 5770797,
+      "sha256": "066B2801939232CED18F1CEA302107EA203E611FFB0F2F5DC8100E2DB8367A47"
+    },
+    "index": {
+      "path": ".git/index",
+      "bytes": 112704,
+      "sha256": "250A6A2A60D5B9754AD9FBCC6C3E1E8966124ED9CC01A6E4CF2F3ACBC4F63EE4"
+    },
+    "shared_indexes": []
+  },
+  "head_index_shared_indexes_staged_unchanged": true,
+  "actual_unstaged_equals_baseline": false,
+  "actual_unstaged_equals_after_native": true,
+  "note": "Six authorized production changes plus generated reference index; actual unstaged diff is recorded, not asserted unchanged against pre-repair baseline.",
+  "protected": [
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperCooperativeCancellationTest.kt",
+      "bytes": 16536,
+      "sha256": "FAB9F78F70E6C71282C8FE202B3119CEA9B35A01569CC445323A61F24ED1F494"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezCooperativeCancellationTest.kt",
+      "bytes": 3837,
+      "sha256": "1E6871DEA53B61CC2CF891B202D7BE82605F55E46AFA1750DBFE673BA0FB5729"
+    },
+    {
+      "path": "core/domain/src/test/resources/cooperative-cancellation/uncancelled-v1.json",
+      "bytes": 229834,
+      "sha256": "804D346619C1537FB87604EEC7F71D0898997EFB4BFFFDB90D4D6A9AB0DDBD31"
+    }
+  ],
+  "production": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
+      "bytes": 28876,
+      "sha256": "E9697F8F3E81A2A98A33E707CA8044738481A3F832C905496654C26177FE3B95"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt",
+      "bytes": 29341,
+      "sha256": "A3F4FC96AD31953E8F08307228E746784C2DBF9BA4AC8EDD392B44D1913A6EC9"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+      "bytes": 18939,
+      "sha256": "A5EBFC8A47C66AC32B218BF1E2AB87B38FC1FECE0CE1066B3BEA8C52E410C71B"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt",
+      "bytes": 5401,
+      "sha256": "4E9DD0A93293D82952E898BC9A5201E7133F0ED1A47EF9463CEF2C9DAEBC8EF2"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SimulateWezHitProbabilityUseCase.kt",
+      "bytes": 1475,
+      "sha256": "207B70DF7E168C517F8F14E0AFE6BA4EF7D34B2D58854AFCF0E97254461534D7"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ValidateTrajectoryTruingUseCase.kt",
+      "bytes": 12047,
+      "sha256": "123C53F41A8FE896C2C438DEA6CC46EB16828C5191216295D63E1FE86EC2ABC2"
+    }
+  ]
+}

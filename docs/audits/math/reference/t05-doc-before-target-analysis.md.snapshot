@@ -1,0 +1,49 @@
+---
+type: Feature Contract
+title: Target analysis
+description: Describes target-photo calibration, impact marking, and perspective crop behavior.
+tags: [target, calibration, photo]
+sources:
+  - resource: ../../feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetDomainStateHolder.kt
+  - resource: ../../feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetScannerQuadUtil.kt
+  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt
+  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/util/TargetImageFileHelper.kt
+status: stable
+---
+
+# Target analysis
+
+Calibration, aim point, and impacts use normalized image coordinates where their
+models define them. Rendering and hit testing convert through aspect fit, pan, and
+zoom. Perspective-crop corners cross a separate display-coordinate boundary. The
+[coordinate decision](../architecture/ADR-005-target-canvas-coordinates.md) explains
+why those transforms are explicit.
+
+`TargetDomainStateHolder` owns groups and image state beneath the ViewModel; the
+active-session repository holds calibration in process-local state. Saving a target
+summary does not itself reset the session. See [data lifetime](../architecture/data-layer.md)
+and APP-01 in the [requirements register](../architecture/implementation-status.md).
+
+Camera temporary images use the FileProvider cache root. ML Kit document scanner
+components require a first-use Google Play services download; camera, gallery, and
+manual crop remain separate paths. System PhotoPicker controls vary by device.
+
+Corner editing checks convexity with consistently signed nonzero cross products
+and accepts either winding. The crop execution path now checks finite, ordered,
+strictly convex corners before and after clipping and rejects a failed
+`setPolyToPoly` transform. A positive subpixel quad remains valid under the existing
+100–2048 px output policy; no minimum-area policy has been established. Utility-local
+bitmap and file cleanup and ordinary failure UI passed the bounded
+[T14 review](../audits/math/report.md). The scanner adapter and use case now return
+without extra dispatcher switches after the utility publishes the JPEG; queued
+late-cancellation regressions passed. One Android emulator cyclic-color crop passed.
+APP-08 still tracks fault injection, wider device rendering, and performance evidence.
+Keep calibration, aim, and impact editing modes distinct, and treat physical
+image coordinates independently of RTL layout.
+
+
+## Physical target controls and RTL, 2026-10-10
+
+[T17/T04 checkpoint](../audits/math/report.md#t17-and-t04-physical-direction-glyph-checkpoint-2026-10-10) records the bounded physical-glyph repair. Full turret LEFT/RIGHT prescriptions, compact wind arrows, CW/CCW turret guidance and photo clockwise rotation use Filled icons independent of ambient RTL. CCW still explicitly flips RotateRight; navigation Undo remains AutoMirrored. Up/down, confirmation state/callbacks, image coordinates, layout and all existing numerical calculations are preserved. The +/-7 fixtures are displayed prescriptions; tapping a turret confirms rather than adjusting a signed count.
+
+Actual controlled SDK34 desktop native 12 regressions and existing rotation 3/normalized transform 4 tests pass. This includes baseline-PASS confirmation callbacks and photo callback 90/180 with positive canvas bounds; it does not repair or redefine zero-canvas rotation/reinitialization. Only output capture prefixes differ between adequate RED/GREEN assertions. No resources, public API, schema, quantization or calibration math change occurs. Physical device/touch/full-language integration and UI timing/allocation remain NOT_RUN; broader APP-01/APP-08 and numerical audit policies remain open.

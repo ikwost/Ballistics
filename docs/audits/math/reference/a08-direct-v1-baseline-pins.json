@@ -1,0 +1,68 @@
+[
+    {
+        "snapshot":  "docs\\audits\\math\\reference\\a08-direct-v1-before-feature_shottimer_impl_src_main_java_com_eli_ballisticspec_shottimer_ui_components_ParTimeDialog.kt.snapshot",
+        "path":  "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ParTimeDialog.kt",
+        "sha256":  "48CB78A56101E7149B6754421C2FAFCAF631C424AE3A8ECD2032FCC5192FBE85",
+        "bytes":  4414
+    },
+    {
+        "snapshot":  "docs\\audits\\math\\reference\\a08-direct-v1-before-feature_shottimer_impl_src_main_java_com_eli_ballisticspec_shottimer_service_ShotTimerService.kt.snapshot",
+        "path":  "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerService.kt",
+        "sha256":  "9ADD4E7BC66783CC127E3196B0C329304230F164EB6FDD123BEBA0A07897B40D",
+        "bytes":  22420
+    },
+    {
+        "snapshot":  "docs\\audits\\math\\reference\\a08-direct-v1-before-feature_shottimer_impl_src_main_java_com_eli_ballisticspec_shottimer_audio_ShotDetector.kt.snapshot",
+        "path":  "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt",
+        "sha256":  "880D1732A62400961F5BEA021764970F31C3E4FD0263B3A2069F44141C62D4AF",
+        "bytes":  18950
+    },
+    {
+        "snapshot":  "docs\\audits\\math\\reference\\a08-direct-v1-before-feature_shottimer_impl_src_main_java_com_eli_ballisticspec_shottimer_ui_state_ShotTimerConfigManager.kt.snapshot",
+        "path":  "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/state/ShotTimerConfigManager.kt",
+        "sha256":  "B8A3C6716C26A131A0E31A624AE13AA200B48AE0D0AEDCE114F51878267B51D0",
+        "bytes":  4311
+    },
+    {
+        "snapshot":  "docs\\audits\\math\\reference\\a08-direct-v1-before-feature_shottimer_impl_src_main_java_com_eli_ballisticspec_shottimer_ui_ShotTimerViewModel.kt.snapshot",
+        "path":  "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerViewModel.kt",
+        "sha256":  "74344EAAC32D91773DA2B8D0A5DB501FCDAEBB9CC3A21FB5312254BD64486011",
+        "bytes":  17267
+    },
+    {
+        "snapshot":  "docs\\audits\\math\\reference\\a08-direct-v1-before-docs_audits_math_report.md.snapshot",
+        "path":  "docs/audits/math/report.md",
+        "sha256":  "A6D8EF89E097AC4844B21A713B88FF57570E4E7095B003F1D52538F03C9581A5",
+        "bytes":  279410
+    },
+    {
+        "snapshot":  "docs\\audits\\math\\reference\\a08-direct-v1-before-docs_audits_math_evidence.md.snapshot",
+        "path":  "docs/audits/math/evidence.md",
+        "sha256":  "8A7FD638113AE0BC3695E3B2514A4FC150D68B26317B96DC15A16FFB2D8E46D9",
+        "bytes":  138901
+    },
+    {
+        "snapshot":  "docs\\audits\\math\\reference\\a08-direct-v1-before-docs_audits_math_inventory.md.snapshot",
+        "path":  "docs/audits/math/inventory.md",
+        "sha256":  "606EF46F646CBC7AF6B6E4A43FC4DCAB007BD2F1EA959A7244F770046565EB2B",
+        "bytes":  96823
+    },
+    {
+        "snapshot":  "docs\\audits\\math\\reference\\a08-direct-v1-before-docs_features_shot-timer.md.snapshot",
+        "path":  "docs/features/shot-timer.md",
+        "sha256":  "41C313357F9391F8FCEC3C53A771571AF4370EFF12AC45B7E273AA6E2BFFF4EE",
+        "bytes":  3105
+    },
+    {
+        "snapshot":  "docs\\audits\\math\\reference\\a08-direct-v1-before-docs_architecture_implementation-status.md.snapshot",
+        "path":  "docs/architecture/implementation-status.md",
+        "sha256":  "3F4BE9868A6FA6AF2E54BC5D57EB697B6BF5BD5923F9D5FBC7FA082CB63FFF8D",
+        "bytes":  69285
+    },
+    {
+        "snapshot":  "docs\\audits\\math\\reference\\a08-direct-v1-before-docs_audit-remediation.md.snapshot",
+        "path":  "docs/audit-remediation.md",
+        "sha256":  "037DDE7C942DF00E38045BAB79C279054CD657EC4D4939B9A104D15139AD4B3D",
+        "bytes":  50641
+    }
+]

@@ -1,0 +1,23 @@
+{
+    "fixture":  "175 grains CAL_308_WIN .308in BOLT_ACTION sight1.5in FPS2600 converted by existing helper to792.48mps G7BC.243 twist10in length1.25in zero100m15C1013.25hPa; target500m angles/cant/motion/latitude0; avg5gust6wind3h; additional calm and9h",
+    "null":  "G1BC.24362grFPS3100 sight1.5inch no twist/length default caliber rawRH",
+    "reference":  "Unchanged raw public overload input contract; not independent physical accuracy",
+    "equality":  "Exact full data-class equality profile/raw; zero tolerance flipped spin/AJ; all other fields identical except enumerated holds/clicks/dialdirections spin/AJ",
+    "pins":  [
+                 {
+                     "sha256":  "ED7581820346BE8F45FEEAA76B5AFEF3BE7C1EDBB30B071C53E24A142B5D525B",
+                     "path":  "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/SniperProfileTwistHandoffTest.kt"
+                 },
+                 {
+                     "sha256":  "468FC03607770733991B09BD42CE214B288ABF4DD957A16A391CAAD7AEDA4EF1",
+                     "path":  "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/AerodynamicJumpPublicationTest.kt"
+                 },
+                 {
+                     "sha256":  "A26745A4EE2F381827F92E21A190FA6E21D69530FE65CA768739625E1A38F907",
+                     "path":  "docs/audits/math/reference/b18-b19-red.init.gradle"
+                 }
+             ],
+    "plan":  "RED original source, HIGH exact source patch/inverse, GREEN frozen tests then named refs/postprocessing/publication/mapper",
+    "nonvacuous":  "finiteSg and absAJ/spin \u003e1e-6MIL, frozen before outputs",
+    "atmosphere":  "standardSeaLevel returns model defaults1013.25hPa15C50%RH speedSound340.3 DA0; solver recomputes moist density from T/P/RH; directionDegrees90 remains default even9h, actual clock controls solver"
+}

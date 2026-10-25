@@ -1,0 +1,35 @@
+{
+  "command_argv": [
+    "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\scripts\\agent\\run_test.ps1",
+    "-Module",
+    ":feature:shottimer:impl",
+    "-Class",
+    "BuzzerPlayerDurationBoundaryTest",
+    "-q"
+  ],
+  "started_utc": "2026-10-16T08:55:35.410583+00:00",
+  "ended_utc": "2026-10-16T08:55:44.815064+00:00",
+  "runner_exit": 0,
+  "xml_before": null,
+  "xml_after": {
+    "bytes": 5717,
+    "sha256": "99485100976792A9EEF885225608741BA38E8F32075F0BBD2BB53CCCC2B4C1DA"
+  },
+  "capture_scope": "Complete runner OS stdout/stderr; full suppressed Gradle streams UNAVAILABLE; no init/DI bypass",
+  "native_xml": {
+    "name": "com.eli.ballisticspec.shottimer.audio.BuzzerPlayerDurationBoundaryTest",
+    "tests": "13",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-10-16T08:55:37.538Z",
+    "hostname": "ELIYAHUOST",
+    "time": "7.049"
+  },
+  "system_text_provenance": "UTF8 encoded exact testsuite/system-out and system-err itertext; raw XML retained"
+}

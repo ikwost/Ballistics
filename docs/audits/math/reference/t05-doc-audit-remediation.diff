@@ -1,0 +1,13 @@
+--- docs/audit-remediation.md before
++++ docs/audit-remediation.md appended
+@@ -200,3 +200,10 @@
+ [Checkpoint](audits/math/report.md#t17-and-t04-physical-direction-glyph-checkpoint-2026-10-10) has high source/test PASS at `5C9A1F35...C8C8F17`: adequate desktop 12 / 7 RED -> 12 GREEN, plus unchanged rotation 3/coordinate 4 PASS. Only physical Filled arrow/RotateRight imports and references change in three components; explicit CCW and navigation Undo behavior remain. Callback/display arithmetic is preserved. Earlier mdpi fixture limitations/false-negative and the tag-only seam are retained as distinct history, not extra product defects.
+ 
+ U04 final documentation `815732DA...D7A25E` has high PASS; old frozen pending fields/prefixes remain. Original 102 audit history and wider work are preserved. Deferred device TODO: real RTL target controls, pointer hit geometry and photo interaction need device evidence because explicit desktop composition and semantic callbacks do not exercise hardware input or full app-language integration; no emulator is used. T17 numeric ties/nonfinite/T16 integration, T04 zero-canvas/reinit, timing/allocation, DI validation and final current-source reconciliation remain open or NOT_RUN. This documentation closure awaits its own high review.
++
++
++## T05 nearest calibration reference, 2026-10-10
++
++[T05 checkpoint](audits/math/report.md#t05-image-space-calibration-pin-checkpoint-2026-10-10) has high bounded source/test PASS: actual landscape/portrait pin selection 27/2 RED becomes unchanged VM 27 PASS; existing core 4 plus seven new analytical references pass 11. A new explicit image-aware overload and actual captured aspect caller correct only nearest-pin distance; the old two-argument body/ABI, initial placement and <= P1 tie are retained. Positive .005 aspect is supported with no floor or new invalid-point policy.
++
++Source/test artifacts are frozen; current documentation requires separate high review. T17/T04 docs A355F7E0 now have final high PASS while historical pending snapshots remain. Current 102 cases/initial matrices are preserved. Runtime/allocation, physical-device and physical-calibration validation remain NOT_RUN; T05 surrogate/separation, rotation/reinit/numerical policies and whole audit final reconciliation remain open. No emulator or resource/build/schema changes occurred.

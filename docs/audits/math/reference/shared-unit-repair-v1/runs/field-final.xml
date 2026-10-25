@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-14T05:12:44.061Z" hostname="ELIYAHUOST" time="14.837">
+  <properties/>
+  <testcase name="externalCanonicalReplacementReformatsWithoutCallback" classname="com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest" time="11.237"/>
+  <testcase name="externalNonfiniteValuesUseDisplayAndValidatorWithoutEmission" classname="com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest" time="0.441"/>
+  <testcase name="trailingDecimalSurvivesCanonicalEcho" classname="com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest" time="0.498"/>
+  <testcase name="typedInfinityIsFilteredToEmptyBeforeCanonicalBoundary" classname="com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest" time="0.305"/>
+  <testcase name="convertedNegativeInfinityDoesNotEmitAndRecovers" classname="com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest" time="0.299"/>
+  <testcase name="typedNaNIsFilteredToEmptyBeforeCanonicalBoundary" classname="com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest" time="0.225"/>
+  <testcase name="convertedPositiveInfinityDoesNotEmitAndRecovers" classname="com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest" time="0.26"/>
+  <testcase name="convertedNaNDoesNotEmitAndRecovers" classname="com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest" time="0.257"/>
+  <testcase name="unitReplacementReformatsWithoutCallback" classname="com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest" time="0.15"/>
+  <testcase name="externalResetReformatsWithoutCallback" classname="com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest" time="0.212"/>
+  <testcase name="germanCommaNormalizesRawAndEmitsExactFiniteValue" classname="com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest" time="0.203"/>
+  <testcase name="incompleteMinusAndMultipleDotsDoNotEmit" classname="com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest" time="0.179"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

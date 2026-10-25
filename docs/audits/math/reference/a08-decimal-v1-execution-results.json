@@ -1,0 +1,632 @@
+{
+  "native_results": {
+    "baseline": {
+      "class": "ParTimeDecimalExpansionBoundaryTest",
+      "di_correctness": "NOT_RUN under invocation-only compileSafety bypass",
+      "exit": 5,
+      "module": ":app",
+      "fresh_xml": false,
+      "counts": null,
+      "started_utc": "2026-10-12T11:07:01.0144805Z",
+      "runner_log": "emitted summaries/excerpts, not complete Gradle stdout/stderr"
+    },
+    "baseline2": {
+      "class": "ParTimeDecimalExpansionBoundaryTest",
+      "di_correctness": "NOT_RUN under invocation-only compileSafety bypass",
+      "exit": 0,
+      "module": ":app",
+      "fresh_xml": true,
+      "counts": {
+        "skipped": "0",
+        "errors": "0",
+        "tests": "10",
+        "failures": "0"
+      },
+      "started_utc": "2026-10-12T11:07:14.8999395Z",
+      "runner_log": "emitted summaries/excerpts, not complete Gradle stdout/stderr"
+    },
+    "green": {
+      "class": "ParTimeDecimalExpansionBoundaryTest",
+      "di_correctness": "NOT_RUN under invocation-only compileSafety bypass",
+      "exit": 0,
+      "module": ":app",
+      "fresh_xml": true,
+      "counts": {
+        "skipped": "0",
+        "errors": "0",
+        "tests": "10",
+        "failures": "0"
+      },
+      "started_utc": "2026-10-12T11:08:11.3766781Z",
+      "runner_log": "emitted summaries/excerpts, not complete Gradle stdout/stderr"
+    },
+    "green2": {
+      "class": "ParTimeDecimalExpansionBoundaryTest",
+      "di_correctness": "NOT_RUN under invocation-only compileSafety bypass",
+      "exit": 0,
+      "module": ":app",
+      "fresh_xml": true,
+      "counts": {
+        "skipped": "0",
+        "errors": "0",
+        "tests": "10",
+        "failures": "0"
+      },
+      "started_utc": "2026-10-12T11:09:02.7538115Z",
+      "runner_log": "emitted summaries/excerpts, not complete Gradle stdout/stderr"
+    },
+    "dialog-green": {
+      "class": "ParTimeDialogBoundaryTest",
+      "di_correctness": "NOT_RUN under invocation-only compileSafety bypass",
+      "exit": 0,
+      "module": ":app",
+      "fresh_xml": true,
+      "counts": {
+        "skipped": "0",
+        "errors": "0",
+        "tests": "20",
+        "failures": "0"
+      },
+      "started_utc": "2026-10-12T11:09:38.3632370Z",
+      "runner_log": "emitted summaries/excerpts, not complete Gradle stdout/stderr"
+    }
+  },
+  "final_selected_PASS": 30,
+  "baseline_compatibility_PASS": 10,
+  "early_green": "NOT_VERIFIED; overlap; excluded repaired count",
+  "selected_compilers": [
+    {
+      "stage": "baseline2",
+      "count": 23
+    },
+    {
+      "stage": "green",
+      "count": 23
+    },
+    {
+      "stage": "green2",
+      "count": 23
+    },
+    {
+      "stage": "dialog-green",
+      "count": 23
+    }
+  ],
+  "actual_doFirst_incremental_false": [
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_app_compileDebugKotlin.json",
+      "task": ":app:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_app_compileDebugUnitTestKotlin.json",
+      "task": ":app:compileDebugUnitTestKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_core_data_compileDebugKotlin.json",
+      "task": ":core:data:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_core_designsystem_compileDebugKotlin.json",
+      "task": ":core:designsystem:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_core_domain_compileDebugKotlin.json",
+      "task": ":core:domain:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_core_model_compileDebugKotlin.json",
+      "task": ":core:model:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_core_navigation_compileDebugKotlin.json",
+      "task": ":core:navigation:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_core_ui_compileDebugKotlin.json",
+      "task": ":core:ui:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "task": ":feature:ballistics:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "task": ":feature:ballistics:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_feature_favorites_api_compileDebugKotlin.json",
+      "task": ":feature:favorites:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "task": ":feature:favorites:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "task": ":feature:hitfactor:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "task": ":feature:hitfactor:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_feature_settings_api_compileDebugKotlin.json",
+      "task": ":feature:settings:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_feature_settings_impl_compileDebugKotlin.json",
+      "task": ":feature:settings:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "task": ":feature:shottimer:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "task": ":feature:shottimer:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_feature_sniper_api_compileDebugKotlin.json",
+      "task": ":feature:sniper:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "task": ":feature:sniper:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_feature_target_api_compileDebugKotlin.json",
+      "task": ":feature:target:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-baseline2-executed_feature_target_impl_compileDebugKotlin.json",
+      "task": ":feature:target:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_app_compileDebugKotlin.json",
+      "task": ":app:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_app_compileDebugUnitTestKotlin.json",
+      "task": ":app:compileDebugUnitTestKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_core_data_compileDebugKotlin.json",
+      "task": ":core:data:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_core_designsystem_compileDebugKotlin.json",
+      "task": ":core:designsystem:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_core_domain_compileDebugKotlin.json",
+      "task": ":core:domain:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_core_model_compileDebugKotlin.json",
+      "task": ":core:model:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_core_navigation_compileDebugKotlin.json",
+      "task": ":core:navigation:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_core_ui_compileDebugKotlin.json",
+      "task": ":core:ui:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "task": ":feature:ballistics:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "task": ":feature:ballistics:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "task": ":feature:favorites:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "task": ":feature:favorites:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "task": ":feature:hitfactor:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "task": ":feature:hitfactor:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_feature_settings_api_compileDebugKotlin.json",
+      "task": ":feature:settings:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_feature_settings_impl_compileDebugKotlin.json",
+      "task": ":feature:settings:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "task": ":feature:shottimer:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "task": ":feature:shottimer:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "task": ":feature:sniper:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "task": ":feature:sniper:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_feature_target_api_compileDebugKotlin.json",
+      "task": ":feature:target:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-dialog-green-executed_feature_target_impl_compileDebugKotlin.json",
+      "task": ":feature:target:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_app_compileDebugKotlin.json",
+      "task": ":app:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_app_compileDebugUnitTestKotlin.json",
+      "task": ":app:compileDebugUnitTestKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_core_data_compileDebugKotlin.json",
+      "task": ":core:data:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_core_designsystem_compileDebugKotlin.json",
+      "task": ":core:designsystem:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_core_domain_compileDebugKotlin.json",
+      "task": ":core:domain:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_core_model_compileDebugKotlin.json",
+      "task": ":core:model:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_core_navigation_compileDebugKotlin.json",
+      "task": ":core:navigation:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_core_ui_compileDebugKotlin.json",
+      "task": ":core:ui:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "task": ":feature:ballistics:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "task": ":feature:ballistics:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "task": ":feature:favorites:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "task": ":feature:favorites:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "task": ":feature:hitfactor:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "task": ":feature:hitfactor:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_feature_settings_api_compileDebugKotlin.json",
+      "task": ":feature:settings:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_feature_settings_impl_compileDebugKotlin.json",
+      "task": ":feature:settings:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "task": ":feature:shottimer:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "task": ":feature:shottimer:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "task": ":feature:sniper:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "task": ":feature:sniper:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_feature_target_api_compileDebugKotlin.json",
+      "task": ":feature:target:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green-executed_feature_target_impl_compileDebugKotlin.json",
+      "task": ":feature:target:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_app_compileDebugKotlin.json",
+      "task": ":app:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_app_compileDebugUnitTestKotlin.json",
+      "task": ":app:compileDebugUnitTestKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_core_data_compileDebugKotlin.json",
+      "task": ":core:data:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_core_designsystem_compileDebugKotlin.json",
+      "task": ":core:designsystem:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_core_domain_compileDebugKotlin.json",
+      "task": ":core:domain:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_core_model_compileDebugKotlin.json",
+      "task": ":core:model:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_core_navigation_compileDebugKotlin.json",
+      "task": ":core:navigation:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_core_ui_compileDebugKotlin.json",
+      "task": ":core:ui:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "task": ":feature:ballistics:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "task": ":feature:ballistics:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_feature_favorites_api_compileDebugKotlin.json",
+      "task": ":feature:favorites:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "task": ":feature:favorites:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "task": ":feature:hitfactor:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "task": ":feature:hitfactor:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_feature_settings_api_compileDebugKotlin.json",
+      "task": ":feature:settings:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_feature_settings_impl_compileDebugKotlin.json",
+      "task": ":feature:settings:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "task": ":feature:shottimer:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "task": ":feature:shottimer:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_feature_sniper_api_compileDebugKotlin.json",
+      "task": ":feature:sniper:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "task": ":feature:sniper:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_feature_target_api_compileDebugKotlin.json",
+      "task": ":feature:target:api:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    },
+    {
+      "artifact": "a08-decimal-v1-green2-executed_feature_target_impl_compileDebugKotlin.json",
+      "task": ":feature:target:impl:compileDebugKotlin",
+      "incremental": false,
+      "compiler_execution": "doFirst reached"
+    }
+  ],
+  "probe": "raw-probes.json: frozen safe precision/scale evidence",
+  "timing_distributions": "NOT_RUN",
+  "calling_thread_allocations": "NOT_RUN",
+  "runtime_OOM": "NOT_RUN",
+  "DI_correctness": "NOT_RUN",
+  "original84": "historical unchanged, untouched service/detector not rerun",
+  "source_write_fail": "literal LF correction only; no oracle/test edits"
+}

@@ -1,0 +1,42 @@
+--- attempt1-native-fixture
++++ attempt2-native-fixture
+@@ -7,6 +7,7 @@
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.toPixelMap
++import androidx.compose.ui.platform.LocalDensity
+ import androidx.compose.ui.platform.testTag
+ import androidx.compose.ui.test.*
+ import androidx.compose.ui.test.junit4.createComposeRule
+@@ -73,20 +74,27 @@
+         val empty = WezSimulationResult(hitsCount=0,hitProbabilityPercent=0f,dangerSpaceMeters=0f,
+             primaryMissFactor="",elevationSpreadCm=0f,windageSpreadCm=0f)
+         var requested: TargetDimensions? = null
+-        rule.setContent { MaterialTheme(colorScheme = colors) { WezSimulationSheet(empty, { target, _ -> requested=target }, {}) } }
++        var actualDensity = Float.NaN
++        rule.setContent {
++            actualDensity = LocalDensity.current.density
++            MaterialTheme(colorScheme = colors) { WezSimulationSheet(empty, { target, _ -> requested=target }, {}) }
++        }
+         rule.onNodeWithText(type.displayName).performScrollTo().performClick()
+         rule.onNodeWithText("Run 1,000-Shot Monte Carlo WEZ").performScrollTo().performClick()
+         assertEquals(type.type, requested!!.type)
+         rule.onNodeWithTag("wez_target_plot").performScrollTo()
+         rule.waitForIdle(); rule.mainClock.autoAdvance=false
+         val pixels=rule.onNodeWithTag("wez_target_plot").captureToImage().toPixelMap()
++        assertEquals("Scatter fixture density precondition", 2f, actualDensity, 0f)
++        assertEquals("Scatter fixture height precondition", 440, pixels.height)
++        assertTrue("Scatter fixture minimum dimension precondition", minOf(pixels.width,pixels.height) >= 440)
+         val scale=minOf(pixels.width,pixels.height)/(maxOf(type.widthCm,type.heightCm).coerceAtLeast(40f)*2.2f)
+-        println("W03_SCATTER type=$type width=${pixels.width} height=${pixels.height} density=1 cm_scale=$scale")
++        println("W03_SCATTER type=$type width=${pixels.width} height=${pixels.height} density=$actualDensity cm_scale=$scale")
+         for ((x,y,inside) in probes) {
+             val pixel=pixels[(pixels.width/2f+x*scale).roundToInt(),(pixels.height/2f-y*scale).roundToInt()]
+             assertEquals("literal scatter ($x,$y) type=$type",inside,pixel==Color.Red)
+         }
+     }
+-    @Test fun scatterIpscHasHeadAndBody() = scatter(WezTargetSilhouette.IPSC_FULL,listOf(Triple(15f,30f,false),Triple(4f,30f,true),Triple(15f,10f,true)))
+-    @Test fun scatterNatoHasHeadAndTaper() = scatter(WezTargetSilhouette.NATO_E_TYPE,listOf(Triple(20f,42f,false),Triple(5f,42f,true),Triple(23f,30f,false),Triple(15f,30f,true)))
++    @Test @Config(qualifiers = "w400dp-xhdpi") fun scatterIpscHasHeadAndBody() = scatter(WezTargetSilhouette.IPSC_FULL,listOf(Triple(15f,30f,false),Triple(4f,30f,true),Triple(15f,10f,true)))
++    @Test @Config(qualifiers = "w400dp-xhdpi") fun scatterNatoHasHeadAndTaper() = scatter(WezTargetSilhouette.NATO_E_TYPE,listOf(Triple(20f,42f,false),Triple(5f,42f,true),Triple(23f,30f,false),Triple(15f,30f,true)))
+ }

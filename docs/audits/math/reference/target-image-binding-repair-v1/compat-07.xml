@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.target.TargetImageCallerSupersessionTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-14T14:30:29.658Z" hostname="ELIYAHUOST" time="19.043">
+  <properties/>
+  <testcase name="actualScreenGalleryCopyRouteExitReentryKeepsB" classname="com.eli.ballisticspec.ui.target.TargetImageCallerSupersessionTest" time="11.918"/>
+  <testcase name="actualScannerBackDiscardSupersedesHeldCropSuccess" classname="com.eli.ballisticspec.ui.target.TargetImageCallerSupersessionTest" time="0.53"/>
+  <testcase name="actualRootDrawerScannerTaskAfterClearCannotLaunch" classname="com.eli.ballisticspec.ui.target.TargetImageCallerSupersessionTest" time="0.897"/>
+  <testcase name="actualDrawerPhotoClearSupersedesHeldCopy" classname="com.eli.ballisticspec.ui.target.TargetImageCallerSupersessionTest" time="0.677"/>
+  <testcase name="actualScreenAThenDrawerBReverseCopyKeepsB" classname="com.eli.ballisticspec.ui.target.TargetImageCallerSupersessionTest" time="0.774"/>
+  <testcase name="actualDrawerAThenScreenBReverseCopyKeepsB" classname="com.eli.ballisticspec.ui.target.TargetImageCallerSupersessionTest" time="0.822"/>
+  <testcase name="actualScreenPhotoClearSupersedesHeldCopy" classname="com.eli.ballisticspec.ui.target.TargetImageCallerSupersessionTest" time="0.701"/>
+  <testcase name="actualDrawerGalleryCopyRouteExitReentryCannotOverwriteB" classname="com.eli.ballisticspec.ui.target.TargetImageCallerSupersessionTest" time="0.869"/>
+  <testcase name="actualScreenScannerTaskRouteExitReentryCannotLaunch" classname="com.eli.ballisticspec.ui.target.TargetImageCallerSupersessionTest" time="0.622"/>
+  <testcase name="actualScannerBackDiscardSuppressesHeldCropErrorNotification" classname="com.eli.ballisticspec.ui.target.TargetImageCallerSupersessionTest" time="0.509"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (C:\Users\ikwos\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.18.2\62f38a6faf7f069d661b79a07d566f504b0b20c4\byte-buddy-agent-1.18.2.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+androidx.compose.runtime.ForgottenCoroutineScopeException: rememberCoroutineScope left the composition
+]]></system-err>
+</testsuite>

@@ -1,0 +1,48 @@
+--- baseline
++++ bounded repair
+@@ -113,6 +113,11 @@
+     var canvasSize by remember { mutableStateOf(Size.Zero) }
+     var activeTouchPos by remember { mutableStateOf<Offset?>(null) }
+ 
++    fun updateCanvasZoom(newZoom: Float) {
++        zoomScale = newZoom
++        panOffset = clampTargetCanvasPan(panOffset, canvasSize, newZoom)
++    }
++
+     LaunchedEffect(state.targetImageUri, scannerState.isScannerMode) {
+         zoomScale = 1.0f
+         panOffset = Offset.Zero
+@@ -310,7 +315,10 @@
+                         Canvas(
+                             modifier = Modifier
+                                 .fillMaxSize()
+-                                .onSizeChanged { canvasSize = it.toSize() }
++                                .onSizeChanged {
++                                    canvasSize = it.toSize()
++                                    panOffset = clampTargetCanvasPan(panOffset, canvasSize, zoomScale)
++                                }
+                                 .graphicsLayer {
+                                     scaleX = zoomScale
+                                     scaleY = zoomScale
+@@ -330,8 +338,8 @@
+                                         getScannerQuad = { currentScannerQuad },
+                                         getZoomScale = { currentZoomScale },
+                                         getPanOffset = { currentPanOffset },
+-                                        onZoomChange = { zoomScale = it },
+-                                        onPanChange = { panOffset = it },
++                                        onZoomChange = { updateCanvasZoom(it) },
++                                        onPanChange = { panOffset = clampTargetCanvasPan(it, canvasSize, zoomScale) },
+                                         onActiveTouchPosChange = { activeTouchPos = it },
+                                         onTap = {
+                                             if (state.styling.hapticFeedbackEnabled) {
+@@ -475,8 +483,8 @@
+                                 targetBitmap = targetBitmap,
+                                 zoomScale = zoomScale,
+                                 panOffset = panOffset,
+-                                onZoomIn = { zoomScale = (zoomScale + 0.5f).coerceAtMost(5.0f) },
+-                                onZoomOut = { zoomScale = (zoomScale - 0.5f).coerceAtLeast(1.0f) },
++                                onZoomIn = { updateCanvasZoom((zoomScale + 0.5f).coerceAtMost(5.0f)) },
++                                onZoomOut = { updateCanvasZoom((zoomScale - 0.5f).coerceAtLeast(1.0f)) },
+                                 onRotatePhoto = { callbacks.onRotatePhoto(canvasSize.width, canvasSize.height) },
+                                 onStartScannerEdit = { callbacks.onStartScannerEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
+                                 onResetZoom = {

@@ -1,0 +1,8 @@
+{
+  "gate": "full-helper",
+  "status": "INTERMEDIATE_NOT_FINAL_VALIDATION",
+  "reason": "Final read-through added explicit Windows ZIP ReparsePoint attribute rejection and its regression after the first full helper run had begun. The focused raw-diff functions were already loaded; later file readers may see newer source bytes. This result does not validate the final revision.",
+  "before_source_archive": "authored-files-intermediate.zip",
+  "final_source_archive": "authored-files.zip",
+  "policy": "Final focused and required gates will run against frozen final authored sources."
+}

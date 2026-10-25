@@ -1,0 +1,17 @@
+gradlew.bat : OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap 
+classpath has been appended
+At C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\scripts\agent\run_test.ps1:20 char:17
++         $output=& $launch.Executable @arguments 2>&1
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (OpenJDK 64-Bit ...s been appended:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+1 test completed, 1 failed
+FAILURE: Build failed with an exception.
+* What went wrong:
+Execution failed for task ':app:testDebugUnitTest'.
+> There were failing tests. See the report at: 
+file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/app/build/reports/tests/testDebugUnitTest/index.html
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+BUILD FAILED in 1m 37s

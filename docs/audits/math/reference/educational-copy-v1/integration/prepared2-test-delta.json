@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "status": "READY_FOR_HIGH_DIFF_ONLY_REVIEW",
+  "beforeSha256": "95e5aa02f7fbcc906b8b68abf59734da1031a409307fa5bbb0c749214c503cec",
+  "afterSha256": "db14b2e55a493b94e022374f7d7f02401ea0fe9656cd44a5a5ab8c3643623021",
+  "beforeLine": "            assertEquals(listOf(\"%1\" + '$' + \"s\", \"%2\" + '$' + \".3f\", \"%3\" + '$' + \".2f\"), signatures.findAll(template).map { it.value }.toList())",
+  "afterLine": "            assertEquals(listOf(\"%1\" + '$' + \"s\", \"%2\" + '$' + \".3f\", \"%3\" + '$' + \".2f\").sorted(), signatures.findAll(template).map { it.value }.toList().sorted())",
+  "testCount": 6,
+  "sourceManifestBefore": {
+    "path": "prepared1-source-manifest.json",
+    "sha256": "5e0ea1344cb934a1f30a838ea611baf25222a1cf599bbee9b9ce847f8f23d96e"
+  },
+  "sourceManifestAfter": {
+    "path": "source-manifest.json",
+    "sha256": "f2d1dd0243e3d18a1d7bc6c0f12c9343f2441fb4154efb683186d10e2c558f45"
+  },
+  "preflightBefore": {
+    "path": "prepared1-preflight-checks.json",
+    "sha256": "a3168e4961edcdd26b7bfc3b0826734359a55122e1609ac9674d3297a27db91e"
+  },
+  "allOtherCandidatePinsUnchanged": true,
+  "productionXmlHelperChanges": 0,
+  "native": "NOT_RUN"
+}

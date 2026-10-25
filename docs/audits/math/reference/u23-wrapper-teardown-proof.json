@@ -1,0 +1,10 @@
+{
+    "parent_id":  32444,
+    "command_line":  "\"C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\.venv-docs\\Scripts\\python.exe\" docs/audits/math/reference/u23-run-baseline.py field",
+    "child_count":  0,
+    "creation_unix_milliseconds":  1791539873242,
+    "process_id":  33292,
+    "java_or_services_terminated":  false,
+    "helper_native_exit":  "UNAVAILABLE/aborted capture; wrapper termination code is not helper test exit",
+    "termination":  "Only exact owned capture wrapper terminated by root authorization"
+}

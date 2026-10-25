@@ -1,0 +1,38 @@
+{
+  "changed_inherited": [
+    "core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstTargetRepository.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/mapper/TargetCalibrationMappers.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ApplyUnitSystemPresetUseCase.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetDistanceUnitUseCase.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetMeasurementUnitUseCase.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetTurretIncrementUseCase.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ChangeTargetVelocityUnitUseCase.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/DeleteFavoriteProfileUseCase.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResetUserSettingsUseCase.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCase.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt",
+    "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileUiState.kt",
+    "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+    "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesScreen.kt",
+    "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesState.kt",
+    "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesViewModel.kt",
+    "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+    "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsViewModel.kt",
+    "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerViewModel.kt",
+    "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/ui/ShotTimerViewModelTest.kt",
+    "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModel.kt"
+  ],
+  "added": [
+    "core/data/src/test/java/com/eli/ballisticspec/data/repository/ProfileSaveCancellationPolicyTest.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/mapper/VelocityDisplayConversion.kt",
+    "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/UnitSynchronizationCancellationPolicyTest.kt",
+    "core/model/src/main/java/com/eli/ballisticspec/core/model/ProfileDeleteFailure.kt",
+    "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitSynchronizationError.kt",
+    "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileDeleteRetryOwnership.kt",
+    "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileDeletePendingFailurePolicyTest.kt",
+    "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileRetryOwnershipPolicyTest.kt",
+    "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/ui/ShotTimerProfileFailurePolicyTest.kt",
+    "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/TargetUnitFailurePolicyTest.kt"
+  ]
+}

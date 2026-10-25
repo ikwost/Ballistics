@@ -1,0 +1,164 @@
+{
+  "command_argv": [
+    "C:\\Users\\ikwos\\.gradle\\jdks\\eclipse_adoptium-21-amd64-windows.2\\bin\\jcmd.exe",
+    "15180",
+    "Thread.print"
+  ],
+  "started_utc": "2026-10-16T14:06:31.855967+00:00",
+  "ended_utc": "2026-10-16T14:06:32.022489+00:00",
+  "exit_code": 0,
+  "stdout": "thread15180-attempt2-stdout.txt",
+  "stderr": "thread15180-attempt2-stderr.txt",
+  "selected_thread_summaries": [
+    {
+      "thread": "\"Reference Handler\" #5 [19580] daemon prio=10 os_prio=2 cpu=0.00ms elapsed=591.97s tid=0x000001e77fa8b6d0 nid=19580 waiting on condition  [0x00000063fe7fe000]",
+      "state_and_top_frames": [
+        "java.lang.Thread.State: RUNNABLE",
+        "at java.lang.ref.Reference.waitForReferencePendingList(java.base@21.0.7/Native Method)",
+        "at java.lang.ref.Reference.processPendingReferences(java.base@21.0.7/Reference.java:246)",
+        "at java.lang.ref.Reference$ReferenceHandler.run(java.base@21.0.7/Reference.java:208)"
+      ]
+    },
+    {
+      "thread": "\"Finalizer\" #6 [32424] daemon prio=8 os_prio=1 cpu=0.00ms elapsed=591.97s tid=0x000001e77fa8e740 nid=32424 in Object.wait()  [0x00000063fe8ff000]",
+      "state_and_top_frames": [
+        "java.lang.Thread.State: WAITING (on object monitor)",
+        "at java.lang.Object.wait0(java.base@21.0.7/Native Method)",
+        "at java.lang.Object.wait(java.base@21.0.7/Object.java:366)",
+        "at java.lang.Object.wait(java.base@21.0.7/Object.java:339)",
+        "at java.lang.ref.NativeReferenceQueue.await(java.base@21.0.7/NativeReferenceQueue.java:48)",
+        "at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.7/ReferenceQueue.java:158)",
+        "at java.lang.ref.NativeReferenceQueue.remove(java.base@21.0.7/NativeReferenceQueue.java:89)",
+        "- locked <0x00000007000153d8> (a java.lang.ref.NativeReferenceQueue$Lock)",
+        "at java.lang.ref.Finalizer$FinalizerThread.run(java.base@21.0.7/Finalizer.java:173)"
+      ]
+    },
+    {
+      "thread": "\"Signal Dispatcher\" #7 [23064] daemon prio=9 os_prio=2 cpu=0.00ms elapsed=591.97s tid=0x000001e74a1b7030 nid=23064 waiting on condition  [0x0000000000000000]",
+      "state_and_top_frames": [
+        "java.lang.Thread.State: RUNNABLE"
+      ]
+    },
+    {
+      "thread": "\"Attach Listener\" #8 [16076] daemon prio=5 os_prio=2 cpu=0.00ms elapsed=591.97s tid=0x000001e74a1b7f40 nid=16076 waiting on condition  [0x0000000000000000]",
+      "state_and_top_frames": [
+        "java.lang.Thread.State: RUNNABLE"
+      ]
+    },
+    {
+      "thread": "\"Service Thread\" #9 [27796] daemon prio=9 os_prio=0 cpu=0.00ms elapsed=591.97s tid=0x000001e74a1bb2e0 nid=27796 runnable  [0x0000000000000000]",
+      "state_and_top_frames": [
+        "java.lang.Thread.State: RUNNABLE"
+      ]
+    },
+    {
+      "thread": "\"Monitor Deflation Thread\" #10 [8196] daemon prio=9 os_prio=0 cpu=0.00ms elapsed=591.97s tid=0x000001e74a1be5e0 nid=8196 runnable  [0x0000000000000000]",
+      "state_and_top_frames": [
+        "java.lang.Thread.State: RUNNABLE"
+      ]
+    },
+    {
+      "thread": "\"C2 CompilerThread0\" #11 [26508] daemon prio=9 os_prio=2 cpu=109.38ms elapsed=591.97s tid=0x000001e74a1df8c0 nid=26508 waiting on condition  [0x0000000000000000]",
+      "state_and_top_frames": [
+        "java.lang.Thread.State: RUNNABLE"
+      ]
+    },
+    {
+      "thread": "\"C1 CompilerThread0\" #19 [23300] daemon prio=9 os_prio=2 cpu=31.25ms elapsed=591.97s tid=0x000001e74a1e0650 nid=23300 waiting on condition  [0x0000000000000000]",
+      "state_and_top_frames": [
+        "java.lang.Thread.State: RUNNABLE"
+      ]
+    },
+    {
+      "thread": "\"Common-Cleaner\" #23 [3156] daemon prio=8 os_prio=1 cpu=0.00ms elapsed=591.95s tid=0x000001e74a357720 nid=3156 waiting on condition  [0x00000063ff1fe000]",
+      "state_and_top_frames": [
+        "java.lang.Thread.State: TIMED_WAITING (parking)",
+        "at jdk.internal.misc.Unsafe.park(java.base@21.0.7/Native Method)",
+        "at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.7/LockSupport.java:269)",
+        "at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.7/AbstractQueuedSynchronizer.java:1852)",
+        "at java.lang.ref.ReferenceQueue.await(java.base@21.0.7/ReferenceQueue.java:71)",
+        "at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.7/ReferenceQueue.java:143)",
+        "at java.lang.ref.ReferenceQueue.remove(java.base@21.0.7/ReferenceQueue.java:218)",
+        "at jdk.internal.ref.CleanerImpl.run(java.base@21.0.7/CleanerImpl.java:140)",
+        "at java.lang.Thread.runWith(java.base@21.0.7/Thread.java:1596)",
+        "at java.lang.Thread.run(java.base@21.0.7/Thread.java:1583)"
+      ]
+    },
+    {
+      "thread": "\"Notification Thread\" #24 [26652] daemon prio=9 os_prio=0 cpu=0.00ms elapsed=591.95s tid=0x000001e74a35a1a0 nid=26652 runnable  [0x0000000000000000]",
+      "state_and_top_frames": [
+        "java.lang.Thread.State: RUNNABLE"
+      ]
+    },
+    {
+      "thread": "\"Timer-0\" #26 [3292] daemon prio=5 os_prio=0 cpu=15.62ms elapsed=591.75s tid=0x000001e75044a9f0 nid=3292 in Object.wait()  [0x00000063ff6ff000]",
+      "state_and_top_frames": [
+        "java.lang.Thread.State: TIMED_WAITING (on object monitor)",
+        "at java.lang.Object.wait0(java.base@21.0.7/Native Method)",
+        "at java.lang.Object.wait(java.base@21.0.7/Object.java:366)",
+        "at java.util.TimerThread.mainLoop(java.base@21.0.7/Timer.java:563)",
+        "- locked <0x0000000700015670> (a java.util.TaskQueue)",
+        "at java.util.TimerThread.run(java.base@21.0.7/Timer.java:516)"
+      ]
+    },
+    {
+      "thread": "\"RMI TCP Accept-17317\" #27 [36456] daemon prio=5 os_prio=0 cpu=0.00ms elapsed=591.68s tid=0x000001e750332b90 nid=36456 runnable  [0x00000063ff7ff000]",
+      "state_and_top_frames": [
+        "java.lang.Thread.State: RUNNABLE",
+        "at sun.nio.ch.Net.accept(java.base@21.0.7/Native Method)",
+        "at sun.nio.ch.NioSocketImpl.accept(java.base@21.0.7/NioSocketImpl.java:748)",
+        "at java.net.ServerSocket.implAccept(java.base@21.0.7/ServerSocket.java:698)",
+        "at java.net.ServerSocket.platformImplAccept(java.base@21.0.7/ServerSocket.java:663)",
+        "at java.net.ServerSocket.implAccept(java.base@21.0.7/ServerSocket.java:639)",
+        "at java.net.ServerSocket.implAccept(java.base@21.0.7/ServerSocket.java:585)",
+        "at java.net.ServerSocket.accept(java.base@21.0.7/ServerSocket.java:543)",
+        "at sun.rmi.transport.tcp.TCPTransport$AcceptLoop.executeAcceptLoop(java.rmi@21.0.7/TCPTransport.java:424)",
+        "at sun.rmi.transport.tcp.TCPTransport$AcceptLoop.run(java.rmi@21.0.7/TCPTransport.java:388)"
+      ]
+    },
+    {
+      "thread": "\"RMI GC Daemon\" #30 [13612] daemon prio=2 os_prio=-2 cpu=0.00ms elapsed=591.65s tid=0x000001e750633df0 nid=13612 in Object.wait()  [0x00000063ffaff000]",
+      "state_and_top_frames": [
+        "java.lang.Thread.State: TIMED_WAITING (on object monitor)",
+        "at java.lang.Object.wait0(java.base@21.0.7/Native Method)",
+        "at java.lang.Object.wait(java.base@21.0.7/Object.java:366)",
+        "at sun.rmi.transport.GC$Daemon.run(java.rmi@21.0.7/GC.java:127)",
+        "- locked <0x000000070002d340> (a sun.rmi.transport.GC$LatencyLock)",
+        "at java.lang.Thread.runWith(java.base@21.0.7/Thread.java:1596)",
+        "at java.lang.Thread.run(java.base@21.0.7/Thread.java:1583)",
+        "at jdk.internal.misc.InnocuousThread.run(java.base@21.0.7/InnocuousThread.java:186)"
+      ]
+    },
+    {
+      "thread": "\"RMI Scheduler(0)\" #33 [38588] daemon prio=5 os_prio=0 cpu=0.00ms elapsed=591.59s tid=0x000001e7506967c0 nid=38588 waiting on condition  [0x00000063ffcfe000]",
+      "state_and_top_frames": [
+        "java.lang.Thread.State: TIMED_WAITING (parking)",
+        "at jdk.internal.misc.Unsafe.park(java.base@21.0.7/Native Method)",
+        "at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.7/LockSupport.java:269)",
+        "at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@21.0.7/AbstractQueuedSynchronizer.java:1763)",
+        "at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(java.base@21.0.7/ScheduledThreadPoolExecutor.java:1182)",
+        "at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(java.base@21.0.7/ScheduledThreadPoolExecutor.java:899)",
+        "at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.7/ThreadPoolExecutor.java:1070)",
+        "at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.7/ThreadPoolExecutor.java:1130)",
+        "at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.7/ThreadPoolExecutor.java:642)",
+        "at java.lang.Thread.runWith(java.base@21.0.7/Thread.java:1596)"
+      ]
+    },
+    {
+      "thread": "\"RMI RenewClean-[127.0.0.1:64616,org.jetbrains.kotlin.daemon.common.LoopbackNetworkInterface$ClientLoopbackSocketFactory@4a9334b1]\" #35 [42316] daemon prio=5 os_prio=0 cpu=0.00ms elapsed=591.47s tid=0x000001e750703b10 nid=42316 waiting on condition  [0x00000063ffeff000]",
+      "state_and_top_frames": [
+        "java.lang.Thread.State: TIMED_WAITING (parking)",
+        "at jdk.internal.misc.Unsafe.park(java.base@21.0.7/Native Method)",
+        "at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.7/LockSupport.java:269)",
+        "at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.7/AbstractQueuedSynchronizer.java:1852)",
+        "at java.lang.ref.ReferenceQueue.await(java.base@21.0.7/ReferenceQueue.java:71)",
+        "at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.7/ReferenceQueue.java:143)",
+        "at java.lang.ref.ReferenceQueue.remove(java.base@21.0.7/ReferenceQueue.java:218)",
+        "at sun.rmi.transport.DGCClient$EndpointEntry$RenewCleanThread.run(java.rmi@21.0.7/DGCClient.java:567)",
+        "at java.lang.Thread.runWith(java.base@21.0.7/Thread.java:1596)",
+        "at java.lang.Thread.run(java.base@21.0.7/Thread.java:1583)"
+      ]
+    }
+  ],
+  "scope": "Local root-observed test/build Java PID only; complete thread snapshot retained, selected tops printed; no kill/restart/network/test/native rerun"
+}

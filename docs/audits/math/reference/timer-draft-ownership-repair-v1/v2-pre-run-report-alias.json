@@ -1,0 +1,11 @@
+{
+    "provenance":  "Snapshot copied by freeze.py before native invocation. .md suffix renamed .md.snapshot after reporting to exclude archived concepts from discovery. Raw bytes unchanged.",
+    "record":  {
+                   "path":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/regression-report.md",
+                   "sha256":  "9b0d6628439934dd1ded806321c0a2081ded6c3b57784451d9e327782fb5f738"
+               },
+    "archivedSha256":  "9B0D6628439934DD1DED806321C0A2081DED6C3B57784451D9E327782FB5F738",
+    "frozenManifest":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/protocol-manifest.json",
+    "qualification":  "Protocol manifest pins immutable pre-run report snapshot. Final live report extends it and is separately pinned in V2 review-manifest. No all-live-packet-unchanged claim.",
+    "archivedPath":  "docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-protocol/regression-report.md.snapshot"
+}

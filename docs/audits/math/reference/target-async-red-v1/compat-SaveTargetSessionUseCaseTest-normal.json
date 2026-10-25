@@ -1,0 +1,7 @@
+{
+    "native_exit":  5,
+    "start_utc":  "2026-10-13T23:17:41.0309911Z",
+    "module":  ":core:domain",
+    "end_utc":  "2026-10-13T23:17:41.0672082Z",
+    "class":  "SaveTargetSessionUseCaseTest"
+}

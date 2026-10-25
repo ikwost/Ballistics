@@ -1,0 +1,41 @@
+{
+  "points": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      -1
+    ]
+  ],
+  "population_mean": [
+    0,
+    0
+  ],
+  "covariance": [
+    0.4,
+    0.4,
+    0
+  ],
+  "eigenvalues": [
+    0.4,
+    0.4
+  ],
+  "mean_covariance_tolerance": 1e-08,
+  "eigen_tolerance": 1e-15,
+  "policy": "Positive raw minor above major by <=4*Math.ulp(major) normalizes to major; larger rejects. Engineering allowance, not a proof or absolute floor. Existing64ULP negative determinant rule and tiny positive minor preserved.",
+  "attribution": "Introduced first-repair rejection; not original Float baseline."
+}

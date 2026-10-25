@@ -1,0 +1,198 @@
+{
+  "status": "IMPLEMENTATION_COMPLETE_PENDING_FRESH_HIGH_REVIEW",
+  "global_writer_released": true,
+  "test_source_sha256": "3e5ebe843557cc6f9b8717fab694487cc2cc0d7fd9a47a4d6873cb210a9c020a",
+  "resource_named_nodes_changed": 254,
+  "resource_files_changed": 75,
+  "full_155_copy_oracle_cases": 155,
+  "serbian_typed_cases": 64,
+  "serbian_restored_nodes": 99,
+  "preexisting_xml_attributes_and_outside_node_bytes_preserved": true,
+  "baseline_file_count": 7189,
+  "baseline_unchanged_files": 7114,
+  "baseline_changed_only_approved75_XML": [
+    "core/common/src/main/res/values-af/strings.xml",
+    "core/common/src/main/res/values-am/strings.xml",
+    "core/common/src/main/res/values-ar-rEG/strings.xml",
+    "core/common/src/main/res/values-ar-rIL/strings.xml",
+    "core/common/src/main/res/values-ar-rIQ/strings.xml",
+    "core/common/src/main/res/values-ar-rLB/strings.xml",
+    "core/common/src/main/res/values-ar-rMA/strings.xml",
+    "core/common/src/main/res/values-ar-rSD/strings.xml",
+    "core/common/src/main/res/values-ar/strings.xml",
+    "core/common/src/main/res/values-az/strings.xml",
+    "core/common/src/main/res/values-be/strings.xml",
+    "core/common/src/main/res/values-bg/strings.xml",
+    "core/common/src/main/res/values-bn/strings.xml",
+    "core/common/src/main/res/values-ca/strings.xml",
+    "core/common/src/main/res/values-cs/strings.xml",
+    "core/common/src/main/res/values-da/strings.xml",
+    "core/common/src/main/res/values-de/strings.xml",
+    "core/common/src/main/res/values-el/strings.xml",
+    "core/common/src/main/res/values-en-rGB/strings.xml",
+    "core/common/src/main/res/values-en-rUS/strings.xml",
+    "core/common/src/main/res/values-es/strings.xml",
+    "core/common/src/main/res/values-et/strings.xml",
+    "core/common/src/main/res/values-fa/strings.xml",
+    "core/common/src/main/res/values-fi/strings.xml",
+    "core/common/src/main/res/values-fil/strings.xml",
+    "core/common/src/main/res/values-fr/strings.xml",
+    "core/common/src/main/res/values-gu/strings.xml",
+    "core/common/src/main/res/values-he/strings.xml",
+    "core/common/src/main/res/values-hi/strings.xml",
+    "core/common/src/main/res/values-hr/strings.xml",
+    "core/common/src/main/res/values-hu/strings.xml",
+    "core/common/src/main/res/values-hy/strings.xml",
+    "core/common/src/main/res/values-id/strings.xml",
+    "core/common/src/main/res/values-in/strings.xml",
+    "core/common/src/main/res/values-it/strings.xml",
+    "core/common/src/main/res/values-iw/strings.xml",
+    "core/common/src/main/res/values-ja/strings.xml",
+    "core/common/src/main/res/values-ka/strings.xml",
+    "core/common/src/main/res/values-kk/strings.xml",
+    "core/common/src/main/res/values-km/strings.xml",
+    "core/common/src/main/res/values-kn/strings.xml",
+    "core/common/src/main/res/values-ko/strings.xml",
+    "core/common/src/main/res/values-lt/strings.xml",
+    "core/common/src/main/res/values-lv/strings.xml",
+    "core/common/src/main/res/values-ml/strings.xml",
+    "core/common/src/main/res/values-mr/strings.xml",
+    "core/common/src/main/res/values-ms/strings.xml",
+    "core/common/src/main/res/values-my/strings.xml",
+    "core/common/src/main/res/values-nb/strings.xml",
+    "core/common/src/main/res/values-ne/strings.xml",
+    "core/common/src/main/res/values-nl/strings.xml",
+    "core/common/src/main/res/values-no/strings.xml",
+    "core/common/src/main/res/values-pa/strings.xml",
+    "core/common/src/main/res/values-pl/strings.xml",
+    "core/common/src/main/res/values-pt/strings.xml",
+    "core/common/src/main/res/values-ro/strings.xml",
+    "core/common/src/main/res/values-ru/strings.xml",
+    "core/common/src/main/res/values-si/strings.xml",
+    "core/common/src/main/res/values-sk/strings.xml",
+    "core/common/src/main/res/values-sl/strings.xml",
+    "core/common/src/main/res/values-sr/strings.xml",
+    "core/common/src/main/res/values-sv/strings.xml",
+    "core/common/src/main/res/values-sw/strings.xml",
+    "core/common/src/main/res/values-ta/strings.xml",
+    "core/common/src/main/res/values-te/strings.xml",
+    "core/common/src/main/res/values-th/strings.xml",
+    "core/common/src/main/res/values-tl/strings.xml",
+    "core/common/src/main/res/values-tr/strings.xml",
+    "core/common/src/main/res/values-uk/strings.xml",
+    "core/common/src/main/res/values-ur/strings.xml",
+    "core/common/src/main/res/values-uz/strings.xml",
+    "core/common/src/main/res/values-vi/strings.xml",
+    "core/common/src/main/res/values-zh-rCN/strings.xml",
+    "core/common/src/main/res/values-zh-rTW/strings.xml",
+    "core/common/src/main/res/values/strings.xml"
+  ],
+  "checkpoint_owned99_changes_only_authorized_semantic_test": [
+    "app/src/test/java/com/eli/ballisticspec/util/ResourcePresentationSemanticTest.kt"
+  ],
+  "existing_dirty_parity_test_preserved": true,
+  "native_commands": [
+    {
+      "command": "& ./scripts/agent/run_test.ps1 -Class ResourcePresentationSemanticTest -Module :app -q",
+      "attempt": "sandbox prerequisite",
+      "tool_exit": 1,
+      "result": "NOT_RED; Gradle launch AccessDenied; no executed test XML"
+    },
+    {
+      "command": "& ./scripts/agent/run_test.ps1 -Class ResourcePresentationSemanticTest -Module :app -q",
+      "attempt": "RED normal escalation",
+      "native_exit": 1,
+      "tests": 7,
+      "failures": 6,
+      "archive": "resume-native-red-v1.xml"
+    },
+    {
+      "command": "& ./scripts/agent/run_test.ps1 -Class ResourcePresentationSemanticTest -Module :app -q",
+      "attempt": "GREEN same frozen test normal escalation",
+      "native_exit": 0,
+      "tests": 7,
+      "failures": 0,
+      "archive": "resume-native-green-v1.xml"
+    },
+    {
+      "command": "& ./scripts/agent/run_test.ps1 -Class AllLanguagesStringParityTest -Module :app -q",
+      "native_exit": 0,
+      "suite": {
+        "name": "com.eli.ballisticspec.util.AllLanguagesStringParityTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-13T10:50:16.374Z",
+        "hostname": "ELIYAHUOST",
+        "time": "3.25"
+      },
+      "archive": "resume-native-parity-v1.xml"
+    },
+    {
+      "command": "& ./scripts/agent/verify_strings.ps1",
+      "native_exit": 0,
+      "files": 75,
+      "keys": 760
+    },
+    {
+      "command": "& ./scripts/agent/verify_docs.ps1",
+      "native_exit": 1,
+      "failures": 7,
+      "classification": "unchanged inherited BOM findings after capture-extension correction"
+    }
+  ],
+  "baseline_docs_BOM_failures": [
+    {
+      "path": "docs/audits/math/reference/hitfactor-share-long-v1/compat-HitFactorScoreTest-runner.txt",
+      "sha256": "67d6fad1e8706997a6c0549a6e6a600218ecf1140c1e222ac10e33beae8e6b85",
+      "inherited_unchanged": true
+    },
+    {
+      "path": "docs/audits/math/reference/hitfactor-share-long-v1/compat-HitFactorTimeBoundaryTest-runner.txt",
+      "sha256": "aad7134e6d6e9fb243fac530aa3dd38c4ab3254044b0371c731e835ce217d589",
+      "inherited_unchanged": true
+    },
+    {
+      "path": "docs/audits/math/reference/hitfactor-share-long-v1/compat-HitFactorUseCasesTest-runner.txt",
+      "sha256": "2f1b492f0a0547eb6648d344e46271766d97fb7effe8af230c2312e063bb611d",
+      "inherited_unchanged": true
+    },
+    {
+      "path": "docs/audits/math/reference/hitfactor-share-long-v1/compat-HitFactorViewModelTest-runner.txt",
+      "sha256": "7b1b524c9acd2a1ef869d9de5414dc33723bd4cdf3a816d3210228e28bf261d6",
+      "inherited_unchanged": true
+    },
+    {
+      "path": "docs/audits/math/reference/hitfactor-share-long-v1/green-runner.txt",
+      "sha256": "914ecd8b4d18d18574100675ebc42be21ab75670c16467344907166fa5b33c7b",
+      "inherited_unchanged": true
+    },
+    {
+      "path": "docs/audits/math/reference/hitfactor-share-long-v1/red-normal-elevated-runner.txt",
+      "sha256": "bfd4d0cd98dd13c6d2f9e053ed719a7f4f5950c5226c6b0a5fe5f58ef11325f4",
+      "inherited_unchanged": true
+    },
+    {
+      "path": "docs/audits/math/reference/hitfactor-share-long-v1/red-normal-runner.txt",
+      "sha256": "2b0c084da1c15fccad8a31893be129be70405222e0312504ba088289dc11343e",
+      "inherited_unchanged": true
+    }
+  ],
+  "correction_chronology": [
+    {
+      "issue": "Fresh Git diff capture used .txt, leading docs scanner to treat embedded historical references as current documentation.",
+      "correction": "Renamed unchanged bytes to resume-before-v1.diff and resume-before-staged-v1.diff; retained failing first docs log; second docs gate only seven unchanged baseline BOM findings."
+    },
+    {
+      "issue": "Initial final packet attempt assumed inherited BOMs were UTF8; actual inherited log BOM is UTF16.",
+      "correction": "Preserved every inherited byte; adjusted evidence classification to detect UTF8/UTF16 BOMs; continued missing packet leaves without replacing already created snapshots."
+    }
+  ],
+  "runner_output_limit": "Runner logs contain runner-returned output and last35 failing Gradle lines; full Gradle stdout/stderr NOT_AVAILABLE. Test-result XML archived verbatim.",
+  "normal_native_harness": "No init scripts, DI bypass, emulator, ADB, installation, cache removal, commit, scan publication or attestation publication.",
+  "scientific_device_accuracy": "UNVERIFIED",
+  "native_speaker_translation_quality": "UNVERIFIED",
+  "real_hardware_validation": "TODO after software evidence; software compiled-resource/format checks do not establish rendering, bidi, IME or device accuracy.",
+  "next": "Parent schedule fresh HIGH semantic whole75XML/allcaseIDs review; parent-owned documentation/localization recorder and current scan publication remain outstanding."
+}

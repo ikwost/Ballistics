@@ -1,0 +1,7 @@
+Reparse test prerequisite unavailable
+At C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\scripts\agent\test_wind_raw_diff_archival.ps1:100 char:58
++ ... archive rejected'}else{throw 'Reparse test prerequisite unavailable'}
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Reparse test prerequisite unavailable:String) [], RuntimeException
+    + FullyQualifiedErrorId : Reparse test prerequisite unavailable
+ 

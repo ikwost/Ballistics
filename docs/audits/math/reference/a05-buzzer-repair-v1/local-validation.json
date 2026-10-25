@@ -1,0 +1,7 @@
+{
+  "checked_utc": "2026-10-16T08:56:52.566074+00:00",
+  "status": "PASS",
+  "errors": [],
+  "scope": "Local UTF8/noBOM/JSON/links and deterministic leaf rendering only; ordinary broad gates NOT_RUN",
+  "preservation": "PASS"
+}

@@ -1,0 +1,7 @@
+{
+  "status": "Mechanical test-only correction before first actual VM execution. Production unchanged.",
+  "history": "First VM compile failed; copied XML57/0 timestamp2026-10-08T06:24:32.101Z is stale history, not new execution or RED.",
+  "delta": "Only owned added test block corrected quote loss; own prior LF-to-CRLF normalization reversed. Original57-test prefix now byte-exact. Fixed numeric expectations and malformed/blank policy unchanged.",
+  "expected_tests": 77,
+  "test_sha256": "74B4CF3B8351FF3D00B5D014817845DFD9447C3FB35AEC750A69A23646B70C32"
+}

@@ -1,0 +1,229 @@
+package com.eli.ballisticspec.util
+
+import android.content.Context
+import android.os.LocaleList
+import androidx.test.core.app.ApplicationProvider
+import com.eli.ballisticspec.core.common.R
+import com.eli.ballisticspec.core.model.HitFactorScore
+import com.eli.ballisticspec.core.model.ScoringPowerFactor
+import com.eli.ballisticspec.feature.hitfactor.ui.generateHitFactorShareText
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.util.Locale
+
+/** Compiled resources, literal typed outputs frozen before RED. Native translation quality is unverified. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class ResourcePresentationSemanticTest {
+    private fun context(tag: String): Context {
+        val app = ApplicationProvider.getApplicationContext<Context>()
+        val config = android.content.res.Configuration(app.resources.configuration)
+        config.setLocales(LocaleList(Locale.forLanguageTag(tag)))
+        return app.createConfigurationContext(config)
+    }
+    private data class Row(val key: String, val id: Int, val expected: String, val arguments: Array<Any>)
+    private val rows = listOf(
+        Row("scale_inches_format", R.string.scale_inches_format, "1.1\"", arrayOf<Any>(1.125)),
+        Row("inches_format", R.string.inches_format, "2.1 инча", arrayOf<Any>(2.125)),
+        Row("scale_cm_format", R.string.scale_cm_format, "3.1 cm", arrayOf<Any>(3.125)),
+        Row("cm_format", R.string.cm_format, "4.1 cm", arrayOf<Any>(4.125)),
+        Row("format_inches_val", R.string.format_inches_val, "5.125 in", arrayOf<Any>(5.125)),
+        Row("format_cm_val", R.string.format_cm_val, "6.12 cm", arrayOf<Any>(6.125)),
+        Row("format_moa_val", R.string.format_moa_val, "7.12 MOA", arrayOf<Any>(7.125)),
+        Row("format_mil_val", R.string.format_mil_val, "8.12 MIL", arrayOf<Any>(8.125)),
+        Row("label_shots_count", R.string.label_shots_count, "Хици: 63", arrayOf<Any>(63)),
+        Row("ballistic_arc_factored_format", R.string.ballistic_arc_factored_format, "Балистички лук је урачунат: мета на 300 yd при упуцавању на 100 yd. Очекивани пад од 4.25 in је компензован.", arrayOf<Any>("300 yd", "100 yd", "4.25 in")),
+        Row("coach_vertical_stringing", R.string.coach_vertical_stringing, "Откривено је вертикално низање (висина 8.25 cm наспрам ширине 2.50 cm). Проверите варијацију брзине на устима цеви (ES/SD), ритам дисања или стабилност ослонца.", arrayOf<Any>("8.25 cm", "2.50 cm")),
+        Row("coach_horizontal_stringing", R.string.coach_horizontal_stringing, "Откривено је хоризонтално низање (ширина 9.75 cm наспрам висине 3.25 cm). Проверите ударе ветра, бочно повлачење/гурање окидача или нагиб пушке.", arrayOf<Any>("9.75 cm", "3.25 cm")),
+        Row("offset_low", R.string.offset_low, "1.25 MOA НИСКО", arrayOf<Any>("1.25 MOA")),
+        Row("offset_high", R.string.offset_high, "2.75 MIL ВИСОКО", arrayOf<Any>("2.75 MIL")),
+        Row("offset_left", R.string.offset_left, "3.50 cm ЛЕВО", arrayOf<Any>("3.50 cm")),
+        Row("offset_right", R.string.offset_right, "4.25 in ДЕСНО", arrayOf<Any>("4.25 in")),
+        Row("label_group_name_format", R.string.label_group_name_format, "Група Браво", arrayOf<Any>("Браво")),
+        Row("label_length_format", R.string.label_length_format, "Дужина (cm)", arrayOf<Any>("cm")),
+        Row("calibrated_success_title", R.string.calibrated_success_title, "Размера је подешена: 5.50 cm", arrayOf<Any>("5.50 cm")),
+        Row("delete_profile_confirm_msg", R.string.delete_profile_confirm_msg, "Да ли сте сигурни да желите да избришете „Профил Браво“?", arrayOf<Any>("Профил Браво")),
+        Row("msg_profile_applied", R.string.msg_profile_applied, "Профил „Профил Чарли“ је примењен на сесију", arrayOf<Any>("Профил Чарли")),
+        Row("msg_profile_saved", R.string.msg_profile_saved, "Профил „Профил Делта“ је сачуван у фаворите", arrayOf<Any>("Профил Делта")),
+        Row("msg_err_document_scanner", R.string.msg_err_document_scanner, "Није могуће покренути скенер докумената: Camera unavailable", arrayOf<Any>("Camera unavailable")),
+        Row("zero_distance_format", R.string.zero_distance_format, "Даљина упуцавања (yd)", arrayOf<Any>("yd")),
+        Row("distance_label_format", R.string.distance_label_format, "Даљина (m)", arrayOf<Any>("m")),
+        Row("col_scope_header_format", R.string.col_scope_header_format, "НИШАН [MIL]", arrayOf<Any>("MIL")),
+        Row("col_elevation_header_format", R.string.col_elevation_header_format, "ПАД [cm]", arrayOf<Any>("cm")),
+        Row("col_speed_header_format", R.string.col_speed_header_format, "БРЗИНА (fps)", arrayOf<Any>("fps")),
+        Row("col_energy_header_format", R.string.col_energy_header_format, "ЕНЕРГИЈА (J)", arrayOf<Any>("J")),
+        Row("chart_subtitle_format", R.string.chart_subtitle_format, "Уста цеви (0 yd) до 347 yd", arrayOf<Any>("yd", 347, "yd")),
+        Row("custom_title_format", R.string.custom_title_format, "Прилагођено: 275 m", arrayOf<Any>("275 m")),
+        Row("info_title_format", R.string.info_title_format, "Информације: MIL", arrayOf<Any>("MIL")),
+        Row("err_generic_prefix", R.string.err_generic_prefix, "Грешка: Invalid image", arrayOf<Any>("Invalid image")),
+        Row("top_bar_badge_main", R.string.top_bar_badge_main, "Горња трака (#238)", arrayOf<Any>(238)),
+        Row("top_bar_badge_overflow", R.string.top_bar_badge_overflow, "Преливни мени (#245)", arrayOf<Any>(245)),
+        Row("configure_count_format", R.string.configure_count_format, "Конфигуришите (252)", arrayOf<Any>(252)),
+        Row("label_influence_prefix", R.string.label_influence_prefix, "Утицај: MOA / MRAD", arrayOf<Any>("MOA / MRAD")),
+        Row("notes_counter_format", R.string.notes_counter_format, "266/300", arrayOf<Any>(266)),
+        Row("shot_timer_rifle_prefix", R.string.shot_timer_rifle_prefix, "Пушка: Пушка Ехо", arrayOf<Any>("Пушка Ехо")),
+        Row("shot_timer_tap_to_change_detail", R.string.shot_timer_tap_to_change_detail, "Indoor • Додирните да бисте променили", arrayOf<Any>("Indoor")),
+        Row("shot_timer_delete_dialog_msg", R.string.shot_timer_delete_dialog_msg, "Да ли сте сигурни да желите да избришете 'Вежба Фокстрот'? Ова радња се не може опозвати.", arrayOf<Any>("Вежба Фокстрот")),
+        Row("shot_timer_notes_label", R.string.shot_timer_notes_label, "Напомене: First shot from holster", arrayOf<Any>("First shot from holster")),
+        Row("shot_timer_tab_profiles", R.string.shot_timer_tab_profiles, "Профили (301)", arrayOf<Any>(301)),
+        Row("shot_timer_trigger_threshold", R.string.shot_timer_trigger_threshold, "Праг окидања: 44.12", arrayOf<Any>(44.125)),
+        Row("shot_timer_live_rms", R.string.shot_timer_live_rms, "УЖИВО: 45.12", arrayOf<Any>(45.125)),
+        Row("shot_timer_default_caliber_format", R.string.shot_timer_default_caliber_format, "Подразумевано: 9 mm", arrayOf<Any>("9 mm")),
+        Row("shot_timer_shot_num_format", R.string.shot_timer_shot_num_format, "Хитац #329", arrayOf<Any>(329)),
+        Row("shot_timer_hf_a_hits", R.string.shot_timer_hf_a_hits, "A зона (336 поена)", arrayOf<Any>(336)),
+        Row("shot_timer_hf_c_hits", R.string.shot_timer_hf_c_hits, "C зона (343 поена)", arrayOf<Any>(343)),
+        Row("shot_timer_hf_d_hits", R.string.shot_timer_hf_d_hits, "D зона (350 поена)", arrayOf<Any>(350)),
+        Row("shot_timer_hf_points_summary", R.string.shot_timer_hf_points_summary, "Поени: 357 / 376 (51.6%)", arrayOf<Any>(357, 376, 51.625)),
+        Row("shot_timer_hf_time_summary", R.string.shot_timer_hf_time_summary, "Време: 52.12 s", arrayOf<Any>(52.125)),
+        Row("shot_timer_hf_accuracy_summary", R.string.shot_timer_hf_accuracy_summary, "Тачност: 53.1%", arrayOf<Any>(53.125)),
+        Row("shot_timer_hf_shots_accounted_format", R.string.shot_timer_hf_shots_accounted_format, "Урачунато: 378 / 397 хитаца", arrayOf<Any>(378, 397)),
+        Row("shot_timer_hf_shots_uncounted", R.string.shot_timer_hf_shots_uncounted, "Урачунато: 385 / 404 (423 неурачунато)", arrayOf<Any>(385, 404, 423)),
+        Row("shot_timer_hf_shots_extra", R.string.shot_timer_hf_shots_extra, "Урачунато: 392 / 411 (+430 додатно)", arrayOf<Any>(392, 411, 430)),
+        Row("shot_timer_hf_shots_total_format", R.string.shot_timer_hf_shots_total_format, "Укупно погодака: 399", arrayOf<Any>(399)),
+        Row("shot_timer_hf_reset_to_timer", R.string.shot_timer_hf_reset_to_timer, "Тајмер (58.12 s)", arrayOf<Any>(58.125)),
+        Row("shot_timer_hf_break_even_ca", R.string.shot_timer_hf_break_even_ca, "Побољшање C→A: највише +59.12 s", arrayOf<Any>(59.125)),
+        Row("shot_timer_hf_break_even_miss", R.string.shot_timer_hf_break_even_miss, "Надокнада промашаја: највише +60.12 s", arrayOf<Any>(60.125)),
+        Row("shot_timer_hf_inc_cd", R.string.shot_timer_hf_inc_cd, "Повећајте број: A", arrayOf<Any>("A")),
+        Row("shot_timer_hf_dec_cd", R.string.shot_timer_hf_dec_cd, "Смањите број: C", arrayOf<Any>("C")),
+        Row("shot_timer_hf_add_time_cd", R.string.shot_timer_hf_add_time_cd, "Додајте 0.25 секунди времену стазе", arrayOf<Any>("0.25")),
+        Row("shot_timer_hf_sub_time_cd", R.string.shot_timer_hf_sub_time_cd, "Одузмите 0.50 секунди од времена стазе", arrayOf<Any>("0.50"))
+    )
+    @Test fun all64ReachableValuesRetainMeaningUnitsAndPlaceholderPositions() {
+        val sr = context("sr")
+        assertEquals(64, rows.size)
+        assertEquals(64, rows.map { it.key }.toSet().size)
+        val failures = rows.mapNotNull { row ->
+            val actual = sr.getString(row.id, *row.arguments)
+            if (actual == row.expected) null else "${row.key}: expected=${row.expected}; actual=$actual"
+        }
+        assertEquals(emptyList<String>(), failures)
+    }
+    @Test fun all99SentinelsAreAbsentIncludingResourceOnlyKeys() {
+        val sr = context("sr")
+        val ids = listOf(
+            R.string.distance_yds_format,
+            R.string.distance_yards_format,
+            R.string.scale_inches_format,
+            R.string.inches_format,
+            R.string.scale_cm_format,
+            R.string.cm_format,
+            R.string.format_inches_val,
+            R.string.format_cm_val,
+            R.string.format_moa_val,
+            R.string.format_mil_val,
+            R.string.header_caliber_distance_format,
+            R.string.label_shots_count,
+            R.string.scope_adjustment_format,
+            R.string.label_turret,
+            R.string.ballistic_arc_factored_format,
+            R.string.coach_vertical_stringing,
+            R.string.coach_horizontal_stringing,
+            R.string.label_residual_error,
+            R.string.offset_low,
+            R.string.offset_high,
+            R.string.offset_left,
+            R.string.offset_right,
+            R.string.label_clicks_format,
+            R.string.label_notches_format,
+            R.string.label_group_name_format,
+            R.string.label_length_format,
+            R.string.calibrated_format,
+            R.string.calibrated_success_title,
+            R.string.front_rear_adjustment_format,
+            R.string.delete_profile_confirm_msg,
+            R.string.msg_profile_applied,
+            R.string.msg_profile_saved,
+            R.string.msg_err_document_scanner,
+            R.string.zero_distance_format,
+            R.string.distance_label_format,
+            R.string.col_scope_header_format,
+            R.string.col_elevation_header_format,
+            R.string.col_speed_header_format,
+            R.string.col_energy_header_format,
+            R.string.chart_subtitle_format,
+            R.string.custom_title_format,
+            R.string.info_title_format,
+            R.string.scale_canvas_format,
+            R.string.poa_group_format,
+            R.string.es_group_format,
+            R.string.badge_zero_distance_format,
+            R.string.badge_sight_height_format,
+            R.string.badge_velocity_fps_format,
+            R.string.badge_grain_bc_format,
+            R.string.badge_grain_format,
+            R.string.badge_distance_yds_format,
+            R.string.err_generic_prefix,
+            R.string.badge_metric_summary_imperial,
+            R.string.badge_metric_summary_metric,
+            R.string.top_bar_swap_hint,
+            R.string.top_bar_badge_main,
+            R.string.top_bar_badge_overflow,
+            R.string.configure_count_format,
+            R.string.label_influence_prefix,
+            R.string.notes_counter_format,
+            R.string.shot_timer_rifle_prefix,
+            R.string.shot_timer_tap_to_change_detail,
+            R.string.shot_timer_delay_prefix,
+            R.string.shot_timer_env_prefix,
+            R.string.shot_timer_sens_prefix,
+            R.string.shot_timer_lockout_prefix,
+            R.string.shot_timer_par_prefix,
+            R.string.shot_timer_delete_dialog_msg,
+            R.string.shot_timer_notes_label,
+            R.string.shot_timer_tab_profiles,
+            R.string.shot_timer_trigger_threshold,
+            R.string.shot_timer_live_rms,
+            R.string.shot_timer_drill_prefix,
+            R.string.shot_timer_default_caliber_format,
+            R.string.shot_timer_shot_num_format,
+            R.string.shot_timer_first_shot_split_format,
+            R.string.shot_timer_subsequent_split_format,
+            R.string.shot_timer_target_par_format,
+            R.string.shot_timer_target_shots_format,
+            R.string.shot_timer_hf_a_hits,
+            R.string.shot_timer_hf_c_hits,
+            R.string.shot_timer_hf_d_hits,
+            R.string.shot_timer_hf_points,
+            R.string.shot_timer_hf_result,
+            R.string.shot_timer_hf_points_summary,
+            R.string.shot_timer_hf_time_summary,
+            R.string.shot_timer_hf_accuracy_summary,
+            R.string.shot_timer_hf_shots_accounted_format,
+            R.string.shot_timer_hf_shots_uncounted,
+            R.string.shot_timer_hf_shots_extra,
+            R.string.shot_timer_hf_shots_total_format,
+            R.string.shot_timer_hf_reset_to_timer,
+            R.string.shot_timer_hf_break_even_ca,
+            R.string.shot_timer_hf_break_even_miss,
+            R.string.shot_timer_hf_inc_cd,
+            R.string.shot_timer_hf_dec_cd,
+            R.string.shot_timer_hf_add_time_cd,
+            R.string.shot_timer_hf_sub_time_cd,
+            R.string.zeroing_simple_description
+        )
+        assertEquals(99, ids.size)
+        assertEquals(emptyList<String>(), ids.mapNotNull { id -> sr.getString(id).takeIf { it.contains("КСИЗ00") } })
+    }
+    @Test fun literalHumidityDescriptionIsReadWithoutFormatting() {
+        val text = context("sr").getString(R.string.zeroing_simple_description)
+        assertEquals("Стандардно упуцавање израчунава путању под претпоставком стандардне атмосфере на нивоу мора (15°C, 1013,25 hPa, 50% RH) и без бочног ветра на даљини упуцавања.", text)
+        assertTrue(text.contains("50% RH"))
+    }
+    @Test fun ordinaryRealShareFormatterUsesCompiledSerbianSummaries() {
+        val sr = context("sr")
+        val score = HitFactorScore(ScoringPowerFactor.MINOR, aHits = 12, cHits = 3, dHits = 2, misses = 1, stageTimeSeconds = 8.0)
+        val text = generateHitFactorShareText(sr, score, "Major", "Minor")
+        for (expected in listOf("Поени: 61 / 90 (67.8%)", "Време: 8.00 s", "Тачност: 94.4%", "Побољшање C→A: највише +0.26 s", "Надокнада промашаја: највише +1.97 s")) {
+            assertTrue(expected, text.contains(expected))
+        }
+        assertFalse(text.contains("КСИЗ00"))
+    }
+    @Test fun quarterMoaIndependentAngleReferenceRoundsTo026Inches() {
+        // 100 international yards = 3600 inches; 1/4 MOA = pi/43200 radians.
+        assertEquals(0.26179938826065785, 3600.0 * kotlin.math.tan(kotlin.math.PI / 43200.0), 1e-12)
+        assertTrue(0.26179938826065785 >= 0.255 && 0.26179938826065785 < 0.265)
+    }
+}

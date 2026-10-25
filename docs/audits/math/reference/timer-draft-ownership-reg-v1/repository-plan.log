@@ -1,0 +1,11 @@
+{
+    "Module":  ":core:data",
+    "Kind":  "unit",
+    "Task":  ":core:data:testDebugUnitTest",
+    "Arguments":  [
+                      ":core:data:testDebugUnitTest",
+                      "--tests",
+                      "OfflineFirstShotTimerDraftOrderingTest",
+                      "-q"
+                  ]
+}

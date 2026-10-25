@@ -1,0 +1,50 @@
+{
+  "proofs": [
+    {
+      "path": "docs/audits/math/reference/approved-mapping-v1/parent-transcribed-whole-file-attestation.json",
+      "bytes": 34594,
+      "sha256": "f78d19c8f2313de0b1d812120ea659cb23bd2da316625875c0845a95277d3efd"
+    },
+    {
+      "path": "docs/audits/math/reference/domain-registration-recovery-v1/parent-transcribed-whole-file-attestation.json",
+      "bytes": 60252,
+      "sha256": "49a34f9bf74921b3a116d493faefffc21974982abe2f94483fd44d2e5d650162"
+    },
+    {
+      "path": "docs/audits/math/reference/favorites-settings-record-v1/parent-transcribed-whole-file-attestation.json",
+      "bytes": 68299,
+      "sha256": "2086c84eeada1bbe10d0bed61642418f12f4ab3aa4dff1c311d21aee8a3d4afb"
+    },
+    {
+      "path": "docs/audits/math/reference/reset-mapping-record-v1/parent-transcribed-fresh-high-attestation.json",
+      "bytes": 1645,
+      "sha256": "79491ba17ccf5c21f9e8038ca0f7531eabce57b0f7efecdf364836a7e85d8f11"
+    },
+    {
+      "path": "docs/audits/math/reference/resource-source-record-v1/physical-resource-review-table.json",
+      "bytes": 121454,
+      "sha256": "1c290114bbc804628a7b8da9d0523bbf36846c4f937812eba30f55a5596eae33"
+    },
+    {
+      "path": "docs/audits/math/reference/shared-source-record-v1/parent-transcribed-whole-file-attestation.json",
+      "bytes": 127036,
+      "sha256": "ac37ba040302cc1e915a7cbefad989176b953129f81f0bcc239f03da4108f222"
+    },
+    {
+      "path": "docs/audits/math/reference/sniper-source-record-v1/parent-transcribed-whole-file-attestation.json",
+      "bytes": 72744,
+      "sha256": "812def61e1a8f6ebc9ef5aa757efb7e4ae9bafc977ad8ecccd8274d81e8c6fd5"
+    },
+    {
+      "path": "docs/audits/math/reference/target-table-record-v1/parent-transcribed-whole-file-attestation.json",
+      "bytes": 112265,
+      "sha256": "d3e96bc76a928733089aedcf5c0932bfac39e5faf3eec06e89696063359955da"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-scoring-source-record-v1/parent-transcribed-whole-file-attestation.json",
+      "bytes": 80000,
+      "sha256": "9d46c24a4d1e1e49bd2466ccd14fc7ab1599f9440fd43f8365d4c05830ee97e7"
+    }
+  ],
+  "qualification": "Existing original proof files are read-only and remain historical; no old proof is repinned or overwritten."
+}

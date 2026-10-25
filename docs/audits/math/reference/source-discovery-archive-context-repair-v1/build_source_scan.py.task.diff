@@ -1,0 +1,24 @@
+--- before/docs/audits/math/build_source_scan.py
++++ after/docs/audits/math/build_source_scan.py
+@@ -194,7 +194,21 @@
+     return {'head': reader.run('rev-parse', 'HEAD').decode('ascii').strip(), 'index_sha256': fingerprint(index), 'index_stage_sha256': digest(reader.run('ls-files', '--stage', '-z')), 'shared_index_path': str(shared_path) if shared_path else None, 'shared_index_sha256': fingerprint(shared_path) if shared_path else None, 'raw_status_base64': base64.b64encode(raw).decode('ascii'), 'filtered_status_sha256': digest(filtered_status(raw, ignored))}
+ 
+ 
++ARCHIVED_SOURCE_PREFIXES = (
++    'docs/audits/math/reference/target-async-red-v1/sources-v1/',
++    'docs/audits/math/reference/target-async-repair-v1/baseline-source/',
++    'docs/audits/math/reference/target-async-repair-v1/stopped-candidate/',
++    'docs/audits/math/reference/timer-draft-ownership-repair-v1/frozen-sources/',
++    'docs/audits/math/reference/timer-draft-ownership-repair-v1/publication-red-1-sources/',
++    'docs/audits/math/reference/timer-draft-ownership-repair-v1/writer-checkpoint-sources/',
++    'docs/audits/math/reference/timer-draft-wait-aware-reg-v1/frozen-sources/',
++    'docs/audits/math/reference/timer-draft-wait-aware-reg-v2/frozen-sources/',
++)
++
++
+ def production_path(path):
++    if path.startswith(ARCHIVED_SOURCE_PREFIXES):
++        return False
+     parts = path.split('/')
+     return any(parts[i:i+2] == ['src', 'main'] for i in range(len(parts)-1)) and not set(parts) & {'build', '.gradle'}
+ 

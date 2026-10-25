@@ -1,0 +1,10 @@
+{
+    "class":  "UnitSystemInvariantsIntegrationTest.*",
+    "module":  ":app",
+    "command":  "\u0026 ./scripts/agent/run_test.ps1 -Class UnitSystemInvariantsIntegrationTest.* -Module :app -q",
+    "native_exit":  0,
+    "started_utc":  "2026-10-13T16:29:17.4138481Z",
+    "ended_utc":  "2026-10-13T16:29:29.7726276Z",
+    "init_script":  false,
+    "di_bypass":  false
+}

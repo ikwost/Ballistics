@@ -1,0 +1,769 @@
+{
+  "cohort_sha256": "a32d424f478f80880c07caaaba3c0bab355b379955a6fa0bc9936f1373eb28f4",
+  "count": 81,
+  "provenance": "Parent-authorized MEDIUM recording of DIRECT completed initial HIGH /root/resource_math_reconciliation transport. Exact historical startmanifest raw bytes recovered from retained predecessor packet; explicit dictionaries and member/order selectors mechanically expanded. No scientific/translation/runtime PASS inferred.",
+  "rows": [
+    {
+      "existing_inventory_ids": [],
+      "index": 1,
+      "path": "app/src/main/java/com/eli/ballisticspec/ui/components/navigation/AppNavigationDrawer.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "1f23c8f163ecb09849c96cca58d060c2c5bfda465c65b4b5e071f65d3ebde132"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 2,
+      "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/AppSnackbar.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "1b8ac0b60e216d510405a8a99a9ea4e5f3d0dba14567d1f016af36a0fd63c5ef"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 3,
+      "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/BallisticPhotoAttachmentHeader.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "72224ea578d5ef358410ea43ebf661e1fd10cd297187d49a727a0b654324d025"
+    },
+    {
+      "existing_inventory_ids": [
+        "W15"
+      ],
+      "index": 4,
+      "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/chart/BallisticTrajectoryChart.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "2d12e2730dd949017c44aaf58e3541417debfd78c573e7fc7b2ac8e29e639868"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 5,
+      "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/grid/BallisticDataGrid.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "5f7cfe7b958dcd4651cbae76d822c8b6a5d70dd4ecd849d1f2aa594531ea67ce"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 6,
+      "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/picker/BallisticCustomValueBottomSheet.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "2b144e414908229f874ef6e450a77b137d1ca09efc8079ff2e6e812d55d960d4"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 7,
+      "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/picker/BallisticMultiSelectBottomSheet.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "df47d4f34c3fadd8dcdacdb2a500a2acea58e62d5a2eb4d2324c14442a83dc5a"
+    },
+    {
+      "existing_inventory_ids": [
+        "O05"
+      ],
+      "index": 8,
+      "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/picker/BallisticPickerBottomSheet.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "258faf4f1032c90c120333eaf9f1a5b327e17f9952dd7e9cc4ac4e0370efdd68"
+    },
+    {
+      "existing_inventory_ids": [
+        "T07",
+        "U02"
+      ],
+      "index": 9,
+      "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/picker/ParameterExplanation.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "3361e0872a97c429e9645acf28eebeae813665d7c2c087ad0b6f42f353bca537"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 10,
+      "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/picker/ParameterExplanationContentView.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "df9d6c5f9fa732da0d97fcf672614bbc550999be7cea48b1a26e5c75efb898cc"
+    },
+    {
+      "existing_inventory_ids": [
+        "U19"
+      ],
+      "index": 11,
+      "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/mapper/ModelMappers.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "4ae093799dfbbf1912da6a2f5d727a6229df2890972d2802f7dc20ebf9d08770"
+    },
+    {
+      "existing_inventory_ids": [
+        "U19",
+        "B10"
+      ],
+      "index": 12,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableExporter.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "f2643711340fe01ff7352601f22ba3cdff9f77d8b0b519482097a6b32efd4a5f"
+    },
+    {
+      "existing_inventory_ids": [
+        "O01",
+        "U08",
+        "U19",
+        "O05",
+        "W15",
+        "B10"
+      ],
+      "index": 13,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableScreen.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "80aca2364222c1ce12993ab393ee88faab9352a57064115c9a2b23ef54f56b75"
+    },
+    {
+      "existing_inventory_ids": [
+        "O05",
+        "U08",
+        "U04",
+        "U21",
+        "U19"
+      ],
+      "index": 14,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticCustomDistanceSection.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "43622eddc02b3926c5e85f7f46f8e3a2f9b687cd78492fed11bc860af60f1150"
+    },
+    {
+      "existing_inventory_ids": [
+        "B10",
+        "U19"
+      ],
+      "index": 15,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticSummaryCard.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "1f85ea6cd5094c05e31c4afb2c2a20fe4b75d81486486a5818b2d945b7d02f51"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 16,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticTableHeader.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "2425102d84763299dff7a35a4bc2f0c979ba15c918befc3eb112192071f1e824"
+    },
+    {
+      "existing_inventory_ids": [
+        "U08",
+        "U11",
+        "U19",
+        "U20",
+        "U21",
+        "O05"
+      ],
+      "index": 17,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticTableSetupCard.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "c19fbfbbce809d82ec36f8c1aab4241ba763275ca60bedeab93ccbed01c03495"
+    },
+    {
+      "existing_inventory_ids": [
+        "B13",
+        "B17",
+        "B21",
+        "U03",
+        "U04",
+        "U06",
+        "U11",
+        "U19",
+        "U20",
+        "U22"
+      ],
+      "index": 18,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "83d96d6d2fa19514e3157cdb51536ce0f5dcdec919e8ca093de299af3b052da7"
+    },
+    {
+      "existing_inventory_ids": [
+        "B13",
+        "B17",
+        "B21",
+        "U04",
+        "U06",
+        "U20",
+        "U22"
+      ],
+      "index": 19,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddProfileScreen.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "3c1045a475fa6c56227efa77fdf958c2152d4467ed8416fa40776ec676c69276"
+    },
+    {
+      "existing_inventory_ids": [
+        "U06",
+        "U07",
+        "U19"
+      ],
+      "index": 20,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesScreen.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "c44fb9bba3096d96ed7553f10726d55e4b858ba9e5c41db5aaaca522e99d5779"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 21,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileSaveErrorExtensions.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "a88401d74bf6e5c027d93a5250070702ed690506327812ecc9e013487f619777"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 22,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileValidationErrorExtensions.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "139804901f05ecc90385c0493c4f3197bc551043f3c7855a21e23b03a51c76c0"
+    },
+    {
+      "existing_inventory_ids": [
+        "B13",
+        "U06",
+        "U11",
+        "U19",
+        "U22",
+        "U23"
+      ],
+      "index": 23,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticAmmunitionBallisticsSection.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "e2413c59b1eb6b82768b99de5972fc0bd2e6293b210ef5b059b98a867fcbe086"
+    },
+    {
+      "existing_inventory_ids": [
+        "U04",
+        "U06",
+        "U19",
+        "U22"
+      ],
+      "index": 24,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticDistanceSection.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "87c23d7c6ea01324dae070dedc9668780df88703d08569fe4193d1386ef78ec0"
+    },
+    {
+      "existing_inventory_ids": [
+        "U04",
+        "U06"
+      ],
+      "index": 25,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticFirearmPlatformSection.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "9218537d362de7556ffd33bc6a79383a578ff2abe4c9faa467c4bd1b1851c815"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 26,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticNotesSection.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "b1c962bd7f678bae2f4cecc4efc9a26e653f8b36f64ba97a198bcb719d79cfc3"
+    },
+    {
+      "existing_inventory_ids": [
+        "B21",
+        "U06",
+        "U19"
+      ],
+      "index": 27,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticOpticsMountingSection.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "0485562c9bda0f8f7d05d58b997955c4d66e4770b16f2bb590aa7c6a6c1a41e9"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 28,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticSectionExplanationBottomSheet.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "cb4ce780b78df32f148ba74285d19c0b1b9759c3ffc362423df8cd269a4be8e7"
+    },
+    {
+      "existing_inventory_ids": [
+        "B13",
+        "B17",
+        "U06",
+        "U19",
+        "U22",
+        "U23"
+      ],
+      "index": 29,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticSniperZeroSection.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "70ec2787b69d27742f3e24caf78f3fbcae1edc75b45205db4acf81afcc9d8e1f"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 30,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/util/ProfileImageLaunchers.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "6c8cb11a21297c313ec3e488c60e35d0a34d92e9660107ca3d810fbe3115165c"
+    },
+    {
+      "existing_inventory_ids": [
+        "H01",
+        "H02",
+        "H03",
+        "H04"
+      ],
+      "index": 31,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "332bffacb66fef3338ff6e34842febb030a23744070e7bffe4838c01aaa1d7f1"
+    },
+    {
+      "existing_inventory_ids": [
+        "H01",
+        "H02"
+      ],
+      "index": 32,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorHeroCard.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "b03298adda1615227099d6ca8595cb3305ad46ddca338e97bdfc4236454d3ee2"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 33,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorPenaltiesCard.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "e167040dad4f5ec22622d5ffcc5d3d463f37df4903702130b9c983e89d1ef48c"
+    },
+    {
+      "existing_inventory_ids": [
+        "H01",
+        "H02"
+      ],
+      "index": 34,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorScoringCard.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "aeadbb090cd3ddbfbde02d3a854a66cad74ae84b96e4b5db1d84d9bc4d4affce"
+    },
+    {
+      "existing_inventory_ids": [
+        "H02",
+        "H04"
+      ],
+      "index": 35,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorStageTimeCard.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "c15e2d676f841053bff03230798b0fd7d71391f7e3b90f57cbc1ead14a867d74"
+    },
+    {
+      "existing_inventory_ids": [
+        "H03"
+      ],
+      "index": 36,
+      "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorTacticalCard.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "fbca29eda2dfa9907c253717d1f0627cb9e0df65391b298b11dc92196204a291"
+    },
+    {
+      "existing_inventory_ids": [
+        "U07"
+      ],
+      "index": 37,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsScreen.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "caf751e4b3c4754299ae8fd2a38c9614b938e7f51c0cdc111a2b09fed198dfbe"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 38,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/LanguagePickerBottomSheet.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "a1442ff3856fb0ba7d766351c3de57a3e6b4b4c2564cf27fb70ab578381ccca2"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 39,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/SettingsAppearanceCard.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "a5a6bf89c4e067154e6f80d65a40a0b212897a81178088602bf2812009140537"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 40,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/SettingsCanvasCard.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "34a8c36f1126c9419c97bcb54a5a8b243fd09c75370225b624ef96188a7abaee"
+    },
+    {
+      "existing_inventory_ids": [
+        "U07"
+      ],
+      "index": 41,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/SettingsSystemCard.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "ef4bb484dc1192a52af4b86d726bbf90bf383dba784a7353b7741dae329e9f1d"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 42,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/SettingsTopBarCard.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "532c3387a1bb7ae563099b8819128820ca23d7a13d6d15ea7181dbbc064603c2"
+    },
+    {
+      "existing_inventory_ids": [
+        "U07"
+      ],
+      "index": 43,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/SettingsUnitsCard.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "48befd948ab564a85822af7a069901923055675833b62bd53cdd20df3429db03"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 44,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/TopBarCustomizationBottomSheet.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "c2132cb908dca65004d3785ccaef5b4ffaf34e1e353f82ceec4194a619d553da"
+    },
+    {
+      "existing_inventory_ids": [
+        "A06"
+      ],
+      "index": 45,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerService.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "f463f0d1340cf1fa42bb09550b0ad7243459a9b51252085ab92f48cec625d2b3"
+    },
+    {
+      "existing_inventory_ids": [
+        "A06",
+        "A07",
+        "A08"
+      ],
+      "index": 46,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerScreen.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "8187f1184409f96d04624348759aa70d1c1779317ca5169abb56dcae2f5379c3"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 47,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/DelayModeDialog.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "358c3f1e97827241dce53683b0ce882d123076d6366af6f14d138cd7f0a0bec1"
+    },
+    {
+      "existing_inventory_ids": [
+        "A08"
+      ],
+      "index": 48,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/DrillPresetsDialog.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "f9c626bfbe8660851683cc9ce7399d8aef4135b805624ddb838d6a05c8ad4bcd"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 49,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/LockoutDialog.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "bbf49b2dd66f974e615a9011ad763fa4678feb7ed64729b57921a66a01dbb236"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 50,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/OperatingModeDialog.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "7b7873cdc9a7bd1bf08ce983e265cc5ed04fac7c2eca6ab7531dd5f9d2aeb99c"
+    },
+    {
+      "existing_inventory_ids": [
+        "A08"
+      ],
+      "index": 51,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ParTimeDialog.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "0fac595f112cc01b14741959b329e15e57f79205bd9469575fec9fbd8427c6dc"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 52,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ProfileSelectionDialog.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "21148e640effb0a2a7adbaf9ed8def45c82d2c936beb9680c3a7d271324459a6"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 53,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/RangeEnvDialog.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "2ce01f413ce554652b980c74396171af6fe6fdbe592f80b42e731cc5c8c893ee"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 54,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/SaveSessionDialog.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "a50ae45c4152ec1a117be1dc4ee12792717e802094a37ac94f9f6cad0f520aa1"
+    },
+    {
+      "existing_inventory_ids": [
+        "A03"
+      ],
+      "index": 55,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/SensitivityDialog.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "64044a464f995a1f38c113be73d003485ff3e0da7f66d846af8c427d1922d200"
+    },
+    {
+      "existing_inventory_ids": [
+        "A07"
+      ],
+      "index": 56,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotSplitTable.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "c4c60cb27ef169f268c8efcd3d1ebe2477bb38cd605bab4b837ee5b60b444516"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 57,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerControlsBar.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "32a2a6a23af20653307a25eb39a942f5180c1c0f3f6105e4892ba4a6b432b9ed"
+    },
+    {
+      "existing_inventory_ids": [
+        "A06",
+        "A07"
+      ],
+      "index": 58,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerLiveDisplay.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "3fcb9b8596db56675a2a1c8ea585b43ea2925689003760f31e6d960d67345704"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 59,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerRifleCard.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "0ff3b982dc44f7daca0a932a79975bcf2b01ea1e196599881d7b08b7a03cbcfc"
+    },
+    {
+      "existing_inventory_ids": [
+        "A06",
+        "A08"
+      ],
+      "index": 60,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerSetupBar.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "c22ac0f9685bab30907b71eb89f1c9c0c4a61153e591040bb10d9b973943b1e5"
+    },
+    {
+      "existing_inventory_ids": [
+        "A07"
+      ],
+      "index": 61,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryScreen.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "4856d6aead75e3b5159d425132051dae18e87fb02be8b6e533f713e8e23678c5"
+    },
+    {
+      "existing_inventory_ids": [
+        "W12"
+      ],
+      "index": 62,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MovingTargetSpeedDialog.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "c1eef9fae5e8afa1b9f55dd1953f09f932c99db8824a3f75e8cc0781f09d0569"
+    },
+    {
+      "existing_inventory_ids": [
+        "B19",
+        "W14",
+        "W20"
+      ],
+      "index": 63,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperElevationWindCard.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "14649cabbcec28f8491af788dca100638b7f62c1de3ff3b4112212157e9aa622"
+    },
+    {
+      "existing_inventory_ids": [
+        "W20"
+      ],
+      "index": 64,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperLargeTurretDialView.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "2286a1cf236968901ee745cf28ea9d8dc0b407a91a2ea00d3be01273fb316a6b"
+    },
+    {
+      "existing_inventory_ids": [
+        "W01"
+      ],
+      "index": 65,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TrajectoryTruingDialog.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "0dedb3bf94fdb2456264c778f1609ee8a24e18b24a1fd7fcc312a3c8d81cef5e"
+    },
+    {
+      "existing_inventory_ids": [
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "W09"
+      ],
+      "index": 66,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "35bd66319af5235fe66fef2f0424617d5598b734cbf999cd1ba23af2ec374565"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 67,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticAnalysisModeSegmentedRow.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "31cf37646608655bc80d2fadb2903d68a51aff457fcd386c6396c581818508d0"
+    },
+    {
+      "existing_inventory_ids": [
+        "U19",
+        "T11",
+        "U03"
+      ],
+      "index": 68,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticArcBanner.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "615b13bf26498007059bf9df7c87f5c75e1d9504798e60b4dc07b910526b9a1a"
+    },
+    {
+      "existing_inventory_ids": [
+        "U07",
+        "T05",
+        "T17",
+        "B21",
+        "U19",
+        "U21",
+        "O05"
+      ],
+      "index": 69,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticParametersRow.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "f059f60c337dafc7ee5142491a413b17128b2b07a572064ab9fdd43bf4e0b1a4"
+    },
+    {
+      "existing_inventory_ids": [
+        "T19",
+        "U19",
+        "U03"
+      ],
+      "index": 70,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/DigitalCoachBanner.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "7fdf5c6ce362e4f4ad27d5fead86a04402dda2a337d3086b813c8e6c67d2e729"
+    },
+    {
+      "existing_inventory_ids": [
+        "T05",
+        "U19"
+      ],
+      "index": 71,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/ModeInstructionBanner.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "9e487f852b958e45dc3f447c46f3d29911f440ff6f06392fff11325cbf78ef7b"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 72,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/MultiGroupTabBar.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "9c97cdaecf872b10718e5f336e612a7570aad5d23b0b45cd20b2de46e2807ff4"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 73,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetAnalysisTopBar.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "3e969298f47ec8b572e9d81de842fdbfa0e542c43987f2d2fd42072fc6a68028"
+    },
+    {
+      "existing_inventory_ids": [
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "U19",
+        "U02",
+        "U03"
+      ],
+      "index": 74,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+    },
+    {
+      "existing_inventory_ids": [
+        "T17",
+        "U19",
+        "T03"
+      ],
+      "index": 75,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TurretDialTile.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "e89230918795c299ce4d94396e09ff60970cd40719335159ed4832b46afc1871"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 76,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TurretZeroedBanner.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "bd281d44bc93a615bfea4c9922c0bc4149db035fe8227e92af172948deac682b"
+    },
+    {
+      "existing_inventory_ids": [
+        "T02",
+        "T04"
+      ],
+      "index": 77,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasActionSidebar.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "8cd5c304eca3d70eefc344d198bca11eacead47793ddc209dec9749a2dfe133f"
+    },
+    {
+      "existing_inventory_ids": [
+        "T13"
+      ],
+      "index": 78,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasBitmapDecoder.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "9aaebc005307a7558599e917452be993815b79237c58c71d2806f1d3968f99f8"
+    },
+    {
+      "existing_inventory_ids": [],
+      "index": 79,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasEmptyState.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "ad06febaf29d1b0dbc95aac29b6816d4ca52055430dab9271f6dde727383179a"
+    },
+    {
+      "existing_inventory_ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "U19"
+      ],
+      "index": 80,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasOverlay.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "3321fe1681e12328998b1dd12165d6cfb99393c8a1c0314da05dd13ccd0cca59"
+    },
+    {
+      "existing_inventory_ids": [
+        "T14"
+      ],
+      "index": 81,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasScannerControls.kt",
+      "qualification": "Explicit completed-review caller closure member; frozen IDs are historical existing-case pointers only, not scientific approval.",
+      "source_sha256": "0babe3b0ac5d154a63f6e7e6db65ab4d526077ffca23225e83332b01fc9c3cdb"
+    }
+  ]
+}

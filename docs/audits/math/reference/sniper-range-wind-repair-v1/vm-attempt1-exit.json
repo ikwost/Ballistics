@@ -1,0 +1,20 @@
+{
+    "class":  "com.eli.ballisticspec.feature.sniper.ui.SniperRangeCardBoundaryTest",
+    "startUtc":  "2026-10-13T17:27:01.2671184Z",
+    "endUtc":  "2026-10-13T17:27:01.8107934Z",
+    "nativeExit":  5,
+    "xml":  [
+                {
+                    "archive":  null,
+                    "failures":  87,
+                    "suiteTimestampUtc":  "2026-10-13T17:00:55.4650000Z",
+                    "errors":  0,
+                    "mtimeUtc":  "2026-10-13T17:01:01.4186037Z",
+                    "tests":  157,
+                    "sha256":  "647372373C373E6DE215C363E37B59DBAA6215DE3BD238752B43B970A25E695E",
+                    "suite":  "com.eli.ballisticspec.feature.sniper.ui.SniperRangeCardBoundaryTest",
+                    "fresh":  false
+                }
+            ],
+    "module":  ":feature:sniper:impl"
+}

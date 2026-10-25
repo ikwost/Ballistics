@@ -1,0 +1,27 @@
+{
+  "suite": {
+    "name": "com.eli.ballisticspec.domain.usecase.SaveTargetSessionUseCaseTest",
+    "tests": "2",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-10-14T14:31:31.782Z",
+    "hostname": "ELIYAHUOST",
+    "time": "0.136"
+  },
+  "expectedCases": 2,
+  "suiteTimestampStrictlyAfterStart": true,
+  "xmlPath": "core/domain/build/test-results/testDebugUnitTest/TEST-com.eli.ballisticspec.domain.usecase.SaveTargetSessionUseCaseTest.xml",
+  "xmlSha256": "2C2641168E669C4931903B5E14B769407AF4C0FC51CB8512CCF9EA93AFFF995B",
+  "exit": 0,
+  "cases": [
+    {
+      "name": "invoke_returns_error_when_repository_fails",
+      "outcome": "PASS"
+    },
+    {
+      "name": "invoke_delegates_parameters_and_returns_success",
+      "outcome": "PASS"
+    }
+  ]
+}

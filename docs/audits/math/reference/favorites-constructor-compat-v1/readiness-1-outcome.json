@@ -1,0 +1,72 @@
+{
+  "class": "ProfileInitializationSaveEligibilityTest",
+  "module": ":feature:favorites:impl",
+  "command": "& ./scripts/agent/run_test.ps1 -Class ProfileInitializationSaveEligibilityTest -Module :feature:favorites:impl -q",
+  "native_exit": 1,
+  "started_utc": "2026-10-13T16:41:15.9507728Z",
+  "ended_utc": "2026-10-13T16:41:20.6043043Z",
+  "init_script": false,
+  "di_bypass": false,
+  "tests": 8,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "timestamp": "2026-10-13T16:41:17.727Z",
+  "xml_source": "feature\\favorites\\impl\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.ui.favorites.ProfileInitializationSaveEligibilityTest.xml",
+  "xml_sha256": "ea0d0e4015a810207a7ebe7bef55c56dfb18492f0aa5dc99f5a260edba5290f1",
+  "xml_snapshot": "readiness-1.xml.snapshot",
+  "testcases": [
+    {
+      "name": "readyHeldSaveSecondClickBenignlyRejectsAndKeepsFullBusyState",
+      "outcome": "PASS"
+    },
+    {
+      "name": "predispatchInitThenEditsThenSaveRejectsAndLaterExplicitSaveKeepsExistingMetadata",
+      "outcome": "PASS"
+    },
+    {
+      "name": "saveBeforeAnyAcceptedInitializationRejectsWithoutDefaultProfileEffects",
+      "outcome": "FAIL"
+    },
+    {
+      "name": "newProfileInitializerPendingAlsoRejectsUntilExplicitReadySave",
+      "outcome": "PASS"
+    },
+    {
+      "name": "settingsReadPendingSaveRejectsAndHydratedExplicitSaveUsesExistingId",
+      "outcome": "PASS"
+    },
+    {
+      "name": "initializerPublishingDuringHistoricallyAcceptedSaveCannotLoseBusyOrThrowOnSecondClick",
+      "outcome": "PASS"
+    },
+    {
+      "name": "profileReadPendingSaveRejectsAndHydratedExplicitSaveUsesExistingId",
+      "outcome": "PASS"
+    },
+    {
+      "name": "saveAfterResetWithoutReentryRejectsWithoutDefaultProfileEffects",
+      "outcome": "PASS"
+    }
+  ],
+  "tested_source_pins": [
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileInitializationSaveEligibilityTest.kt",
+      "sha256": "788e4ae87bca1c3c6c919bb210e8fccb05edeb20d35260780d7f5d48a4452615"
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfilePublicationFixture.kt",
+      "sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileFormOperationOwnership.kt",
+      "sha256": "2f19484e4e7a4528383deab71fad74a17d84ba0aa0d8931667801a9e8e19ce05"
+    }
+  ],
+  "xml_file_modified_utc": "2026-10-13T16:41:20.504593+00:00",
+  "fresh_xml": true
+}

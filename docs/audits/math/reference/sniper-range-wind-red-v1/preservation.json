@@ -1,0 +1,9 @@
+{
+  "baselineFiles": 8577,
+  "permittedDiscoveryIndexChanges": [
+    "docs/audits/math/reference/index.md"
+  ],
+  "unexpectedChanged": [],
+  "missing": [],
+  "pass": true
+}

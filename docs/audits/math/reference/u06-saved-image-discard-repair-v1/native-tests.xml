@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-10-16T03:40:37.300Z" hostname="ELIYAHUOST" time="3.412">
+  <properties/>
+  <testcase name="sameKeyReentryRejectsOldExceptionFallback" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="2.26"/>
+  <testcase name="oldSaveErrorCannotClearReenteredBBusyOrDraft" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.057"/>
+  <testcase name="oldSaveSuccessPreservesLaterEditsAndErrors" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.03"/>
+  <testcase name="earlyEditsSurviveDelayedActualProfileFirstAndHydrateUntouchedMetadata" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.034"/>
+  <testcase name="differentKeyReentryRejectsOldExceptionFallback" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.018"/>
+  <testcase name="resetWithoutReentryRejectsOldSuccessfulInitialization" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.022"/>
+  <testcase name="successfulRemovalCleansSavedBaselineAndPersistsNoImage" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.019"/>
+  <testcase name="earlyEditsSurviveDelayedActualSettingsFirstOrNullAndHydrateUntouchedMetadata" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.019"/>
+  <testcase name="discardingReplacementPreservesPersistedBaselineImage" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.018"/>
+  <testcase name="oldSaveExceptionCannotClearReenteredBBusyOrDraft" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.019"/>
+  <testcase name="queuedSaveCapturesAuthorizedSnapshotBeforeDispatcherRuns" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.015"/>
+  <testcase name="discardingRemovalPreservesPersistedBaselineImage" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.014"/>
+  <testcase name="discardThenReopenPreservesSavedBaselineImage" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.016"/>
+  <testcase name="oldSaveExceptionPreservesLaterEditsAndErrors" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.015"/>
+  <testcase name="suspendedOldCleanupOwnsOnlyCapturedUrisAndCannotClearLaterB" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.022"/>
+  <testcase name="oldSaveSuccessCannotClearReenteredBBusyOrDraft" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.017"/>
+  <testcase name="sameKeyReentryRejectsOldSuccess" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.013"/>
+  <testcase name="oldSaveErrorPreservesLaterEditsAndErrors" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.017"/>
+  <testcase name="newProfileReentryRejectsOldExistingProfilePublication" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.015"/>
+  <testcase name="differentKeyReentryRejectsOldSuccess" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.017"/>
+  <testcase name="successfulReplacementCleansSavedBaselineAndRetainsReplacement" classname="com.eli.ballisticspec.ui.favorites.ProfileAsyncPublicationTest" time="0.014"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

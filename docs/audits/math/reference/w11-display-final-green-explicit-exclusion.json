@@ -1,0 +1,8 @@
+{
+    "task": ":app:testDebugUnitTest",
+    "excluded_method": "com.eli.ballisticspec.ui.sniper.SniperMillingDisplayTest.hudMillingAppliesCanonicalMetersAndDismissAction",
+    "reason": "Preserved actual baseline AppNotIdle; Custom native route stopped after three host hypotheses; UNVERIFIED, no full22GREEN claim",
+    "actual_exclude_patterns": [
+        "com.eli.ballisticspec.ui.sniper.SniperMillingDisplayTest.hudMillingAppliesCanonicalMetersAndDismissAction"
+    ]
+}

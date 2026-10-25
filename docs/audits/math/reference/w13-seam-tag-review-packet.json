@@ -1,0 +1,7 @@
+{
+  "before_sha256": "13292D2A73F377924C9022100E4FF3AC56FA5ABD41D47E110C46FCFBA6B70DD7",
+  "proposal_sha256": "B99DE4C021BF7658BE5B74FC2CF7C34C5C30B032B2D7612DCB0B754B7F39295E",
+  "helper_sha256": "8FEB36EA5FA49841654D5C4F0491B3680690BE3A21C824DE0C1351884956E020",
+  "full_inverse_exact": true,
+  "qualification": "Exact legacy extraction and fixed observational 160dp Box semantics tag. No VM edit, no label/render change, no layout change."
+}

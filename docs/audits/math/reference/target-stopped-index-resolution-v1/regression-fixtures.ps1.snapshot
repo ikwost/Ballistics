@@ -1,0 +1,157 @@
+    # Independent format literals frozen before the production repair.
+    foreach ($extension in @('.txt','.rst','.adoc','.json','.ps1','.psd1')) {
+        $formatPath=Join-Path $scratch ('trace'+$extension)
+        Write-AgentText $formatPath "  ~~~~^^`n"
+        Assert-AgentCheck (@(Test-TextHygiene $formatPath) -notcontains 'Unclosed fenced code block') "Non-Markdown fence marker $extension"
+    }
+    foreach ($extension in @('.md','.MD')) {
+        foreach ($literal in @("  ~~~~^^`n",('```'+"`n"))) {
+            $formatPath=Join-Path $scratch ('trace'+$extension); Write-AgentText $formatPath $literal
+            Assert-AgentCheck (@(Test-TextHygiene $formatPath) -contains 'Unclosed fenced code block') "Markdown unclosed marker $extension"
+        }
+    }
+    $encodingCases=@(
+        @{Bytes=[byte[]](239,187,191,65);Diagnostic='Byte order mark is not allowed'},
+        @{Bytes=[byte[]](255,254,65,0);Diagnostic='Byte order mark is not allowed'},
+        @{Bytes=[byte[]](254,255,0,65);Diagnostic='Byte order mark is not allowed'},
+        @{Bytes=[byte[]](195,40);Diagnostic='Invalid UTF-8'},
+        @{Bytes=[byte[]](65,0,66);Diagnostic='Unexpected control character'},
+        @{Bytes=[byte[]](195,131,194,169);Diagnostic='Possible mojibake'}
+    )
+    foreach ($extension in @('.txt','.md','.ps1')) {
+        foreach ($case in $encodingCases) {
+            $formatPath=Join-Path $scratch ('encoding'+$extension); [IO.File]::WriteAllBytes($formatPath,$case.Bytes)
+            Assert-AgentCheck (@(Test-TextHygiene $formatPath) -contains $case.Diagnostic) "Original hygiene diagnostic $extension $($case.Diagnostic)"
+        }
+    }
+    $invalidHelper=Join-Path $scratch 'invalid-helper.ps1'; Write-AgentText $invalidHelper 'function Broken {'
+    $parserTokens=$null;$parserErrors=$null
+    $null=[Management.Automation.Language.Parser]::ParseFile($invalidHelper,[ref]$parserTokens,[ref]$parserErrors)
+    Assert-AgentCheck (@($parserErrors).Count -gt 0) 'Independent PowerShell parser still rejects invalid helper'
+
+    # Literal 24-record inventory: 23 fixed byte artifacts and one old index.
+    function New-FrozenIndexFixture {
+        $fixtureRoot=Join-Path $scratch ('frozen-index-'+[guid]::NewGuid().ToString('N'))
+        $null=New-Item -ItemType Directory -Path (Join-Path $fixtureRoot 'live/nested') -Force
+        $null=New-Item -ItemType Directory -Path (Join-Path $fixtureRoot 'supplement')
+        $records=@()
+        foreach ($i in 1..23) {
+            $name=('live/nested/item{0:d2}.snapshot' -f $i)
+            [IO.File]::WriteAllBytes((Join-Path $fixtureRoot $name),[byte[]](65,10))
+            $records+=@{path=$name;size=2;sha256='06F961B802BC46EE168555F066D28F4F0E9AFDF3F88174C1EE6F9DE004FC30A0'}
+        }
+        # Pins for literals are fixed independently, not reconstructed by production code.
+        $old=[Text.Encoding]::UTF8.GetBytes("# Old`n")
+        $current=[Text.Encoding]::UTF8.GetBytes("# Current`n")
+        [IO.File]::WriteAllBytes((Join-Path $fixtureRoot 'supplement/index.original.snapshot'),$old)
+        [IO.File]::WriteAllBytes((Join-Path $fixtureRoot 'live/index.md'),$current)
+        $oldRecord=@{path='live/index.md';size=6;sha256='CCD2955CFC4A825D2F7A5462AF7450E9FFA3206A551CE903071776FA6BB78590'}
+        $records+=$oldRecord
+        $source=@{kind='Stopped fixture';created_utc='2026-10-15T00:00:00Z';status='INCOMPLETE';writer='RELEASED';reports=@('live/nested/item01.snapshot');exclusions=@('live/review-packet.json','live/packet-sha256.txt');exclusion_reason='Manifest and sidecar excluded.';artifacts=$records}
+        $sourcePath=Join-Path $fixtureRoot 'live/review-packet.json'
+        Write-AgentText $sourcePath ($source | ConvertTo-Json -Depth 12)
+        $sourceBytes=[IO.File]::ReadAllBytes($sourcePath);$sourcePin=Get-NativeResolutionSha $sourceBytes
+        Write-AgentText (Join-Path $fixtureRoot 'live/packet-sha256.txt') ($sourcePin+"`n")
+        $sidecar=[IO.File]::ReadAllBytes((Join-Path $fixtureRoot 'live/packet-sha256.txt'))
+        $view=@{rawSnapshotPath='supplement/index.original.snapshot';rawBytes=6;rawSha256=$oldRecord.sha256;livePath='live/index.md';liveBytes=10;liveSha256='9ABB07C02BFFADA490AC742B0822D8C3865F018FB0630D07E9C346995666D8D1'}
+        $m=@{schemaVersion=1;transform='archived original index + current deterministic discovery view';provenance='Independent fixed regression inventory; no native result';sourceManifest='live/review-packet.json';sourceManifestSha256=$sourcePin;sourceManifestBytes=$sourceBytes.Length;sourceSidecar='live/packet-sha256.txt';sourceSidecarSha256=(Get-NativeResolutionSha $sidecar);sourceSidecarBytes=$sidecar.Length;sourceRoot='live';sourceArtifactCount=24;sourceIndexRecord=$oldRecord;views=@($view)}
+        $r=@{Manifest='supplement/resolution-manifest.json';Sha256='';SourceManifest=$m.sourceManifest;SourceManifestSha256=$sourcePin;SourceManifestBytes=$sourceBytes.Length;SourceSidecar=$m.sourceSidecar;SourceSidecarSha256=$m.sourceSidecarSha256;SourceSidecarBytes=$sidecar.Length;SourceRoot='live';SourceArtifactCount=24;RawSnapshotPath=$view.rawSnapshotPath;RawBytes=6;RawSha256=$view.rawSha256;LivePath=$view.livePath;LiveBytes=10;LiveSha256=$view.liveSha256}
+        $f=@{Root=$fixtureRoot;Manifest=$m;Registration=$r;Source=$source}
+        Save-FrozenIndexFixture $f
+        $f
+    }
+    function Save-FrozenIndexFixture($Fixture,[bool]$SourceChanged=$false) {
+        $f=$Fixture;$r=$f.Registration;$m=$f.Manifest
+        if ($SourceChanged) {
+            Write-AgentText (Join-Path $f.Root 'live/review-packet.json') ($f.Source | ConvertTo-Json -Depth 12)
+            $b=[IO.File]::ReadAllBytes((Join-Path $f.Root 'live/review-packet.json'));$pin=Get-NativeResolutionSha $b
+            $m.sourceManifestSha256=$pin;$r.SourceManifestSha256=$pin;$m.sourceManifestBytes=$b.Length;$r.SourceManifestBytes=$b.Length
+            Write-AgentText (Join-Path $f.Root 'live/packet-sha256.txt') ($pin+"`n")
+            $sidecar=[IO.File]::ReadAllBytes((Join-Path $f.Root 'live/packet-sha256.txt'))
+            $m.sourceSidecarSha256=Get-NativeResolutionSha $sidecar;$r.SourceSidecarSha256=$m.sourceSidecarSha256
+        }
+        Write-AgentText (Join-Path $f.Root 'supplement/resolution-manifest.json') ($m | ConvertTo-Json -Depth 12)
+        $r.Sha256=Get-NativeResolutionSha ([IO.File]::ReadAllBytes((Join-Path $f.Root 'supplement/resolution-manifest.json')))
+    }
+    $f=New-FrozenIndexFixture
+    $result=Test-FrozenDiscoveryIndexRegistrations $f.Root @($f.Registration)
+    Assert-AgentCheck ($result.Problems.Count -eq 0 -and $result.Qualification.Count -gt 0) 'Frozen-index valid literal 23 plus one archive fixture'
+    Assert-AgentCheck ($result.Qualification.RawSnapshotPath -ceq 'supplement/index.original.snapshot') 'Frozen-index old logical identity resolves only to snapshot'
+    $mutations=@('absent','duplicateRegistration','duplicateView','missingView','manifestPin','sourcePin','sourceBytes','sidecarPin','sidecarBytes','sourceCount','manifestCount','duplicateRecord','caseRecord','missingIndex','duplicateIndex','indexRecord','aliasNonIndex','rawChanged','rawSize','rawPin','liveChanged','liveSize','livePin','retainedChanged','sourceChanged','sidecarChanged','manifestTraversal','manifestAbsolute','manifestProvider','manifestBackslash','manifestCase','sourceTraversal','sourceCase','rawTraversal','rawCase','liveTraversal','liveCase','rootCase','transform','blankProvenance','extraField','wrongType','viewExtra','recordExtra','malformed','bom','invalidUtf8','duplicateJsonKey','registrationExtra','registrationType')
+    foreach ($mutation in $mutations) {
+        $f=New-FrozenIndexFixture;$r=$f.Registration;$m=$f.Manifest;$registrations=@($r)
+        switch ($mutation) {
+            'absent' {$registrations=@()}
+            'duplicateRegistration' {$registrations=@($r,$r)}
+            'duplicateView' {$m.views=@($m.views[0],$m.views[0]);Save-FrozenIndexFixture $f}
+            'missingView' {$m.views=@();Save-FrozenIndexFixture $f}
+            'manifestPin' {$r.Sha256='0'*64}
+            'sourcePin' {$r.SourceManifestSha256='0'*64}
+            'sourceBytes' {$r.SourceManifestBytes++}
+            'sidecarPin' {$r.SourceSidecarSha256='0'*64}
+            'sidecarBytes' {$r.SourceSidecarBytes++}
+            'sourceCount' {$r.SourceArtifactCount=23}
+            'manifestCount' {$m.sourceArtifactCount=23;Save-FrozenIndexFixture $f}
+            'duplicateRecord' {$f.Source.artifacts[1]=$f.Source.artifacts[0];Save-FrozenIndexFixture $f $true}
+            'caseRecord' {$f.Source.artifacts[1]=$f.Source.artifacts[0].Clone();$f.Source.artifacts[1].path=$f.Source.artifacts[0].path.ToUpperInvariant();Save-FrozenIndexFixture $f $true}
+            'missingIndex' {$f.Source.artifacts[23].path='live/missing.snapshot';Save-FrozenIndexFixture $f $true}
+            'duplicateIndex' {$f.Source.artifacts[22]=$f.Source.artifacts[23];Save-FrozenIndexFixture $f $true}
+            'indexRecord' {$m.sourceIndexRecord=$m.sourceIndexRecord.Clone();$m.sourceIndexRecord.size++;Save-FrozenIndexFixture $f}
+            'aliasNonIndex' {$r.LivePath='live/nested/item01.snapshot';$m.views[0].livePath=$r.LivePath;Save-FrozenIndexFixture $f}
+            'rawChanged' {Write-AgentText (Join-Path $f.Root $r.RawSnapshotPath) 'changed'}
+            'rawSize' {$m.views[0].rawBytes++;$r.RawBytes++;Save-FrozenIndexFixture $f}
+            'rawPin' {$m.views[0].rawSha256='0'*64;$r.RawSha256='0'*64;Save-FrozenIndexFixture $f}
+            'liveChanged' {Write-AgentText (Join-Path $f.Root $r.LivePath) 'changed'}
+            'liveSize' {$m.views[0].liveBytes++;$r.LiveBytes++;Save-FrozenIndexFixture $f}
+            'livePin' {$m.views[0].liveSha256='0'*64;$r.LiveSha256='0'*64;Save-FrozenIndexFixture $f}
+            'retainedChanged' {Write-AgentText (Join-Path $f.Root 'live/nested/item23.snapshot') 'changed late record'}
+            'sourceChanged' {Write-AgentText (Join-Path $f.Root 'live/review-packet.json') '{}'}
+            'sidecarChanged' {Write-AgentText (Join-Path $f.Root 'live/packet-sha256.txt') 'changed'}
+            'manifestTraversal' {$r.Manifest='../manifest.json'}
+            'manifestAbsolute' {$r.Manifest='/manifest.json'}
+            'manifestProvider' {$r.Manifest='FileSystem::manifest.json'}
+            'manifestBackslash' {$r.Manifest='supplement\resolution-manifest.json'}
+            'manifestCase' {$r.Manifest='Supplement/resolution-manifest.json'}
+            'sourceTraversal' {$r.SourceManifest='live/../review-packet.json';$m.sourceManifest=$r.SourceManifest;Save-FrozenIndexFixture $f}
+            'sourceCase' {$r.SourceManifest='Live/review-packet.json';$m.sourceManifest=$r.SourceManifest;Save-FrozenIndexFixture $f}
+            'rawTraversal' {$r.RawSnapshotPath='supplement/../index.original.snapshot';$m.views[0].rawSnapshotPath=$r.RawSnapshotPath;Save-FrozenIndexFixture $f}
+            'rawCase' {$r.RawSnapshotPath='Supplement/index.original.snapshot';$m.views[0].rawSnapshotPath=$r.RawSnapshotPath;Save-FrozenIndexFixture $f}
+            'liveTraversal' {$r.LivePath='live/../index.md';$m.views[0].livePath=$r.LivePath;Save-FrozenIndexFixture $f}
+            'liveCase' {$r.LivePath='live/Index.md';$m.views[0].livePath=$r.LivePath;Save-FrozenIndexFixture $f}
+            'rootCase' {$r.SourceRoot='Live';$m.sourceRoot='Live';Save-FrozenIndexFixture $f}
+            'transform' {$m.transform='copy';Save-FrozenIndexFixture $f}
+            'blankProvenance' {$m.provenance='  ';Save-FrozenIndexFixture $f}
+            'extraField' {$m.extra='unexpected';Save-FrozenIndexFixture $f}
+            'wrongType' {$m.sourceArtifactCount='24';Save-FrozenIndexFixture $f}
+            'viewExtra' {$m.views[0].extra=$true;Save-FrozenIndexFixture $f}
+            'recordExtra' {$f.Source.artifacts[0].extra=$true;Save-FrozenIndexFixture $f $true}
+            'registrationExtra' {$r.Extra=$true}
+            'registrationType' {$r.RawBytes='6'}
+        }
+        if ($mutation -in @('malformed','bom','invalidUtf8','duplicateJsonKey')) {
+            $mp=Join-Path $f.Root $r.Manifest
+            switch ($mutation) {
+                'malformed' {Write-AgentText $mp '{'}
+                'bom' {[IO.File]::WriteAllBytes($mp,([byte[]](239,187,191)+[IO.File]::ReadAllBytes($mp)))}
+                'invalidUtf8' {[IO.File]::WriteAllBytes($mp,[byte[]](195,40))}
+                'duplicateJsonKey' {Write-AgentText $mp ((Read-AgentText $mp) -replace '^\{','{"schemaVersion":1,')}
+            }
+            $r.Sha256=Get-NativeResolutionSha ([IO.File]::ReadAllBytes($mp))
+        }
+        $result=Test-FrozenDiscoveryIndexRegistrations $f.Root $registrations
+        Assert-AgentCheck ($result.Problems.Count -gt 0 -and $result.Qualification.Count -eq 0) "Frozen-index fail closed $mutation"
+    }
+    foreach ($component in @('root','sourceRoot','rawParent','retainedParent')) {
+        $f=New-FrozenIndexFixture;$link=Join-Path $scratch ('index-link-'+[guid]::NewGuid().ToString('N'))
+        $destination=switch ($component) {'root' {$f.Root} 'sourceRoot' {Join-Path $f.Root 'live'} 'rawParent' {Join-Path $f.Root 'supplement'} 'retainedParent' {Join-Path $f.Root 'live/nested'}}
+        $moved=$destination+'-original';Move-Item -LiteralPath $destination -Destination $moved
+        try {
+            $linkType=if ($env:OS -eq 'Windows_NT') {'Junction'} else {'SymbolicLink'}
+            $null=New-Item -ItemType $linkType -Path $destination -Target $moved
+            $result=Test-FrozenDiscoveryIndexRegistrations $f.Root @($f.Registration)
+            Assert-AgentCheck ($result.Problems.Count -gt 0 -and $result.Qualification.Count -eq 0) "Frozen-index rejects reparse $component"
+        } finally {
+            if (Test-Path -LiteralPath $destination) { (Get-Item -LiteralPath $destination -Force).Delete() }
+            Move-Item -LiteralPath $moved -Destination $destination
+        }
+    }

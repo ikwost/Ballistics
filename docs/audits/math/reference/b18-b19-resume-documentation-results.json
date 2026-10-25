@@ -1,0 +1,14 @@
+{
+  "verify_docs_exit": 0,
+  "prefixes_exact": 6,
+  "inherited_history_leaves": 4811,
+  "resumed_history_leaves": 4855,
+  "non_doc_history_exact": true,
+  "unrelated_tracked_diff_exact": true,
+  "source_packet_pins_exact": 141,
+  "production_inverse_exact": true,
+  "generic_python_missing": "Initial docs verification preceded append and is excluded as postappend evidence; prepared .venv-docs Python applied append and fresh v2 gate passed.",
+  "accuracy": "Forwarding/publication conformance only; empirical spin/AJ, physical field/device/lifecycle, runtime/allocation and DI correctness NOT_RUN. Mapper/editor/persistence unchanged source only; no runtime mapper claim.",
+  "source_high_pass": "C2905A4150E5420E9DF7CE436325C7216761CDB53211037E07A2BC588EB95D6A",
+  "w17_docs_high_pass": "26569C083772D154D372513490B3388F17112A3DBEC7B5FCE46995D602743FF7"
+}

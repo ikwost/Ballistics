@@ -1,0 +1,8 @@
+{
+  "publish_exit": 0,
+  "check_after_archive_exit": 1,
+  "check_stdout": "",
+  "check_stderr": "Traceback (most recent call last):\r\n  File \"C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\build_source_scan.py\", line 340, in <module>\r\n    raise SystemExit(main())\r\n                     ~~~~^^\r\n  File \"C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\build_source_scan.py\", line 316, in main\r\n    manifest = validate_output_pair(root)\r\n  File \"C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\build_source_scan.py\", line 300, in validate_output_pair\r\n    recheck_snapshot(root, manifest, OUTPUTS)\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\build_source_scan.py\", line 250, in recheck_snapshot\r\n    raise ValueError('Git snapshot changed: ' + key)\r\nValueError: Git snapshot changed: filtered_status_sha256\r\n",
+  "qualification": "Archived pair preserves intermediate publication; later new artifacts intentionally invalidate freshness; live pair regenerated last",
+  "initial_publication_capture_attempt": "NOT_EXECUTED Python subprocess relative executable WinError2; direct native publication0 followed"
+}

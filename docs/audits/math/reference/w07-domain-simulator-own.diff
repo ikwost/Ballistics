@@ -1,0 +1,12 @@
+--- docs\audits\math\reference\w07-extracted-simulator-reconstructed.snapshot
++++ core\domain\src\main\java\com\eli\ballisticspec\domain\util\MonteCarloWezSimulator.kt
+@@ -208,8 +208,7 @@
+             sumAbsX += abs(offsetX)
+             sumAbsY += abs(offsetY)
+ 
+-            require(sumAbsX.isFinite() && sumAbsY.isFinite() && sampleMoments.sumX.isFinite() && sampleMoments.sumY.isFinite() &&
+-                sampleMoments.sumX2.isFinite() && sampleMoments.sumY2.isFinite() && sampleMoments.sumXY.isFinite()) { "WEZ sample statistics overflow" }
++            require(sumAbsX.isFinite() && sumAbsY.isFinite() && sampleMoments.hasFiniteMoments()) { "WEZ sample statistics overflow" }
+ 
+             // Evaluate exact polygonal / aspect-foreshortened hit boundary
+             val isHit = targetContour.contains(xCm, yCm)

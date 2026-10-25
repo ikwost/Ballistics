@@ -1,0 +1,55 @@
+{
+  "status": "Mechanical HIGH required before tests; NOT_RUN",
+  "protected": [
+    {
+      "packet": "t13-final-source-review-packet.json",
+      "sha256": "B544FBF45311EDF9618353B6BEEA0E72737A0597A8A004FD76461403A0BD8470",
+      "pins_checked": 76,
+      "mismatches": 0
+    },
+    {
+      "packet": "t13-documentation-final-review-packet.json",
+      "sha256": "497E99017FA9565243E9C3D1D566123920C1B8A96E3BA82A4C5A16EB4C4A44AF",
+      "pins_checked": 29,
+      "mismatches": 0
+    },
+    {
+      "packet": "t05-final-source-review-packet.json",
+      "sha256": "E2A1B5460AB2C74965014B4B347E299D109AEB358FE7A8BD765000820FDD0F7F",
+      "pins_checked": 38,
+      "mismatches": 0
+    },
+    {
+      "packet": "t17-final-source-review-packet.json",
+      "sha256": "5C9A1F350529A6BE5DC74085BE964D876DF6425D7D3186301E35FC0C2C8C8F17",
+      "pins_checked": 93,
+      "mismatches": 0
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/t02-tagged-TargetCanvasOverlay.kt.snapshot",
+      "sha256": "C5BE40E3165EDFBC62B5EB5F1171B6DDF062027CE6766943F3E032924DB9A44B"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-semantics-seam.diff",
+      "sha256": "6318FE25E73E5189FB43B26C642C63ADAA5CE99DA0024452495E9D95CCE66A88"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-semantics-seam-proof.json",
+      "sha256": "C1921754C5376822AB4A9381F7C6490EBA1E059A55CF95B68066152A5C65D796"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-freeze-semantics-seam.py",
+      "sha256": "98EF46F31FF9156374F06DF13EACC16922BF0D935149DC225F5C44374FC4D84E"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-seam-patch-eof-before.snapshot",
+      "sha256": "5B84B883D9CE43DAC4B0AA6468C896864C1C22B5F766DF7D00692189BA6C6126"
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasOverlay.kt",
+      "sha256": "C5BE40E3165EDFBC62B5EB5F1171B6DDF062027CE6766943F3E032924DB9A44B"
+    }
+  ]
+}

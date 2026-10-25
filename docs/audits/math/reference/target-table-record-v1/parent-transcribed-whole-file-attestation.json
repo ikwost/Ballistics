@@ -1,0 +1,2296 @@
+{
+  "anchor_count_correction": {
+    "added_literal_occurrences": 65,
+    "all_source_hashes_equal_frozen": true,
+    "arithmetic": "245-1+65=309",
+    "compact_reconstruction_exact_in_memory": true,
+    "cosmetic": 12,
+    "count_qualification": "The retained narrative245+2DI+62=309 was imprecise. Exact mechanical delta is65 additions, including2 DI fallback literals, and1 duplicate-occurrence removal. Exact final309 anchors and decisions remain unchanged.",
+    "final_anchor_count": 309,
+    "hash64": true,
+    "historical_source_validation": {
+      "end_frozen_matches": 53,
+      "initial_frozen_matches": 53,
+      "literal_anchor_occurrences_passed": 309,
+      "missing_anchors": [],
+      "native_exit_code": 0
+    },
+    "math": 41,
+    "proposed_new_ids": [
+      "T19"
+    ],
+    "raw_cohort_anchor_occurrences": 245,
+    "removed_duplicate_occurrences": 1,
+    "roles": {
+      "caller": 16,
+      "cosmetic": 12,
+      "implementation": 25
+    },
+    "rows": 53,
+    "transport_validation_scope": "Structure, hash length/frozen equality, unique paths and exact anchor reconstruction checked in memory now; original current-source equality and literal occurrence checks retained from completed audit, not rerun.",
+    "type": "mechanical_transport_validation",
+    "unique_paths": 53,
+    "unknown_ids": []
+  },
+  "frozen_cohort": {
+    "anchor_reconstruction": "preserve cohort anchors in order, remove exact removed values, append exact added values in order",
+    "index_scope": "zero-based position in the 53-row ballistics+target subset, paths authoritative",
+    "path": "docs/audits/math/reference/current-scan-review-cohorts.json",
+    "qualification": "Authorized reconstruction of completed HIGH review; no fresh source audit/current app read. Frozen cohort has245 anchors; two DI fallback literals make247 base;62 reviewed additional literals total309. All supplied hashes sourced programmatically from frozen JSON. Original initial/end source validation53/53 and309 literal checks are historical completed audit results.",
+    "sha256": "e4d6edd0138ddca10c78fe23ef95223f6e6395ec9de1e7cbd160aa09ce9712e2",
+    "type": "transport_pin"
+  },
+  "original_completion": {
+    "anchor_count": 309,
+    "correctness": "53/53 source routes approved after whole-file branch review. No new confirmed executed defect or physical accuracy PASS; current repaired T02/T03/T05/T13/T15 and T16/T18 caller source boundaries reconciled, within historical evidence scope.",
+    "end_frozen_hash_matches": 53,
+    "explicit_cosmetic_nonmath_routes": 12,
+    "file_count": 53,
+    "history_preserved": "Original99 plus O05/W21/W22/W23/B23-B26 current107; all historical matrices and source-science distinctions preserved. B23-B26 bounded initial source PASS/science UNVERIFIED, near-zero106 and A08 original84+30 historical PASS, bounded two-fixture horizon closure, B10 origin/all-input transfer UNVERIFIED_SOURCE_LEAD, B13 context OPEN, A04 STOPPED3 inactive and W11 IME STOPPED3 are unchanged.",
+    "independent_implementations_reviewed": [
+      "T01 TargetImageCoordinateUtil Float affine projection, TargetImageDrawer Int raster aspect fit, TargetScannerQuadUtil default fit and TargetTouchPreviewLoupeDrawer fit are independently implemented branches; same coherent case, not aliases.",
+      "T09 TargetShotImpactDrawer independently averages projected screen impacts with Double averages, while domain computes calibration-space MPI; explicit branch retained.",
+      "T15 TargetShotImpactDrawer calibrated radius and artistic4px floor, Overlay unused normalized-only radius with4..60 floor, and actual physical-grid per-selected-unit projection are distinct branches; no dormant result is promoted.",
+      "T03 TargetCustomDotDrawers all style branches and shared TargetBadgeDrawer centered/top-left layouts use independent cosmetic geometry; do not inherit calibrated reticle claims.",
+      "U19 independent inches*2.54 factors and display rounding in Arc/Coach/Stats/export/summary controls remain explicit rather than pretending all use one converter.",
+      "O01 Coordinator independent local zero/custom conversion and exact Float removal protocol retains domain resolver/canonical velocity/unit boundaries.",
+      "Target TurretDialTile is corrected away from W20 because9 evenly spaced decorative ticks are unrelated to increment/revolution formulas; signed prescription/physical glyph/counter maps T17/U19/T03."
+    ],
+    "initial_frozen_hash_matches": 53,
+    "inventory_before": 107,
+    "limits": "Full resource presentation/physical-bound audit, empirical science, device/lifecycle, invalid input policies and all-case numerical closure remain separate. Direct future MEDIUM recorder transcription may write artifacts only under parent authorization and must preserve exact reviewer rows/reasons/anchors/source hashes.",
+    "line_count": 9531,
+    "math_routes": 41,
+    "module_counts": {
+      "feature/ballistics/api": 1,
+      "feature/ballistics/impl": 12,
+      "feature/target/api": 1,
+      "feature/target/impl": 39
+    },
+    "performance": "Source complexity/draw loops/allocation sites inspected. No runtime timing/allocation measured, and no causal performance or CPU interruption claim.",
+    "proposed_inventory_after": 108,
+    "reviewer_role": "ballistics-math-auditor",
+    "schema_version": 1,
+    "science": "Existing source mapping cannot promote scientific disposition; T19 science UNVERIFIED. No new external research needed or performed for source routing.",
+    "scope": "Fresh Sol 6.1 HIGH full-source target/table reconciliation, source routing approval only",
+    "transport_qualification": "Authorized mechanical reconstruction from pinned frozen cohort and retained review, with separately supplied exact deltas/duplicate exception. Historical current-source/literal validations were not rerun during transport.",
+    "type": "audit_metadata",
+    "verification": {
+      "benchmarks": "NOT_RUN; retained historical evidence is not a new run",
+      "device": "NOT_RUN; no emulator/ADB/ARTEMIS",
+      "docs_gates": "NOT_RUN; no artifact written",
+      "files_touched": "none",
+      "hash_anchor_id_checks": "PASS (native0);53 unique paths,64-hex hashes, all309 literal anchors, all IDs registered except fully audited proposedT19",
+      "tests": "NOT_RUN; no reruns authorized in read-only reconciliation"
+    },
+    "whole_file_branch_review": true
+  },
+  "provenance": "Parent-authorized MEDIUM sole-writer transcription of direct completed fresh Sol 6.1 HIGH reviewer /root/target_table_reconciliation; original anchors reconstructed mechanically from pinned frozen cohort plus explicit deltas and duplicate-occurrence removal. Reviewer fields are retained, not inferred. Recorder hash/literal checks are mechanical registration checks, not a new scientific or whole-file source audit. This artifact is recorder-authored, not a fabricated reviewer-authored packet.",
+  "rows": [
+    {
+      "anchors": [
+        "data object BallisticsRoute"
+      ],
+      "classification": "explicit_cosmetic_nonmath",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "98f7e7fd9b67ef5187da81e58f1b5c7881e11be5aa2cfa724f48791403fa2624",
+        "frozen_sha256": "98f7e7fd9b67ef5187da81e58f1b5c7881e11be5aa2cfa724f48791403fa2624",
+        "hash64": true,
+        "initial_sha256": "98f7e7fd9b67ef5187da81e58f1b5c7881e11be5aa2cfa724f48791403fa2624",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [],
+      "index": 0,
+      "path": "feature/ballistics/api/src/main/java/com/eli/ballisticspec/feature/ballistics/api/BallisticsRoute.kt",
+      "reason": "Serializable route singleton only; no numeric payload, physical calculation or branches.",
+      "registration_source_sha256": "98f7e7fd9b67ef5187da81e58f1b5c7881e11be5aa2cfa724f48791403fa2624",
+      "reviewer_role": "nonmathematical-exclusion",
+      "role": "cosmetic",
+      "source_sha256": "98f7e7fd9b67ef5187da81e58f1b5c7881e11be5aa2cfa724f48791403fa2624",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "private object ExportColorPalette {",
+        "object BallisticTableExporter {",
+        "suspend fun exportTableBitmap(context: Context, state: BallisticTableUiState.Success): File? = withContext(Dispatchers.IO) {",
+        "suspend fun shareTableAsImage(context: Context, state: BallisticTableUiState.Success) {",
+        "private fun renderTableBitmap(context: Context, state: BallisticTableUiState.Success): Bitmap {",
+        "private fun saveBitmapToCache(context: Context, bitmap: Bitmap): File? {",
+        "private fun shareImageFile(context: Context, file: File) {",
+        "fun exportToRfc4180Csv(",
+        "private fun encodeCsv(",
+        "suspend fun exportTableCsv(context: Context, state: BallisticTableUiState.Success): File? = withContext(Dispatchers.IO) {",
+        "suspend fun shareTableAsCsv(context: Context, state: BallisticTableUiState.Success) {",
+        "private fun shareCsvFile(context: Context, file: File) {",
+        "val distanceHeader = if (state.result.params.unitSystem.isMetric) \"DISTANCE_M\" else \"DISTANCE_YD\"",
+        "pt.flightTimeMs / 1000f"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "f2643711340fe01ff7352601f22ba3cdff9f77d8b0b519482097a6b32efd4a5f",
+        "frozen_sha256": "f2643711340fe01ff7352601f22ba3cdff9f77d8b0b519482097a6b32efd4a5f",
+        "hash64": true,
+        "initial_sha256": "f2643711340fe01ff7352601f22ba3cdff9f77d8b0b519482097a6b32efd4a5f",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "U19",
+        "B10"
+      ],
+      "index": 1,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableExporter.kt",
+      "reason": "Entire bitmap/CSV/export/share branches reviewed: independent output units, Float-to-integer/decimal formatting, energy/velocity/angular helper callers, row/column bitmap geometry and result-owned live CSV distance header; legacy CSV remains rounded and unit-unknown. Export layout arithmetic is cosmetic. Science/device/export concurrency not certified.",
+      "registration_source_sha256": "f2643711340fe01ff7352601f22ba3cdff9f77d8b0b519482097a6b32efd4a5f",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "f2643711340fe01ff7352601f22ba3cdff9f77d8b0b519482097a6b32efd4a5f",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun BallisticTableRoute(",
+        "fun BallisticTableScreen(",
+        "private fun BallisticTableSuccessContent("
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "80aca2364222c1ce12993ab393ee88faab9352a57064115c9a2b23ef54f56b75",
+        "frozen_sha256": "80aca2364222c1ce12993ab393ee88faab9352a57064115c9a2b23ef54f56b75",
+        "hash64": true,
+        "initial_sha256": "80aca2364222c1ce12993ab393ee88faab9352a57064115c9a2b23ef54f56b75",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "O01",
+        "U08",
+        "U19",
+        "O05",
+        "W15",
+        "B10"
+      ],
+      "index": 2,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableScreen.kt",
+      "reason": "Whole Loading/Error/Success and share branches reviewed, including attempted-parameter error distance removal, result/params unit boundary, shared grid/chart/pickers and crossover summary; no independent trajectory equation.",
+      "registration_source_sha256": "80aca2364222c1ce12993ab393ee88faab9352a57064115c9a2b23ef54f56b75",
+      "reviewer_role": "caller",
+      "role": "caller",
+      "source_sha256": "80aca2364222c1ce12993ab393ee88faab9352a57064115c9a2b23ef54f56b75",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data class BallisticTransientState(",
+        "data object Loading : BallisticTableUiState",
+        "data class Error(",
+        "data class Success(",
+        "data class SelectAmmoPreset(val preset: AmmoTrajectoryPreset) : BallisticTableUiAction",
+        "data class UpdateZeroDistance(val distance: Float) : BallisticTableUiAction",
+        "data class UpdateMuzzleVelocity(val velocityMps: Float) : BallisticTableUiAction",
+        "data class UpdateBallisticCoefficient(val bcG1: Float) : BallisticTableUiAction",
+        "data class UpdateSightHeight(val sightHeightInches: Float) : BallisticTableUiAction",
+        "data class UpdateRiserHeight(val riserHeightInches: Float) : BallisticTableUiAction",
+        "data class ToggleUnitSystem(val unitSystem: MeasurementUnitSystem) : BallisticTableUiAction",
+        "data class ToggleColumn(val column: BallisticColumn) : BallisticTableUiAction",
+        "data class SelectCorrectionUnit(val unit: AngularCorrectionUnit) : BallisticTableUiAction",
+        "data class UpdateCustomDistanceInput(val text: String) : BallisticTableUiAction",
+        "data object AddCustomDistance : BallisticTableUiAction",
+        "data class RemoveCustomDistance(val distance: Float) : BallisticTableUiAction",
+        "data class MessageConsumed(val messageId: Long) : BallisticTableUiAction"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "b0aae1a210322e21fa5f5fdae02259f632377e5eb76e932dcb1750167672c8e3",
+        "frozen_sha256": "b0aae1a210322e21fa5f5fdae02259f632377e5eb76e932dcb1750167672c8e3",
+        "hash64": true,
+        "initial_sha256": "b0aae1a210322e21fa5f5fdae02259f632377e5eb76e932dcb1750167672c8e3",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "O01",
+        "U08"
+      ],
+      "index": 3,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableState.kt",
+      "reason": "Transient/state/action contracts and metric getter reviewed; unit tag comes from paired params, no independent conversion equation.",
+      "registration_source_sha256": "b0aae1a210322e21fa5f5fdae02259f632377e5eb76e932dcb1750167672c8e3",
+      "reviewer_role": "caller",
+      "role": "caller",
+      "source_sha256": "b0aae1a210322e21fa5f5fdae02259f632377e5eb76e932dcb1750167672c8e3",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "class BallisticTableViewModel(",
+        "fun onAction(action: BallisticTableUiAction) {",
+        "inputVal > 0f && inputVal <= 2000f",
+        "current.result.params.unitSystem"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "490dd0a76ebed153b5279c6a5a05fd76d2afcec78b2e4445269e8c52d67b3940",
+        "frozen_sha256": "490dd0a76ebed153b5279c6a5a05fd76d2afcec78b2e4445269e8c52d67b3940",
+        "hash64": true,
+        "initial_sha256": "490dd0a76ebed153b5279c6a5a05fd76d2afcec78b2e4445269e8c52d67b3940",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "O01",
+        "U08",
+        "U04"
+      ],
+      "index": 4,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableViewModel.kt",
+      "reason": "All actions and combine/error branches reviewed: latest attempted parameter pairing, supported >0..2000 custom Float parse, display-unit removal guard, saved transient synchronization and cancellation/error propagation.",
+      "registration_source_sha256": "490dd0a76ebed153b5279c6a5a05fd76d2afcec78b2e4445269e8c52d67b3940",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "490dd0a76ebed153b5279c6a5a05fd76d2afcec78b2e4445269e8c52d67b3940",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data class BallisticTrajectoryData(",
+        "data class BallisticTrajectoryAttempt(",
+        "class BallisticTrajectoryCoordinator(",
+        "fun selectAmmoPreset(preset: AmmoTrajectoryPreset) {",
+        "fun updateZeroDistance(distance: Float) {",
+        "fun updateMuzzleVelocity(velocityMps: Float) {",
+        "fun updateBallisticCoefficient(bcG1: Float) {",
+        "fun updateSightHeight(sightHeightInches: Float) {",
+        "fun updateRiserHeight(riserHeightInches: Float) {",
+        "fun toggleUnitSystem(unitSystem: MeasurementUnitSystem) {",
+        "fun addCustomDistance(distance: Float) {",
+        "fun removeCustomDistance(distance: Float) {",
+        "internal fun removeCustomDistance(distance: Float, representedUnit: MeasurementUnitSystem) {",
+        "fun resetOverrides() {",
+        "private fun manualDistancesIn(unitSystem: MeasurementUnitSystem): BallisticTrajectoryParams {",
+        "fun convert(value: Float): Float = if (current.unitSystem.isMetric) {",
+        "private fun resolveEffectiveParams(",
+        ".mapLatest { params ->",
+        "current.customDistances.filterNot { it.equals(distance) }",
+        "UnitConverterUtil.metersToYards(value)"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "d3df59a4c08c385c195daa9d6d00b94964e1815eb08765e33b85274a33d1e4f6",
+        "frozen_sha256": "d3df59a4c08c385c195daa9d6d00b94964e1815eb08765e33b85274a33d1e4f6",
+        "hash64": true,
+        "initial_sha256": "d3df59a4c08c385c195daa9d6d00b94964e1815eb08765e33b85274a33d1e4f6",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "O01",
+        "U08",
+        "U01"
+      ],
+      "index": 5,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTrajectoryCoordinator.kt",
+      "reason": "All reactive/outcome and parameter mutation branches reviewed: mapLatest/ensureActive/cancellation, local unit conversion of zero/custom distances, preset overrides, exact boxed Float distinct/removal identity and represented-unit removal guard; CPU preemption and arbitrary stale same-unit callbacks remain unsupported.",
+      "registration_source_sha256": "d3df59a4c08c385c195daa9d6d00b94964e1815eb08765e33b85274a33d1e4f6",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "d3df59a4c08c385c195daa9d6d00b94964e1815eb08765e33b85274a33d1e4f6",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "class BallisticTransientStateManager(",
+        "private fun updateState(transform: (BallisticTransientState) -> BallisticTransientState) {",
+        "fun toggleColumn(column: BallisticColumn) {",
+        "fun selectCorrectionUnit(unit: AngularCorrectionUnit) {",
+        "fun updateCustomDistanceInput(text: String) {",
+        "fun clearCustomDistanceInput() {",
+        "fun syncParams(params: BallisticTrajectoryParams, overrides: Set<ProfileOverride>) {",
+        "companion object {"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "ff7ccaa60987939626ff625ad2886919a4837b5add8b7f6cdd2f0629a5b046c6",
+        "frozen_sha256": "ff7ccaa60987939626ff625ad2886919a4837b5add8b7f6cdd2f0629a5b046c6",
+        "hash64": true,
+        "initial_sha256": "ff7ccaa60987939626ff625ad2886919a4837b5add8b7f6cdd2f0629a5b046c6",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "O01",
+        "U08",
+        "U04"
+      ],
+      "index": 6,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTransientStateManager.kt",
+      "reason": "Whole transient persistence/toggle/input/sync branches reviewed; selected units/columns and raw custom text are metadata, with no independent physical equation.",
+      "registration_source_sha256": "ff7ccaa60987939626ff625ad2886919a4837b5add8b7f6cdd2f0629a5b046c6",
+      "reviewer_role": "caller",
+      "role": "caller",
+      "source_sha256": "ff7ccaa60987939626ff625ad2886919a4837b5add8b7f6cdd2f0629a5b046c6",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data class BallisticUseCases("
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "c9f9cb6dafd54e26c947b3273c1cd1967744027ba2e80c7edde893f8477d3ece",
+        "frozen_sha256": "c9f9cb6dafd54e26c947b3273c1cd1967744027ba2e80c7edde893f8477d3ece",
+        "hash64": true,
+        "initial_sha256": "c9f9cb6dafd54e26c947b3273c1cd1967744027ba2e80c7edde893f8477d3ece",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "O01",
+        "U08"
+      ],
+      "index": 7,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticUseCases.kt",
+      "reason": "Use-case aggregate and default resolver delegate reviewed; formulas are owned by domain implementations.",
+      "registration_source_sha256": "c9f9cb6dafd54e26c947b3273c1cd1967744027ba2e80c7edde893f8477d3ece",
+      "reviewer_role": "delegate",
+      "role": "caller",
+      "source_sha256": "c9f9cb6dafd54e26c947b3273c1cd1967744027ba2e80c7edde893f8477d3ece",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "selectedItem = PresetDistances[3]",
+          "UnitConverterUtil.formatWholeOrDecimal(dist)"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "fun BallisticCustomDistanceSection(",
+        "selectedItem = PresetDistances[3]",
+        "UnitConverterUtil.formatWholeOrDecimal(dist)"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 3,
+      "historical_validation": {
+        "end_sha256": "43622eddc02b3926c5e85f7f46f8e3a2f9b687cd78492fed11bc860af60f1150",
+        "frozen_sha256": "43622eddc02b3926c5e85f7f46f8e3a2f9b687cd78492fed11bc860af60f1150",
+        "hash64": true,
+        "initial_sha256": "43622eddc02b3926c5e85f7f46f8e3a2f9b687cd78492fed11bc860af60f1150",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "O05",
+        "U08",
+        "U04",
+        "U21",
+        "U19"
+      ],
+      "index": 8,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticCustomDistanceSection.kt",
+      "reason": "Whole preset/custom/column sheet branches reviewed: selected-unit labels, formatWholeOrDecimal text reparse, 1..2000 custom validation, initial index3, exact selected-set column actions and shared picker commitment; no independent trajectory.",
+      "registration_source_sha256": "43622eddc02b3926c5e85f7f46f8e3a2f9b687cd78492fed11bc860af60f1150",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "43622eddc02b3926c5e85f7f46f8e3a2f9b687cd78492fed11bc860af60f1150",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "\"+${\"%.1f\".format(res.apexHeightDeviation)} ${state.unitSystem.deviationUnitSymbol}\""
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "fun BallisticSummaryCard(",
+        "\"+${\"%.1f\".format(res.apexHeightDeviation)} ${state.unitSystem.deviationUnitSymbol}\""
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 2,
+      "historical_validation": {
+        "end_sha256": "1f85ea6cd5094c05e31c4afb2c2a20fe4b75d81486486a5818b2d945b7d02f51",
+        "frozen_sha256": "1f85ea6cd5094c05e31c4afb2c2a20fe4b75d81486486a5818b2d945b7d02f51",
+        "hash64": true,
+        "initial_sha256": "1f85ea6cd5094c05e31c4afb2c2a20fe4b75d81486486a5818b2d945b7d02f51",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "B10",
+        "U19"
+      ],
+      "index": 9,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticSummaryCard.kt",
+      "reason": "Independent near/far/apex formatting reviewed: null near fallback, shared distance formatting, params-derived unit labels and unconditional plus-prefix one-decimal signed apex text; no apex calculation.",
+      "registration_source_sha256": "1f85ea6cd5094c05e31c4afb2c2a20fe4b75d81486486a5818b2d945b7d02f51",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "1f85ea6cd5094c05e31c4afb2c2a20fe4b75d81486486a5818b2d945b7d02f51",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "fun BallisticTableHeader("
+      ],
+      "classification": "explicit_cosmetic_nonmath",
+      "decision": "APPROVE",
+      "final_anchor_count": 1,
+      "historical_validation": {
+        "end_sha256": "2425102d84763299dff7a35a4bc2f0c979ba15c918befc3eb112192071f1e824",
+        "frozen_sha256": "2425102d84763299dff7a35a4bc2f0c979ba15c918befc3eb112192071f1e824",
+        "hash64": true,
+        "initial_sha256": "2425102d84763299dff7a35a4bc2f0c979ba15c918befc3eb112192071f1e824",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [],
+      "index": 10,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticTableHeader.kt",
+      "reason": "Header/share/navigation dropdown branches only; presentation flags and callbacks, no physical numeric calculation.",
+      "registration_source_sha256": "2425102d84763299dff7a35a4bc2f0c979ba15c918befc3eb112192071f1e824",
+      "reviewer_role": "nonmathematical-exclusion",
+      "role": "cosmetic",
+      "source_sha256": "2425102d84763299dff7a35a4bc2f0c979ba15c918befc3eb112192071f1e824",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "val rounded = (rawVal * 100f).roundToInt() / 100f",
+          "bc in 0.01f..1.50f"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "fun BallisticTableSetupCard(",
+        "val rounded = (rawVal * 100f).roundToInt() / 100f",
+        "bc in 0.01f..1.50f"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 3,
+      "historical_validation": {
+        "end_sha256": "c19fbfbbce809d82ec36f8c1aab4241ba763275ca60bedeab93ccbed01c03495",
+        "frozen_sha256": "c19fbfbbce809d82ec36f8c1aab4241ba763275ca60bedeab93ccbed01c03495",
+        "hash64": true,
+        "initial_sha256": "c19fbfbbce809d82ec36f8c1aab4241ba763275ca60bedeab93ccbed01c03495",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "U08",
+        "U11",
+        "U19",
+        "U20",
+        "U21",
+        "O05"
+      ],
+      "index": 11,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticTableSetupCard.kt",
+      "reason": "Entire setup branches reviewed: selected-unit zero values, 1..2000 validation, riser hundredth rounding/0..3 validation, m/s canonical with fps conversion, UI velocity ranges and explicit finite BC .01..1.5 publication. UI validation and domain clamp are separate.",
+      "registration_source_sha256": "c19fbfbbce809d82ec36f8c1aab4241ba763275ca60bedeab93ccbed01c03495",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "c19fbfbbce809d82ec36f8c1aab4241ba763275ca60bedeab93ccbed01c03495",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "val ballisticsFeatureModule = module {"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "val ballisticsFeatureModule = module {"
+      ],
+      "classification": "explicit_cosmetic_nonmath",
+      "decision": "APPROVE",
+      "final_anchor_count": 1,
+      "historical_validation": {
+        "end_sha256": "ed64a8a340b8b4d77b472fd10b329be866fe6944b6ad8fa33fbe39728447095a",
+        "frozen_sha256": "ed64a8a340b8b4d77b472fd10b329be866fe6944b6ad8fa33fbe39728447095a",
+        "hash64": true,
+        "initial_sha256": "ed64a8a340b8b4d77b472fd10b329be866fe6944b6ad8fa33fbe39728447095a",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [],
+      "index": 12,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/di/BallisticsFeatureModule.kt",
+      "reason": "Koin wiring only; constructs use-case aggregate and ViewModel, no calculations.",
+      "registration_source_sha256": "ed64a8a340b8b4d77b472fd10b329be866fe6944b6ad8fa33fbe39728447095a",
+      "reviewer_role": "nonmathematical-exclusion",
+      "role": "cosmetic",
+      "source_sha256": "ed64a8a340b8b4d77b472fd10b329be866fe6944b6ad8fa33fbe39728447095a",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "data object TargetAnalysisRoute"
+      ],
+      "classification": "explicit_cosmetic_nonmath",
+      "decision": "APPROVE",
+      "final_anchor_count": 1,
+      "historical_validation": {
+        "end_sha256": "afd28d780ad05b908e68b0067f7c5128acc337b1cba1133bc86c6dfe51b33959",
+        "frozen_sha256": "afd28d780ad05b908e68b0067f7c5128acc337b1cba1133bc86c6dfe51b33959",
+        "hash64": true,
+        "initial_sha256": "afd28d780ad05b908e68b0067f7c5128acc337b1cba1133bc86c6dfe51b33959",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [],
+      "index": 13,
+      "path": "feature/target/api/src/main/java/com/eli/ballisticspec/feature/target/api/TargetAnalysisRoute.kt",
+      "reason": "Serializable route singleton only; no numeric payload, physical calculation or branches.",
+      "registration_source_sha256": "afd28d780ad05b908e68b0067f7c5128acc337b1cba1133bc86c6dfe51b33959",
+      "reviewer_role": "nonmathematical-exclusion",
+      "role": "cosmetic",
+      "source_sha256": "afd28d780ad05b908e68b0067f7c5128acc337b1cba1133bc86c6dfe51b33959",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "BackHandler(enabled = successState.isScannerMode)"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "fun TargetAnalysisRoute(",
+        "fun TargetAnalysisScreen(",
+        "private fun TargetAnalysisSuccessContent(",
+        "private fun TargetAnalysisScreenPreview() {",
+        "BackHandler(enabled = successState.isScannerMode)"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 5,
+      "historical_validation": {
+        "end_sha256": "7062abbb2ea5867db48e94936b2478b7690139c508f5d25c617cdeae439f351a",
+        "frozen_sha256": "7062abbb2ea5867db48e94936b2478b7690139c508f5d25c617cdeae439f351a",
+        "hash64": true,
+        "initial_sha256": "7062abbb2ea5867db48e94936b2478b7690139c508f5d25c617cdeae439f351a",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T01",
+        "T02",
+        "T04",
+        "T05",
+        "T12",
+        "T13",
+        "T14",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "O04",
+        "U19"
+      ],
+      "index": 14,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisScreen.kt",
+      "reason": "Whole screen and callback wiring reviewed: normalized taps/drags, physical Canvas dimensions for rotation/crop, scanner Back discard, image launchers, groups, stats/card/coach and proximity visibility. Stateful calculation implementation remains delegated; superseding image/crop publication is an OPEN unexecuted source lead.",
+      "registration_source_sha256": "7062abbb2ea5867db48e94936b2478b7690139c508f5d25c617cdeae439f351a",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "7062abbb2ea5867db48e94936b2478b7690139c508f5d25c617cdeae439f351a",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "data class TargetTransientState(",
+        "internal data class TargetDomainState(",
+        "internal data class TargetUiToggles(",
+        "data object Loading : TargetAnalysisUiState",
+        "data class Success(",
+        "data class Error(val message: String) : TargetAnalysisUiState",
+        "data class CanvasTap(val point: PointF) : TargetAnalysisUiAction",
+        "data class ImageLoadFailed(val message: String) : TargetAnalysisUiAction",
+        "data class SetTargetImageUri(val uriString: String?) : TargetAnalysisUiAction",
+        "data class SetImageAspectRatio(val aspectRatio: Float) : TargetAnalysisUiAction",
+        "data class ImportImage(val uriString: String?) : TargetAnalysisUiAction",
+        "data object ClearTargetImage : TargetAnalysisUiAction",
+        "data class RotateTargetImage(val canvasWidth: Float = 0f, val canvasHeight: Float = 0f) : TargetAnalysisUiAction",
+        "data class SetReferenceP1(val point: PointF) : TargetAnalysisUiAction",
+        "data class SetReferenceP2(val point: PointF) : TargetAnalysisUiAction",
+        "data class UpdateReferenceLength(val length: Float) : TargetAnalysisUiAction",
+        "data class SelectGunType(val gunType: GunTypePreset) : TargetAnalysisUiAction",
+        "data class UpdateRiserHeight(val heightInches: Float) : TargetAnalysisUiAction",
+        "data class SelectUnit(val unit: MeasurementUnit) : TargetAnalysisUiAction",
+        "data class SelectTurretIncrement(val increment: TurretIncrement) : TargetAnalysisUiAction",
+        "data class UpdateDistance(val yards: Float) : TargetAnalysisUiAction",
+        "data class UpdateZeroDistance(val yards: Float) : TargetAnalysisUiAction",
+        "data class UpdateSightHeight(val heightInches: Float) : TargetAnalysisUiAction",
+        "data class SelectDistanceUnit(val unit: DistanceUnit) : TargetAnalysisUiAction",
+        "data class SelectCaliber(val caliber: CaliberPreset) : TargetAnalysisUiAction",
+        "data class SetAimPoint(val point: PointF?) : TargetAnalysisUiAction",
+        "data class AddImpact(val point: PointF) : TargetAnalysisUiAction",
+        "data class UpdateImpactOffset(val index: Int, val point: PointF) : TargetAnalysisUiAction",
+        "data object UndoImpact : TargetAnalysisUiAction",
+        "data object ClearAllImpacts : TargetAnalysisUiAction",
+        "data object ResetCalibration : TargetAnalysisUiAction",
+        "data class SetMode(val mode: AnalysisMode) : TargetAnalysisUiAction",
+        "data object ToggleStatsCard : TargetAnalysisUiAction",
+        "data object ToggleTargetGrid : TargetAnalysisUiAction",
+        "data object ToggleGroupRow : TargetAnalysisUiAction",
+        "data object AddGroup : TargetAnalysisUiAction",
+        "data class SelectGroup(val index: Int) : TargetAnalysisUiAction",
+        "data class StartScannerEdit(val canvasWidth: Float, val canvasHeight: Float, val bitmapWidth: Int = 1000, val bitmapHeight: Int = 1000) : TargetAnalysisUiAction",
+        "data class UpdateScannerCorner(val cornerIndex: Int, val point: PointF) : TargetAnalysisUiAction",
+        "data object ToggleMagicColor : TargetAnalysisUiAction",
+        "data class ApproveScanner(val canvasWidth: Float, val canvasHeight: Float) : TargetAnalysisUiAction",
+        "data object DiscardScanner : TargetAnalysisUiAction",
+        "data class MessageConsumed(val messageId: Long) : TargetAnalysisUiAction",
+        "data object SaveSession : TargetAnalysisUiAction"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 44,
+      "historical_validation": {
+        "end_sha256": "4106afacb7decd53961fa60d800a0b0b9fabcc0325134579a11464c39bb6ae41",
+        "frozen_sha256": "4106afacb7decd53961fa60d800a0b0b9fabcc0325134579a11464c39bb6ae41",
+        "hash64": true,
+        "initial_sha256": "4106afacb7decd53961fa60d800a0b0b9fabcc0325134579a11464c39bb6ae41",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T01",
+        "T02",
+        "T05",
+        "T12",
+        "O04"
+      ],
+      "index": 15,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisState.kt",
+      "reason": "Whole domain/transient/UI/action models and getters reviewed: group getOrNull selection, active results, scanner convexity delegate and numeric defaults/unit tags; no independent solver equation.",
+      "registration_source_sha256": "4106afacb7decd53961fa60d800a0b0b9fabcc0325134579a11464c39bb6ae41",
+      "reviewer_role": "caller",
+      "role": "caller",
+      "source_sha256": "4106afacb7decd53961fa60d800a0b0b9fabcc0325134579a11464c39bb6ae41",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "useCases.placeCalibrationPoint(current, point, currentDomain.aspectRatio)",
+          "val newLength = action.length.coerceIn(0.01f, 500f)",
+          "val result = useCases.cropTargetDocument("
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "private data class ScannerMessagesSnapshot(",
+        "class TargetAnalysisViewModel(",
+        "private fun updateCalibration(transform: (TargetCalibration) -> TargetCalibration) {",
+        "private fun resetCalibration() {",
+        "private fun ensureInitialActiveProfile() {",
+        "private fun handleCanvasTap(point: PointF) {",
+        "fun onAction(action: TargetAnalysisUiAction) {",
+        "private fun isValidPoint(point: PointF?): Boolean {",
+        "useCases.placeCalibrationPoint(current, point, currentDomain.aspectRatio)",
+        "val newLength = action.length.coerceIn(0.01f, 500f)",
+        "val result = useCases.cropTargetDocument("
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 11,
+      "historical_validation": {
+        "end_sha256": "2d0fcc5fbce4c9ec1f37ea358efd170d5b806cb9f1bec82301870eccdac051c0",
+        "frozen_sha256": "2d0fcc5fbce4c9ec1f37ea358efd170d5b806cb9f1bec82301870eccdac051c0",
+        "hash64": true,
+        "initial_sha256": "2d0fcc5fbce4c9ec1f37ea358efd170d5b806cb9f1bec82301870eccdac051c0",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "O04",
+        "T02",
+        "T04",
+        "T05",
+        "T12",
+        "T13",
+        "T14",
+        "B21",
+        "U07"
+      ],
+      "index": 16,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModel.kt",
+      "reason": "All action/state/error branches reviewed: point finite guard versus unguarded CanvasTap, clamp policies, aspect-aware calibration placement, image import/crop publication, rotation/group operations, sequential active calibration/unit updates and Default-derived results. Suspended crop/import generation policies remain OPEN; source mapping does not certify stale-publication safety.",
+      "registration_source_sha256": "2d0fcc5fbce4c9ec1f37ea358efd170d5b806cb9f1bec82301870eccdac051c0",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "2d0fcc5fbce4c9ec1f37ea358efd170d5b806cb9f1bec82301870eccdac051c0",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "aspectRatio = 1.0f / safeAspect",
+          "val calculatedGroups = domain.groups.map { group ->"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "private data class TargetUnitPreferencesSnapshot(",
+        "internal data class TargetDomainCalculationResult(",
+        "internal class TargetDomainStateHolder(",
+        "fun setImageAspectRatio(aspectRatio: Float) {",
+        "fun setTargetImageUri(uriString: String?) {",
+        "fun clearTargetImageUri() {",
+        "fun rotateTargetImage(canvasWidth: Float, canvasHeight: Float): TargetCalibration {",
+        "fun updateCalibration(updater: (TargetCalibration) -> TargetCalibration) {",
+        "fun addImpact(activeIdx: Int, offset: PointF) {",
+        "fun updateImpactOffset(activeIdx: Int, impactIdx: Int, offset: PointF) {",
+        "fun undoLastImpact(activeIdx: Int, mode: AnalysisMode = AnalysisMode.MARK_IMPACTS) {",
+        "fun clearAllImpacts(activeIdx: Int) {",
+        "fun setAimPoint(activeIdx: Int, point: PointF?) {",
+        "fun clearAimPoint(activeIdx: Int) {",
+        "fun updateActiveGroup(activeIdx: Int, updater: (ShotGroup) -> ShotGroup) {",
+        "fun addGroup(activeGroupIndex: Int): Int {",
+        "fun resetCalibration() {",
+        "private fun createResetDomainState(existingCalibration: TargetCalibration): TargetDomainState {",
+        "aspectRatio = 1.0f / safeAspect",
+        "val calculatedGroups = domain.groups.map { group ->"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 20,
+      "historical_validation": {
+        "end_sha256": "044fb778e2a5edff41f5fbb712b8263063a12bb23ffa6a792a9372ceebdde8ac",
+        "frozen_sha256": "044fb778e2a5edff41f5fbb712b8263063a12bb23ffa6a792a9372ceebdde8ac",
+        "hash64": true,
+        "initial_sha256": "044fb778e2a5edff41f5fbb712b8263063a12bb23ffa6a792a9372ceebdde8ac",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "O04",
+        "T04",
+        "T05",
+        "U06",
+        "U07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T17",
+        "T18"
+      ],
+      "index": 17,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetDomainStateHolder.kt",
+      "reason": "All domain recomputation, profile adoption, settings, rotation and mutator/reset branches reviewed: Default flowOn sequential per-group use case, safe aspect setter and reciprocal rotation, atomic updates, active-profile unit preservation and image reset. Repeated trajectory/extreme-spread costs and buffered intermediate state publication remain separate limits.",
+      "registration_source_sha256": "044fb778e2a5edff41f5fbb712b8263063a12bb23ffa6a792a9372ceebdde8ac",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "044fb778e2a5edff41f5fbb712b8263063a12bb23ffa6a792a9372ceebdde8ac",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "data class TargetScannerState(",
+        "class TargetScannerManager {",
+        "fun startScannerEdit(",
+        "fun updateCorner(cornerIndex: Int, point: PointF) {",
+        "fun toggleMagicColor() {",
+        "fun setProcessing(isProcessing: Boolean) {",
+        "fun toDomainPerspectiveQuad(): PerspectiveQuad? {",
+        "fun onScanSuccess(newUri: String) {",
+        "fun discardScannerState() {"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 9,
+      "historical_validation": {
+        "end_sha256": "5dcd53378dc50a3bda750900f5423e214246125a9bf99655803623f1018c99e8",
+        "frozen_sha256": "5dcd53378dc50a3bda750900f5423e214246125a9bf99655803623f1018c99e8",
+        "hash64": true,
+        "initial_sha256": "5dcd53378dc50a3bda750900f5423e214246125a9bf99655803623f1018c99e8",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "index": 18,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetScannerManager.kt",
+      "reason": "Whole scanner state/corner/translation/success/discard branches reviewed: ordered corner index mapping, shared convexity, original source retention and domain quad delegate. No crop output epoch guard is implemented here.",
+      "registration_source_sha256": "5dcd53378dc50a3bda750900f5423e214246125a9bf99655803623f1018c99e8",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "5dcd53378dc50a3bda750900f5423e214246125a9bf99655803623f1018c99e8",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "internal class TargetTransientStateManager(private val savedStateHandle: SavedStateHandle) {",
+        "fun setMode(mode: AnalysisMode) {",
+        "fun clearTargetImageUri() {",
+        "fun setTargetImageUri(uriString: String?) {",
+        "fun toggleStatsCard() {",
+        "fun toggleTargetGrid() {",
+        "fun toggleGroupRow() {",
+        "fun setActiveGroupIndex(index: Int) {",
+        "companion object {"
+      ],
+      "classification": "explicit_cosmetic_nonmath",
+      "decision": "APPROVE",
+      "final_anchor_count": 9,
+      "historical_validation": {
+        "end_sha256": "c2e4782ae235c10b41fc26b42ee589725b34d495deed53584c412359b2479781",
+        "frozen_sha256": "c2e4782ae235c10b41fc26b42ee589725b34d495deed53584c412359b2479781",
+        "hash64": true,
+        "initial_sha256": "c2e4782ae235c10b41fc26b42ee589725b34d495deed53584c412359b2479781",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [],
+      "index": 19,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetTransientStateManager.kt",
+      "reason": "Transient image/mode/group-index/visibility persistence only; no physical conversion or numeric calculation.",
+      "registration_source_sha256": "c2e4782ae235c10b41fc26b42ee589725b34d495deed53584c412359b2479781",
+      "reviewer_role": "nonmathematical-exclusion",
+      "role": "cosmetic",
+      "source_sha256": "c2e4782ae235c10b41fc26b42ee589725b34d495deed53584c412359b2479781",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "data class TargetUseCases("
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 1,
+      "historical_validation": {
+        "end_sha256": "e6c649dbabdc0bd9afa37b3d0fea952a0f3105138171d7d6bcd9892ba1264b7d",
+        "frozen_sha256": "e6c649dbabdc0bd9afa37b3d0fea952a0f3105138171d7d6bcd9892ba1264b7d",
+        "hash64": true,
+        "initial_sha256": "e6c649dbabdc0bd9afa37b3d0fea952a0f3105138171d7d6bcd9892ba1264b7d",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "O04",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T17",
+        "T18",
+        "U07",
+        "B21"
+      ],
+      "index": 20,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetUseCases.kt",
+      "reason": "Entire target use-case aggregate/default placement delegate reviewed; no independently implemented physical formula.",
+      "registration_source_sha256": "e6c649dbabdc0bd9afa37b3d0fea952a0f3105138171d7d6bcd9892ba1264b7d",
+      "reviewer_role": "delegate",
+      "role": "caller",
+      "source_sha256": "e6c649dbabdc0bd9afa37b3d0fea952a0f3105138171d7d6bcd9892ba1264b7d",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "fun BallisticAnalysisModeSegmentedRow(",
+        "private fun BallisticAnalysisModeSegmentedRowLightPreview() {",
+        "private fun BallisticAnalysisModeSegmentedRowDarkPreview() {"
+      ],
+      "classification": "explicit_cosmetic_nonmath",
+      "decision": "APPROVE",
+      "final_anchor_count": 3,
+      "historical_validation": {
+        "end_sha256": "31cf37646608655bc80d2fadb2903d68a51aff457fcd386c6396c581818508d0",
+        "frozen_sha256": "31cf37646608655bc80d2fadb2903d68a51aff457fcd386c6396c581818508d0",
+        "hash64": true,
+        "initial_sha256": "31cf37646608655bc80d2fadb2903d68a51aff457fcd386c6396c581818508d0",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [],
+      "index": 21,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticAnalysisModeSegmentedRow.kt",
+      "reason": "Mode enum-to-tab index selection/coerce floor and preview layout only; ordinal arithmetic is nonphysical.",
+      "registration_source_sha256": "31cf37646608655bc80d2fadb2903d68a51aff457fcd386c6396c581818508d0",
+      "reviewer_role": "nonmathematical-exclusion",
+      "role": "cosmetic",
+      "source_sha256": "31cf37646608655bc80d2fadb2903d68a51aff457fcd386c6396c581818508d0",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "kotlin.math.abs(expectedTrajectoryOffsetInches) < 0.1f",
+          "expectedTrajectoryOffsetInches * 2.54f"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "fun BallisticArcBanner(",
+        "kotlin.math.abs(expectedTrajectoryOffsetInches) < 0.1f",
+        "expectedTrajectoryOffsetInches * 2.54f"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 3,
+      "historical_validation": {
+        "end_sha256": "615b13bf26498007059bf9df7c87f5c75e1d9504798e60b4dc07b910526b9a1a",
+        "frozen_sha256": "615b13bf26498007059bf9df7c87f5c75e1d9504798e60b4dc07b910526b9a1a",
+        "hash64": true,
+        "initial_sha256": "615b13bf26498007059bf9df7c87f5c75e1d9504798e60b4dc07b910526b9a1a",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "U19",
+        "T11",
+        "U03"
+      ],
+      "index": 22,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticArcBanner.kt",
+      "reason": "Whole arc banner reviewed: abs offset <.1 inch suppression, tagged-distance integer truncation and independent inches*2.54 cm formatting; diagnostic offset is domain-owned, not recomputed.",
+      "registration_source_sha256": "615b13bf26498007059bf9df7c87f5c75e1d9504798e60b4dc07b910526b9a1a",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "615b13bf26498007059bf9df7c87f5c75e1d9504798e60b4dc07b910526b9a1a",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "val rounded = (rawVal * 100f).roundToInt() / 100f",
+          "calibration.zeroDistanceValue.toInt().toString()"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "fun BallisticParametersRow(",
+        "val rounded = (rawVal * 100f).roundToInt() / 100f",
+        "calibration.zeroDistanceValue.toInt().toString()"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 3,
+      "historical_validation": {
+        "end_sha256": "f059f60c337dafc7ee5142491a413b17128b2b07a572064ab9fdd43bf4e0b1a4",
+        "frozen_sha256": "f059f60c337dafc7ee5142491a413b17128b2b07a572064ab9fdd43bf4e0b1a4",
+        "hash64": true,
+        "initial_sha256": "f059f60c337dafc7ee5142491a413b17128b2b07a572064ab9fdd43bf4e0b1a4",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "U07",
+        "T05",
+        "T17",
+        "B21",
+        "U19",
+        "U21",
+        "O05"
+      ],
+      "index": 23,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticParametersRow.kt",
+      "reason": "All three mode numeric controls reviewed: selected inch/cm presets, scale .01..500, independent riser hundredth rounding/0..3, tagged zero/target integer text and 1..2000 bounds, shared dropdown/picker and turret increment enum callbacks.",
+      "registration_source_sha256": "f059f60c337dafc7ee5142491a413b17128b2b07a572064ab9fdd43bf4e0b1a4",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "f059f60c337dafc7ee5142491a413b17128b2b07a572064ab9fdd43bf4e0b1a4",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "shotCount < 3 || (horizontalSpreadInches <= 0.01f && verticalSpreadInches <= 0.01f)",
+          "verticalSpreadInches > 1.6f * horizontalSpreadInches.coerceAtLeast(0.01f)",
+          "horizontalSpreadInches > 1.6f * verticalSpreadInches.coerceAtLeast(0.01f)"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "fun DigitalCoachBanner(",
+        "shotCount < 3 || (horizontalSpreadInches <= 0.01f && verticalSpreadInches <= 0.01f)",
+        "verticalSpreadInches > 1.6f * horizontalSpreadInches.coerceAtLeast(0.01f)",
+        "horizontalSpreadInches > 1.6f * verticalSpreadInches.coerceAtLeast(0.01f)"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 4,
+      "historical_validation": {
+        "end_sha256": "7fdf5c6ce362e4f4ad27d5fead86a04402dda2a337d3086b813c8e6c67d2e729",
+        "frozen_sha256": "7fdf5c6ce362e4f4ad27d5fead86a04402dda2a337d3086b813c8e6c67d2e729",
+        "hash64": true,
+        "initial_sha256": "7fdf5c6ce362e4f4ad27d5fead86a04402dda2a337d3086b813c8e6c67d2e729",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T19",
+        "U19",
+        "U03"
+      ],
+      "index": 24,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/DigitalCoachBanner.kt",
+      "reason": "All suppression/stringing/balanced, inch/cm format and color/message branches reviewed. Independent diagnostic thresholds shotCount>=3, .01-inch floor and strict1.6 ratio require T19; scientific causal guidance/calibration remains UNVERIFIED and invalid-input policy OPEN.",
+      "registration_source_sha256": "7fdf5c6ce362e4f4ad27d5fead86a04402dda2a337d3086b813c8e6c67d2e729",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "7fdf5c6ce362e4f4ad27d5fead86a04402dda2a337d3086b813c8e6c67d2e729",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "data class Calibrated(val lengthText: String) : BannerState",
+        "data object AimPointSet : BannerState",
+        "data class Instruction(val mode: AnalysisMode) : BannerState",
+        "fun ModeInstructionBanner("
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 4,
+      "historical_validation": {
+        "end_sha256": "9e487f852b958e45dc3f447c46f3d29911f440ff6f06392fff11325cbf78ef7b",
+        "frozen_sha256": "9e487f852b958e45dc3f447c46f3d29911f440ff6f06392fff11325cbf78ef7b",
+        "hash64": true,
+        "initial_sha256": "9e487f852b958e45dc3f447c46f3d29911f440ff6f06392fff11325cbf78ef7b",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T05",
+        "U19"
+      ],
+      "index": 25,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/ModeInstructionBanner.kt",
+      "reason": "All instruction/calibrated/aim branches reviewed: pin presence only determines calibrated label, tagged length formatting and animation half-height offsets; domain validity/mode transition remains delegated.",
+      "registration_source_sha256": "9e487f852b958e45dc3f447c46f3d29911f440ff6f06392fff11325cbf78ef7b",
+      "reviewer_role": "caller",
+      "role": "caller",
+      "source_sha256": "9e487f852b958e45dc3f447c46f3d29911f440ff6f06392fff11325cbf78ef7b",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "fun MultiGroupTabBar("
+      ],
+      "classification": "explicit_cosmetic_nonmath",
+      "decision": "APPROVE",
+      "final_anchor_count": 1,
+      "historical_validation": {
+        "end_sha256": "9c97cdaecf872b10718e5f336e612a7570aad5d23b0b45cd20b2de46e2807ff4",
+        "frozen_sha256": "9c97cdaecf872b10718e5f336e612a7570aad5d23b0b45cd20b2de46e2807ff4",
+        "hash64": true,
+        "initial_sha256": "9c97cdaecf872b10718e5f336e612a7570aad5d23b0b45cd20b2de46e2807ff4",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [],
+      "index": 26,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/MultiGroupTabBar.kt",
+      "reason": "Group tabs use stable IDs, ordinal index, impact count, colors and callbacks; only cosmetic presentation/count/index arithmetic.",
+      "registration_source_sha256": "9c97cdaecf872b10718e5f336e612a7570aad5d23b0b45cd20b2de46e2807ff4",
+      "reviewer_role": "nonmathematical-exclusion",
+      "role": "cosmetic",
+      "source_sha256": "9c97cdaecf872b10718e5f336e612a7570aad5d23b0b45cd20b2de46e2807ff4",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "fun TargetAnalysisTopBar(",
+        "private fun RenderTopBarActionIcon("
+      ],
+      "classification": "explicit_cosmetic_nonmath",
+      "decision": "APPROVE",
+      "final_anchor_count": 2,
+      "historical_validation": {
+        "end_sha256": "3e969298f47ec8b572e9d81de842fdbfa0e542c43987f2d2fd42072fc6a68028",
+        "frozen_sha256": "3e969298f47ec8b572e9d81de842fdbfa0e542c43987f2d2fd42072fc6a68028",
+        "hash64": true,
+        "initial_sha256": "3e969298f47ec8b572e9d81de842fdbfa0e542c43987f2d2fd42072fc6a68028",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [],
+      "index": 27,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetAnalysisTopBar.kt",
+      "reason": "Whole primary take3/overflow drop3 and action menus reviewed; ordinal menu partition and icons/callbacks only, no physical calculation.",
+      "registration_source_sha256": "3e969298f47ec8b572e9d81de842fdbfa0e542c43987f2d2fd42072fc6a68028",
+      "reviewer_role": "nonmathematical-exclusion",
+      "role": "cosmetic",
+      "source_sha256": "3e969298f47ec8b572e9d81de842fdbfa0e542c43987f2d2fd42072fc6a68028",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "private fun elevationPrescriptionClicks",
+          "DigitalCoachBanner(",
+          "UnitConverterUtil.moaToMil(result.elevationOffsetMOA)",
+          "result.extremeSpreadMOA in 0.01f..1.0f && result.shotCount >= 3"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "private fun elevationPrescriptionClicks(result: ShotGroupResult, calibration: TargetCalibration): Int =",
+        "fun TargetGroupStatsCard(",
+        "private fun CompactMiniHudRow(",
+        "private fun TacticalTurretDialsSection(",
+        "private fun DiagnosticMpiOffsetRow(",
+        "private fun GroupDispersionMetricsGrid(",
+        "private fun buildAdjustmentsReport(",
+        "private fun TurretIncrementBottomSheet(",
+        "private fun elevationPrescriptionClicks",
+        "DigitalCoachBanner(",
+        "UnitConverterUtil.moaToMil(result.elevationOffsetMOA)",
+        "result.extremeSpreadMOA in 0.01f..1.0f && result.shotCount >= 3"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 12,
+      "historical_validation": {
+        "end_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c",
+        "frozen_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c",
+        "hash64": true,
+        "initial_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "U19",
+        "U02",
+        "U03"
+      ],
+      "index": 28,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+      "reason": "Entire compact/full/card/clipboard/picker branches reviewed: iron-aware selector shared by zero/full/compact/report, signed MOA-to-MIL diagnostics, independent2.54 cm factors, signed click direction and abs labels, MR/sub-MOA thresholds and T19 caller. Confirmation booleans persist across result changes; generic AR/CW-CCW and invalid Int minima remain policy limits.",
+      "registration_source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "val tickCount = 9",
+          "kotlin.math.abs(clicks).toString()"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "enum class TurretDirection {",
+        "fun TurretDialTile(",
+        "val tickCount = 9",
+        "kotlin.math.abs(clicks).toString()"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 4,
+      "historical_validation": {
+        "end_sha256": "e89230918795c299ce4d94396e09ff60970cd40719335159ed4832b46afc1871",
+        "frozen_sha256": "e89230918795c299ce4d94396e09ff60970cd40719335159ed4832b46afc1871",
+        "hash64": true,
+        "initial_sha256": "e89230918795c299ce4d94396e09ff60970cd40719335159ed4832b46afc1871",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T17",
+        "U19",
+        "T03"
+      ],
+      "index": 29,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TurretDialTile.kt",
+      "reason": "Entire directional/confirmation/rotation/counter branches reviewed: signed prescribed Int absolute text and physical Filled arrows/CW-CCW reflection. Nine evenly spaced ticks are cosmetic and independent of click increment; this target tile does not implement W20 sniper revolution/tick arithmetic.",
+      "registration_source_sha256": "e89230918795c299ce4d94396e09ff60970cd40719335159ed4832b46afc1871",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "e89230918795c299ce4d94396e09ff60970cd40719335159ed4832b46afc1871",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "fun TurretZeroedBanner("
+      ],
+      "classification": "explicit_cosmetic_nonmath",
+      "decision": "APPROVE",
+      "final_anchor_count": 1,
+      "historical_validation": {
+        "end_sha256": "bd281d44bc93a615bfea4c9922c0bc4149db035fe8227e92af172948deac682b",
+        "frozen_sha256": "bd281d44bc93a615bfea4c9922c0bc4149db035fe8227e92af172948deac682b",
+        "hash64": true,
+        "initial_sha256": "bd281d44bc93a615bfea4c9922c0bc4149db035fe8227e92af172948deac682b",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [],
+      "index": 30,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TurretZeroedBanner.kt",
+      "reason": "Unconditional celebratory banner presentation only; zero-click decision is made by caller, this file computes no physical result.",
+      "registration_source_sha256": "bd281d44bc93a615bfea4c9922c0bc4149db035fe8227e92af172948deac682b",
+      "reviewer_role": "nonmathematical-exclusion",
+      "role": "cosmetic",
+      "source_sha256": "bd281d44bc93a615bfea4c9922c0bc4149db035fe8227e92af172948deac682b",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "val pillW = textLayout.size.width + padH * 2f"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "fun DrawScope.drawCanvasPillBadge(",
+        "fun DrawScope.drawCanvasTopLeftPillBadge(",
+        "val pillW = textLayout.size.width + padH * 2f"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 3,
+      "historical_validation": {
+        "end_sha256": "e83933aa11abc9ffaa14850d2636b0be1d9a240a5508241cc0a1cfbfd120d3e9",
+        "frozen_sha256": "e83933aa11abc9ffaa14850d2636b0be1d9a240a5508241cc0a1cfbfd120d3e9",
+        "hash64": true,
+        "initial_sha256": "e83933aa11abc9ffaa14850d2636b0be1d9a240a5508241cc0a1cfbfd120d3e9",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T03"
+      ],
+      "index": 31,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetBadgeDrawer.kt",
+      "reason": "Both independent centered/top-left badge layouts reviewed: measured text px plus scaled padding, symmetric rect coordinates, stroke/corner floors and shared zoom metrics; no ballistic physical quantity.",
+      "registration_source_sha256": "e83933aa11abc9ffaa14850d2636b0be1d9a240a5508241cc0a1cfbfd120d3e9",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "e83933aa11abc9ffaa14850d2636b0be1d9a240a5508241cc0a1cfbfd120d3e9",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "val len = hypot(dx.toDouble(), dy.toDouble()).toFloat().coerceAtLeast(1f)"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "fun DrawScope.drawCalibrationOverlay(",
+        "val len = hypot(dx.toDouble(), dy.toDouble()).toFloat().coerceAtLeast(1f)"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 2,
+      "historical_validation": {
+        "end_sha256": "185cfab40ad9ba942f2060a9940593195507d9c899b67e45efa2dfa73e64987e",
+        "frozen_sha256": "185cfab40ad9ba942f2060a9940593195507d9c899b67e45efa2dfa73e64987e",
+        "hash64": true,
+        "initial_sha256": "185cfab40ad9ba942f2060a9940593195507d9c899b67e45efa2dfa73e64987e",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T01",
+        "T03",
+        "T05",
+        "U19"
+      ],
+      "index": 32,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCalibrationDrawer.kt",
+      "reason": "Entire calibration overlay reviewed: shared normalized projection, independent direction/hypot/tangent-normal and badge offsets, degeneracy length floor, zoom strokes/dashes and selected-unit reference-label formatting; calibration baseline measurement remains domain-owned.",
+      "registration_source_sha256": "185cfab40ad9ba942f2060a9940593195507d9c899b67e45efa2dfa73e64987e",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "185cfab40ad9ba942f2060a9940593195507d9c899b67e45efa2dfa73e64987e",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "fun TargetCanvasActionSidebar(",
+        "private fun SidebarIconButton(",
+        "private fun TargetCanvasActionSidebarPreview() {"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 3,
+      "historical_validation": {
+        "end_sha256": "8cd5c304eca3d70eefc344d198bca11eacead47793ddc209dec9749a2dfe133f",
+        "frozen_sha256": "8cd5c304eca3d70eefc344d198bca11eacead47793ddc209dec9749a2dfe133f",
+        "hash64": true,
+        "initial_sha256": "8cd5c304eca3d70eefc344d198bca11eacead47793ddc209dec9749a2dfe133f",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T02",
+        "T04"
+      ],
+      "index": 33,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasActionSidebar.kt",
+      "reason": "All mode/sidebar controls reviewed: existing zoom/reset conditions and callbacks, physical photo Filled rotation icon; pan/zoom/rotation arithmetic is owned by Overlay/domain.",
+      "registration_source_sha256": "8cd5c304eca3d70eefc344d198bca11eacead47793ddc209dec9749a2dfe133f",
+      "reviewer_role": "caller",
+      "role": "caller",
+      "source_sha256": "8cd5c304eca3d70eefc344d198bca11eacead47793ddc209dec9749a2dfe133f",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "while ((maxDim / inSampleSize) > maxDimension)",
+          "val totalRotation = (baseDegrees + imageRotationDegrees) % 360f",
+          "if (flipHorizontally) postScale(-1f, 1f)"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "data object Empty : TargetBitmapState",
+        "data object Loading : TargetBitmapState",
+        "data class Success(val bitmap: ImageBitmap) : TargetBitmapState",
+        "data class Error(val message: String) : TargetBitmapState",
+        "fun rememberTargetBitmapState(",
+        "fun rememberTargetBitmap(",
+        "fun calculateInSampleSize(",
+        "fun decodeTargetImageSafely(",
+        "while ((maxDim / inSampleSize) > maxDimension)",
+        "val totalRotation = (baseDegrees + imageRotationDegrees) % 360f",
+        "if (flipHorizontally) postScale(-1f, 1f)"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 11,
+      "historical_validation": {
+        "end_sha256": "9aaebc005307a7558599e917452be993815b79237c58c71d2806f1d3968f99f8",
+        "frozen_sha256": "9aaebc005307a7558599e917452be993815b79237c58c71d2806f1d3968f99f8",
+        "hash64": true,
+        "initial_sha256": "9aaebc005307a7558599e917452be993815b79237c58c71d2806f1d3968f99f8",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T13"
+      ],
+      "index": 34,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasBitmapDecoder.kt",
+      "reason": "Entire modern/fallback/legacy/error/produceState branches reviewed: independent2048 target resize and power-of-two sample math, reflected EXIF2/4/5/7 and ordinary3/6/8 plus manual rotation, bitmap ownership and cancellation boundary. Modern codec/device and unsupported nonpositive maxDimension remain unverified.",
+      "registration_source_sha256": "9aaebc005307a7558599e917452be993815b79237c58c71d2806f1d3968f99f8",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "9aaebc005307a7558599e917452be993815b79237c58c71d2806f1d3968f99f8",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "fun TargetCanvasEmptyState(",
+        "private fun TargetCanvasEmptyStatePreview() {"
+      ],
+      "classification": "explicit_cosmetic_nonmath",
+      "decision": "APPROVE",
+      "final_anchor_count": 2,
+      "historical_validation": {
+        "end_sha256": "ad06febaf29d1b0dbc95aac29b6816d4ca52055430dab9271f6dde727383179a",
+        "frozen_sha256": "ad06febaf29d1b0dbc95aac29b6816d4ca52055430dab9271f6dde727383179a",
+        "hash64": true,
+        "initial_sha256": "ad06febaf29d1b0dbc95aac29b6816d4ca52055430dab9271f6dde727383179a",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [],
+      "index": 35,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasEmptyState.kt",
+      "reason": "Text/density measurement, button overhead and available-width comparison choose side-by-side versus stacked layout; dp/px sizing is cosmetic and does not map target coordinates or physical values.",
+      "registration_source_sha256": "ad06febaf29d1b0dbc95aac29b6816d4ca52055430dab9271f6dde727383179a",
+      "reviewer_role": "nonmathematical-exclusion",
+      "role": "cosmetic",
+      "source_sha256": "ad06febaf29d1b0dbc95aac29b6816d4ca52055430dab9271f6dde727383179a",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "val newZoom = (currentZoom * zoomChange).coerceIn(1.0f, 5.0f)",
+          "totalDragDistance <= 8f",
+          "val panSpeedMultiplier = 2.0f"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "suspend fun PointerInputScope.detectTargetCanvasGestures(",
+        "fun clampPos(raw: Offset) = Offset(",
+        "fun toNorm(canvasOffset: Offset): Offset {",
+        "fun toScreen(normOffset: Offset?): Offset? {",
+        "val newZoom = (currentZoom * zoomChange).coerceIn(1.0f, 5.0f)",
+        "totalDragDistance <= 8f",
+        "val panSpeedMultiplier = 2.0f"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 7,
+      "historical_validation": {
+        "end_sha256": "cbe2d63e9749fd0e0c89e7f01462d5d35774866adf49271789d65b3a6df5f90a",
+        "frozen_sha256": "cbe2d63e9749fd0e0c89e7f01462d5d35774866adf49271789d65b3a6df5f90a",
+        "hash64": true,
+        "initial_sha256": "cbe2d63e9749fd0e0c89e7f01462d5d35774866adf49271789d65b3a6df5f90a",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T12"
+      ],
+      "index": 36,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasGestureHandler.kt",
+      "reason": "Entire scanner/calibration/aim/impact drag, pinch/pan/tap branches reviewed: framework-local physical pointer coordinates, shared aspect-fit normalized transforms, zoom1..5 and factor2 pan, helper clamp, handle radii and <=8px tap threshold. No extra inverse zoom; multi-pointer/device/cancel cleanup remains unexecuted.",
+      "registration_source_sha256": "cbe2d63e9749fd0e0c89e7f01462d5d35774866adf49271789d65b3a6df5f90a",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "cbe2d63e9749fd0e0c89e7f01462d5d35774866adf49271789d65b3a6df5f90a",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "fun TargetCanvasLoadingOverlay(",
+        "private fun TargetCanvasLoadingOverlayPreview() {"
+      ],
+      "classification": "explicit_cosmetic_nonmath",
+      "decision": "APPROVE",
+      "final_anchor_count": 2,
+      "historical_validation": {
+        "end_sha256": "e7eae037acac538a70282d3b323f08af88288c7042a992b407e0cfa9a658fd3f",
+        "frozen_sha256": "e7eae037acac538a70282d3b323f08af88288c7042a992b407e0cfa9a658fd3f",
+        "hash64": true,
+        "initial_sha256": "e7eae037acac538a70282d3b323f08af88288c7042a992b407e0cfa9a658fd3f",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [],
+      "index": 37,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasLoadingOverlay.kt",
+      "reason": "Loading indicator/background and preview only; cosmetic48dp size/3.5dp stroke, no physical calculation.",
+      "registration_source_sha256": "e7eae037acac538a70282d3b323f08af88288c7042a992b407e0cfa9a658fd3f",
+      "reviewer_role": "nonmathematical-exclusion",
+      "role": "cosmetic",
+      "source_sha256": "e7eae037acac538a70282d3b323f08af88288c7042a992b407e0cfa9a658fd3f",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "panOffset = clampTargetCanvasPan(panOffset, canvasSize, newZoom)",
+          "val bulletRadiusPixels = remember(currentCalibration)",
+          "bm.width.toFloat() / bm.height.toFloat()"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "data class TargetCanvasState(",
+        "data class TargetCanvasScannerState(",
+        "data class TargetCanvasCallbacks(",
+        "fun TargetCanvasOverlay(",
+        "fun updateCanvasZoom(newZoom: Float) {",
+        "panOffset = clampTargetCanvasPan(panOffset, canvasSize, newZoom)",
+        "val bulletRadiusPixels = remember(currentCalibration)",
+        "bm.width.toFloat() / bm.height.toFloat()"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 8,
+      "historical_validation": {
+        "end_sha256": "3321fe1681e12328998b1dd12165d6cfb99393c8a1c0314da05dd13ccd0cca59",
+        "frozen_sha256": "3321fe1681e12328998b1dd12165d6cfb99393c8a1c0314da05dd13ccd0cca59",
+        "hash64": true,
+        "initial_sha256": "3321fe1681e12328998b1dd12165d6cfb99393c8a1c0314da05dd13ccd0cca59",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "U19"
+      ],
+      "index": 38,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasOverlay.kt",
+      "reason": "Whole Overlay including every draw/bitmap/gesture/control branch reviewed: zoom/pan resize synchronization, image/scanner reset, local pointer boundaries, loupe placement/zoom, grid/stat/decoder callers and aspect reporting. Dormant normalized-only bullet-radius expression is separately recognized within T15; it is unused and does not establish calibrated radius.",
+      "registration_source_sha256": "3321fe1681e12328998b1dd12165d6cfb99393c8a1c0314da05dd13ccd0cca59",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "3321fe1681e12328998b1dd12165d6cfb99393c8a1c0314da05dd13ccd0cca59",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "val maxPanX = (canvasSize.width * (zoomScale - 1f)) / 2f",
+          "if (zoomScale <= 1f) return Offset.Zero"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "internal fun clampTargetCanvasPan(pan: Offset, canvasSize: Size, zoomScale: Float): Offset {",
+        "val maxPanX = (canvasSize.width * (zoomScale - 1f)) / 2f",
+        "if (zoomScale <= 1f) return Offset.Zero"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 3,
+      "historical_validation": {
+        "end_sha256": "9bf133b5409995da05a78619162d56fb94cde0f218120e7ee2ce93eb49734d6d",
+        "frozen_sha256": "9bf133b5409995da05a78619162d56fb94cde0f218120e7ee2ce93eb49734d6d",
+        "hash64": true,
+        "initial_sha256": "9bf133b5409995da05a78619162d56fb94cde0f218120e7ee2ce93eb49734d6d",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T02"
+      ],
+      "index": 39,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasPanClamp.kt",
+      "reason": "Whole finite supported viewport/zoom1..5 helper reviewed: zoom<=1 clears pan, symmetric width/height*(zoom-1)/2 clamps otherwise; unsupported invalid viewport/zoom policy unchanged.",
+      "registration_source_sha256": "9bf133b5409995da05a78619162d56fb94cde0f218120e7ee2ce93eb49734d6d",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "9bf133b5409995da05a78619162d56fb94cde0f218120e7ee2ce93eb49734d6d",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "fun TargetCanvasScannerControls("
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 1,
+      "historical_validation": {
+        "end_sha256": "0babe3b0ac5d154a63f6e7e6db65ab4d526077ffca23225e83332b01fc9c3cdb",
+        "frozen_sha256": "0babe3b0ac5d154a63f6e7e6db65ab4d526077ffca23225e83332b01fc9c3cdb",
+        "hash64": true,
+        "initial_sha256": "0babe3b0ac5d154a63f6e7e6db65ab4d526077ffca23225e83332b01fc9c3cdb",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T14"
+      ],
+      "index": 40,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasScannerControls.kt",
+      "reason": "All processing/approve/discard UI branches reviewed: processing spinner hides controls, approval uses convexity Boolean; crop execution correctness and system-Back discard remain caller boundaries.",
+      "registration_source_sha256": "0babe3b0ac5d154a63f6e7e6db65ab4d526077ffca23225e83332b01fc9c3cdb",
+      "reviewer_role": "caller",
+      "role": "caller",
+      "source_sha256": "0babe3b0ac5d154a63f6e7e6db65ab4d526077ffca23225e83332b01fc9c3cdb",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "data class TargetCanvasStyling("
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 1,
+      "historical_validation": {
+        "end_sha256": "74125935b4efd65f8a683cc825ff4ac3d6b6e54aa3444de065e15e20b8d91441",
+        "frozen_sha256": "74125935b4efd65f8a683cc825ff4ac3d6b6e54aa3444de065e15e20b8d91441",
+        "hash64": true,
+        "initial_sha256": "74125935b4efd65f8a683cc825ff4ac3d6b6e54aa3444de065e15e20b8d91441",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T03"
+      ],
+      "index": 41,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasStyling.kt",
+      "reason": "Style/color/haptic/magnifier metadata supplies reviewed marker/zoom drawers; no independent numerical equation.",
+      "registration_source_sha256": "74125935b4efd65f8a683cc825ff4ac3d6b6e54aa3444de065e15e20b8d91441",
+      "reviewer_role": "caller",
+      "role": "caller",
+      "source_sha256": "74125935b4efd65f8a683cc825ff4ac3d6b6e54aa3444de065e15e20b8d91441",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "val s = scale.coerceIn(0.05f, 2.0f)",
+          "val r = bulletRadiusPixels.coerceAtLeast(4f)"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "fun DrawScope.drawCalibrationDotPoint(",
+        "fun DrawScope.drawAimDotPoint(",
+        "fun DrawScope.drawShotDotPoint(",
+        "fun DrawScope.drawMoaDotPoint(",
+        "val s = scale.coerceIn(0.05f, 2.0f)",
+        "val r = bulletRadiusPixels.coerceAtLeast(4f)"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 6,
+      "historical_validation": {
+        "end_sha256": "b333a33277e2d3e38e029d76994b8d73d5b4bd443e59669ad166b7b704ff6255",
+        "frozen_sha256": "b333a33277e2d3e38e029d76994b8d73d5b4bd443e59669ad166b7b704ff6255",
+        "hash64": true,
+        "initial_sha256": "b333a33277e2d3e38e029d76994b8d73d5b4bd443e59669ad166b7b704ff6255",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T03",
+        "T15"
+      ],
+      "index": 42,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCustomDotDrawers.kt",
+      "reason": "Every calibration8/aim7/shot7/MPI7 style and label branch reviewed: clamped scale .05..2, direction normalization/fallback, independent path/circle/stroke/radius floors, physical bullet-radius argument versus artistic glyph extents and index+1 labels. These are stylized markers, not calibrated reticle subtensions.",
+      "registration_source_sha256": "b333a33277e2d3e38e029d76994b8d73d5b4bd443e59669ad166b7b704ff6255",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "b333a33277e2d3e38e029d76994b8d73d5b4bd443e59669ad166b7b704ff6255",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "val gridSpacing = dist / calibration.referenceLength",
+          "gridSpacing * zoomScale < 10f",
+          "while (x <= canvasWidth)"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "fun DrawScope.drawPhysicalTargetGrid(",
+        "val gridSpacing = dist / calibration.referenceLength",
+        "gridSpacing * zoomScale < 10f",
+        "while (x <= canvasWidth)"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 4,
+      "historical_validation": {
+        "end_sha256": "2ab3ea930246fd0d97b6b0efe62158ab096659b8246fd09378c453b406672f72",
+        "frozen_sha256": "2ab3ea930246fd0d97b6b0efe62158ab096659b8246fd09378c453b406672f72",
+        "hash64": true,
+        "initial_sha256": "2ab3ea930246fd0d97b6b0efe62158ab096659b8246fd09378c453b406672f72",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T01",
+        "T03",
+        "T15"
+      ],
+      "index": 43,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetGridDrawer.kt",
+      "reason": "Entire physical-grid guards/spacing/modulo/every-fifth/line loops reviewed: projected reference separation per selected unit, finite positive geometry, screen spacing<10 suppression with equality visible and zoom-aware strokes. Runtime draw count/allocations and invalid external zoom remain separate limits.",
+      "registration_source_sha256": "2ab3ea930246fd0d97b6b0efe62158ab096659b8246fd09378c453b406672f72",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "2ab3ea930246fd0d97b6b0efe62158ab096659b8246fd09378c453b406672f72",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "val scale = minOf(canvasWidth / imageWidth, canvasHeight / imageHeight)",
+          "val drawWidth = (imageWidth * scale).toInt()"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "fun DrawScope.drawTargetImage(targetBitmap: ImageBitmap) {",
+        "val scale = minOf(canvasWidth / imageWidth, canvasHeight / imageHeight)",
+        "val drawWidth = (imageWidth * scale).toInt()"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 3,
+      "historical_validation": {
+        "end_sha256": "6d25f06356f6bae2ca6a90825f223131b7b9f22bbe917ed912e221f8ea4f6bce",
+        "frozen_sha256": "6d25f06356f6bae2ca6a90825f223131b7b9f22bbe917ed912e221f8ea4f6bce",
+        "hash64": true,
+        "initial_sha256": "6d25f06356f6bae2ca6a90825f223131b7b9f22bbe917ed912e221f8ea4f6bce",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T01"
+      ],
+      "index": 44,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetImageDrawer.kt",
+      "reason": "Independent raster aspect-fit branch reviewed: min(canvasW/imageW,canvasH/imageH), Int draw-size/left truncation, centered-X/top0 rendering. Subpixel raster quantization differs from shared Float coordinate bounds; no universal pixel-accuracy claim.",
+      "registration_source_sha256": "6d25f06356f6bae2ca6a90825f223131b7b9f22bbe917ed912e221f8ea4f6bce",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "6d25f06356f6bae2ca6a90825f223131b7b9f22bbe917ed912e221f8ea4f6bce",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [],
+        "removed": []
+      },
+      "anchors": [
+        "fun DrawScope.drawScannerQuadOverlay("
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 1,
+      "historical_validation": {
+        "end_sha256": "6e05a1a271e49728ac2f2223796deb679a04a2997b551fbfe638af62f445867a",
+        "frozen_sha256": "6e05a1a271e49728ac2f2223796deb679a04a2997b551fbfe638af62f445867a",
+        "hash64": true,
+        "initial_sha256": "6e05a1a271e49728ac2f2223796deb679a04a2997b551fbfe638af62f445867a",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T12",
+        "T03"
+      ],
+      "index": 45,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetScannerQuadDrawer.kt",
+      "reason": "Entire scanner mask/border/corner drawing reviewed: physical corner coordinates with EvenOdd exterior mask and fixed cosmetic radii/strokes; no independent crop homography.",
+      "registration_source_sha256": "6e05a1a271e49728ac2f2223796deb679a04a2997b551fbfe638af62f445867a",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "6e05a1a271e49728ac2f2223796deb679a04a2997b551fbfe638af62f445867a",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "(calibration.caliber.diameterInches * pixelsPerInch / 2f).coerceAtLeast(4f)",
+          "screenImpacts.map { it.x.toDouble() }.average().toFloat()"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "fun DrawScope.drawShotGroupsOverlay(",
+        "(calibration.caliber.diameterInches * pixelsPerInch / 2f).coerceAtLeast(4f)",
+        "screenImpacts.map { it.x.toDouble() }.average().toFloat()"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 3,
+      "historical_validation": {
+        "end_sha256": "988aef876cff46f6482c69de649f0e101402e6564ef66bc1cf3288a905f5a8bb",
+        "frozen_sha256": "988aef876cff46f6482c69de649f0e101402e6564ef66bc1cf3288a905f5a8bb",
+        "hash64": true,
+        "initial_sha256": "988aef876cff46f6482c69de649f0e101402e6564ef66bc1cf3288a905f5a8bb",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T01",
+        "T03",
+        "T08",
+        "T09",
+        "T15",
+        "U19"
+      ],
+      "index": 46,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetShotImpactDrawer.kt",
+      "reason": "Entire group/aim/impact/spread/MPI branches reviewed: shared projection, independently calibrated bullet-radius .5*diameter*px/in with4px floor/fallback, pair-index bounds, hundredth-MOA rounding and independent Double projected MPI average. Artistic glyph floors differ from physical caliber.",
+      "registration_source_sha256": "988aef876cff46f6482c69de649f0e101402e6564ef66bc1cf3288a905f5a8bb",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "988aef876cff46f6482c69de649f0e101402e6564ef66bc1cf3288a905f5a8bb",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "val effectiveZoom = 3.0f * zoomScale.coerceAtLeast(1.0f)",
+          "translate(loupeCenter.x - bmX * imageMagnification, loupeCenter.y - bmY * imageMagnification)"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "fun DrawScope.drawTouchPreviewIndicator(",
+        "val effectiveZoom = 3.0f * zoomScale.coerceAtLeast(1.0f)",
+        "translate(loupeCenter.x - bmX * imageMagnification, loupeCenter.y - bmY * imageMagnification)"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 3,
+      "historical_validation": {
+        "end_sha256": "953c17f61b6eceba97acd62ca3d85fe788e306b92d4c471eedab8b568a445683",
+        "frozen_sha256": "953c17f61b6eceba97acd62ca3d85fe788e306b92d4c471eedab8b568a445683",
+        "hash64": true,
+        "initial_sha256": "953c17f61b6eceba97acd62ca3d85fe788e306b92d4c471eedab8b568a445683",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T01",
+        "T03",
+        "T05"
+      ],
+      "index": 47,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetTouchPreviewLoupeDrawer.kt",
+      "reason": "All loupe edge/fit/mode/pin/title branches reviewed: independent aspect-fit bitmap touch map, displayScale*(3*max(zoom,1)) magnification and lensCenter-bitmapTouch*magnification translation, scoped original-bitmap draw, fixed physical preview radius/center and style delegates. No extra inverse zoom or per-frame bitmap copy.",
+      "registration_source_sha256": "953c17f61b6eceba97acd62ca3d85fe788e306b92d4c471eedab8b568a445683",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "953c17f61b6eceba97acd62ca3d85fe788e306b92d4c471eedab8b568a445683",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "val targetFeatureModule = module {"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "val targetFeatureModule = module {"
+      ],
+      "classification": "explicit_cosmetic_nonmath",
+      "decision": "APPROVE",
+      "final_anchor_count": 1,
+      "historical_validation": {
+        "end_sha256": "4e3952c803e6899a45a684631d9a8fe681b77894bc4969a90a68bc613d652d96",
+        "frozen_sha256": "4e3952c803e6899a45a684631d9a8fe681b77894bc4969a90a68bc613d652d96",
+        "hash64": true,
+        "initial_sha256": "4e3952c803e6899a45a684631d9a8fe681b77894bc4969a90a68bc613d652d96",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [],
+      "index": 48,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/di/TargetFeatureModule.kt",
+      "reason": "Koin scanner/use-case/ViewModel wiring only; no numeric or physical calculation.",
+      "registration_source_sha256": "4e3952c803e6899a45a684631d9a8fe681b77894bc4969a90a68bc613d652d96",
+      "reviewer_role": "nonmathematical-exclusion",
+      "role": "cosmetic",
+      "source_sha256": "4e3952c803e6899a45a684631d9a8fe681b77894bc4969a90a68bc613d652d96",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "val normX = ((canvasOffset.x - bounds.left) / bounds.drawWidth).coerceIn(0f, 1f)"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "data class TargetImageDrawBounds(",
+        "object TargetImageCoordinateUtil {",
+        "fun calculateImageDrawBounds(",
+        "fun canvasToNormalized(",
+        "fun canvasToNormalizedPoint(",
+        "fun normalizedToCanvas(",
+        "fun normalizedPointToCanvas(",
+        "fun normalizedToCanvasOrNull(",
+        "fun normalizedPointToCanvasOrNull(",
+        "val normX = ((canvasOffset.x - bounds.left) / bounds.drawWidth).coerceIn(0f, 1f)"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 10,
+      "historical_validation": {
+        "end_sha256": "322377e9251d81ca59173f735b073feb833f557708fa1302eb886f756d6ba9b5",
+        "frozen_sha256": "322377e9251d81ca59173f735b073feb833f557708fa1302eb886f756d6ba9b5",
+        "hash64": true,
+        "initial_sha256": "322377e9251d81ca59173f735b073feb833f557708fa1302eb886f756d6ba9b5",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T01"
+      ],
+      "index": 49,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetImageCoordinateUtil.kt",
+      "reason": "Whole aspect-fit/invalid-size and all normalized/PointF/null overloads reviewed: Float centered-X/top0 bounds, normalized clamp on canvas-to-image and unclamped inverse affine projection. Finite framework geometry supports round trip; invalid nonfinite dimensions are not certified.",
+      "registration_source_sha256": "322377e9251d81ca59173f735b073feb833f557708fa1302eb886f756d6ba9b5",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "322377e9251d81ca59173f735b073feb833f557708fa1302eb886f756d6ba9b5",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          ".copyUriToCacheFile(uri, \"target_photo_\")",
+          ".copyUriToCacheFile(scannedUri, \"scanned_target_\")",
+          "onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "class TargetImageLaunchersHolder(",
+        "fun rememberTargetImageLaunchers(",
+        "fun notifyUser(snackbar: UiSnackbar) {",
+        ".copyUriToCacheFile(uri, \"target_photo_\")",
+        ".copyUriToCacheFile(scannedUri, \"scanned_target_\")",
+        "onAction(TargetAnalysisUiAction.SetTargetImageUri(cachedUri.toString()))"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 6,
+      "historical_validation": {
+        "end_sha256": "bba64d2a1adb1f94a2ac4534742ac47094ff0ca25dc1853caac5ade116eae54c",
+        "frozen_sha256": "bba64d2a1adb1f94a2ac4534742ac47094ff0ca25dc1853caac5ade116eae54c",
+        "hash64": true,
+        "initial_sha256": "bba64d2a1adb1f94a2ac4534742ac47094ff0ca25dc1853caac5ade116eae54c",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T13",
+        "T14",
+        "O04"
+      ],
+      "index": 50,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetImageLaunchers.kt",
+      "reason": "Whole gallery/fallback/camera/MLKit launcher and asynchronous cache branches reviewed: page-limit1 selection, immediate original URI, later cached URI and calibration reset cross image geometry lifecycle. No independent target formula; superseding selection/clear and background cache publication remain OPEN unexecuted source leads.",
+      "registration_source_sha256": "bba64d2a1adb1f94a2ac4534742ac47094ff0ca25dc1853caac5ade116eae54c",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "bba64d2a1adb1f94a2ac4534742ac47094ff0ca25dc1853caac5ade116eae54c",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "val insetX = drawWidth * 0.1f",
+          "return allPositive || allNegative"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "data class UiPerspectiveQuad(",
+        "object TargetScannerQuadUtil {",
+        "fun createDefaultQuad(",
+        "fun isConvexQuad(quad: UiPerspectiveQuad): Boolean {",
+        "val insetX = drawWidth * 0.1f",
+        "return allPositive || allNegative"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 6,
+      "historical_validation": {
+        "end_sha256": "666f1c156285c6a43269c3867c4fb883d0221be89bf4ae386cee91b42c2cc0d9",
+        "frozen_sha256": "666f1c156285c6a43269c3867c4fb883d0221be89bf4ae386cee91b42c2cc0d9",
+        "hash64": true,
+        "initial_sha256": "666f1c156285c6a43269c3867c4fb883d0221be89bf4ae386cee91b42c2cc0d9",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T12",
+        "T01"
+      ],
+      "index": 51,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetScannerQuadUtil.kt",
+      "reason": "Independent default crop aspect fit/10% inset and all four Float cross-product sign branches reviewed, accepting either strict winding. Finite positive ordered geometry supported; nonfinite/overflow editing is not a crop-execution certificate.",
+      "registration_source_sha256": "666f1c156285c6a43269c3867c4fb883d0221be89bf4ae386cee91b42c2cc0d9",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "666f1c156285c6a43269c3867c4fb883d0221be89bf4ae386cee91b42c2cc0d9",
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchor_delta": {
+        "added": [
+          "(72f / zoomScale.coerceAtLeast(1.0f)).coerceAtLeast(32f)",
+          "(targetScreenSp / zoomScale.coerceAtLeast(1.0f)).sp"
+        ],
+        "removed": []
+      },
+      "anchors": [
+        "data class TargetZoomMetrics(",
+        "fun strokeWidth(baseWidth: Float, minWidth: Float = 0.8f): Float {",
+        "fun badgeFontSize(targetScreenSp: Float = 11f): TextUnit {",
+        "fun screenPxToCanvas(screenPx: Float): Float {",
+        "companion object {",
+        "fun of(zoomScale: Float): TargetZoomMetrics {",
+        "(72f / zoomScale.coerceAtLeast(1.0f)).coerceAtLeast(32f)",
+        "(targetScreenSp / zoomScale.coerceAtLeast(1.0f)).sp"
+      ],
+      "classification": "math",
+      "decision": "APPROVE",
+      "final_anchor_count": 8,
+      "historical_validation": {
+        "end_sha256": "f0efd6e292942cfeabefd7be65990c7f1af84235757aacedae8446cfa1d8f316",
+        "frozen_sha256": "f0efd6e292942cfeabefd7be65990c7f1af84235757aacedae8446cfa1d8f316",
+        "hash64": true,
+        "initial_sha256": "f0efd6e292942cfeabefd7be65990c7f1af84235757aacedae8446cfa1d8f316",
+        "missing_anchors": [],
+        "qualification": "Retained completed HIGH initial/end validation, reconstructed from exact direct transport; not a new application audit.",
+        "same_frozen": true,
+        "same_initial": true,
+        "unknown_ids": []
+      },
+      "ids": [
+        "T03"
+      ],
+      "index": 52,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetZoomMetrics.kt",
+      "reason": "Whole metrics initializer/helpers/factory reviewed: dot1/sqrt(zoom), stroke max(1/zoom,.1), hit max(72/max(zoom,1),32), badge font/screen px divided by max(zoom,1), Unscaled factory. Hit radius grows on screen above2.25x by existing floor policy.",
+      "registration_source_sha256": "f0efd6e292942cfeabefd7be65990c7f1af84235757aacedae8446cfa1d8f316",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "f0efd6e292942cfeabefd7be65990c7f1af84235757aacedae8446cfa1d8f316",
+      "whole_file_branches_reviewed": true
+    }
+  ],
+  "scope": "Fresh Sol 6.1 HIGH full-source target/table reconciliation, source routing approval only"
+}

@@ -1,0 +1,19 @@
+W03_KOIN_HARNESS project=:app plugin_present=true extension_present=true
+W03_KOIN_HARNESS compileSafety prior=true effective=false; DI validation NOT_RUN
+W03_COMPILER_HARNESS executed=:core:model:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:core:domain:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:core:domain:compileDebugUnitTestKotlin incremental=false
+System.Management.Automation.RemoteException
+14 tests completed, 8 failed
+System.Management.Automation.RemoteException
+FAILURE: Build failed with an exception.
+System.Management.Automation.RemoteException
+* What went wrong:
+Execution failed for task ':core:domain:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/core/domain/build/reports/tests/testDebugUnitTest/index.html
+System.Management.Automation.RemoteException
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+System.Management.Automation.RemoteException
+BUILD FAILED in 36s
+FAIL: BallisticTrajectoryNearZeroInterpolationTest (unit)

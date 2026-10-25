@@ -1,0 +1,158 @@
+--- 
++++ 
+@@ -13,7 +13,6 @@
+ import androidx.compose.material.icons.filled.BarChart
+ import androidx.compose.material.icons.filled.Casino
+ import androidx.compose.material.icons.filled.CenterFocusStrong
+-import androidx.compose.material.icons.filled.ShowChart
+ import androidx.compose.material3.*
+ import androidx.compose.runtime.*
+ import androidx.compose.ui.Alignment
+@@ -40,12 +39,11 @@
+ import kotlin.math.*
+ 
+ /**
+- * 4-View Monte Carlo WEZ (Weapon Employment Zone) statistical hit probability simulation sheet.
++ * 3-View Monte Carlo WEZ (Weapon Employment Zone) statistical hit probability simulation sheet.
+  * Features:
+  * 1. 2D Dispersion Scatter Plot with 50% and 90% Confidence Dispersion Ellipses
+  * 2. Horizontal Uncertainty Pareto Breakdown
+  * 3. Vertical Uncertainty Pareto Breakdown
+- * 4. Continuous Probability of Hit vs Distance Curve (100y-1500y) with Mach Bands
+  */
+ @OptIn(ExperimentalMaterial3Api::class)
+ @Composable
+@@ -161,7 +159,7 @@
+                 SegmentedButton(
+                     selected = activeViewTab == 0,
+                     onClick = { activeViewTab = 0 },
+-                    shape = SegmentedButtonDefaults.itemShape(index = 0, count = 4),
++                    shape = SegmentedButtonDefaults.itemShape(index = 0, count = 3),
+                     icon = { Icon(Icons.Default.CenterFocusStrong, contentDescription = null) }
+                 ) {
+                     Text("Scatter", style = MaterialTheme.typography.labelSmall)
+@@ -169,7 +167,7 @@
+                 SegmentedButton(
+                     selected = activeViewTab == 1,
+                     onClick = { activeViewTab = 1 },
+-                    shape = SegmentedButtonDefaults.itemShape(index = 1, count = 4),
++                    shape = SegmentedButtonDefaults.itemShape(index = 1, count = 3),
+                     icon = { Icon(Icons.Default.BarChart, contentDescription = null) }
+                 ) {
+                     Text("H-Pareto", style = MaterialTheme.typography.labelSmall)
+@@ -177,19 +175,12 @@
+                 SegmentedButton(
+                     selected = activeViewTab == 2,
+                     onClick = { activeViewTab = 2 },
+-                    shape = SegmentedButtonDefaults.itemShape(index = 2, count = 4),
++                    shape = SegmentedButtonDefaults.itemShape(index = 2, count = 3),
+                     icon = { Icon(Icons.Default.BarChart, contentDescription = null) }
+                 ) {
+                     Text("V-Pareto", style = MaterialTheme.typography.labelSmall)
+                 }
+-                SegmentedButton(
+-                    selected = activeViewTab == 3,
+-                    onClick = { activeViewTab = 3 },
+-                    shape = SegmentedButtonDefaults.itemShape(index = 3, count = 4),
+-                    icon = { Icon(Icons.Default.ShowChart, contentDescription = null) }
+-                ) {
+-                    Text("Range", style = MaterialTheme.typography.labelSmall)
+-                }
++
+             }
+ 
+             // HIT PROBABILITY GAUGE & ACTIVE GRAPH CARD
+@@ -322,21 +313,7 @@
+                                         .height(200.dp)
+                                 )
+                             }
+-                            3 -> {
+-                                Text(
+-                                    text = "Probability of Hit vs Distance (100y - 1500y)",
+-                                    style = MaterialTheme.typography.labelMedium,
+-                                    fontWeight = FontWeight.Bold,
+-                                    color = MaterialTheme.colorScheme.onSurface
+-                                )
+-                                Spacer(modifier = Modifier.height(6.dp))
+-                                WezDistanceCurveCanvas(
+-                                    points = simulationResult.distanceCurve,
+-                                    modifier = Modifier
+-                                        .fillMaxWidth()
+-                                        .height(180.dp)
+-                                )
+-                            }
++
+                         }
+                     }
+                 }
+@@ -834,70 +811,3 @@
+         drawPath(cumPath, cumLineColor, style = Stroke(2.dp.toPx()))
+     }
+ }
+-
+-// -----------------------------------------------------------------------------
+-// VIEW 4: DISTANCE CURVE CANVAS WITH MACH BANDS
+-// -----------------------------------------------------------------------------
+-@Composable
+-private fun WezDistanceCurveCanvas(
+-    points: List<WezDistanceCurvePoint>,
+-    modifier: Modifier = Modifier
+-) {
+-    val curveColor = MaterialTheme.colorScheme.primary
+-    val outlineColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
+-    val transonicBandColor = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.15f)
+-    val subsonicBandColor = MaterialTheme.colorScheme.error.copy(alpha = 0.15f)
+-
+-    Canvas(modifier = modifier) {
+-        if (points.isEmpty()) return@Canvas
+-
+-        val startX = 0f
+-        val endX = size.width
+-        val minY = 0f
+-        val maxY = size.height
+-
+-        // Background Mach bands
+-        var transonicStartX = -1f
+-        var subsonicStartX = -1f
+-
+-        points.forEachIndexed { i, p ->
+-            val x = (i.toFloat() / (points.size - 1)) * size.width
+-            if (p.transonicState == TransonicState.TRANSONIC && transonicStartX < 0f) {
+-                transonicStartX = x
+-            }
+-            if (p.transonicState == TransonicState.SUBSONIC && subsonicStartX < 0f) {
+-                subsonicStartX = x
+-            }
+-        }
+-
+-        if (transonicStartX >= 0f) {
+-            val transW = if (subsonicStartX >= 0f) subsonicStartX - transonicStartX else size.width - transonicStartX
+-            drawRect(
+-                color = transonicBandColor,
+-                topLeft = Offset(transonicStartX, 0f),
+-                size = Size(transW, size.height)
+-            )
+-        }
+-        if (subsonicStartX >= 0f) {
+-            drawRect(
+-                color = subsonicBandColor,
+-                topLeft = Offset(subsonicStartX, 0f),
+-                size = Size(size.width - subsonicStartX, size.height)
+-            )
+-        }
+-
+-        // Grid lines at 50% and 100%
+-        drawLine(outlineColor, Offset(0f, size.height * 0.5f), Offset(size.width, size.height * 0.5f), 1.dp.toPx())
+-        drawLine(outlineColor, Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx())
+-
+-        // P(Hit) Curve Path
+-        val path = Path()
+-        points.forEachIndexed { i, p ->
+-            val x = (i.toFloat() / (points.size - 1)) * size.width
+-            val y = size.height - (p.hitProbabilityPercent / 100f) * size.height
+-            if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+-        }
+-
+-        drawPath(path, curveColor, style = Stroke(2.5.dp.toPx()))
+-    }
+-}

@@ -1,0 +1,67 @@
+{
+  "approvedMatrixManifest": {
+    "bytes": 9914,
+    "path": "docs/audits/math/reference/final-case-matrix-v1/review-manifest.json",
+    "sha256": "0f34f8adfe37fb0b5f3b4401dbdabdb5206cbe4a4d6da17084164dd3bd248fab"
+  },
+  "artifacts": [
+    {
+      "bytes": 246,
+      "path": "docs/audits/math/reference/final-reconciliation-publication-v1/index.md",
+      "sha256": "b6f92d45ef7f08f84d5e42dcdf0dcd2617c2e60075e0596ef6f429d3112d7ed1"
+    },
+    {
+      "bytes": 5018,
+      "path": "docs/audits/math/reference/final-reconciliation-publication-v1/matrix-high-approval.txt.snapshot",
+      "sha256": "447a60ff07d8993b72f0f1eb792c1fff0cb2e1d2ade4137b690cda043a9ba8b7"
+    },
+    {
+      "bytes": 4221,
+      "path": "docs/audits/math/reference/final-reconciliation-publication-v1/reference-index.original.snapshot",
+      "sha256": "71e460c281ac41b8ee8747ab6db9039d6fa5b105ddbf502fb1a5f1531c8300f0"
+    },
+    {
+      "bytes": 3265,
+      "path": "docs/audits/math/reference/final-reconciliation-publication-v1/resolution-report.md",
+      "sha256": "99931239000ed23f5e1fb929c1b03093f174779c3496c90390a3e37920689633"
+    },
+    {
+      "bytes": 10466,
+      "path": "docs/audits/math/reference/final-reconciliation-publication-v1/resume-baseline.json",
+      "sha256": "c6bc920cc9d3e75951061e795a7b9beb6c1b47e9e8a7c7f34bff3bf74be12349"
+    },
+    {
+      "bytes": 28846,
+      "path": "docs/audits/math/reference/final-reconciliation-publication-v1/resume-status.snapshot",
+      "sha256": "54cdca33b66f83dc138378d6ae3913d8dfe0adadbbd87d0867efa9ff35d96c2c"
+    }
+  ],
+  "frozenUtc": "2026-10-15T22:28:50.616254+00:00",
+  "laterChecksAtFreeze": {
+    "documentationAndOKF": "NOT_RUN_YET",
+    "matrixCheck": "NOT_RUN_YET",
+    "qualification": "Run after all repository writes; actual results stdout/final handoff only, no predicted PASS or postpublication repo writes.",
+    "sourcePairPublicationAndCheck": "NOT_RUN_YET"
+  },
+  "ordinaryIndexes": [
+    {
+      "bytes": 246,
+      "path": "docs/audits/math/reference/final-reconciliation-publication-v1/index.md",
+      "sha256": "b6f92d45ef7f08f84d5e42dcdf0dcd2617c2e60075e0596ef6f429d3112d7ed1"
+    },
+    {
+      "bytes": 4362,
+      "path": "docs/audits/math/reference/index.md",
+      "sha256": "a77e717eaa450e76cc0b5e35f7d3ef7daecb10325a4660a9b82c75d10d59c239"
+    }
+  ],
+  "priorActualGates": {
+    "bytes": 3078,
+    "path": "docs/audits/math/reference/final-case-matrix-v1/gate-outcomes.json",
+    "sha256": "b8f7a847ebc02501005e7a064645d808b0a3b9afa1d6ebea92a89eab5ceb47c3"
+  },
+  "recorder": "MEDIUM execution; direct collaboration receipt transcription, not original JSONL byte identity",
+  "reviewer": "/root/plan_final_reconciliation HIGH; completed read-only approval with retained context/thread-cap limitation",
+  "schemaVersion": 1,
+  "scope": "Bounded final reconciliation approval/publication handoff; matrix/science/hardware limits remain"
+}

@@ -1,0 +1,2 @@
+PASS: com.eli.ballisticspec.domain.usecase.SaveTargetSessionUseCaseTest.* (unit, :core:domain)
+

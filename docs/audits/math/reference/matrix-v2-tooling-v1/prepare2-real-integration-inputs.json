@@ -1,0 +1,117 @@
+{
+    "schema_version":  1,
+    "harness":  "Synthetic temporary inventory/routing/review-proof/discovery only; validate, validate_v2, pinned unmocked",
+    "scope":  "Exact repository bytes copied into temporary test root by test_real_recorded_receipts_and_current_sources_full_validation; no receipt payloads synthesized or replaced",
+    "pins":  [
+                 {
+                     "path":  "docs/audits/math/reference/w20-prepare.py",
+                     "sha256":  "081d38beaa306a1eb9c28ec14ed4caebb532c2c65a8a3fa62e27628e384c60d7",
+                     "bytes":  4208
+                 },
+                 {
+                     "path":  "docs/audits/math/reference/w20-prepare-recovery.py",
+                     "sha256":  "e78b87fb5ed0dbf4af6b6350ef4c4a20a88f4bf69cac02e421f8ff868c224ea1",
+                     "bytes":  1910
+                 },
+                 {
+                     "path":  "docs/audits/math/reference/w20-prepare-recovery-v3.py",
+                     "sha256":  "5adbf1d5c035cdb29e444c42d5c265c01dbf8c4cf709aad260ee844c2ca543bf",
+                     "bytes":  223
+                 },
+                 {
+                     "path":  "docs/audits/math/reference/final-case-matrix-v1/report.original.snapshot",
+                     "sha256":  "c0757ccb4a25ee6743709a61b957c04c4b550ff0bd0c8dd00edd9f4b4c1145b6",
+                     "bytes":  349687
+                 },
+                 {
+                     "path":  "docs/audits/math/reference/w20-source-review-packet-v2.json",
+                     "sha256":  "7cedb6ff903ea3552a30450f84d0f729daa16a9bc7088a3464fba3250bd1b4f6",
+                     "bytes":  6017
+                 },
+                 {
+                     "path":  "docs/audits/math/reference/w20-native-green-v1.xml",
+                     "sha256":  "30a48922202c4e1430453247c48dff2ef02ab62415731d72453b351b7db53b99",
+                     "bytes":  1380
+                 },
+                 {
+                     "path":  "docs/audits/math/reference/w20-native-green-v2-exit.json",
+                     "sha256":  "87390af9c6be2e920f414dbd8bf2a9a89a95a1e5fd290af765ec0795cc7b20d2",
+                     "bytes":  2801
+                 },
+                 {
+                     "path":  "docs/audits/math/reference/w20-proposed-turret.kt.snapshot",
+                     "sha256":  "2286a1cf236968901ee745cf28ea9d8dc0b407a91a2ea00d3be01273fb316a6b",
+                     "bytes":  16241
+                 },
+                 {
+                     "path":  "app/src/test/java/com/eli/ballisticspec/ui/sniper/TurretCapacityWithdrawalTest.kt",
+                     "sha256":  "80d1f0a2e327e0275f6d7a646c110721c116727b48abcd76b23f76dc622abfad",
+                     "bytes":  6342
+                 },
+                 {
+                     "path":  "docs/audits/math/reference/final-reconciliation-recovery-v1/performance-recovered-record.json",
+                     "sha256":  "4cc6330332642f9b210e375927f8749090f5b18bc3ddd4384d2712783c4ab5e5",
+                     "bytes":  158362
+                 },
+                 {
+                     "path":  "core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt",
+                     "sha256":  "aa20d5fd8dbdad6bc65a0e0cd8fa5089acfaf2cca47bfa3ef2206d1a85a3791e",
+                     "bytes":  13297
+                 },
+                 {
+                     "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticMath.kt",
+                     "sha256":  "dc840040cf59af3c1064f0b7d8d1cfb91eddab63cf0c20fbcf411257624b00f2",
+                     "bytes":  7140
+                 },
+                 {
+                     "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt",
+                     "sha256":  "9a917c1993d4e00792775358bff004af42530224caa36df129019d3956aefa13",
+                     "bytes":  16489
+                 },
+                 {
+                     "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+                     "sha256":  "a5ebfc8a47c66ac32b218bf1e2ab87b38fc1fece0ce1066b3bea8c52e410c71b",
+                     "bytes":  18939
+                 },
+                 {
+                     "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
+                     "sha256":  "e9697f8f3e81a2a98a33e707ca8044738481a3f832c905496654c26177fe3b95",
+                     "bytes":  28876
+                 },
+                 {
+                     "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt",
+                     "sha256":  "a3f4fc96ad31953e8f08307228e746784c2dbf9ba4ac8edd392b44d1913a6ec9",
+                     "bytes":  29341
+                 },
+                 {
+                     "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/util/WezSampleMoments.kt",
+                     "sha256":  "aa73c03806da1ba07994205c0cad732e14b0a7825aa18605ade847acff90040f",
+                     "bytes":  5359
+                 },
+                 {
+                     "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/util/WezVarianceSummary.kt",
+                     "sha256":  "587bd946c532cbb360e946a4e2c10faac25593c9ab5f2132a78a02d4ffb65862",
+                     "bytes":  2810
+                 },
+                 {
+                     "path":  "core/domain/src/main/java/com/eli/ballisticspec/domain/util/WezWilsonInterval.kt",
+                     "sha256":  "bf5d25deafecb079f9eac3e5591da13bbb6490045c1f672ea2dddb27f3588f07",
+                     "bytes":  1010
+                 },
+                 {
+                     "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
+                     "sha256":  "e98d42c1ad84f86f8ae141ea591603e74703dd151631a5f31f4454e225ecae30",
+                     "bytes":  6286
+                 },
+                 {
+                     "path":  "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
+                     "sha256":  "e18b1850033e14fa1051349c59bef92444a22872f953851784a6f969676123bf",
+                     "bytes":  13208
+                 },
+                 {
+                     "path":  "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt",
+                     "sha256":  "ae96311d6329471bad673a4a4226a78ab229291b2cf784cb4479c51a2ceef4c0",
+                     "bytes":  19102
+                 }
+             ]
+}

@@ -1,0 +1,38 @@
+{
+  "status": "COMPLETE_BOUNDED_DI_RUNTIME_GRAPH",
+  "completed": [
+    "Real application/global Koin graph: all 11 roots; real owner/keys and SavedState config; dispatcher/ApplicationScope bindings; three Sniper factory lifetimes.",
+    "Fresh normal named runner attempt2: exit0; tests1/failures0/errors0/skipped0; timestamp2026-10-18T06:55:59.764Z; no init/DI bypass.",
+    "Source/ZIP/native-stream verification and bounded documentation evidence freeze."
+  ],
+  "test": {
+    "path": "app/src/test/java/com/eli/ballisticspec/di/AppModuleRuntimeGraphTest.kt",
+    "bytes": 8247,
+    "sha256": "AD44B6E345F18185761D3BF05C8C86C0FF37E42B4C9A0615C9CE152AB754E7D8"
+  },
+  "execution": "attempt2-execution.json",
+  "native_xml": "attempt2-native.xml",
+  "limits": [
+    "Graph resolution/lifetimes only; no complete behavior/module-edge/scientific/performance/device claim.",
+    "Asynchronous startup warmup left intact; full Gradle streams unavailable."
+  ],
+  "immediate_next": "../sniper-modal-incline-v1/next-cancellation-plan.json",
+  "next_method": "Regression-first actual CPU cessation; freeze pre-repair uncanceled exact bytes; independent review before implementation and after; new baseline/leaf and one writer.",
+  "remaining_queue": "../nondevice-review-checkpoint-v2/remaining-task-handoffs.md",
+  "queue_correction": "Older trimmed-name modal expectation is superseded; modal14 plus incline6 completed and frozen.",
+  "pending_choices": {
+    "countdown_elapsed_background_pause_fractions": "UNANSWERED",
+    "partial_save_retry_vs_rollback": "UNANSWERED"
+  },
+  "physical": "DEFERRED",
+  "source_publication": "STALE; publish/check LAST after all remaining software writes",
+  "protected": "A04/W11/W20 STOPPED3 unchanged; frozen earlier packets unchanged",
+  "gates": "gates-complete.json",
+  "preservation": "preservation-final.json",
+  "provenance": "parent-review-provenance.json",
+  "helper_gate": "NOT_RUN: no helper changes; prior577PASS historical only",
+  "strings_gate": "NOT_RUN: no resource changes",
+  "ownership": "Writer hands back after final manifest/sidecar; packet then read-only",
+  "prohibited": "No commit/install/ARTEMIS/devices/ADB/cache deletion/reset",
+  "current_failures": []
+}

@@ -1,0 +1,41 @@
+{
+  "checked_utc": "2026-10-16T09:03:58.915437+00:00",
+  "status": "PASS",
+  "scope": "Existing JSON binary64 residual arithmetic, event/index/state continuity and finite mesh/domain checks only; no new integration",
+  "case_channel_cells": 147,
+  "maxima_recomputed": {
+    "drop_m": 6.021778631293273e-10,
+    "lateral_m": 1.4503811485155893e-09,
+    "speed_mps": 2.858729430954554e-08,
+    "air_relative_speed_mps": 2.858729430954554e-08,
+    "time_s": 6.583089628975358e-11,
+    "mach": 8.389422490040488e-11,
+    "energy_j": 1.2618534128705505e-07
+  },
+  "diagnostics": {
+    "normal": {
+      "live_cases": 21,
+      "zero_root_trials": 8,
+      "segments_including_zero_trials": 453,
+      "accepted_mesh_rows_including_shared_segment_endpoints": 21628,
+      "nfev_including_zero_trials": 276993,
+      "minimum_monotonic_speed_margin_mps": 154.81796008337238,
+      "maximum_actual_mach_rate_per_s": -0.23088075331676639,
+      "maximum_conservative_speed_rate_upper_bound_mps2": -22.70348584444703,
+      "max_abs_range_event_root_residual_m": 1.1368683772161603e-13,
+      "max_abs_mach_event_root_residual": 8.881784197001252e-16
+    },
+    "strict": {
+      "live_cases": 21,
+      "zero_root_trials": 8,
+      "segments_including_zero_trials": 453,
+      "accepted_mesh_rows_including_shared_segment_endpoints": 42272,
+      "nfev_including_zero_trials": 526761,
+      "minimum_monotonic_speed_margin_mps": 154.8179601013196,
+      "maximum_actual_mach_rate_per_s": -0.23088075337403532,
+      "maximum_conservative_speed_rate_upper_bound_mps2": -22.703485847844526,
+      "max_abs_range_event_root_residual_m": 1.7053025658242404e-13,
+      "max_abs_mach_event_root_residual": 8.881784197001252e-16
+    }
+  }
+}

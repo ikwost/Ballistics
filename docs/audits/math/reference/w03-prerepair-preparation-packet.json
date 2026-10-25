@@ -1,0 +1,185 @@
+{
+  "status": "PREPARATION: model RED17/11; simulator target RED6/3; two fresh performance probes; native NOT_RUN due compile failure; production contour math unchanged",
+  "source_and_test_archives": [
+    {
+      "path": "docs/audits/math/reference/w03-before-BryanLitzWezBenchmarkTest.kt",
+      "sha256": "8023C3F16CCEF7F0BFD4FF4D86C3937AD11422ED331E0E99282D016943A929F3"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-MonteCarloWezSimulator.kt",
+      "sha256": "92AB2C55F1FD98F7EE7DCC759ED146440F47DC5BCC953CF3B7E4CCBE6853E602"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-MonteCarloWezSimulatorTest.kt",
+      "sha256": "645226D7D62F28DBEDD91056BF646A06F2F8DD650285548D2B26E3AFEAB76093"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-ReticleCanvasGeometry.kt",
+      "sha256": "72A11F57E9F6CDB9284B5CF0DEB23C78018EE69151F0FA4DED0957EFA5E78C0A"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-ReticleCanvasGeometryTest.kt",
+      "sha256": "0280B67E8A9616F36A54D3B080C3352BA108AC889EF4C3D30EBF3E21FDFD69D3"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-ReticleCanvasView.kt",
+      "sha256": "7FA7F70AB0383D8B955B411A01D9070186443AA51447BA2C3149CF7EA335D330"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-ReticleCanvasViewTest.kt",
+      "sha256": "B1720F094027EEE6174BBEF6D4E81D2BA5DC50C1368259B108BC072D9D2D7BA2"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-ReticleStageOverlayWithdrawalTest.kt",
+      "sha256": "6B98C22BDDC37FA7B8558E6A6F1B593E51543FDD0C193A4E239CE522A27C0262"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezDistanceCurveWithdrawalTest.kt",
+      "sha256": "942F082390ABF0E666204E05D9AFE313BC3BA9B2D988CC1EB1ACB9923AA2BAD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezModels.kt",
+      "sha256": "2C9AEE51CD0F3D37EFFDDD9B038974BBE93EE31F898CE9C6F8ADC1F6031FA33C"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezPerformanceProbeTest.kt",
+      "sha256": "E81EE79CCF943076DCEBE3D8ACE3E6C01F1F3D4567A1233B53C199208093926E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezSimulationSheet.kt",
+      "sha256": "6CBA1A20D2458BCFF040D6DAC653ED65225C6269F4BACFEEA3941E6BC4382D99"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezTargetContourRenderingTest.kt",
+      "sha256": "2CA0E256375AB733A997B19BD3C5942D7B3C43C0B508397D140A31DA8F9A6B89"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezTargetPerformanceProbeTest.kt",
+      "sha256": "D702DFFEB437AFC3004D5F6AF13AA1B7F575A895FB3EE9B8A9D0A2A59389AC39"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezUncertaintyBoundaryTest.kt",
+      "sha256": "CB4AF017C4871572E0AFEA23422AACE30538F3300FFCC36C756D28B98F8B489E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezTargetBoundaryTest.kt",
+      "sha256": "5031BDCA7A3BEF8D172226A8F70FB414091AF24DAAA40CA6C8B2A52310D61F33"
+    }
+  ],
+  "actual_xml": [
+    {
+      "path": "docs/audits/math/reference/w03-target-model-prerepair.xml",
+      "sha256": "2A29033C2F0B541F10255787A65D54709E7BDE2AB0B1FB11F84EFB4694B1D75F",
+      "tests": {
+        "name": "com.eli.ballisticspec.core.model.TargetDimensionsBoundaryTest",
+        "tests": "17",
+        "skipped": "0",
+        "failures": "11",
+        "errors": "0",
+        "timestamp": "2026-10-07T18:36:44.906Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.047"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w03-wez-probe-prerepair.xml",
+      "sha256": "7DADF9FFE916FC2B2DFE4F3F80FD1D196C313A00556447CE0E17489785547236",
+      "tests": {
+        "name": "com.eli.ballisticspec.domain.util.WezPerformanceProbeTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-07T22:38:46.915Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.144"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w03-target-probe-prerepair.xml",
+      "sha256": "423283373C409653FAFAC52BF3A4B082165D6C57DA99C66CE5670CA079FAEDF1",
+      "tests": {
+        "name": "com.eli.ballisticspec.domain.util.WezTargetPerformanceProbeTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-07T22:39:54.562Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.237"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w03-simulator-target-prerepair.xml",
+      "sha256": "ED55BBB6764FFA0DFE31F5CE08C8D580E8DF82C1240E9F02B1CC7C79EBC247F7",
+      "tests": {
+        "name": "com.eli.ballisticspec.domain.util.WezTargetBoundaryTest",
+        "tests": "6",
+        "skipped": "0",
+        "failures": "3",
+        "errors": "0",
+        "timestamp": "2026-10-07T22:47:09.280Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.095"
+      }
+    }
+  ],
+  "native": "WezTargetContourRenderingTest 11 literal cases prepared; named run exited1 BEFORE test compilation/execution (:app:compileDebugKotlin KOIN-D001/D002 missing DI definitions); no new native XML. No emulator. Await parent-approved build harness resolution.",
+  "scope": "app-template shape/projection/hit membership/painting; downstream .05m summary floors and artistic floors unchanged",
+  "compile_failure_excerpt": "KOIN-D001 Missing dependency TargetRepository required by DeleteFavoriteProfileUseCase in domainModule; KOIN-D002 Missing ImageFileRepository/CoroutineDispatcher and target/table ViewModels. This is a summary of tool-captured diagnostic tail, not complete Gradle stdout.",
+  "performance_summary_observational": {
+    "convention": "sorted21 median index10; lowerP90 index18; no timing thresholds/causal inference",
+    "GONG": {
+      "min_median_p90_max_ms": [
+        1.118,
+        1.1406,
+        1.1762,
+        1.2066
+      ],
+      "median_calling_thread_bytes": 9792
+    },
+    "IPSC_FULL": {
+      "min_median_p90_max_ms": [
+        1.1457,
+        1.3189,
+        1.7433,
+        1.9924
+      ],
+      "median_calling_thread_bytes": 9792
+    },
+    "NATO_E_TYPE": {
+      "min_median_p90_max_ms": [
+        0.7134,
+        1.1432,
+        1.3472,
+        1.9798
+      ],
+      "median_calling_thread_bytes": 10512
+    }
+  },
+  "harness_user_owned_files": [
+    {
+      "path": "build.gradle.kts",
+      "sha256": "5C965A583D176615CAEBC8D8B7915207319ABC17EF5BA3D243539256BD28BF03"
+    },
+    {
+      "path": "gradle\\libs.versions.toml",
+      "sha256": "4AC36AE9574BC2A99A540E60409A8A283FFC92E97F3DC7912795C777F6799FE9"
+    }
+  ],
+  "compile_diagnostic_artifacts": [
+    {
+      "path": "docs/audits/math/reference/w03-user-build-catalog-blocker.diff",
+      "sha256": "7862CD766C47DC1A63BB3FD76C111632EBC5D6E0325681C99BF0465244EB51DA"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-native-compile-failure-tool-tail.txt",
+      "sha256": "3FFB7B69BDC31F7E37C2A63D428D26E8B186B4ACAAF36C77BE9B70A7BB6E9382"
+    }
+  ],
+  "baseline_instrumentation": {
+    "path": "docs/audits/math/reference/w03-tag-only-WezSimulationSheet.kt",
+    "sha256": "C34786E5439310007EB58C352D3339C493DAE8602F6D2D80D9F9B6876253E5B9",
+    "behavior": "only import testTag and tag actual scatter Canvas; no contour changes"
+  }
+}

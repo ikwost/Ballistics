@@ -1,0 +1,1960 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_BOUNDED_RED_CHECKPOINT",
+  "owned": [
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/baseline-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/baseline-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/baseline-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/baseline-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/baseline-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/baseline-status-all.txt",
+      "bytes": 1076819,
+      "sha256": "6F25FC7F9E3B8163F4128F56E59C724385AB9457B5E26C68968928EFA2FAA8D9"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/baseline-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/baseline-status.txt",
+      "bytes": 30420,
+      "sha256": "2D9421080614BE4B9B7A3B050378453198EEE7E40BEE94777EEE87508A313B04"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/baseline-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/baseline-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/baseline.json",
+      "bytes": 2756551,
+      "sha256": "11EBD8A5D86B9B279BC8F21DD550EE00BA33923FEAFF66C5BE1A6B2A9512CB73"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/capture.py",
+      "bytes": 8121,
+      "sha256": "6992B641E783C3739FA12950120234FBE788A265A33A246BE04B4A2581141053"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-after-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-after-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-after-inventory.json",
+      "bytes": 2631080,
+      "sha256": "7DF4DC82899929385EDC8B7A97BF78F6128C21F52649D7C0E09B911EBB34F8DB"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-after-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-after-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-after-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-after-status-all.txt",
+      "bytes": 1097142,
+      "sha256": "3E2269A321D941671A3D8517051910381FD2DD285AF268A897E4154C8FF42EF4"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-after-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-after-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-after-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-after-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-before-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-before-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-before-inventory.json",
+      "bytes": 2631080,
+      "sha256": "7DF4DC82899929385EDC8B7A97BF78F6128C21F52649D7C0E09B911EBB34F8DB"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-before-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-before-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-before-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-before-status-all.txt",
+      "bytes": 1095352,
+      "sha256": "BBB13848DC8F2BFD9B7A90EE1D4B2C8A4ED1AFD21078C70580C040EF096B3337"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-before-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-before-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-before-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-before-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-execution.json",
+      "bytes": 200051,
+      "sha256": "925DB1915D329287760ADB4544315FF4654EA0DBAEB4385473363EB83364C235"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-native.xml",
+      "bytes": 15191,
+      "sha256": "32DC94E8B953CCCF8AEB2F635CA31C43533E93ADEFBEF1CC1A7760EA31650310"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-prelaunch.json",
+      "bytes": 198130,
+      "sha256": "31F196F673CC15275ED66C81F126993126959A5D65227AB550DCD5C8D0E9C4DD"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-runner.stderr.txt",
+      "bytes": 804,
+      "sha256": "24148323DF6E80D006DFCE572ADC248CCDA1408CA718B917610A411AEC33AC20"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-runner.stdout.txt",
+      "bytes": 84,
+      "sha256": "80BEB8F6F5DC664D5E3B5093B7CA2519D4B8FEF6584651D68F1F5722CB042369"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-sources.zip",
+      "bytes": 2835303,
+      "sha256": "E86F2D2CCED7CA0298AF929DAE57FB2041708553980AB46BA2BC282496192E07"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-system-err.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/delete-red-attempt1-system-out.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/doc-start-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/doc-start-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/doc-start-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/doc-start-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/doc-start-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/doc-start-status-all.txt",
+      "bytes": 1110410,
+      "sha256": "777E3728A98E40D000E7504C779C4164BB1AE31F0BE1B85D73B327CD9C0AB91D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/doc-start-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/doc-start-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/doc-start-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/doc-start-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/documentation-baseline.json",
+      "bytes": 80029,
+      "sha256": "81248B57DCAE0457995570948EE5676F0DCA531EFD3518E75DF46E188E6CF452"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/documentation-gates.json",
+      "bytes": 2510,
+      "sha256": "D54FAC4337D2D733AE1A7A3D324B8238000CF0EA400CF31740762EFC7123D599"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded-native-whitelist.json",
+      "bytes": 1353,
+      "sha256": "87000E1D0EE82AA5FFC41026DF536C3F86F8EED5D393CD996576188DF0CFF253"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded-plan-delete-execution.json",
+      "bytes": 365,
+      "sha256": "B3D8FA911327942C10DEA47914C350032B89266B9C88D423CCA345A1447D3D06"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded-plan-delete.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded-plan-delete.stdout.txt",
+      "bytes": 399,
+      "sha256": "4058FE197D44FE4F022A28E63C3EB5505F7286AC0E17318FAC0D0FF01594C4C7"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded-plan-overflow-execution.json",
+      "bytes": 360,
+      "sha256": "A48E5CC25B4A19D26B6C5C57247FA600D6D9235E00E0B169312D06696021E521"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded-plan-overflow.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded-plan-overflow.stdout.txt",
+      "bytes": 372,
+      "sha256": "740F77888AD46A80D4BEBCDEF46CEFDFD24EB655E765D9356043FBB85086F639"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded-plan-save-execution.json",
+      "bytes": 363,
+      "sha256": "AABF7D867A9571E0DF0DFB8830B8A5DD5D9359F4CF2181120D21134987E70A45"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded-plan-save.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded-plan-save.stdout.txt",
+      "bytes": 397,
+      "sha256": "CF100C941226CF32F2D48B3DE5E70032DA84F14B499E0FCB5D9C276F44C880F7"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded-plan-selection-execution.json",
+      "bytes": 363,
+      "sha256": "ADF293E8E04E8AC2018DF42407E168988704A9BD09EB0142791591130214FBDA"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded-plan-selection.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded-plan-selection.stdout.txt",
+      "bytes": 397,
+      "sha256": "41C5FEBFA6D4C26A952F0B5CF08CB4F603BBF1AD252BEB9BCB1F48094B69AA6C"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded2-native-whitelist.json",
+      "bytes": 1711,
+      "sha256": "D05CF111CBB8AD255904AD483984AD17FAD04AAA134129AA1F041D172C051DC9"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded2-plan-delete-execution.json",
+      "bytes": 365,
+      "sha256": "B3D8FA911327942C10DEA47914C350032B89266B9C88D423CCA345A1447D3D06"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded2-plan-delete.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded2-plan-delete.stdout.txt",
+      "bytes": 399,
+      "sha256": "4058FE197D44FE4F022A28E63C3EB5505F7286AC0E17318FAC0D0FF01594C4C7"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded2-plan-overflow-execution.json",
+      "bytes": 360,
+      "sha256": "A48E5CC25B4A19D26B6C5C57247FA600D6D9235E00E0B169312D06696021E521"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded2-plan-overflow.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded2-plan-overflow.stdout.txt",
+      "bytes": 372,
+      "sha256": "740F77888AD46A80D4BEBCDEF46CEFDFD24EB655E765D9356043FBB85086F639"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded2-plan-save-execution.json",
+      "bytes": 363,
+      "sha256": "AABF7D867A9571E0DF0DFB8830B8A5DD5D9359F4CF2181120D21134987E70A45"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded2-plan-save.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded2-plan-save.stdout.txt",
+      "bytes": 397,
+      "sha256": "CF100C941226CF32F2D48B3DE5E70032DA84F14B499E0FCB5D9C276F44C880F7"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded2-plan-selection-execution.json",
+      "bytes": 363,
+      "sha256": "ADF293E8E04E8AC2018DF42407E168988704A9BD09EB0142791591130214FBDA"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded2-plan-selection.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded2-plan-selection.stdout.txt",
+      "bytes": 397,
+      "sha256": "41C5FEBFA6D4C26A952F0B5CF08CB4F603BBF1AD252BEB9BCB1F48094B69AA6C"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded2-plan-settings-overflow-execution.json",
+      "bytes": 367,
+      "sha256": "0B06DA3B5374DC21A4FDDEBD6392D10476C4C616118CF131E60F7A0ABDA6EBA4"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded2-plan-settings-overflow.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded2-plan-settings-overflow.stdout.txt",
+      "bytes": 399,
+      "sha256": "07D7CD1827F0DD0F8AFED3BA6E9A536FE3C002EB7C62D720C30D3320AE984C8C"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expanded_capture.py",
+      "bytes": 9589,
+      "sha256": "A67F379E696FBC976054A65E593F52F3FAD23FB345DDB43967DEEB7CF922D10F"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-baseline-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-baseline-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-baseline-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-baseline-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-baseline-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-baseline-status-all.txt",
+      "bytes": 1083334,
+      "sha256": "B681FBE72D5DAB3E4EEEB06A5CFAA0C168429279D794A3A72CF1B635D10CEDEF"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-baseline-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-baseline-status.txt",
+      "bytes": 30526,
+      "sha256": "F54F038A69D7107A36F337295EDF8F87DA99FAF8ABF7DA32F27C40E6E91FD578"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-baseline-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-baseline-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-baseline.json",
+      "bytes": 2775047,
+      "sha256": "C5AA99686B8971361AAA94BA9D1A4076FBDDBFD9A7BF222AD1FFE055B5CDA45E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-prepared-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-prepared-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-prepared-review.json",
+      "bytes": 199275,
+      "sha256": "ECA54A996CD51005D0392D7ECFCE3DA0EB85516A69FACD5E4E1659E62E995442"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-prepared-sources.zip",
+      "bytes": 2835303,
+      "sha256": "E86F2D2CCED7CA0298AF929DAE57FB2041708553980AB46BA2BC282496192E07"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-prepared-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-prepared-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-prepared-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-prepared-status-all.txt",
+      "bytes": 1088020,
+      "sha256": "D9E28FCB94E6B910259B7C482A5B7E11B370DFD31706908117BFD2C4C45110DB"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-prepared-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-prepared-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-prepared-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/expansion-prepared-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/final-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/final-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/final-preservation.json",
+      "bytes": 4432,
+      "sha256": "E4EF4978DAA0491A8F4FBD5C801294B4829E0EF7E022A31B5C2A937EBE14AA19"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/final-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/final-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/final-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/final-status-all.txt",
+      "bytes": 1112009,
+      "sha256": "B755E1D1586A5E199739E995F6535FEC82804A551AD8F7F5E928FE93114A42FC"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/final-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/final-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/final-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/final-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/finalize_docs.py",
+      "bytes": 11663,
+      "sha256": "FA32AEC9F0F85003E319A53C01F7B603B6E81935C8F8CAF1A69A035ABEF551FC"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/freeze-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/freeze-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/freeze-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/freeze-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/freeze-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/freeze-status-all.txt",
+      "bytes": 1113334,
+      "sha256": "4DCC9280A8353DF09D542D7A95B497299F39036A506FEFC6533112ABEDD02EB0"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/freeze-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/freeze-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/freeze-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/freeze-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/freeze-verification.json",
+      "bytes": 4831,
+      "sha256": "FEAAF55AC70F3DEA5D2B725763679A857FAAFB394AAFF5E0483F4D21AE26B288"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/index-generation.json",
+      "bytes": 434,
+      "sha256": "1A73EBCD835DE190B7A29C3C82D3AF03A368AAD360C5BAF74413C59333250292"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/index.md",
+      "bytes": 257,
+      "sha256": "7224392B0B8FB147765196C0C3DEC18B6CA7E8FE9ADA14CBFFA26229F36F62FC"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/indexes-check.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/indexes-check.stdout.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/native-archive-verification.json",
+      "bytes": 6076,
+      "sha256": "64620DBCA9772A0C5ED1B12B906D0CCF47D8AB8EBE2E1B03366E655D7CBABB16"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/native-whitelist.json",
+      "bytes": 332,
+      "sha256": "3B2437F6607D766FB6EF8AC533EEF605CD053245C63201D965BECA080F4E04CF"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-after-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-after-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-after-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-after-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-after-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-after-status-all.txt",
+      "bytes": 1105957,
+      "sha256": "5C2A43B01707F06FF41D76CFF5F3608539024ECA37BFC9BA992BA7F2E25716AC"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-after-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-after-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-after-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-after-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-before-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-before-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-before-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-before-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-before-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-before-status-all.txt",
+      "bytes": 1104864,
+      "sha256": "C302A2FA4915BB120B33FDC3A3EE70C7E8EFEB1CE66DC9291E8DE3586001F347"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-before-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-before-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-before-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-before-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-corrected-sources.zip",
+      "bytes": 2835308,
+      "sha256": "6A388E56D9CC209210A74C3971D86C653C8FD20A0D6AEB7556CA74107D1F397C"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-correction-baseline.json",
+      "bytes": 2824389,
+      "sha256": "E588F32BB08A151599A7ABD5A2744A9C85ABAC454A8A3D6FAB05B2154B4B88DC"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-correction-review.json",
+      "bytes": 198821,
+      "sha256": "3F1A0356C3E7F87FBC433125696303B02D6B3BE4E156C755A621ED231E96F5B9"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-oracle-diff-preservation.json",
+      "bytes": 34,
+      "sha256": "8397C8BA1C79B328D552A0FBBA4A9CF360431026765EEA857540AA6D01B6B82A"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-after-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-after-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-after-inventory.json",
+      "bytes": 2631080,
+      "sha256": "7DF4DC82899929385EDC8B7A97BF78F6128C21F52649D7C0E09B911EBB34F8DB"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-after-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-after-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-after-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-after-status-all.txt",
+      "bytes": 1100204,
+      "sha256": "B52ABC576313B2C6A6DDD839DFCB3EEDFA4AF5A0864B462BADCA5AD7DC7F5CBE"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-after-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-after-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-after-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-after-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-before-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-before-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-before-inventory.json",
+      "bytes": 2631080,
+      "sha256": "7DF4DC82899929385EDC8B7A97BF78F6128C21F52649D7C0E09B911EBB34F8DB"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-before-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-before-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-before-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-before-status-all.txt",
+      "bytes": 1098378,
+      "sha256": "B23085DFF558DAEC1658A3F6597ED7169A860D032A111F7E21D0E8C3EAE4CD8A"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-before-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-before-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-before-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-before-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-execution.json",
+      "bytes": 201147,
+      "sha256": "DA897B9238212E7211E82D536AAA0A24A338D83C7541EEDB286EBEBE81D23E8F"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-native.xml",
+      "bytes": 30569,
+      "sha256": "6D9D8AA98FE82B748E9297F9E3990294339F0C90AD08B857C0F8746AA4E5EE17"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-prelaunch.json",
+      "bytes": 198127,
+      "sha256": "26B502F7451D9D7DC0F552E8E4BC71D86DBA3761A3EA1CBAE8868A924CB6D461"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-runner.stderr.txt",
+      "bytes": 782,
+      "sha256": "3A6412BD35839C36107E781DE6B921751C2DE6977005E978C86C428251F81266"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-runner.stdout.txt",
+      "bytes": 90,
+      "sha256": "D5C32A7690EE4A1F2DB250EF00626684E327426323DDF2BC87B1544957738481"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-sources.zip",
+      "bytes": 2835303,
+      "sha256": "E86F2D2CCED7CA0298AF929DAE57FB2041708553980AB46BA2BC282496192E07"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-system-err.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt1-system-out.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-after-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-after-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-after-inventory.json",
+      "bytes": 2631080,
+      "sha256": "078CEEABA53271E1EA51167C9868FC3CD543E29C467ED1D1F109E181BF06CDBB"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-after-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-after-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-after-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-after-status-all.txt",
+      "bytes": 1109194,
+      "sha256": "EFF15F86DC19E32B31335615F232E4307033851096415DBB24E8EE928AC6F74E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-after-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-after-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-after-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-after-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-before-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-before-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-before-inventory.json",
+      "bytes": 2631080,
+      "sha256": "078CEEABA53271E1EA51167C9868FC3CD543E29C467ED1D1F109E181BF06CDBB"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-before-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-before-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-before-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-before-status-all.txt",
+      "bytes": 1107368,
+      "sha256": "6BB61E8C90DF6A234004CEC0BD201BDAADFCC9C26F4B3645F8DF5FD24A21869C"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-before-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-before-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-before-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-before-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-execution.json",
+      "bytes": 201147,
+      "sha256": "3AB057F6E6F883C87FA8777A461E6DB09A22C47D423FA9A908A61207E449DE56"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-native.xml",
+      "bytes": 23537,
+      "sha256": "16D4F12AB1BC3E27547F8F45A9FB3C5B9ECC2F1F1CF673F7765E0F2091DB7AD9"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-prelaunch.json",
+      "bytes": 198379,
+      "sha256": "6D14A7FCB30CA9A457248BA30FC4A1789314162550E072220F55B1CB752B083D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-runner.stderr.txt",
+      "bytes": 782,
+      "sha256": "3BE0D6935F2FFF07A2D5ABB25581C62683BC1BA79EC42FFF82F7FBCC8E16CFF1"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-runner.stdout.txt",
+      "bytes": 90,
+      "sha256": "D5C32A7690EE4A1F2DB250EF00626684E327426323DDF2BC87B1544957738481"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-sources.zip",
+      "bytes": 2835308,
+      "sha256": "6A388E56D9CC209210A74C3971D86C653C8FD20A0D6AEB7556CA74107D1F397C"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-system-err.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/overflow-red-attempt2-system-out.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/parent-review-provenance.json",
+      "bytes": 373,
+      "sha256": "11021CBAF1FBB884698B380F07ED33E9301C5D7CEEE74249D8FAA54C4FF26E59"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/plan-settings-execution.json",
+      "bytes": 357,
+      "sha256": "4A3962EF50FABBF1F6815035A31DA17ADC3314DA35115CD68B0ED4BE0332B786"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/plan-settings.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/plan-settings.stdout.txt",
+      "bytes": 389,
+      "sha256": "48E8E76D3BF6E3592BEFE2650B6B89DA8C6A3E0DBEA4EFB9AA3FAF51B5D559EC"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepare.py",
+      "bytes": 583,
+      "sha256": "86950A582651A2C6B7D25D3FF5140F26CE7E629418747051A062C6602B981A83"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared-review.json",
+      "bytes": 196114,
+      "sha256": "12ADCBA7A4E38EA984CA132421AC4C921229B17B34578F0B272612EAA7D49A82"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared-sources.zip",
+      "bytes": 2822479,
+      "sha256": "DE7DF67F4E8E1AD99A4CC7B892D6F16ECDE8169FE74226C69F30AF71FD872346"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared-status-all.txt",
+      "bytes": 1078340,
+      "sha256": "CAE527C6A669E4B8C692B048247E3EAD740FD2AE137D5C3F96B45C5BBCD38A72"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared-status.txt",
+      "bytes": 30526,
+      "sha256": "F54F038A69D7107A36F337295EDF8F87DA99FAF8ABF7DA32F27C40E6E91FD578"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared2-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared2-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared2-review.json",
+      "bytes": 196116,
+      "sha256": "1C4F6F2081D155A74640CC79E6147B5F50ACEECFFFE21C25952E463C4D4E4E8C"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared2-sources.zip",
+      "bytes": 2822615,
+      "sha256": "93D3914D04F25C39022596368A935EE7A9F5A73EAE06DC9150F4ACCCDBCAD33D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared2-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared2-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared2-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared2-status-all.txt",
+      "bytes": 1079361,
+      "sha256": "B6F7890D8C7C70D9874EC5103DA0A0D4531344CD7BB16BED70FC7467057975F1"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared2-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared2-status.txt",
+      "bytes": 30526,
+      "sha256": "F54F038A69D7107A36F337295EDF8F87DA99FAF8ABF7DA32F27C40E6E91FD578"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared2-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/prepared2-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-after-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-after-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-after-inventory.json",
+      "bytes": 2629686,
+      "sha256": "14B558B6793E44CDD83BFAFB85ED342B7E909142CBB62D32A9CCDC95EF8F6A69"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-after-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-after-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-after-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-after-status-all.txt",
+      "bytes": 1082188,
+      "sha256": "3D0862E066496948CE2BCEF19BC582F96B4E324A100BD431CB0828BDEF904FFA"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-after-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-after-status.txt",
+      "bytes": 30526,
+      "sha256": "F54F038A69D7107A36F337295EDF8F87DA99FAF8ABF7DA32F27C40E6E91FD578"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-after-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-after-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-before-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-before-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-before-inventory.json",
+      "bytes": 2629686,
+      "sha256": "14B558B6793E44CDD83BFAFB85ED342B7E909142CBB62D32A9CCDC95EF8F6A69"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-before-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-before-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-before-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-before-status-all.txt",
+      "bytes": 1080524,
+      "sha256": "52AC9A6607B4E7B5D2C2E769088EC5A8078A6AD6AA165AA1405345C8640171A5"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-before-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-before-status.txt",
+      "bytes": 30526,
+      "sha256": "F54F038A69D7107A36F337295EDF8F87DA99FAF8ABF7DA32F27C40E6E91FD578"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-before-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-before-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-execution.json",
+      "bytes": 199476,
+      "sha256": "7481EA9FA4263FBFD066C0F4105978B97E7869DE24E7BDEE0E90CFFF43390EB0"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-native.xml",
+      "bytes": 52777,
+      "sha256": "6D53B7E22B1E6D3FB27AFA4D527C484C3B21A1A611D4F4F620CC70865D1C6123"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-prelaunch.json",
+      "bytes": 196268,
+      "sha256": "EA6718C34131FF762F52ACBFB7BFDE4785D3018D500E46DDCDF431BC9183CE57"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-runner.stderr.txt",
+      "bytes": 803,
+      "sha256": "1BDFE9E0B853A47287DB0C0128488953F4555BAE9ADFB95EFE4852207961587A"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-runner.stdout.txt",
+      "bytes": 77,
+      "sha256": "25C3128BD902CEB2E4D005CCC5632A63CCD6A7B78E695E4BD2862E101FC20208"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-sources.zip",
+      "bytes": 2822615,
+      "sha256": "93D3914D04F25C39022596368A935EE7A9F5A73EAE06DC9150F4ACCCDBCAD33D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-system-err.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/red-attempt1-system-out.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/remaining-red-batch.json",
+      "bytes": 7645,
+      "sha256": "9AD861D9383C24EF2469ABA4C5D19ED7185CC4D935041338F1E05F85712882C1"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/report.md",
+      "bytes": 5614,
+      "sha256": "0B435B23657F870FDA1AA1F0D3B380235E983ACD404FC4B919B81D7BD3FEEA75"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/restart-handoff.json",
+      "bytes": 894,
+      "sha256": "D92EC6B5E1167DBB099D05B99422170EAD43194B437D3B5177B6B974EC56A680"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/review_expansion.py",
+      "bytes": 2049,
+      "sha256": "8B7C5980AE5F7FACCE813526D947F383451E2FB61B964958F804D7C45491B234"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/review_prepared.py",
+      "bytes": 2073,
+      "sha256": "E89EF05FD4404BEBED4BD562310094C68EB50EB53BF27E19D9B4050C43778103"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/run_remaining_red.py",
+      "bytes": 1244,
+      "sha256": "5AFED5E02252EB729B934767E4721AA5DF5E485427A0A75B7FD9C6ACD5EC06BF"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-after-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-after-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-after-inventory.json",
+      "bytes": 2631080,
+      "sha256": "7DF4DC82899929385EDC8B7A97BF78F6128C21F52649D7C0E09B911EBB34F8DB"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-after-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-after-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-after-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-after-status-all.txt",
+      "bytes": 1094140,
+      "sha256": "C743A00FEE04089450B4222ADDC2EF34CAE9608AEA7572F16EF582B757A0DCAC"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-after-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-after-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-after-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-after-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-before-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-before-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-before-inventory.json",
+      "bytes": 2631080,
+      "sha256": "7DF4DC82899929385EDC8B7A97BF78F6128C21F52649D7C0E09B911EBB34F8DB"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-before-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-before-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-before-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-before-status-all.txt",
+      "bytes": 1092386,
+      "sha256": "C9CE0630FA5F08C2A1DF895D9804DA9F05F28B31B2CC44D85CBC79922317CF09"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-before-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-before-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-before-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-before-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-execution.json",
+      "bytes": 199808,
+      "sha256": "0CA2D118258D4DF01268E80158D2C878E1FFB668E5879B8273A8522268B8CBFA"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-native.xml",
+      "bytes": 7583,
+      "sha256": "7582C129969B9AC47D12B4BD633AE4C1B31FBE89BCCFA29113B6AD3DF9D8EFEF"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-prelaunch.json",
+      "bytes": 198126,
+      "sha256": "D251C97F7B19310A8599682B248F4A826B0D6BAE6B79CBC2D0C0A66CD2615E25"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-runner.stderr.txt",
+      "bytes": 803,
+      "sha256": "77183F6BFA70332CBDAC9A59EF6B3AECEF071E20670A1474DA84DCF48C7855DC"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-runner.stdout.txt",
+      "bytes": 82,
+      "sha256": "499B576C40D4257F741421924CA4C49C26A8959EDAC0182BC03A484A5159CB82"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-sources.zip",
+      "bytes": 2835303,
+      "sha256": "E86F2D2CCED7CA0298AF929DAE57FB2041708553980AB46BA2BC282496192E07"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-system-err.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/save-red-attempt1-system-out.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-after-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-after-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-after-inventory.json",
+      "bytes": 2631080,
+      "sha256": "7DF4DC82899929385EDC8B7A97BF78F6128C21F52649D7C0E09B911EBB34F8DB"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-after-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-after-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-after-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-after-status-all.txt",
+      "bytes": 1091149,
+      "sha256": "FE928B1E7B52152828BBD0ADAB0A2F87CD730E60E262265656EAB887AE18C84C"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-after-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-after-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-after-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-after-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-before-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-before-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-before-inventory.json",
+      "bytes": 2631080,
+      "sha256": "7DF4DC82899929385EDC8B7A97BF78F6128C21F52649D7C0E09B911EBB34F8DB"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-before-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-before-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-before-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-before-status-all.txt",
+      "bytes": 1089305,
+      "sha256": "C1C54EDA1116C862A2ADCA93C879881EE5DDEA921B71311C15813FAFE7749E49"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-before-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-before-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-before-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-before-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-execution.json",
+      "bytes": 200463,
+      "sha256": "56D17EBD04A3487C74B45E0DB43CDDD4A194BA99C7175998215DF974AF516BB4"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-native.xml",
+      "bytes": 29385,
+      "sha256": "53F9A2443A63E56DED5316983DCEA176FE1BE675F86B2CC33BF49F9DB546690A"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-prelaunch.json",
+      "bytes": 198131,
+      "sha256": "FE5A652ABA2B2BD08CB3712A8BB45148EEDAA0D4A35F356FF53B2696D7A99047"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-runner.stderr.txt",
+      "bytes": 805,
+      "sha256": "541E882751DB3D426BD6D4D2B8FD16502B9612143691ED811AFF796DC0033349"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-runner.stdout.txt",
+      "bytes": 82,
+      "sha256": "11A22E93168E76EB646E4F23BCFA01071F61449A4A46DDBDD1EC93A994B7D0CF"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-sources.zip",
+      "bytes": 2835303,
+      "sha256": "E86F2D2CCED7CA0298AF929DAE57FB2041708553980AB46BA2BC282496192E07"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-system-err.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/selection-red-attempt1-system-out.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-independent-verification.json",
+      "bytes": 115,
+      "sha256": "6BBC1ACC7B57BDF469B1EBBFDB82071FF33299C2A132BE21FA3FC3B7B441B715"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-after-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-after-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-after-inventory.json",
+      "bytes": 2631080,
+      "sha256": "7DF4DC82899929385EDC8B7A97BF78F6128C21F52649D7C0E09B911EBB34F8DB"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-after-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-after-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-after-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-after-status-all.txt",
+      "bytes": 1103487,
+      "sha256": "C3A313718C8B11107EF7331B90695415A12F5D36AB171BC0088753A479A2B5A4"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-after-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-after-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-after-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-after-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-before-head-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-before-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-before-inventory.json",
+      "bytes": 2631080,
+      "sha256": "7DF4DC82899929385EDC8B7A97BF78F6128C21F52649D7C0E09B911EBB34F8DB"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-before-staged-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-before-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-before-status-all-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-before-status-all.txt",
+      "bytes": 1101499,
+      "sha256": "AC52F0BBF9FA5A0DD1EBFDCA313EA22621485897F915ACC6B72A65A76E92E317"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-before-status-git.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-before-status.txt",
+      "bytes": 31194,
+      "sha256": "2AE520D1756B28CEB1BCD9154C4E43FB832597E58539A9B4A5769AD380628D32"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-before-unstaged-git.stderr.txt",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-before-unstaged.patch",
+      "bytes": 5775097,
+      "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-execution.json",
+      "bytes": 199866,
+      "sha256": "8BA6AF2842855ED093F2110670C4FDBEA0DC474C5107BB9C6DD85E892E970705"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-native.xml",
+      "bytes": 8101,
+      "sha256": "78402B345E7908065B7A24CBEB1B11FBB1DB736D581167E7737C2564E86E3A2E"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-prelaunch.json",
+      "bytes": 198143,
+      "sha256": "BF72131B122458FBC51AB93DEAD76B78CCD6B909148A14AD7FF6AA034B3B696D"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-runner.stderr.txt",
+      "bytes": 965,
+      "sha256": "BBDA7C5B56E430593FB7609F7A05BD394EDE32A8BD8DCB9FCCD522371C8BB80A"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-runner.stdout.txt",
+      "bytes": 87,
+      "sha256": "8E5D5D1C40160A3974485A6492CDD7C36A9B1DF2B631BC848FC2E5A541ACDB89"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-sources.zip",
+      "bytes": 2835303,
+      "sha256": "E86F2D2CCED7CA0298AF929DAE57FB2041708553980AB46BA2BC282496192E07"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-system-err.txt",
+      "bytes": 521,
+      "sha256": "77802D4AC1A4CEA450B55386F763C318FCD1F0E3D9A8263A48BCC6D83B33FDC0"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-overflow-red-attempt1-system-out.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/settings-red-independent-verification.json",
+      "bytes": 115,
+      "sha256": "BDFEA8B0F85799DC49F9C8E6AA056B2BE9B4209C0F560D2C1266DB1221E1A642"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/verify-docs.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/verify-docs.stdout.txt",
+      "bytes": 269,
+      "sha256": "1FF1A0867CA3B9D57DD8285B3C66BDA077A6B0B8B8BF1105F4FCDE7998BC6167"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/verify-okf.stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/partial-save-settings-red-v1/verify-okf.stdout.txt",
+      "bytes": 39,
+      "sha256": "C84F7167D8E10F29ACBDE7272D29F823C35B3AC07F1507B7D302CA6523678934"
+    }
+  ],
+  "external": [
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/GlobalVelocityOverflowFailurePolicyTest.kt",
+      "bytes": 7587,
+      "sha256": "A05BDE437CDF93DFFCD888BF43EC0522C84CEC77327EEC12D1B61C88823A0A63"
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/PartialProfileWriteFixture.kt",
+      "bytes": 5270,
+      "sha256": "612B8032F5B5C254A601FF19A47F4C9519460D65DAC33DF36794A4D2C6693410"
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileDeleteRetryFailurePolicyTest.kt",
+      "bytes": 3083,
+      "sha256": "6538601D78382DBD47D69D4AC554E7206D06CA265EBB511F70A202B59BF658A3"
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileSaveRetryFailurePolicyTest.kt",
+      "bytes": 2115,
+      "sha256": "4A972FAC8A54AA84D08CDE4BA29189DE78A01A1816F991EC0A758A514E8E66AA"
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileSelectionFailurePolicyTest.kt",
+      "bytes": 4880,
+      "sha256": "45DEA164CE38E130C9C54E2510B32C2E200632CF57F8103DFD966A13455A9354"
+    },
+    {
+      "path": "feature/settings/impl/src/test/java/com/eli/ballisticspec/ui/settings/SettingsGlobalVelocityFailurePolicyTest.kt",
+      "bytes": 3655,
+      "sha256": "D0FAF54D5935FE6AAB756D5F19D911E3DB91A08029FF694B69E72F072B579070"
+    },
+    {
+      "path": "feature/settings/impl/src/test/java/com/eli/ballisticspec/ui/settings/SettingsUnitFailurePolicyTest.kt",
+      "bytes": 10227,
+      "sha256": "8C7AC11D6FD406A1BFA3C6023C03A4EDD7BED55C27F9FAEA78B873CB0E4BC3D3"
+    },
+    {
+      "path": "docs/audits/math/reference/index.md",
+      "bytes": 7329,
+      "sha256": "0CB527EB5810EE92624E9B9364BA58C9383C35D0908E3D9F662BE7493F9AE8F8"
+    }
+  ],
+  "external_scope": "Historical freeze-time current test and global-index identities; exact source payloads retained in ZIPs",
+  "latest_tests": 24,
+  "policy_failures": 18,
+  "compatibility_passes": 6,
+  "feature": "NOT_IMPLEMENTED",
+  "science": "NOT_ASSESSED",
+  "performance": "NOT_ASSESSED"
+}

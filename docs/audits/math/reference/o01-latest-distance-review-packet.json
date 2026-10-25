@@ -1,0 +1,184 @@
+{
+  "review": "PENDING: O01 bounded source/orchestration/input-identity/test high review. W15/O05 final docs highPASS at3381D75Bhistorical; not refreshed in this implementation phase.",
+  "source_test_hashes": {
+    "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTrajectoryCoordinator.kt": "D3DF59A4C08C385C195DAA9D6D00B94964E1815EB08765E33B85274A33D1E4F6",
+    "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableViewModel.kt": "490DD0A76EBED153B5279C6A5A05FD76D2AFCEC78B2E4445269E8C52D67B3940",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt": "13ACEC7F1D93267E3DBFA0BC01B3135FD466B286F059A07814A53A4C967B68CC",
+    "feature/ballistics/impl/src/test/java/com/eli/ballisticspec/ui/ballistics/BallisticTableViewModelTest.kt": "B389F1E31CF2C2EFE5011802BD03F27B99F50013EAD03818A7C6FA757B350E3A",
+    "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMathTest.kt": "7D9A98CFDFAA3C9CA254B36909899FBDD8098DAE1DF5DC45B4837E199CF9F6B8"
+  },
+  "protected_current_hashes": {
+    "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableScreen.kt": "80ACA2364222C1CE12993AB393EE88FAAB9352A57064115C9A2B23EF54F56B75",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateBallisticTrajectoryUseCase.kt": "0ADACD7E05FDEB0CCF1167994C465A8E32A395AF19EC097C8EF130F8EF026480",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt": "A710B34CA1A19A37B380A5CD25D19242231A7666486C0DBCD2957F7195616534",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt": "F4A20E53DF5C91A76CDED7BA423A5230F314EE94416F082EFFC573B81197BA71",
+    "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryReferenceTest.kt": "5AC473C1607602DD14882D7C44D5F8799FFC40D7F2BD628F90F2410F5838331E",
+    "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryUnreachableTest.kt": "01E335D33AC989B53DE6A968D4EAB2CF8F18CC3825C39C402E345A221E9B9C8D"
+  },
+  "baseline_archives": {
+    "o01-before-BallisticTableScreen.kt": "80ACA2364222C1CE12993AB393EE88FAAB9352A57064115C9A2B23EF54F56B75",
+    "o01-before-BallisticTableViewModel.kt": "65343CF981494E4D562BC7E2EFA3A33F2A8D12B2137025DF1A2175297A681C1E",
+    "o01-before-BallisticTableViewModelTest.kt": "C88A10110B35EED23CE0D42E18C774B9AA046F2E4A644C3DDFB9BBFE29441B23",
+    "o01-before-BallisticTrajectoryCoordinator.kt": "55CDF1BFBC20B693291B340EC93457B807B8E3B6BC3187BEEDB21E3FB2D7547C",
+    "o01-before-BallisticTrajectoryMath.kt": "AAB71D5D8D89DF930690CC6C80F302C61E169307B9635AE1E3897BE652A422F7",
+    "o01-before-BallisticTrajectoryMathTest.kt": "8182BA40C89FF142D81E590854DCDD1D454BD84DFEEC2410BC6F7C1CB4BED785"
+  },
+  "own_stage_before_boxed_identity": {
+    "path": "docs\\audits\\math\\reference\\o01-coordinator-before-boxed-identity.kt",
+    "sha256": "61C5EE33D4506F27B580E5ADF78E94F79F94A8E5CA36D91BEEA32D3E3B743E67"
+  },
+  "own_scoped_diffs": {
+    "o01-scoped-BallisticTrajectoryCoordinator.diff": "9B7190A6C7D69050E3FE0E46C9F841DDA62D614575FB07FE661646DB5DEF55F8",
+    "o01-scoped-BallisticTableViewModel.diff": "65DD0B6F699CEC4751AB0CE9CF57510E7E5C8016EDBF073B045E7A4E9C6C19D9",
+    "o01-scoped-BallisticTrajectoryMath.diff": "F1A7C095EC303FB50081A877A440AB8B4EBF068B326931AA7ED89F8DDA81F97B",
+    "o01-scoped-BallisticTableViewModelTest.diff": "427381A77DB59A5160FE824FDB581A34B264B2E2710745405271EBC921C0B893",
+    "o01-scoped-BallisticTrajectoryMathTest.diff": "05837EB71EE959B57B788A9467CA90BA71947F767E56DD8B6D1135E2DACE50E5"
+  },
+  "xml": {
+    "o01-BallisticTableScreenTest-postrepair.xml": {
+      "sha256": "0FBE1910D669E4BB0FD421B0BD0582EDCBE7E68FAF778668884B42F88F65F5BD",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T18:23:28.219Z",
+      "failures_detail": []
+    },
+    "o01-BallisticTrajectoryReferenceTest-postrepair.xml": {
+      "sha256": "C001E955A2F9E86576D3DE79FF629205B0E32185CB1FFFD611262443F3AA40AD",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T18:23:15.911Z",
+      "failures_detail": []
+    },
+    "o01-BallisticTrajectoryUnreachableTest-postrepair.xml": {
+      "sha256": "DD4A7A79DA66F5DFD75A744FB88FBBF8879FE55D5B499901F6502C8BAE0F45E1",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T18:23:21.267Z",
+      "failures_detail": []
+    },
+    "o01-CalculateBallisticTrajectoryUseCaseTest-postrepair.xml": {
+      "sha256": "1EFD16EFB2382C27E615D466B5F26ADACFCC0A0F958E25D87941CA0470D411E2",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T18:23:08.051Z",
+      "failures_detail": []
+    },
+    "o01-math-postrepair.xml": {
+      "sha256": "792C18DB00F4AEDA89FD49AFE7639ED07D348758252BB79E68DBE43445F57C0D",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T18:22:50.306Z",
+      "failures_detail": []
+    },
+    "o01-math-prerepair.xml": {
+      "sha256": "360BD1B6A5A9876692CA8D6AF18C2202B0C7154538B8CE8127452F68E1BA1CDA",
+      "tests": "7",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T18:15:46.384Z",
+      "failures_detail": [
+        "java.lang.AssertionError"
+      ]
+    },
+    "o01-viewmodel-boxed-identity-prerepair.xml": {
+      "sha256": "8969E8A210E64EC228A22328D1E7A80589B737D65A6487332C37B9DA1C3EA9E6",
+      "tests": "34",
+      "failures": "2",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T18:21:25.186Z",
+      "failures_detail": [
+        "java.lang.ClassCastException: class com.eli.ballisticspec.ui.ballistics.BallisticTableUiState$Success cannot be cast to class com.eli.ballisticspec.ui.ballistics.BallisticTableUiState$Error (com.eli.ballisticspec.ui.ballistics.BallisticTableUiState$Success and com.eli.ballisticspec.ui.ballistics.BallisticTableUiState$Error are in unnamed module of loader 'app')",
+        "java.lang.AssertionError: Removing the representedNaN Error row must recover"
+      ]
+    },
+    "o01-viewmodel-corrected-prerepair.xml": {
+      "sha256": "FC74CF8D2FCCC2F6B359197DF50700C1402D520166F89B90E3548A161155D281",
+      "tests": "30",
+      "failures": "10",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T18:18:08.170Z",
+      "failures_detail": [
+        "java.lang.AssertionError: expected:<[100.0]> but was:<[]>",
+        "java.lang.AssertionError: Cooperative B must receive cancellation",
+        "java.lang.AssertionError: Latest C must survive an obsolete success/error/ordinary throw",
+        "java.lang.AssertionError: Canceled B must not publish success or error",
+        "java.lang.AssertionError: expected:<[100.0]> but was:<[]>",
+        "java.lang.AssertionError: Canceled B must not publish success or error",
+        "java.lang.AssertionError: expected:<901.0> but was:<930.0>",
+        "java.lang.AssertionError: expected:<[100.02]> but was:<[]>",
+        "java.lang.AssertionError: Old metric display must not delete a100yd converted entry expected:<[100.00001, 109.361336]> but was:<[109.361336]>",
+        "java.lang.AssertionError: expected:<[100.0]> but was:<[]>"
+      ]
+    },
+    "o01-viewmodel-final-postrepair.xml": {
+      "sha256": "282F7FCC438D8EE31E3FE4945C69FF5578C38552B6BE8B763C60B4AFD2E43360",
+      "tests": "34",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T18:22:10.863Z",
+      "failures_detail": []
+    },
+    "o01-viewmodel-first-postrepair.xml": {
+      "sha256": "3EEA7813BB7D1C9FAD5AF13198201E4F5012ADE4EBD3576EAC77943BEF371F9F",
+      "tests": "30",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T18:19:55.378Z",
+      "failures_detail": []
+    },
+    "o01-viewmodel-prerepair.xml": {
+      "sha256": "F47EA6BC3D58CC79941F16EEED30740BAEFA49528AA3C989A8BBA22C552FEB1E",
+      "tests": "30",
+      "failures": "10",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-10-07T18:16:13.045Z",
+      "failures_detail": [
+        "java.lang.AssertionError: expected:<[100.0]> but was:<[]>",
+        "java.lang.AssertionError: Cooperative B must receive cancellation",
+        "java.lang.AssertionError: Latest C must survive an obsolete success/error/ordinary throw",
+        "java.lang.AssertionError: Canceled B must not publish success or error",
+        "java.lang.AssertionError: expected:<[100.0]> but was:<[]>",
+        "java.lang.AssertionError: Canceled B must not publish success or error",
+        "java.lang.AssertionError: expected:<901.0> but was:<930.0>",
+        "java.lang.AssertionError: expected:<[100.02]> but was:<[]>",
+        "java.lang.AssertionError: Old metric display must not delete a100yd converted entry expected:<[100.00001, 109.361336]> but was:<[109.361336]>",
+        "java.lang.AssertionError: expected:<[100.0]> but was:<[]>"
+      ]
+    }
+  },
+  "contract": "effectiveParamsFlow.mapLatest with per-attempt ordinary failure CalculationFailed mapping; CancellationException rethrow; ensureActive after noncooperative return and before ordinary-error mapping. Attempt params paired with result, existing domain Default dispatch unchanged. Cancel-and-join can wait noncooperative oldCPU; no immediateCPUinterruption/overlap/performance claim.",
+  "publication_protocol": "Actual ViewModel with mocked use-case seam: settled A930 -> held B901 -> C902; release unchecked continuation B as success/error/ordinary throw. Assert no B Success/Error, C success and D903 recovery. C cannot start until B is released; B returning under cancellation is checked. Cooperative awaitCancellation fixture receives cancellation and C completes. Latest ordinary throw becomes Error with attempted901 params, then C recovers. This controls coroutine boundaries, not physical solve timing.",
+  "distance_contract": "Removal uses boxed Float.equals matching distinct identity, preserves100vs100.02 both directions, absent/duplicate boundaries; directNaN andsignedzerosErrorrows recover withoutfinite deletion guard. Internal removal(distance,representedUnit) refuses unit !=private lastEffectiveUnitSystem; existingpubliconearg API/action remain. VM extracts CURRENT Success.result.params.unitSystem orError.params.unitSystem, Loadingignores. This doesnot identify arbitraryoldcallback origins whenunitsmatch.",
+  "unit_protocol": "Settle metric Success with custom[91.44,100]; toggle imperial synchronously. UI remains metric while manual params are imperial. Send old raw100 before advancing scheduler; actual converted[100.00001,109.361336] must stay unchanged. After imperial Success remove actual row Float100.00001 and assert the other converted station remains. Initial normal100 no-op expectation was strengthened before production; both30/10 REDs retain the same genuine pending-unit mismatch.",
+  "math_contract": "Oneclassification-only hunk: custom membershipexact, default100false/custom100.02true. [100,100] merge tosinglecustom100 alreadypassedRED. isZeroDistance tolerance, all integration/sampling/constants and oldindependent benchmarktests unchanged.",
+  "chronology": "Math7/1 RED ->7/7 GREEN. VM initial30/10 RED, strengthened30/10 RED before production ->30/30 first GREEN. Newly confirmed boxed identity stage preserves first-repair Coordinator: actual34/2 RED ->same34/34 GREEN. NaN recovery and signed-zero separation failed; signed-zero deletion returned Success instead of expected remaining+0 Error, causing the documented cast failure. Infinity/no-match NaN already passed. No compile-only failures. Final34-test source contains corrected first30 unchanged; intermediate30-test files were not separately source-archived. XML and original20-test baseline are retained.",
+  "gates": {
+    "ViewModel": "PASS34/34",
+    "Math": "PASS7/7",
+    "UseCase": "PASS5/5",
+    "Reference": "PASS2/2",
+    "Unreachable": "PASS1/1",
+    "Screen": "PASS9/9",
+    "performance": "NOT_RUN: sourcebounds/controlledcancellation only",
+    "emulator_device": "NOT_RUN userpolicy",
+    "strings": "NOT_RUN noresourceschanged",
+    "git_diff_check": "PASS"
+  },
+  "remaining": "No immediate cancellation of synchronousCPUsolver/no CPUallocation orlatencymeasurement, no arbitrary oldcallback origin identity guarantee, no trajectory-formula orfieldaccuracy claim. O05/U23/T17 untouched."
+}

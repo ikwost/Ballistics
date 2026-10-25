@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.BallisticTrajectoryUnreachableTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-12T10:17:22.970Z" hostname="ELIYAHUOST" time="0.056">
+  <properties/>
+  <testcase name="tableDoesNotLabelTerminalStateAsUnreachedRange" classname="com.eli.ballisticspec.domain.util.BallisticTrajectoryUnreachableTest" time="0.053"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

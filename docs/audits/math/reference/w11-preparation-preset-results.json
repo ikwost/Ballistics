@@ -1,0 +1,219 @@
+{
+  "status": "HIGHfinalprep pending; proposalsunchanged",
+  "preset": {
+    "summary": {
+      "name": "com.eli.ballisticspec.ui.sniper.SniperMillingDisplayTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-11T17:05:48.487Z",
+      "hostname": "ELIYAHUOST",
+      "time": "11.259"
+    },
+    "method": "hudExistingPresetPublishesFiveHundredEightMetersAndDismisses",
+    "qualification": "FIRST actual existing-preset HUD508 integration PASS beforemath/displayrepair, not repairedCustom500 or addedphysical calibration. Actual actionorder508thenhide asserted; Custom preservedUNVERIFIED."
+  },
+  "actual_compilers": [
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8",
+      "actual_doFirst": {
+        "task": ":app:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098",
+      "actual_doFirst": {
+        "task": ":app:compileDebugUnitTestKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99",
+      "actual_doFirst": {
+        "task": ":core:data:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879",
+      "actual_doFirst": {
+        "task": ":core:designsystem:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713",
+      "actual_doFirst": {
+        "task": ":core:domain:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E",
+      "actual_doFirst": {
+        "task": ":core:model:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237",
+      "actual_doFirst": {
+        "task": ":core:navigation:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983",
+      "actual_doFirst": {
+        "task": ":core:ui:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E",
+      "actual_doFirst": {
+        "task": ":feature:ballistics:api:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4",
+      "actual_doFirst": {
+        "task": ":feature:ballistics:impl:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C",
+      "actual_doFirst": {
+        "task": ":feature:favorites:api:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642",
+      "actual_doFirst": {
+        "task": ":feature:favorites:impl:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2",
+      "actual_doFirst": {
+        "task": ":feature:hitfactor:api:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B",
+      "actual_doFirst": {
+        "task": ":feature:hitfactor:impl:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996",
+      "actual_doFirst": {
+        "task": ":feature:settings:api:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8",
+      "actual_doFirst": {
+        "task": ":feature:settings:impl:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F",
+      "actual_doFirst": {
+        "task": ":feature:shottimer:api:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9",
+      "actual_doFirst": {
+        "task": ":feature:shottimer:impl:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C",
+      "actual_doFirst": {
+        "task": ":feature:sniper:api:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83",
+      "actual_doFirst": {
+        "task": ":feature:sniper:impl:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4",
+      "actual_doFirst": {
+        "task": ":feature:target:api:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52",
+      "actual_doFirst": {
+        "task": ":feature:target:impl:compileDebugKotlin",
+        "incremental": false,
+        "compiler_execution": "doFirst reached"
+      }
+    }
+  ],
+  "selected_is_not_execution": true,
+  "DI": "NOT_RUN under temporaryappKoincompileSafetyfalse"
+}

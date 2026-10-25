@@ -1,0 +1,13 @@
+MODAL_SMOKE_LAYOUT root=Rect.fromLTRB(0.0, 0.0, 400.0, 1400.0) density=1.0
+MODAL_SMOKE_ANDROID snapshot=before-open-pump looperIdle=false nextTask=PT0.22S shownDialogs=0
+MODAL_SMOKE_ANDROID snapshot=after-open-pump looperIdle=true nextTask=PT0S shownDialogs=1
+MODAL_SMOKE_WINDOW snapshot=after-open-pump index=0 showing=true decorPresent=true attached=true width=400 height=358 visibility=0 layoutRequested=false
+MODAL_SMOKE_PENDING snapshot=before-read rulePending=false recomposers=1
+MODAL_SMOKE_RECOMPOSER snapshot=before-read index=0 hasPendingWork=false changeCount=16
+MODAL_FIELD_STATE label=Distance (meters) focused=false bounds=Rect.fromLTRB(20.0, 134.0, 380.0, 198.0)
+MODAL_SMOKE_PENDING snapshot=after-read rulePending=false recomposers=1
+MODAL_SMOKE_RECOMPOSER snapshot=after-read index=0 hasPendingWork=false changeCount=16
+MODAL_SMOKE_ANDROID snapshot=before-edit-Distance (meters)-pump looperIdle=false nextTask=PT1.464S shownDialogs=1
+MODAL_SMOKE_WINDOW snapshot=before-edit-Distance (meters)-pump index=0 showing=true decorPresent=true attached=true width=400 height=358 visibility=0 layoutRequested=false
+MODAL_SMOKE_ANDROID snapshot=after-edit-Distance (meters)-pump looperIdle=true nextTask=PT0S shownDialogs=1
+MODAL_SMOKE_WINDOW snapshot=after-edit-Distance (meters)-pump index=0 showing=true decorPresent=true attached=true width=400 height=358 visibility=0 layoutRequested=false

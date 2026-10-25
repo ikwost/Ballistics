@@ -1,0 +1,9 @@
+{
+  "original_artifacts_verified": 24,
+  "unchanged_renderer_bytes": 236,
+  "unchanged_renderer_sha256": "10F6BA691B94E909C7C51AC9A4B57CE9F1848BF4B082CFE0A58D862494ABB8BE",
+  "snapshot_validated_before_replacement": true,
+  "historical_status": "INCOMPLETE",
+  "current_state": "23 unchanged live artifacts plus one archived original index",
+  "red_capture_limitation": "The initial RED runner used 2>&1 and did not capture Write-Host in its log. Its exit code and tool-visible diagnostics are historical observations; later gate captures use all-stream redirection."
+}

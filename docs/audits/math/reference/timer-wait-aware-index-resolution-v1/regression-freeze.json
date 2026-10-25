@@ -1,0 +1,7 @@
+{
+    "oracleSha256":  "CBB17A348C12A8D6250E7069AF7A79B2FBF9BC701AFD9455EE47CD1B364788E0",
+    "note":  "Independent positive and strict-negative fixtures frozen before implementation; native RED receipt extension-red.json records absent functions, 2 failures across 425 assertions.",
+    "utc":  "2026-10-15T16:30:11.3452329Z",
+    "commonBeforeSha256":  "895CCF09B5995F157B032338B7F3F907D7F94AED527593A09E885CAC33AF2CF5",
+    "testSha256":  "6A919D2C2D74DFAC9344AE2ED18FF555EF6A9B8FA4E32E67E86DA603AD3F4E14"
+}

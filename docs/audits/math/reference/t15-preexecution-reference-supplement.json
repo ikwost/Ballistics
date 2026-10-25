@@ -1,0 +1,31 @@
+{
+  "status": "Pre-execution correction; original C998 planning immutable",
+  "distinction": "Original Fraction difference represents ideal arithmetic over stored Float inputs, not the actual unchanged Float projection sequence. Float projection rounding is material at the strict10screen-pixel visibility boundary; no tolerance changes visibility policy.",
+  "source_stage_reference": {
+    "p1_local": 60.000003814697266,
+    "p2_local": 80.0,
+    "distance_local": 19.999996185302734,
+    "spacing_local": 1.9999996423721313,
+    "zoom5_screen_spacing": 9.999998092651367,
+    "expected": "HIDDEN at zoom1 and zoom5"
+  },
+  "exact_equality_fixture": {
+    "bitmap": "1000x1000",
+    "canvas": "400x400",
+    "p1": [
+      0.125,
+      0.25
+    ],
+    "p2": [
+      0.25,
+      0.25
+    ],
+    "reference_length": 25,
+    "spacing_local": 2,
+    "zoom5_screen_spacing": 10,
+    "expected": "HIDDEN zoom1; VISIBLE equality at zoom5"
+  },
+  "native_safety": "Only positive finite400x400 viewport and supportedzoom1..5. No zero-size Canvas or unsupportedviewport/zoom claims. NaN length currently100fallback, Inf length10floor, coincident points10floor; nonfinite reference starting modulo can suppress loops already. Per-case actual attribution only, no universal invalidRED claim.",
+  "unit_control": "Binary-exact normalized span .125 gives50local px. Length6.25cm ->8local px per cm; corresponding represented inch length6.25/2.54 approximate ->20.32local px per inch, .001px tolerance. Exact ideal physical relation2.54*cmPeriod=inchPeriod; each selected unit differs.",
+  "unchanged": "Original public signature/defaultzoom, colors/strokes/major pattern/coordinates/units/source ownership. No application change or tests executed."
+}

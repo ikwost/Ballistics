@@ -1,0 +1,14 @@
+{
+  "Float_MAX_exact": "340282346638528859811704183484516925440",
+  "Float_MIN_exact": "1/713623846352979940529142984724747568191373312",
+  "MAXcm_at1000m_scale1_exact_px": "17014117331926442990585209174225846272/5",
+  "MAXcm_MAXm_scale1_exact_px": "10",
+  "MINcm_10m_scale1_exact_px": "1/713623846352979940529142984724747568191373312",
+  "MINcm_MAXm_scaleMAX_exact_px": "5/356811923176489970264571492362373784095686656",
+  "ordinary10cm_100m_scale1_exact_px": "1",
+  "ordinary50cm_100m_scale1_exact_px": "5",
+  "10cm_100m_scaleMAX_exact_px": "340282346638528859811704183484516925440",
+  "MOA_rounded_factor_actual_float": "3.4377501010894775",
+  "reference_method": "Exact Fraction arithmetic on IEEE binary32 stored values; cm->m / MIL angular units gives exactfactor10; static expected literals in actual tests, no helper import or copied implementation oracle",
+  "qualification": "Software representation only, no physical optics or paint accuracy claim"
+}

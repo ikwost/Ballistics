@@ -1,0 +1,51 @@
+{
+  "suite": {
+    "name": "com.eli.ballisticspec.ui.target.TargetScannerManagerTest",
+    "tests": "8",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-10-14T14:29:55.753Z",
+    "hostname": "ELIYAHUOST",
+    "time": "2.326"
+  },
+  "expectedCases": 8,
+  "suiteTimestampStrictlyAfterStart": true,
+  "xmlPath": "feature/target/impl/build/test-results/testDebugUnitTest/TEST-com.eli.ballisticspec.ui.target.TargetScannerManagerTest.xml",
+  "xmlSha256": "9334690F7E3C2EE8939EF46D6BDB5414782C66B64F960F87233F4C3432F3B75C",
+  "exit": 0,
+  "cases": [
+    {
+      "name": "onScanSuccess_resets_scanner_mode_and_updates_original_image_uri",
+      "outcome": "PASS"
+    },
+    {
+      "name": "startScannerEdit_activates_scanner_mode_and_sets_default_quad",
+      "outcome": "PASS"
+    },
+    {
+      "name": "initial_scanner_state_is_inactive",
+      "outcome": "PASS"
+    },
+    {
+      "name": "discardScannerState_resets_scanner_state_to_defaults",
+      "outcome": "PASS"
+    },
+    {
+      "name": "updateCorner_updates_specified_quad_corner",
+      "outcome": "PASS"
+    },
+    {
+      "name": "toDomainPerspectiveQuad_converts_ui_quad_to_domain_model",
+      "outcome": "PASS"
+    },
+    {
+      "name": "toggleMagicColor_toggles_boolean_flag",
+      "outcome": "PASS"
+    },
+    {
+      "name": "setProcessing_updates_processing_flag",
+      "outcome": "PASS"
+    }
+  ]
+}

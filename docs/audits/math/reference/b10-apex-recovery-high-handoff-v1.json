@@ -1,0 +1,11 @@
+{
+  "provenance": "Parent-transcribed collaboration handoff; no standalone reviewer-written artifact exists",
+  "reviewer": "/root/apex_fixture_review, GPT6.1 Sol HIGH, read-only",
+  "exact_verdict": "Source-derived fixture review: PASS for the exact candidate only. No production repair is authorized.",
+  "candidate_sha256": "54A27655D0A1B61432080962D9CA0C2F144B0F1ECB594BC347BC7C465ED8D299",
+  "original_sha256": "C9DADDE3CE1754900B36F1514BBF9681E42A3E008FC890B535E82CD14402A984",
+  "packet_sha256": "66278084940B8DD30C82C8C574FDE05B61B70575A500298FC1789D90F7FECB93",
+  "math_sha256": "9A917C1993D4E00792775358BFF004AF42530224CAA36DF129019D3956AEFA13",
+  "review_scope": "41 packet pins;750 production;5999 history;six prefixes/unrelated dirty diff; explicit METRIC/source guard controls/16 methods; unchanged numerical oracles/tolerances",
+  "authorized_sequence": "freeze -> named16 -> unchanged old4 -> six append-only docs/gates -> fresh HIGH combined review"
+}

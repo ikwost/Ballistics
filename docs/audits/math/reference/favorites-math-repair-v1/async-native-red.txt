@@ -1,0 +1,8 @@
+Command: & ./scripts/agent/run_test.ps1 -Class ProfileAsyncPublicationTest -Module :feature:favorites:impl -q
+Native exit: 1
+16 tests completed, 16 failed
+Execution failed for task ':feature:favorites:impl:testDebugUnitTest'.
+There were failing tests.
+BUILD FAILED in 6s
+FAIL: ProfileAsyncPublicationTest (unit)
+Runner failure excerpt transcribed from actual tool output; complete test details retained in XML snapshot.

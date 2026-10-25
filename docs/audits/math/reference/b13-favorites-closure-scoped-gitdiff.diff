@@ -1,0 +1,69 @@
+diff --git a/docs/features/favorites-profiles.md b/docs/features/favorites-profiles.md
+index 753c76f..eeafb7d 100644
+--- a/docs/features/favorites-profiles.md
++++ b/docs/features/favorites-profiles.md
+@@ -8,6 +8,7 @@ sources:
+   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCase.kt
+   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt
+   - resource: ../../feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt
++  - resource: ../../feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/MvTemperatureNodeDefaults.kt
+ status: stable
+ ---
+ 
+@@ -24,10 +25,53 @@ title entry to 50 characters while domain validation rejects blank titles only.
+ Notes are limited to 300 characters; blank bullet-grain input is accepted.
+ Parsed numeric emissions still require domain validation before persistence.
+ 
+-Saved fields retain their declared units: yards for distance/zero, inches for
+-geometry, grains for bullet weight, and legacy velocity text interpreted with
+-`velocityUnitName`. Use conversion accessors rather than assuming SI storage.
++The [U06 save foundation](../audits/math/report.md#u06-profile-save-and-temperature-node-unit-checkpoint-2026-10-07--bounded-pass)
++now validates raw tagged distances rather than rounded display text and passes
++the existing advanced inputs through their domain validator. Invalid advanced
++values, nonfinite/out-of-range latitude and nonfinite/negative riser reject before
++save/activation. They use the existing generic failed-save message through
++`DatabaseError`, since the public error contract has no advanced-validation case.
++That compatibility category does not indicate a database write occurred.
++
++Metric velocity save preserves its raw text with the m/s tag. Editing also keeps
++the existing drag model, powder sensitivity, true-click ratio and default reticle
++metadata absent from `ProfileInput`; new-profile defaults remain unchanged.
++Uneditable zero latitude reloads from the existing profile during normal edit and
++saved-draft restoration. The [corrective zero-init repair](../audits/math/report.md#u06-advanced-zero-initialization-checkpoint-2026-10-07---bounded-pass) now preserves ten existing advanced zero fields in both initialization paths, validates the nine numeric strings with existing validators and tracks reversible edits against a private stored baseline. Unsupported legacy values stay visible and block writes until corrected. Title-only saves and restored title drafts retain the persisted zero baseline. Unsaved advanced-zero edits remain absent from the serialized draft; desktop recreation checks do not establish hardware process-death preservation. Public snapshots/drafts and new-profile defaults remain unchanged.
++
++Temperature-table nodes retain Celsius/FPS storage. The actual Add-node button
++converts metric velocity to FPS and preserves imperial velocity. Unparseable text
++still falls back to 2800 FPS; node range/nonfinite/duplicate/interpolation validation
++and live use of enabled nodes remain open pending the temperature-context contract.
++No empirical chronograph calibration follows from these unit tests. Title checking
++and save/activation across repositories remain separate non-atomic operations.
++
++Saved fields retain their declared units: the legacy `distanceYards` and
++`zeroDistanceYards` numeric fields hold yards or metres according to
++`distanceUnitName`, geometry remains inches, bullet weight remains grains, and
++legacy velocity text is interpreted with `velocityUnitName`. Blank bullet-grain
++text is valid at the form boundary; the truing use case retains its 168-grain
++blank-only fallback, while the normal Sniper forward adapter has a separate
++default. Use conversion accessors rather than assuming SI storage.
+ [Unit preferences](../architecture/unit-system.md) and
+ [settings](settings-prefs.md) explain selection synchronization. APP-02, APP-03,
+ and APP-09 in the [requirements register](../architecture/implementation-status.md)
+ track failure recovery, SI migration, and database uniqueness.
++
++
++## Velocity unit formatting boundary, 2026-10-09
++
++[U04 checkpoint](../audits/math/report.md#u04-bounded-velocity-string-and-form-unit-checkpoint-2026-10-09) records the current form contract: manual velocity-unit and local ToggleMetricSystem actions use the two existing named-unit String helpers. Converted numeric values must be finite and within exact Int bounds before existing integer display rounding. On a parsed numeric conversion failure the raw velocity, source unit tag and existing validation error are retained. The whole-form action still changes the other existing unit preferences; it does not force a failed velocity conversion into the new unit. Malformed/unparseable and blank preserve the old empty/new-tag behavior.
++
++Existing FPS nearest rounding and m/s near-ten strict < 2.5 policy are retained, including finite negative/zero helper compatibility. Domain velocity ranges and Save validation remain separate and unchanged. Actual stored-legacy-profile tests cover both directions/actions, blocked writes and valid recovery; they are not typed UI NaN or ongoing global settings-flow tests. PrepareDraft source/test, metadata, persistence/public schema and other profile fields remain unchanged. These lossy integer strings are not a canonical float round-trip or physical calibration guarantee; broader draft/atomicity and device lifecycle gaps remain.
++
++
++## B13 temperature-node validation supersession, 2026-10-12
++
++The [B13 checkpoint](../audits/math/report.md#b13-dormant-temperature-interpolation-and-profile-guards-2026-10-12) supersedes the earlier paragraph that left node nonfinite/duplicate/interpolation validation open. Stored nodes retain Celsius/FPS units. Implemented guards require finite node temperatures and positive finite velocities, and reject duplicate represented temperatures, including +0/-0. The Favorites Add path validates the proposed table before accepting it; draft persistence validates before JSON encoding and preserves the prior valid draft on invalid legacy data; direct Save validates before writes or activation regardless of the enabled flag. Invalid legacy nodes remain visible, and removal permits recovery. Valid inactive unsorted tables retain their raw order and values.
++
++The dormant interpolator validates every node, finite query and FPS-per-Fahrenheit sensitivity, and positive finite fallback. It sorts a copy, snaps only at exact represented-temperature equality, and computes differences, affine ratios and results in Double before a final positive finite Float output check. Empty tables use a 15 C baseline, single nodes their own temperature, and multiple nodes enclosing/end-pair interpolation or extrapolation. Finite negative sensitivity remains supported. No empirical operating range, clamping or silent invalid-data replacement is implied.
++
++Live ambient-versus-powder node consumption and the full zero-temperature/context handoff remain OPEN, as do node-specific feedback and empirical thermal/chronograph calibration. No public API, persistence schema, UI state or resource was added; no new title/name error or node-specific validator error is claimed. Runtime/allocation, DI correctness under the invocation-only Koin bypass, device/hardware/lifecycle behavior and empirical accuracy remain NOT_RUN.
++
++The checkpoint preserves original failed fixtures and original RED outputs; the first ViewModel GREEN attempt remains historical FAIL81/2 from two source-derived recovery-counter fixture errors. The approved two-counter correction and final 81/81 ViewModel PASS combine with 78 prior PASS as 159 selected PASS, not 159 newly executed tests. Current 102-case coverage reconciliation is NOT_RUN. Historical W20 source38 live+archive and documentation66 live+archive records remain historical, without claiming all old pins match current live documentation.

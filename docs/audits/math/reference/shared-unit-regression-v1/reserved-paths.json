@@ -1,0 +1,27 @@
+{
+    "reservedUtc":  "2026-10-13T23:51:50.1696333Z",
+    "paths":  [
+                  "regression-report.md",
+                  "index.md",
+                  "review-manifest.json",
+                  "review-manifest.sha256.txt",
+                  "execution-results.json",
+                  "source-versions.json",
+                  "preservation.json",
+                  "final-status.txt",
+                  "final-diff.patch",
+                  "owned-files.json",
+                  "reserved-paths.json",
+                  "derived-final-method-matrix.json",
+                  "docs-gate-runner.txt",
+                  "docs-gate-runner.raw.bin",
+                  "docs-gate-exit.json",
+                  "okf-gate-runner.txt",
+                  "okf-gate-runner.raw.bin",
+                  "okf-gate-exit.json",
+                  "current-freshness-runner.txt",
+                  "current-freshness-runner.raw.bin",
+                  "current-freshness-exit.json"
+              ],
+    "selfHashRule":  "Manifest excludes itself and its digest file; all other planned evidence finalized first"
+}

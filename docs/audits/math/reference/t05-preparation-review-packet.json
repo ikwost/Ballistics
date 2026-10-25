@@ -1,0 +1,190 @@
+{
+  "status": "T05 actual preparation/baseline frozen; HIGH gate required before production patch",
+  "results": [
+    {
+      "stage": "vm-red",
+      "tests": 27,
+      "failures": 2,
+      "errors": 0,
+      "timestamp": "2026-10-10T19:23:41.659Z",
+      "native_helper_exit": 1,
+      "first_failures": [
+        {
+          "name": "T05 landscape chooses nearest image-space P2",
+          "message": "java.lang.AssertionError: expected:<PointF(x=0.7, y=0.5)> but was:<PointF(x=0.5, y=0.5)>"
+        },
+        {
+          "name": "T05 portrait chooses nearest image-space P1",
+          "message": "java.lang.AssertionError: expected:<PointF(x=0.5, y=0.5)> but was:<PointF(x=0.8, y=0.5)>"
+        }
+      ],
+      "actual_doFirst_false": 10
+    },
+    {
+      "stage": "legacy-compat",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "timestamp": "2026-10-10T19:24:19.001Z",
+      "native_helper_exit": 0,
+      "first_failures": [],
+      "actual_doFirst_false": 3
+    }
+  ],
+  "attribution": "Two genuine selected.P1 identity assertion failures; prepared photo/CALIBRATE_SCALE/aspect/pin assertions PASS. Later selected.P2/cancel assertions not independently executed in these failing methods. Other25 VM cases and core4 PASS.",
+  "compatibility": "Original22 VM methods preserved by exact insertion inverse; frozen descriptive21 error qualified by authoritative22 supplemental. Old2arg helper remains byte-exact. No nonexistent-overload tests or compile RED.",
+  "next": "Only after HIGH: explicit image-aware overload and actual VM aspect argument; preserve2arg ABI/body. New analytical3arg references FIRST coverage. No point/5px/rotation/reinit/resource policies.",
+  "cost": "No timing/allocation/device evidence; source scope forthcoming. JVM domain/feature tests do not establish DI correctness.",
+  "protected": [
+    {
+      "packet": "t17-final-source-review-packet.json",
+      "sha256": "5C9A1F350529A6BE5DC74085BE964D876DF6425D7D3186301E35FC0C2C8C8F17",
+      "pins_checked": 93,
+      "mismatches": 0
+    },
+    {
+      "packet": "t17-documentation-review-packet.json",
+      "sha256": "A355F7E086254887B6905866111202E0FC6FD8AF65ACC77C089D89BD653EBD26",
+      "pins_checked": 30,
+      "mismatches": 0
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/t05-freeze-preparation.py",
+      "sha256": "4FED30613536795E1A3B37FDB6BB31471BF2AB999E9716C157B266204DB6402B"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-legacy-compat-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-legacy-compat-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-legacy-compat-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-legacy-compat-exit.json",
+      "sha256": "F432F6F5610152ADF362A2DAF658BA462FE973DCC038DC35ABB5D10F3A4635A9"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-legacy-compat-helper-output.txt",
+      "sha256": "964DA48095CF314E0CB4E1B6600D00B5DB45D81029D2043CBF491FAF4B43D7A9"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-legacy-compat-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-legacy-compat.init.gradle",
+      "sha256": "8667925AEEA7EA3A3FBC0BCC1D2D29AFEC869E73D3DCE6E628DC36984116CF4E"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-legacy-compat.xml",
+      "sha256": "29FFE8CAAE7F44A30E40EA229DB4C129AED2C7F44676DC94E83FD40E9E83B0CC"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-planning-review-packet.json",
+      "sha256": "E71A654509F7234334FF130E8416A3558949AD0DF2806980DF3747D07A245805"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-predeclared-planning.json",
+      "sha256": "532524BBD63A99A02380F8776B6EBD2AC3BD20C71D901CE91425835F379D5199"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-pretest-review-packet.json",
+      "sha256": "127E7CBA9DCC1969075A10B214A55F2BFFF11514566F35E45E69F5EE2B64A98C"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-pretest-policy.json",
+      "sha256": "55FCBA88939A3B25C8B5399EEE4135B30AE5654F65008EFF0E08BD3CC6177595"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-pretest.kt.snapshot",
+      "sha256": "61191470AE4EBBE4BCC27DCEACAA12248EB402738E3B329A969EC83577CA8273"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-red-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-red-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-red-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-red-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-red-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-red-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-red-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-red-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-red-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-red-executed_feature_target_impl_compileDebugUnitTestKotlin.json",
+      "sha256": "D9BD9C1608D1F91583924A6F3DAEA8807D8940DE06C551D7A5BAFD50E1754DD7"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-red-exit.json",
+      "sha256": "3E8E05F362875DA2343176CE328375AB1B124FA210A588200DBF5A76D6CC916B"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-red-helper-output.txt",
+      "sha256": "5BD62FBEC5C6FDA982AD989282F5C1FC37AC7116BA72B18056C4B452B97A6EBA"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-red-selected.json",
+      "sha256": "C43431B21B54198955DEDF9D4EA308C19F6CA37EB63A992B9DF345ABFB2B1CAC"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-red.init.gradle",
+      "sha256": "3EABD3190A90DCE26D92E4EA6FA2C8E537385B2FC48E8BAE04AFF143F6B9BE39"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-red.xml",
+      "sha256": "EBC9E592AD920343A930CEC5C96A6D57CD932EB01BB1B553A1FE516A9E77C10E"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-vm-test-owned.diff",
+      "sha256": "C645944154A2705F21849B90C6A8E9C9C5FB4726B05FCAE6786616117F622292"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/PlaceCalibrationPointUseCase.kt",
+      "sha256": "C454828B87D27FF2CF055FB6B36648DC8934258D288F49D6A5A6417F4D9FDBB3"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/PlaceCalibrationPointUseCaseTest.kt",
+      "sha256": "074FFA538F30E45E70262B747B236425879F216FD12DACD87DA42513C7AA5C19"
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModel.kt",
+      "sha256": "FAB532C8035B7DB038131F0F273AD21F7AD3472EDD375AA7AA929A918D1F8FE1"
+    },
+    {
+      "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModelTest.kt",
+      "sha256": "61191470AE4EBBE4BCC27DCEACAA12248EB402738E3B329A969EC83577CA8273"
+    }
+  ]
+}

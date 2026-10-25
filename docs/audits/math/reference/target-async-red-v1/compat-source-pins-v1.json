@@ -1,0 +1,22 @@
+[
+  {
+    "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModelTest.kt",
+    "sha256": "61191470AE4EBBE4BCC27DCEACAA12248EB402738E3B329A969EC83577CA8273"
+  },
+  {
+    "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/TargetScannerManagerTest.kt",
+    "sha256": "2F117912116EAB7781D64B2A8BCE055ECF832D67AC11A20416BCF7C787231537"
+  },
+  {
+    "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/TargetDomainStateHolderTest.kt",
+    "sha256": "F56A63290DCBBE4EA38F673CF14CFC60770B545BF14504424B7AE203555DEDF8"
+  },
+  {
+    "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/CropTargetDocumentUseCaseTest.kt",
+    "sha256": "3BFA7091B608555AE4F21CFD8E12109CB5FD9B1FDD49753D255D69D342BC5125"
+  },
+  {
+    "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/SaveTargetSessionUseCaseTest.kt",
+    "sha256": "B096F5CEAA18495FD6BF8680C0B121613504B0CB6190522CC7A3EB6B022E7E73"
+  }
+]

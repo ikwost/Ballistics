@@ -1,0 +1,332 @@
+[
+  {
+    "file": "compat-koin-01-fresh-TEST-com.eli.ballisticspec.di.AppModuleKoinTest.xml",
+    "suite": {
+      "name": "com.eli.ballisticspec.di.AppModuleKoinTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-15T05:58:59.182Z",
+      "hostname": "ELIYAHUOST",
+      "time": "3.569"
+    },
+    "cases": [
+      {
+        "name": "verify_all_viewmodels_can_be_successfully_created_by_Koin",
+        "failure": null,
+        "stack": null
+      }
+    ]
+  },
+  {
+    "file": "compat-resolver-01-fresh-TEST-com.eli.ballisticspec.MainActivityViewModelTest.xml",
+    "suite": {
+      "name": "com.eli.ballisticspec.MainActivityViewModelTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-15T05:58:39.573Z",
+      "hostname": "ELIYAHUOST",
+      "time": "6.144"
+    },
+    "cases": [
+      {
+        "name": "fromIntentOrNull_returns_null_when_intent_is_null",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "resolveDeepLink_returns_target_for_launcher_intent_and_resolves_deep_links",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "fromIntentOrNull_returns_null_for_standard_launcher_intent",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "fromIntent_falls_back_to_TargetAnalysis_for_launcher_or_null_or_unknown",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "fromIntentOrNull_resolves_supported_deep_links",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "handleNewIntent_does_not_emit_when_resuming_from_launcher_or_another_app",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "fromIntentOrNull_returns_null_for_blank_or_unknown_uri",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "handleNewIntent_emits_when_valid_deep_link_is_received",
+        "failure": null,
+        "stack": null
+      }
+    ]
+  },
+  {
+    "file": "compat-share-01-fresh-TEST-com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest.xml",
+    "suite": {
+      "name": "com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest",
+      "tests": "15",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-15T05:58:20.116Z",
+      "hostname": "ELIYAHUOST",
+      "time": "2.529"
+    },
+    "cases": [
+      {
+        "name": "ordinaryCompositeMajorAndMinor",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "majorCThresholds",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "zeroBothPowerFactors",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "noShootThresholdsBothPowerFactors",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "aThresholdsBothPowerFactors",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "minorCThresholds",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "largeCancellationKeepsExactComponentsAndSmallHitFactor",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "proceduralThresholdsBothPowerFactors",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "freshNullAndSentinelTimerHandoffsReachFormatter",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "majorDThresholds",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "negativeInputsAreNormalizedByActualUseCase",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "minorDRepresentableEndpoints",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "allSixMaximumMajor",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "allSixMaximumMinor",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "missThresholdsBothPowerFactors",
+        "failure": null,
+        "stack": null
+      }
+    ]
+  },
+  {
+    "file": "compat-time-01-fresh-TEST-com.eli.ballisticspec.feature.hitfactor.ui.HitFactorTimeBoundaryTest.xml",
+    "suite": {
+      "name": "com.eli.ballisticspec.feature.hitfactor.ui.HitFactorTimeBoundaryTest",
+      "tests": "7",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-15T05:58:10.461Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.083"
+    },
+    "cases": [
+      {
+        "name": "infiniteTimerRouteUsesOrdinaryDefaultWithoutRetainingTimerValue",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "finiteTimerRouteRetainsTwoDecimalTimeAndScore",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "veryLargeFiniteTimerRouteClampsBeforeRounding",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "nonfiniteTypedTimeDoesNotChangeScoredSeconds",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "tinyPositiveTimerRouteUsesExistingMinimumEditableTime",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "nanStageActionLeavesScoreAndEditableTimeUnchanged",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "infiniteStageActionsLeaveScoreAndEditableTimeUnchanged",
+        "failure": null,
+        "stack": null
+      }
+    ]
+  },
+  {
+    "file": "compat-viewmodel-01-fresh-TEST-com.eli.ballisticspec.feature.hitfactor.ui.HitFactorViewModelTest.xml",
+    "suite": {
+      "name": "com.eli.ballisticspec.feature.hitfactor.ui.HitFactorViewModelTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-15T05:58:01.105Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.214"
+    },
+    "cases": [
+      {
+        "name": "reset scores clears all hits and penalties to zero",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "increment and decrement actions update points and hit factor dynamically",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "incrementing a hit counter at Int limit keeps its maximum value",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "time update modifies hit factor and recalculates break-even analysis",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "initialize correctly sets initial time and shots count",
+        "failure": null,
+        "stack": null
+      }
+    ]
+  },
+  {
+    "file": "green-01-fresh-TEST-com.eli.ballisticspec.ui.navigation.HitFactorRouteReentryTest.xml",
+    "suite": {
+      "name": "com.eli.ballisticspec.ui.navigation.HitFactorRouteReentryTest",
+      "tests": "12",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-15T05:57:17.864Z",
+      "hostname": "ELIYAHUOST",
+      "time": "20.816"
+    },
+    "cases": [
+      {
+        "name": "nullEmptyLiteralNullAndZeroIdsAreDistinct",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "sameSavedAExitAndReturnKeepsEdits",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "delimiterBearingIdsDoNotAliasAnotherTuple",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "sameRouteRecompositionKeepsRawDraftAndScore",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "differentSavedIdsWithIdenticalMetricsAreIndependent",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "identicalNullIdTupleResumeKeepsEditsWithoutClaimingNewOrigin",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "savedAThenBThenSavedAKeepsBothEditedStates",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "realDefaultDeepLinkDoesNotReuseSavedTransfer",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "sameIdChangedCountAndTimeAreIndependent",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "savedHistoryAEditThenSavedHistoryBUsesBTransfer",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "configurationRecreationRetainsEditedRouteOwner",
+        "failure": null,
+        "stack": null
+      },
+      {
+        "name": "rawDoubleChangesThatRoundEquallyAreIndependent",
+        "failure": null,
+        "stack": null
+      }
+    ]
+  }
+]

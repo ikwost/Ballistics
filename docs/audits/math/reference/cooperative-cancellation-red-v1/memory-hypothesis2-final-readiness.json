@@ -1,0 +1,10 @@
+{
+  "preflight": "memory-hypothesis2-preflight.json",
+  "refinement": "Explicit current=false per independent review; same two future-record exclusions; no native attempt yet",
+  "source": {
+    "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperCooperativeCancellationTest.kt",
+    "bytes": 16536,
+    "sha256": "FAB9F78F70E6C71282C8FE202B3119CEA9B35A01569CC445323A61F24ED1F494"
+  },
+  "fixture_sha256": "804D346619C1537FB87604EEC7F71D0898997EFB4BFFFDB90D4D6A9AB0DDBD31"
+}

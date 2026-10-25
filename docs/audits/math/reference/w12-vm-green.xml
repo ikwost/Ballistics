@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-10-11T21:36:05.494Z" hostname="ELIYAHUOST" time="2.459">
+  <properties/>
+  <testcase name="queuedStartIncludesActionTime" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="2.145"/>
+  <testcase name="stoppedBleCollectorRefreshesBothRangeRoutes" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.025"/>
+  <testcase name="exactStopIncludesUntickedTail" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.016"/>
+  <testcase name="validStoppedApplyUsesBroadsideAndDismisses" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.017"/>
+  <testcase name="pausedTimeIsExcludedAndResumePreservesMilliseconds" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.018"/>
+  <testcase name="invalidRangeAngleAndOverflowRemainUnavailable" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.018"/>
+  <testcase name="runningAndInvalidApplyPreserveTargetHeadingAndDialog" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.014"/>
+  <testcase name="backwardWallJumpDoesNotChangeInterval" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.018"/>
+  <testcase name="fiftyMillisecondsUnavailableAndFiftyOneValid" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.029"/>
+  <testcase name="resetDuringOldTickCannotRepublish" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.017"/>
+  <testcase name="existingSmallSpeedPolicyAndResetArePreserved" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.017"/>
+  <testcase name="forwardWallJumpDoesNotChangeInterval" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.012"/>
+  <testcase name="stoppedReticleAndProfileChangesUseActualUnit" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.031"/>
+  <testcase name="declaredMilReference" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.011"/>
+  <testcase name="stoppedSubtensionRefreshesAndRangeRefreshes" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.017"/>
+  <testcase name="rapidStopStartUsesNewGeneration" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.016"/>
+  <testcase name="longPauseCarryAvoidsFloatReconstruction" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.014"/>
+  <testcase name="stoppedStepCardMatchAndStageRefresh" classname="com.eli.ballisticspec.feature.sniper.ui.MovingTargetStopwatchTest" time="0.016"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (C:\Users\ikwos\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.18.2\62f38a6faf7f069d661b79a07d566f504b0b20c4\byte-buddy-agent-1.18.2.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

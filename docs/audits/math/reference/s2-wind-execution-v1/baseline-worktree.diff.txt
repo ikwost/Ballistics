@@ -1,0 +1,10 @@
+DERIVED ARCHIVAL POINTER v1
+Original logical path: docs/audits/math/reference/s2-wind-execution-v1/baseline-worktree.diff.txt
+Original raw bytes: 5736699
+Original raw SHA256: 8692E27CEFCA8E5F540E54112A3564B70445B30C0DB4B4A336162C6E9266C86F
+Archive path: docs/audits/math/reference/wind-raw-diff-archival-v1/raw-diffs.zip
+Archive entry: docs/audits/math/reference/s2-wind-execution-v1/baseline-worktree.diff.txt
+Source container: docs/audits/math/reference/s2-wind-execution-v1/review-manifest.json
+Source container bytes: 9868
+Source container SHA256: B865F7CF1B813905294565B312ED9A08974D43C306D92D346308DAEAE764D429
+Raw identity is verified exclusively from the ZIP payload. This pointer is not the raw diff.

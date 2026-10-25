@@ -1,0 +1,28 @@
+{
+  "convention": "Physical wind FROM clock origin; clockwise from top; zero equivalent12; signed turns modulo12. Software reference only.",
+  "cardinal_hours": {
+    "top": 12,
+    "right": 3,
+    "bottom": 6,
+    "left": 9
+  },
+  "angle1_hour": 0.03333333333333333,
+  "unit_angle1": [
+    0.01745240643728351,
+    -0.9998476951563913
+  ],
+  "represented_float_max_integer": 340282346638528859811704183484516925440,
+  "represented_previous_max_integer": 340282326356119256160033759537265639424,
+  "max_hour_remainder": 0,
+  "previous_max_hour_remainder": 8,
+  "negative_previous_max_hour_remainder": 4,
+  "tolerances": {
+    "cardinal_hours": 0,
+    "exact_degree": 0,
+    "helper_1_degree_hours": 2e-07,
+    "native_1_degree_hours": 1e-06,
+    "native_dial_dp": ".51 actual pixels divided by measured density",
+    "positive_subnormal_degree": "exact Float raw bits"
+  },
+  "invalid_policy": "Nonfinite VM actions no state/provenance/recalculate. Nonfinite props emdash, no vector/gust paint, retain ring/ticks/bore. Exact center/nonfinite point no callback. No deadzone. Negative tiny normalized hour may round to12; degrees derive canonical rounded Float hour modulo12. Positive subnormal survives."
+}

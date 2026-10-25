@@ -1,0 +1,60 @@
+{
+  "records": [
+    {
+      "path": "docs/audits/math/report.md",
+      "before_sha": "17B21E119B5DF16FBAEA1692334A50C2B0D798D6FF5B87A7E92FB032E807E2EC",
+      "after_sha": "B611D8CD665506418A71CCA9F6CDE25AC125AEC34357C7DAAAEFC232D8F3FB28",
+      "prefix_bytes": 235967,
+      "before": "t02-doc-before-report.md.snapshot",
+      "diff": "t02-doc-report.diff",
+      "prefix_exact": true
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "before_sha": "9ED376FFC74D4C0546A013DBFE10967B6A96122BF5D35C3FCB91B2F6175DDB3A",
+      "after_sha": "167E97EB98766F120F8F183AC7B7F905238D691083C559FE21ED6C306B3ED71D",
+      "prefix_bytes": 108738,
+      "before": "t02-doc-before-evidence.md.snapshot",
+      "diff": "t02-doc-evidence.diff",
+      "prefix_exact": true
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "before_sha": "396329A7A9FF15B3C43FA33AAD105A106B9B74AE35B784660CCF12185F8A9D67",
+      "after_sha": "2EAEE3225D970916EC5A696092E80F10B7423E5DA8272C4B8457C83C1A45F411",
+      "prefix_bytes": 77569,
+      "before": "t02-doc-before-inventory.md.snapshot",
+      "diff": "t02-doc-inventory.diff",
+      "prefix_exact": true
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "before_sha": "90874C08FA832C08240651A0CE1ECDA5A48F3B88F2534E342C5E55417A1FED4F",
+      "after_sha": "E8260DBD7A29806A70CF9CF173DCD5019438458467A818F20F4E25C24B819179",
+      "prefix_bytes": 30237,
+      "before": "t02-doc-before-audit-remediation.md.snapshot",
+      "diff": "t02-doc-audit-remediation.diff",
+      "prefix_exact": true
+    },
+    {
+      "path": "docs/features/target-analysis.md",
+      "before_sha": "F636C5E23369C78DC786A9AEF2D59CECD051965BF04D9A1A74801AA0A81A4D10",
+      "after_sha": "8C8FD45FE2AFC850CB730DD2EC29B5DAD91265F7FA718BC6A28FCCC2593793BF",
+      "prefix_bytes": 5972,
+      "before": "t02-doc-before-target-analysis.md.snapshot",
+      "diff": "t02-doc-target-analysis.diff",
+      "prefix_exact": true
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "before_sha": "742C7DFC4A48ADA224FAE7C63522F98CB9EA8879B57B5D88D4299A306B5E1E25",
+      "after_sha": "6F6742CD06AB33DBBA9A97637B00673BA9B9D1B4B6564C3B641D457FD34DD3A0",
+      "prefix_bytes": 49193,
+      "before": "t02-doc-before-implementation-status.md.snapshot",
+      "diff": "t02-doc-implementation-status.diff",
+      "prefix_exact": true
+    }
+  ],
+  "current_cases": 102,
+  "history": "All initial/prior bytes retained; no ID/matrix changes"
+}

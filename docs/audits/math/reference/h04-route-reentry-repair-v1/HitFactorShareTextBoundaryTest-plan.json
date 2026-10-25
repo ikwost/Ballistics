@@ -1,0 +1,11 @@
+{
+    "Module":  ":feature:hitfactor:impl",
+    "Kind":  "unit",
+    "Task":  ":feature:hitfactor:impl:testDebugUnitTest",
+    "Arguments":  [
+                      ":feature:hitfactor:impl:testDebugUnitTest",
+                      "--tests",
+                      "HitFactorShareTextBoundaryTest",
+                      "-q"
+                  ]
+}

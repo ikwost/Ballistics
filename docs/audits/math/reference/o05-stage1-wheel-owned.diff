@@ -1,0 +1,35 @@
+--- before/Wheel
++++ core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/picker/BallisticWheelPicker.kt
+@@ -60,12 +60,8 @@
+     val safeInitialIndex = initialSelectedIndex.coerceIn(0, (items.size - 1).coerceAtLeast(0))
+ 
+     // Endless circular scroll bounds
+-    val count = if (isInfinite && items.size > 1) items.size * 10_000 else items.size
+-    val startIndex = if (isInfinite && items.size > 1) {
+-        (5_000) * items.size + safeInitialIndex
+-    } else {
+-        safeInitialIndex
+-    }
++    val count = WheelPickerIndexMath.virtualCount(items.size, isInfinite)
++    val startIndex = WheelPickerIndexMath.initialVirtualIndex(items.size, isInfinite, safeInitialIndex)
+ 
+     val listState = rememberLazyListState(initialFirstVisibleItemIndex = startIndex)
+     val snapFlingBehavior = rememberSnapFlingBehavior(lazyListState = listState)
+@@ -91,7 +87,7 @@
+                     closestVirtualIndex = itemInfo.index
+                 }
+             }
+-            ((closestVirtualIndex % items.size) + items.size) % items.size
++            WheelPickerIndexMath.realIndex(closestVirtualIndex, items.size)
+         }
+             .distinctUntilChanged()
+             .collect { newIndex ->
+@@ -142,7 +138,7 @@
+                 key = { it },
+                 contentType = { "wheel_item" }
+             ) { index ->
+-                val realIndex = ((index % items.size) + items.size) % items.size
++                val realIndex = WheelPickerIndexMath.realIndex(index, items.size)
+                 val item = items[realIndex]
+                 val labelText = itemLabel(item)
+ 

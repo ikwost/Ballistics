@@ -1,0 +1,16 @@
+{
+  "attribution": "Parent-retained summaries of independent read-only specialist /root/cancellation_fix_review; final receipt supplied by /root.",
+  "original_mailbox_bytes": "UNAVAILABLE; this retained summary does not claim transport byte identity.",
+  "outcome": "PASS",
+  "blockers": [],
+  "reviewer_native_runs": 0,
+  "reviewer_writes": 0,
+  "source_review": "Six-file bounded cancellation repair approved; public synchronous signatures/defaults and no-op behavior preserved; arithmetic, casts, interpolation, validation, reset/buffer placement, seed and RNG draw order unchanged. RK4 support prefix, dormant private Sniper zero and withdrawn WEZ distance-curve tail byte-exact.",
+  "pair_review": "Both native captures independently verified: 13 Sniper plus 3 WEZ PASS, runner exits 0; all 12 real phase-local marker-32 Sniper cases permit zero further RK4 work; WEZ after real prepare permits zero contains and after real contains 32 permits no 33rd; two unchanged frozen compatibility passes.",
+  "protection_review": "All 20 protection summaries and individual native captures independently matched: 146 PASS, zero failures/errors/skips. All 22 native captures total 162 PASS. Raw XML, source ZIP entries, pre/post/current pins, system text, closed-copy hashes, freshness/timestamps and class identities verified. Six production hashes stable and after-native preservation matches.",
+  "temp_live_reread": "NOT_RUN: independent live SYSTEMTEMP GetFileHash read was denied under reviewer permissions. Retained closed-copy hashes verified; copy_matches_temp is the capture process exit observation only. Live TEMP may remain daemon-mutable.",
+  "limitations": [
+    "Normal runner full Gradle streams UNAVAILABLE",
+    "No new DI correctness, science, performance or device claim"
+  ]
+}

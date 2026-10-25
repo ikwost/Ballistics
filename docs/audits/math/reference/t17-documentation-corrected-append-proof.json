@@ -1,0 +1,99 @@
+{
+  "records": [
+    {
+      "path": "docs/audits/math/report.md",
+      "before_sha": "06F17991640A5BEC5FA5AB69A1AF4DA31A6C636A6D70D82E1D6C3B87F352C36A",
+      "after_sha": "E936DB76A4B2A07573EB3B7EEBBC7401ED4BC9F785B01BA66E32F8A447082E52",
+      "prefix_bytes": 225500,
+      "prefix_exact": true,
+      "before": "t17-doc-before-report.md.snapshot",
+      "diff": "t17-doc-report.diff"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "before_sha": "D7BA023B20775875AF0A42ED5A2343AAAA3E70E467C7E7123842CD5BEF7132BC",
+      "after_sha": "98726AB8486FA6598D52EEA5FC40CD7180BD666EB78E82C8B0B59371BAB9F05D",
+      "prefix_bytes": 99827,
+      "prefix_exact": true,
+      "before": "t17-doc-before-evidence.md.snapshot",
+      "diff": "t17-doc-evidence.diff"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "before_sha": "4DE569D4DE3C864E9DF2A8F6BC959B95D259FC7054D6B9EBBB97E369934309F9",
+      "after_sha": "B0D3479A3359DC51D6B75BD2D1E304993590A530C4BED0E7B6CF40A734658111",
+      "prefix_bytes": 73391,
+      "prefix_exact": true,
+      "before": "t17-doc-before-inventory.md.snapshot",
+      "diff": "t17-doc-inventory-corrected.diff"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "before_sha": "426DFD9ACDFFA5B83191575EF408262C3D2838D849314550C6E570378AA96D36",
+      "after_sha": "2C22D2B5B3A3EA6224CC5B1BAB87FEF5DD17DCB9D248642589049A97E2557F28",
+      "prefix_bytes": 26828,
+      "prefix_exact": true,
+      "before": "t17-doc-before-audit-remediation.md.snapshot",
+      "diff": "t17-doc-audit-remediation.diff"
+    },
+    {
+      "path": "docs/features/target-analysis.md",
+      "before_sha": "7AC0F446F78F06E1D7789FE128912AFA1036486C6274FEB6585AF5DBB3AF98DF",
+      "after_sha": "B9552A2BF51AC00DBD924268CB617DF0F520386BB50DC7C25535D2FAB0A2C330",
+      "prefix_bytes": 2546,
+      "prefix_exact": true,
+      "before": "t17-doc-before-target-analysis.md.snapshot",
+      "diff": "t17-doc-target-analysis.diff"
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "before_sha": "B17C352685E5B3946E2C559DE07CBE0CDBAD11FA21E3758FDC23746B2CCE9C68",
+      "after_sha": "8511E0A6E733E6582F9D7CFF1609E7868B489D3F9AF3937A071A3ECA497C3ABB",
+      "prefix_bytes": 45425,
+      "prefix_exact": true,
+      "before": "t17-doc-before-implementation-status.md.snapshot",
+      "diff": "t17-doc-implementation-status.diff"
+    }
+  ],
+  "current_case_count": 102,
+  "initial_audit_history": "All prior bytes preserved; no new ID row or matrix edit",
+  "snapshot_rename": [
+    {
+      "old": "t17-doc-before-report.md.txt",
+      "new": "t17-doc-before-report.md.snapshot",
+      "sha256": "06F17991640A5BEC5FA5AB69A1AF4DA31A6C636A6D70D82E1D6C3B87F352C36A",
+      "bytes_exact": true
+    },
+    {
+      "old": "t17-doc-before-evidence.md.txt",
+      "new": "t17-doc-before-evidence.md.snapshot",
+      "sha256": "D7BA023B20775875AF0A42ED5A2343AAAA3E70E467C7E7123842CD5BEF7132BC",
+      "bytes_exact": true
+    },
+    {
+      "old": "t17-doc-before-inventory.md.txt",
+      "new": "t17-doc-before-inventory.md.snapshot",
+      "sha256": "4DE569D4DE3C864E9DF2A8F6BC959B95D259FC7054D6B9EBBB97E369934309F9",
+      "bytes_exact": true
+    },
+    {
+      "old": "t17-doc-before-audit-remediation.md.txt",
+      "new": "t17-doc-before-audit-remediation.md.snapshot",
+      "sha256": "426DFD9ACDFFA5B83191575EF408262C3D2838D849314550C6E570378AA96D36",
+      "bytes_exact": true
+    },
+    {
+      "old": "t17-doc-before-target-analysis.md.txt",
+      "new": "t17-doc-before-target-analysis.md.snapshot",
+      "sha256": "7AC0F446F78F06E1D7789FE128912AFA1036486C6274FEB6585AF5DBB3AF98DF",
+      "bytes_exact": true
+    },
+    {
+      "old": "t17-doc-before-implementation-status.md.txt",
+      "new": "t17-doc-before-implementation-status.md.snapshot",
+      "sha256": "B17C352685E5B3946E2C559DE07CBE0CDBAD11FA21E3758FDC23746B2CCE9C68",
+      "bytes_exact": true
+    }
+  ],
+  "first_gate": "FAIL: six owned .md.txt snapshots scanned as live documents and one abbreviated path; failed log retained. Snapshot bytes unchanged under existing .md.snapshot convention; validator unchanged."
+}

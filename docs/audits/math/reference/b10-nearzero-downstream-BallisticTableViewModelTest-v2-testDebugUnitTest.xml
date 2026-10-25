@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" tests="34" skipped="0" failures="0" errors="0" timestamp="2026-10-12T10:18:15.866Z" hostname="ELIYAHUOST" time="2.237">
+  <properties/>
+  <testcase name="remove100Point02Keeps100" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.17"/>
+  <testcase name="UpdateBallisticCoefficient preserves user BC when active profile or calibration emits" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.175"/>
+  <testcase name="active profile selection synchronizes unit system in ballistic table" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.024"/>
+  <testcase name="cooperativeOldAttemptCancelsAndLatestCompletes" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="1.348"/>
+  <testcase name="obsoleteNoncooperativeThrowCannotEndLatestStream" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.045"/>
+  <testcase name="process death restoration retains profile overrides and transient state" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.037"/>
+  <testcase name="ToggleUnitSystem operates purely locally and does not mutate UserSettings" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.032"/>
+  <testcase name="ActiveSessionRepository updates table parameters from active session" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.025"/>
+  <testcase name="local unit toggle preserves zero and custom distance physically" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.028"/>
+  <testcase name="ToggleUnitSystem switches between Metric and Imperial without corrupting velocity" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.017"/>
+  <testcase name="obsoleteNoncooperativeSuccessCannotPublish" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.017"/>
+  <testcase name="signedZeroErrorRowsHaveSeparateBoxedFloatIdentity" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.016"/>
+  <testcase name="invalidInfinityErrorRowCanBeRemovedByItsExactIdentity" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.012"/>
+  <testcase name="unsupported zero shows error and a later valid zero recovers" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.013"/>
+  <testcase name="AddCustomDistance with invalid input adds user message" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.06"/>
+  <testcase name="UpdateRiserHeight preserves user riser height when active profile or calibration emits" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.015"/>
+  <testcase name="RemoveCustomDistance removes distance cleanly in Imperial mode" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.019"/>
+  <testcase name="upstream settings unit change converts manual zero and custom distance" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.022"/>
+  <testcase name="changing unit system in user settings updates ballistic table unit system immediately" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.018"/>
+  <testcase name="RemoveCustomDistance successfully removes target distance without re-adding it" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.015"/>
+  <testcase name="loadingRemovalIsIgnored" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.001"/>
+  <testcase name="failed custom distance can be removed and the table recalculates" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.014"/>
+  <testcase name="obsoleteNoncooperativeErrorCannotPublish" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.01"/>
+  <testcase name="latestOrdinaryThrowPublishesAttemptedParamsAndRecovers" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.014"/>
+  <testcase name="changing gun type on target screen updates ballistic table ammo preset to match gun type" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.014"/>
+  <testcase name="observing active profile updates transient state and recalculates trajectory" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.012"/>
+  <testcase name="remove100Keeps100Point02" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.001"/>
+  <testcase name="initial state is Success with default params" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.007"/>
+  <testcase name="unmatchedNaNRemovalKeepsBothValidNeighbors" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.001"/>
+  <testcase name="SelectAmmoPreset updates ammo preset and recalculates" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.009"/>
+  <testcase name="AddCustomDistance inserts valid custom distance" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.012"/>
+  <testcase name="oldDisplayedMetricRemovalCannotDeleteConvertedImperialEntry" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.012"/>
+  <testcase name="invalidNaNErrorRowCanBeRemovedByItsExactIdentity" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.008"/>
+  <testcase name="exactDuplicateAndAbsentRemovalRemainStable" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableViewModelTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (C:\Users\ikwos\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.18.2\62f38a6faf7f069d661b79a07d566f504b0b20c4\byte-buddy-agent-1.18.2.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

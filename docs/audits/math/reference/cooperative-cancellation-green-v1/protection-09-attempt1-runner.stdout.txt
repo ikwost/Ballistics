@@ -1,0 +1,1 @@
+PASS: com.eli.ballisticspec.domain.util.MonteCarloWezSimulatorTest (unit, :core:domain)

@@ -37,7 +37,9 @@ try {
     try {
         & adb -s $Device shell screencap -p $remote
         if ($LASTEXITCODE -ne 0) { throw 'Screenshot failed' }
-        & adb -s $Device pull $remote $local *>$null
+        $prevEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+        & adb -s $Device pull $remote $local 2>$null *>$null
+        $ErrorActionPreference = $prevEap
         if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $local)) { throw 'Screenshot pull failed' }
         $bytes=[System.IO.File]::ReadAllBytes($local)
         if ($bytes.Length -lt 8 -or [BitConverter]::ToString($bytes[0..7]) -ne '89-50-4E-47-0D-0A-1A-0A') { throw 'Invalid PNG evidence' }

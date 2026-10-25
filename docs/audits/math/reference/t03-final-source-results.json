@@ -1,0 +1,37 @@
+{
+  "results": [
+    {
+      "stage": "t03-native-green",
+      "name": "com.eli.ballisticspec.ui.target.TargetLoupeEdgeRenderingTest",
+      "tests": "19",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-11T05:32:51.114Z",
+      "hostname": "ELIYAHUOST",
+      "time": "9.943",
+      "native_exit": 0,
+      "actual_doFirst_false": 22
+    },
+    {
+      "stage": "t03-coordinate-compat",
+      "name": "com.eli.ballisticspec.ui.target.util.TargetImageCoordinateUtilTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-11T05:33:12.416Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.008",
+      "native_exit": 0,
+      "actual_doFirst_false": 10
+    }
+  ],
+  "captures": 19,
+  "qualification": {
+    "rendering": "Sixteen edge rendering cases corrected, one centered-crop capability; three controls baselinePASS. Baseline first red-channel onlyRED; later channels/inside/diagonal probes GREEN coverage.",
+    "fixture": "All assertions/inputs/oracle exact; only predeclared capture filenameprefix changed. Baseline19 and GREEN19 PNGs immutable.",
+    "source": "Only crop/draw spans/imports; existing circularclip/background/crosshair/title/bitmapownership/caller/pointer-localcoords exact. Affine originalbitmap with scopedrestore no per-frame bitmap create/copy/recycle by source inspection.",
+    "limits": "Direct drawer presentation, no actual Overlay input/lifecycle or physicaldevice equivalence. No runtimeallocation/timing/DI correctness certification. Float transform/filtering and raster precision are bounded by fixed probes, not exact arbitrarypixel claims."
+  }
+}

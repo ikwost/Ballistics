@@ -1,0 +1,33 @@
+{
+  "status": "HIGHpresetFIRST/exclusionpolicypending; sourceunchanged",
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/w11-preset-pretest-SniperMillingDisplayTest.kt.snapshot",
+      "sha256": "043BB536A241E017A0B00CD566E723C3C2E81C07FA78FFC0839907FA6C3B1FB2"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-native-before.init.gradle",
+      "sha256": "2283F94284F67D1A556EE04918775F7EF850CC3DFB2506D3C89D1000DAB3667F"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-integration-policy.json",
+      "sha256": "D1C0266DDD113A66CBD162C421CB959AAB6C60C6C8F2E24C655F9E886E2E02E6"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-freeze-preset-integration.py",
+      "sha256": "B99451A33E2D18CE64F897F067CBE8CC4799EC7D61096F235371725A37336386"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-slider-extension-review-packet.json",
+      "sha256": "142891193F9740C2B7D5056146994C961209E160A0B9F607515DF056804F2377"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-mechanical-extraction-review-packet.json",
+      "sha256": "A92CBE6245ADCE78C26DF6670E594538D65CA248BA6E6917BDD2AB815B490071"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperMillingDisplayTest.kt",
+      "sha256": "043BB536A241E017A0B00CD566E723C3C2E81C07FA78FFC0839907FA6C3B1FB2"
+    }
+  ]
+}

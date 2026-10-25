@@ -1,0 +1,20 @@
+--- feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasActionSidebar.kt tagged
++++ feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasActionSidebar.kt repaired
+@@ -5,7 +5,7 @@
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.material.icons.Icons
+-import androidx.compose.material.icons.automirrored.filled.RotateRight
++import androidx.compose.material.icons.filled.RotateRight
+ import androidx.compose.material.icons.automirrored.filled.Undo
+ import androidx.compose.material.icons.filled.Add
+ import androidx.compose.material.icons.filled.Analytics
+@@ -115,7 +115,7 @@
+                     onClick = onRotatePhoto,
+                     contentDescription = rotate90Str
+                 ) {
+-                    Icon(Icons.AutoMirrored.Filled.RotateRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
++                    Icon(Icons.Filled.RotateRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                 }
+                 SidebarIconButton(
+                     onClick = onStartScannerEdit,

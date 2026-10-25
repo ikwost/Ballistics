@@ -1,0 +1,20 @@
+{
+    "oracle":  "exact ms decimal bounds [1,LongMAX] BEFORE truncation; invalid invocation preserves stage; no timing deadline changes; collector grace\u003c=300/overtime\u003e300; explicit Robolectric SystemClock plus coroutine scheduler",
+    "status":  "Frozen BEFORE outputs/source patches",
+    "horizon":  "bounded 5 seconds LongMAX; inactivity strict \u003e180s separately; no advanceUntilIdle",
+    "tests":  [
+                  {
+                      "sha256":  "9201DA59E8C0C268500FA0B34E7E2E4851ED05706CA23484D4219CC59EE3AD83",
+                      "path":  "app/src/test/java/com/eli/ballisticspec/ui/shottimer/ParTimeDialogBoundaryTest.kt"
+                  },
+                  {
+                      "sha256":  "6A3F4020C285B77077A8018036C34392D8A2B7D47E1ED5DB668628E830C61C79",
+                      "path":  "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/service/ShotTimerServiceInputBoundaryTest.kt"
+                  },
+                  {
+                      "sha256":  "733858FD3D4D3E86ED6C38BE136971401C1204893B5D858282C05BBE821D1024",
+                      "path":  "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/ShotDetectorInputBoundaryTest.kt"
+                  }
+              ],
+    "baseline":  "three source pins match fresh HIGH plan"
+}

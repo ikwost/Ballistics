@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.feature.sniper.ui.components.ReticleTargetSizeBoundaryTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-10-08T19:28:12.464Z" hostname="ELIYAHUOST" time="0.023">
+  <properties/>
+  <testcase name="maximalSizeAndRangeHaveExactFiniteRatio" classname="com.eli.ballisticspec.feature.sniper.ui.components.ReticleTargetSizeBoundaryTest" time="0.002"/>
+  <testcase name="maximalScaleRecoversTinyIntermediate" classname="com.eli.ballisticspec.feature.sniper.ui.components.ReticleTargetSizeBoundaryTest" time="0.0"/>
+  <testcase name="finalUnderflowRejects" classname="com.eli.ballisticspec.feature.sniper.ui.components.ReticleTargetSizeBoundaryTest" time="0.001"/>
+  <testcase name="minimumSizeAtTenMetersRemainsPositiveSubnormal" classname="com.eli.ballisticspec.feature.sniper.ui.components.ReticleTargetSizeBoundaryTest" time="0.001"/>
+  <testcase name="finalOverflowRejects" classname="com.eli.ballisticspec.feature.sniper.ui.components.ReticleTargetSizeBoundaryTest" time="0.0"/>
+  <testcase name="maximalScaleWithUnitAngularSizeRemainsFinite" classname="com.eli.ballisticspec.feature.sniper.ui.components.ReticleTargetSizeBoundaryTest" time="0.0"/>
+  <testcase name="unusedCenterAndMarkDoNotAlterSizeValidity" classname="com.eli.ballisticspec.feature.sniper.ui.components.ReticleTargetSizeBoundaryTest" time="0.0"/>
+  <testcase name="ordinaryTenCentimetersIsOnePixel" classname="com.eli.ballisticspec.feature.sniper.ui.components.ReticleTargetSizeBoundaryTest" time="0.0"/>
+  <testcase name="invalidSizeRejects" classname="com.eli.ballisticspec.feature.sniper.ui.components.ReticleTargetSizeBoundaryTest" time="0.014"/>
+  <testcase name="ordinaryFiftyCentimetersIsFivePixels" classname="com.eli.ballisticspec.feature.sniper.ui.components.ReticleTargetSizeBoundaryTest" time="0.001"/>
+  <testcase name="hugeFiniteSizeRetainsFiniteApparentPixels" classname="com.eli.ballisticspec.feature.sniper.ui.components.ReticleTargetSizeBoundaryTest" time="0.0"/>
+  <testcase name="invalidRangeRejects" classname="com.eli.ballisticspec.feature.sniper.ui.components.ReticleTargetSizeBoundaryTest" time="0.0"/>
+  <testcase name="moaUsesRetainedRoundedFactor" classname="com.eli.ballisticspec.feature.sniper.ui.components.ReticleTargetSizeBoundaryTest" time="0.0"/>
+  <testcase name="invalidPhysicalScaleRejects" classname="com.eli.ballisticspec.feature.sniper.ui.components.ReticleTargetSizeBoundaryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

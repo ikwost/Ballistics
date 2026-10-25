@@ -1,0 +1,26 @@
+{
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-Command",
+    "& ./scripts/agent/verify_okf.ps1"
+  ],
+  "started_utc": "2026-10-18T14:45:31.560693+00:00",
+  "finished_utc": "2026-10-18T14:45:56.631209+00:00",
+  "native_exit": 0,
+  "streams": [
+    {
+      "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/verify-okf-stdout.txt",
+      "bytes": 39,
+      "sha256": "BE86C4D467C29BA47E0CF610ACFB043D04B1DBCA0D39DBA7DDF20ED2AE991DCB"
+    },
+    {
+      "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/verify-okf-stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    }
+  ],
+  "capture": "subprocess.run(capture_output=True); files created only after process exit"
+}

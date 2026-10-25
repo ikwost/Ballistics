@@ -1,0 +1,20 @@
+package com.eli.ballisticspec.domain.util
+
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.*
+import org.junit.Test
+
+/** TEMPORARY CAPTURE ONLY. Prints actual uncancelled bytes; never runs as a regression selector. */
+class CooperativeCancellationCompatibilityCaptureTest {
+    @Test fun captureActualUncancelledCompatibility() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val actual = buildJsonObject {
+            put("schemaVersion", 1)
+            put("meaning", "PRE_REPAIR_EXACT_BIT_COMPATIBILITY_ONLY_SCIENTIFIC_ACCURACY_NOT_ASSESSED")
+            put("sniper", CancellationCompatibility.sniperCases(dispatcher))
+            put("wez", CancellationCompatibility.wezCases(dispatcher))
+        }
+        println("CANCELLATION_COMPATIBILITY_JSON=" + actual.toString())
+    }
+}

@@ -1,0 +1,11 @@
+--- baseline output prefix
++++ GREEN output prefix
+@@ -93,7 +93,7 @@
+         val image=rule.onNodeWithTag("physical-grid").captureToImage()
+         assertEquals(400,image.width); assertEquals(400,image.height)
+         val dir=File("docs/audits/math/reference").let { if(it.isDirectory) it else File("../docs/audits/math/reference") }
+-        val path=File(dir,"t15-native-red-${name.methodName}.png").toPath()
++        val path=File(dir,"t15-native-green-${name.methodName}.png").toPath()
+         Files.newOutputStream(path,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE).use {
+             assertTrue(image.asAndroidBitmap().compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))
+         }

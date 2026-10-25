@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.fields.BallisticSetupUnitBoundaryTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-14T05:13:18.740Z" hostname="ELIYAHUOST" time="10.235">
+  <properties/>
+  <testcase name="actualMetricFiniteEditEmitsMetricCanonicalAction" classname="com.eli.ballisticspec.ui.fields.BallisticSetupUnitBoundaryTest" time="9.15"/>
+  <testcase name="roundedMountAndActualUnitToggleRetainCanonicalBitsWithoutVelocityAction" classname="com.eli.ballisticspec.ui.fields.BallisticSetupUnitBoundaryTest" time="0.249"/>
+  <testcase name="actualImperialFiniteEditEmitsMetersPerSecondCanonicalAction" classname="com.eli.ballisticspec.ui.fields.BallisticSetupUnitBoundaryTest" time="0.198"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

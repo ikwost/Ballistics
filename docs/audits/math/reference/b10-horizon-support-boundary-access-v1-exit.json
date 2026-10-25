@@ -1,0 +1,20 @@
+{
+    "native_exit":  0,
+    "coverage":  "FIRST_COVERAGE/compatibility; production unchanged",
+    "di_correctness":  "NOT_RUN invocation-only Koin bypass",
+    "fresh_xml":  [
+                      {
+                          "timestamp":  "2026-10-12T12:07:28.422Z",
+                          "errors":  "0",
+                          "tests":  "2",
+                          "failures":  "0",
+                          "skipped":  "0",
+                          "file":  "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\b10-horizon-support-boundary-access-v1-testDebugUnitTest.xml"
+                      }
+                  ],
+    "started":  "2026-10-12T12:07:21.9422815Z",
+    "completed":  "2026-10-12T12:07:28.6545991Z",
+    "stdout_scope":  "runner summaries and emitted excerpts, not complete Gradle stdout/stderr",
+    "module":  ":core:domain",
+    "class":  "BallisticTrajectoryTableHorizonBoundaryTest"
+}

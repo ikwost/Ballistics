@@ -1,0 +1,29 @@
+{
+  "baseline_paths": 7814,
+  "allowed_parent_discovery_delta": [
+    {
+      "path": "docs/audits/math/reference/index.md",
+      "before_sha256": "0aca1c90f4c8f7b213872d1ab4d8f41a121fafc42d7bce2a5a1710f6329bc33c",
+      "after_sha256": "4f8fe7ad2309da420d38e9c6ca4821d71269574f5dbc3aa549521cce4016c9f2"
+    }
+  ],
+  "unexpected_baseline_changes": [],
+  "original_packets": [
+    {
+      "packet": "docs/audits/math/reference/favorites-math-repair-v1/red-review-packet.json",
+      "sha256": "bdf67f68dae96c419d29b9060c1c40a1ac6b8c5b0dfd9ed584637150339be18d",
+      "artifacts": 343,
+      "mismatches": []
+    },
+    {
+      "packet": "docs/audits/math/reference/favorites-math-repair-green-v1/green-review-packet.json",
+      "sha256": "821854c7c796f7c76eaa4826a193ae89629f3f806c3209d156cc13eb93d46df2",
+      "artifacts": 95,
+      "mismatches": []
+    }
+  ],
+  "original_test_support_unchanged": true,
+  "new_frozen_oracles_unchanged": true,
+  "candidate_sources_unchanged": true,
+  "pass": true
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "Source-preserving Wilson extraction only; presentation unchanged; Float expression order/z/constants exact. Point hitProb alreadycomputed remains supplied unchanged. No new validation policy. Downstream requireFinite keeps lower/upper locals read from exact interval fields.",
+  "pinned_files": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+      "sha256": "1F99C0639B8A6F6658C34E0583C3234C841CFC23164B6A071CB7C90EE6963A8F"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/WezWilsonInterval.kt",
+      "sha256": "BF5D25DEAFECB079F9EAC3E5591DA13BBB6490045C1F672EA2DDDB27F3588F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w06-before-MonteCarloWezSimulator.kt.snapshot",
+      "sha256": "BCB1C247E1AEEF253C9AA5E813DCCF87BF2E43C43C2B669E1F3926221E0883F5"
+    },
+    {
+      "path": "docs/audits/math/reference/w06-before-WezModels.kt.snapshot",
+      "sha256": "14CBC4A23977A9D57751C562161A1FB8BC04FAFCC4ADC6D6513FDB4EDBC658CC"
+    },
+    {
+      "path": "docs/audits/math/reference/w06-wilson-extraction.diff",
+      "sha256": "14717E5895C01C14FBECDAAEB61E6882C612B4E50E331F432A02E8DBE693FB4D"
+    }
+  ]
+}

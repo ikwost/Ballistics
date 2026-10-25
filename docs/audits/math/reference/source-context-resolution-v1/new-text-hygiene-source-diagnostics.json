@@ -1,0 +1,18 @@
+[
+  {
+    "source": "docs/audits/math/reference/s2-wind-execution-v1/attempt2-baseline-worktree.diff.txt",
+    "codepoints": [
+      "0xc2",
+      "0xb0"
+    ],
+    "fragment": "-        composeTestRule.onNodeWithContentDescription(\"Rotate Photo 90\u00c2\u00b0\").assertIsDisplayed()\n+        composeTestRule.onNodeWithContentDescription(\"Rotate Photo 90\u00b0\").ass"
+  },
+  {
+    "source": "docs/audits/math/reference/s2-wind-execution-v1/baseline-worktree.diff.txt",
+    "codepoints": [
+      "0xc2",
+      "0xb0"
+    ],
+    "fragment": "-        composeTestRule.onNodeWithContentDescription(\"Rotate Photo 90\u00c2\u00b0\").assertIsDisplayed()\n+        composeTestRule.onNodeWithContentDescription(\"Rotate Photo 90\u00b0\").ass"
+  }
+]

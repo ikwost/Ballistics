@@ -1,0 +1,8 @@
+{
+    "unowned_tracked_diff_byte_comparison":  "PASS",
+    "added_status_entries_only_owned":  "PASS",
+    "unchanged_test_sha256":  "8F99E3D7FB36BF92FB6CE9FE40E6252A4461C2D357149823783F020A12ECFDEE",
+    "model_sha256":  "EBF43528EAA785DB3E93C0485753357A96AFB844B9042AB15D393F410FCCB224",
+    "domain_sha256":  "329C3E488B799223F31BE42A505595E8A608AAF71AFD328400AAF02E260978A5",
+    "limitations":  "Existing untracked evidence was preserved operationally; no initial complete per-file byte-hash inventory was captured. Build outputs changed normally."
+}

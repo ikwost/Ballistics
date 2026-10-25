@@ -1,0 +1,19 @@
+{
+  "status": "HIGH corrected planning pending; tests NOT_RUN",
+  "original_packet_sha": "C998C00AB1C9007C383EEBC7AF979E516132E38D6FF671ED80219FEBCCE34D52",
+  "original_pins_checked": 14,
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/t15-preexecution-reference-supplement.json",
+      "sha256": "B82F59EDB0CC2747BAFAF81548DE0D35D6C6DB970D45CC950F3B3D26F15B6360"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-freeze-planning-supplement.py",
+      "sha256": "A1980CAA6B8C44DBA58E3B91B8D116E32F96A11F960C0147F8BF0C30FC0D3776"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-planning-review-packet.json",
+      "sha256": "C998C00AB1C9007C383EEBC7AF979E516132E38D6FF671ED80219FEBCCE34D52"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "predeclared_sha256": "BC69775D5BA669CB6E4FB34F513D80EA5504C01827E93D92A6647E5B78185383",
+  "tests": [
+    {
+      "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/TargetCropCompletionSupersessionTest.kt",
+      "sha256": "CB2727B80B23D9ECC8741209BFC1B6FA6C77E46505A535518BC67179671A2BEF"
+    },
+    {
+      "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/TargetImportCompletionSupersessionTest.kt",
+      "sha256": "7737DD0C2493EDD3C1BDA8FABBCBF303830D6EF4F55ED67A086962D10ED17784"
+    },
+    {
+      "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/TargetAsyncPublicationFixture.kt",
+      "sha256": "5B2DF61E0AAE0FCEE4F0BB9ECA9D39C216D7A4EDA77612D9BE920876E6BDD1E6"
+    }
+  ]
+}

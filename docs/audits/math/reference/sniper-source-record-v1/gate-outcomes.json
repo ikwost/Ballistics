@@ -1,0 +1,20 @@
+{
+  "application_tests": "NOT_RUN unchanged application/test/config",
+  "benchmarks": "NOT_RUN source recording only",
+  "gates": {
+    "docs": {
+      "native_exit_code": 0
+    },
+    "okf": {
+      "native_exit_code": 0
+    }
+  },
+  "initial_docs_attempt": {
+    "exit": "verify-docs-attempt1-exit.json",
+    "native_exit_code": 1,
+    "output": "verify-docs-attempt1-output.snapshot",
+    "resolution": "Linked concrete final artifacts created; subsequent native docs check passed."
+  },
+  "runtime_device_ui_di": "NOT_RUN no emulator/ADB/ARTEMIS",
+  "tool_tests": "NOT_RUN unchanged helper/tool behavior"
+}

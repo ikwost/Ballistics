@@ -1,0 +1,7 @@
+{
+  "outcome": "FIXTURE_FAIL",
+  "observed": "The valid synthetic document was rejected as missing local source proof.json.",
+  "reason": "The temporary bundle was outside the default repository root; exact_path rejected the source for containment.",
+  "correction": "Pass the temporary bundle explicitly as --repo-root for project checks.",
+  "product_failure": false
+}

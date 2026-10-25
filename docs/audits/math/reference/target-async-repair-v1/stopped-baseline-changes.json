@@ -1,0 +1,14 @@
+[
+    {
+        "path":  "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModel.kt",
+        "sha256":  "2D0FCC5FBCE4C9EC1F37EA358EFD170D5B806CB9F1BEC82301870ECCDAC051C0"
+    },
+    {
+        "path":  "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetDomainStateHolder.kt",
+        "sha256":  "044FB778E2A5EDFF41F5FBB712B8263063A12BB23FFA6A792A9372CEEBDDE8AC"
+    },
+    {
+        "path":  "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetImageLaunchers.kt",
+        "sha256":  "BBA64D2A1ADB1F94A2AC4534742AC47094FF0CA25DC1853CAAC5ADE116EAE54C"
+    }
+]

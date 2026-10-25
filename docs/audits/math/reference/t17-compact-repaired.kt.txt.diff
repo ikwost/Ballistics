@@ -1,0 +1,22 @@
+--- feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt tagged
++++ feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt repaired
+@@ -32,8 +32,8 @@
+ import androidx.compose.foundation.shape.CircleShape
+ import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.material.icons.Icons
+-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+-import androidx.compose.material.icons.automirrored.filled.ArrowForward
++import androidx.compose.material.icons.filled.ArrowBack
++import androidx.compose.material.icons.filled.ArrowForward
+ import androidx.compose.material.icons.filled.ArrowDownward
+ import androidx.compose.material.icons.filled.ArrowDropDown
+ import androidx.compose.material.icons.filled.ArrowUpward
+@@ -581,7 +581,7 @@
+ 
+                 // Windage Pill
+                 val windColor = MaterialTheme.colorScheme.secondary
+-                val windIcon = if (result.windageClicks >= 0) Icons.AutoMirrored.Filled.ArrowForward else Icons.AutoMirrored.Filled.ArrowBack
++                val windIcon = if (result.windageClicks >= 0) Icons.Filled.ArrowForward else Icons.Filled.ArrowBack
+                 Surface(
+                     shape = RoundedCornerShape(8.dp),
+                     color = windColor.copy(alpha = 0.12f),

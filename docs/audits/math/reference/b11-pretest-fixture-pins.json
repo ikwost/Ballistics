@@ -1,0 +1,13 @@
+{
+  "status": "Exact fixture bytes written/snapshotted before first baseline launch; no production guard change",
+  "files": [
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticEnergyBoundaryTest.kt",
+      "sha256": "B2C6800650EE361006EE21B11195FE8729A55EA2CBBE1264B503A8FB5FBE5F32"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticEnergyPerformanceProbeTest.kt",
+      "sha256": "13A7206A58FF726F44EB9CD38E7664F6059CE0E780E338866FB12FF108EFD2B5"
+    }
+  ]
+}

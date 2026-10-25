@@ -1,0 +1,5 @@
+core: audits/math/reference/favorites-math-repair-green-v1/repair-report.md: missing YAML frontmatter
+optional: audits/math/reference/hitfactor-share-long-v1/execution-report.md: status must be draft, stable or deprecated
+optional: audits/math/reference/native-log-metadata-v1/resolution-report.md: status must be draft, stable or deprecated
+project: audits/math/reference/native-log-metadata-v1/resolution-report.md: missing local link: preservation.json
+OKF project: 39 concepts, 4 failures

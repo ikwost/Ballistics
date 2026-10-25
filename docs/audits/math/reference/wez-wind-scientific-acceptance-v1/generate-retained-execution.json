@@ -1,0 +1,16 @@
+{
+  "command_argv": [
+    "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\.venv-math\\Scripts\\python.exe",
+    "-B",
+    "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\wez-wind-scientific-acceptance-v1\\independent_reference.py",
+    "--generate"
+  ],
+  "cwd": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec",
+  "started_utc": "2026-10-16T08:40:08.981229+00:00",
+  "ended_utc": "2026-10-16T08:40:26.046067+00:00",
+  "native_exit_code": 1,
+  "script_sha256": "4A64ACAABE88C636C14621A79946054299EB04DA2B9A10881CE10B2654647E84",
+  "stdout": "generate-retained-stdout.txt",
+  "stderr": "generate-retained-stderr.txt",
+  "capture_scope": "Complete independent Python child stdout/stderr bytes; no Gradle, app or device execution"
+}

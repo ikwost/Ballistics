@@ -1,0 +1,286 @@
+"""Inert current-worktree reconciliation; historical generator is never executed."""
+from pathlib import Path
+import argparse
+import base64
+import hashlib
+import json
+import os
+import re
+import stat
+import subprocess
+import uuid
+
+BASE = 'docs/audits/math/'
+OUTPUTS = (BASE + 'source-scan-current.md', BASE + 'source-scan-current.manifest.json')
+INPUTS = tuple(BASE + p for p in ('inventory.md', 'report.md', 'evidence.md', 'source-scan-routing.json', 'build_source_scan.py', 'source-scan.md', 'reference/build_source_scan-3550f351.py.snapshot', 'index.md')) + ('AGENTS.md', 'docs/agent-workflows.md', 'docs/architecture/implementation-status.md', 'scripts/agent/test_math_source_scan.py')
+NUMERIC = re.compile(r'kotlin\.math|\bMath\.|\b(?:sin|cos|tan|atan2|sqrt|hypot|pow|exp|ln|log|roundToInt|roundToLong|toFloatOrNull|toDoubleOrNull|SystemClock|currentTimeMillis|nanoTime)\s*\(|\s[+*/%−-]\s|\.coerce(?:AtLeast|AtMost|In)\s*\(')
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def json_bytes(value):
+    return (json.dumps(value, indent=2, ensure_ascii=False, sort_keys=True) + '\n').encode('utf-8')
+
+
+def parse_inventory(data):
+    ids = re.findall(r'(?m)^\| ([A-Z]\d\d) \|', data.decode('utf-8', errors='strict'))
+    if not ids or len(ids) != len(set(ids)):
+        raise ValueError('Inventory IDs must be unique and nonempty')
+    return sorted(ids)
+
+
+def load_routing(data, ids):
+    routing = json.loads(data.decode('utf-8', errors='strict'))
+    seen = set()
+    for route in routing['routes']:
+        path = route['path']
+        if path in seen or path.startswith('/') or '\\' in path or '..' in Path(path).parts:
+            raise ValueError('Duplicate/unsafe route path: ' + path)
+        seen.add(path)
+        if not set(route['ids']) <= set(ids):
+            raise ValueError('Unknown inventory ID: ' + path)
+        for key in ('reviewed_source_sha256', 'role', 'reason', 'evidence', 'anchors'):
+            if key not in route:
+                raise ValueError('Missing route field: ' + key)
+        if route['role'] not in ('implementation', 'caller', 'alias', 'resource', 'cosmetic'):
+            raise ValueError('Unknown role')
+    for route in routing['routes']:
+        if route['role'] == 'alias' and route.get('alias_target') not in seen:
+            raise ValueError('Alias target is not routed: ' + route['path'])
+    return routing
+
+
+class GitReader:
+    def __init__(self, root):
+        self.root = Path(root)
+
+    def run(self, *args):
+        return subprocess.run(['git', '--no-optional-locks', *args], cwd=self.root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True).stdout
+
+
+def status_records(raw):
+    fields, records, i = raw.split(b'\0'), [], 0
+    while i < len(fields) and fields[i]:
+        field = fields[i]
+        if len(field) < 4:
+            raise ValueError('Malformed Git status')
+        record = [field]
+        if b'R' in field[:2] or b'C' in field[:2]:
+            i += 1
+            if i >= len(fields) or not fields[i]:
+                raise ValueError('Missing rename source')
+            record.append(fields[i])
+        records.append(record)
+        i += 1
+    return records
+
+
+def filtered_status(raw, ignored):
+    ignored, result = {p.encode('utf-8') for p in ignored}, []
+    for record in status_records(raw):
+        if not all(p in ignored for p in [record[0][3:], *record[1:]]):
+            result.extend(record)
+    return b'\0'.join(result) + (b'\0' if result else b'')
+
+
+def fingerprint(path):
+    try:
+        return digest(path.read_bytes())
+    except FileNotFoundError:
+        return None
+
+
+def collect_git_snapshot(reader, ignored=()):
+    raw = reader.run('status', '--porcelain=v1', '-z', '--untracked-files=all')
+    index = Path(os.fsdecode(reader.run('rev-parse', '--git-path', 'index').strip()))
+    if not index.is_absolute():
+        index = reader.root / index
+    shared = reader.run('rev-parse', '--shared-index-path').strip()
+    shared_path = Path(os.fsdecode(shared)) if shared else None
+    if shared_path and not shared_path.is_absolute():
+        shared_path = reader.root / shared_path
+    return {'head': reader.run('rev-parse', 'HEAD').decode('ascii').strip(), 'index_sha256': fingerprint(index), 'index_stage_sha256': digest(reader.run('ls-files', '--stage', '-z')), 'shared_index_path': str(shared_path) if shared_path else None, 'shared_index_sha256': fingerprint(shared_path) if shared_path else None, 'raw_status_base64': base64.b64encode(raw).decode('ascii'), 'filtered_status_sha256': digest(filtered_status(raw, ignored))}
+
+
+def production_path(path):
+    parts = path.split('/')
+    return any(parts[i:i+2] == ['src', 'main'] for i in range(len(parts)-1)) and not set(parts) & {'build', '.gradle'}
+
+
+def enumerate_production_paths(reader):
+    raw = reader.run('ls-files', '--cached', '-z') + reader.run('ls-files', '--others', '--exclude-standard', '-z')
+    paths = {os.fsdecode(p) for p in raw.split(b'\0') if p}
+    for record in status_records(reader.run('status', '--porcelain=v1', '-z', '--untracked-files=all')):
+        paths.update(os.fsdecode(p) for p in [record[0][3:], *record[1:]])
+    return sorted(p for p in paths if production_path(p))
+
+
+def validate_destination(root, relative):
+    root = Path(root).absolute()
+    path = root / relative
+    if not path.is_relative_to(root) or '..' in Path(relative).parts:
+        raise ValueError('Destination escapes workspace')
+    for part in (root, *reversed(path.parents), path):
+        if not part.exists() and not part.is_symlink():
+            continue
+        info = part.lstat()
+        if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & 0x400:
+            raise ValueError('Symlink/junction/reparse ancestry refused')
+    if path.exists() and not path.is_file():
+        raise ValueError('Destination is not a regular file')
+    return path
+
+
+def read_source_record(root, relative):
+    record = {'path': relative, 'sha256': None, 'byte_length': None, 'read_status': 'deleted', 'numeric_signature': False}
+    try:
+        data = validate_destination(root, relative).read_bytes()
+    except FileNotFoundError:
+        return record, None
+    except (OSError, ValueError) as exc:
+        record.update(read_status='unreadable', error=type(exc).__name__)
+        return record, None
+    record.update(sha256=digest(data), byte_length=len(data))
+    try:
+        text = data.decode('utf-8', errors='strict')
+        if '\0' in text:
+            raise UnicodeError('Binary NUL')
+    except UnicodeError:
+        record['read_status'] = 'binary'
+        return record, None
+    record.update(read_status='utf8', numeric_signature=bool(NUMERIC.search(text)))
+    return record, text
+
+
+def reconcile_routes(records, texts, routing, ids):
+    routes, inverse = {r['path']: r for r in routing['routes']}, {case: [] for case in ids}
+    for record in records:
+        route = routes.get(record['path'])
+        record.update(disposition='REVIEW', ids=[], reason='Unclassified current source; manual branch review required')
+        if route:
+            record.update(route=route, ids=route['ids'], reason=route['reason'])
+            anchors_ok = all(a in (texts.get(record['path']) or '') for a in route['anchors'])
+            unchanged = record['sha256'] == route['reviewed_source_sha256']
+            record.update(route_hash_matches=unchanged, route_anchors_match=anchors_ok)
+            if unchanged and anchors_ok and route.get('decision') == 'reviewed-exclusion' and route['role'] in ('resource', 'cosmetic'):
+                record['disposition'] = 'EXCLUDED'
+            elif not unchanged or not anchors_ok:
+                record['reason'] = 'Route source hash/anchor mismatch; fresh review required'
+            for case in route['ids']:
+                inverse[case].append({'path': record['path'], 'role': route['role'], 'anchors': route['anchors'], 'disposition': record['disposition']})
+        if record['read_status'] in ('deleted', 'unreadable'):
+            record.update(disposition='REVIEW', reason=record['read_status'] + '; coverage cannot be inferred')
+    return inverse
+
+
+def render_markdown(records, inverse, snapshot):
+    counts = {k: sum(r['disposition'] == k for r in records) for k in ('REVIEW', 'EXCLUDED')}
+    lines = ['---', 'type: Audit Source Scan', 'title: Current worktree source reconciliation', 'description: Conservatively records current production paths and proposed calculation routing.', 'tags: [audit, math, source-scan]', 'sources:', '  - resource: inventory.md', '  - resource: source-scan-routing.json', 'status: draft', '---', '', '# Current worktree source reconciliation', '', 'HEAD `' + snapshot['head'] + '`. This is a dirty-worktree snapshot, not a clean revision claim.', '', 'Every REVIEW requires fresh source review. Proposed IDs and anchors are caller leads, not numerical PASS or complete branch coverage. Numeric regex screening is incomplete. Exact resource exclusions concern non-executable artifacts only. Validate the markdown/manifest coherence marker with `--check-current`.', '', f"Production paths: {len(records)}; REVIEW: {counts['REVIEW']}; EXCLUDED: {counts['EXCLUDED']}; inventory IDs: {len(inverse)}.", '', 'W23 is proposed for Mirage wind guidance and the 1.4 gust multiplier; it is outside the inventory and remains REVIEW pending a separate audit.', '', '| Production path | Read status | Signature | Decision | Proposed IDs | Reason |', '| --- | --- | --- | --- | --- | --- |']
+    for record in records:
+        cells = [record['path'], record['read_status'], str(record['numeric_signature']), record['disposition'], ', '.join(record['ids']), record['reason']]
+        lines.append('| ' + ' | '.join(c.replace('|', '\\|').replace('\n', ' ') for c in cells) + ' |')
+    lines.extend(['', '## Inventory inverse routing', '', '| Inventory ID | Current implementation/caller leads |', '| --- | --- |'])
+    for case, entries in inverse.items():
+        leads = '; '.join(e['path'] + ' (' + e['role'] + ', ' + e['disposition'] + ')' for e in entries)
+        lines.append('| ' + case + ' | ' + (leads or 'REVIEW: no current route') + ' |')
+    return ('\n'.join(lines) + '\n').encode('utf-8'), counts
+
+
+def build_manifest(markdown, records, inverse, snapshot, inputs, prior, counts):
+    return {'schema_version': 1, 'scope': 'current-worktree; scientific audit NOT_RUN', 'markdown_sha256': digest(markdown), 'git': snapshot, 'inputs': inputs, 'prior_outputs': prior, 'counts': counts, 'sources': records, 'inventory_inverse': inverse}
+
+
+def recheck_snapshot(root, frozen, ignored):
+    reader = GitReader(root)
+    now = collect_git_snapshot(reader, ignored)
+    for key in ('head', 'index_sha256', 'index_stage_sha256', 'shared_index_path', 'shared_index_sha256', 'filtered_status_sha256'):
+        if now[key] != frozen['git'][key]:
+            raise ValueError('Git snapshot changed: ' + key)
+    if enumerate_production_paths(reader) != [r['path'] for r in frozen['sources']]:
+        raise ValueError('Production path set changed')
+    for path, expected in frozen['inputs'].items():
+        if fingerprint(Path(root) / path) != expected:
+            raise ValueError('Input changed: ' + path)
+    for record in frozen['sources']:
+        current, _ = read_source_record(root, record['path'])
+        if any(current[k] != record[k] for k in ('sha256', 'read_status', 'byte_length')):
+            raise ValueError('Production source changed: ' + record['path'])
+
+
+def publish_pair(root, markdown, manifest):
+    root = Path(root)
+    destinations = [validate_destination(root, p) for p in OUTPUTS]
+    staging = [BASE + '.current-scan-' + uuid.uuid4().hex + suffix for suffix in ('.md.tmp', '.json.tmp')]
+    owned = []
+    try:
+        for rel, data in zip(staging, (markdown, json_bytes(manifest))):
+            path = validate_destination(root, rel)
+            with path.open('xb') as stream:
+                owned.append(path)
+                stream.write(data)
+                stream.flush()
+                os.fsync(stream.fileno())
+        recheck_snapshot(root, manifest, (*OUTPUTS, *staging))
+        for rel, path in zip(OUTPUTS, destinations):
+            validate_destination(root, rel)
+            if fingerprint(path) != manifest['prior_outputs'][rel]:
+                raise ValueError('Output compare-and-swap failed: ' + rel)
+        # Ordered replacements are not an atomic pair: manifest is the final coherence marker.
+        os.replace(owned[0], destinations[0])
+        os.replace(owned[1], destinations[1])
+    finally:
+        for path in owned:
+            if path.exists():
+                validate_destination(root, path.relative_to(root).as_posix())
+                path.unlink()
+
+
+def validate_output_pair(root, check_inputs=True):
+    markdown = validate_destination(root, OUTPUTS[0]).read_bytes()
+    manifest = json.loads(validate_destination(root, OUTPUTS[1]).read_bytes().decode('utf-8', errors='strict'))
+    if digest(markdown) != manifest['markdown_sha256']:
+        raise ValueError('Output pair mismatch; interrupted/stale publication')
+    if check_inputs:
+        recheck_snapshot(root, manifest, OUTPUTS)
+    return manifest
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--current-worktree', action='store_true')
+    parser.add_argument('--check-current', action='store_true')
+    parser.add_argument('--finalize', action='store_true')
+    args = parser.parse_args(argv)
+    if args.finalize:
+        parser.error('--finalize is retired and refused')
+    if args.current_worktree == args.check_current:
+        parser.error('Choose exactly one of --current-worktree or --check-current; default writes nothing')
+    root = Path(__file__).resolve().parents[3]
+    if args.check_current:
+        manifest = validate_output_pair(root)
+    else:
+        reader = GitReader(root)
+        snapshot = collect_git_snapshot(reader, OUTPUTS)
+        input_bytes = {p: validate_destination(root, p).read_bytes() for p in INPUTS}
+        inputs = {p: digest(data) for p, data in input_bytes.items()}
+        prior = {p: fingerprint(validate_destination(root, p)) for p in OUTPUTS}
+        ids = parse_inventory(input_bytes[BASE + 'inventory.md'])
+        routing = load_routing(input_bytes[BASE + 'source-scan-routing.json'], ids)
+        records, texts = [], {}
+        for path in enumerate_production_paths(reader):
+            record, text = read_source_record(root, path)
+            records.append(record)
+            texts[path] = text
+        inverse = reconcile_routes(records, texts, routing, ids)
+        markdown, counts = render_markdown(records, inverse, snapshot)
+        manifest = build_manifest(markdown, records, inverse, snapshot, inputs, prior, counts)
+        publish_pair(root, markdown, manifest)
+        validate_output_pair(root)
+    print(json.dumps({'sources': len(manifest['sources']), 'inventory_ids': len(manifest['inventory_inverse']), **manifest['counts']}))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

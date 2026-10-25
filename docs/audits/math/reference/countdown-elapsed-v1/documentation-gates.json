@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "gates": [
+    {
+      "command": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "& ./scripts/agent/verify_docs.ps1"
+      ],
+      "exit": 0,
+      "streams": [
+        {
+          "path": "docs/audits/math/reference/countdown-elapsed-v1/verify-docs.stdout.txt",
+          "bytes": 269,
+          "sha256": "486758E0BD338C1F8A21E8A4F8CC18E60F4423B106AB0A9D9E609BC7C236A6E9"
+        },
+        {
+          "path": "docs/audits/math/reference/countdown-elapsed-v1/verify-docs.stderr.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        }
+      ]
+    },
+    {
+      "command": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "& ./scripts/agent/verify_okf.ps1"
+      ],
+      "exit": 0,
+      "streams": [
+        {
+          "path": "docs/audits/math/reference/countdown-elapsed-v1/verify-okf.stdout.txt",
+          "bytes": 39,
+          "sha256": "5FAA900798E6E8CF3619262F1711C7381510F8ADEDB92149D943207EBF0C9D6C"
+        },
+        {
+          "path": "docs/audits/math/reference/countdown-elapsed-v1/verify-okf.stderr.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        }
+      ]
+    },
+    {
+      "command": [
+        "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\.venv-docs\\Scripts\\python.exe",
+        "-B",
+        "scripts/okf/okf.py",
+        "indexes",
+        "--bundle",
+        "docs",
+        "--check"
+      ],
+      "exit": 0,
+      "streams": [
+        {
+          "path": "docs/audits/math/reference/countdown-elapsed-v1/indexes-check.stdout.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        {
+          "path": "docs/audits/math/reference/countdown-elapsed-v1/indexes-check.stderr.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        }
+      ]
+    }
+  ],
+  "capture": "subprocess.run capture_output; logs written only after process exits",
+  "helper": "NOT_RUN: no shared helper changed",
+  "strings": "NOT_RUN: no resource changed",
+  "native_reruns": "NOT_RUN during documentation phase"
+}

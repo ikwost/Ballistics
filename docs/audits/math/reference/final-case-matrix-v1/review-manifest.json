@@ -1,0 +1,260 @@
+{
+  "artifacts": [
+    {
+      "bytes": 84252,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/audit-remediation.original.snapshot",
+      "sha256": "b492046a361ad740e60a138054a9003670df23c97e1bf47a926204a9d9eb840e"
+    },
+    {
+      "bytes": 5727279,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/baseline-diff.patch",
+      "sha256": "4ea026e57d8a8658ffc9d46e84aba25b71346ae320e730a52277fc2b55fc595e"
+    },
+    {
+      "bytes": 12886,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/baseline-diff.patch.stderr.log",
+      "sha256": "10692e9ad7661fde095fd6425097dc0c771e4207b88422ac08159d77bc690c7d"
+    },
+    {
+      "bytes": 28767,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/baseline-status.txt",
+      "sha256": "fe46f5a85191ed03871471e2d86c6bf404bc281ffdb1421e7fbe89b88997cda3"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/baseline-status.txt.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 56074,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/baseline.json",
+      "sha256": "c3f9de8a0761f0588fc8bd9771cd8ea1a0ccd6b57d28d77e0fec8f3b12cf4304"
+    },
+    {
+      "bytes": 33615,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/build_record.py",
+      "sha256": "95ca3cd463507b2bc3690ac1cf0f3135a24556c10f6bc8eeaef1039b1cae0e91"
+    },
+    {
+      "bytes": 1214,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/capture.ps1",
+      "sha256": "60dae8b74e4c386c21364b0612e799195eca147a541bfa8a0aaf9b8add2d4322"
+    },
+    {
+      "bytes": 967,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/capture_command.py",
+      "sha256": "ae09bd57de9938c265dfca680abe928bf3369acfaf1b6a28216c75297a1717dd"
+    },
+    {
+      "bytes": 5783,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/checklist.original.snapshot",
+      "sha256": "10a2d040b535cb0f0a7ff616b3ceed90b7da3c67ace136e4a31dcef7cdd152d0"
+    },
+    {
+      "bytes": 518,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/device-availability.json",
+      "sha256": "490d70760dc7b1bc2b12b7e2d1e5553a54943fea66e51beb70cb18cfd56287fb"
+    },
+    {
+      "bytes": 266,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/docs-gate.combined.log",
+      "sha256": "3ef387a2c79af702ac133ad0a014aae0070285a934ca2d27e37a80635c7b9ca2"
+    },
+    {
+      "bytes": 352,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/docs-gate.json",
+      "sha256": "c6f49cc67671ab15db3b8e36c08f866b0dddcf4eb15502df939d1952e8838eed"
+    },
+    {
+      "bytes": 3263,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/freeze_packet.py",
+      "sha256": "de48ce5bb382ab6bdc40f43b658d187b2b7c06dbdd2de6a1d4e3ded248dde6ff"
+    },
+    {
+      "bytes": 3078,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/gate-outcomes.json",
+      "sha256": "b8f7a847ebc02501005e7a064645d808b0a3b9afa1d6ebea92a89eab5ceb47c3"
+    },
+    {
+      "bytes": 15581,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/helper-gate.combined.log",
+      "sha256": "001d6084b9bb35c380defcfe9808883f602af800720ac0de4b6d86961b65388f"
+    },
+    {
+      "bytes": 359,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/helper-gate.json",
+      "sha256": "1dc4a9566eeb5c17baa5e943d53ee58d3e0f48c74ebbf473b890b083474b6a28"
+    },
+    {
+      "bytes": 99392,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/implementation-status.original.snapshot",
+      "sha256": "15b842574aa6ef0486d1f649716d844bd8e122733111ad3e92459f7454eb35a8"
+    },
+    {
+      "bytes": 211,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/index.md",
+      "sha256": "2f83217b9d6fe29e108e8c7d8f302bdd690b26698d4cb9ff88c35bf5412842cf"
+    },
+    {
+      "bytes": 987,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/math-index.original.snapshot",
+      "sha256": "52f1c1999fa34e7fe642f4bd983c15b4a6da6fd5eade227c8b0892d369a318ab"
+    },
+    {
+      "bytes": 358,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/matrix-check-final.json",
+      "sha256": "94d6187c3c92a2b5d620af146ad12b559da42f85eca3091529f78170c834213b"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/matrix-check-final.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 85,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/matrix-check-final.stdout.log",
+      "sha256": "adee3f428556bcb21cdee906ad704d4acc07a38751d149f29a28c0e6947c4dc5"
+    },
+    {
+      "bytes": 346,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/matrix-check.json",
+      "sha256": "631b3adbd6e1be5b056685fbb6899f84aa7ef7ea1edf5f0a0735c8369903ff7c"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/matrix-check.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 85,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/matrix-check.stdout.log",
+      "sha256": "13a87bc1723582b709fe717bb7c54f4ee981e47bc7f6f9926e8354bd9d67ef9d"
+    },
+    {
+      "bytes": 346,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/matrix-regression.json",
+      "sha256": "3219252c343c1764084d63d27d0b04b25cd612516d85d6d0a505c42c9e4d4394"
+    },
+    {
+      "bytes": 1911,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/matrix-regression.stderr.log",
+      "sha256": "35882fb8ef22fdd86d46482287cc1fc52ab953010fb1e1b147d0ca9277f53cf1"
+    },
+    {
+      "bytes": 75,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/matrix-regression.stdout.log",
+      "sha256": "0d837f73bb63da32b9f879b37014dd886a36548e7fcfdd1a78dadac88848ae0f"
+    },
+    {
+      "bytes": 1036,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/preparation-observations.json",
+      "sha256": "9c809d62db4aba2b0477ba619aa356aa61af14978925b558d94285971090a8b1"
+    },
+    {
+      "bytes": 154613,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/preservation.json",
+      "sha256": "9e3a107e72eed6beeaa7b894a0c69ec1c8c96b5991c093ba8708a06100eca213"
+    },
+    {
+      "bytes": 4125,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/reference-index.original.snapshot",
+      "sha256": "50e7be98858071417f731b080c13a951973f2124d0ffb298da6ef01249100719"
+    },
+    {
+      "bytes": 349687,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/report.original.snapshot",
+      "sha256": "c0757ccb4a25ee6743709a61b957c04c4b550ff0bd0c8dd00edd9f4b4c1145b6"
+    },
+    {
+      "bytes": 4048,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/resolution-report.md",
+      "sha256": "305bca2dd72c436560ff4701414c1df979b4fbf017ba9038ca596b75285aaab5"
+    },
+    {
+      "bytes": 1862,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/resolver-high-prior-approval.json",
+      "sha256": "ff8964e7e1549a17f5f8606db1201ef992f9f4f0cf4ff240984cea1448598789"
+    },
+    {
+      "bytes": 77,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/strings-gate.combined.log",
+      "sha256": "56606b1982167ba721c19b2e6668f3fbef6edd7ac05e9ab851558cce0aeb56f0"
+    },
+    {
+      "bytes": 358,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/strings-gate.json",
+      "sha256": "4ae94751b0c0f963874a88bf89dce564987644b1b38f7916443717bdf319c7e0"
+    }
+  ],
+  "chronologicalDocs": [
+    {
+      "bytes": 351334,
+      "path": "docs/audits/math/report.md",
+      "sha256": "d19af826d128991688ff90920dcd20caa4b9edf64031cfc5517ac0e780c6d6c8"
+    },
+    {
+      "bytes": 85923,
+      "path": "docs/audit-remediation.md",
+      "sha256": "a83b15c216949be682f358442c79de0f2bf0cc81c99eb94cdefbc5c1dd801515"
+    },
+    {
+      "bytes": 101069,
+      "path": "docs/architecture/implementation-status.md",
+      "sha256": "179a1766c41239a20fe6b27a4388df86623eff49c1712ddb0b66252ca2576b9c"
+    },
+    {
+      "bytes": 7429,
+      "path": "docs/audits/math/reference/continuation-2026-10-15/checklist.md",
+      "sha256": "d6549e35a29459c4ed08dc63ad54fc433bd08f930a80e4345cd289c1be1334d1"
+    }
+  ],
+  "frozenUtc": "2026-10-15T17:48:25.730983+00:00",
+  "ordinaryIndexes": [
+    {
+      "bytes": 211,
+      "path": "docs/audits/math/reference/final-case-matrix-v1/index.md",
+      "sha256": "2f83217b9d6fe29e108e8c7d8f302bdd690b26698d4cb9ff88c35bf5412842cf"
+    },
+    {
+      "bytes": 4221,
+      "path": "docs/audits/math/reference/index.md",
+      "sha256": "71e460c281ac41b8ee8747ab6db9039d6fa5b105ddbf502fb1a5f1531c8300f0"
+    },
+    {
+      "bytes": 1161,
+      "path": "docs/audits/math/index.md",
+      "sha256": "2686a91bebb5d0b9516b8673c9ceb7a7d483ae6f92357376a075076e9e81e1ec"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "Final case matrix documentation/tooling reconciliation; bounded HIGH matrix review pending",
+  "sources": [
+    {
+      "bytes": 3846013,
+      "path": "docs/audits/math/final-case-matrix.json",
+      "sha256": "eddae1f864a2490c9f31f5d77134f6e5741e2c22187835a2024a1637ca59c642"
+    },
+    {
+      "bytes": 355762,
+      "path": "docs/audits/math/final-case-matrix.md",
+      "sha256": "3d311c485a865bd0c8a951939c4dd2bee18a6a3fdaf698193c5ca5c3966e2766"
+    },
+    {
+      "bytes": 14185,
+      "path": "scripts/agent/math_case_matrix.py",
+      "sha256": "0c8269f67cc3e761e41ca46ef1a1a29f28e605b1093071b2137d179e58d22991"
+    },
+    {
+      "bytes": 11909,
+      "path": "scripts/agent/test_math_case_matrix.py",
+      "sha256": "6c80201f98d0c997e26d3001d592eb05357b5c2ca39a7a12f56b91d0eb2ca03f"
+    }
+  ],
+  "validation": {
+    "cases": 110,
+    "evidence": 326,
+    "inputs": 249,
+    "routes": 446,
+    "sources": 446
+  }
+}

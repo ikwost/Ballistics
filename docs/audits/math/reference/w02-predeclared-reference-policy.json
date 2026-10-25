@@ -1,0 +1,18 @@
+{
+  "status": "PREDECLARED before actual Kotlin execution",
+  "reference": "NIST DLMF https://dlmf.nist.gov/4.19#E1 and #E2; v1.2.8, 2026-09-15",
+  "oracle": "Decimal precision 90, 50 Taylor terms, exact decimal .01; independent of Kotlin",
+  "normal": [
+    1.0000333346667207,
+    0.9999666664444423
+  ],
+  "observed2": [
+    0.5000166673333604,
+    1.9999333328888846
+  ],
+  "absolute_tolerance": 1e-10,
+  "policy": "finite positive range/observed; finite angle strictly between 0 and PI/2; every derived value finite positive; preserve R*tan(theta), expected/observed, 1/SSF",
+  "subnormal_control": "Double.MIN_VALUE, PI/4, Double.MIN_VALUE: expected MIN_VALUE and both ratios 1; no blanket subnormal rejection",
+  "qualification": "software representability/reference only, no scope calibration accuracy; repeated reference stdout captured before app tests",
+  "source_sha256": "1130772C976506AB950CDCAD1F9C53EBDF7079CACE55ADDF6E99C7DEA2EA1D9B"
+}

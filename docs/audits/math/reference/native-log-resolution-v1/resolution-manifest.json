@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "archivePath": "docs/audits/math/reference/native-log-resolution-v1/original-h01.zip",
+  "archiveSha256": "CC00DDB9877A7DE3D73A7666DBF64CA108AFFDAE43CA95E34664183035928122",
+  "sourceManifestEntry": "packet-manifest.json",
+  "sourceManifestSha256": "58A75648F4D956EC17DCE85D04636A01169FD81AF3A26E1F9AC1FB4002A30E50",
+  "originalRoot": "docs/audits/math/reference/hitfactor-share-long-v1",
+  "conversion": "strict UTF-16LE after exactly two BOM bytes -> UTF-8 without BOM; preserve every character",
+  "provenance": "2026-10-13 H01 archival supplement. Original packet manifest and execution report retained byte-identically. No native executions rerun. Old raw pins resolve to exact original ZIP entries, not converted live views.",
+  "artifacts": [
+    {
+      "path": "baseline.diff",
+      "bytes": 5404876,
+      "sha256": "A12D33E88335246FA6E95ACC1BDF1C2EFCD9335CFC02B9CB130E36FE5C81AB34"
+    },
+    {
+      "path": "baseline-pins.json",
+      "bytes": 925,
+      "sha256": "161593E3585EB4C361416EEE122088F04438C72772CC06F18B1AF0D00054CE36"
+    },
+    {
+      "path": "baseline-status.txt",
+      "bytes": 595051,
+      "sha256": "37F6ADA7A4E73756E3677A791443F09BEB7AE7F0CD6764026506D13F312C3FB0"
+    },
+    {
+      "path": "compat-HitFactorScoreTest-exit.txt",
+      "bytes": 2,
+      "sha256": "9A271F2A916B0B6EE6CECB2426F0B3206EF074578BE55D9BC94F6F3FE3AB86AA"
+    },
+    {
+      "path": "compat-HitFactorScoreTest-runner.txt",
+      "bytes": 94,
+      "sha256": "67D6FAD1E8706997A6C0549A6E6A600218ECF1140C1E222AC10E33BEAE8E6B85"
+    },
+    {
+      "path": "compat-HitFactorScoreTest-tests.xml",
+      "bytes": 1997,
+      "sha256": "87645270251B99D902721CD2C5DD4B9F1DE442167530CCA643F483115AAF74FB"
+    },
+    {
+      "path": "compat-HitFactorTimeBoundaryTest-exit.txt",
+      "bytes": 2,
+      "sha256": "9A271F2A916B0B6EE6CECB2426F0B3206EF074578BE55D9BC94F6F3FE3AB86AA"
+    },
+    {
+      "path": "compat-HitFactorTimeBoundaryTest-runner.txt",
+      "bytes": 132,
+      "sha256": "AAD7134E6D6E9FB243FAC530AA3DD38C4AB3254044B0371C731E835CE217D589"
+    },
+    {
+      "path": "compat-HitFactorTimeBoundaryTest-tests.xml",
+      "bytes": 1526,
+      "sha256": "4AAF38F966AD558DC857C325F352D640055C5712BC0CD0321CFE46EF254F3DE7"
+    },
+    {
+      "path": "compat-HitFactorUseCasesTest-exit.txt",
+      "bytes": 2,
+      "sha256": "9A271F2A916B0B6EE6CECB2426F0B3206EF074578BE55D9BC94F6F3FE3AB86AA"
+    },
+    {
+      "path": "compat-HitFactorUseCasesTest-runner.txt",
+      "bytes": 102,
+      "sha256": "2F1B492F0A0547EB6648D344E46271766D97FB7EFFE8AF230C2312E063BB611D"
+    },
+    {
+      "path": "compat-HitFactorUseCasesTest-tests.xml",
+      "bytes": 688,
+      "sha256": "184542C06AC547D00D2F88B04F322152541F3F0A5C2F61E28A0771D4851885AA"
+    },
+    {
+      "path": "compat-HitFactorViewModelTest-exit.txt",
+      "bytes": 2,
+      "sha256": "9A271F2A916B0B6EE6CECB2426F0B3206EF074578BE55D9BC94F6F3FE3AB86AA"
+    },
+    {
+      "path": "compat-HitFactorViewModelTest-runner.txt",
+      "bytes": 126,
+      "sha256": "7B1B524C9ACD2A1EF869D9DE5414DC33723BD4CDF3A816D3210228E28BF261D6"
+    },
+    {
+      "path": "compat-HitFactorViewModelTest-tests.xml",
+      "bytes": 1233,
+      "sha256": "3D94C00F318AE34020D5B46E10F52C2D06274A151E4AAB4D85C3189EA5A2FDD3"
+    },
+    {
+      "path": "execution-report.md",
+      "bytes": 3812,
+      "sha256": "D099F482BDECAF7E659186B535DEC745CCAFE5B436A071EFFE6CBB660F36CFB5"
+    },
+    {
+      "path": "final.diff",
+      "bytes": 5405098,
+      "sha256": "7F133D7D281A45EF4E91D2AFFD6DDE6DD7DEA02CB6F4E2EB900B83E14A0A2846"
+    },
+    {
+      "path": "frozen-test.kt.snapshot",
+      "bytes": 7244,
+      "sha256": "8F99E3D7FB36BF92FB6CE9FE40E6252A4461C2D357149823783F020A12ECFDEE"
+    },
+    {
+      "path": "green-exit.txt",
+      "bytes": 2,
+      "sha256": "9A271F2A916B0B6EE6CECB2426F0B3206EF074578BE55D9BC94F6F3FE3AB86AA"
+    },
+    {
+      "path": "green-runner.txt",
+      "bytes": 142,
+      "sha256": "914ECD8B4D18D18574100675EBC42BE21AB75670C16467344907166FA5B33C7B"
+    },
+    {
+      "path": "green-tests.xml",
+      "bytes": 3152,
+      "sha256": "36BCCA316E20CF08ED75220834DAFBC2B035FB9BCE69864461194839B649D11C"
+    },
+    {
+      "path": "HitFactorScreen.after.kt.snapshot",
+      "bytes": 13410,
+      "sha256": "D1555685476A1A7396618E3DA992DA3A14413823519E4C0FFEAD27E477878A30"
+    },
+    {
+      "path": "HitFactorScreen.before.kt.snapshot",
+      "bytes": 13348,
+      "sha256": "332BFFACB66FEF3338FF6E34842FEBB030A23744070E7BFFE4838C01AAA1D7F1"
+    },
+    {
+      "path": "preservation.json",
+      "bytes": 563,
+      "sha256": "DCA79920418113087BA903EE59CCE23620A9AA937FD9208B9EF1837AD1A333F8"
+    },
+    {
+      "path": "red-normal-elevated-exit.txt",
+      "bytes": 2,
+      "sha256": "4355A46B19D348DC2F57C046F8EF63D4538EBB936000F3C9EE954A27460DD865"
+    },
+    {
+      "path": "red-normal-elevated-runner.txt",
+      "bytes": 2054,
+      "sha256": "BFD4D0CD98DD13C6D2F9E053ED719A7F4F5950C5226C6B0A5FE5F58EF11325F4"
+    },
+    {
+      "path": "red-normal-exit.txt",
+      "bytes": 2,
+      "sha256": "F0B5C2C2211C8D67ED15E75E656C7862D086E9245420892A7DE62CD9EC582A06"
+    },
+    {
+      "path": "red-normal-runner.txt",
+      "bytes": 858,
+      "sha256": "2B0C084DA1C15FCCAD8A31893BE129BE70405222E0312504BA088289DC11343E"
+    },
+    {
+      "path": "red-tests.xml",
+      "bytes": 55759,
+      "sha256": "C9142AD26956CC28A498B5363DA867E8A74E816694503C8E065B393C51353AC5"
+    },
+    {
+      "path": "results-summary.json",
+      "bytes": 1868,
+      "sha256": "D619EE64A439C5AF711B510B8DF691D7402A5F6445A9CC5D90117AFF6C470C9D"
+    },
+    {
+      "path": "packet-manifest.json",
+      "bytes": 5278,
+      "sha256": "58A75648F4D956EC17DCE85D04636A01169FD81AF3A26E1F9AC1FB4002A30E50"
+    }
+  ],
+  "views": [
+    {
+      "originalLogicalPath": "docs/audits/math/reference/hitfactor-share-long-v1/compat-HitFactorScoreTest-runner.txt",
+      "archiveEntry": "compat-HitFactorScoreTest-runner.txt",
+      "originalBytes": 94,
+      "originalSha256": "67D6FAD1E8706997A6C0549A6E6A600218ECF1140C1E222AC10E33BEAE8E6B85",
+      "originalEncoding": "UTF-16LE with FFFE BOM",
+      "livePath": "docs/audits/math/reference/hitfactor-share-long-v1/compat-HitFactorScoreTest-runner.txt",
+      "liveBytes": 46,
+      "liveSha256": "832A117F279F592EDE3D864A26F3C5D8EB8DBCC467F4C9A20CAFBF73E291F562"
+    },
+    {
+      "originalLogicalPath": "docs/audits/math/reference/hitfactor-share-long-v1/compat-HitFactorTimeBoundaryTest-runner.txt",
+      "archiveEntry": "compat-HitFactorTimeBoundaryTest-runner.txt",
+      "originalBytes": 132,
+      "originalSha256": "AAD7134E6D6E9FB243FAC530AA3DD38C4AB3254044B0371C731E835CE217D589",
+      "originalEncoding": "UTF-16LE with FFFE BOM",
+      "livePath": "docs/audits/math/reference/hitfactor-share-long-v1/compat-HitFactorTimeBoundaryTest-runner.txt",
+      "liveBytes": 65,
+      "liveSha256": "370DA159070E38CEDD7CD296446DE08A79DEDB5AC3EC30EEE038A896EB4264B0"
+    },
+    {
+      "originalLogicalPath": "docs/audits/math/reference/hitfactor-share-long-v1/compat-HitFactorUseCasesTest-runner.txt",
+      "archiveEntry": "compat-HitFactorUseCasesTest-runner.txt",
+      "originalBytes": 102,
+      "originalSha256": "2F1B492F0A0547EB6648D344E46271766D97FB7EFFE8AF230C2312E063BB611D",
+      "originalEncoding": "UTF-16LE with FFFE BOM",
+      "livePath": "docs/audits/math/reference/hitfactor-share-long-v1/compat-HitFactorUseCasesTest-runner.txt",
+      "liveBytes": 50,
+      "liveSha256": "50C7B2CE3CCBC8CE7891AC9BBCFE258C90AA1D3BF2B2562B83EE9CE938E15329"
+    },
+    {
+      "originalLogicalPath": "docs/audits/math/reference/hitfactor-share-long-v1/compat-HitFactorViewModelTest-runner.txt",
+      "archiveEntry": "compat-HitFactorViewModelTest-runner.txt",
+      "originalBytes": 126,
+      "originalSha256": "7B1B524C9ACD2A1EF869D9DE5414DC33723BD4CDF3A816D3210228E28BF261D6",
+      "originalEncoding": "UTF-16LE with FFFE BOM",
+      "livePath": "docs/audits/math/reference/hitfactor-share-long-v1/compat-HitFactorViewModelTest-runner.txt",
+      "liveBytes": 62,
+      "liveSha256": "E9EF799D7E6C8BD0005B1D748092E0CCB9A8FD317D3BF1F20FB2C32E55774E66"
+    },
+    {
+      "originalLogicalPath": "docs/audits/math/reference/hitfactor-share-long-v1/green-runner.txt",
+      "archiveEntry": "green-runner.txt",
+      "originalBytes": 142,
+      "originalSha256": "914ECD8B4D18D18574100675EBC42BE21AB75670C16467344907166FA5B33C7B",
+      "originalEncoding": "UTF-16LE with FFFE BOM",
+      "livePath": "docs/audits/math/reference/hitfactor-share-long-v1/green-runner.txt",
+      "liveBytes": 70,
+      "liveSha256": "547D00F796B46ECE299DDDCAFBF2BFAD7DF1B5833E6336BB8C8702C750DDEE01"
+    },
+    {
+      "originalLogicalPath": "docs/audits/math/reference/hitfactor-share-long-v1/red-normal-elevated-runner.txt",
+      "archiveEntry": "red-normal-elevated-runner.txt",
+      "originalBytes": 2054,
+      "originalSha256": "BFD4D0CD98DD13C6D2F9E053ED719A7F4F5950C5226C6B0A5FE5F58EF11325F4",
+      "originalEncoding": "UTF-16LE with FFFE BOM",
+      "livePath": "docs/audits/math/reference/hitfactor-share-long-v1/red-normal-elevated-runner.txt",
+      "liveBytes": 1026,
+      "liveSha256": "7822EDCAFE5F7AC8E43DC96112BA686C4861CF31D4E32F2C538C04AF49604006"
+    },
+    {
+      "originalLogicalPath": "docs/audits/math/reference/hitfactor-share-long-v1/red-normal-runner.txt",
+      "archiveEntry": "red-normal-runner.txt",
+      "originalBytes": 858,
+      "originalSha256": "2B0C084DA1C15FCCAD8A31893BE129BE70405222E0312504BA088289DC11343E",
+      "originalEncoding": "UTF-16LE with FFFE BOM",
+      "livePath": "docs/audits/math/reference/hitfactor-share-long-v1/red-normal-runner.txt",
+      "liveBytes": 428,
+      "liveSha256": "B78552B9923E666719AB8365E095A8C3F831711B18E33557E1F9C89CD2621803"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+PASS: MovingTargetSpeedDisplayTest (unit, :app)

@@ -1,0 +1,49 @@
+--- docs\audits\math\reference\w03-tooling-before-common.ps1
++++ scripts/agent/common.ps1
+@@ -271,7 +271,36 @@
+     if ($coords.Count -ne 4 -or $coords[2] -le $coords[0] -or $coords[3] -le $coords[1]) { throw "Invalid bounds: $Bounds" }
+     @([int](($coords[0]+$coords[2])/2), [int](($coords[1]+$coords[3])/2))
+ }
+-function Get-AgentTestPlan([string]$Root, [string]$Module, [string]$TestClass, [string]$Kind) {
++function Resolve-AgentTestInitScript([string]$Root, [string]$InitScript) {
++    $workspace = Resolve-Path -LiteralPath $Root -ErrorAction Stop
++    if ($workspace.Provider.Name -ne 'FileSystem') { throw 'Workspace must use FileSystem' }
++    $candidate = if ([System.IO.Path]::IsPathRooted($InitScript) -or $InitScript -match '^[^\\/]+:') {
++        $InitScript
++    } else { Join-Path $workspace.ProviderPath $InitScript }
++    $resolved = Resolve-Path -LiteralPath $candidate -ErrorAction Stop
++    if ($resolved.Provider.Name -ne 'FileSystem') { throw 'InitScript must use FileSystem' }
++    $item = Get-Item -LiteralPath $resolved.ProviderPath -ErrorAction Stop
++    if ($item.PSIsContainer) { throw 'InitScript must be an existing file' }
++    $workspacePath = [System.IO.Path]::GetFullPath($workspace.ProviderPath).TrimEnd('\','/')
++    $absolute = [System.IO.Path]::GetFullPath($item.FullName)
++    $comparison = if ($env:OS -eq 'Windows_NT') { [System.StringComparison]::OrdinalIgnoreCase } else { [System.StringComparison]::Ordinal }
++    if (-not $absolute.StartsWith($workspacePath + [System.IO.Path]::DirectorySeparatorChar, $comparison)) {
++        throw 'InitScript must remain inside the workspace'
++    }
++    # Reject links/junctions, including ancestors, rather than accepting an escape
++    # through a lexically workspace-contained path.
++    $cursor = $item
++    while ($null -ne $cursor) {
++        if (($cursor.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
++            throw 'InitScript path must not traverse links or junctions'
++        }
++        if ($cursor.FullName.Equals($workspacePath, $comparison)) { break }
++        $cursor = if ($cursor -is [System.IO.FileInfo]) { $cursor.Directory } else { $cursor.Parent }
++    }
++    $absolute
++}
++function Get-AgentTestPlan([string]$Root, [string]$Module, [string]$TestClass, [string]$Kind,
++    [string]$InitScript = '', [bool]$NoConfigurationCache = $false) {
+     if ($TestClass -notmatch '^[\w.$*?#]+$') { throw 'Use a class/method selector without shell characters or whitespace' }
+     # A package or method name must not make a wildcard-only class look targeted.
+     # Named test classes use the usual capitalized JVM type convention; allow a
+@@ -309,6 +338,8 @@
+         $task = "${Module}:connectedDebugAndroidTest"
+         $arguments = @($task,"-Pandroid.testInstrumentationRunnerArguments.class=$TestClass",'-q')
+     } else { $task = "${Module}:testDebugUnitTest"; $arguments = @($task,'--tests',$TestClass,'-q') }
++    if ($InitScript) { $arguments += @('--init-script', (Resolve-AgentTestInitScript $Root $InitScript)) }
++    if ($NoConfigurationCache) { $arguments += '--no-configuration-cache' }
+     [pscustomobject]@{ Module=$Module; Kind=$Kind; Task=$task; Arguments=$arguments }
+ }
+ function Get-AgentArtemisArguments([string]$Mode, [string]$Task, [string]$Profile, [string]$Device) {

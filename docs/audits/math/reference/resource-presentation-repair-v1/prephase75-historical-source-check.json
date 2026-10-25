@@ -1,0 +1,452 @@
+[
+  {
+    "path": "core/common/src/main/res/values-af/strings.xml",
+    "historical": "8606670cd3e9c5fa6c3f61446ad456cfe8db9b0b92b5e24970d5d4d3411a24aa",
+    "current": "8606670cd3e9c5fa6c3f61446ad456cfe8db9b0b92b5e24970d5d4d3411a24aa",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-am/strings.xml",
+    "historical": "dc8cd6e9697b43fbc708057df26234ea47631d432e66eb7fad0a269e62f14102",
+    "current": "dc8cd6e9697b43fbc708057df26234ea47631d432e66eb7fad0a269e62f14102",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ar-rEG/strings.xml",
+    "historical": "4b4806ee5fa1b77ee7a6b5260549a4e0bbf5654190952c39f62c7a44923f1c88",
+    "current": "4b4806ee5fa1b77ee7a6b5260549a4e0bbf5654190952c39f62c7a44923f1c88",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ar-rIL/strings.xml",
+    "historical": "4b4806ee5fa1b77ee7a6b5260549a4e0bbf5654190952c39f62c7a44923f1c88",
+    "current": "4b4806ee5fa1b77ee7a6b5260549a4e0bbf5654190952c39f62c7a44923f1c88",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ar-rIQ/strings.xml",
+    "historical": "4b4806ee5fa1b77ee7a6b5260549a4e0bbf5654190952c39f62c7a44923f1c88",
+    "current": "4b4806ee5fa1b77ee7a6b5260549a4e0bbf5654190952c39f62c7a44923f1c88",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ar-rLB/strings.xml",
+    "historical": "4b4806ee5fa1b77ee7a6b5260549a4e0bbf5654190952c39f62c7a44923f1c88",
+    "current": "4b4806ee5fa1b77ee7a6b5260549a4e0bbf5654190952c39f62c7a44923f1c88",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ar-rMA/strings.xml",
+    "historical": "4b4806ee5fa1b77ee7a6b5260549a4e0bbf5654190952c39f62c7a44923f1c88",
+    "current": "4b4806ee5fa1b77ee7a6b5260549a4e0bbf5654190952c39f62c7a44923f1c88",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ar-rSD/strings.xml",
+    "historical": "4b4806ee5fa1b77ee7a6b5260549a4e0bbf5654190952c39f62c7a44923f1c88",
+    "current": "4b4806ee5fa1b77ee7a6b5260549a4e0bbf5654190952c39f62c7a44923f1c88",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ar/strings.xml",
+    "historical": "4b4806ee5fa1b77ee7a6b5260549a4e0bbf5654190952c39f62c7a44923f1c88",
+    "current": "4b4806ee5fa1b77ee7a6b5260549a4e0bbf5654190952c39f62c7a44923f1c88",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-az/strings.xml",
+    "historical": "ca52227e7b2f9d472fad5f9a59659715105aeaf45c20c6b17d3a102f3528a561",
+    "current": "ca52227e7b2f9d472fad5f9a59659715105aeaf45c20c6b17d3a102f3528a561",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-be/strings.xml",
+    "historical": "2c97151f70398db12a1b645220dd8400f765fa6fe6ba306d65910b5bf6501f7f",
+    "current": "2c97151f70398db12a1b645220dd8400f765fa6fe6ba306d65910b5bf6501f7f",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-bg/strings.xml",
+    "historical": "246f7e630c4fa4e79ac0025e615d35dc187f01fdeff2362ed8fff688ca71adc0",
+    "current": "246f7e630c4fa4e79ac0025e615d35dc187f01fdeff2362ed8fff688ca71adc0",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-bn/strings.xml",
+    "historical": "93642462684c413dcc21c74f1b128f3a6d9c1280878453e666e3b5d679ee0e7b",
+    "current": "93642462684c413dcc21c74f1b128f3a6d9c1280878453e666e3b5d679ee0e7b",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ca/strings.xml",
+    "historical": "2e4f59866fdcb406d6a1e9143fc1056543f2c5e4e7ef81b32abf181e367dfc8d",
+    "current": "2e4f59866fdcb406d6a1e9143fc1056543f2c5e4e7ef81b32abf181e367dfc8d",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-cs/strings.xml",
+    "historical": "922a533f8730b40aa791a2319faee7df74e37476e38c8aa1e00812b2ace511de",
+    "current": "922a533f8730b40aa791a2319faee7df74e37476e38c8aa1e00812b2ace511de",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-da/strings.xml",
+    "historical": "516d53cf08919a2ead46be9742b0c3ccce278707b9eb4262c9d684b653c90125",
+    "current": "516d53cf08919a2ead46be9742b0c3ccce278707b9eb4262c9d684b653c90125",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-de/strings.xml",
+    "historical": "2976869d4272704f8aa51328df16617e6ae669db6fc746ad3012c7c1ed02263c",
+    "current": "2976869d4272704f8aa51328df16617e6ae669db6fc746ad3012c7c1ed02263c",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-el/strings.xml",
+    "historical": "21f576c0b8bb9c9aa3e7a64e77f6d647b4339671b62fa5dd057cabec873e763e",
+    "current": "21f576c0b8bb9c9aa3e7a64e77f6d647b4339671b62fa5dd057cabec873e763e",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-en-rGB/strings.xml",
+    "historical": "bfdc9ddb5014bc6f680020f86390988a182f82081fb6889200764fff822b45eb",
+    "current": "bfdc9ddb5014bc6f680020f86390988a182f82081fb6889200764fff822b45eb",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-en-rUS/strings.xml",
+    "historical": "a95c8ee26679961c02981691abb7a435df713de42985f562f52666f426bd46d0",
+    "current": "a95c8ee26679961c02981691abb7a435df713de42985f562f52666f426bd46d0",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-es/strings.xml",
+    "historical": "96cf6f484dc00cb694c59026571dd09c9814d3fb0e84570da2774de44e5740d0",
+    "current": "96cf6f484dc00cb694c59026571dd09c9814d3fb0e84570da2774de44e5740d0",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-et/strings.xml",
+    "historical": "ccec9b409574762e1abf7bb1c939eb60a4255bcc4ff12e4db3eac1b65f751c0f",
+    "current": "ccec9b409574762e1abf7bb1c939eb60a4255bcc4ff12e4db3eac1b65f751c0f",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-fa/strings.xml",
+    "historical": "fa9ffeeb543bf68e69a4d7083a941e2b716459e19f90c22d1fb4b20af0b27f81",
+    "current": "fa9ffeeb543bf68e69a4d7083a941e2b716459e19f90c22d1fb4b20af0b27f81",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-fi/strings.xml",
+    "historical": "79a5ed41f6ba310a87d987417e73e3b509f0451122e297f309b75c0100e35000",
+    "current": "79a5ed41f6ba310a87d987417e73e3b509f0451122e297f309b75c0100e35000",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-fil/strings.xml",
+    "historical": "9c2a55886d1c4a5a3e28b27fafde864a848685532c3c1b5b6e69759d9f60ac5c",
+    "current": "9c2a55886d1c4a5a3e28b27fafde864a848685532c3c1b5b6e69759d9f60ac5c",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-fr/strings.xml",
+    "historical": "fe20c982e119a4ddc24c20f12305d8159765802e3cc53e7f51445ea3fb1d825d",
+    "current": "fe20c982e119a4ddc24c20f12305d8159765802e3cc53e7f51445ea3fb1d825d",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-gu/strings.xml",
+    "historical": "f070644c895f7cfbca7a5bfacacb3de564dbe7030552d4e9fd55564f95ef821e",
+    "current": "f070644c895f7cfbca7a5bfacacb3de564dbe7030552d4e9fd55564f95ef821e",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-he/strings.xml",
+    "historical": "c74a0d53c50e1bbfb80fbab452c18d1b8cbf4342e94d432ad8fb7afc60179424",
+    "current": "c74a0d53c50e1bbfb80fbab452c18d1b8cbf4342e94d432ad8fb7afc60179424",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-hi/strings.xml",
+    "historical": "792b54e0775149dbc419147418a96dfc006a5c680a03bd50e0cc53e37037ba84",
+    "current": "792b54e0775149dbc419147418a96dfc006a5c680a03bd50e0cc53e37037ba84",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-hr/strings.xml",
+    "historical": "54193f2ae0ac90adb833f2c4968b292dc99d2de89196b9891fd49f143d7c4724",
+    "current": "54193f2ae0ac90adb833f2c4968b292dc99d2de89196b9891fd49f143d7c4724",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-hu/strings.xml",
+    "historical": "26312d361124632fa0807189dbb4ac22f85f620f340c184cc0afdfff816f313b",
+    "current": "26312d361124632fa0807189dbb4ac22f85f620f340c184cc0afdfff816f313b",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-hy/strings.xml",
+    "historical": "1a4b3da22fde483305fc8dc770de342308ff47983faa032e3c83eca8af61c2b4",
+    "current": "1a4b3da22fde483305fc8dc770de342308ff47983faa032e3c83eca8af61c2b4",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-id/strings.xml",
+    "historical": "643c9ba30b2647c45aa5c204268dffa0a6b7cdd2d5b7c9d6453797f7e7d8d1aa",
+    "current": "643c9ba30b2647c45aa5c204268dffa0a6b7cdd2d5b7c9d6453797f7e7d8d1aa",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-in/strings.xml",
+    "historical": "643c9ba30b2647c45aa5c204268dffa0a6b7cdd2d5b7c9d6453797f7e7d8d1aa",
+    "current": "643c9ba30b2647c45aa5c204268dffa0a6b7cdd2d5b7c9d6453797f7e7d8d1aa",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-it/strings.xml",
+    "historical": "289153555fe09f7a3dc2249efdbdff53a71a561ef194501f252ae4ccc0788d6f",
+    "current": "289153555fe09f7a3dc2249efdbdff53a71a561ef194501f252ae4ccc0788d6f",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-iw/strings.xml",
+    "historical": "c74a0d53c50e1bbfb80fbab452c18d1b8cbf4342e94d432ad8fb7afc60179424",
+    "current": "c74a0d53c50e1bbfb80fbab452c18d1b8cbf4342e94d432ad8fb7afc60179424",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ja/strings.xml",
+    "historical": "c8ae80595a32f565034bc2239b1fc9791bd5cf34fbf8055c974503b252ed6089",
+    "current": "c8ae80595a32f565034bc2239b1fc9791bd5cf34fbf8055c974503b252ed6089",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ka/strings.xml",
+    "historical": "7a37361a7388ac71ba6cffb91867ad283cb8a80b7ebb14b022503ef7e5ecd62b",
+    "current": "7a37361a7388ac71ba6cffb91867ad283cb8a80b7ebb14b022503ef7e5ecd62b",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-kk/strings.xml",
+    "historical": "d6bb3e04469252ce75b9c39fd04981d47b124c350e8f577edec57637868a5a26",
+    "current": "d6bb3e04469252ce75b9c39fd04981d47b124c350e8f577edec57637868a5a26",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-km/strings.xml",
+    "historical": "1f90140620bd6ce50098d5dbdb8f73cb1204f12155dab2418a0eda8b68c629ab",
+    "current": "1f90140620bd6ce50098d5dbdb8f73cb1204f12155dab2418a0eda8b68c629ab",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-kn/strings.xml",
+    "historical": "09338c6d4203a1ae9d33f0552e4e5cf9e5b36b1937bc4bdbaca74c968a9389e2",
+    "current": "09338c6d4203a1ae9d33f0552e4e5cf9e5b36b1937bc4bdbaca74c968a9389e2",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ko/strings.xml",
+    "historical": "f8da60507fedb3220f638e81740cdd819acc26365b2347af656be62ddc554479",
+    "current": "f8da60507fedb3220f638e81740cdd819acc26365b2347af656be62ddc554479",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-lt/strings.xml",
+    "historical": "66b7691106d4c98cfbf9e8141f1e6228d6e1a0c62749093f4b317bf59e8bd0be",
+    "current": "66b7691106d4c98cfbf9e8141f1e6228d6e1a0c62749093f4b317bf59e8bd0be",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-lv/strings.xml",
+    "historical": "d75ce3ceefa0aef09653035faefe417ccf61ea5e5eadcf6a0fe9a6f6165b5ad6",
+    "current": "d75ce3ceefa0aef09653035faefe417ccf61ea5e5eadcf6a0fe9a6f6165b5ad6",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ml/strings.xml",
+    "historical": "14ba1a924371e3bd605eb655c4b9532067f3a30ac1439b398b81127a4f38a8ca",
+    "current": "14ba1a924371e3bd605eb655c4b9532067f3a30ac1439b398b81127a4f38a8ca",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-mr/strings.xml",
+    "historical": "ab4506454a780b7c267ed8de39463ab566fc0ae2125309a97428cfcb1aee503a",
+    "current": "ab4506454a780b7c267ed8de39463ab566fc0ae2125309a97428cfcb1aee503a",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ms/strings.xml",
+    "historical": "1c191c1ce29aa5984c284f3c6f1e29eef36488eb7f42dd01792f0bf7fb107152",
+    "current": "1c191c1ce29aa5984c284f3c6f1e29eef36488eb7f42dd01792f0bf7fb107152",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-my/strings.xml",
+    "historical": "72a2405b44e8c716c0d4d038decaae4b8296b57a9383b043c1ab3cb882beb0bd",
+    "current": "72a2405b44e8c716c0d4d038decaae4b8296b57a9383b043c1ab3cb882beb0bd",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-nb/strings.xml",
+    "historical": "726080a84880387f63617c30d67a0caecf1a3a8725e0a2ef4803d119a234191e",
+    "current": "726080a84880387f63617c30d67a0caecf1a3a8725e0a2ef4803d119a234191e",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ne/strings.xml",
+    "historical": "6de1e261332829feb79048271f01f03f2b861534c59e3a7adde5ebfe0d8aebaa",
+    "current": "6de1e261332829feb79048271f01f03f2b861534c59e3a7adde5ebfe0d8aebaa",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-nl/strings.xml",
+    "historical": "1f145f39f8abfac7d378d97b4c18532e01394a74356ccb375f4b12f77ae03858",
+    "current": "1f145f39f8abfac7d378d97b4c18532e01394a74356ccb375f4b12f77ae03858",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-no/strings.xml",
+    "historical": "726080a84880387f63617c30d67a0caecf1a3a8725e0a2ef4803d119a234191e",
+    "current": "726080a84880387f63617c30d67a0caecf1a3a8725e0a2ef4803d119a234191e",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-pa/strings.xml",
+    "historical": "4790a57b3c9a8664789fe9d605ca92e2566b988037efb77b63028fc2cc29f426",
+    "current": "4790a57b3c9a8664789fe9d605ca92e2566b988037efb77b63028fc2cc29f426",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-pl/strings.xml",
+    "historical": "ce0c75ba8c17a40f49a4a17a20f5312ff8e806aa89d12a0cf993671254366bd1",
+    "current": "ce0c75ba8c17a40f49a4a17a20f5312ff8e806aa89d12a0cf993671254366bd1",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-pt/strings.xml",
+    "historical": "0b8c5c4840bf287793e13baae7e47d7f6e0a691c89a02def02eede4e37746181",
+    "current": "0b8c5c4840bf287793e13baae7e47d7f6e0a691c89a02def02eede4e37746181",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ro/strings.xml",
+    "historical": "f9c9d8263de51b0f067cd318c35013506c280f5cee4e6d4569bf30f2f908e1b8",
+    "current": "f9c9d8263de51b0f067cd318c35013506c280f5cee4e6d4569bf30f2f908e1b8",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ru/strings.xml",
+    "historical": "b0ac2bb9eba62c74817ec579c25d359078a8b60cb9764f05d40e78a6b5973bd4",
+    "current": "b0ac2bb9eba62c74817ec579c25d359078a8b60cb9764f05d40e78a6b5973bd4",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-si/strings.xml",
+    "historical": "c7031dbb2da72e5c9722fced03d3961e4ecfb0ee72f1bcb49e5e7ab4dad4fb93",
+    "current": "c7031dbb2da72e5c9722fced03d3961e4ecfb0ee72f1bcb49e5e7ab4dad4fb93",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-sk/strings.xml",
+    "historical": "d2d91f0b86dba4f99973a04863f836063fe3e0b280b2f27e9d18dc1e79944e24",
+    "current": "d2d91f0b86dba4f99973a04863f836063fe3e0b280b2f27e9d18dc1e79944e24",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-sl/strings.xml",
+    "historical": "48b4b31bcfbe416454c58d9ab5518d9c40d13197b20049f03aff7f6e2e7c3ee0",
+    "current": "48b4b31bcfbe416454c58d9ab5518d9c40d13197b20049f03aff7f6e2e7c3ee0",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-sr/strings.xml",
+    "historical": "e9ab03c0152d62fcd65210c27ea722cb64c74ba393a80cf2b037489520c63f18",
+    "current": "e9ab03c0152d62fcd65210c27ea722cb64c74ba393a80cf2b037489520c63f18",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-sv/strings.xml",
+    "historical": "e301b37af9ff885ee87eab5e5f2bd7caee0959447376d37d90bbfe0fbd3dde0c",
+    "current": "e301b37af9ff885ee87eab5e5f2bd7caee0959447376d37d90bbfe0fbd3dde0c",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-sw/strings.xml",
+    "historical": "cd826ffd2d1d3779598e2dc181b29586c990f9df6028c047f4f923e9209489c5",
+    "current": "cd826ffd2d1d3779598e2dc181b29586c990f9df6028c047f4f923e9209489c5",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ta/strings.xml",
+    "historical": "3305655687f8604f5226321625c1d5f5139b30c88c5626f4802f91c60f382646",
+    "current": "3305655687f8604f5226321625c1d5f5139b30c88c5626f4802f91c60f382646",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-te/strings.xml",
+    "historical": "a6b730abab8f955f1b72d21da4602f703a8a8ef91587e1fa212e05efbc92a458",
+    "current": "a6b730abab8f955f1b72d21da4602f703a8a8ef91587e1fa212e05efbc92a458",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-th/strings.xml",
+    "historical": "e045139a16413a744576df45db95870d08254c1e7456674f9597808fae6c0980",
+    "current": "e045139a16413a744576df45db95870d08254c1e7456674f9597808fae6c0980",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-tl/strings.xml",
+    "historical": "9c2a55886d1c4a5a3e28b27fafde864a848685532c3c1b5b6e69759d9f60ac5c",
+    "current": "9c2a55886d1c4a5a3e28b27fafde864a848685532c3c1b5b6e69759d9f60ac5c",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-tr/strings.xml",
+    "historical": "0eaee766250fa78b26a350002514aa19a9567705ac9c54bee76ed1be3f2abd19",
+    "current": "0eaee766250fa78b26a350002514aa19a9567705ac9c54bee76ed1be3f2abd19",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-uk/strings.xml",
+    "historical": "b12acef134242847b9eec34ef3d78392e50508c33994bc4a7d819507206d0321",
+    "current": "b12acef134242847b9eec34ef3d78392e50508c33994bc4a7d819507206d0321",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-ur/strings.xml",
+    "historical": "9d9059bb58c04345b6197bdb5ff38cfcacb65c5aef54386aa884966d18bc484c",
+    "current": "9d9059bb58c04345b6197bdb5ff38cfcacb65c5aef54386aa884966d18bc484c",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-uz/strings.xml",
+    "historical": "fce53ecb28c9ab11752ed32ee6ad323dec7a30a2cbfde40861a467fd0cf6ae1c",
+    "current": "fce53ecb28c9ab11752ed32ee6ad323dec7a30a2cbfde40861a467fd0cf6ae1c",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-vi/strings.xml",
+    "historical": "c3b7f640a9326769f13af864e2b3b63239c1903b5f0a8f61e8ac9521337a1037",
+    "current": "c3b7f640a9326769f13af864e2b3b63239c1903b5f0a8f61e8ac9521337a1037",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-zh-rCN/strings.xml",
+    "historical": "617223ee4cf850a7d3d5e134f2eca8538df07d6e39b1d879c5c6af4e2348ff86",
+    "current": "617223ee4cf850a7d3d5e134f2eca8538df07d6e39b1d879c5c6af4e2348ff86",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values-zh-rTW/strings.xml",
+    "historical": "ae60b7d03588e4ee9b367ee1406a2930e48dbebfb479fa1cbff09ba8a8fd1e15",
+    "current": "ae60b7d03588e4ee9b367ee1406a2930e48dbebfb479fa1cbff09ba8a8fd1e15",
+    "match": true
+  },
+  {
+    "path": "core/common/src/main/res/values/strings.xml",
+    "historical": "a95c8ee26679961c02981691abb7a435df713de42985f562f52666f426bd46d0",
+    "current": "a95c8ee26679961c02981691abb7a435df713de42985f562f52666f426bd46d0",
+    "match": true
+  }
+]

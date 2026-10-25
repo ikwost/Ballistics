@@ -1,0 +1,296 @@
+S2 resource_sha256=8434233630CAB71EEDBFE99E6A03E24182176926A47EF3D98B337FDF989FA155
+S2 exact21names=r100_calm_control, r100_u4.47_clock0, r100_u4.47_clock3, r100_u4.47_clock9, r100_u30_clock0, r100_u30_clock3, r100_u30_clock9, r800_calm_control, r800_u4.47_clock0, r800_u4.47_clock3, r800_u4.47_clock9, r800_u30_clock0, r800_u30_clock3, r800_u30_clock9, r1000_calm_control, r1000_u4.47_clock0, r1000_u4.47_clock3, r1000_u4.47_clock9, r1000_u30_clock0, r1000_u30_clock3, r1000_u30_clock9; air_relative_speed_mps=DIAGNOSTIC_ONLY
+vector/r100_calm_control/drop_m expected=1.1081176499759494E-5 actual=1.0868140081757234E-5 signed_error=-2.1303641800225997E-7 absolute_error=2.1303641800225997E-7 tolerance=0.002 status=PASS
+vector/r100_calm_control/lateral_m expected=-6.077083754000983E-7 actual=-6.077072785413727E-7 signed_error=1.096858725554143E-12 absolute_error=1.096858725554143E-12 tolerance=0.002 status=PASS
+vector/r100_calm_control/speed_mps expected=740.9621082220154 actual=740.9621119896018 signed_error=3.767586349567864E-6 absolute_error=3.767586349567864E-6 tolerance=0.02 status=PASS
+vector/r100_calm_control/air_relative_speed_mps expected=740.9621082220154 actual=740.9621119896018 signed_error=3.767586349567864E-6 absolute_error=3.767586349567864E-6 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r100_calm_control/time_s expected=0.12988891872771055 actual=0.1298889310980375 signed_error=1.2370326957222844E-8 absolute_error=1.2370326957222844E-8 tolerance=2.0E-5 status=PASS
+vector/r100_calm_control/mach expected=2.1744770633914308 actual=2.1744770744480424 signed_error=1.1056611626258928E-8 absolute_error=1.1056611626258928E-8 tolerance=1.0E-4 status=PASS
+vector/r100_calm_control/energy_j expected=2988.4017720569695 actual=2988.4018024473544 signed_error=3.0390384836209705E-5 absolute_error=3.0390384836209705E-5 tolerance=0.15 status=PASS
+public/r100_calm_control/drop_m expected=1.1081176499759494E-5 actual=1.487749395892024E-5 signed_error=3.796317459160746E-6 absolute_error=3.796317459160746E-6 tolerance=0.002 status=PASS
+public/r100_calm_control/speed_mps expected=740.9621082220154 actual=740.9620971679688 signed_error=-1.1054046694880526E-5 absolute_error=1.1054046694880526E-5 tolerance=0.02 status=PASS
+public/r100_calm_control/time_s expected=0.12988891872771055 actual=0.12988893687725067 signed_error=1.8149540120804275E-8 absolute_error=1.8149540120804275E-8 tolerance=2.0E-5 status=PASS
+public/r100_calm_control/mach expected=2.1744770633914308 actual=2.1744771003723145 signed_error=3.698088368864205E-8 absolute_error=3.698088368864205E-8 tolerance=1.0E-4 status=PASS
+public/r100_calm_control/energy_j expected=2988.4017720569695 actual=2988.401611328125 signed_error=-1.6072884454843006E-4 absolute_error=1.6072884454843006E-4 tolerance=0.15 status=PASS
+transport/r100_calm_control full_solution_equal=true (transport-only)
+S2 row_complete=r100_calm_control
+vector/r100_u4.47_clock0/drop_m expected=-1.2836897738218695E-5 actual=-1.2977047797789796E-5 signed_error=-1.401500595711011E-7 absolute_error=1.401500595711011E-7 tolerance=0.002 status=PASS
+vector/r100_u4.47_clock0/lateral_m expected=-6.078277317659799E-7 actual=-6.078270093873264E-7 signed_error=7.223786534515275E-13 absolute_error=7.223786534515275E-13 tolerance=0.002 status=PASS
+vector/r100_u4.47_clock0/speed_mps expected=740.4342511253078 actual=740.4342539695258 signed_error=2.844217988240416E-6 absolute_error=2.844217988240416E-6 tolerance=0.02 status=PASS
+vector/r100_u4.47_clock0/air_relative_speed_mps expected=744.9042506372566 actual=744.9042534814746 signed_error=2.844217988240416E-6 absolute_error=2.844217988240416E-6 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r100_u4.47_clock0/time_s expected=0.12993482695217226 actual=0.12993483507656234 signed_error=8.124390077357546E-9 absolute_error=8.124390077357546E-9 tolerance=2.0E-5 status=PASS
+vector/r100_u4.47_clock0/mach expected=2.186045938732619 actual=2.1860459470794518 signed_error=8.346832558459027E-9 absolute_error=8.346832558459027E-9 tolerance=1.0E-4 status=PASS
+vector/r100_u4.47_clock0/energy_j expected=2984.145448601506 actual=2984.145471527405 signed_error=2.292589897479047E-5 absolute_error=2.292589897479047E-5 tolerance=0.15 status=PASS
+public/r100_u4.47_clock0/drop_m expected=-1.2836897738218695E-5 actual=-8.966813911683858E-6 signed_error=3.870083826534837E-6 absolute_error=3.870083826534837E-6 tolerance=0.002 status=PASS
+public/r100_u4.47_clock0/speed_mps expected=740.4342511253078 actual=740.4342041015625 signed_error=-4.702374531007081E-5 absolute_error=4.702374531007081E-5 tolerance=0.02 status=PASS
+public/r100_u4.47_clock0/time_s expected=0.12993482695217226 actual=0.12993483245372772 signed_error=5.501555461195906E-9 absolute_error=5.501555461195906E-9 tolerance=2.0E-5 status=PASS
+public/r100_u4.47_clock0/mach expected=2.186045938732619 actual=2.1860458850860596 signed_error=-5.36465596390201E-8 absolute_error=5.36465596390201E-8 tolerance=1.0E-4 status=PASS
+public/r100_u4.47_clock0/energy_j expected=2984.145448601506 actual=2984.144775390625 signed_error=-6.732108809046622E-4 absolute_error=6.732108809046622E-4 tolerance=0.15 status=PASS
+transport/r100_u4.47_clock0 full_solution_equal=true (transport-only)
+S2 row_complete=r100_u4.47_clock0
+vector/r100_u4.47_clock3/drop_m expected=1.0906437983371353E-5 actual=1.0693477418112789E-5 signed_error=-2.129605652585639E-7 absolute_error=2.129605652585639E-7 tolerance=0.002 status=PASS
+vector/r100_u4.47_clock3/lateral_m expected=-0.021853883424226752 actual=-0.021853938639493493 signed_error=-5.5215266740737956E-8 absolute_error=5.5215266740737956E-8 tolerance=0.002 status=PASS
+vector/r100_u4.47_clock3/speed_mps expected=740.9616677437928 actual=740.9616715489118 signed_error=3.805119035860116E-6 absolute_error=3.805119035860116E-6 tolerance=0.02 status=PASS
+vector/r100_u4.47_clock3/air_relative_speed_mps expected=740.9731606745414 actual=740.9731644797299 signed_error=3.805188498517964E-6 absolute_error=3.805188498517964E-6 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r100_u4.47_clock3/time_s expected=0.1298889641515995 actual=0.12988897650425357 signed_error=1.2352654066294377E-8 absolute_error=1.2352654066294377E-8 tolerance=2.0E-5 status=PASS
+vector/r100_u4.47_clock3/mach expected=2.174509498659369 actual=2.17450950982633 signed_error=1.116696113356852E-8 absolute_error=1.116696113356852E-8 tolerance=1.0E-4 status=PASS
+vector/r100_u4.47_clock3/energy_j expected=2988.398219039898 actual=2988.3982497330135 signed_error=3.0693115604663035E-5 absolute_error=3.0693115604663035E-5 tolerance=0.15 status=PASS
+public/r100_u4.47_clock3/drop_m expected=1.0906437983371353E-5 actual=1.470282906666398E-5 signed_error=3.7963910832926276E-6 absolute_error=3.7963910832926276E-6 tolerance=0.002 status=PASS
+public/r100_u4.47_clock3/speed_mps expected=740.9616677437928 actual=740.9617309570312 signed_error=6.321323849078908E-5 absolute_error=6.321323849078908E-5 tolerance=0.02 status=PASS
+public/r100_u4.47_clock3/time_s expected=0.1298889641515995 actual=0.12988898158073425 signed_error=1.7429134746560493E-8 absolute_error=1.7429134746560493E-8 tolerance=2.0E-5 status=PASS
+public/r100_u4.47_clock3/mach expected=2.174509498659369 actual=2.1745097637176514 signed_error=2.6505828243372775E-7 absolute_error=2.6505828243372775E-7 tolerance=1.0E-4 status=PASS
+public/r100_u4.47_clock3/energy_j expected=2988.398219039898 actual=2988.398681640625 signed_error=4.626007271326671E-4 absolute_error=4.626007271326671E-4 tolerance=0.15 status=PASS
+transport/r100_u4.47_clock3 full_solution_equal=true (transport-only)
+S2 row_complete=r100_u4.47_clock3
+vector/r100_u4.47_clock9/drop_m expected=1.1179912269368902E-5 actual=1.0966953689973567E-5 signed_error=-2.1295857939533495E-7 absolute_error=2.1295857939533495E-7 tolerance=0.002 status=PASS
+vector/r100_u4.47_clock9/lateral_m expected=0.02185266800838277 actual=0.02185272322636736 signed_error=5.521798459098837E-8 absolute_error=5.521798459098837E-8 tolerance=0.002 status=PASS
+vector/r100_u4.47_clock9/speed_mps expected=740.9616677340314 actual=740.9616715375088 signed_error=3.803477397923416E-6 absolute_error=3.803477397923416E-6 tolerance=0.02 status=PASS
+vector/r100_u4.47_clock9/air_relative_speed_mps expected=740.973160727531 actual=740.9731645310774 signed_error=3.803546405833913E-6 absolute_error=3.803546405833913E-6 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r100_u4.47_clock9/time_s expected=0.12988896415175927 actual=0.129888976504531 signed_error=1.2352771722179412E-8 absolute_error=1.2352771722179412E-8 tolerance=2.0E-5 status=PASS
+vector/r100_u4.47_clock9/mach expected=2.1745094988148757 actual=2.1745095099770175 signed_error=1.1162141877463228E-8 absolute_error=1.1162141877463228E-8 tolerance=1.0E-4 status=PASS
+vector/r100_u4.47_clock9/energy_j expected=2988.3982189611597 actual=2988.3982496410335 signed_error=3.067987381655257E-5 absolute_error=3.067987381655257E-5 tolerance=0.15 status=PASS
+public/r100_u4.47_clock9/drop_m expected=1.1179912269368902E-5 actual=1.4976303791627288E-5 signed_error=3.796391522258386E-6 absolute_error=3.796391522258386E-6 tolerance=0.002 status=PASS
+public/r100_u4.47_clock9/speed_mps expected=740.9616677340314 actual=740.9617309570312 signed_error=6.322299987004953E-5 absolute_error=6.322299987004953E-5 tolerance=0.02 status=PASS
+public/r100_u4.47_clock9/time_s expected=0.12988896415175927 actual=0.12988898158073425 signed_error=1.742897498546725E-8 absolute_error=1.742897498546725E-8 tolerance=2.0E-5 status=PASS
+public/r100_u4.47_clock9/mach expected=2.1745094988148757 actual=2.1745097637176514 signed_error=2.6490277571511456E-7 absolute_error=2.6490277571511456E-7 tolerance=1.0E-4 status=PASS
+public/r100_u4.47_clock9/energy_j expected=2988.3982189611597 actual=2988.398681640625 signed_error=4.6267946527223103E-4 absolute_error=4.6267946527223103E-4 tolerance=0.15 status=PASS
+transport/r100_u4.47_clock9 full_solution_equal=true (transport-only)
+S2 row_complete=r100_u4.47_clock9
+vector/r100_u30_clock0/drop_m expected=-1.530754966952114E-4 actual=-1.5337276065214943E-4 signed_error=-2.9726395693802695E-7 absolute_error=2.9726395693802695E-7 tolerance=0.002 status=PASS
+vector/r100_u30_clock0/lateral_m expected=-6.085246995630855E-7 actual=-6.085231543584624E-7 signed_error=1.5452046230359087E-12 absolute_error=1.5452046230359087E-12 tolerance=0.002 status=PASS
+vector/r100_u30_clock0/speed_mps expected=737.3633635059972 actual=737.3633689077134 signed_error=5.401716180131189E-6 absolute_error=5.401716180131189E-6 tolerance=0.02 status=PASS
+vector/r100_u30_clock0/air_relative_speed_mps expected=767.3633602580762 actual=767.363365659792 signed_error=5.401715725383838E-6 absolute_error=5.401715725383838E-6 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r100_u30_clock0/time_s expected=0.13020320381942851 actual=0.1302032222161329 signed_error=1.8396704382084295E-8 absolute_error=1.8396704382084295E-8 tolerance=2.0E-5 status=PASS
+vector/r100_u30_clock0/mach expected=2.2519559470754924 actual=2.2519559629277293 signed_error=1.5852236856517266E-8 absolute_error=1.5852236856517266E-8 tolerance=1.0E-4 status=PASS
+vector/r100_u30_clock0/energy_j expected=2959.443803864799 actual=2959.4438472249017 signed_error=4.336010260885814E-5 absolute_error=4.336010260885814E-5 tolerance=0.15 status=PASS
+public/r100_u30_clock0/drop_m expected=-1.530754966952114E-4 actual=-1.4935736544430256E-4 signed_error=3.718131250908844E-6 absolute_error=3.718131250908844E-6 tolerance=0.002 status=PASS
+public/r100_u30_clock0/speed_mps expected=737.3633635059972 actual=737.3633422851562 signed_error=-2.122084094935417E-5 absolute_error=2.122084094935417E-5 tolerance=0.02 status=PASS
+public/r100_u30_clock0/time_s expected=0.13020320381942851 actual=0.1302032172679901 signed_error=1.3448561597684261E-8 absolute_error=1.3448561597684261E-8 tolerance=2.0E-5 status=PASS
+public/r100_u30_clock0/mach expected=2.2519559470754924 actual=2.251955986022949 signed_error=3.894745681520817E-8 absolute_error=3.894745681520817E-8 tolerance=1.0E-4 status=PASS
+public/r100_u30_clock0/energy_j expected=2959.443803864799 actual=2959.443359375 signed_error=-4.4448979906519526E-4 absolute_error=4.4448979906519526E-4 tolerance=0.15 status=PASS
+transport/r100_u30_clock0 full_solution_equal=true (transport-only)
+S2 row_complete=r100_u30_clock0
+vector/r100_u30_clock3/drop_m expected=8.452148079068043E-6 actual=8.241932162529733E-6 signed_error=-2.1021591653831045E-7 absolute_error=2.1021591653831045E-7 tolerance=0.002 status=PASS
+vector/r100_u30_clock3/lateral_m expected=-0.14672688148884044 actual=-0.1467272472800048 signed_error=-3.6579116435841996E-7 absolute_error=3.6579116435841996E-7 tolerance=0.002 status=PASS
+vector/r100_u30_clock3/speed_mps expected=740.9422789159056 actual=740.9422826537427 signed_error=3.7378371189333848E-6 absolute_error=3.7378371189333848E-6 tolerance=0.02 status=PASS
+vector/r100_u30_clock3/air_relative_speed_mps expected=741.4597588852013 actual=741.4597626261028 signed_error=3.740901547644171E-6 absolute_error=3.740901547644171E-6 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r100_u30_clock3/time_s expected=0.12989096394533273 actual=0.1298909761384076 signed_error=1.2193074883093402E-8 absolute_error=1.2193074883093402E-8 tolerance=2.0E-5 status=PASS
+vector/r100_u30_clock3/mach expected=2.1759375023810517 actual=2.175937513359352 signed_error=1.0978300490904758E-8 absolute_error=1.0978300490904758E-8 tolerance=1.0E-4 status=PASS
+vector/r100_u30_clock3/energy_j expected=2988.2418255767316 actual=2988.2418557263445 signed_error=3.0149612939567305E-5 absolute_error=3.0149612939567305E-5 tolerance=0.15 status=PASS
+public/r100_u30_clock3/drop_m expected=8.452148079068043E-6 actual=1.2251292355358601E-5 signed_error=3.7991442762905576E-6 absolute_error=3.7991442762905576E-6 tolerance=0.002 status=PASS
+public/r100_u30_clock3/speed_mps expected=740.9422789159056 actual=740.9423217773438 signed_error=4.2861438146246655E-5 absolute_error=4.2861438146246655E-5 tolerance=0.02 status=PASS
+public/r100_u30_clock3/time_s expected=0.12989096394533273 actual=0.12989097833633423 signed_error=1.4391001501579126E-8 absolute_error=1.4391001501579126E-8 tolerance=2.0E-5 status=PASS
+public/r100_u30_clock3/mach expected=2.1759375023810517 actual=2.1759376525878906 signed_error=1.5020683896693754E-7 absolute_error=1.5020683896693754E-7 tolerance=1.0E-4 status=PASS
+public/r100_u30_clock3/energy_j expected=2988.2418255767316 actual=2988.241943359375 signed_error=1.1778264342865441E-4 absolute_error=1.1778264342865441E-4 tolerance=0.15 status=PASS
+transport/r100_u30_clock3 full_solution_equal=true (transport-only)
+S2 row_complete=r100_u30_clock3
+vector/r100_u30_clock9/drop_m expected=1.0288320605356967E-5 actual=1.0078117910322654E-5 signed_error=-2.1020269503431357E-7 absolute_error=2.1020269503431357E-7 tolerance=0.002 status=PASS
+vector/r100_u30_clock9/lateral_m expected=0.14672566611299456 actual=0.14672603192184708 signed_error=3.65808852514915E-7 absolute_error=3.65808852514915E-7 tolerance=0.002 status=PASS
+vector/r100_u30_clock9/speed_mps expected=740.9422788503647 actual=740.9422825847882 signed_error=3.7344235579439555E-6 absolute_error=3.7344235579439555E-6 tolerance=0.02 status=PASS
+vector/r100_u30_clock9/air_relative_speed_mps expected=741.4597592405232 actual=741.459762978006 signed_error=3.7374827570602065E-6 absolute_error=3.7374827570602065E-6 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r100_u30_clock9/time_s expected=0.12989096394640756 actual=0.1298909761399999 signed_error=1.2193592330289604E-8 absolute_error=1.2193592330289604E-8 tolerance=2.0E-5 status=PASS
+vector/r100_u30_clock9/mach expected=2.1759375034238033 actual=2.175937514392071 signed_error=1.0968267627475825E-8 absolute_error=1.0968267627475825E-8 tolerance=1.0E-4 status=PASS
+vector/r100_u30_clock9/energy_j expected=2988.2418250480755 actual=2988.241855170153 signed_error=3.012207753272378E-5 absolute_error=3.012207753272378E-5 tolerance=0.15 status=PASS
+public/r100_u30_clock9/drop_m expected=1.0288320605356967E-5 actual=1.4087470481172204E-5 signed_error=3.7991498758152365E-6 absolute_error=3.7991498758152365E-6 tolerance=0.002 status=PASS
+public/r100_u30_clock9/speed_mps expected=740.9422788503647 actual=740.9423217773438 signed_error=4.292697906294052E-5 absolute_error=4.292697906294052E-5 tolerance=0.02 status=PASS
+public/r100_u30_clock9/time_s expected=0.12989096394640756 actual=0.12989097833633423 signed_error=1.438992666691341E-8 absolute_error=1.438992666691341E-8 tolerance=2.0E-5 status=PASS
+public/r100_u30_clock9/mach expected=2.1759375034238033 actual=2.1759376525878906 signed_error=1.4916408730414332E-7 absolute_error=1.4916408730414332E-7 tolerance=1.0E-4 status=PASS
+public/r100_u30_clock9/energy_j expected=2988.2418250480755 actual=2988.241943359375 signed_error=1.183112995022384E-4 absolute_error=1.183112995022384E-4 tolerance=0.15 status=PASS
+transport/r100_u30_clock9 full_solution_equal=true (transport-only)
+S2 row_complete=r100_u30_clock9
+vector/r800_calm_control/drop_m expected=-7.0453937477355515 actual=-7.045393906983778 signed_error=-1.5924822616142364E-7 absolute_error=1.5924822616142364E-7 tolerance=0.002 status=PASS
+vector/r800_calm_control/lateral_m expected=4.0222703082065756E-4 actual=4.0222704193729664E-4 signed_error=1.1116639076283463E-11 absolute_error=1.1116639076283463E-11 tolerance=0.002 status=PASS
+vector/r800_calm_control/speed_mps expected=405.4703038278459 actual=405.47030161573844 signed_error=-2.2121074607639457E-6 absolute_error=2.2121074607639457E-6 tolerance=0.02 status=PASS
+vector/r800_calm_control/air_relative_speed_mps expected=405.4703038278459 actual=405.47030161573844 signed_error=-2.2121074607639457E-6 absolute_error=2.2121074607639457E-6 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r800_calm_control/time_s expected=1.418004820876138 actual=1.418004825063884 signed_error=4.187745927808351E-9 absolute_error=4.187745927808351E-9 tolerance=2.0E-5 status=PASS
+vector/r800_calm_control/mach expected=1.1899203289567204 actual=1.1899203224649215 signed_error=-6.491798876240296E-9 absolute_error=6.491798876240296E-9 tolerance=1.0E-4 status=PASS
+vector/r800_calm_control/energy_j expected=894.8805967438155 actual=894.8805869794899 signed_error=-9.764325682226627E-6 absolute_error=9.764325682226627E-6 tolerance=0.15 status=PASS
+public/r800_calm_control/drop_m expected=-7.0453937477355515 actual=-7.045361938476563 signed_error=3.1809258988602096E-5 absolute_error=3.1809258988602096E-5 tolerance=0.002 status=PASS
+public/r800_calm_control/speed_mps expected=405.4703038278459 actual=405.4703063964844 signed_error=2.5686384788059513E-6 absolute_error=2.5686384788059513E-6 tolerance=0.02 status=PASS
+public/r800_calm_control/time_s expected=1.418004820876138 actual=1.4180048704147339 signed_error=4.9538595892073545E-8 absolute_error=4.9538595892073545E-8 tolerance=2.0E-5 status=PASS
+public/r800_calm_control/mach expected=1.1899203289567204 actual=1.189920425415039 signed_error=9.645831866578192E-8 absolute_error=9.645831866578192E-8 tolerance=1.0E-4 status=PASS
+public/r800_calm_control/energy_j expected=894.8805967438155 actual=894.880615234375 signed_error=1.8490559455131006E-5 absolute_error=1.8490559455131006E-5 tolerance=0.15 status=PASS
+transport/r800_calm_control full_solution_equal=true (transport-only)
+S2 row_complete=r800_calm_control
+vector/r800_u4.47_clock0/drop_m expected=-7.107318211134542 actual=-7.107318642956685 signed_error=-4.3182214248815853E-7 absolute_error=4.3182214248815853E-7 tolerance=0.002 status=PASS
+vector/r800_u4.47_clock0/lateral_m expected=4.075706806839886E-4 actual=4.075707323892774E-4 signed_error=5.1705288759296836E-11 absolute_error=5.1705288759296836E-11 tolerance=0.002 status=PASS
+vector/r800_u4.47_clock0/speed_mps expected=401.3633321380199 actual=401.36333282109103 signed_error=6.830711072325357E-7 absolute_error=6.830711072325357E-7 tolerance=0.02 status=PASS
+vector/r800_u4.47_clock0/air_relative_speed_mps expected=405.8319773845012 actual=405.8319780675103 signed_error=6.830090910625586E-7 absolute_error=6.830090910625586E-7 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r800_u4.47_clock0/time_s expected=1.4246904699948353 actual=1.4246904834250973 signed_error=1.343026201361397E-8 absolute_error=1.343026201361397E-8 tolerance=2.0E-5 status=PASS
+vector/r800_u4.47_clock0/mach expected=1.1909817204160884 actual=1.1909817224204926 signed_error=2.004404198174825E-9 absolute_error=2.004404198174825E-9 tolerance=1.0E-4 status=PASS
+vector/r800_u4.47_clock0/energy_j expected=876.8440791005427 actual=876.8440820851047 signed_error=2.984562001984159E-6 absolute_error=2.984562001984159E-6 tolerance=0.15 status=PASS
+public/r800_u4.47_clock0/drop_m expected=-7.107318211134542 actual=-7.107286376953125 signed_error=3.183418141716743E-5 absolute_error=3.183418141716743E-5 tolerance=0.002 status=PASS
+public/r800_u4.47_clock0/speed_mps expected=401.3633321380199 actual=401.3633117675781 signed_error=-2.0370441802697314E-5 absolute_error=2.0370441802697314E-5 tolerance=0.02 status=PASS
+public/r800_u4.47_clock0/time_s expected=1.4246904699948353 actual=1.4246904850006104 signed_error=1.500577506696743E-8 absolute_error=1.500577506696743E-8 tolerance=2.0E-5 status=PASS
+public/r800_u4.47_clock0/mach expected=1.1909817204160884 actual=1.1909817457199097 signed_error=2.5303821260536097E-8 absolute_error=2.5303821260536097E-8 tolerance=1.0E-4 status=PASS
+public/r800_u4.47_clock0/energy_j expected=876.8440791005427 actual=876.843994140625 signed_error=-8.495991767176747E-5 absolute_error=8.495991767176747E-5 tolerance=0.15 status=PASS
+transport/r800_u4.47_clock0 full_solution_equal=true (transport-only)
+S2 row_complete=r800_u4.47_clock0
+vector/r800_u4.47_clock3/drop_m expected=-7.045556568767947 actual=-7.04555674082072 signed_error=-1.7205277291765242E-7 absolute_error=1.7205277291765242E-7 tolerance=0.002 status=PASS
+vector/r800_u4.47_clock3/lateral_m expected=-1.8681012903453227 actual=-1.8681013110895457 signed_error=-2.0744223006019524E-8 absolute_error=2.0744223006019524E-8 tolerance=0.002 status=PASS
+vector/r800_u4.47_clock3/speed_mps expected=405.4728560558848 actual=405.4728538681399 signed_error=-2.187744883030973E-6 absolute_error=2.187744883030973E-6 tolerance=0.02 status=PASS
+vector/r800_u4.47_clock3/air_relative_speed_mps expected=405.47319478994416 actual=405.4731926020662 signed_error=-2.1878779534745263E-6 absolute_error=2.1878779534745263E-6 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r800_u4.47_clock3/time_s expected=1.4180104427986884 actual=1.4180104474422646 signed_error=4.643576190233034E-9 absolute_error=4.643576190233034E-9 tolerance=2.0E-5 status=PASS
+vector/r800_u4.47_clock3/mach expected=1.1899288129678514 actual=1.189928806547158 signed_error=-6.420693310360548E-9 absolute_error=6.420693310360548E-9 tolerance=1.0E-4 status=PASS
+vector/r800_u4.47_clock3/energy_j expected=894.8918624099667 actual=894.8918527531179 signed_error=-9.656848874328716E-6 absolute_error=9.656848874328716E-6 tolerance=0.15 status=PASS
+public/r800_u4.47_clock3/drop_m expected=-7.045556568767947 actual=-7.04552490234375 signed_error=3.1666424196608034E-5 absolute_error=3.1666424196608034E-5 tolerance=0.002 status=PASS
+public/r800_u4.47_clock3/speed_mps expected=405.4728560558848 actual=405.47283935546875 signed_error=-1.670041604029393E-5 absolute_error=1.670041604029393E-5 tolerance=0.02 status=PASS
+public/r800_u4.47_clock3/time_s expected=1.4180104427986884 actual=1.4180104732513428 signed_error=3.0452654398160917E-8 absolute_error=3.0452654398160917E-8 tolerance=2.0E-5 status=PASS
+public/r800_u4.47_clock3/mach expected=1.1899288129678514 actual=1.1899287700653076 signed_error=-4.290254373984226E-8 absolute_error=4.290254373984226E-8 tolerance=1.0E-4 status=PASS
+public/r800_u4.47_clock3/energy_j expected=894.8918624099667 actual=894.8917846679688 signed_error=-7.77419979840488E-5 absolute_error=7.77419979840488E-5 tolerance=0.15 status=PASS
+transport/r800_u4.47_clock3 full_solution_equal=true (transport-only)
+S2 row_complete=r800_u4.47_clock3
+vector/r800_u4.47_clock9/drop_m expected=-7.045317748579482 actual=-7.045317920869697 signed_error=-1.7229021498366137E-7 absolute_error=1.7229021498366137E-7 tolerance=0.002 status=PASS
+vector/r800_u4.47_clock9/lateral_m expected=1.8689057421564608 actual=1.8689057630121473 signed_error=2.0855686511112026E-8 absolute_error=2.0855686511112026E-8 tolerance=0.002 status=PASS
+vector/r800_u4.47_clock9/speed_mps expected=405.4728579053711 actual=405.47285575563046 signed_error=-2.149740623735852E-6 absolute_error=2.149740623735852E-6 tolerance=0.02 status=PASS
+vector/r800_u4.47_clock9/air_relative_speed_mps expected=405.47317779493505 actual=405.47317564506324 signed_error=-2.1498718183465826E-6 absolute_error=2.1498718183465826E-6 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r800_u4.47_clock9/time_s expected=1.4180104406339578 actual=1.418010445296639 signed_error=4.662681352129994E-9 absolute_error=4.662681352129994E-9 tolerance=2.0E-5 status=PASS
+vector/r800_u4.47_clock9/mach expected=1.1899287630931585 actual=1.1899287567840007 signed_error=-6.3091578628160505E-9 absolute_error=6.3091578628160505E-9 tolerance=1.0E-4 status=PASS
+vector/r800_u4.47_clock9/energy_j expected=894.8918705737204 actual=894.8918610846246 signed_error=-9.489095873504994E-6 absolute_error=9.489095873504994E-6 tolerance=0.15 status=PASS
+public/r800_u4.47_clock9/drop_m expected=-7.045317748579482 actual=-7.04528564453125 signed_error=3.210404823139612E-5 absolute_error=3.210404823139612E-5 tolerance=0.002 status=PASS
+public/r800_u4.47_clock9/speed_mps expected=405.4728579053711 actual=405.47283935546875 signed_error=-1.8549902335962543E-5 absolute_error=1.8549902335962543E-5 tolerance=0.02 status=PASS
+public/r800_u4.47_clock9/time_s expected=1.4180104406339578 actual=1.4180104732513428 signed_error=3.261738501514344E-8 absolute_error=3.261738501514344E-8 tolerance=2.0E-5 status=PASS
+public/r800_u4.47_clock9/mach expected=1.1899287630931585 actual=1.1899287700653076 signed_error=6.9721490802976405E-9 absolute_error=6.9721490802976405E-9 tolerance=1.0E-4 status=PASS
+public/r800_u4.47_clock9/energy_j expected=894.8918705737204 actual=894.8917846679688 signed_error=-8.590575168909709E-5 absolute_error=8.590575168909709E-5 tolerance=0.15 status=PASS
+transport/r800_u4.47_clock9 full_solution_equal=true (transport-only)
+S2 row_complete=r800_u4.47_clock9
+vector/r800_u30_clock0/drop_m expected=-7.491848172432864 actual=-7.491848425666167 signed_error=-2.5323330365978336E-7 absolute_error=2.5323330365978336E-7 tolerance=0.002 status=PASS
+vector/r800_u30_clock0/lateral_m expected=4.412631764396822E-4 actual=4.4126320144458986E-4 signed_error=2.5004907649658903E-11 absolute_error=2.5004907649658903E-11 tolerance=0.002 status=PASS
+vector/r800_u30_clock0/speed_mps expected=377.31782987976385 actual=377.31782831992416 signed_error=-1.5598396885252441E-6 absolute_error=1.5598396885252441E-6 tolerance=0.02 status=PASS
+vector/r800_u30_clock0/air_relative_speed_mps expected=407.30780152145337 actual=407.3077999611367 signed_error=-1.5603166616529052E-6 absolute_error=1.5603166616529052E-6 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r800_u30_clock0/time_s expected=1.4655446404397925 actual=1.4655446477528322 signed_error=7.313039729339721E-9 absolute_error=7.313039729339721E-9 tolerance=2.0E-5 status=PASS
+vector/r800_u30_clock0/mach expected=1.1953127728407562 actual=1.1953127682617464 signed_error=-4.579009837968329E-9 absolute_error=4.579009837968329E-9 tolerance=1.0E-4 status=PASS
+vector/r800_u30_clock0/energy_j expected=774.9285161146644 actual=774.9285097075236 signed_error=-6.407140745068318E-6 absolute_error=6.407140745068318E-6 tolerance=0.15 status=PASS
+public/r800_u30_clock0/drop_m expected=-7.491848172432864 actual=-7.491815795898438 signed_error=3.2376534425893055E-5 absolute_error=3.2376534425893055E-5 tolerance=0.002 status=PASS
+public/r800_u30_clock0/speed_mps expected=377.31782987976385 actual=377.3178405761719 signed_error=1.0696408025978599E-5 absolute_error=1.0696408025978599E-5 tolerance=0.02 status=PASS
+public/r800_u30_clock0/time_s expected=1.4655446404397925 actual=1.465544581413269 signed_error=-5.902652344680348E-8 absolute_error=5.902652344680348E-8 tolerance=2.0E-5 status=PASS
+public/r800_u30_clock0/mach expected=1.1953127728407562 actual=1.1953128576278687 signed_error=8.478711244208625E-8 absolute_error=8.478711244208625E-8 tolerance=1.0E-4 status=PASS
+public/r800_u30_clock0/energy_j expected=774.9285161146644 actual=774.928466796875 signed_error=-4.931778937589115E-5 absolute_error=4.931778937589115E-5 tolerance=0.15 status=PASS
+transport/r800_u30_clock0 full_solution_equal=true (transport-only)
+S2 row_complete=r800_u30_clock0
+vector/r800_u30_clock3/drop_m expected=-7.04815034922145 actual=-7.048150802869482 signed_error=-4.536480320282976E-7 absolute_error=4.536480320282976E-7 tolerance=0.002 status=PASS
+vector/r800_u30_clock3/lateral_m expected=-12.547313036762276 actual=-12.547313477517434 signed_error=-4.4075515859276493E-7 absolute_error=4.4075515859276493E-7 tolerance=0.002 status=PASS
+vector/r800_u30_clock3/speed_mps expected=405.5856505336441 actual=405.5856509352133 signed_error=4.01569195673801E-7 absolute_error=4.01569195673801E-7 tolerance=0.02 status=PASS
+vector/r800_u30_clock3/air_relative_speed_mps expected=405.60012214022555 actual=405.60012254288387 signed_error=4.026583155791741E-7 absolute_error=4.026583155791741E-7 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r800_u30_clock3/time_s expected=1.4182578875709972 actual=1.4182579022645527 signed_error=1.4693555483447085E-8 absolute_error=1.4693555483447085E-8 tolerance=2.0E-5 status=PASS
+vector/r800_u30_clock3/mach expected=1.1903013024768847 actual=1.1903013036585528 signed_error=1.1816680967058346E-9 absolute_error=1.1816680967058346E-9 tolerance=1.0E-4 status=PASS
+vector/r800_u30_clock3/energy_j expected=895.3898138676525 actual=895.3898156406982 signed_error=1.7730457102516084E-6 absolute_error=1.7730457102516084E-6 tolerance=0.15 status=PASS
+public/r800_u30_clock3/drop_m expected=-7.04815034922145 actual=-7.048118896484375 signed_error=3.145273707438889E-5 absolute_error=3.145273707438889E-5 tolerance=0.002 status=PASS
+public/r800_u30_clock3/speed_mps expected=405.5856505336441 actual=405.5856628417969 signed_error=1.230815274766428E-5 absolute_error=1.230815274766428E-5 tolerance=0.02 status=PASS
+public/r800_u30_clock3/time_s expected=1.4182578875709972 actual=1.4182579517364502 signed_error=6.416545295095943E-8 absolute_error=6.416545295095943E-8 tolerance=2.0E-5 status=PASS
+public/r800_u30_clock3/mach expected=1.1903013024768847 actual=1.1903012990951538 signed_error=-3.3817308953132397E-9 absolute_error=3.3817308953132397E-9 tolerance=1.0E-4 status=PASS
+public/r800_u30_clock3/energy_j expected=895.3898138676525 actual=895.3898315429688 signed_error=1.7675316257736995E-5 absolute_error=1.7675316257736995E-5 tolerance=0.15 status=PASS
+transport/r800_u30_clock3 full_solution_equal=true (transport-only)
+S2 row_complete=r800_u30_clock3
+vector/r800_u30_clock9/drop_m expected=-7.046546406965224 actual=-7.0465468607515245 signed_error=-4.5378630009196286E-7 absolute_error=4.5378630009196286E-7 tolerance=0.002 status=PASS
+vector/r800_u30_clock9/lateral_m expected=12.548117389695307 actual=12.548117831546138 signed_error=4.4185083147851856E-7 absolute_error=4.4185083147851856E-7 tolerance=0.002 status=PASS
+vector/r800_u30_clock9/speed_mps expected=405.5856628675995 actual=405.58566331202155 signed_error=4.4442202806749265E-7 absolute_error=4.4442202806749265E-7 tolerance=0.02 status=PASS
+vector/r800_u30_clock9/air_relative_speed_mps expected=405.60000808135845 actual=405.60000852697954 signed_error=4.4562108314494253E-7 absolute_error=4.4562108314494253E-7 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r800_u30_clock9/time_s expected=1.418257873054094 actual=1.4182578877805414 signed_error=1.472644739486384E-8 absolute_error=1.472644739486384E-8 tolerance=2.0E-5 status=PASS
+vector/r800_u30_clock9/mach expected=1.1903009677520888 actual=1.1903009690598383 signed_error=1.3077494642743659E-9 absolute_error=1.3077494642743659E-9 tolerance=1.0E-4 status=PASS
+vector/r800_u30_clock9/energy_j expected=895.3898683256846 actual=895.3898702879384 signed_error=1.962253804776992E-6 absolute_error=1.962253804776992E-6 tolerance=0.15 status=PASS
+public/r800_u30_clock9/drop_m expected=-7.046546406965224 actual=-7.046514282226562 signed_error=3.2124738662098196E-5 absolute_error=3.2124738662098196E-5 tolerance=0.002 status=PASS
+public/r800_u30_clock9/speed_mps expected=405.5856628675995 actual=405.5856628417969 signed_error=-2.5802648906392278E-8 absolute_error=2.5802648906392278E-8 tolerance=0.02 status=PASS
+public/r800_u30_clock9/time_s expected=1.418257873054094 actual=1.4182578325271606 signed_error=-4.052693336475954E-8 absolute_error=4.052693336475954E-8 tolerance=2.0E-5 status=PASS
+public/r800_u30_clock9/mach expected=1.1903009677520888 actual=1.1903009414672852 signed_error=-2.628480366695385E-8 absolute_error=2.628480366695385E-8 tolerance=1.0E-4 status=PASS
+public/r800_u30_clock9/energy_j expected=895.3898683256846 actual=895.3898315429688 signed_error=-3.6782715824301704E-5 absolute_error=3.6782715824301704E-5 tolerance=0.15 status=PASS
+transport/r800_u30_clock9 full_solution_equal=true (transport-only)
+S2 row_complete=r800_u30_clock9
+vector/r1000_calm_control/drop_m expected=-13.269772044922641 actual=-13.269772590790033 signed_error=-5.458673921765467E-7 absolute_error=5.458673921765467E-7 tolerance=0.002 status=PASS
+vector/r1000_calm_control/lateral_m expected=0.0010438972873490207 actual=0.0010438973630405772 signed_error=7.569155653815163E-11 absolute_error=7.569155653815163E-11 tolerance=0.002 status=PASS
+vector/r1000_calm_control/speed_mps expected=346.38153127899284 actual=346.3815313597939 signed_error=8.080104407781619E-8 absolute_error=8.080104407781619E-8 tolerance=0.02 status=PASS
+vector/r1000_calm_control/air_relative_speed_mps expected=346.38153127899284 actual=346.3815313597939 signed_error=8.080104407781619E-8 absolute_error=8.080104407781619E-8 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r1000_calm_control/time_s expected=1.954139743268775 actual=1.954139755187314 signed_error=1.1918539044586396E-8 absolute_error=1.1918539044586396E-8 tolerance=2.0E-5 status=PASS
+vector/r1000_calm_control/mach expected=1.016514456799847 actual=1.016514457036971 signed_error=2.3712409813470003E-10 absolute_error=2.3712409813470003E-10 tolerance=1.0E-4 status=PASS
+vector/r1000_calm_control/energy_j expected=653.0650498935676 actual=653.0650501982509 signed_error=3.0468333989119856E-7 absolute_error=3.0468333989119856E-7 tolerance=0.15 status=PASS
+public/r1000_calm_control/drop_m expected=-13.269772044922641 actual=-13.269732666015624 signed_error=3.937890701699587E-5 absolute_error=3.937890701699587E-5 tolerance=0.002 status=PASS
+public/r1000_calm_control/speed_mps expected=346.38153127899284 actual=346.38153076171875 signed_error=-5.172740884518134E-7 absolute_error=5.172740884518134E-7 tolerance=0.02 status=PASS
+public/r1000_calm_control/time_s expected=1.954139743268775 actual=1.9541397094726562 signed_error=-3.379611879239519E-8 absolute_error=3.379611879239519E-8 tolerance=2.0E-5 status=PASS
+public/r1000_calm_control/mach expected=1.016514456799847 actual=1.016514539718628 signed_error=8.291878095256777E-8 absolute_error=8.291878095256777E-8 tolerance=1.0E-4 status=PASS
+public/r1000_calm_control/energy_j expected=653.0650498935676 actual=653.0650024414062 signed_error=-4.7452161311412056E-5 absolute_error=4.7452161311412056E-5 tolerance=0.15 status=PASS
+transport/r1000_calm_control full_solution_equal=true (transport-only)
+S2 row_complete=r1000_calm_control
+vector/r1000_u4.47_clock0/drop_m expected=-13.434918875763094 actual=-13.43491935582663 signed_error=-4.800635355906024E-7 absolute_error=4.800635355906024E-7 tolerance=0.002 status=PASS
+vector/r1000_u4.47_clock0/lateral_m expected=0.0010634005159500476 actual=0.0010634005798124042 signed_error=6.38623565921842E-11 absolute_error=6.38623565921842E-11 tolerance=0.002 status=PASS
+vector/r1000_u4.47_clock0/speed_mps expected=341.5858029461186 actual=341.5858029029029 signed_error=-4.321566393628018E-8 absolute_error=4.321566393628018E-8 tolerance=0.02 status=PASS
+vector/r1000_u4.47_clock0/air_relative_speed_mps expected=346.05240000970457 actual=346.0523999663346 signed_error=-4.3369993818487274E-8 absolute_error=4.3369993818487274E-8 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r1000_u4.47_clock0/time_s expected=1.9674019564841676 actual=1.9674019657818844 signed_error=9.297716818679191E-9 absolute_error=9.297716818679191E-9 tolerance=2.0E-5 status=PASS
+vector/r1000_u4.47_clock0/mach expected=1.0155485661180284 actual=1.015548565990752 signed_error=-1.272764116322378E-10 absolute_error=1.272764116322378E-10 tolerance=1.0E-4 status=PASS
+vector/r1000_u4.47_clock0/energy_j expected=635.1065780672997 actual=635.1065779065989 signed_error=-1.607007789061754E-7 absolute_error=1.607007789061754E-7 tolerance=0.15 status=PASS
+public/r1000_u4.47_clock0/drop_m expected=-13.434918875763094 actual=-13.434879150390625 signed_error=3.972537246887953E-5 absolute_error=3.972537246887953E-5 tolerance=0.002 status=PASS
+public/r1000_u4.47_clock0/speed_mps expected=341.5858029461186 actual=341.5858154296875 signed_error=1.2483568923471466E-5 absolute_error=1.2483568923471466E-5 tolerance=0.02 status=PASS
+public/r1000_u4.47_clock0/time_s expected=1.9674019564841676 actual=1.9674019813537598 signed_error=2.4869592163412335E-8 absolute_error=2.4869592163412335E-8 tolerance=2.0E-5 status=PASS
+public/r1000_u4.47_clock0/mach expected=1.0155485661180284 actual=1.015548586845398 signed_error=2.072736959846111E-8 absolute_error=2.072736959846111E-8 tolerance=1.0E-4 status=PASS
+public/r1000_u4.47_clock0/energy_j expected=635.1065780672997 actual=635.1066284179688 signed_error=5.035066908476438E-5 absolute_error=5.035066908476438E-5 tolerance=0.15 status=PASS
+transport/r1000_u4.47_clock0 full_solution_equal=true (transport-only)
+S2 row_complete=r1000_u4.47_clock0
+vector/r1000_u4.47_clock3/drop_m expected=-13.270162408761571 actual=-13.270162965752974 signed_error=-5.569914023340061E-7 absolute_error=5.569914023340061E-7 tolerance=0.002 status=PASS
+vector/r1000_u4.47_clock3/lateral_m expected=-3.146506775578051 actual=-3.1465068299381262 signed_error=-5.4360075107950934E-8 absolute_error=5.4360075107950934E-8 tolerance=0.002 status=PASS
+vector/r1000_u4.47_clock3/speed_mps expected=346.3866174283476 actual=346.38661770382237 signed_error=2.754747470135044E-7 absolute_error=2.754747470135044E-7 tolerance=0.02 status=PASS
+vector/r1000_u4.47_clock3/air_relative_speed_mps expected=346.3827527845078 actual=346.3827530600054 signed_error=2.754976549113053E-7 absolute_error=2.754976549113053E-7 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r1000_u4.47_clock3/time_s expected=1.954150927359148 actual=1.9541509395375045 signed_error=1.2178356545433644E-8 absolute_error=1.2178356545433644E-8 tolerance=2.0E-5 status=PASS
+vector/r1000_u4.47_clock3/mach expected=1.0165180415117985 actual=1.0165180423202924 signed_error=8.08493938464494E-10 absolute_error=8.08493938464494E-10 tolerance=1.0E-4 status=PASS
+vector/r1000_u4.47_clock3/energy_j expected=653.084228807388 actual=653.084229846159 signed_error=1.0387710744907963E-6 absolute_error=1.0387710744907963E-6 tolerance=0.15 status=PASS
+public/r1000_u4.47_clock3/drop_m expected=-13.270162408761571 actual=-13.2701220703125 signed_error=4.033844907169737E-5 absolute_error=4.033844907169737E-5 tolerance=0.002 status=PASS
+public/r1000_u4.47_clock3/speed_mps expected=346.3866174283476 actual=346.3866271972656 signed_error=9.768918005192972E-6 absolute_error=9.768918005192972E-6 tolerance=0.02 status=PASS
+public/r1000_u4.47_clock3/time_s expected=1.954150927359148 actual=1.954150915145874 signed_error=-1.2213273947736525E-8 absolute_error=1.2213273947736525E-8 tolerance=2.0E-5 status=PASS
+public/r1000_u4.47_clock3/mach expected=1.0165180415117985 actual=1.0165181159973145 signed_error=7.448551597732944E-8 absolute_error=7.448551597732944E-8 tolerance=1.0E-4 status=PASS
+public/r1000_u4.47_clock3/energy_j expected=653.084228807388 actual=653.0842895507812 signed_error=6.0743393305529025E-5 absolute_error=6.0743393305529025E-5 tolerance=0.15 status=PASS
+transport/r1000_u4.47_clock3 full_solution_equal=true (transport-only)
+S2 row_complete=r1000_u4.47_clock3
+vector/r1000_u4.47_clock9/drop_m expected=-13.269611670598255 actual=-13.269612227919982 signed_error=-5.573217265464336E-7 absolute_error=5.573217265464336E-7 tolerance=0.002 status=PASS
+vector/r1000_u4.47_clock9/lateral_m expected=3.1485945383658986 actual=3.148594593102501 signed_error=5.473660236177125E-8 absolute_error=5.473660236177125E-8 tolerance=0.002 status=PASS
+vector/r1000_u4.47_clock9/speed_mps expected=346.38662574304124 actual=346.3866259483896 signed_error=2.053483854069782E-7 absolute_error=2.053483854069782E-7 tolerance=0.02 status=PASS
+vector/r1000_u4.47_clock9/air_relative_speed_mps expected=346.38272039482297 actual=346.38272060018664 signed_error=2.0536367628665175E-7 absolute_error=2.0536367628665175E-7 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r1000_u4.47_clock9/time_s expected=1.9541509142576234 actual=1.9541509264853443 signed_error=1.2227720835866762E-8 absolute_error=1.2227720835866762E-8 tolerance=2.0E-5 status=PASS
+vector/r1000_u4.47_clock9/mach expected=1.0165179464588587 actual=1.0165179470615326 signed_error=6.026739107767298E-10 absolute_error=6.026739107767298E-10 tolerance=1.0E-4 status=PASS
+vector/r1000_u4.47_clock9/energy_j expected=653.0842601607662 actual=653.0842609351021 signed_error=7.743358310108306E-7 absolute_error=7.743358310108306E-7 tolerance=0.15 status=PASS
+public/r1000_u4.47_clock9/drop_m expected=-13.269611670598255 actual=-13.26957275390625 signed_error=3.891669200584147E-5 absolute_error=3.891669200584147E-5 tolerance=0.002 status=PASS
+public/r1000_u4.47_clock9/speed_mps expected=346.38662574304124 actual=346.3866271972656 signed_error=1.4542243889081874E-6 absolute_error=1.4542243889081874E-6 tolerance=0.02 status=PASS
+public/r1000_u4.47_clock9/time_s expected=1.9541509142576234 actual=1.954150915145874 signed_error=8.882505841967259E-10 absolute_error=8.882505841967259E-10 tolerance=2.0E-5 status=PASS
+public/r1000_u4.47_clock9/mach expected=1.0165179464588587 actual=1.016517996788025 signed_error=5.0329166167983885E-8 absolute_error=5.0329166167983885E-8 tolerance=1.0E-4 status=PASS
+public/r1000_u4.47_clock9/energy_j expected=653.0842601607662 actual=653.0842895507812 signed_error=2.9390015015451354E-5 absolute_error=2.9390015015451354E-5 tolerance=0.15 status=PASS
+transport/r1000_u4.47_clock9 full_solution_equal=true (transport-only)
+S2 row_complete=r1000_u4.47_clock9
+vector/r1000_u30_clock0/drop_m expected=-14.491967552092005 actual=-14.491968179206363 signed_error=-6.271143586644712E-7 absolute_error=6.271143586644712E-7 tolerance=0.002 status=PASS
+vector/r1000_u30_clock0/lateral_m expected=0.001190997528473805 actual=0.0011909976204766196 signed_error=9.200281465490678E-11 absolute_error=9.200281465490678E-11 tolerance=0.002 status=PASS
+vector/r1000_u30_clock0/speed_mps expected=313.5409465962622 actual=313.54094678438435 signed_error=1.881221578514669E-7 absolute_error=1.881221578514669E-7 tolerance=0.02 status=PASS
+vector/r1000_u30_clock0/air_relative_speed_mps expected=343.5142300346332 actual=343.5142302214402 signed_error=1.868069716692844E-7 absolute_error=1.868069716692844E-7 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r1000_u30_clock0/time_s expected=2.0502932420024784 actual=2.050293255838592 signed_error=1.3836113588183707E-8 absolute_error=1.3836113588183707E-8 tolerance=2.0502932420024784E-5 status=PASS
+vector/r1000_u30_clock0/mach expected=1.0080998823965017 actual=1.0080998829447179 signed_error=5.482161391512363E-10 absolute_error=5.482161391512363E-10 tolerance=1.0E-4 status=PASS
+vector/r1000_u30_clock0/energy_j expected=535.1006973340773 actual=535.1006979761898 signed_error=6.421125817723805E-7 absolute_error=6.421125817723805E-7 tolerance=0.15 status=PASS
+public/r1000_u30_clock0/drop_m expected=-14.491967552092005 actual=-14.491927490234374 signed_error=4.006185763039127E-5 absolute_error=4.006185763039127E-5 tolerance=0.002 status=PASS
+public/r1000_u30_clock0/speed_mps expected=313.5409465962622 actual=313.54095458984375 signed_error=7.993581562004692E-6 absolute_error=7.993581562004692E-6 tolerance=0.02 status=PASS
+public/r1000_u30_clock0/time_s expected=2.0502932420024784 actual=2.050293207168579 signed_error=-3.4833899320574346E-8 absolute_error=3.4833899320574346E-8 tolerance=2.0502932420024784E-5 status=PASS
+public/r1000_u30_clock0/mach expected=1.0080998823965017 actual=1.008099913597107 signed_error=3.120060521055734E-8 absolute_error=3.120060521055734E-8 tolerance=1.0E-4 status=PASS
+public/r1000_u30_clock0/energy_j expected=535.1006973340773 actual=535.1007080078125 signed_error=1.0673735232558101E-5 absolute_error=1.0673735232558101E-5 tolerance=0.15 status=PASS
+transport/r1000_u30_clock0 full_solution_equal=true (transport-only)
+S2 row_complete=r1000_u30_clock0
+vector/r1000_u30_clock3/drop_m expected=-13.276799759075931 actual=-13.27680030769391 signed_error=-5.486179777136613E-7 absolute_error=5.486179777136613E-7 tolerance=0.002 status=PASS
+vector/r1000_u30_clock3/lateral_m expected=-21.13822003841304 actual=-21.138220393640456 signed_error=-3.5522741725912965E-7 absolute_error=3.5522741725912965E-7 tolerance=0.002 status=PASS
+vector/r1000_u30_clock3/speed_mps expected=346.6112688004482 actual=346.61126902764215 signed_error=2.2719393655279418E-7 absolute_error=2.2719393655279418E-7 tolerance=0.02 status=PASS
+vector/r1000_u30_clock3/air_relative_speed_mps expected=346.4358837923252 actual=346.4358840203393 signed_error=2.2801407340011792E-7 absolute_error=2.2801407340011792E-7 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r1000_u30_clock3/time_s expected=1.9546430369831143 actual=1.9546430488264115 signed_error=1.1843297231806105E-8 absolute_error=1.1843297231806105E-8 tolerance=2.0E-5 status=PASS
+vector/r1000_u30_clock3/mach expected=1.0166739633282746 actual=1.01667396399742 signed_error=6.691454057516921E-10 absolute_error=6.691454057516921E-10 tolerance=1.0E-4 status=PASS
+vector/r1000_u30_clock3/energy_j expected=653.9316278558847 actual=653.9316287131523 signed_error=8.572676506446442E-7 absolute_error=8.572676506446442E-7 tolerance=0.15 status=PASS
+public/r1000_u30_clock3/drop_m expected=-13.276799759075931 actual=-13.27676025390625 signed_error=3.9505169681319785E-5 absolute_error=3.9505169681319785E-5 tolerance=0.002 status=PASS
+public/r1000_u30_clock3/speed_mps expected=346.6112688004482 actual=346.61126708984375 signed_error=-1.7106044651882257E-6 absolute_error=1.7106044651882257E-6 tolerance=0.02 status=PASS
+public/r1000_u30_clock3/time_s expected=1.9546430369831143 actual=1.9546430110931396 signed_error=-2.5889974608617194E-8 absolute_error=2.5889974608617194E-8 tolerance=2.0E-5 status=PASS
+public/r1000_u30_clock3/mach expected=1.0166739633282746 actual=1.0166740417480469 signed_error=7.84197722314417E-8 absolute_error=7.84197722314417E-8 tolerance=1.0E-4 status=PASS
+public/r1000_u30_clock3/energy_j expected=653.9316278558847 actual=653.931640625 signed_error=1.2769115301125566E-5 absolute_error=1.2769115301125566E-5 tolerance=0.15 status=PASS
+transport/r1000_u30_clock3 full_solution_equal=true (transport-only)
+S2 row_complete=r1000_u30_clock3
+vector/r1000_u30_clock9/drop_m expected=-13.27310038132856 actual=-13.273100930329417 signed_error=-5.490008572195393E-7 absolute_error=5.490008572195393E-7 tolerance=0.002 status=PASS
+vector/r1000_u30_clock9/lateral_m expected=21.140306401572094 actual=21.140306758871656 signed_error=3.572995623812858E-7 absolute_error=3.572995623812858E-7 tolerance=0.002 status=PASS
+vector/r1000_u30_clock9/speed_mps expected=346.61132427231894 actual=346.61132454645013 signed_error=2.741311959653103E-7 absolute_error=2.741311959653103E-7 tolerance=0.02 status=PASS
+vector/r1000_u30_clock9/air_relative_speed_mps expected=346.4356663665745 actual=346.43566664169055 signed_error=2.751160650404927E-7 absolute_error=2.751160650404927E-7 tolerance=null status=DIAGNOSTIC_ONLY
+vector/r1000_u30_clock9/time_s expected=1.9546429490749906 actual=1.954642960982274 signed_error=1.1907283381518141E-8 absolute_error=1.1907283381518141E-8 tolerance=2.0E-5 status=PASS
+vector/r1000_u30_clock9/mach expected=1.0166733252560942 actual=1.0166733260634684 signed_error=8.073741675218571E-10 absolute_error=8.073741675218571E-10 tolerance=1.0E-4 status=PASS
+vector/r1000_u30_clock9/energy_j expected=653.9318371671039 actual=653.9318382014794 signed_error=1.0343754865971277E-6 absolute_error=1.0343754865971277E-6 tolerance=0.15 status=PASS
+public/r1000_u30_clock9/drop_m expected=-13.27310038132856 actual=-13.273060302734375 signed_error=4.007859418386772E-5 absolute_error=4.007859418386772E-5 tolerance=0.002 status=PASS
+public/r1000_u30_clock9/speed_mps expected=346.61132427231894 actual=346.611328125 signed_error=3.852681061289331E-6 absolute_error=3.852681061289331E-6 tolerance=0.02 status=PASS
+public/r1000_u30_clock9/time_s expected=1.9546429490749906 actual=1.9546430110931396 signed_error=6.201814906070524E-8 absolute_error=6.201814906070524E-8 tolerance=2.0E-5 status=PASS
+public/r1000_u30_clock9/mach expected=1.0166733252560942 actual=1.0166733264923096 signed_error=1.2362153523071129E-9 absolute_error=1.2362153523071129E-9 tolerance=1.0E-4 status=PASS
+public/r1000_u30_clock9/energy_j expected=653.9318371671039 actual=653.9318237304688 signed_error=-1.3436635185826162E-5 absolute_error=1.3436635185826162E-5 tolerance=0.15 status=PASS
+transport/r1000_u30_clock9 full_solution_equal=true (transport-only)
+S2 row_complete=r1000_u30_clock9

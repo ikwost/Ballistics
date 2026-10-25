@@ -1,0 +1,43 @@
+{
+  "utc": "2026-10-18T06:56:20.850495+00:00",
+  "state": {
+    "head": {
+      "path": "docs/audits/math/reference/di-runtime-graph-v1/post-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    "status": {
+      "path": "docs/audits/math/reference/di-runtime-graph-v1/post-status.txt",
+      "bytes": 29704,
+      "sha256": "84F37041BD64C739E4254DDD2FB442CD252DC8127BFA0D36F3F4BF289D48E034"
+    },
+    "status-all": {
+      "path": "docs/audits/math/reference/di-runtime-graph-v1/post-status-all.txt",
+      "bytes": 1000841,
+      "sha256": "94BB230EDF76DB22948306413658CA44F22A6755E43B286E3A65F15BAA3C3CB8"
+    },
+    "staged": {
+      "path": "docs/audits/math/reference/di-runtime-graph-v1/post-staged.patch",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "unstaged": {
+      "path": "docs/audits/math/reference/di-runtime-graph-v1/post-unstaged.patch",
+      "bytes": 5762138,
+      "sha256": "EECF2878F022E66CCF6D9B1791D71741647988F96E6455155B8DE5BDA57C6A7E"
+    },
+    "index": {
+      "path": ".git/index",
+      "bytes": 112704,
+      "sha256": "250A6A2A60D5B9754AD9FBCC6C3E1E8966124ED9CC01A6E4CF2F3ACBC4F63EE4"
+    }
+  },
+  "inherited_file_count": 11729,
+  "unchanged": true,
+  "changed": [],
+  "added": [],
+  "head_unchanged": true,
+  "stage_unchanged": true,
+  "staged_diff_unchanged": true,
+  "unstaged_diff_unchanged": true
+}

@@ -1,0 +1,3 @@
+FAIL: Unexpected fixture error: Exception calling "WriteAllBytes" with "2" argument(s): "Could not find a part of the path 'C:\Users\ikwos\AppData\Local\Temp\ballisticspec_agent_tests_73a3ffc078134e3a85e48c9738052543\e625ef6\docs\audits\math\reference\target-a
+sync-repair-v1\baseline-source\feature\target\impl\src\test\java\com\eli\ballisticspec\ui\target\TargetAsyncPublicationFixture.kt'."
+1 failures across 57 assertions

@@ -1,0 +1,34 @@
+test_altered_source_input_proof_pins (__main__.MatrixTests.test_altered_source_input_proof_pins) ... ok
+test_changed_archived_bytes_fail_pin (__main__.MatrixTests.test_changed_archived_bytes_fail_pin) ... ok
+test_duplicate_missing_unknown_case (__main__.MatrixTests.test_duplicate_missing_unknown_case) ... ok
+test_hardware_inverse_cannot_be_dropped (__main__.MatrixTests.test_hardware_inverse_cannot_be_dropped) ... ok
+test_historical_capture_independent_of_future_reviewed_route (__main__.MatrixTests.test_historical_capture_independent_of_future_reviewed_route) ... ok
+test_import_and_default_no_writes_or_subprocess (__main__.MatrixTests.test_import_and_default_no_writes_or_subprocess) ... ok
+test_omitted_orphan_route_source_inverse (__main__.MatrixTests.test_omitted_orphan_route_source_inverse) ... ok
+test_pass_without_bounded_evidence_and_nonpass_without_next (__main__.MatrixTests.test_pass_without_bounded_evidence_and_nonpass_without_next) ... ok
+test_performance_resource_and_correction_limits (__main__.MatrixTests.test_performance_resource_and_correction_limits) ... ok
+test_regression_xml_counts_pin_and_native_exit_bound (__main__.MatrixTests.test_regression_xml_counts_pin_and_native_exit_bound) ... ok
+test_render_deterministic_and_check_no_write (__main__.MatrixTests.test_render_deterministic_and_check_no_write) ... ok
+test_render_uses_destination_guard (__main__.MatrixTests.test_render_uses_destination_guard) ... ok
+test_stopped3_hardware_status_and_evidence_links (__main__.MatrixTests.test_stopped3_hardware_status_and_evidence_links) ... ok
+test_unknown_archive_context_and_changed_archived_bytes (__main__.MatrixTests.test_unknown_archive_context_and_changed_archived_bytes) ... ok
+test_valid_complete_join (__main__.MatrixTests.test_valid_complete_join) ... ok
+test_changed_groups_and_cases_cannot_pass (__main__.MatrixV2Tests.test_changed_groups_and_cases_cannot_pass) ... ok
+test_group_dependency_and_id_drift (__main__.MatrixV2Tests.test_group_dependency_and_id_drift) ... ok
+test_historical_current_hash_and_false_exact (__main__.MatrixV2Tests.test_historical_current_hash_and_false_exact) ... ok
+test_literal_performance_receipt_and_table_pins_preserved (__main__.MatrixV2Tests.test_literal_performance_receipt_and_table_pins_preserved) ... ok
+test_lost_history_preparation_native_conflation_and_38_confusion (__main__.MatrixV2Tests.test_lost_history_preparation_native_conflation_and_38_confusion) ... ok
+test_missing_extra_duplicate_continuity_paths (__main__.MatrixV2Tests.test_missing_extra_duplicate_continuity_paths) ... ok
+test_v1_renderer_matches_exact_baseline (__main__.MatrixV2Tests.test_v1_renderer_matches_exact_baseline) ... ok
+test_v2_render_check_is_deterministic_and_write_free (__main__.MatrixV2Tests.test_v2_render_check_is_deterministic_and_write_free) ... ok
+test_v2_strict_fields_reasons_refs_and_stopped_boundaries (__main__.MatrixV2Tests.test_v2_strict_fields_reasons_refs_and_stopped_boundaries) ... ok
+test_valid_v2_and_historical_source_independent (__main__.MatrixV2Tests.test_valid_v2_and_historical_source_independent) ... ok
+test_versions_are_exact_integers (__main__.MatrixV2Tests.test_versions_are_exact_integers) ... ok
+test_xml_and_native_exit_mutation_protections (__main__.MatrixV2Tests.test_xml_and_native_exit_mutation_protections) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 27 tests in 2.126s
+System.Management.Automation.RemoteException
+OK
+PASS: {"cases": 2, "evidence": 1, "inputs": 7, "routes": 2, "sources": 2}
+PASS: {"cases": 35, "evidence": 17, "inputs": 17, "routes": 12, "sources": 12}

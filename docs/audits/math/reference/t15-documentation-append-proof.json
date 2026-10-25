@@ -1,0 +1,64 @@
+{
+  "records": [
+    {
+      "path": "docs/audits/math/report.md",
+      "before": "t15-doc-before-report.md.snapshot",
+      "before_sha": "0C93105A19A59C4A0DDD9045CD034B37DBA51AB64C34E341262851079F9D14B7",
+      "before_bytes": 243325,
+      "after_sha": "42F814F3E9A0D34CB48F3DBFA23D3B6B6B77297A742DBA659F63A5D9B1FD1EF4",
+      "after_bytes": 247180,
+      "prefix_exact": true,
+      "diff": "t15-doc-report.diff"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "before": "t15-doc-before-evidence.md.snapshot",
+      "before_sha": "E8C1C59E8C1114FE69B48C5147855625A577BC1CF9A8997CEE2AEDEBBF3C0BF2",
+      "before_bytes": 114354,
+      "after_sha": "0578D10AC5C3195FE7BE7C33155295ECC5952ED32479CD4DDA2D232655B9A10E",
+      "after_bytes": 116426,
+      "prefix_exact": true,
+      "diff": "t15-doc-evidence.diff"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "before": "t15-doc-before-inventory.md.snapshot",
+      "before_sha": "C202A1882B276CF08F69E30B71FC389285E8399B3099EC7769CAC3EFD1D2B7B7",
+      "before_bytes": 80076,
+      "after_sha": "C9B1F7D885A2BDF82DBF12A4B70C4708CEBAC8F967DA608E19694E341CC5C458",
+      "after_bytes": 81360,
+      "prefix_exact": true,
+      "diff": "t15-doc-inventory.diff"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "before": "t15-doc-before-audit-remediation.md.snapshot",
+      "before_sha": "742397F92F19C77E1B3187FCA2E8661C8FFCC2A19031AA5FF9827E330394B6F6",
+      "before_bytes": 32374,
+      "after_sha": "9EC6C3138ACAE0B753AB465C30E7222EB23904F65E82A1ABB42A93BE9EC80284",
+      "after_bytes": 33697,
+      "prefix_exact": true,
+      "diff": "t15-doc-audit-remediation.diff"
+    },
+    {
+      "path": "docs/features/target-analysis.md",
+      "before": "t15-doc-before-target-analysis.md.snapshot",
+      "before_sha": "E2D5CBC54E17B971B55286BFDC98768D81DDA1519C42FA0E7841E05072B4B8A3",
+      "before_bytes": 8269,
+      "after_sha": "F159E4CC46D1AC5DE8496D47C3B83B63A74D45118913ADF8BFCECA62FB58FC75",
+      "after_bytes": 9604,
+      "prefix_exact": true,
+      "diff": "t15-doc-target-analysis.diff"
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "before": "t15-doc-before-implementation-status.md.snapshot",
+      "before_sha": "2BF8B1B2EEF39CE91A83B04F994183D83D11D0CD8096755CC15C8B33C9A314C4",
+      "before_bytes": 51495,
+      "after_sha": "69E8346821A90CD495D283D0FCC91DFB0650B55398012AC2A58288A63BC58E03",
+      "after_bytes": 52776,
+      "prefix_exact": true,
+      "diff": "t15-doc-implementation-status.diff"
+    }
+  ]
+}

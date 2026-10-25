@@ -1,0 +1,160 @@
+{
+  "before_sha256": "E395EB7689AAD87500CCAB0AB9658B27EE4A019668A488CD2BC61391776B651A",
+  "proposed_sha256": "2286A1CF236968901EE745CF28EA9D8DC0B407A91A2EA00D3BE01273FB316A6B",
+  "unified_hunks": 5,
+  "conceptual_operations": 6,
+  "changes": [
+    {
+      "kind": "delete",
+      "before_lines": [
+        87,
+        89
+      ],
+      "after_lines": [
+        87,
+        86
+      ],
+      "old_sha256": "48AE30F377E34772067841FA595E1F686129BCE427A63D1703D0825B268D491F",
+      "new_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "old": "    val clicksPerRev = if (isMil) 100 else 60 // 10 MIL/rev (0.1 MIL clicks) or 15 MOA/rev (1/4 MOA clicks)\n    val elevRevs = abs(elevClicks) / clicksPerRev\n    val elevRemainder = abs(elevClicks) % clicksPerRev\n",
+      "new": ""
+    },
+    {
+      "kind": "replace",
+      "before_lines": [
+        156,
+        156
+      ],
+      "after_lines": [
+        153,
+        153
+      ],
+      "old_sha256": "2B67CB53F4C06371172CC469D9D9D66952EC544AD3BDD9198C52AB8FBC04C364",
+      "new_sha256": "1B12B172A6A6EEE0237A6848DD2B4D3EDAEFBA70C9CBBD03E015512481155A83",
+      "old": "                    revLabel = if (elevRevs > 0) \"REV $elevRevs + $elevRemainder clk\" else \"REV 0 ($elevRemainder clk)\",\n",
+      "new": "                    revLabel = \"\",\n"
+    },
+    {
+      "kind": "delete",
+      "before_lines": [
+        289,
+        289
+      ],
+      "after_lines": [
+        286,
+        285
+      ],
+      "old_sha256": "15417493733CE6F11D6FA77560AB87C7DBCCC9A02B881BBF346787C12156A7B0",
+      "new_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "old": "                val primaryColor = MaterialTheme.colorScheme.primary\n",
+      "new": ""
+    },
+    {
+      "kind": "delete",
+      "before_lines": [
+        325,
+        335
+      ],
+      "after_lines": [
+        321,
+        320
+      ],
+      "old_sha256": "4B9C4EE9373E789B14EA9C8991CEB48FBF76F4EB704838020CA78D3F63C99021",
+      "new_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "old": "                        // Progress arc indicating fraction of revolution\n                        val fraction = (clicks % 100) / 100f\n                        drawArc(\n                            color = primaryColor,\n                            startAngle = -90f,\n                            sweepAngle = fraction * 360f,\n                            useCenter = false,\n                            topLeft = Offset(center.x - radius, center.y - radius),\n                            size = androidx.compose.ui.geometry.Size(radius * 2f, radius * 2f),\n                            style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round)\n                        )\n",
+      "new": ""
+    },
+    {
+      "kind": "replace",
+      "before_lines": [
+        373,
+        378
+      ],
+      "after_lines": [
+        358,
+        365
+      ],
+      "old_sha256": "A720A7B5080C5242BB3B428579E84558508DB5DFE014FBF1834E8E543758C4FD",
+      "new_sha256": "63F98DC45A3B1085C150A135F6F5FE3A125F112F3D6AEC05AA28426727F4FB87",
+      "old": "            Text(\n                text = revLabel,\n                style = MaterialTheme.typography.labelSmall.withTabularDigits(),\n                fontWeight = FontWeight.SemiBold,\n                color = MaterialTheme.colorScheme.onSurfaceVariant\n            )\n",
+      "new": "            if (revLabel.isNotEmpty()) {\n                Text(\n                    text = revLabel,\n                    style = MaterialTheme.typography.labelSmall.withTabularDigits(),\n                    fontWeight = FontWeight.SemiBold,\n                    color = MaterialTheme.colorScheme.onSurfaceVariant\n                )\n            }\n"
+    }
+  ],
+  "unchanged_segments": [
+    {
+      "before_lines": [
+        1,
+        86
+      ],
+      "after_lines": [
+        1,
+        86
+      ],
+      "bytes": 3703,
+      "sha256": "03A194E5CE9EAD020679577E2017AEBB12527A237D65115F4CC6570B900AA008"
+    },
+    {
+      "before_lines": [
+        90,
+        155
+      ],
+      "after_lines": [
+        87,
+        152
+      ],
+      "bytes": 2880,
+      "sha256": "BD12AB2070F3176412CD36D68AA537D8CE17D55B6DF9F5B33E2095ABEC2442D3"
+    },
+    {
+      "before_lines": [
+        157,
+        288
+      ],
+      "after_lines": [
+        154,
+        285
+      ],
+      "bytes": 5294,
+      "sha256": "2594287EB878B6A443EB070CF0A87C34496238F5EB61294989B706469D5F6120"
+    },
+    {
+      "before_lines": [
+        290,
+        324
+      ],
+      "after_lines": [
+        286,
+        320
+      ],
+      "bytes": 1735,
+      "sha256": "6238977740D3ED0AFF16B53582CD644514020D844EF6A765FB391F863AD2642B"
+    },
+    {
+      "before_lines": [
+        336,
+        372
+      ],
+      "after_lines": [
+        321,
+        357
+      ],
+      "bytes": 1539,
+      "sha256": "1E580CD40EC70D8E5AA6D0853BB996C2EDC875F30D4DEC66710E56A25F07521C"
+    },
+    {
+      "before_lines": [
+        379,
+        398
+      ],
+      "after_lines": [
+        366,
+        385
+      ],
+      "bytes": 713,
+      "sha256": "A4590369B69EF42FDBA55A90435BBE86239149997C4BBE558CE40CF297BDEC83"
+    }
+  ],
+  "test_path": "app\\src\\test\\java\\com\\eli\\ballisticspec\\ui\\sniper\\TurretCapacityWithdrawalTest.kt",
+  "frozen_test_sha256": "80D1F0A2E327E0275F6D7A646C110721C116727B48ABCD76B23F76DC622ABFAD",
+  "qualification": "Byte-exact unchanged segments plus explicit changed-byte records; no inverse/restoration algorithm used."
+}

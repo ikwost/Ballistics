@@ -1,0 +1,11 @@
+--- 
++++ 
+@@ -185,7 +185,7 @@
+         when (currentToggles.mode) {
+             AnalysisMode.CALIBRATE_SCALE -> {
+                 updateCalibration { current ->
+-                    useCases.placeCalibrationPoint(current, point)
++                    useCases.placeCalibrationPoint(current, point, currentDomain.aspectRatio)
+                 }
+             }
+             AnalysisMode.SET_AIM_POINT -> {

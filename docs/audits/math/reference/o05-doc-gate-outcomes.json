@@ -1,0 +1,5 @@
+{
+  "verify_docs_exit": 1,
+  "diff_check_exit": 0,
+  "initial_log_lock": "NOT_COMPLETED: redirect opened scanned log. Capture completed before write. First capture launch by unqualified powershell name failed PATH lookup before execution; absolute actual host executable used."
+}

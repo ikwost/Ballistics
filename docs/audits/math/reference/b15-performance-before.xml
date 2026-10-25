@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.SniperZeroAtmospherePerformanceProbeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-07T13:25:26.055Z" hostname="ELIYAHUOST" time="0.298">
+  <properties/>
+  <testcase name="recordThreeZeroAtmospheres" classname="com.eli.ballisticspec.domain.util.SniperZeroAtmospherePerformanceProbeTest" time="0.295"/>
+  <system-out><![CDATA[B15_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64
+B15_PROBE case=standard zero_T=15.0 zero_P=1013.25 warmups=20 samples=21 input_creation_outside_clock=true whole_zero_plus_live_solve_inside=true samples_ns=2012400,1922400,1791500,1816700,1796200,1811000,1768100,1783300,1814200,1777600,1776400,1815600,2001400,1827400,1811900,1814000,1847400,1870600,1806200,1820700,1905700 calling_thread_allocated_bytes=1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288,1288 blackHole=7.181378
+B15_PROBE case=low_pressure zero_T=15.0 zero_P=650.0 warmups=20 samples=21 input_creation_outside_clock=true whole_zero_plus_live_solve_inside=true samples_ns=1893600,1893900,2045300,1846500,1928200,1889300,1762100,1764000,1719000,1762500,1770000,1796600,1762300,1727500,1740400,1841300,1847700,1860900,1878200,1885900,1837100 calling_thread_allocated_bytes=1288,1288,1288,1288,1288,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232 blackHole=7.181378
+B15_PROBE case=hot zero_T=40.0 zero_P=1013.25 warmups=20 samples=21 input_creation_outside_clock=true whole_zero_plus_live_solve_inside=true samples_ns=1844000,2014200,1797200,1814900,1793900,1795800,1855400,1792300,1789400,1809900,1793900,1789900,1847200,1830100,1822900,1823500,1882400,1875500,1824800,1795400,1800200 calling_thread_allocated_bytes=1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232,1232 blackHole=7.181378
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

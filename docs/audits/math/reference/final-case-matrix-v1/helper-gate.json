@@ -1,0 +1,9 @@
+{
+    "command":  "\u0026 ./scripts/agent/test_agent_tools.ps1",
+    "startedUtc":  "2026-10-15T17:42:35.9340916Z",
+    "endedUtc":  "2026-10-15T17:48:04.8981910Z",
+    "exitCode":  0,
+    "terminatingException":  false,
+    "streams":  "All PowerShell streams merged in order; formatted exception if thrown",
+    "log":  "helper-gate.combined.log"
+}

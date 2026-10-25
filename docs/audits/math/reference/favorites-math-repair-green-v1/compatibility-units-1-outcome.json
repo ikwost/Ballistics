@@ -1,0 +1,52 @@
+{
+  "class": "UnitSystemInvariantsIntegrationTest",
+  "module": ":app",
+  "command": "& ./scripts/agent/run_test.ps1 -Class UnitSystemInvariantsIntegrationTest -Module :app -q",
+  "native_exit": 0,
+  "started_utc": "2026-10-13T11:27:59.6072837Z",
+  "ended_utc": "2026-10-13T11:28:03.1747501Z",
+  "init_script": false,
+  "di_bypass": false,
+  "tests": 8,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "timestamp": "2026-10-13T11:28:02.733Z",
+  "xml_source": "app\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.domain.usecase.UnitSystemInvariantsIntegrationTest.xml",
+  "xml_sha256": "468463a6c9d613916d9ca75259e975e1431a19b51840e6419b08dad3d1ace9ba",
+  "xml_snapshot": "compatibility-units-1.xml.snapshot",
+  "testcases": [
+    {
+      "name": "invariant_4_ballistics_table_unit_toggle_is_strictly_isolated_from_global_state",
+      "outcome": "PASS"
+    },
+    {
+      "name": "invariant_5_selecting_profile_synchronizes_exact_hybrid_preferences_to_all_repos",
+      "outcome": "PASS"
+    },
+    {
+      "name": "invariant_2_changing_velocity_unit_never_alters_scale_distance_or_turret_units",
+      "outcome": "PASS"
+    },
+    {
+      "name": "invariant_1_ssot_triad_always_in_sync_when_updating_preferences",
+      "outcome": "PASS"
+    },
+    {
+      "name": "invariant_2_changing_scale_unit_never_alters_distance_or_turret_units",
+      "outcome": "PASS"
+    },
+    {
+      "name": "invariant_3_applying_imperial_preset_sets_all_four_dimensions_to_imperial",
+      "outcome": "PASS"
+    },
+    {
+      "name": "invariant_3_applying_metric_preset_sets_all_four_dimensions_to_metric",
+      "outcome": "PASS"
+    },
+    {
+      "name": "invariant_2_changing_distance_unit_never_alters_target_scale_or_velocity_units",
+      "outcome": "PASS"
+    }
+  ]
+}

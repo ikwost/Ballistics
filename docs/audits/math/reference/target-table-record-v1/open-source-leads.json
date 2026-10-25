@@ -1,0 +1,43 @@
+{
+  "leads": [
+    {
+      "affected_fields": "Later SetTargetImageUri can replace the newer URI or resurrect a cleared image, write transient URI and discard scanner state. TargetDomainStateHolder treats a different cached URI as a new image and resets reference/aim/groups, rotation0/aspect1 before decode, so edits to the immediately displayed original image may be discarded.",
+      "cases": [
+        "T13",
+        "T14",
+        "O04"
+      ],
+      "confirmed_runtime_defect": false,
+      "guards": "No relevant guard in launcher publication or ViewModel SetTargetImageUri branch. Coroutine lifetime is composition scope, which does not imply cancellation merely on selected URI or Clear action.",
+      "id": "TARGET_CACHE_STALE_SOURCE_LEAD",
+      "initiating_actions": "Gallery PickVisualMedia callback, GetContent fallback callback, or successful ML Kit StartIntentSenderForResult immediately emits SetTargetImageUri(sourceUri); ML Kit additionally emits ResetCalibration. Each starts scope.launch(Dispatchers.IO).",
+      "needed_reproduction": "Use a controllably suspending file-copy fake/native source boundary; select A, hold its copy, clear/select B, release A, then assert B/null and existing calibration/groups remain. Separate gallery/fallback/ML Kit paths share the publication pattern but all caller boundaries need coverage.",
+      "source": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetImageLaunchers.kt",
+      "source_defect_claim": "None promoted; ordering risk is directly visible but requires meaningful reproduction before repair.",
+      "status": "OPEN_UNEXECUTED_SOURCE_LEAD",
+      "superseding_actions": "ClearTargetImage, SetTargetImageUri from another gallery/camera/scanner result, or another selection while the first copy is pending. TargetAnalysisTopBar photo menu remains present; isImportingPhoto is initialized false and never assigned true. No job is retained/canceled and no current selected source/generation is compared.",
+      "suspension_point": "Inside the launched coroutine, TargetImageFileHelper.copyUriToCacheFile(sourceUri,prefix) suspends/does IO. Its successful returned cachedUri is later unconditionally dispatched through SetTargetImageUri when cachedUri!=sourceUri.",
+      "test_gap": "Inspected TargetAnalysisViewModelTest has ordinary image/set/clear tests but no paused cache callback or selected-source compare. The launchers have no focused cache-supersession assertion in inspected target/app source."
+    },
+    {
+      "affected_fields": "Old success may replace/resurrect target image, reset groups/reference/aim and rotation/aspect through setTargetImageUri, override transient URI and reset scanner state to old crop URI. Old error can setProcessing(false) on a newer scanner session and append old failure message.",
+      "cases": [
+        "T14",
+        "T13",
+        "O04"
+      ],
+      "confirmed_runtime_defect": false,
+      "guards": "Neither DiscardScanner/Clear/SetTargetImageUri cancel the crop job nor increment a generation; no captured source/scanner-session equality check before success/failure publication. Use-case cancellation handling protects coroutine cancellation, not a superseding UI action that leaves the job alive.",
+      "id": "TARGET_CROP_STALE_SOURCE_LEAD",
+      "initiating_actions": "StartScannerEdit captures original URI and resets calibration. ApproveScanner captures quad, original/current source URI, magic-color and rotation, setsProcessing(true), then launches an untracked viewModelScope coroutine.",
+      "needed_reproduction": "Inject deferred scanner fake, begin crop A, assert processing, perform Back/Discard, Clear or select B, finish A success/error, and assert current URI/calibration/groups/new session/processing/messages stay coherent. Preserve T14 utility cleanup behavior and file ownership if later repair is authorized.",
+      "source": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModel.kt",
+      "source_defect_claim": "None promoted; source is an OPEN asynchronous integration lead requiring a bounded regression before repair.",
+      "status": "OPEN_UNEXECUTED_SOURCE_LEAD",
+      "superseding_actions": "DiscardScanner through active system BackHandler, ClearTargetImage or SetTargetImageUri via still-present photo menu/new picker, or a new scanner session while old crop is pending. Processing UI hides its local approve/discard buttons, but BackHandler remains enabled on successState.isScannerMode and ViewModel onAction accepts superseding actions without processing guard.",
+      "suspension_point": "val result=useCases.cropTargetDocument(...), whose production scanner suspends in rendering/IO. Successful Result.Success unconditionally writes transient/domain image URI, calls scannerManager.onScanSuccess and queues ScannedSuccessfully.",
+      "test_gap": "TargetAnalysisViewModelTest ordinary crop success/failure uses FakeDocumentScannerEngine that immediately returns file:///scanned/test.jpg or throws; existing tests do not pause crop then discard/replace/clear. Utility late-cancellation evidence is distinct and does not cover this ViewModel session epoch."
+    }
+  ],
+  "provenance": "Parent-authorized MEDIUM sole-writer transcription of direct completed fresh Sol 6.1 HIGH reviewer /root/target_table_reconciliation; original anchors reconstructed mechanically from pinned frozen cohort plus explicit deltas and duplicate-occurrence removal. Reviewer fields are retained, not inferred. Recorder hash/literal checks are mechanical registration checks, not a new scientific or whole-file source audit. This artifact is recorder-authored, not a fabricated reviewer-authored packet."
+}

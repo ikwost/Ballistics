@@ -1,0 +1,74 @@
+{
+  "validated_utc": "2026-10-16T13:56:14.100999+00:00",
+  "command_argv": [
+    "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\scripts\\agent\\run_test.ps1",
+    "-Module",
+    ":core:domain",
+    "-Class",
+    "WezGaussianAcceptanceTest",
+    "-Plan"
+  ],
+  "pins": [
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezGaussianAcceptanceTest.kt",
+      "bytes": 10843,
+      "sha256": "332ED93BA9829E21B852F1696481184580EE1BAD233061F8945EC4B5E804F126"
+    },
+    {
+      "path": "core/domain/src/test/resources/wez/s1-fixtures.json",
+      "bytes": 49909,
+      "sha256": "F62B1AF66C83A26C21D891E96D656DD93805636E86488A4588377A5BEE16CA05"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+      "bytes": 18315,
+      "sha256": "6921AFA81DD3D52858E6A7DE5CE183973D8F8B9793424A30571A1AC339B1FEA3"
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
+      "bytes": 13208,
+      "sha256": "E18B1850033E14FA1051349C59BEF92444A22872F953851784A6F969676123BF"
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/TargetContour.kt",
+      "bytes": 3026,
+      "sha256": "C5A9F7AEBFDDCAE8D7C948224F978DB0049BC989A1076AC7E2DFA705D9F18A53"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SimulateWezHitProbabilityUseCase.kt",
+      "bytes": 1223,
+      "sha256": "04C7CE0D18C0DD38C0061D0584835306811FAD63EB8A43B34E2E664473427E95"
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
+      "bytes": 11096,
+      "sha256": "A8B1C4F909114E9EF79BB04ABC64089B9AC0BDC274215AAD76A40DF69FE46909"
+    },
+    {
+      "path": "scripts/agent/run_test.ps1",
+      "bytes": 1167,
+      "sha256": "60082B91CA38F1BDF6CE35D75304E3F88B9755D5C8267673DB664B9B7E14EDD1"
+    },
+    {
+      "path": "scripts/agent/common.ps1",
+      "bytes": 78093,
+      "sha256": "DD50D99639FD4152C14140ED6B49EE1DFFB6719A0F7957F07FD7B857372EBD4D"
+    },
+    {
+      "path": "docs/audits/math/reference/s2-wez-gaussian-diagnostics-v1/protocol.md",
+      "bytes": 5962,
+      "sha256": "7F440189083D76E6CDECEB42710BA86888ADC1349D15270B47E6BF72784FE380"
+    },
+    {
+      "path": "docs/audits/math/reference/s2-wez-gaussian-diagnostics-v1/packet_tools.py",
+      "bytes": 7145,
+      "sha256": "3918F86DC346A60E82EFD5F5A49FF9000AD60561C5E26198AD8CA3E241EBE318"
+    }
+  ],
+  "xml_before": null
+}

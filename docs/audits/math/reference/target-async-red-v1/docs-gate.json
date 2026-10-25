@@ -1,0 +1,8 @@
+{
+    "version":  2,
+    "start_utc":  "2026-10-13T23:23:45.3520632Z",
+    "capture":  "all emitted wrapper streams",
+    "native_exit":  0,
+    "command":  "verify_docs.ps1",
+    "end_utc":  "2026-10-13T23:24:13.6465244Z"
+}

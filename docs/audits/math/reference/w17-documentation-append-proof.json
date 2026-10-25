@@ -1,0 +1,46 @@
+{
+  "proofs": [
+    {
+      "path": "docs/audits/math/inventory.md",
+      "old_sha256": "AA1608B4C6579534BA4AE7A5B9C8C35B95410E7B8FDAA3C85A8F6A7572939668",
+      "new_sha256": "99CA0A58AB2A497B0D92D3C22C9607E49E9BCB65A741BB561D43F138E96C8DE9",
+      "old_bytes": 87135,
+      "append_bytes": 864
+    },
+    {
+      "path": "docs/audits/math/report.md",
+      "old_sha256": "816E44BDD7E22589AA220CBC05A2438E6DE87B80300DF98716C70D4BD85E4F92",
+      "new_sha256": "7F9184CDD73B6DA92592D7781ECB41AF4E4F28B545A194DFCED2643A3825C91A",
+      "old_bytes": 260758,
+      "append_bytes": 3092
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "old_sha256": "38A7D3F2DFC02CBA3362D9843756F68D687B37C21933E5B37159E9FA9D838CA7",
+      "new_sha256": "AA8A1730B5F487D20A556620554AB498D5307E50DEC87B97E0223A22F533E919",
+      "old_bytes": 125968,
+      "append_bytes": 1585
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "old_sha256": "6F2A6AA86E6BEFC35B0BB621CEB1A39920DD355600BBBEF1B90A19DB5F5227AA",
+      "new_sha256": "2C4928A7F880D770E2C47E94A439858748889A868EA559CDF580397499C64AEB",
+      "old_bytes": 40260,
+      "append_bytes": 1054
+    },
+    {
+      "path": "docs/features/sniper-mode.md",
+      "old_sha256": "943567273C7D3091066759E10B349BF4DFF4C2EFC084514DE400825B89236B55",
+      "new_sha256": "D2F18D9A7E5432ED6A5F36AAAE0EA9D8EEC7D20B87C2A263F676F981A4E16D43",
+      "old_bytes": 28803,
+      "append_bytes": 874
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "old_sha256": "156827288CCBE4379BC6C2852653B4A2DB1B895DE05BB8AE147AF2E34D4EF2BC",
+      "new_sha256": "7E2C920A79246830D2E904147CE3271140EAA3F4D07EE392068CFB342C880079",
+      "old_bytes": 58928,
+      "append_bytes": 908
+    }
+  ]
+}

@@ -1,0 +1,1002 @@
+{
+  "type": "Target image physical binding repair GREEN review packet",
+  "createdUtc": "2026-10-14T14:39:19.513821+00:00",
+  "manifestRecords": 191,
+  "artifactCountIncludingManifestAndPin": 193,
+  "selfHashExclusions": [
+    "review-packet.json",
+    "packet-pin.txt"
+  ],
+  "authority": "Bounded sole-writer authorized repair; no routing/scientific approval",
+  "sourcePins": [
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModel.kt",
+      "sha256": "BDCFEFC29BE3B1BAD106ED013393AFE12CC87A813555A264934F788817BA42C0"
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetImageOperationOwnership.kt",
+      "sha256": "0D5033E42D1B51C5786A82F69CEB686A05B212A52DA31914DBB3214A4A908DCB"
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetImageLaunchers.kt",
+      "sha256": "5388B35BB27E9439A57ECE9B3A2E8908EDB0A4CF7B808686B75F764930754661"
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetDomainStateHolder.kt",
+      "sha256": "F543C1D019D08EF388E73D9382C7BB9DE454A3765AC182A98B63FF0BDA76904E"
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisScreen.kt",
+      "sha256": "7062ABBB2EA5867DB48E94936B2478B7690139C508F5D25C617CDEAE439F351A",
+      "unchanged": true
+    },
+    {
+      "path": "app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt",
+      "sha256": "6069B09EC3E29477BBD9AB6437AC7481EC5CC99AC4F028092B8044F24277FCC0",
+      "unchanged": true
+    }
+  ],
+  "nativeCases": 169,
+  "nativePass": 169,
+  "nativeFail": 0,
+  "freshXmlSuites": 12,
+  "reviewStatus": "PENDING_FRESH_HIGH_WHOLE_FOUR",
+  "ownership": "RELEASED",
+  "files": [
+    {
+      "path": "baseline-preserved-status.txt",
+      "bytes": 781722,
+      "sha256": "D0BD8544DC4EFAE3CB9617383D441DEB758DF1F08611C56F53825BF23C2E80CE"
+    },
+    {
+      "path": "baseline-status.txt",
+      "bytes": 768161,
+      "sha256": "CC7CD54C55E1103A50221BED6DE571D01E006712F85EF37924A44B28F3D6EB88"
+    },
+    {
+      "path": "baseline.diff",
+      "bytes": 5619033,
+      "sha256": "3A131FE275FF3E0E6480083A51B192870B6234AE88BFA2BFC121FE5D4F37B844"
+    },
+    {
+      "path": "binding-1-end.txt",
+      "bytes": 28,
+      "sha256": "52B61C83AE4F939D8D1963FAA7D837EB6F3AA8F62AD6368F7AAAD50FA07786E0"
+    },
+    {
+      "path": "binding-1-exit.txt",
+      "bytes": 1,
+      "sha256": "EF2D127DE37B942BAAD06145E54B0C619A1F22327B2EBBCFBEC78F5564AFE39D"
+    },
+    {
+      "path": "binding-1-runner.txt",
+      "bytes": 429,
+      "sha256": "102E68C335FC8FE9CD0FF15CBAE9CD417CDC62D1C958544DC04E2DB5D2214EB9"
+    },
+    {
+      "path": "binding-1-start.txt",
+      "bytes": 28,
+      "sha256": "D1735DC27197AA38B79EFD40FA2058ED42E111599327DC0896C9F4D83C0F2285"
+    },
+    {
+      "path": "binding-2-command.txt",
+      "bytes": 87,
+      "sha256": "AFE93CA3E27728486473DFA2A66FD1BAB4F2115DB1628E7196FF68CC1815ABF8"
+    },
+    {
+      "path": "binding-2-end.txt",
+      "bytes": 28,
+      "sha256": "2F47D30865EDF4CD51C3729E2A45FB87ACC9ADB1737F6314C890D591AF69F12C"
+    },
+    {
+      "path": "binding-2-exit.txt",
+      "bytes": 1,
+      "sha256": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+    },
+    {
+      "path": "binding-2-outcomes.json",
+      "bytes": 3788,
+      "sha256": "C37B14BC245A71228AAE92BBA2587DD4F66D66CCD5C34560B66E563481BDE296"
+    },
+    {
+      "path": "binding-2-runner.txt",
+      "bytes": 52,
+      "sha256": "FEA97F658B3A9D032EBA9E0E24CA74C9BEEAAE451F2AB9423226186B1A4B5042"
+    },
+    {
+      "path": "binding-2-start.txt",
+      "bytes": 28,
+      "sha256": "1E36F9DDC6875CDCC09EEAA6A995B0F554D7C5069BFB81C591B78754DA25CA04"
+    },
+    {
+      "path": "binding-2-system-err-derived.txt",
+      "bytes": 8936,
+      "sha256": "966605F9E88B0814F89961526C771C50941F962EAFFBE1E2E64EABCE71C6C11C"
+    },
+    {
+      "path": "binding-2-system-out-derived.txt",
+      "bytes": 104457,
+      "sha256": "B159F285D6028D0322AE261D3F338A281972650FC111748C4D841F574C93D596"
+    },
+    {
+      "path": "binding-2.xml",
+      "bytes": 118458,
+      "sha256": "A180E00B8438E7A8999A5780FC641D827A96305FF0B615A675CE1551AD84F904"
+    },
+    {
+      "path": "binding-plan.json",
+      "bytes": 201,
+      "sha256": "444DE9AEA783320BBDB0B22CF984214B505AA678EEC03F508AA1F00051E33419"
+    },
+    {
+      "path": "capture-setup-diagnostic.txt",
+      "bytes": 217,
+      "sha256": "BA1DFA9ECC4DFD87ED18C2BFA9764118D47BD769A99E648F2913472E2D63EEAC"
+    },
+    {
+      "path": "capture-setup-second-diagnostic.txt",
+      "bytes": 347,
+      "sha256": "8EDA3BAF6BF8DD70A7C17CE98C964C6766584C0540718372CB2586A05F3F99E3"
+    },
+    {
+      "path": "compat-01-command.txt",
+      "bytes": 131,
+      "sha256": "856D4463F994E3FA5AFD9A23CF9556AC3AFF00BA8D9A0010EAE6495032B0011B"
+    },
+    {
+      "path": "compat-01-end.txt",
+      "bytes": 32,
+      "sha256": "DB731E4A7C682FCDBDAFF6E7D8E2E2B13C6E727EE5A472F57BF1442BB7C59FB0"
+    },
+    {
+      "path": "compat-01-exit.txt",
+      "bytes": 1,
+      "sha256": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+    },
+    {
+      "path": "compat-01-outcomes.json",
+      "bytes": 3808,
+      "sha256": "8353E0D2E117463D314CE84EC9DFFB24FD6B7CA66D3603F8297436254EEEC35C"
+    },
+    {
+      "path": "compat-01-plan.json",
+      "bytes": 370,
+      "sha256": "9C6E3CB9DB1AE0B22A82A49AEE03E02856EF7FA39371FD24332840065D6B04D3"
+    },
+    {
+      "path": "compat-01-runner.txt",
+      "bytes": 98,
+      "sha256": "2CFA52D6C6B42BF0C53F2B75D00851F7AE18D946E581167B549B548F977E7CDD"
+    },
+    {
+      "path": "compat-01-start.txt",
+      "bytes": 32,
+      "sha256": "FAD62FFEFA7E6F178BE86EC45C79955631334BE00ECDB0D56B6681A7BF6C3FC4"
+    },
+    {
+      "path": "compat-01-system-err-derived.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "compat-01-system-out-derived.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "compat-01-versions.json",
+      "bytes": 5027,
+      "sha256": "8DF78868DC6358175D678BFE4E9783036A2748E9604434A9954C88B847076A68"
+    },
+    {
+      "path": "compat-01-versions.zip",
+      "bytes": 60368,
+      "sha256": "42B605D70748FF4CDCBA4648E4B6E1A1BC70FD6DB586FC5BC4CDD66BD238A822"
+    },
+    {
+      "path": "compat-01.xml",
+      "bytes": 4999,
+      "sha256": "93EB93FEDFAA30F9FA161BC8877D6A7896B372991E3E8CD7B8EFE7E6D47FAA8A"
+    },
+    {
+      "path": "compat-02-command.txt",
+      "bytes": 140,
+      "sha256": "116DA733C5C0F7440F75B23107436BF1217924BF069786307D0053294E0B6302"
+    },
+    {
+      "path": "compat-02-end.txt",
+      "bytes": 32,
+      "sha256": "839704C3C34A993E91676C3CF90C2589B0AEA32BD8F1985B5E0BE1C4C67C8C37"
+    },
+    {
+      "path": "compat-02-exit.txt",
+      "bytes": 1,
+      "sha256": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+    },
+    {
+      "path": "compat-02-outcomes.json",
+      "bytes": 2152,
+      "sha256": "2471E8369D1BC243421404554EBE25B00D965B00412A10165BDAFEDCE2701EF1"
+    },
+    {
+      "path": "compat-02-plan.json",
+      "bytes": 379,
+      "sha256": "A59A356905FBDB04279C99975E259476FE4F8F13A63B38B92C589D8EADEB8162"
+    },
+    {
+      "path": "compat-02-runner.txt",
+      "bytes": 107,
+      "sha256": "1E14C6195DC3D525607320621BF3C8E54E7F4BD43821F314B2F2C2518F718086"
+    },
+    {
+      "path": "compat-02-start.txt",
+      "bytes": 32,
+      "sha256": "A29E1A63BA228AF84EE05CBDCEB10426C1DAC8084044175036A17FFE9BB94DE9"
+    },
+    {
+      "path": "compat-02-system-err-derived.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "compat-02-system-out-derived.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "compat-02-versions.json",
+      "bytes": 5027,
+      "sha256": "8DF78868DC6358175D678BFE4E9783036A2748E9604434A9954C88B847076A68"
+    },
+    {
+      "path": "compat-02-versions.zip",
+      "bytes": 60368,
+      "sha256": "D7A4554C59A4AA5F36798F401BFB050D073096F77BCC59D636DFA817D948C483"
+    },
+    {
+      "path": "compat-02.xml",
+      "bytes": 2893,
+      "sha256": "1762E3AD35B6E5217F8E017162435D84B2B12A68D0CD8D3EECA484B9041A6032"
+    },
+    {
+      "path": "compat-03-command.txt",
+      "bytes": 142,
+      "sha256": "E2A10905DA788B8EAFEF0E09A2CE7575093AD82F715D7B789181015D48A6C3D0"
+    },
+    {
+      "path": "compat-03-end.txt",
+      "bytes": 32,
+      "sha256": "C6373D868289CD5498BF00DAE47BA61256389FF02F18CAC1CE0259ADCB2FD0D3"
+    },
+    {
+      "path": "compat-03-exit.txt",
+      "bytes": 1,
+      "sha256": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+    },
+    {
+      "path": "compat-03-outcomes.json",
+      "bytes": 2068,
+      "sha256": "936E335427BCE1411767B6C4897C32F444584C7C2F90FD130A8353705227524D"
+    },
+    {
+      "path": "compat-03-plan.json",
+      "bytes": 381,
+      "sha256": "6C4A88A3CECD3C3958365522720CBF0D96886E87644CD8A36B1D532FFCD906A9"
+    },
+    {
+      "path": "compat-03-runner.txt",
+      "bytes": 109,
+      "sha256": "BDBC0B749D60D9120CF5CF98769148A01C91CA1E80967490B7F9E67391009EE6"
+    },
+    {
+      "path": "compat-03-start.txt",
+      "bytes": 32,
+      "sha256": "68CEC22A745D3419CD8DD47DF9B0AB701CA9CFA1EF809BD6FC727551B13E3442"
+    },
+    {
+      "path": "compat-03-system-err-derived.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "compat-03-system-out-derived.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "compat-03-versions.json",
+      "bytes": 5027,
+      "sha256": "8DF78868DC6358175D678BFE4E9783036A2748E9604434A9954C88B847076A68"
+    },
+    {
+      "path": "compat-03-versions.zip",
+      "bytes": 60368,
+      "sha256": "473860EFD7F6674830E461645C9853555A8B6B91D73A4898AA6A8615E87E3E3F"
+    },
+    {
+      "path": "compat-03.xml",
+      "bytes": 2776,
+      "sha256": "A29A1B2B2CDCBD8CC08D573A37D13744AF1D63E5CC3FEF389E756AA4C9D05C7A"
+    },
+    {
+      "path": "compat-04-command.txt",
+      "bytes": 128,
+      "sha256": "8CA35FAAB3E4BC856C500A9824F94C8E86E76EDC333F75E6FBB318D4C3373DB7"
+    },
+    {
+      "path": "compat-04-end.txt",
+      "bytes": 32,
+      "sha256": "C20F6DC06C3D75E2BB50290C33D167A6FE82925888D3818F49899244BEC2FA38"
+    },
+    {
+      "path": "compat-04-exit.txt",
+      "bytes": 1,
+      "sha256": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+    },
+    {
+      "path": "compat-04-outcomes.json",
+      "bytes": 1405,
+      "sha256": "8655A0B0EB94E9E875258DABEE8F8A8AD877D06E15A7063D1E8408466BE6E875"
+    },
+    {
+      "path": "compat-04-plan.json",
+      "bytes": 367,
+      "sha256": "D88D0FCB4340541992785DCE5A3FA4CB9A9520197F32CC065BE896A4AA4C8F53"
+    },
+    {
+      "path": "compat-04-runner.txt",
+      "bytes": 95,
+      "sha256": "7BC17A453BE7224E2563D3977446A9D0B364533D5FC202EC5E0AC13CE2178428"
+    },
+    {
+      "path": "compat-04-start.txt",
+      "bytes": 32,
+      "sha256": "8B4045505C083C553DE5423010B9AA5E9A9BAB312476AE42B9D4C8AF61E7F1FA"
+    },
+    {
+      "path": "compat-04-system-err-derived.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "compat-04-system-out-derived.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "compat-04-versions.json",
+      "bytes": 5027,
+      "sha256": "8DF78868DC6358175D678BFE4E9783036A2748E9604434A9954C88B847076A68"
+    },
+    {
+      "path": "compat-04-versions.zip",
+      "bytes": 60368,
+      "sha256": "3C14B570405F8A8175F60BA6FB7D695E8EA40BBCD59C3B9A610F0095D47616B6"
+    },
+    {
+      "path": "compat-04.xml",
+      "bytes": 1569,
+      "sha256": "9334690F7E3C2EE8939EF46D6BDB5414782C66B64F960F87233F4C3432F3B75C"
+    },
+    {
+      "path": "compat-05-command.txt",
+      "bytes": 131,
+      "sha256": "5B20B0101B0CDF8825EE614FECE5F438AB9E5136354CA2EE8CE19E0D1938C51D"
+    },
+    {
+      "path": "compat-05-end.txt",
+      "bytes": 32,
+      "sha256": "579E57EDB5DD5E2EB327BCF6B18E387D3BA800DE8B83F4CFEFC2FD16931AC635"
+    },
+    {
+      "path": "compat-05-exit.txt",
+      "bytes": 1,
+      "sha256": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+    },
+    {
+      "path": "compat-05-outcomes.json",
+      "bytes": 1181,
+      "sha256": "A9677BCCDA95831AAF9A712C1927C578BB98F53A25DAF84A4437F6CB93346F67"
+    },
+    {
+      "path": "compat-05-plan.json",
+      "bytes": 370,
+      "sha256": "3761C09A148AB0CC7E8D71F8A5A7BDED2006C7137F52C6CD17B09B65B5E84FF7"
+    },
+    {
+      "path": "compat-05-runner.txt",
+      "bytes": 98,
+      "sha256": "95808000B65A927A38C829E3DBF896AB8F966A09CEAD341E1075281EB419CAD0"
+    },
+    {
+      "path": "compat-05-start.txt",
+      "bytes": 32,
+      "sha256": "146E51018608DF22F4CCF1F0D68A650CFAB8BC81923784060680BCC8D815430C"
+    },
+    {
+      "path": "compat-05-system-err-derived.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "compat-05-system-out-derived.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "compat-05-versions.json",
+      "bytes": 5027,
+      "sha256": "8DF78868DC6358175D678BFE4E9783036A2748E9604434A9954C88B847076A68"
+    },
+    {
+      "path": "compat-05-versions.zip",
+      "bytes": 60368,
+      "sha256": "00AE29BF93901BC3FCF20CF0F3B2353C6151A4AE03532F794B2483C9C072399D"
+    },
+    {
+      "path": "compat-05.xml",
+      "bytes": 1208,
+      "sha256": "E714D954A74788AA533FFD20DAECE8FDD0F57FD1E20BA86F10AAFE4D79677758"
+    },
+    {
+      "path": "compat-06-command.txt",
+      "bytes": 124,
+      "sha256": "3E12D3D47F0CE0564EC32B497ABDA322A6E17AE75AD16972284E083D604C62A3"
+    },
+    {
+      "path": "compat-06-end.txt",
+      "bytes": 32,
+      "sha256": "CB210896C2729FD1FF99B8001EF921A8B951C19BF286967A2364425EF38EA43A"
+    },
+    {
+      "path": "compat-06-exit.txt",
+      "bytes": 1,
+      "sha256": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+    },
+    {
+      "path": "compat-06-outcomes.json",
+      "bytes": 3679,
+      "sha256": "F57387967571BF92691110814D8D47C4F2A36E78BB1019F0F6442C9C64DCC63E"
+    },
+    {
+      "path": "compat-06-plan.json",
+      "bytes": 331,
+      "sha256": "FC5B4D0FA396B5F10F083D4E8F3CDF1BF21B20E272460B07708556C4D9ED8BA7"
+    },
+    {
+      "path": "compat-06-runner.txt",
+      "bytes": 91,
+      "sha256": "AC43FA941C75E1D029A56AB64BECF56777A31816BBED11D701426004444A855C"
+    },
+    {
+      "path": "compat-06-start.txt",
+      "bytes": 32,
+      "sha256": "0D79F61BC2373904A89165BC92542F660F34BD858F4C59DE60D02EB580E6914E"
+    },
+    {
+      "path": "compat-06-system-err-derived.txt",
+      "bytes": 33745,
+      "sha256": "4F9B8C6083C21908C7B672FDC1276291DF12D2261EF3DD4E8A5407C76DF2A82A"
+    },
+    {
+      "path": "compat-06-system-out-derived.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "compat-06-versions.json",
+      "bytes": 5027,
+      "sha256": "8DF78868DC6358175D678BFE4E9783036A2748E9604434A9954C88B847076A68"
+    },
+    {
+      "path": "compat-06-versions.zip",
+      "bytes": 60368,
+      "sha256": "D2DB3F490CE0671D611D97DDEA1490A0D8A31FCE298267400825AB571807EC8C"
+    },
+    {
+      "path": "compat-06.xml",
+      "bytes": 39399,
+      "sha256": "D3E27AEB50430A46124FB03000081D8709A14D87D67310FEBD651FA140215E36"
+    },
+    {
+      "path": "compat-07-command.txt",
+      "bytes": 121,
+      "sha256": "1FD3F757C71B9E746EB6333F4220915CD22F99D1B40ABAFFA663AD3333265E6E"
+    },
+    {
+      "path": "compat-07-end.txt",
+      "bytes": 32,
+      "sha256": "621EAB8978FC68CFE5DB9B3AC6DFDBD69E69D5C2BB5071CBAA66AA03BD8E42CC"
+    },
+    {
+      "path": "compat-07-exit.txt",
+      "bytes": 1,
+      "sha256": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+    },
+    {
+      "path": "compat-07-outcomes.json",
+      "bytes": 1608,
+      "sha256": "198344F0D1C3B91389183ACCED939C943A527B04152A01720111DFD5B4ADF543"
+    },
+    {
+      "path": "compat-07-plan.json",
+      "bytes": 328,
+      "sha256": "AB37F7CC2DF049E755D2CDE02A26AE2A2DD9F66FC8AF1D9EDCA8D23F166477E3"
+    },
+    {
+      "path": "compat-07-runner.txt",
+      "bytes": 88,
+      "sha256": "99E0D303359BCB4C5734A095DF422C01F2B6BCA6FF9620C99E576897561AFD5E"
+    },
+    {
+      "path": "compat-07-start.txt",
+      "bytes": 32,
+      "sha256": "0E979AEB0E733AAAB6172620E27D45C6DA669A71F458B89FE9324B9ACB968937"
+    },
+    {
+      "path": "compat-07-system-err-derived.txt",
+      "bytes": 624,
+      "sha256": "9F05AFBE773FD64AEF316287D92ED03807E06224FA8FEDB8A3FDDD8DFCF8DE4C"
+    },
+    {
+      "path": "compat-07-system-out-derived.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "compat-07-versions.json",
+      "bytes": 5027,
+      "sha256": "8DF78868DC6358175D678BFE4E9783036A2748E9604434A9954C88B847076A68"
+    },
+    {
+      "path": "compat-07-versions.zip",
+      "bytes": 60368,
+      "sha256": "D9CE6017BECEC1AA1CD0798DD73D9F50325F4DF3E24C6C0E9D7C48FFBC56CC20"
+    },
+    {
+      "path": "compat-07.xml",
+      "bytes": 2598,
+      "sha256": "EAEEA3E67C844A1C853A3671FC16D21FD57F30D52DD232A2FD32A5822AF5CCE3"
+    },
+    {
+      "path": "compat-08-command.txt",
+      "bytes": 126,
+      "sha256": "11C42F849E83122886FFFC4D1E406511CD7C0EDA9A69167972233CE667734D4A"
+    },
+    {
+      "path": "compat-08-end.txt",
+      "bytes": 32,
+      "sha256": "7E580108484CF4986D116108E9BF4BDDF05C7F388A2E23B567DA16F5E3791422"
+    },
+    {
+      "path": "compat-08-exit.txt",
+      "bytes": 1,
+      "sha256": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+    },
+    {
+      "path": "compat-08-outcomes.json",
+      "bytes": 2391,
+      "sha256": "CB0851D36CD054BF7BFF4813B920F1565CB719E58518D4248FF95F24DF983828"
+    },
+    {
+      "path": "compat-08-plan.json",
+      "bytes": 333,
+      "sha256": "74ED95D928045EB758D18832DF6CFC20E402C33306858752DEF22F75B251D253"
+    },
+    {
+      "path": "compat-08-runner.txt",
+      "bytes": 93,
+      "sha256": "A05E9299BA2EB166A2D173E77A62309CB8EF31712221101B5B7BBF9D8F92853E"
+    },
+    {
+      "path": "compat-08-start.txt",
+      "bytes": 32,
+      "sha256": "47D11DCFB472D10A87CB7F0E1ABC502F311C65A98E7D386D6B893DB8A030BA86"
+    },
+    {
+      "path": "compat-08-system-err-derived.txt",
+      "bytes": 8702,
+      "sha256": "4A7860EBA7F59A0B038044B8B52B1D552DC8DDE024E7ABD91FB0656BA2DC8E13"
+    },
+    {
+      "path": "compat-08-system-out-derived.txt",
+      "bytes": 51195,
+      "sha256": "15607C776EEB86A4F6DAAC0A2D56BECFB3CC2A72447E83A07E1870262A249D2A"
+    },
+    {
+      "path": "compat-08-versions.json",
+      "bytes": 5027,
+      "sha256": "8DF78868DC6358175D678BFE4E9783036A2748E9604434A9954C88B847076A68"
+    },
+    {
+      "path": "compat-08-versions.zip",
+      "bytes": 60368,
+      "sha256": "F2B0F7BDD38863BB49935B4B588E10BA2B2F25237B012D5011991E2043D7175C"
+    },
+    {
+      "path": "compat-08.xml",
+      "bytes": 63180,
+      "sha256": "AD107DE8CC2FC0D980C7AACFDCA136243F4D0139EB41329A52BBB9F0168DEA18"
+    },
+    {
+      "path": "compat-09-command.txt",
+      "bytes": 119,
+      "sha256": "53F9A74C450B65DCFD5518B42774929992121A8E48D14502BDE99002C64D1B42"
+    },
+    {
+      "path": "compat-09-end.txt",
+      "bytes": 32,
+      "sha256": "29632F49CB025EEF6F2CB96807F7F4FD4B29F496453F49CFA2A46085C56B596C"
+    },
+    {
+      "path": "compat-09-exit.txt",
+      "bytes": 1,
+      "sha256": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+    },
+    {
+      "path": "compat-09-outcomes.json",
+      "bytes": 1365,
+      "sha256": "8F49B46414576A1F3A83F2591E6960BB1708648393034A1A1F5127182D00B7DC"
+    },
+    {
+      "path": "compat-09-plan.json",
+      "bytes": 326,
+      "sha256": "9F7140F026EB9E17B672DE513A1EFE0D8EAB0DC93F852A3BF33C768FABED976E"
+    },
+    {
+      "path": "compat-09-runner.txt",
+      "bytes": 86,
+      "sha256": "941A1D3041C375465C99333D6345C6395C1EF6006E393E390718BE69B79D9563"
+    },
+    {
+      "path": "compat-09-start.txt",
+      "bytes": 32,
+      "sha256": "D0DC541D0C59E225EF7367BA54E2EB028451C62E94FF5DE7211602CF2BD615A7"
+    },
+    {
+      "path": "compat-09-system-err-derived.txt",
+      "bytes": 521,
+      "sha256": "77802D4AC1A4CEA450B55386F763C318FCD1F0E3D9A8263A48BCC6D83B33FDC0"
+    },
+    {
+      "path": "compat-09-system-out-derived.txt",
+      "bytes": 22952,
+      "sha256": "382E9A227797616AB9CF7AF8F70A9ADB949F25B43B9729841FE877978E8FCFE4"
+    },
+    {
+      "path": "compat-09-versions.json",
+      "bytes": 5027,
+      "sha256": "8DF78868DC6358175D678BFE4E9783036A2748E9604434A9954C88B847076A68"
+    },
+    {
+      "path": "compat-09-versions.zip",
+      "bytes": 60368,
+      "sha256": "FF9FAEF9C4DAF80ED9654B6232E8A63D9DAE8918989992F5748BA994079F5D39"
+    },
+    {
+      "path": "compat-09.xml",
+      "bytes": 25027,
+      "sha256": "8311C5AA4E53031B7EB7A4796631924840EE4F3796DE724511BF69E9A45EFC03"
+    },
+    {
+      "path": "compat-10-command.txt",
+      "bytes": 130,
+      "sha256": "A2A54C803A7CB4AEF126244EE79207599B469281D0E99DFF3F8127F8FC160F9B"
+    },
+    {
+      "path": "compat-10-end.txt",
+      "bytes": 32,
+      "sha256": "6CA5B97AE93F0B90567A7F1E6E6F29BDDF6AA71F9AFCB741E098AF0EB9FDC115"
+    },
+    {
+      "path": "compat-10-exit.txt",
+      "bytes": 1,
+      "sha256": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+    },
+    {
+      "path": "compat-10-outcomes.json",
+      "bytes": 1087,
+      "sha256": "0C10A3D8CB79794EF27E11CA1D6FB3933E1AAD1A6ED776CD0988B25701491ADA"
+    },
+    {
+      "path": "compat-10-plan.json",
+      "bytes": 353,
+      "sha256": "03237C84B177A3B0412632483FC8F8FF609173C323A76D87B24AFE7AFCF4BC21"
+    },
+    {
+      "path": "compat-10-runner.txt",
+      "bytes": 97,
+      "sha256": "7EC8A66E0B4CA62DE28CAE17DE5156A7A212E4886DA0C9804EAE818246171351"
+    },
+    {
+      "path": "compat-10-start.txt",
+      "bytes": 32,
+      "sha256": "5A81D8A09430A66B6A82219A43F0B04D0FCA70DE45482C98319C5A03A2AD84C4"
+    },
+    {
+      "path": "compat-10-system-err-derived.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "compat-10-system-out-derived.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "compat-10-versions.json",
+      "bytes": 5027,
+      "sha256": "8DF78868DC6358175D678BFE4E9783036A2748E9604434A9954C88B847076A68"
+    },
+    {
+      "path": "compat-10-versions.zip",
+      "bytes": 60368,
+      "sha256": "D1DCCC4A50B8FA681ED6BEF0658CEBFFA690AAE3F701E9025E0E69E93D1C9A92"
+    },
+    {
+      "path": "compat-10.xml",
+      "bytes": 1089,
+      "sha256": "5402A1E3B186D9C96F60EA33B842C74F6A067749F1E3D403B8BAF444C6FC8AFD"
+    },
+    {
+      "path": "compat-11-command.txt",
+      "bytes": 129,
+      "sha256": "E74C69568B72F1A4533C388A87E843EE3FBF210DA326DAE4EDBA90B2458739CA"
+    },
+    {
+      "path": "compat-11-end.txt",
+      "bytes": 32,
+      "sha256": "D69D620B57D45C8F54FC18FBEBC50969B7D447D4C0525EC4750342689C894A66"
+    },
+    {
+      "path": "compat-11-exit.txt",
+      "bytes": 1,
+      "sha256": "5FECEB66FFC86F38D952786C6D696C79C2DBC239DD4E91B46729D73A27FB57E9"
+    },
+    {
+      "path": "compat-11-outcomes.json",
+      "bytes": 792,
+      "sha256": "E3FD525F5A5C727F18A219DAEBBBC7685F51819B5822055BA8BAEE2CBCE24F5C"
+    },
+    {
+      "path": "compat-11-plan.json",
+      "bytes": 352,
+      "sha256": "A1F82F481C3113715A5BBB0F9F3A77EB084FBA7B633DF19DFB402994EE709447"
+    },
+    {
+      "path": "compat-11-runner.txt",
+      "bytes": 96,
+      "sha256": "E4C8BDF1F215A5990E288C12ADFB0A01F95151516D259840F7E9AE796137F8D3"
+    },
+    {
+      "path": "compat-11-start.txt",
+      "bytes": 32,
+      "sha256": "C79E1CFA527A81D38FC0F0EE4C3D3E20B048647CF7548641C57BBEFD1AF3B283"
+    },
+    {
+      "path": "compat-11-system-err-derived.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "compat-11-system-out-derived.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "compat-11-versions.json",
+      "bytes": 5027,
+      "sha256": "8DF78868DC6358175D678BFE4E9783036A2748E9604434A9954C88B847076A68"
+    },
+    {
+      "path": "compat-11-versions.zip",
+      "bytes": 60368,
+      "sha256": "B4EF8E4E81BBC749428EEDFEA6354C50E19F75BCD01FD0B39141E91805DAB852"
+    },
+    {
+      "path": "compat-11.xml",
+      "bytes": 674,
+      "sha256": "2C2641168E669C4931903B5E14B769407AF4C0FC51CB8512CCF9EA93AFFF995B"
+    },
+    {
+      "path": "completion.json",
+      "bytes": 30986,
+      "sha256": "907541F6764F37D8EF02282ECFA373E698A52104687CEDCC845A644FA67A1FA0"
+    },
+    {
+      "path": "execution-report.md",
+      "bytes": 6214,
+      "sha256": "0398B303D2FD8B30787A0BF663D4F628092418FED1D67C52D2C9FF17248B3672"
+    },
+    {
+      "path": "final-production-sources.zip",
+      "bytes": 18332,
+      "sha256": "F570999D4DD4D48CD023A22387C9B856AD066498094250F7D28DC999011D762D"
+    },
+    {
+      "path": "freeze-validation.json",
+      "bytes": 1629,
+      "sha256": "55217D764D3F24561EA0433D6B799516564A95EFF10FFC11E152B2EFB8ED4EAE"
+    },
+    {
+      "path": "frozen-packet-preservation.json",
+      "bytes": 2561,
+      "sha256": "0B8004531C3CE5C886278B0AE501388DA7231EA69F86FF9E94D2CA44179EBF0B"
+    },
+    {
+      "path": "gate-summary.json",
+      "bytes": 861,
+      "sha256": "BDE23BDD7033EDEB41DAB82E2102D400F10DBE68F74C07105393E2D58C03875C"
+    },
+    {
+      "path": "index.md",
+      "bytes": 200,
+      "sha256": "3C920FC12E920759D0465113B8B7CD7B60383FA856006DDEBADC79630E025C38"
+    },
+    {
+      "path": "owned.diff",
+      "bytes": 25972,
+      "sha256": "53B689FEF1B0587CEB2067F8D963C0FDBA9910E3F0192824BD24CE2F614E0ED5"
+    },
+    {
+      "path": "preservation-after.json",
+      "bytes": 1291,
+      "sha256": "98F6EB0DABF2C70D3E920156B2F2C6FDF1B6E96A9B800D3AE5CB3F99014071FE"
+    },
+    {
+      "path": "preservation-before.json",
+      "bytes": 3035392,
+      "sha256": "6A9ED621A20E32011568FC343E4C4BE1DE4F5A6DECC9E1E1A5BB619A716B0C6B"
+    },
+    {
+      "path": "run-compat-initial.py",
+      "bytes": 3803,
+      "sha256": "962BBCDD2B3DF20421C09EB95F34C523B70FA63099D831A96D63EB9E46B3E791"
+    },
+    {
+      "path": "run-compat-path-diagnostic.py",
+      "bytes": 3897,
+      "sha256": "1B842DB958864D47E4C0865E888C60D8867F4867AE4F0795D441ACD0E8AAE06A"
+    },
+    {
+      "path": "run-compat.py",
+      "bytes": 3897,
+      "sha256": "1535EDC4C64C550D4C654CE90B8B164639E7423881DA27EA25E4A84F98A51B2C"
+    },
+    {
+      "path": "sources-after.json",
+      "bytes": 1252,
+      "sha256": "9CC5205B580601ED27F93FC954A2DAD50981BF4A0C9275CC1DAC88D1A7C865A7"
+    },
+    {
+      "path": "tested-versions-1.json",
+      "bytes": 5128,
+      "sha256": "69E930D1AE7E9092FB6757B0756003C5F59543381432C8F02D23352AD99A278E"
+    },
+    {
+      "path": "tested-versions-1.zip",
+      "bytes": 60368,
+      "sha256": "9AB087B93103A9299AB9BE2A319A927CE36E012A2283C06DAC1DAB054B15EA5C"
+    },
+    {
+      "path": "verify-docs-2-end.txt",
+      "bytes": 28,
+      "sha256": "49A97929A3EF17ABA5833AD65623E53293757F988A2F097B51AC50FC67DBE8F3"
+    },
+    {
+      "path": "verify-docs-2-exit.txt",
+      "bytes": 1,
+      "sha256": "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B"
+    },
+    {
+      "path": "verify-docs-2-start.txt",
+      "bytes": 28,
+      "sha256": "75F8C868662A36019E3A3D5CF6998182578F01EB0AB01815D9A15ED564F2CF58"
+    },
+    {
+      "path": "verify-docs-2.txt",
+      "bytes": 254,
+      "sha256": "586EC18AC5A9897BF6E1188A5D8AFC82C123DBDC860163582DC0E9F858A757DC"
+    },
+    {
+      "path": "verify-docs-end.txt",
+      "bytes": 28,
+      "sha256": "CEC0A7282D1852F43B30E4236433BDDBC816AB8F83920D125958213DA674891E"
+    },
+    {
+      "path": "verify-docs-exit.txt",
+      "bytes": 1,
+      "sha256": "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B"
+    },
+    {
+      "path": "verify-docs-final-end.txt",
+      "bytes": 28,
+      "sha256": "DF289437FC110BCC28EA98FE3A28B795E221221A3D3535F651DFC703CDA71C68"
+    },
+    {
+      "path": "verify-docs-final-exit.txt",
+      "bytes": 1,
+      "sha256": "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B"
+    },
+    {
+      "path": "verify-docs-final-start.txt",
+      "bytes": 28,
+      "sha256": "95846918AB2A660A119A54D50FFE1746F359AA16A730AA1551822F85A1F00AAC"
+    },
+    {
+      "path": "verify-docs-final.txt",
+      "bytes": 254,
+      "sha256": "DE7CB5284F8C06706832728ECACEF9CB7C9098ED91E8776FE679844B993B988D"
+    },
+    {
+      "path": "verify-docs-start.txt",
+      "bytes": 28,
+      "sha256": "9DDE42C57141592F8C143F4EF1D8434D3EA10B860A8A5E9BC2C2EE708D4B5849"
+    },
+    {
+      "path": "verify-docs.txt",
+      "bytes": 254,
+      "sha256": "E443D4FBEE89F4E9C674959CCD184D7824C61A5C9C1631F8B65120B670B23F6B"
+    },
+    {
+      "path": "verify-okf-2-end.txt",
+      "bytes": 28,
+      "sha256": "40D0274D59479F3F43F360E64B477C4EAE39DB7D34E83432B716AA639A7F9DC8"
+    },
+    {
+      "path": "verify-okf-2-exit.txt",
+      "bytes": 1,
+      "sha256": "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B"
+    },
+    {
+      "path": "verify-okf-2-start.txt",
+      "bytes": 28,
+      "sha256": "AAF9EBD3D6586826284C8947A655D4B6959465C926A72F701891FF0CA82C6F51"
+    },
+    {
+      "path": "verify-okf-2.txt",
+      "bytes": 108,
+      "sha256": "5B8455367935D7A14AAD387701BF8E891E2963A395B8B882E6031877F99E6FBF"
+    },
+    {
+      "path": "verify-okf-end.txt",
+      "bytes": 28,
+      "sha256": "AA709F15B71C792A531DD417E0BEA1631FFADDBB67E3094C8F210A004F5E21E1"
+    },
+    {
+      "path": "verify-okf-exit.txt",
+      "bytes": 1,
+      "sha256": "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B"
+    },
+    {
+      "path": "verify-okf-final-end.txt",
+      "bytes": 28,
+      "sha256": "8654A781A991BFB8B50F57068CA378349B1552F7BE73BB7CE1CC87C01F09038C"
+    },
+    {
+      "path": "verify-okf-final-exit.txt",
+      "bytes": 1,
+      "sha256": "6B86B273FF34FCE19D6B804EFF5A3F5747ADA4EAA22F1D49C01E52DDB7875B4B"
+    },
+    {
+      "path": "verify-okf-final-start.txt",
+      "bytes": 28,
+      "sha256": "EB089238DE0FEDEFD0EAB454D4BCC28D5E3AA11C2CC14F84B27E5EE432E34584"
+    },
+    {
+      "path": "verify-okf-final.txt",
+      "bytes": 108,
+      "sha256": "5B8455367935D7A14AAD387701BF8E891E2963A395B8B882E6031877F99E6FBF"
+    },
+    {
+      "path": "verify-okf-start.txt",
+      "bytes": 28,
+      "sha256": "96310F5B62F899B6D99612F9B330E8E31C5ABBCA55EAA4E45BA97198A477E2E1"
+    },
+    {
+      "path": "verify-okf.txt",
+      "bytes": 144,
+      "sha256": "8259F1CB36CA493D60CE9E0D9E46430AA01BC1AECEB43A00D2AA03DACC23EC8D"
+    }
+  ]
+}

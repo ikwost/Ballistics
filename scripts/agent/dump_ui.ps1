@@ -15,7 +15,8 @@ try {
             $raw=& android layout "--device=$Device" --flat --no-idle 2>$null
             if ($LASTEXITCODE -ne 0) { throw 'Android CLI failed' }
             $elements=($raw -join [Environment]::NewLine) | ConvertFrom-Json
-            $nodes=@($elements | ForEach-Object { ConvertTo-AgentUiNode $_ 'Android' })
+            $rawElements = foreach ($el in $elements) { if ($el.content) { $el.content } else { $el } }
+            $nodes=@($rawElements | ForEach-Object { ConvertTo-AgentUiNode $_ 'Android' })
             if ($Filter) { $nodes=@($nodes | Where-Object { "$($_.text) $($_.contentDesc) $($_.resourceId)" -match $Filter }) }
         } catch { if ($Engine -eq 'Android') { throw }; $nodes=@() }
     }
@@ -26,7 +27,9 @@ try {
         try {
             & adb -s $Device shell uiautomator dump $remote *>$null
             if ($LASTEXITCODE -ne 0) { throw 'UI dump failed' }
-            & adb -s $Device pull $remote $local *>$null
+            $prevEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+            & adb -s $Device pull $remote $local 2>$null *>$null
+            $ErrorActionPreference = $prevEap
             if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $local)) { throw 'Fresh UI dump pull failed' }
             [xml]$xml=Read-AgentText $local
             $nodes=@($xml.SelectNodes('//node') | ForEach-Object { ConvertTo-AgentUiNode $_ 'Adb' })

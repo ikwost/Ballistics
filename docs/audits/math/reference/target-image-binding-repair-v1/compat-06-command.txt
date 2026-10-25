@@ -1,0 +1,1 @@
+& ./scripts/agent/run_test.ps1 -Class com.eli.ballisticspec.ui.target.TargetImageLaunchersSupersessionTest.* -Module :app -q

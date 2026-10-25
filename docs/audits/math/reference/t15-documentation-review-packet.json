@@ -1,0 +1,213 @@
+{
+  "status": "T15 bounded documentation frozen; HIGH review pending",
+  "source_high": "BBCB4DD4CF2EB1AF6FE76EF9D8C45604F0DA9069EF957204E64CD41F7F190957",
+  "preparation_high": "A11B197EE84AF2B62E2186E8ACD3F5359BA6568518A75B0FCD18F55874A513F7",
+  "prior_documentation_high": "3D8FDA95BC7D09A16DF0853EA9474AE23BBB7285C151D9851E896C2764B7656C",
+  "current_cases": 102,
+  "original_cases": 99,
+  "append_only_documents": 6,
+  "verification": {
+    "full_all_stream_utf8_no_bom": true,
+    "documents": 222,
+    "references": 1421,
+    "okf_concepts": 33,
+    "okf_failures": 0,
+    "native_exit": 0,
+    "diff_exit": 0,
+    "diff_scope": "Owned document/script paths only"
+  },
+  "source_tests_resources": "Read-only during documentation; no application/build/schema/resource/test writes",
+  "protected": [
+    {
+      "packet": "t15-final-source-review-packet.json",
+      "sha256": "BBCB4DD4CF2EB1AF6FE76EF9D8C45604F0DA9069EF957204E64CD41F7F190957",
+      "pins_checked": 90,
+      "approved_exceptions": [],
+      "mismatches": 0
+    },
+    {
+      "packet": "t15-preparation-review-packet.json",
+      "sha256": "A11B197EE84AF2B62E2186E8ACD3F5359BA6568518A75B0FCD18F55874A513F7",
+      "pins_checked": 44,
+      "approved_exceptions": [],
+      "mismatches": 0
+    },
+    {
+      "packet": "t03-documentation-review-packet.json",
+      "sha256": "3D8FDA95BC7D09A16DF0853EA9474AE23BBB7285C151D9851E896C2764B7656C",
+      "pins_checked": 25,
+      "approved_exceptions": [
+        {
+          "path": "docs/audits/math/report.md",
+          "reason": "Authorized T15 append; exact previous byte prefix retained"
+        },
+        {
+          "path": "docs/audits/math/evidence.md",
+          "reason": "Authorized T15 append; exact previous byte prefix retained"
+        },
+        {
+          "path": "docs/audits/math/inventory.md",
+          "reason": "Authorized T15 append; exact previous byte prefix retained"
+        },
+        {
+          "path": "docs/audit-remediation.md",
+          "reason": "Authorized T15 append; exact previous byte prefix retained"
+        },
+        {
+          "path": "docs/features/target-analysis.md",
+          "reason": "Authorized T15 append; exact previous byte prefix retained"
+        },
+        {
+          "path": "docs/architecture/implementation-status.md",
+          "reason": "Authorized T15 append; exact previous byte prefix retained"
+        }
+      ],
+      "mismatches": 0
+    },
+    {
+      "packet": "t03-final-source-review-packet.json",
+      "sha256": "9C57E70F3358869D6C248D9C7EE1FC47C3035B7AD780BE9DE46BADFB49AC6F2E",
+      "pins_checked": 78,
+      "approved_exceptions": [],
+      "mismatches": 0
+    },
+    {
+      "packet": "t02-final-source-review-packet.json",
+      "sha256": "EAE693C8C045AE25F689A5F6E8009B44DBD0D2E886DBDB9FDD369270218AFC5E",
+      "pins_checked": 94,
+      "approved_exceptions": [],
+      "mismatches": 0
+    },
+    {
+      "packet": "t13-final-source-review-packet.json",
+      "sha256": "B544FBF45311EDF9618353B6BEEA0E72737A0597A8A004FD76461403A0BD8470",
+      "pins_checked": 76,
+      "approved_exceptions": [],
+      "mismatches": 0
+    },
+    {
+      "packet": "t05-final-source-review-packet.json",
+      "sha256": "E2A1B5460AB2C74965014B4B347E299D109AEB358FE7A8BD765000820FDD0F7F",
+      "pins_checked": 38,
+      "approved_exceptions": [],
+      "mismatches": 0
+    },
+    {
+      "packet": "t17-final-source-review-packet.json",
+      "sha256": "5C9A1F350529A6BE5DC74085BE964D876DF6425D7D3186301E35FC0C2C8C8F17",
+      "pins_checked": 93,
+      "approved_exceptions": [],
+      "mismatches": 0
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/t15-append-documentation.py",
+      "sha256": "C5FA4526BD47DEA167B4806BE1A91CFC565F658BFA837640C645C9EF1F408947"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-audit-remediation.diff",
+      "sha256": "2184D4370C00D7BCA6023AC54B785F9112A9E950E0D9B7F9EFA8B7B511239EEF"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-baseline-diff.patch",
+      "sha256": "203DDB56920D901CC0FD9D9552E928452F8BC415E668FE7F2918B2240CF311FA"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-baseline-status.txt",
+      "sha256": "D6BDD7BD14D1FD461F9391DC63B426D08862BB6B4F2674BACE1FF15EE5D94D2F"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-before-audit-remediation.md.snapshot",
+      "sha256": "742397F92F19C77E1B3187FCA2E8661C8FFCC2A19031AA5FF9827E330394B6F6"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-before-evidence.md.snapshot",
+      "sha256": "E8C1C59E8C1114FE69B48C5147855625A577BC1CF9A8997CEE2AEDEBBF3C0BF2"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-before-implementation-status.md.snapshot",
+      "sha256": "2BF8B1B2EEF39CE91A83B04F994183D83D11D0CD8096755CC15C8B33C9A314C4"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-before-inventory.md.snapshot",
+      "sha256": "C202A1882B276CF08F69E30B71FC389285E8399B3099EC7769CAC3EFD1D2B7B7"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-before-report.md.snapshot",
+      "sha256": "0C93105A19A59C4A0DDD9045CD034B37DBA51AB64C34E341262851079F9D14B7"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-before-target-analysis.md.snapshot",
+      "sha256": "E2D5CBC54E17B971B55286BFDC98768D81DDA1519C42FA0E7841E05072B4B8A3"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-diff-exit.json",
+      "sha256": "16FC8142F0AB7406D1B14EA91BC8744BFC55F52CC8C5C3E00DC16F6F64AF1FEB"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-diff-output.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-evidence.diff",
+      "sha256": "EF2672C46479C9EFD5B733B344D4CCE3AD3C0A3B43F912E829573BE691FD13EB"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-implementation-status.diff",
+      "sha256": "128CA0962C846375B0A96B7ACCFA79CAF5BB57E6BDAC2B6DA6FF288ABA3F8285"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-inventory.diff",
+      "sha256": "94BADEC08F9F27A4B8988808832EDEC993A57D46B4BC65E6B77F4C622E99342E"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-report.diff",
+      "sha256": "E9D06A6948E8EE89759DC4D24F8FD5467A6D3A2D234D25B56E3CAA7A48820BA6"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-target-analysis.diff",
+      "sha256": "A3D2BD19B6FE295AF94B6160A0380C8A0C202192615CFB13FDA070DD6D555E11"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-verify-exit.json",
+      "sha256": "9C6F8E061953755102CFC1E6F23F44746AF731C0449BBB1695F9423F1C48A539"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-doc-verify-output.txt",
+      "sha256": "3D7E423131AB5883B0456EDF86784BFB7B0EFA598217F51274E200B6044EC93F"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-documentation-append-proof.json",
+      "sha256": "15009286B2523C629E12E63FD89F808980A8A1F91EAFC84E6F5A52D1E3554AC3"
+    },
+    {
+      "path": "docs/audits/math/reference/t15-freeze-documentation.py",
+      "sha256": "714434164743036385E65F4A806A0A563DEB653F22E388613ACFFE60F8CE5191"
+    },
+    {
+      "path": "docs/audits/math/report.md",
+      "sha256": "42F814F3E9A0D34CB48F3DBFA23D3B6B6B77297A742DBA659F63A5D9B1FD1EF4"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "sha256": "0578D10AC5C3195FE7BE7C33155295ECC5952ED32479CD4DDA2D232655B9A10E"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "sha256": "C9B1F7D885A2BDF82DBF12A4B70C4708CEBAC8F967DA608E19694E341CC5C458"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "sha256": "9EC6C3138ACAE0B753AB465C30E7222EB23904F65E82A1ABB42A93BE9EC80284"
+    },
+    {
+      "path": "docs/features/target-analysis.md",
+      "sha256": "F159E4CC46D1AC5DE8496D47C3B83B63A74D45118913ADF8BFCECA62FB58FC75"
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "sha256": "69E8346821A90CD495D283D0FCC91DFB0650B55398012AC2A58288A63BC58E03"
+    }
+  ]
+}

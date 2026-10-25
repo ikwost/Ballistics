@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-10-16T14:12:46.902219+00:00",
+  "current_source_count": 11,
+  "protected_old_file_count": 180,
+  "mismatches": [],
+  "frozen_test_source_resource_pins_unchanged": true,
+  "resource_byte_exact_independent_oracle": true,
+  "status_unchanged_excluding_exact_owned_paths": true,
+  "head_unchanged": true,
+  "staged_diff_exact_unchanged": true,
+  "worktree_diff_exact_unchanged": true,
+  "raw_index_before": {
+    "bytes": 112704,
+    "sha256": "250A6A2A60D5B9754AD9FBCC6C3E1E8966124ED9CC01A6E4CF2F3ACBC4F63EE4"
+  },
+  "raw_index_after": {
+    "bytes": 112704,
+    "sha256": "250A6A2A60D5B9754AD9FBCC6C3E1E8966124ED9CC01A6E4CF2F3ACBC4F63EE4"
+  },
+  "qualification": "Scoped preservation and raw-index observations apply to S2 interval only; no historical U06 attribution or physical/scientific completeness claim",
+  "status": "PASS"
+}

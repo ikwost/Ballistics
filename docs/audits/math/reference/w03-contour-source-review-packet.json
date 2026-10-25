@@ -1,0 +1,2420 @@
+{
+  "status": "SOURCE/MATH/NATIVE/TEST/PERFORMANCE FROZEN FOR HIGH REVIEW; no docs phase yet",
+  "local_checkpoint_date": "2026-10-08 Asia/Hebron",
+  "timestamps": "Actual test XML timestamps are UTC2026-10-07; historical dates preserved",
+  "scope": "W03 shared app-template geometry/type/projection/hit membership/painting only. Existing public fields/signatures/schema/resources and statistical formulas preserved; new reusable pure helper permitted.",
+  "implementation": {
+    "helper": "TargetContour: finite positive Float dimensions projected with Double half-dimensions/cos; finite abs aspect<90; shared static normalized vertices; type authoritative regardless legacy isCircular; no per-impact allocation/trig in prepared contains",
+    "IPSC": "v[-1,.6] width1;(.6,1]width1/3",
+    "NATO": "v[-1,.5]width1;(.5,.7]width1-2.5(v-.5);(.7,1]width.5",
+    "other": "GONG/deer/elk/coyote independent-width/height ellipse; A-zone rectangle",
+    "active_routes": "TargetDimensions.isHit prepares/delegates; simulator once-prepared before loop plus aspect validation; scatter once-prepared per draw both actual polygon/ellipse and impact classification; reticle silhouette branch Double physical size and normalized path, y-up mapped to -canvas-y",
+    "preserved": "W14 create/hold/marks/lead; .05m danger/Pareto dimension floors remain W08/statistical-policy gap. Reticle4dp/min and1.5ocular/max artist bounds and scatter40cm viewport minimum remain. Main hold/lead/scope unaffected by invalid silhouette suppression; no target/stage join.",
+    "routing_qualification": "ReticleCanvasGeometry.targetSizePx now dormant unchanged Float helper. W14 target-size tests compatibility only; not all9 tests now directly drive actual Canvas. Actual W03 native MIL FFP size paint covers active Double branch."
+  },
+  "gates": {
+    "primary": "model17/11RED->17/17; actual simulator6/3RED->6/6; corrected native11/11RED->11/11 unchanged expectations",
+    "compatibility": "boundary13/13, simulator2/2, withdrawal2/2, geometry9/9, native5/5, stage6/6; all scoped PASS",
+    "legacy": "Bryan5/2FAIL untuned thresholds, actual28.7%/7.5000005%; not empirical accuracy test",
+    "diff_check": "PASS at source checkpoint; no further production edits",
+    "resources": "UNCHANGED; strings gate not needed",
+    "hardware_device_emulator": "NOT_RUN; user directed desktop-only; no device/GPU/gesture/calibration/field-accuracy claim"
+  },
+  "RED_qualifications": "Grouped assertions only prove first failing member; direct type-flag/aspect?60/negative rectangular dimensions/nonfinite coordinate cases already passed baseline; no claim all invalid group members were individuallyRED. Initial narrow scatter attempt1 genuine assertions superseded only density/viewport. Corrected536x440 density2 min440/pxcmIPSC2.6666667/NATO2; nine reticle cases276mdpi260lens unchanged.",
+  "compiler_chronology": "First model GREEN attempt compile-only NegativeArraySizeException at classpath snapshot; prior17/11 XML stale, not new execution. High-approved invocation early extraProperties kotlin.incremental=false and selected+actual doFirst mode proof subsequently produced genuine17/17 and all scoped gates. No manual cache deletion/clean/build settings changes. Normal nonincremental cache invalidation per Kotlin docs.",
+  "XML_recovery_chronology": "First boundary/simulator postrepair executions passed but immediate XML archive was missed. Exact named recovery restored original XML23:20:34.344/23:20:51.769, not fresh execution. Simulator first recovery recursive lookup found both old test/ and current testDebugUnitTest/ files, so final recovery copies selected task directory only. Initial console/diagnostic artifacts retained.",
+  "DI_validation": "NOT_RUN under app invocation-only reviewed compileSafetytrue->false; actual plugin/extension presence logged; no plugin applied or fallback; runner output excerpts are not full Gradle stdout/stderr. Core domain/model calls tested directly, no DI correctness claim.",
+  "compiler_primary_reference": "https://kotlinlang.org/docs/gradle-compilation-and-caches.html",
+  "cached_KGP_source_provenance": {
+    "version": "2.4.20 gradle96-sources.jar",
+    "sha256": "9D8B7C1CED5D555240728DA7C41FD6D8147ABC0B11B62CDF034C3228F343078F",
+    "qualification": "Verified by high; source PropertiesBuildService prefers extraProperties/memoizes first lookup, incrementalJvm assigned task.incremental; medium verifies selected/doFirst effectivefalse, not independently source jar here"
+  },
+  "compiler_invocations": [
+    {
+      "selected_diagnostic": "docs/audits/math/reference/w03-nonincremental-model-attempt1-selected.json",
+      "selected_compilers": [
+        {
+          "task": ":core:model:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:model:compileDebugUnitTestKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        }
+      ],
+      "actual_doFirst_compiler_tasks": [
+        ":core:model:compileDebugKotlin",
+        ":core:model:compileDebugUnitTestKotlin"
+      ],
+      "qualification": "Selection not execution; absent doFirst artifact does not prove compiler execution"
+    },
+    {
+      "selected_diagnostic": "docs/audits/math/reference/w03-nonincremental-native-green-selected.json",
+      "selected_compilers": [
+        {
+          "task": ":core:common:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:model:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:data:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:designsystem:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:navigation:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:ui:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:ballistics:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:ballistics:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:favorites:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:favorites:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:hitfactor:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:hitfactor:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:settings:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:settings:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:shottimer:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:shottimer:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:sniper:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:sniper:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:target:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:target:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":app:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":app:compileDebugUnitTestKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        }
+      ],
+      "actual_doFirst_compiler_tasks": [
+        ":app:compileDebugKotlin",
+        ":app:compileDebugUnitTestKotlin",
+        ":core:data:compileDebugKotlin",
+        ":core:designsystem:compileDebugKotlin",
+        ":core:domain:compileDebugKotlin",
+        ":core:model:compileDebugKotlin",
+        ":core:navigation:compileDebugKotlin",
+        ":core:ui:compileDebugKotlin",
+        ":feature:ballistics:api:compileDebugKotlin",
+        ":feature:ballistics:impl:compileDebugKotlin",
+        ":feature:favorites:api:compileDebugKotlin",
+        ":feature:favorites:impl:compileDebugKotlin",
+        ":feature:hitfactor:api:compileDebugKotlin",
+        ":feature:hitfactor:impl:compileDebugKotlin",
+        ":feature:settings:api:compileDebugKotlin",
+        ":feature:settings:impl:compileDebugKotlin",
+        ":feature:shottimer:api:compileDebugKotlin",
+        ":feature:shottimer:impl:compileDebugKotlin",
+        ":feature:sniper:api:compileDebugKotlin",
+        ":feature:sniper:impl:compileDebugKotlin",
+        ":feature:target:api:compileDebugKotlin",
+        ":feature:target:impl:compileDebugKotlin"
+      ],
+      "qualification": "Selection not execution; absent doFirst artifact does not prove compiler execution"
+    },
+    {
+      "selected_diagnostic": "docs/audits/math/reference/w03-nonincremental-simulator-green-selected.json",
+      "selected_compilers": [
+        {
+          "task": ":core:model:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugUnitTestKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        }
+      ],
+      "actual_doFirst_compiler_tasks": [
+        ":core:domain:compileDebugKotlin",
+        ":core:domain:compileDebugUnitTestKotlin",
+        ":core:model:compileDebugKotlin"
+      ],
+      "qualification": "Selection not execution; absent doFirst artifact does not prove compiler execution"
+    },
+    {
+      "selected_diagnostic": "docs/audits/math/reference/w03-post-BryanLitzWezBenchmarkTest-selected.json",
+      "selected_compilers": [
+        {
+          "task": ":core:model:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugUnitTestKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        }
+      ],
+      "actual_doFirst_compiler_tasks": [
+        ":core:domain:compileDebugKotlin",
+        ":core:domain:compileDebugUnitTestKotlin",
+        ":core:model:compileDebugKotlin"
+      ],
+      "qualification": "Selection not execution; absent doFirst artifact does not prove compiler execution"
+    },
+    {
+      "selected_diagnostic": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-selected.json",
+      "selected_compilers": [
+        {
+          "task": ":core:model:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugUnitTestKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        }
+      ],
+      "actual_doFirst_compiler_tasks": [
+        ":core:domain:compileDebugKotlin",
+        ":core:domain:compileDebugUnitTestKotlin",
+        ":core:model:compileDebugKotlin"
+      ],
+      "qualification": "Selection not execution; absent doFirst artifact does not prove compiler execution"
+    },
+    {
+      "selected_diagnostic": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-xmlcapture-selected.json",
+      "selected_compilers": [
+        {
+          "task": ":core:model:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugUnitTestKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        }
+      ],
+      "actual_doFirst_compiler_tasks": [
+        ":core:domain:compileDebugKotlin",
+        ":core:domain:compileDebugUnitTestKotlin",
+        ":core:model:compileDebugKotlin"
+      ],
+      "qualification": "Selection not execution; absent doFirst artifact does not prove compiler execution"
+    },
+    {
+      "selected_diagnostic": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-xmlcapture2-selected.json",
+      "selected_compilers": [
+        {
+          "task": ":core:model:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugUnitTestKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        }
+      ],
+      "actual_doFirst_compiler_tasks": [
+        ":core:domain:compileDebugKotlin",
+        ":core:domain:compileDebugUnitTestKotlin",
+        ":core:model:compileDebugKotlin"
+      ],
+      "qualification": "Selection not execution; absent doFirst artifact does not prove compiler execution"
+    },
+    {
+      "selected_diagnostic": "docs/audits/math/reference/w03-post-ReticleCanvasGeometryTest-selected.json",
+      "selected_compilers": [
+        {
+          "task": ":core:common:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:model:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:data:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:designsystem:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:navigation:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:ui:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:sniper:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:sniper:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:sniper:impl:compileDebugUnitTestKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        }
+      ],
+      "actual_doFirst_compiler_tasks": [
+        ":core:data:compileDebugKotlin",
+        ":core:designsystem:compileDebugKotlin",
+        ":core:domain:compileDebugKotlin",
+        ":core:model:compileDebugKotlin",
+        ":core:navigation:compileDebugKotlin",
+        ":core:ui:compileDebugKotlin",
+        ":feature:sniper:api:compileDebugKotlin",
+        ":feature:sniper:impl:compileDebugKotlin",
+        ":feature:sniper:impl:compileDebugUnitTestKotlin"
+      ],
+      "qualification": "Selection not execution; absent doFirst artifact does not prove compiler execution"
+    },
+    {
+      "selected_diagnostic": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-selected.json",
+      "selected_compilers": [
+        {
+          "task": ":core:common:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:model:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:data:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:designsystem:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:navigation:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:ui:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:ballistics:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:ballistics:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:favorites:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:favorites:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:hitfactor:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:hitfactor:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:settings:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:settings:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:shottimer:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:shottimer:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:sniper:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:sniper:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:target:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:target:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":app:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":app:compileDebugUnitTestKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        }
+      ],
+      "actual_doFirst_compiler_tasks": [
+        ":app:compileDebugKotlin",
+        ":app:compileDebugUnitTestKotlin",
+        ":core:data:compileDebugKotlin",
+        ":core:designsystem:compileDebugKotlin",
+        ":core:domain:compileDebugKotlin",
+        ":core:model:compileDebugKotlin",
+        ":core:navigation:compileDebugKotlin",
+        ":core:ui:compileDebugKotlin",
+        ":feature:ballistics:api:compileDebugKotlin",
+        ":feature:ballistics:impl:compileDebugKotlin",
+        ":feature:favorites:api:compileDebugKotlin",
+        ":feature:favorites:impl:compileDebugKotlin",
+        ":feature:hitfactor:api:compileDebugKotlin",
+        ":feature:hitfactor:impl:compileDebugKotlin",
+        ":feature:settings:api:compileDebugKotlin",
+        ":feature:settings:impl:compileDebugKotlin",
+        ":feature:shottimer:api:compileDebugKotlin",
+        ":feature:shottimer:impl:compileDebugKotlin",
+        ":feature:sniper:api:compileDebugKotlin",
+        ":feature:sniper:impl:compileDebugKotlin",
+        ":feature:target:api:compileDebugKotlin",
+        ":feature:target:impl:compileDebugKotlin"
+      ],
+      "qualification": "Selection not execution; absent doFirst artifact does not prove compiler execution"
+    },
+    {
+      "selected_diagnostic": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-selected.json",
+      "selected_compilers": [
+        {
+          "task": ":core:common:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:model:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:data:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:designsystem:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:navigation:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:ui:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:ballistics:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:ballistics:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:favorites:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:favorites:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:hitfactor:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:hitfactor:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:settings:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:settings:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:shottimer:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:shottimer:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:sniper:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:sniper:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:target:api:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":feature:target:impl:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":app:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":app:compileDebugUnitTestKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        }
+      ],
+      "actual_doFirst_compiler_tasks": [
+        ":app:compileDebugKotlin",
+        ":app:compileDebugUnitTestKotlin",
+        ":core:data:compileDebugKotlin",
+        ":core:designsystem:compileDebugKotlin",
+        ":core:domain:compileDebugKotlin",
+        ":core:model:compileDebugKotlin",
+        ":core:navigation:compileDebugKotlin",
+        ":core:ui:compileDebugKotlin",
+        ":feature:ballistics:api:compileDebugKotlin",
+        ":feature:ballistics:impl:compileDebugKotlin",
+        ":feature:favorites:api:compileDebugKotlin",
+        ":feature:favorites:impl:compileDebugKotlin",
+        ":feature:hitfactor:api:compileDebugKotlin",
+        ":feature:hitfactor:impl:compileDebugKotlin",
+        ":feature:settings:api:compileDebugKotlin",
+        ":feature:settings:impl:compileDebugKotlin",
+        ":feature:shottimer:api:compileDebugKotlin",
+        ":feature:shottimer:impl:compileDebugKotlin",
+        ":feature:sniper:api:compileDebugKotlin",
+        ":feature:sniper:impl:compileDebugKotlin",
+        ":feature:target:api:compileDebugKotlin",
+        ":feature:target:impl:compileDebugKotlin"
+      ],
+      "qualification": "Selection not execution; absent doFirst artifact does not prove compiler execution"
+    },
+    {
+      "selected_diagnostic": "docs/audits/math/reference/w03-post-WezDistanceCurveWithdrawalTest-selected.json",
+      "selected_compilers": [
+        {
+          "task": ":core:model:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugUnitTestKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        }
+      ],
+      "actual_doFirst_compiler_tasks": [
+        ":core:domain:compileDebugKotlin",
+        ":core:domain:compileDebugUnitTestKotlin",
+        ":core:model:compileDebugKotlin"
+      ],
+      "qualification": "Selection not execution; absent doFirst artifact does not prove compiler execution"
+    },
+    {
+      "selected_diagnostic": "docs/audits/math/reference/w03-post-WezPerformanceProbeTest-selected.json",
+      "selected_compilers": [
+        {
+          "task": ":core:model:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugUnitTestKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        }
+      ],
+      "actual_doFirst_compiler_tasks": [
+        ":core:domain:compileDebugKotlin",
+        ":core:domain:compileDebugUnitTestKotlin",
+        ":core:model:compileDebugKotlin"
+      ],
+      "qualification": "Selection not execution; absent doFirst artifact does not prove compiler execution"
+    },
+    {
+      "selected_diagnostic": "docs/audits/math/reference/w03-post-WezTargetPerformanceProbeTest-selected.json",
+      "selected_compilers": [
+        {
+          "task": ":core:model:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugUnitTestKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        }
+      ],
+      "actual_doFirst_compiler_tasks": [
+        ":core:domain:compileDebugKotlin",
+        ":core:domain:compileDebugUnitTestKotlin",
+        ":core:model:compileDebugKotlin"
+      ],
+      "qualification": "Selection not execution; absent doFirst artifact does not prove compiler execution"
+    },
+    {
+      "selected_diagnostic": "docs/audits/math/reference/w03-post-WezUncertaintyBoundaryTest-selected.json",
+      "selected_compilers": [
+        {
+          "task": ":core:model:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugUnitTestKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        }
+      ],
+      "actual_doFirst_compiler_tasks": [
+        ":core:domain:compileDebugKotlin",
+        ":core:domain:compileDebugUnitTestKotlin",
+        ":core:model:compileDebugKotlin"
+      ],
+      "qualification": "Selection not execution; absent doFirst artifact does not prove compiler execution"
+    },
+    {
+      "selected_diagnostic": "docs/audits/math/reference/w03-post-WezUncertaintyBoundaryTest-xmlcapture-selected.json",
+      "selected_compilers": [
+        {
+          "task": ":core:model:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        },
+        {
+          "task": ":core:domain:compileDebugUnitTestKotlin",
+          "class_name": "org.jetbrains.kotlin.gradle.tasks.KotlinCompile_Decorated",
+          "incremental": false
+        }
+      ],
+      "actual_doFirst_compiler_tasks": [
+        ":core:domain:compileDebugKotlin",
+        ":core:domain:compileDebugUnitTestKotlin",
+        ":core:model:compileDebugKotlin"
+      ],
+      "qualification": "Selection not execution; absent doFirst artifact does not prove compiler execution"
+    }
+  ],
+  "xml": [
+    {
+      "path": "docs/audits/math/reference/w03-native-target-dsl-attempt1.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest",
+        "tests": "11",
+        "skipped": "0",
+        "failures": "11",
+        "errors": "0",
+        "timestamp": "2026-10-07T23:03:24.873Z",
+        "hostname": "ELIYAHUOST",
+        "time": "19.069"
+      },
+      "provenance": "ACTUAL_ASSERTION_RED; SCATTER_VIEWPORT_SUPERSEDED_BY_ATTEMPT2; RETICLE_UNCHANGED"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-native-target-dsl-attempt2.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest",
+        "tests": "11",
+        "skipped": "0",
+        "failures": "11",
+        "errors": "0",
+        "timestamp": "2026-10-07T23:07:41.851Z",
+        "hostname": "ELIYAHUOST",
+        "time": "19.019"
+      },
+      "provenance": "ACTUAL_EXECUTION"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-native-target-postrepair.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.ui.sniper.WezTargetContourRenderingTest",
+        "tests": "11",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-07T23:19:41.921Z",
+        "hostname": "ELIYAHUOST",
+        "time": "19.79"
+      },
+      "provenance": "ACTUAL_EXECUTION"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-BryanLitzWezBenchmarkTest.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.domain.util.BryanLitzWezBenchmarkTest",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "2",
+        "errors": "0",
+        "timestamp": "2026-10-07T23:26:50.314Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.065"
+      },
+      "provenance": "ACTUAL_EXECUTION"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.domain.util.MonteCarloWezSimulatorTest",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-07T23:20:51.769Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.066"
+      },
+      "provenance": "ORIGINAL_FIRST_POSTREPAIR_EXECUTION_XML_RESTORED_BY_CACHE; NOT_NEW_EXECUTION"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasGeometryTest.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.feature.sniper.ui.components.ReticleCanvasGeometryTest",
+        "tests": "9",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-07T23:21:42.800Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.04"
+      },
+      "provenance": "ACTUAL_EXECUTION"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.ui.sniper.ReticleCanvasViewTest",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-07T23:23:29.327Z",
+        "hostname": "ELIYAHUOST",
+        "time": "15.033"
+      },
+      "provenance": "ACTUAL_EXECUTION"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.ui.sniper.ReticleStageOverlayWithdrawalTest",
+        "tests": "6",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-07T23:24:39.052Z",
+        "hostname": "ELIYAHUOST",
+        "time": "15.503"
+      },
+      "provenance": "ACTUAL_EXECUTION"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezDistanceCurveWithdrawalTest.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.domain.util.WezDistanceCurveWithdrawalTest",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-07T23:21:08.498Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.155"
+      },
+      "provenance": "ACTUAL_EXECUTION"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezPerformanceProbeTest.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.domain.util.WezPerformanceProbeTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-07T23:27:07.173Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.128"
+      },
+      "provenance": "ACTUAL_EXECUTION"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezTargetPerformanceProbeTest.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.domain.util.WezTargetPerformanceProbeTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-07T23:27:24.439Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.172"
+      },
+      "provenance": "ACTUAL_EXECUTION"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezUncertaintyBoundaryTest-xmlcapture.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.domain.util.WezUncertaintyBoundaryTest",
+        "tests": "13",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-07T23:20:34.344Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.129"
+      },
+      "provenance": "ORIGINAL_FIRST_POSTREPAIR_EXECUTION_XML_RESTORED_BY_CACHE; NOT_NEW_EXECUTION"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-simulator-target-postrepair.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.domain.util.WezTargetBoundaryTest",
+        "tests": "6",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-07T23:18:13.264Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.087"
+      },
+      "provenance": "ACTUAL_EXECUTION"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-simulator-target-prerepair.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.domain.util.WezTargetBoundaryTest",
+        "tests": "6",
+        "skipped": "0",
+        "failures": "3",
+        "errors": "0",
+        "timestamp": "2026-10-07T22:47:09.280Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.095"
+      },
+      "provenance": "ACTUAL_EXECUTION"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-target-model-postrepair.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.core.model.TargetDimensionsBoundaryTest",
+        "tests": "17",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-07T23:17:17.665Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.032"
+      },
+      "provenance": "ACTUAL_EXECUTION"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-target-model-prerepair.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.core.model.TargetDimensionsBoundaryTest",
+        "tests": "17",
+        "skipped": "0",
+        "failures": "11",
+        "errors": "0",
+        "timestamp": "2026-10-07T18:36:44.906Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.047"
+      },
+      "provenance": "ACTUAL_EXECUTION"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-target-probe-prerepair.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.domain.util.WezTargetPerformanceProbeTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-07T22:39:54.562Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.237"
+      },
+      "provenance": "ACTUAL_EXECUTION"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-wez-probe-prerepair.xml",
+      "counts_and_UTC_timestamp": {
+        "name": "com.eli.ballisticspec.domain.util.WezPerformanceProbeTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-07T22:38:46.915Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.144"
+      },
+      "provenance": "ACTUAL_EXECUTION"
+    }
+  ],
+  "performance": [
+    {
+      "xml": "docs/audits/math/reference/w03-wez-probe-prerepair.xml",
+      "UTC_timestamp": "2026-10-07T22:38:46.915Z",
+      "environment": "WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64",
+      "protocol_and_input": "WEZ_PROBE seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 ",
+      "raw_unsorted_ns": [
+        1176200,
+        1167300,
+        1125400,
+        1137100,
+        1151800,
+        1206600,
+        1183000,
+        1126700,
+        1124400,
+        1118000,
+        1125600,
+        1147600,
+        1164200,
+        1141300,
+        1130900,
+        1142700,
+        1167400,
+        1140600,
+        1140600,
+        1135400,
+        1129500
+      ],
+      "raw_calling_thread_allocated_bytes": [
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792
+      ],
+      "min_median_lowerP90_max_ms": [
+        1.118,
+        1.1406,
+        1.1762,
+        1.2066
+      ],
+      "median_calling_thread_bytes": 9792
+    },
+    {
+      "xml": "docs/audits/math/reference/w03-target-probe-prerepair.xml",
+      "UTC_timestamp": "2026-10-07T22:39:54.562Z",
+      "environment": "WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64",
+      "protocol_and_input": "WEZ_TARGET_PROBE type=IPSC_FULL seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 ",
+      "raw_unsorted_ns": [
+        1296700,
+        1517500,
+        1446900,
+        1296700,
+        1383900,
+        1335900,
+        1676100,
+        1743300,
+        1316200,
+        1358800,
+        1205300,
+        1222300,
+        1304100,
+        1318900,
+        1249100,
+        1243100,
+        1378100,
+        1183300,
+        1145700,
+        1992400,
+        1948800
+      ],
+      "raw_calling_thread_allocated_bytes": [
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792,
+        9792
+      ],
+      "min_median_lowerP90_max_ms": [
+        1.1457,
+        1.3189,
+        1.7433,
+        1.9924
+      ],
+      "median_calling_thread_bytes": 9792
+    },
+    {
+      "xml": "docs/audits/math/reference/w03-target-probe-prerepair.xml",
+      "UTC_timestamp": "2026-10-07T22:39:54.562Z",
+      "environment": "WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64",
+      "protocol_and_input": "WEZ_TARGET_PROBE type=NATO_E_TYPE seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 ",
+      "raw_unsorted_ns": [
+        1347200,
+        1325400,
+        1979800,
+        1709300,
+        1282300,
+        1137800,
+        1141900,
+        1143200,
+        1156600,
+        1165800,
+        1186200,
+        1211300,
+        1214800,
+        866700,
+        921000,
+        936800,
+        883600,
+        879700,
+        872400,
+        879700,
+        713400
+      ],
+      "raw_calling_thread_allocated_bytes": [
+        10512,
+        10512,
+        10512,
+        10512,
+        10512,
+        10512,
+        10512,
+        10512,
+        10512,
+        10512,
+        10512,
+        10512,
+        10512,
+        10512,
+        10512,
+        10512,
+        10512,
+        10512,
+        10512,
+        10512,
+        10512
+      ],
+      "min_median_lowerP90_max_ms": [
+        0.7134,
+        1.1432,
+        1.3472,
+        1.9798
+      ],
+      "median_calling_thread_bytes": 10512
+    },
+    {
+      "xml": "docs/audits/math/reference/w03-post-WezPerformanceProbeTest.xml",
+      "UTC_timestamp": "2026-10-07T23:27:07.173Z",
+      "environment": "WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64",
+      "protocol_and_input": "WEZ_PROBE seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 ",
+      "raw_unsorted_ns": [
+        1220300,
+        1211100,
+        1181300,
+        1200100,
+        1194900,
+        1243400,
+        1185400,
+        1179700,
+        1174700,
+        1180000,
+        1722700,
+        1353900,
+        1219100,
+        1177700,
+        1179300,
+        1232500,
+        1237400,
+        1580900,
+        1373400,
+        1300300,
+        1190400
+      ],
+      "raw_calling_thread_allocated_bytes": [
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832
+      ],
+      "min_median_lowerP90_max_ms": [
+        1.1747,
+        1.2111,
+        1.3734,
+        1.7227
+      ],
+      "median_calling_thread_bytes": 9832
+    },
+    {
+      "xml": "docs/audits/math/reference/w03-post-WezTargetPerformanceProbeTest.xml",
+      "UTC_timestamp": "2026-10-07T23:27:24.439Z",
+      "environment": "WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64",
+      "protocol_and_input": "WEZ_TARGET_PROBE type=IPSC_FULL seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 ",
+      "raw_unsorted_ns": [
+        1276200,
+        1262200,
+        1189400,
+        1181300,
+        1182800,
+        1211900,
+        1131100,
+        1117800,
+        1157600,
+        1140500,
+        1148600,
+        1153000,
+        1184300,
+        1126500,
+        1119500,
+        1144700,
+        1160200,
+        1129000,
+        1122400,
+        1143300,
+        1157000
+      ],
+      "raw_calling_thread_allocated_bytes": [
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832,
+        9832
+      ],
+      "min_median_lowerP90_max_ms": [
+        1.1178,
+        1.153,
+        1.2119,
+        1.2762
+      ],
+      "median_calling_thread_bytes": 9832
+    },
+    {
+      "xml": "docs/audits/math/reference/w03-post-WezTargetPerformanceProbeTest.xml",
+      "UTC_timestamp": "2026-10-07T23:27:24.439Z",
+      "environment": "WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64",
+      "protocol_and_input": "WEZ_TARGET_PROBE type=NATO_E_TYPE seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 ",
+      "raw_unsorted_ns": [
+        1142800,
+        1142900,
+        1207400,
+        1176400,
+        1202400,
+        1207400,
+        1227500,
+        1059500,
+        1062500,
+        1080300,
+        1088600,
+        1063200,
+        778500,
+        639200,
+        599800,
+        600500,
+        598900,
+        597900,
+        598600,
+        605200,
+        598200
+      ],
+      "raw_calling_thread_allocated_bytes": [
+        10552,
+        10552,
+        10552,
+        10552,
+        10552,
+        10552,
+        10552,
+        10552,
+        10552,
+        10552,
+        10552,
+        10552,
+        10552,
+        10552,
+        10552,
+        10552,
+        10552,
+        10552,
+        10552,
+        10552,
+        10552
+      ],
+      "min_median_lowerP90_max_ms": [
+        0.5979,
+        1.0625,
+        1.2074,
+        1.2275
+      ],
+      "median_calling_thread_bytes": 10552
+    }
+  ],
+  "performance_qualification": "Fresh before/after public fixed input, same seed42/20warmups/21samples/actualAdoptium21.0.7+6-LTS Win11amd64 and calling-thread bytes only; nominal solve outsideclock. LowerP90 sorted index floor(.9*(21-1))=18. All raw arrays retained. Mixed GONG median increases; both NATO before and after have late timing drops; process/JIT variability. Observed allocation +40B per run for each template, not causal/stable latency/speedup/total-heap/hardware claim. Compile harness differs before/after and is documented.",
+  "remaining_OPEN": [
+    "W05-08 mean/bias/covariance/Pareto/danger summaries and .05m floors unchanged",
+    "Private scatter malformed NaN/Inf dimensions unsupported/NOT_RUN; shipped presets finite positive, onlyaspect0..60 UI. Double finite-positive viewport overflow addressed; do not claim universal invalid rendering safety",
+    "W21 future dated initial source audit: dormant targetSizePx earlyFloatmultiply overflows hugefinite inputs; direct regression/performance NOT_RUN, no live bug claim. New inventory case registration only later authorized docs; current100/history99 preserved",
+    "No official IPSC/NATO dimensions/empirical probability/field accuracy certification"
+  ],
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/w03-before-BryanLitzWezBenchmarkTest.kt",
+      "sha256": "8023C3F16CCEF7F0BFD4FF4D86C3937AD11422ED331E0E99282D016943A929F3"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-MonteCarloWezSimulator.kt",
+      "sha256": "92AB2C55F1FD98F7EE7DCC759ED146440F47DC5BCC953CF3B7E4CCBE6853E602"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-MonteCarloWezSimulatorTest.kt",
+      "sha256": "645226D7D62F28DBEDD91056BF646A06F2F8DD650285548D2B26E3AFEAB76093"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-ReticleCanvasGeometry.kt",
+      "sha256": "72A11F57E9F6CDB9284B5CF0DEB23C78018EE69151F0FA4DED0957EFA5E78C0A"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-ReticleCanvasGeometryTest.kt",
+      "sha256": "0280B67E8A9616F36A54D3B080C3352BA108AC889EF4C3D30EBF3E21FDFD69D3"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-ReticleCanvasView.kt",
+      "sha256": "7FA7F70AB0383D8B955B411A01D9070186443AA51447BA2C3149CF7EA335D330"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-ReticleCanvasViewTest.kt",
+      "sha256": "B1720F094027EEE6174BBEF6D4E81D2BA5DC50C1368259B108BC072D9D2D7BA2"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-ReticleStageOverlayWithdrawalTest.kt",
+      "sha256": "6B98C22BDDC37FA7B8558E6A6F1B593E51543FDD0C193A4E239CE522A27C0262"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezDistanceCurveWithdrawalTest.kt",
+      "sha256": "942F082390ABF0E666204E05D9AFE313BC3BA9B2D988CC1EB1ACB9923AA2BAD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezModels.kt",
+      "sha256": "2C9AEE51CD0F3D37EFFDDD9B038974BBE93EE31F898CE9C6F8ADC1F6031FA33C"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezPerformanceProbeTest.kt",
+      "sha256": "E81EE79CCF943076DCEBE3D8ACE3E6C01F1F3D4567A1233B53C199208093926E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezSimulationSheet.kt",
+      "sha256": "6CBA1A20D2458BCFF040D6DAC653ED65225C6269F4BACFEEA3941E6BC4382D99"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezTargetBoundaryTest.kt",
+      "sha256": "5031BDCA7A3BEF8D172226A8F70FB414091AF24DAAA40CA6C8B2A52310D61F33"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezTargetContourRenderingTest.kt",
+      "sha256": "2CA0E256375AB733A997B19BD3C5942D7B3C43C0B508397D140A31DA8F9A6B89"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezTargetPerformanceProbeTest.kt",
+      "sha256": "D702DFFEB437AFC3004D5F6AF13AA1B7F575A895FB3EE9B8A9D0A2A59389AC39"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-before-WezUncertaintyBoundaryTest.kt",
+      "sha256": "CB4AF017C4871572E0AFEA23422AACE30538F3300FFCC36C756D28B98F8B489E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-first-repair-MonteCarloWezSimulator.kt.diff",
+      "sha256": "F7859DDBE05D600AF078BD0DBBDCE037A5915B966BE4F14CE31BDC85172BB3FD"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-first-repair-ReticleCanvasView.kt.diff",
+      "sha256": "2EC7614992C55870071E1AFDE112C23C410AC7BC0628CDB482BFCE418068A020"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-first-repair-WezModels.kt.diff",
+      "sha256": "C30B499570C553A3DC69E3F465641724FC539AD0C85421E7C5930692B74BD5E1"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-first-repair-WezSimulationSheet.kt.diff",
+      "sha256": "538514608553408D9E7F43F5780160A1042130BFBF56CE86741BF63BC598361C"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-koin-compile-safety.init.gradle",
+      "sha256": "206A4A5C5B0E8DAD732939847B868C33D7368F35786F42CE3DE0263588327441"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-koin-dsl-attempt1-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-koin-dsl-attempt1.init.gradle.snapshot",
+      "sha256": "206A4A5C5B0E8DAD732939847B868C33D7368F35786F42CE3DE0263588327441"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-koin-dsl-attempt2-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-koin-dsl-attempt2.init.gradle",
+      "sha256": "61AFA0F530EF3DC213CF50E5DF8B99E673AB9098FA2FF463C26D8A584961E5FC"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-model-first-green-compile-only-diagnostic.txt",
+      "sha256": "269DDEA01AF6948078CE4802F3B80AD9A86F3F2B0438141C8B242A9B3640CA5F"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-native-attempt1-WezTargetContourRenderingTest.kt",
+      "sha256": "2CA0E256375AB733A997B19BD3C5942D7B3C43C0B508397D140A31DA8F9A6B89"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-native-attempt2-fixture.diff",
+      "sha256": "EDB5A48C8F53D7CEDCDA26FB51908C85C9934969AF96BE2C400B5993CC69B2DB"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-native-attempt2-init.diff",
+      "sha256": "E388DCFF229287ED2BC15DD4D5EDBAEA243EC57B5711A5DD256FF9892A700006"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-native-compile-failure-tool-tail.txt",
+      "sha256": "3FFB7B69BDC31F7E37C2A63D428D26E8B186B4ACAAF36C77BE9B70A7BB6E9382"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-native-dsl-attempt1-helper-output.txt",
+      "sha256": "C170FD305D912230FB8A3A227EC2DE17A5BDCAA96BC91D27E1C7ECA7D112BBAE"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-native-dsl-attempt2-helper-output.txt",
+      "sha256": "4C45A73C6E27F2D056AC7AEA4F0674DF313F4639F9BD7109FC84A105F59F0764"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-native-harness-plan.json",
+      "sha256": "BDEC6B2E2007FA7BFB70767BDECCC789ECDB438294D54F7EDEE6C49CB2591B92"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-native-red-attempt1-review-packet.json",
+      "sha256": "EDD3EF3B124579AEBF2CC5A7B98A7F2C573BCD12A02B573ECB4FDA2F5A44D24D"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-native-red-attempt2-review-packet.json",
+      "sha256": "B47E74044EBAC22DA461127950CAC0EE5D5F9709B127A0F87D2A4F5C9B40D708"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-native-target-dsl-attempt1.xml",
+      "sha256": "D07E0BED434AED20C2622F8C7B184FFDF5D7A3BA32CD3E627AFD9ECA394EF69E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-native-target-dsl-attempt2.xml",
+      "sha256": "4440839C797FB012F2A2E0F11B969E19D2EEC4DD7CA7F2EA4510DF8130C100A7"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-native-target-postrepair.xml",
+      "sha256": "9994EC9B24D4E18FCB19C3D02127679C8D79953123EC70F6E2F3F689CDB237EE"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-model-attempt1-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-model-attempt1-executed_core_model_compileDebugUnitTestKotlin.json",
+      "sha256": "7839F58C46A43091FD8E855A8F1FE02CFF9AA9176E7DB3A4BFFA78D2738AEBA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-model-attempt1-helper-output.txt",
+      "sha256": "47239F0F58AC1CF1F7769E3527AA90D5E3A4B0BFD35D8DFB7E6A190B0A97B0BC"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-model-attempt1-selected.json",
+      "sha256": "DED7A905D47EBB1D718D5A178A789298C3AE3B1E9B1230B99CC2829E271241A4"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-model-attempt1.init.gradle",
+      "sha256": "F4E74AE6A56E80EB999B42000C0A3D5AE6786C4FC7F9A3932F938C8662043A8F"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-helper-output.txt",
+      "sha256": "16B94C03BD3DC878C4B915A5A39AD789572EC41853791BB09714C04734284068"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-native-green.init.gradle",
+      "sha256": "C7FBF8F6C1448BD98F3B9E981819CAEB02B4B47C048C100B69371445433B65B3"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-simulator-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-simulator-green-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-simulator-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-simulator-green-helper-output.txt",
+      "sha256": "AA68891F3ADACD93992569C1EBA8FAD9D51A827C8BF8214F1CD162C085ABB8AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-simulator-green-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-nonincremental-simulator-green.init.gradle",
+      "sha256": "BFAD44C783047ACD0FD3575E3B3C9B1E1B15ABFCACBAD33580C72CDF16449F28"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-BryanLitzWezBenchmarkTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-BryanLitzWezBenchmarkTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-BryanLitzWezBenchmarkTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-BryanLitzWezBenchmarkTest-helper-output.txt",
+      "sha256": "A7D689A4DD5236F5AFCFFEB9EA3E1BB5704CA211CEDC475B14DE96541B106F76"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-BryanLitzWezBenchmarkTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-BryanLitzWezBenchmarkTest.init.gradle",
+      "sha256": "A2570DCFB48BAC81387CF3AECBE7B96E99AA0A7EB9D0BC5C284FA7B0AB3148FF"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-BryanLitzWezBenchmarkTest.xml",
+      "sha256": "FA949239CCA66C72635B1B1B0CE98B886DAEE9CEE08F137F2D3095DB94F81A7C"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-helper-output.txt",
+      "sha256": "8990FF2C74B07D9D0EDE754BD018D6DCF83B5C51DB68CCFD2C4BCFAF978155AC"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-xmlcapture-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-xmlcapture-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-xmlcapture-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-xmlcapture-helper-output.txt",
+      "sha256": "8990FF2C74B07D9D0EDE754BD018D6DCF83B5C51DB68CCFD2C4BCFAF978155AC"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-xmlcapture-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-xmlcapture.init.gradle",
+      "sha256": "110B89FA550E5D5B59BBDAA0409BCA4A555667EAF4D4B37C38E941D285BAF01B"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-xmlcapture2-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-xmlcapture2-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-xmlcapture2-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-xmlcapture2-helper-output.txt",
+      "sha256": "8990FF2C74B07D9D0EDE754BD018D6DCF83B5C51DB68CCFD2C4BCFAF978155AC"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-xmlcapture2-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest-xmlcapture2.init.gradle",
+      "sha256": "C20476B9C002831C43EEBCE57E0928005EB30C91B2AA74B404E60709574146FF"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest.init.gradle",
+      "sha256": "CD430A18F1072279DB68302B719B9590018EA03329546D5F33B036AC9B151635"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-MonteCarloWezSimulatorTest.xml",
+      "sha256": "D8027E4EFA5653F8AE2C20626E862C5F723A16D83B4AEBBDB66C98EBD9F27D79"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasGeometryTest-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasGeometryTest-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasGeometryTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasGeometryTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasGeometryTest-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasGeometryTest-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasGeometryTest-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasGeometryTest-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasGeometryTest-executed_feature_sniper_impl_compileDebugUnitTestKotlin.json",
+      "sha256": "9779BE01A42CF3203BA6780614434BA1BDB037F903C398C14470EB4474B3E696"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasGeometryTest-helper-output.txt",
+      "sha256": "24477EECE91FC022A6DD1D038C50A9688F4B8371D576CA435D68FF07C9FC2FA3"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasGeometryTest-selected.json",
+      "sha256": "F2A3278DCB05DF4033CBBFDE887CB52B7C7CD02F2BDF499D9DC32DC31B577B36"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasGeometryTest.init.gradle",
+      "sha256": "9A045ACA77F8CDB7609A39F8332B4B38B5F10EFA1AB134F0F0578E713A0A8D26"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasGeometryTest.xml",
+      "sha256": "630A0F3E96D2F3AB1277EB6201E18B7239E0E96B1B1B88A980B58AE5C9D22B21"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-helper-output.txt",
+      "sha256": "690C8F7380C0B2702C01FFBE63F5A3215557CDDFF7DC10DEAA1150A7D36E2C52"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest.init.gradle",
+      "sha256": "005A4A23A03CB46F6641DD30320FCC17B08A342B879092A69C79E201C35DC183"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleCanvasViewTest.xml",
+      "sha256": "86F87989943F62315A66E1810051A6759BF2A162EC92239FF83C8D74A99F55BD"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-helper-output.txt",
+      "sha256": "128AFDF2EBD7DAFA0E33315EF6124D49118EF21E59616F3162E67FD87D2CE8CC"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest.init.gradle",
+      "sha256": "8DACFAE259F69515D14950E8E846836B6C650840B7DBA540A418CBC949525890"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-ReticleStageOverlayWithdrawalTest.xml",
+      "sha256": "91771F701CE5741553A5F79DF9452B990BA7BB8FE48D06C69A8BB69E9C3F1E0F"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezDistanceCurveWithdrawalTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezDistanceCurveWithdrawalTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezDistanceCurveWithdrawalTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezDistanceCurveWithdrawalTest-helper-output.txt",
+      "sha256": "456AA2B89F3F98F3009BDE72D20E64A876D71D708BB956A04CE1686CD6A5744C"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezDistanceCurveWithdrawalTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezDistanceCurveWithdrawalTest.init.gradle",
+      "sha256": "CF6FBF82BAFF34D37631D6E99D89DE64CF2BE805B9A9871F732963517E5F0C9D"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezDistanceCurveWithdrawalTest.xml",
+      "sha256": "0B866F540ECC8C228BF3D272338272ED90601E272FAB8109B8148BD63D6AFC48"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezPerformanceProbeTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezPerformanceProbeTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezPerformanceProbeTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezPerformanceProbeTest-helper-output.txt",
+      "sha256": "7F347690C46AA333D72106DAEB533C7F0DD770ABB4118FFD042EC5B5CDFF8B80"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezPerformanceProbeTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezPerformanceProbeTest.init.gradle",
+      "sha256": "AD802BB21448578F73A59BA9461F87B3857FFD4CC554739968BD21F0EF49B226"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezPerformanceProbeTest.xml",
+      "sha256": "B4F97A76E5BAE594BD9F235FFC5BA90CC6CE55EE01A891E4E4309F9335CF6C38"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezTargetPerformanceProbeTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezTargetPerformanceProbeTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezTargetPerformanceProbeTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezTargetPerformanceProbeTest-helper-output.txt",
+      "sha256": "1F3F5D703E80D707BEE81E07A6F8C1B37D3975B55E41DE88CE9D53ED59378B4C"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezTargetPerformanceProbeTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezTargetPerformanceProbeTest.init.gradle",
+      "sha256": "7B0932C673217DB93D84AF5EFBAF97ADB21BDBEA7D041F66A800AECB03AC5E81"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezTargetPerformanceProbeTest.xml",
+      "sha256": "4FE941ACB3A9DDABBCD06880F27D98328803F7F8E3ACAAB7EB7583EDD082EF62"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezUncertaintyBoundaryTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezUncertaintyBoundaryTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezUncertaintyBoundaryTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezUncertaintyBoundaryTest-helper-output.txt",
+      "sha256": "EBAD9520ED52F8BA1B2F90FCC5B0EDA5059D5C292616E513651FC0FAFDA27301"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezUncertaintyBoundaryTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezUncertaintyBoundaryTest-xmlcapture-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezUncertaintyBoundaryTest-xmlcapture-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezUncertaintyBoundaryTest-xmlcapture-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezUncertaintyBoundaryTest-xmlcapture-helper-output.txt",
+      "sha256": "EBAD9520ED52F8BA1B2F90FCC5B0EDA5059D5C292616E513651FC0FAFDA27301"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezUncertaintyBoundaryTest-xmlcapture-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezUncertaintyBoundaryTest-xmlcapture.init.gradle",
+      "sha256": "CFF82478690BE314727187FB9EBC8FAAC044BB3D0E4B5B82B87547301FB4C822"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezUncertaintyBoundaryTest-xmlcapture.xml",
+      "sha256": "463AEF555B18A72CD988675685281E8E2326251A1467F1F90F135AEAAEBCE495"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-post-WezUncertaintyBoundaryTest.init.gradle",
+      "sha256": "C5EF0B1010FAE2C5FBBC5CEF0B28D5D03354693EEEFEC4AC770DD1D931F3FCF3"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-prerepair-preparation-packet.json",
+      "sha256": "232EDD0F34E3CF80BA8F73C0B4D7F911564BAE72F0FFB3D6BC4EB8DAFF266F6A"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-simulator-target-postrepair.xml",
+      "sha256": "E2317F5C51DF3CA8B55CEE229EC208E331F30B1562B1E99F701B64220CFB0B71"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-simulator-target-prerepair.xml",
+      "sha256": "ED55BBB6764FFA0DFE31F5CE08C8D580E8DF82C1240E9F02B1CC7C79EBC247F7"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tag-only-WezSimulationSheet.kt",
+      "sha256": "C34786E5439310007EB58C352D3339C493DAE8602F6D2D80D9F9B6876253E5B9"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-target-model-postrepair.xml",
+      "sha256": "205343043C7999D1D772B2266873EC0DC70954CD12573C4BBC1D671796CA5D8A"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-target-model-prerepair.xml",
+      "sha256": "2A29033C2F0B541F10255787A65D54709E7BDE2AB0B1FB11F84EFB4694B1D75F"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-target-probe-prerepair.xml",
+      "sha256": "423283373C409653FAFAC52BF3A4B082165D6C57DA99C66CE5670CA079FAEDF1"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-agent-workflows.md.diff",
+      "sha256": "B92409B7785D36AD394A17421D79299BB7E911D195BC90E375259B26B1B3009D"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-before-agent-workflows.md.snapshot",
+      "sha256": "2BA90AFC1CB224C3FF805D2FB312D5DCE6FAAFA1C07E936341C5392ED817C159"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-before-common.ps1",
+      "sha256": "DA6EB9A9B66A40E5826545324D56FB183AD9C4E03091CC8796B54DFFEAC9BEAD"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-before-run_test.ps1",
+      "sha256": "4C8449199730F52DA704C06DCCF67ECC9B9FD88AC5CD096EF53284877E51B23B"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-before-test_agent_tools.ps1",
+      "sha256": "568507530227AC05B1F1F3FE40C06A3A3447D3104AE5871F64CBB2B756069BC0"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-common.ps1.diff",
+      "sha256": "6448E72A413E6912E2BF7B7450C613B27F258213427C62FD221C295B4DE9170D"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-harness-review-packet.json",
+      "sha256": "4EDBB26D3027AE0977B673908ADDD31022E103A1DD768C1E3B496CC054B576D2"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-run_test.ps1.diff",
+      "sha256": "F445AB499BC0BAF679EF01989FB48A4926AD4F81B87048D35332E507115D102A"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-tooling-test_agent_tools.ps1.diff",
+      "sha256": "B480675A7A552C213BDC17A7930BFFD5AB9D2E57A338DE5127338D9D2C9FD768"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-user-build-catalog-blocker.diff",
+      "sha256": "7862CD766C47DC1A63BB3FD76C111632EBC5D6E0325681C99BF0465244EB51DA"
+    },
+    {
+      "path": "docs/audits/math/reference/w03-wez-probe-prerepair.xml",
+      "sha256": "7DADF9FFE916FC2B2DFE4F3F80FD1D196C313A00556447CE0E17489785547236"
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/TargetContour.kt",
+      "sha256": "C5A9F7AEBFDDCAE8D7C948224F978DB0049BC989A1076AC7E2DFA705D9F18A53"
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
+      "sha256": "14CBC4A23977A9D57751C562161A1FB8BC04FAFCC4ADC6D6513FDB4EDBC658CC"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+      "sha256": "BCB1C247E1AEEF253C9AA5E813DCCF87BF2E43C43C2B669E1F3926221E0883F5"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+      "sha256": "5C616C53B2497A597BA5566B65C5E1C45F622EAD10015603FC0813DB275A403F"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt",
+      "sha256": "83726527B08EA4E9FBE642AB7FB5B8A8C5AF784D788AB3BFFD41B5369D99687F"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometry.kt",
+      "sha256": "72A11F57E9F6CDB9284B5CF0DEB23C78018EE69151F0FA4DED0957EFA5E78C0A"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
+      "sha256": "F4A20E53DF5C91A76CDED7BA423A5230F314EE94416F082EFFC573B81197BA71"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt",
+      "sha256": "A710B34CA1A19A37B380A5CD25D19242231A7666486C0DBCD2957F7195616534"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt",
+      "sha256": "EB0A399957C0FAAB60D2025D6291761657C60CA84F8A9FB7863A7DF7F1B5D0C0"
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "sha256": "3671FF56F58ECA0FA0DA76FF32FC9AEF45AE0606B2BC8C4D1E2B515EEA5B6ACF"
+    },
+    {
+      "path": "build.gradle.kts",
+      "sha256": "5C965A583D176615CAEBC8D8B7915207319ABC17EF5BA3D243539256BD28BF03"
+    },
+    {
+      "path": "gradle/libs.versions.toml",
+      "sha256": "4AC36AE9574BC2A99A540E60409A8A283FFC92E97F3DC7912795C777F6799FE9"
+    },
+    {
+      "path": "gradle.properties",
+      "sha256": "EB31A0BBA3C14AC62765353495889062805C75218A8C16A9C4CAB82918A372AF"
+    },
+    {
+      "path": "settings.gradle.kts",
+      "sha256": "1575DD7A28ADDC831F3FD2637CF3BAEA1303FE31781C5D3D624DF73E28CAE965"
+    },
+    {
+      "path": "core/model/src/test/java/com/eli/ballisticspec/core/model/TargetDimensionsBoundaryTest.kt",
+      "sha256": "B1B00399361F5CF47A2ACA15052D9F143D51191CA92D2494B407B03E8A97C185"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BryanLitzWezBenchmarkTest.kt",
+      "sha256": "8023C3F16CCEF7F0BFD4FF4D86C3937AD11422ED331E0E99282D016943A929F3"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulatorTest.kt",
+      "sha256": "645226D7D62F28DBEDD91056BF646A06F2F8DD650285548D2B26E3AFEAB76093"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezDistanceCurveWithdrawalTest.kt",
+      "sha256": "942F082390ABF0E666204E05D9AFE313BC3BA9B2D988CC1EB1ACB9923AA2BAD0"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezPerformanceProbeTest.kt",
+      "sha256": "E81EE79CCF943076DCEBE3D8ACE3E6C01F1F3D4567A1233B53C199208093926E"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezTargetBoundaryTest.kt",
+      "sha256": "5031BDCA7A3BEF8D172226A8F70FB414091AF24DAAA40CA6C8B2A52310D61F33"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezTargetPerformanceProbeTest.kt",
+      "sha256": "D702DFFEB437AFC3004D5F6AF13AA1B7F575A895FB3EE9B8A9D0A2A59389AC39"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezUncertaintyBoundaryTest.kt",
+      "sha256": "CB4AF017C4871572E0AFEA23422AACE30538F3300FFCC36C756D28B98F8B489E"
+    },
+    {
+      "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometryTest.kt",
+      "sha256": "0280B67E8A9616F36A54D3B080C3352BA108AC889EF4C3D30EBF3E21FDFD69D3"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/ReticleCanvasViewTest.kt",
+      "sha256": "B1720F094027EEE6174BBEF6D4E81D2BA5DC50C1368259B108BC072D9D2D7BA2"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/ReticleStageOverlayWithdrawalTest.kt",
+      "sha256": "6B98C22BDDC37FA7B8558E6A6F1B593E51543FDD0C193A4E239CE522A27C0262"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/WezTargetContourRenderingTest.kt",
+      "sha256": "9C037B688880DC79ADDDC1CEA3716BC3ED4504F77B0EBF85C4E64B03B046CA57"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.sniper.ReticleCanvasViewTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-07T23:23:29.327Z" hostname="ELIYAHUOST" time="15.033">
+  <properties/>
+  <testcase name="milSolutionFlagDoesNotDrawFabricatedRanges" classname="com.eli.ballisticspec.ui.sniper.ReticleCanvasViewTest" time="12.615"/>
+  <testcase name="unsupportedSubtensionControlIsAbsent" classname="com.eli.ballisticspec.ui.sniper.ReticleCanvasViewTest" time="0.764"/>
+  <testcase name="milNullSolutionFlagDoesNotDrawFabricatedRanges" classname="com.eli.ballisticspec.ui.sniper.ReticleCanvasViewTest" time="0.223"/>
+  <testcase name="moaSolutionFlagDoesNotDrawFabricatedRanges" classname="com.eli.ballisticspec.ui.sniper.ReticleCanvasViewTest" time="0.424"/>
+  <testcase name="moaNullSolutionFlagDoesNotDrawFabricatedRanges" classname="com.eli.ballisticspec.ui.sniper.ReticleCanvasViewTest" time="0.403"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

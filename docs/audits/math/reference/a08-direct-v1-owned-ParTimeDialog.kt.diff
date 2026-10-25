@@ -1,0 +1,54 @@
+--- feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ParTimeDialog.kt before
++++ feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ParTimeDialog.kt after
+@@ -26,6 +26,8 @@
+ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextField
+ import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
+ import com.eli.ballisticspec.core.designsystem.ui.theme.TestAiTheme
++import java.math.BigDecimal
++import java.math.RoundingMode
+ import java.util.Locale
+ 
+ @Composable
+@@ -35,7 +37,7 @@
+     onDismiss: () -> Unit
+ ) {
+     var textValue by rememberSaveable {
+-        mutableStateOf(if (currentParTimeMillis != null) String.format(Locale.US, "%.2f", currentParTimeMillis / 1000.0) else "")
++        mutableStateOf(currentParTimeMillis?.let(::formatParSeconds) ?: "")
+     }
+ 
+     val presets = listOf(1.5, 2.0, 2.5, 3.0, 4.0, 5.0)
+@@ -46,10 +48,9 @@
+         icon = BallisticIcons.Tune,
+         message = stringResource(R.string.shot_timer_par_desc),
+         confirmText = stringResource(R.string.shot_timer_apply),
+-        onConfirm = {
+-            val cleaned = textValue.replace(',', '.').trim()
+-            val parsed = cleaned.toDoubleOrNull()
+-            val parMs = if (parsed != null && parsed > 0.0) (parsed * 1000).toLong() else null
++        confirmEnabled = textValue.isBlank() || parseParMillis(textValue) != null,
++        onConfirm = confirm@ {
++            val parMs = if (textValue.isBlank()) null else parseParMillis(textValue) ?: return@confirm
+             onSelectParTime(parMs)
+             onDismiss()
+         },
+@@ -90,6 +91,19 @@
+     }
+ }
+ 
++private fun formatParSeconds(millis: Long): String =
++    BigDecimal.valueOf(millis, 3).stripTrailingZeros().toPlainString()
++
++private fun parseParMillis(raw: String): Long? = try {
++    val millis = BigDecimal(raw.trim().replace(',', '.')).movePointRight(3)
++    if (millis < BigDecimal.ONE || millis > BigDecimal.valueOf(Long.MAX_VALUE)) null
++    else millis.setScale(0, RoundingMode.DOWN).longValueExact()
++} catch (_: NumberFormatException) {
++    null
++} catch (_: ArithmeticException) {
++    null
++}
++
+ @Preview(name = "Light Mode", showBackground = true)
+ @Composable
+ private fun ParTimeDialogLightPreview() {

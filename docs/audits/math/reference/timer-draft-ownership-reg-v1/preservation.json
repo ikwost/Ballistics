@@ -1,0 +1,52 @@
+{
+  "utc": "2026-10-14T15:37:11.897218+00:00",
+  "baselineCapturedPaths": 9584,
+  "matchedRawPaths": 9583,
+  "authorizedChanges": [
+    {
+      "path": "docs/audits/math/reference/index.md",
+      "before": "0CA0B386094AC36A41B436C23FC37B09929E8F91AFFEBD5F9AFA4FA52AA586C0",
+      "after": "1CE5CE17112C5866C98239FE3C230FBDEDAB75CEB6AE5BDC3AAE0466EBA36B38"
+    }
+  ],
+  "mismatches": [],
+  "head": "3550f35125667b7a87838c52bb5f1c2a674834af",
+  "headUnchanged": true,
+  "fullStatusStableOutsideExactOwnedPaths": true,
+  "statusExclusions": [
+    "core/data/src/test/java/com/eli/ballisticspec/data/repository/DeferredShotTimerDaoFixture.kt",
+    "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerDraftOrderingTest.kt",
+    "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerDraftRoomTest.kt",
+    "docs/audits/math/reference/index.md",
+    "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/service/ShotTimerDraftOwnershipFixture.kt",
+    "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/service/ShotTimerDraftOwnershipTest.kt",
+    "docs/audits/math/reference/timer-draft-ownership-reg-v1/ owned newly created leaf only"
+  ],
+  "statusUnexpectedAdded": [],
+  "statusUnexpectedMissing": [],
+  "newSourcePins": [
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/service/ShotTimerDraftOwnershipTest.kt",
+      "sha256": "DA018AFF1695C2DDC317102556336A504719AFD3EA109DF90979B5756F6C0B0C"
+    },
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/service/ShotTimerDraftOwnershipFixture.kt",
+      "sha256": "C7C50FB7960AB555A456E9C1B2688068B3BEED7ECDFFAEA455ECCF1C02E01EBE"
+    },
+    {
+      "path": "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerDraftOrderingTest.kt",
+      "sha256": "7535FE22C4353AC326EA60855525A9695FFD25FABBCF3F6814368F0459FE658D"
+    },
+    {
+      "path": "core/data/src/test/java/com/eli/ballisticspec/data/repository/DeferredShotTimerDaoFixture.kt",
+      "sha256": "20C3C2A4FA987226C74EF508039A097101617965BE968369DADA91B1107D25E2"
+    },
+    {
+      "path": "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerDraftRoomTest.kt",
+      "sha256": "F713C886BF54874D45581CAC95873D8AF460752348473CDE9A69C3D0AC82DB01"
+    }
+  ],
+  "baselineArchiveEntries": 269,
+  "baselineArchiveExact": true,
+  "scope": "Exact captured tracked/nonignored-untracked file cohort; no universal ignored/build/cache/Git-internal proof."
+}

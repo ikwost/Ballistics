@@ -1,0 +1,14 @@
+{
+    "class":  "com.eli.ballisticspec.ui.picker.BallisticWheelPickerBoundaryTest",
+    "label":  "wheel-final",
+    "plan":  false,
+    "startUtc":  "2026-10-14T05:14:00.5514965Z",
+    "endUtc":  "2026-10-14T05:14:13.5989944Z",
+    "nativeExit":  0,
+    "tests":  "12",
+    "failures":  "0",
+    "errors":  "0",
+    "suiteTimestamp":  "2026-10-14T05:14:02.742Z",
+    "xmlWriteUtc":  "2026-10-14T05:14:13.5071150Z",
+    "fresh":  true
+}

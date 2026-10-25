@@ -17,3 +17,5 @@ Preserve recording/service cleanup, monotonic timing, audio-format fallback, and
 ## Verification
 
 Review APP-10/APP-11; test permission combinations, recording lifecycle, and unavailable formats. Report device evidence separately.
+
+Optional supplements when installed (local OKF contracts take precedence): android-architecture, compose-performance, android-viewmodel-state-manager.

@@ -1,0 +1,297 @@
+{
+  "captured_utc": "2026-10-16T08:54:11.271911+00:00",
+  "head": "3550f35125667b7a87838c52bb5f1c2a674834af",
+  "raw_index": {
+    "bytes": 112704,
+    "sha256": "250A6A2A60D5B9754AD9FBCC6C3E1E8966124ED9CC01A6E4CF2F3ACBC4F63EE4"
+  },
+  "records": [
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayer.kt",
+      "bytes": 10107,
+      "sha256": "E02BEC95062FC0A359D9E5EB86ECCD74EF0FDDF7D852661E9FEC3AA7AF849CE2"
+    },
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/BuzzerBoundaryFixture.kt",
+      "bytes": 4371,
+      "sha256": "5A871513DAD256ECE9A1A68C30EFE0F15C9373B9DEF220A36AE64DD42D47380F"
+    },
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayerCancellationTest.kt",
+      "bytes": 4371,
+      "sha256": "3EE95A70518A1543226E76DEEBF3B412DA5A47891EAF3949690A6E517C59A3A5"
+    },
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayerDurationBoundaryTest.kt",
+      "bytes": 4524,
+      "sha256": "8A57B013343EAE23143D578B2C274CD0AA80D8A2E5E63DF331C52F6D42AD2CBB"
+    },
+    {
+      "path": "scripts/agent/run_test.ps1",
+      "bytes": 1167,
+      "sha256": "60082B91CA38F1BDF6CE35D75304E3F88B9755D5C8267673DB664B9B7E14EDD1"
+    },
+    {
+      "path": "scripts/agent/common.ps1",
+      "bytes": 78093,
+      "sha256": "DD50D99639FD4152C14140ED6B49EE1DFFB6719A0F7957F07FD7B857372EBD4D"
+    },
+    {
+      "path": "docs/audits/math/reference/index.md",
+      "bytes": 5232,
+      "sha256": "C3CA0BC51CB44C236CB7DA1E116BBCC20F7746F4E8B3C49D92E4CAB8B00A2110"
+    },
+    {
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+      "bytes": 7521,
+      "sha256": "223EF15CD92D82C182F5A53200E778FBE5B1F0BD46A058F7D96C814531573039"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-scientific-acceptance-v1/review-manifest.json",
+      "bytes": 11269,
+      "sha256": "6832337A0C354016762F60771BC9142798DE6B029798270C549D7E9C3FF5B8E5"
+    }
+  ],
+  "regression_packet_records": [
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/authorization-supplement.json",
+      "bytes": 849,
+      "sha256": "84DACB0F7C305F96EBF3E8738E71BCAAC694C6D8EBE1AE5FDD92A018BAFAF7AD"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/baseline-BuzzerPlayer.kt.snapshot",
+      "bytes": 10011,
+      "sha256": "FF6C292840FB731C2088A615870511CBC7A9C3481BF9B44BE43E5C67EC4A1D1F"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/baseline-index.diff",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/baseline-service-native.xml.snapshot",
+      "bytes": 4865,
+      "sha256": "C602ABF8978E801A185A254CE70219CE33B7C96BAE475BD39DBDE8425C2224EF"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/baseline-status.txt",
+      "bytes": 951371,
+      "sha256": "23AD52660EC0663079BC0B59ADB18A198C353657B959A82F1E12D0119D38E98C"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/baseline-worktree.diff",
+      "bytes": 5731215,
+      "sha256": "0B9FD59BCF5A594CE918FC77B4BDF5155D422B7924E43F9661313190319899D0"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/baseline.json",
+      "bytes": 9576,
+      "sha256": "2BA46D032E697231520B2A3C71BF62E112D3F8325371A6E8EF27D9A1A972D61C"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/BuzzerBoundaryFixture.kt.diff",
+      "bytes": 4616,
+      "sha256": "46DB8EFDC6F452EBA7D4E8905D62532B9DBA77794FECA8E9C4DEDE53DCA0907F"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/BuzzerPlayerCancellationTest.kt.diff",
+      "bytes": 4610,
+      "sha256": "BA123C7CD1135721F6C20996352DF0473AAF2FDA080A7E2A385875063C569278"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/BuzzerPlayerDurationBoundaryTest.kt.diff",
+      "bytes": 4760,
+      "sha256": "2125047B3B1D8C2B6560ACDDC77228280EB2E34F4BE1D6713E97D5F5663DBC25"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/cancellation-plan-execution.json",
+      "bytes": 758,
+      "sha256": "BA6D88F557C17498E0D1A6538DC5FF871E188D82CBF3113B3FA03FA8A9EA6587"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/cancellation-plan-runner-stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/cancellation-plan-runner-stdout.txt",
+      "bytes": 357,
+      "sha256": "1E4E62D4E334F110D48F072903616A18CC3012C3BA52DE7FC8A08D6665DC499C"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/cancellation-red-attempt1-execution.json",
+      "bytes": 756,
+      "sha256": "D2F4984D399C44EFCA41133ABDD29A5AA234E4D0E1BD6D1DF21AE5384F04EC16"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/cancellation-red-attempt1-runner-stderr.txt",
+      "bytes": 383,
+      "sha256": "93C3C447003CE1C61EF2D4E256152AEFD195B8472A757B80ED4085C69C996307"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/cancellation-red-attempt1-runner-stdout.txt",
+      "bytes": 42,
+      "sha256": "9D749EEB5DEEDA3AD7CB0A2E80B003F63FA0E6871DE7AC565414C068F520E89C"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/cancellation-red-attempt2-execution.json",
+      "bytes": 1112,
+      "sha256": "6243052FC0577A9F456F6888F19E1824B7BD56DBB32C46E7858BE8BD619D0919"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/cancellation-red-attempt2-native.xml",
+      "bytes": 14279,
+      "sha256": "EBC2BFD323F94F7B3573F581485683021F3A0D9E9E2947620C5AEECC5242C152"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/cancellation-red-attempt2-runner-stderr.txt",
+      "bytes": 972,
+      "sha256": "9F8A6C4A8BA0C3CC713076FBC19D9A01F14537F7555F31EB0481449BBE85AF10"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/cancellation-red-attempt2-runner-stdout.txt",
+      "bytes": 42,
+      "sha256": "9D749EEB5DEEDA3AD7CB0A2E80B003F63FA0E6871DE7AC565414C068F520E89C"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/cancellation-red-attempt2-system-err.txt",
+      "bytes": 521,
+      "sha256": "77802D4AC1A4CEA450B55386F763C318FCD1F0E3D9A8263A48BCC6D83B33FDC0"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/cancellation-red-attempt2-system-out.txt",
+      "bytes": 1455,
+      "sha256": "B104F59531B955DE77984D75B5356F6A7444D9C6627B72FDC85C0DE010A962D4"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/duration-plan-execution.json",
+      "bytes": 762,
+      "sha256": "D06D65640C41AA45E252A891E3D7B3BB40288989961A1A554DB241963D9AB3B4"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/duration-plan-runner-stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/duration-plan-runner-stdout.txt",
+      "bytes": 361,
+      "sha256": "5D2859F1625BDE6492F7F9775C89E55782BB965F386DB31222A24B25ADD7CFEF"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/duration-red-attempt1-execution.json",
+      "bytes": 1118,
+      "sha256": "8E048AFA76E2FA053A9166C35DEB2690B9FF5D4E742B43E9E3FB8ABB4663B518"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/duration-red-attempt1-native.xml",
+      "bytes": 57485,
+      "sha256": "AEADEFDD444F61BCE69EDF941D5993F3B0FD0EE05415A93F373A24F6A4B53439"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/duration-red-attempt1-runner-stderr.txt",
+      "bytes": 971,
+      "sha256": "6289941C5B1B3AD1E7C26266638127264A9D19BD684CCC3227839F4385EF812B"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/duration-red-attempt1-runner-stdout.txt",
+      "bytes": 46,
+      "sha256": "E5DC2A7B064DA79DA4FED32DBE40DE12F2CF380F108B9FB0F781CEB4F86F1891"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/duration-red-attempt1-system-err.txt",
+      "bytes": 521,
+      "sha256": "77802D4AC1A4CEA450B55386F763C318FCD1F0E3D9A8263A48BCC6D83B33FDC0"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/duration-red-attempt1-system-out.txt",
+      "bytes": 2872,
+      "sha256": "82F7881A7CB4449269D56344E35B09DD424D88AFFE0193FF28B3A1B37086487C"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/execution-report.md",
+      "bytes": 10600,
+      "sha256": "B416AA229CDEBC6F17B35DCBAB296DFD723220F5B3B3733F7079961C07617875"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/finalize_packet.py",
+      "bytes": 7770,
+      "sha256": "909FF8B7CC8DF261AF7F647D00EA89738775D60E631ADA6ACDF7AE43219F50D3"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/frozen-BuzzerBoundaryFixture.kt.snapshot",
+      "bytes": 4371,
+      "sha256": "5A871513DAD256ECE9A1A68C30EFE0F15C9373B9DEF220A36AE64DD42D47380F"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/frozen-BuzzerPlayer.kt.snapshot",
+      "bytes": 10107,
+      "sha256": "E02BEC95062FC0A359D9E5EB86ECCD74EF0FDDF7D852661E9FEC3AA7AF849CE2"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/frozen-BuzzerPlayerCancellationTest.kt.snapshot",
+      "bytes": 4371,
+      "sha256": "3EE95A70518A1543226E76DEEBF3B412DA5A47891EAF3949690A6E517C59A3A5"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/frozen-BuzzerPlayerDurationBoundaryTest.kt.snapshot",
+      "bytes": 4524,
+      "sha256": "8A57B013343EAE23143D578B2C274CD0AA80D8A2E5E63DF331C52F6D42AD2CBB"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/frozen-protocol.md.snapshot",
+      "bytes": 7650,
+      "sha256": "AA7516E8D0A514653DF35C20CB0AA13073C1032427449BC5EBC98D9F9C7B10C9"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/index.md",
+      "bytes": 448,
+      "sha256": "48E8D2F7DE6C486CC56039F20842F33E97251177BD1FED8292287418C1B517EC"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/local-validation.json",
+      "bytes": 233,
+      "sha256": "EF620EF180D9C42F259EA5561C183AE197A9272BF6FF96CC654C4096B301D4D8"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/packet_tools.py",
+      "bytes": 6978,
+      "sha256": "520AFFBDF41718C03826D3909EC1890F5792840EEA6295B2AED793B96A33DCBF"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/preexecution-pins.json",
+      "bytes": 1704,
+      "sha256": "52FB42A7770AE99682BF56CAAA4E4508C322B13B692B63F35309BC4F2E4A82D6"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/preservation.json",
+      "bytes": 1104,
+      "sha256": "C21A195CDAEA4F484294341A78F5E0590CE8428BDE28F188E46F8F40927EA4FF"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/protocol.md",
+      "bytes": 7650,
+      "sha256": "AA7516E8D0A514653DF35C20CB0AA13073C1032427449BC5EBC98D9F9C7B10C9"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/result-summary.json",
+      "bytes": 6386,
+      "sha256": "EB9812A93D39F5C85E3F06F58759F5C77A68E209DC6339CA265C84E7C6E107BC"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/review-manifest.json",
+      "bytes": 11404,
+      "sha256": "26BB55127F17CB44A3577C2640FE881DB151CB90E166D91B4B4933BEF3CC93BD"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/review-manifest.sha256",
+      "bytes": 87,
+      "sha256": "6EE2BBCC8E8ABCD34D35ADF02866DD1C663DEC1F8ADAE84DA39A4F757F5B7B6A"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/seam.diff",
+      "bytes": 2286,
+      "sha256": "7C19E3B68E8679A5E71E6562F0B7F8102D3CC09CEA869515FC931A8167482F6A"
+    }
+  ]
+}

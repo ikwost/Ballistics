@@ -1,0 +1,23 @@
+{
+    "fixtureFailures":  {
+                            "historicalFilesRewritten":  false,
+                            "ps51Converter":  "attempt-03 caught array-before-PSCustomObject ordering problem; v4 freezes correction",
+                            "pathLimit":  "attempt-01 and attempt-02 captured before validator assertions; third path attempt succeeded"
+                        },
+    "preservationProbe":  {
+                              "outcome":  "First assertion failed from manually transcribed protected okf.py expected hash typo",
+                              "evidence":  "preservation.json",
+                              "remedy":  "Compared both protected files against original captured baseline-pins.json; succeeded",
+                              "utcBoundaries":  "Not captured for initial ad-hoc probe"
+                          },
+    "scanPublication":  "NOT_RUN: parent-owned LAST step",
+    "nativeTests":  "NOT_RUN: metadata/documentation scope",
+    "initialRendererImport":  {
+                                  "outcome":  "NOT_EXECUTED prerequisite tooling",
+                                  "toolExitCode":  1,
+                                  "remedy":  "Added existing scripts/okf to sys.path before read-only import; no install",
+                                  "utcBoundaries":  "Not captured for initial ad-hoc prerequisite attempt",
+                                  "diagnostic":  "OKF setup error: No module named \u0027vendor\u0027"
+                              },
+    "utc":  "2026-10-15T16:38:06.1134953Z"
+}

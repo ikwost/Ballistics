@@ -1,0 +1,13 @@
+--- docs/features/target-analysis.md before
++++ docs/features/target-analysis.md appended
+@@ -61,3 +61,10 @@
+ BitmapFactory display decoding on SDK 26-27 and newer fallback, and the all-SDK perspective-warp decoder, now preserve reflected EXIF 2/4/5/7. They flip horizontally first, then apply clockwise base angles 0/180/270/90 respectively and existing manual rotation. EXIF 3/6/8 behavior is retained. The modern ImageDecoder branch, 2048 sampling, bitmap lifetime, crop geometry, JPEG/output EXIF and public contracts are unchanged.
+ 
+ [T13 evidence](../audits/math/report.md#t13-reflected-exif-decode-checkpoint-2026-10-11) establishes actual desktop SDK 27 and SDK 34 asymmetric encoded-image tests: 20 new fixture cases and 15 existing compatibility cases pass. It does not certify physical API 26-27 codec/provider/camera parity or modern ImageDecoder integration. Those device checks remain TODO after remaining software tasks; no emulator/device ran in this checkpoint. Normal-path performance observations do not measure reflection-specific cost or native allocation.
++
++
++## Synchronized viewport pan bounds, 2026-10-11
++
++TargetCanvasOverlay keeps its remembered zoom, pan and viewport size synchronized: sidebar/gesture zoom changes clamp the current pan immediately, and viewport size changes clamp against the new dimensions. Both existing gesture clamp sites use the same internal physical-pixel bounds helper. For the existing zoom range, centered bounds are width/height times `(zoom - 1) / 2`; zoom 1 clears pan. Factor 2 gesture motion, physical local pointer coordinates, zoom limits, reference handles and image/scanner/reset policies are preserved.
++
++[T02 evidence](../audits/math/report.md#t02-synchronized-pan-bounds-checkpoint-2026-10-11) records actual desktop sidebar/resize failures and unchanged nine native PASS, with helper six FIRST references and coordinate/metrics 4/8 compatibility. The internal read-only semantics seam is observation metadata, not a user action or public API. Actual single-pointer gesture controls pass; multi-pointer pinch is source-reviewed only. Physical-device parity, timing/allocation and unsupported invalid viewport/zoom policy remain unverified; no inverse-zoom coordinate patch or new validity rule is introduced.

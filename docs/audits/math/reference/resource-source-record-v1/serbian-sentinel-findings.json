@@ -1,0 +1,2522 @@
+{
+  "base": "core/common/src/main/res/values/strings.xml",
+  "base_sha256": "a95c8ee26679961c02981691abb7a435df713de42985f562f52666f426bd46d0",
+  "count": 99,
+  "provenance": "Parent-authorized MEDIUM recording of DIRECT completed initial HIGH /root/resource_math_reconciliation transport. Exact historical startmanifest raw bytes recovered from retained predecessor packet; explicit dictionaries and member/order selectors mechanically expanded. No scientific/translation/runtime PASS inferred.",
+  "qualification": "Literal percent in 50% RH is not a format argument; %% is escaped literal percent. Not all99 keys are claimed live.",
+  "rows": [
+    {
+      "base_attributes": {
+        "name": "distance_yds_format"
+      },
+      "base_raw_inner_xml": "%1$d yd",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "distance_yds_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "distance_yds_format"
+      },
+      "serbian_line": 17,
+      "serbian_raw_inner_xml": "КСИЗ00 ид %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "distance_yards_format"
+      },
+      "base_raw_inner_xml": "%1$d Yards",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "distance_yards_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "distance_yards_format"
+      },
+      "serbian_line": 18,
+      "serbian_raw_inner_xml": "КСИЗ00 јарди %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "scale_inches_format"
+      },
+      "base_raw_inner_xml": "%1$.1f\\\"",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 68,
+          "exact_source_line": "        stringResource(R.string.scale_inches_format, expectedTrajectoryOffsetInches)",
+          "line": 57,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticArcBanner.kt",
+          "source_sha256": "615b13bf26498007059bf9df7c87f5c75e1d9504798e60b4dc07b910526b9a1a"
+        },
+        {
+          "caller_index": 69,
+          "exact_source_line": "                    stringResource(R.string.scale_inches_format, calibration.referenceLength)",
+          "line": 101,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticParametersRow.kt",
+          "source_sha256": "f059f60c337dafc7ee5142491a413b17128b2b07a572064ab9fdd43bf4e0b1a4"
+        },
+        {
+          "caller_index": 70,
+          "exact_source_line": "        stringResource(R.string.scale_inches_format, horizontalSpreadInches)",
+          "line": 58,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/DigitalCoachBanner.kt",
+          "source_sha256": "7fdf5c6ce362e4f4ad27d5fead86a04402dda2a337d3086b813c8e6c67d2e729"
+        },
+        {
+          "caller_index": 70,
+          "exact_source_line": "        stringResource(R.string.scale_inches_format, verticalSpreadInches)",
+          "line": 64,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/DigitalCoachBanner.kt",
+          "source_sha256": "7fdf5c6ce362e4f4ad27d5fead86a04402dda2a337d3086b813c8e6c67d2e729"
+        },
+        {
+          "caller_index": 74,
+          "exact_source_line": "            stringResource(R.string.scale_inches_format, result.extremeSpreadInches)",
+          "line": 624,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+          "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$.1f"
+      ],
+      "key": "scale_inches_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "scale_inches_format"
+      },
+      "serbian_line": 19,
+      "serbian_raw_inner_xml": "КСИЗ00\\\" %1$.1f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "inches_format"
+      },
+      "base_raw_inner_xml": "%1$.1f Inches",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 69,
+          "exact_source_line": "                            stringResource(R.string.inches_format, it)",
+          "line": 117,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticParametersRow.kt",
+          "source_sha256": "f059f60c337dafc7ee5142491a413b17128b2b07a572064ab9fdd43bf4e0b1a4"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$.1f"
+      ],
+      "key": "inches_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "inches_format"
+      },
+      "serbian_line": 20,
+      "serbian_raw_inner_xml": "КСИЗ00 Инцхес %1$.1f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "scale_cm_format"
+      },
+      "base_raw_inner_xml": "%1$.1f cm",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 68,
+          "exact_source_line": "        stringResource(R.string.scale_cm_format, expectedTrajectoryOffsetInches * 2.54f)",
+          "line": 59,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticArcBanner.kt",
+          "source_sha256": "615b13bf26498007059bf9df7c87f5c75e1d9504798e60b4dc07b910526b9a1a"
+        },
+        {
+          "caller_index": 69,
+          "exact_source_line": "                    stringResource(R.string.scale_cm_format, calibration.referenceLength)",
+          "line": 103,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticParametersRow.kt",
+          "source_sha256": "f059f60c337dafc7ee5142491a413b17128b2b07a572064ab9fdd43bf4e0b1a4"
+        },
+        {
+          "caller_index": 70,
+          "exact_source_line": "        stringResource(R.string.scale_cm_format, horizontalSpreadInches * 2.54f)",
+          "line": 60,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/DigitalCoachBanner.kt",
+          "source_sha256": "7fdf5c6ce362e4f4ad27d5fead86a04402dda2a337d3086b813c8e6c67d2e729"
+        },
+        {
+          "caller_index": 70,
+          "exact_source_line": "        stringResource(R.string.scale_cm_format, verticalSpreadInches * 2.54f)",
+          "line": 66,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/DigitalCoachBanner.kt",
+          "source_sha256": "7fdf5c6ce362e4f4ad27d5fead86a04402dda2a337d3086b813c8e6c67d2e729"
+        },
+        {
+          "caller_index": 74,
+          "exact_source_line": "            stringResource(R.string.scale_cm_format, result.extremeSpreadCm)",
+          "line": 626,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+          "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$.1f"
+      ],
+      "key": "scale_cm_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "scale_cm_format"
+      },
+      "serbian_line": 21,
+      "serbian_raw_inner_xml": "КСИЗ00 цм %1$.1f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "cm_format"
+      },
+      "base_raw_inner_xml": "%1$.1f cm",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 69,
+          "exact_source_line": "                            stringResource(R.string.cm_format, it)",
+          "line": 119,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticParametersRow.kt",
+          "source_sha256": "f059f60c337dafc7ee5142491a413b17128b2b07a572064ab9fdd43bf4e0b1a4"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$.1f"
+      ],
+      "key": "cm_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "cm_format"
+      },
+      "serbian_line": 22,
+      "serbian_raw_inner_xml": "КСИЗ00 цм %1$.1f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "format_inches_val"
+      },
+      "base_raw_inner_xml": "%1$.3f in",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 74,
+          "exact_source_line": "                stringResource(R.string.format_inches_val, result.extremeSpreadInches)",
+          "line": 877,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+          "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$.3f"
+      ],
+      "key": "format_inches_val",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "format_inches_val"
+      },
+      "serbian_line": 23,
+      "serbian_raw_inner_xml": "КСИЗ00 ин %1$.3f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "format_cm_val"
+      },
+      "base_raw_inner_xml": "%1$.2f cm",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 74,
+          "exact_source_line": "                stringResource(R.string.format_cm_val, result.extremeSpreadCm)",
+          "line": 879,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+          "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$.2f"
+      ],
+      "key": "format_cm_val",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "format_cm_val"
+      },
+      "serbian_line": 24,
+      "serbian_raw_inner_xml": "КСИЗ00 цм %1$.2f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "format_moa_val"
+      },
+      "base_raw_inner_xml": "%1$.2f MOA",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 62,
+          "exact_source_line": "                                stringResource(if (angularUnit == AngularCorrectionUnit.MOA) R.string.format_moa_val else R.string.format_mil_val),",
+          "line": 122,
+          "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MovingTargetSpeedDialog.kt",
+          "source_sha256": "c1eef9fae5e8afa1b9f55dd1953f09f932c99db8824a3f75e8cc0781f09d0569"
+        },
+        {
+          "caller_index": 74,
+          "exact_source_line": "            text = \"$spreadText (${stringResource(R.string.format_moa_val, result.extremeSpreadMOA)})\",",
+          "line": 630,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+          "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+        },
+        {
+          "caller_index": 74,
+          "exact_source_line": "                stringResource(R.string.format_moa_val, result.extremeSpreadMOA)",
+          "line": 939,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+          "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$.2f"
+      ],
+      "key": "format_moa_val",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "format_moa_val"
+      },
+      "serbian_line": 25,
+      "serbian_raw_inner_xml": "КСИЗ00 МОА %1$.2f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "format_mil_val"
+      },
+      "base_raw_inner_xml": "%1$.2f MIL",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 62,
+          "exact_source_line": "                                stringResource(if (angularUnit == AngularCorrectionUnit.MOA) R.string.format_moa_val else R.string.format_mil_val),",
+          "line": 122,
+          "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MovingTargetSpeedDialog.kt",
+          "source_sha256": "c1eef9fae5e8afa1b9f55dd1953f09f932c99db8824a3f75e8cc0781f09d0569"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$.2f"
+      ],
+      "key": "format_mil_val",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "format_mil_val"
+      },
+      "serbian_line": 26,
+      "serbian_raw_inner_xml": "КСИЗ00 МИЛ %1$.2f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "header_caliber_distance_format"
+      },
+      "base_raw_inner_xml": "%1$s @ %2$d yd",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s",
+        "%2$d"
+      ],
+      "key": "header_caliber_distance_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "header_caliber_distance_format"
+      },
+      "serbian_line": 33,
+      "serbian_raw_inner_xml": "КСИЗ00 @ КСИЗ00 м %1$s %2$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "label_shots_count"
+      },
+      "base_raw_inner_xml": "Shots: %1$d",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 74,
+          "exact_source_line": "                            label = stringResource(R.string.label_shots_count, result.shotCount),",
+          "line": 197,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+          "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "label_shots_count",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "label_shots_count"
+      },
+      "serbian_line": 37,
+      "serbian_raw_inner_xml": "Снимци: КСИЗ00 %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "scope_adjustment_format"
+      },
+      "base_raw_inner_xml": "Scope (%1$s): %2$d clk %3$s, %4$d clk %5$s",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s",
+        "%2$d",
+        "%3$s",
+        "%4$d",
+        "%5$s"
+      ],
+      "key": "scope_adjustment_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "scope_adjustment_format"
+      },
+      "serbian_line": 38,
+      "serbian_raw_inner_xml": "Опсег (КСИЗ00): КСИЗ00 цлк КСИЗ00, КСИЗ00 цлк КСИЗ00 %1$s %2$d %3$s %4$d %5$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "label_turret"
+      },
+      "base_raw_inner_xml": "Turret: %1$s",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "label_turret",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "label_turret"
+      },
+      "serbian_line": 45,
+      "serbian_raw_inner_xml": "Купола: КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "ballistic_arc_factored_format"
+      },
+      "base_raw_inner_xml": "Ballistic Arc Factored: Target at %1$s for %2$s Zero. Expected %3$s drop compensated.",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 68,
+          "exact_source_line": "                        R.string.ballistic_arc_factored_format,",
+          "line": 94,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticArcBanner.kt",
+          "source_sha256": "615b13bf26498007059bf9df7c87f5c75e1d9504798e60b4dc07b910526b9a1a"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "key": "ballistic_arc_factored_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "ballistic_arc_factored_format"
+      },
+      "serbian_line": 67,
+      "serbian_raw_inner_xml": "Балистички лук са фактором: Циљ на КСИЗ00 за КСИЗ00 нула. Очекивани пад КСИЗ00 је компензован. %1$s %2$s %3$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "coach_vertical_stringing"
+      },
+      "base_raw_inner_xml": "Vertical stringing detected (%1$s H vs %2$s W). Check muzzle velocity variance (ES/SD), breathing rhythm, or bag stability.",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 70,
+          "exact_source_line": "        isVerticalStringing -> stringResource(R.string.coach_vertical_stringing, vText, hText)",
+          "line": 70,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/DigitalCoachBanner.kt",
+          "source_sha256": "7fdf5c6ce362e4f4ad27d5fead86a04402dda2a337d3086b813c8e6c67d2e729"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s",
+        "%2$s"
+      ],
+      "key": "coach_vertical_stringing",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "coach_vertical_stringing"
+      },
+      "serbian_line": 68,
+      "serbian_raw_inner_xml": "Откривено је вертикално низање (КСИЗ00 Х наспрам КСИЗ00 В). Проверите варијацију брзине њушке (ЕС/СД), ритам дисања или стабилност торбе. %1$s %2$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "coach_horizontal_stringing"
+      },
+      "base_raw_inner_xml": "Horizontal stringing detected (%1$s W vs %2$s H). Check wind gusts, lateral trigger pull/push, or rifle cant.",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 70,
+          "exact_source_line": "        isHorizontalStringing -> stringResource(R.string.coach_horizontal_stringing, hText, vText)",
+          "line": 71,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/DigitalCoachBanner.kt",
+          "source_sha256": "7fdf5c6ce362e4f4ad27d5fead86a04402dda2a337d3086b813c8e6c67d2e729"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s",
+        "%2$s"
+      ],
+      "key": "coach_horizontal_stringing",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "coach_horizontal_stringing"
+      },
+      "serbian_line": 69,
+      "serbian_raw_inner_xml": "Откривено је хоризонтално низање (КСИЗ00 В наспрам КСИЗ00 Х). Проверите ударе ветра, бочно повлачење/гурање окидача или нагиб пушке. %1$s %2$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "label_residual_error"
+      },
+      "base_raw_inner_xml": "Residual: %1$+.2f MOA",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$+.2f"
+      ],
+      "key": "label_residual_error",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "label_residual_error"
+      },
+      "serbian_line": 71,
+      "serbian_raw_inner_xml": "Остатак: КСИЗ00 МОА %1$+.2f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "offset_low"
+      },
+      "base_raw_inner_xml": "%1$s LOW",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 74,
+          "exact_source_line": "        if (mpiY >= 0) stringResource(R.string.offset_high, absVal) else stringResource(R.string.offset_low, absVal)",
+          "line": 761,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+          "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+        },
+        {
+          "caller_index": 74,
+          "exact_source_line": "        if (mpiY >= 0) stringResource(R.string.offset_high, absVal) else stringResource(R.string.offset_low, absVal)",
+          "line": 764,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+          "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "offset_low",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "offset_low"
+      },
+      "serbian_line": 73,
+      "serbian_raw_inner_xml": "КСИЗ00 ЛОВ %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "offset_high"
+      },
+      "base_raw_inner_xml": "%1$s HIGH",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 74,
+          "exact_source_line": "        if (mpiY >= 0) stringResource(R.string.offset_high, absVal) else stringResource(R.string.offset_low, absVal)",
+          "line": 761,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+          "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+        },
+        {
+          "caller_index": 74,
+          "exact_source_line": "        if (mpiY >= 0) stringResource(R.string.offset_high, absVal) else stringResource(R.string.offset_low, absVal)",
+          "line": 764,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+          "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "offset_high",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "offset_high"
+      },
+      "serbian_line": 74,
+      "serbian_raw_inner_xml": "КСИЗ00 ХИГХ %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "offset_left"
+      },
+      "base_raw_inner_xml": "%1$s LEFT",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 74,
+          "exact_source_line": "        if (mpiX >= 0) stringResource(R.string.offset_right, absVal) else stringResource(R.string.offset_left, absVal)",
+          "line": 769,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+          "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+        },
+        {
+          "caller_index": 74,
+          "exact_source_line": "        if (mpiX >= 0) stringResource(R.string.offset_right, absVal) else stringResource(R.string.offset_left, absVal)",
+          "line": 772,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+          "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "offset_left",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "offset_left"
+      },
+      "serbian_line": 75,
+      "serbian_raw_inner_xml": "КСИЗ00 ЛЕВО %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "offset_right"
+      },
+      "base_raw_inner_xml": "%1$s RIGHT",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 74,
+          "exact_source_line": "        if (mpiX >= 0) stringResource(R.string.offset_right, absVal) else stringResource(R.string.offset_left, absVal)",
+          "line": 769,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+          "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+        },
+        {
+          "caller_index": 74,
+          "exact_source_line": "        if (mpiX >= 0) stringResource(R.string.offset_right, absVal) else stringResource(R.string.offset_left, absVal)",
+          "line": 772,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+          "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "offset_right",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "offset_right"
+      },
+      "serbian_line": 76,
+      "serbian_raw_inner_xml": "КСИЗ00 ДЕСНО %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "label_clicks_format"
+      },
+      "base_raw_inner_xml": "%1$d CLICKS",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "label_clicks_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "label_clicks_format"
+      },
+      "serbian_line": 77,
+      "serbian_raw_inner_xml": "КСИЗ00 КЛИКОВИ %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "label_notches_format"
+      },
+      "base_raw_inner_xml": "%1$d NOTCHES",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "label_notches_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "label_notches_format"
+      },
+      "serbian_line": 78,
+      "serbian_raw_inner_xml": "КСИЗ00 НОТЦХЕС %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "label_group_name_format"
+      },
+      "base_raw_inner_xml": "Group %1$s",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 72,
+          "exact_source_line": "                        text = stringResource(R.string.label_group_name_format, group.name) + countText,",
+          "line": 60,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/MultiGroupTabBar.kt",
+          "source_sha256": "9c97cdaecf872b10718e5f336e612a7570aad5d23b0b45cd20b2de46e2807ff4"
+        },
+        {
+          "caller_index": 74,
+          "exact_source_line": "                        stringResource(R.string.label_group_name_format, it.name)",
+          "line": 170,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupStatsCard.kt",
+          "source_sha256": "ae75eb5cdef4734e6b80cc5d73aff2f4c13e5d05820a77ff3ea5c86380c8414c"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "label_group_name_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "label_group_name_format"
+      },
+      "serbian_line": 87,
+      "serbian_raw_inner_xml": "Група КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "label_length_format"
+      },
+      "base_raw_inner_xml": "Length (%1$s)",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 69,
+          "exact_source_line": "                    label = stringResource(R.string.label_length_format, unitLabel),",
+          "line": 111,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticParametersRow.kt",
+          "source_sha256": "f059f60c337dafc7ee5142491a413b17128b2b07a572064ab9fdd43bf4e0b1a4"
+        },
+        {
+          "caller_index": 69,
+          "exact_source_line": "                    customInputLabel = stringResource(R.string.label_length_format, unitLabel),",
+          "line": 124,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticParametersRow.kt",
+          "source_sha256": "f059f60c337dafc7ee5142491a413b17128b2b07a572064ab9fdd43bf4e0b1a4"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "label_length_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "label_length_format"
+      },
+      "serbian_line": 161,
+      "serbian_raw_inner_xml": "Дужина (КСИЗ00) %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "calibrated_format"
+      },
+      "base_raw_inner_xml": "Calibrated (%1$s)",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "calibrated_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "calibrated_format"
+      },
+      "serbian_line": 168,
+      "serbian_raw_inner_xml": "Калибрисано (КСИЗ00) %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "calibrated_success_title"
+      },
+      "base_raw_inner_xml": "Scale Set: %1$s",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 71,
+          "exact_source_line": "                    title = stringResource(R.string.calibrated_success_title, state.lengthText),",
+          "line": 82,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/ModeInstructionBanner.kt",
+          "source_sha256": "9e487f852b958e45dc3f447c46f3d29911f440ff6f06392fff11325cbf78ef7b"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "calibrated_success_title",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "calibrated_success_title"
+      },
+      "serbian_line": 169,
+      "serbian_raw_inner_xml": "Скала Сет: КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "front_rear_adjustment_format"
+      },
+      "base_raw_inner_xml": "Front: %1$s %2$d clk | Rear: %3$s %4$d clk",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s",
+        "%2$d",
+        "%3$s",
+        "%4$d"
+      ],
+      "key": "front_rear_adjustment_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "front_rear_adjustment_format"
+      },
+      "serbian_line": 177,
+      "serbian_raw_inner_xml": "Фронт: КСИЗ00 КСИЗ00 цлк | Позади: КСИЗ00 КСИЗ00 клк %1$s %2$d %3$s %4$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "delete_profile_confirm_msg"
+      },
+      "base_raw_inner_xml": "Are you sure you want to delete \\\"%1$s\\\"?",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 20,
+          "exact_source_line": "                message = stringResource(R.string.delete_profile_confirm_msg, profile.title),",
+          "line": 232,
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesScreen.kt",
+          "source_sha256": "c44fb9bba3096d96ed7553f10726d55e4b858ba9e5c41db5aaaca522e99d5779"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "delete_profile_confirm_msg",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "delete_profile_confirm_msg"
+      },
+      "serbian_line": 197,
+      "serbian_raw_inner_xml": "Да ли сте сигурни да желите да избришете „КСИЗ00“? %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "msg_profile_applied"
+      },
+      "base_raw_inner_xml": "Profile \\\"%1$s\\\" applied to session",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 2,
+          "exact_source_line": "            resId = R.string.msg_profile_applied,",
+          "line": 177,
+          "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/AppSnackbar.kt",
+          "source_sha256": "1b8ac0b60e216d510405a8a99a9ea4e5f3d0dba14567d1f016af36a0fd63c5ef"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "msg_profile_applied",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "msg_profile_applied"
+      },
+      "serbian_line": 209,
+      "serbian_raw_inner_xml": "Профил „КСИЗ00“ је примењен на сесију %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "msg_profile_saved"
+      },
+      "base_raw_inner_xml": "Profile \\\"%1$s\\\" saved to favorites",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 2,
+          "exact_source_line": "            resId = R.string.msg_profile_saved,",
+          "line": 171,
+          "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/AppSnackbar.kt",
+          "source_sha256": "1b8ac0b60e216d510405a8a99a9ea4e5f3d0dba14567d1f016af36a0fd63c5ef"
+        },
+        {
+          "caller_index": 19,
+          "exact_source_line": "            val msg = context.getString(R.string.msg_profile_saved, title)",
+          "line": 77,
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddProfileScreen.kt",
+          "source_sha256": "3c1045a475fa6c56227efa77fdf958c2152d4467ed8416fa40776ec676c69276"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "msg_profile_saved",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "msg_profile_saved"
+      },
+      "serbian_line": 210,
+      "serbian_raw_inner_xml": "Профил „КСИЗ00“ је сачуван у фаворите %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "msg_err_document_scanner"
+      },
+      "base_raw_inner_xml": "Unable to launch Document Scanner: %1$s",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 2,
+          "exact_source_line": "            resId = R.string.msg_err_document_scanner,",
+          "line": 134,
+          "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/AppSnackbar.kt",
+          "source_sha256": "1b8ac0b60e216d510405a8a99a9ea4e5f3d0dba14567d1f016af36a0fd63c5ef"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "msg_err_document_scanner",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "msg_err_document_scanner"
+      },
+      "serbian_line": 252,
+      "serbian_raw_inner_xml": "Није могуће покренути скенер докумената: КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "zero_distance_format"
+      },
+      "base_raw_inner_xml": "Zero Distance (%1$s)",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 17,
+          "exact_source_line": "                customInputLabel = stringResource(R.string.zero_distance_format, params.unitSystem.distanceUnitSymbol),",
+          "line": 133,
+          "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticTableSetupCard.kt",
+          "source_sha256": "c19fbfbbce809d82ec36f8c1aab4241ba763275ca60bedeab93ccbed01c03495"
+        },
+        {
+          "caller_index": 24,
+          "exact_source_line": "            customInputLabel = stringResource(R.string.zero_distance_format, selectedDistanceUnit.symbol),",
+          "line": 71,
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticDistanceSection.kt",
+          "source_sha256": "87c23d7c6ea01324dae070dedc9668780df88703d08569fe4193d1386ef78ec0"
+        },
+        {
+          "caller_index": 69,
+          "exact_source_line": "                    customInputLabel = stringResource(R.string.zero_distance_format, calibration.distanceUnit.symbol),",
+          "line": 191,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticParametersRow.kt",
+          "source_sha256": "f059f60c337dafc7ee5142491a413b17128b2b07a572064ab9fdd43bf4e0b1a4"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "zero_distance_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "zero_distance_format"
+      },
+      "serbian_line": 255,
+      "serbian_raw_inner_xml": "нулта удаљеност (КСИЗ00) %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "distance_label_format"
+      },
+      "base_raw_inner_xml": "Range (%1$s)",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 14,
+          "exact_source_line": "        val customInputLabel = stringResource(R.string.distance_label_format, distanceSymbol)",
+          "line": 98,
+          "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticCustomDistanceSection.kt",
+          "source_sha256": "43622eddc02b3926c5e85f7f46f8e3a2f9b687cd78492fed11bc860af60f1150"
+        },
+        {
+          "caller_index": 24,
+          "exact_source_line": "            customInputLabel = stringResource(R.string.distance_label_format, selectedDistanceUnit.symbol),",
+          "line": 48,
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticDistanceSection.kt",
+          "source_sha256": "87c23d7c6ea01324dae070dedc9668780df88703d08569fe4193d1386ef78ec0"
+        },
+        {
+          "caller_index": 69,
+          "exact_source_line": "                    customInputLabel = stringResource(R.string.distance_label_format, calibration.distanceUnit.symbol),",
+          "line": 214,
+          "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticParametersRow.kt",
+          "source_sha256": "f059f60c337dafc7ee5142491a413b17128b2b07a572064ab9fdd43bf4e0b1a4"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "distance_label_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "distance_label_format"
+      },
+      "serbian_line": 267,
+      "serbian_raw_inner_xml": "Опсег (КСИЗ00) %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "col_scope_header_format"
+      },
+      "base_raw_inner_xml": "SCOPE [%1$s]",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 5,
+          "exact_source_line": "                                            text = stringResource(R.string.col_scope_header_format, selectedCorrectionUnit.symbol),",
+          "line": 142,
+          "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/grid/BallisticDataGrid.kt",
+          "source_sha256": "5f7cfe7b958dcd4651cbae76d822c8b6a5d70dd4ecd849d1f2aa594531ea67ce"
+        },
+        {
+          "caller_index": 12,
+          "exact_source_line": "                BallisticColumn.TURRET_CLICKS -> context.getString(R.string.col_scope_header_format, state.selectedCorrectionUnit.symbol)",
+          "line": 278,
+          "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableExporter.kt",
+          "source_sha256": "f2643711340fe01ff7352601f22ba3cdff9f77d8b0b519482097a6b32efd4a5f"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "col_scope_header_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "col_scope_header_format"
+      },
+      "serbian_line": 274,
+      "serbian_raw_inner_xml": "ОПИС [КСИЗ00] %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "col_elevation_header_format"
+      },
+      "base_raw_inner_xml": "DROP [%1$s]",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 5,
+          "exact_source_line": "                                text = stringResource(R.string.col_elevation_header_format, unitSystem.deviationUnitSymbol),",
+          "line": 178,
+          "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/grid/BallisticDataGrid.kt",
+          "source_sha256": "5f7cfe7b958dcd4651cbae76d822c8b6a5d70dd4ecd849d1f2aa594531ea67ce"
+        },
+        {
+          "caller_index": 12,
+          "exact_source_line": "                BallisticColumn.ELEVATION_ANGLE -> context.getString(R.string.col_elevation_header_format, state.unitSystem.deviationUnitSymbol)",
+          "line": 277,
+          "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableExporter.kt",
+          "source_sha256": "f2643711340fe01ff7352601f22ba3cdff9f77d8b0b519482097a6b32efd4a5f"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "col_elevation_header_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "col_elevation_header_format"
+      },
+      "serbian_line": 276,
+      "serbian_raw_inner_xml": "ДРОП [КСИЗ00] %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "col_speed_header_format"
+      },
+      "base_raw_inner_xml": "VELOCITY (%1$s)",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 5,
+          "exact_source_line": "                                BallisticColumn.REMAINING_VELOCITY -> stringResource(R.string.col_speed_header_format, if (unitSystem.isMetric) \"m/s\" else \"fps\")",
+          "line": 189,
+          "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/grid/BallisticDataGrid.kt",
+          "source_sha256": "5f7cfe7b958dcd4651cbae76d822c8b6a5d70dd4ecd849d1f2aa594531ea67ce"
+        },
+        {
+          "caller_index": 12,
+          "exact_source_line": "                BallisticColumn.REMAINING_VELOCITY -> context.getString(R.string.col_speed_header_format, if (state.isMetric) \"m/s\" else \"fps\")",
+          "line": 283,
+          "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableExporter.kt",
+          "source_sha256": "f2643711340fe01ff7352601f22ba3cdff9f77d8b0b519482097a6b32efd4a5f"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "col_speed_header_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "col_speed_header_format"
+      },
+      "serbian_line": 278,
+      "serbian_raw_inner_xml": "БРЗИНА (КСИЗ00) %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "col_energy_header_format"
+      },
+      "base_raw_inner_xml": "ENERGY (%1$s)",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 5,
+          "exact_source_line": "                                BallisticColumn.ENERGY -> stringResource(R.string.col_energy_header_format, if (unitSystem.isMetric) \"J\" else \"ft-lb\")",
+          "line": 192,
+          "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/grid/BallisticDataGrid.kt",
+          "source_sha256": "5f7cfe7b958dcd4651cbae76d822c8b6a5d70dd4ecd849d1f2aa594531ea67ce"
+        },
+        {
+          "caller_index": 12,
+          "exact_source_line": "                BallisticColumn.ENERGY -> context.getString(R.string.col_energy_header_format, if (state.isMetric) \"J\" else \"ft-lb\")",
+          "line": 286,
+          "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableExporter.kt",
+          "source_sha256": "f2643711340fe01ff7352601f22ba3cdff9f77d8b0b519482097a6b32efd4a5f"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "col_energy_header_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "col_energy_header_format"
+      },
+      "serbian_line": 279,
+      "serbian_raw_inner_xml": "ЕНЕРГИЈА (КСИЗ00) %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "chart_subtitle_format"
+      },
+      "base_raw_inner_xml": "Muzzle (0 %1$s) to %2$d %3$s",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 4,
+          "exact_source_line": "                text = stringResource(R.string.chart_subtitle_format, distanceSymbol, maxDistInt, distanceSymbol),",
+          "line": 558,
+          "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/chart/BallisticTrajectoryChart.kt",
+          "source_sha256": "2d12e2730dd949017c44aaf58e3541417debfd78c573e7fc7b2ac8e29e639868"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s",
+        "%2$d",
+        "%3$s"
+      ],
+      "key": "chart_subtitle_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "chart_subtitle_format"
+      },
+      "serbian_line": 284,
+      "serbian_raw_inner_xml": "Њушка (0 КСИЗ00) до КСИЗ00 КСИЗ00 %1$s %2$d %3$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "custom_title_format"
+      },
+      "base_raw_inner_xml": "Custom %1$s",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 8,
+          "exact_source_line": "            BallisticPickerSheetViewMode.CUSTOM_INPUT -> stringResource(R.string.custom_title_format, title)",
+          "line": 137,
+          "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/picker/BallisticPickerBottomSheet.kt",
+          "source_sha256": "258faf4f1032c90c120333eaf9f1a5b327e17f9952dd7e9cc4ac4e0370efdd68"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "custom_title_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "custom_title_format"
+      },
+      "serbian_line": 290,
+      "serbian_raw_inner_xml": "Цустом КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "info_title_format"
+      },
+      "base_raw_inner_xml": "%1$s Info",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 8,
+          "exact_source_line": "            BallisticPickerSheetViewMode.EXPLANATION -> stringResource(R.string.info_title_format, title)",
+          "line": 138,
+          "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/picker/BallisticPickerBottomSheet.kt",
+          "source_sha256": "258faf4f1032c90c120333eaf9f1a5b327e17f9952dd7e9cc4ac4e0370efdd68"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "info_title_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "info_title_format"
+      },
+      "serbian_line": 291,
+      "serbian_raw_inner_xml": "КСИЗ00 Инфо %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "scale_canvas_format"
+      },
+      "base_raw_inner_xml": "%1$s %2$s",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s",
+        "%2$s"
+      ],
+      "key": "scale_canvas_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "scale_canvas_format"
+      },
+      "serbian_line": 314,
+      "serbian_raw_inner_xml": "КСИЗ00 КСИЗ00 %1$s %2$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "poa_group_format"
+      },
+      "base_raw_inner_xml": "POA %1$s",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "poa_group_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "poa_group_format"
+      },
+      "serbian_line": 315,
+      "serbian_raw_inner_xml": "ПОА КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "es_group_format"
+      },
+      "base_raw_inner_xml": "[%1$s] ES: %2$.2f MOA",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s",
+        "%2$.2f"
+      ],
+      "key": "es_group_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "es_group_format"
+      },
+      "serbian_line": 316,
+      "serbian_raw_inner_xml": "[КСИЗ00] ЕС: КСИЗ00 МОА %1$s %2$.2f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "badge_zero_distance_format"
+      },
+      "base_raw_inner_xml": "Zero: %1$d yd",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "badge_zero_distance_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "badge_zero_distance_format"
+      },
+      "serbian_line": 355,
+      "serbian_raw_inner_xml": "Нула: КСИЗ00 ид %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "badge_sight_height_format"
+      },
+      "base_raw_inner_xml": "%1$.2f\\\" Ht",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$.2f"
+      ],
+      "key": "badge_sight_height_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "badge_sight_height_format"
+      },
+      "serbian_line": 356,
+      "serbian_raw_inner_xml": "КСИЗ00\\\" Хт %1$.2f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "badge_velocity_fps_format"
+      },
+      "base_raw_inner_xml": "%1$s fps",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "badge_velocity_fps_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "badge_velocity_fps_format"
+      },
+      "serbian_line": 357,
+      "serbian_raw_inner_xml": "КСИЗ00 фпс %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "badge_grain_bc_format"
+      },
+      "base_raw_inner_xml": "%1$s gr (BC %2$.3f)",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s",
+        "%2$.3f"
+      ],
+      "key": "badge_grain_bc_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "badge_grain_bc_format"
+      },
+      "serbian_line": 358,
+      "serbian_raw_inner_xml": "КСИЗ00 гр (БЦ КСИЗ00) %1$s %2$.3f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "badge_grain_format"
+      },
+      "base_raw_inner_xml": "%1$s gr",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "badge_grain_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "badge_grain_format"
+      },
+      "serbian_line": 359,
+      "serbian_raw_inner_xml": "КСИЗ00 гр %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "badge_distance_yds_format"
+      },
+      "base_raw_inner_xml": "%1$d yd",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "badge_distance_yds_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "badge_distance_yds_format"
+      },
+      "serbian_line": 360,
+      "serbian_raw_inner_xml": "КСИЗ00 ид %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "err_generic_prefix"
+      },
+      "base_raw_inner_xml": "Error: %1$s",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 20,
+          "exact_source_line": "                                    text = stringResource(R.string.err_generic_prefix, uiState.message),",
+          "line": 170,
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesScreen.kt",
+          "source_sha256": "c44fb9bba3096d96ed7553f10726d55e4b858ba9e5c41db5aaaca522e99d5779"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "err_generic_prefix",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "err_generic_prefix"
+      },
+      "serbian_line": 361,
+      "serbian_raw_inner_xml": "Грешка: КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "badge_metric_summary_imperial"
+      },
+      "base_raw_inner_xml": "%1$s yd · %2$s · %3$s fps",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "key": "badge_metric_summary_imperial",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "badge_metric_summary_imperial"
+      },
+      "serbian_line": 364,
+      "serbian_raw_inner_xml": "КСИЗ00 ид · КСИЗ00 · КСИЗ00 фпс %1$s %2$s %3$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "badge_metric_summary_metric"
+      },
+      "base_raw_inner_xml": "%1$s m · %2$s · %3$s m/s",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s",
+        "%2$s",
+        "%3$s"
+      ],
+      "key": "badge_metric_summary_metric",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "badge_metric_summary_metric"
+      },
+      "serbian_line": 365,
+      "serbian_raw_inner_xml": "КСИЗ00 м · КСИЗ00 · КСИЗ00 м/с %1$s %2$s %3$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "top_bar_swap_hint"
+      },
+      "base_raw_inner_xml": "Tap another item to swap position with \\'%1$s\\'",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "top_bar_swap_hint",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "top_bar_swap_hint"
+      },
+      "serbian_line": 416,
+      "serbian_raw_inner_xml": "Додирните другу ставку да бисте заменили позицију са \\'КСИЗ00\\' %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "top_bar_badge_main"
+      },
+      "base_raw_inner_xml": "Top Bar (#%1$d)",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 44,
+          "exact_source_line": "                                                text = if (activeIndex < 3) stringResource(R.string.top_bar_badge_main, activeIndex + 1) else stringResource(R.string.top_bar_badge_overflow, activeIndex + 1),",
+          "line": 203,
+          "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/TopBarCustomizationBottomSheet.kt",
+          "source_sha256": "c2132cb908dca65004d3785ccaef5b4ffaf34e1e353f82ceec4194a619d553da"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "top_bar_badge_main",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "top_bar_badge_main"
+      },
+      "serbian_line": 417,
+      "serbian_raw_inner_xml": "Горња трака (#КСИЗ00) %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "top_bar_badge_overflow"
+      },
+      "base_raw_inner_xml": "Overflow Menu (#%1$d)",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 44,
+          "exact_source_line": "                                                text = if (activeIndex < 3) stringResource(R.string.top_bar_badge_main, activeIndex + 1) else stringResource(R.string.top_bar_badge_overflow, activeIndex + 1),",
+          "line": 203,
+          "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/TopBarCustomizationBottomSheet.kt",
+          "source_sha256": "c2132cb908dca65004d3785ccaef5b4ffaf34e1e353f82ceec4194a619d553da"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "top_bar_badge_overflow",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "top_bar_badge_overflow"
+      },
+      "serbian_line": 418,
+      "serbian_raw_inner_xml": "Преливни мени (#КСИЗ00) %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "configure_count_format"
+      },
+      "base_raw_inner_xml": "Configure (%1$d)",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 42,
+          "exact_source_line": "                    text = stringResource(R.string.configure_count_format, visibleActions.size),",
+          "line": 69,
+          "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/SettingsTopBarCard.kt",
+          "source_sha256": "532c3387a1bb7ae563099b8819128820ca23d7a13d6d15ea7181dbbc064603c2"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "configure_count_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "configure_count_format"
+      },
+      "serbian_line": 419,
+      "serbian_raw_inner_xml": "Конфигуришите (КСИЗ00) %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "label_influence_prefix"
+      },
+      "base_raw_inner_xml": "Influence: %1$s",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 28,
+          "exact_source_line": "                                text = stringResource(R.string.label_influence_prefix, item.influence.asString(context)),",
+          "line": 87,
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticSectionExplanationBottomSheet.kt",
+          "source_sha256": "cb4ce780b78df32f148ba74285d19c0b1b9759c3ffc362423df8cd269a4be8e7"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "label_influence_prefix",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "label_influence_prefix"
+      },
+      "serbian_line": 460,
+      "serbian_raw_inner_xml": "Утицај: КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "notes_counter_format"
+      },
+      "base_raw_inner_xml": "%1$d/300",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 26,
+          "exact_source_line": "            counterText = stringResource(R.string.notes_counter_format, notes.length),",
+          "line": 43,
+          "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticNotesSection.kt",
+          "source_sha256": "b1c962bd7f678bae2f4cecc4efc9a26e653f8b36f64ba97a198bcb719d79cfc3"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "notes_counter_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "notes_counter_format"
+      },
+      "serbian_line": 463,
+      "serbian_raw_inner_xml": "КСИЗ00/300 %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_rifle_prefix"
+      },
+      "base_raw_inner_xml": "Rifle: %1$s",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 59,
+          "exact_source_line": "                        text = stringResource(R.string.shot_timer_rifle_prefix, displayRifleName),",
+          "line": 74,
+          "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerRifleCard.kt",
+          "source_sha256": "0ff3b982dc44f7daca0a932a79975bcf2b01ea1e196599881d7b08b7a03cbcfc"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "shot_timer_rifle_prefix",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_rifle_prefix"
+      },
+      "serbian_line": 501,
+      "serbian_raw_inner_xml": "Пушка: КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_tap_to_change_detail"
+      },
+      "base_raw_inner_xml": "%1$s • Tap to change",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 59,
+          "exact_source_line": "                        stringResource(R.string.shot_timer_tap_to_change_detail, displayCaliberName)",
+          "line": 82,
+          "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerRifleCard.kt",
+          "source_sha256": "0ff3b982dc44f7daca0a932a79975bcf2b01ea1e196599881d7b08b7a03cbcfc"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "shot_timer_tap_to_change_detail",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_tap_to_change_detail"
+      },
+      "serbian_line": 503,
+      "serbian_raw_inner_xml": "КСИЗ00 • Додирните да бисте променили %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_delay_prefix"
+      },
+      "base_raw_inner_xml": "Delay: %1$s",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "shot_timer_delay_prefix",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_delay_prefix"
+      },
+      "serbian_line": 504,
+      "serbian_raw_inner_xml": "Кашњење: КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_env_prefix"
+      },
+      "base_raw_inner_xml": "Env: %1$s",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "shot_timer_env_prefix",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_env_prefix"
+      },
+      "serbian_line": 505,
+      "serbian_raw_inner_xml": "Енв: КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_sens_prefix"
+      },
+      "base_raw_inner_xml": "Sens: %1$.2f",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$.2f"
+      ],
+      "key": "shot_timer_sens_prefix",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_sens_prefix"
+      },
+      "serbian_line": 506,
+      "serbian_raw_inner_xml": "Сенс: КСИЗ00 %1$.2f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_lockout_prefix"
+      },
+      "base_raw_inner_xml": "Lockout: %1$dms",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "shot_timer_lockout_prefix",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_lockout_prefix"
+      },
+      "serbian_line": 507,
+      "serbian_raw_inner_xml": "Закључавање: КСИЗ00мс %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_par_prefix"
+      },
+      "base_raw_inner_xml": "Par: %1$s",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "shot_timer_par_prefix",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_par_prefix"
+      },
+      "serbian_line": 508,
+      "serbian_raw_inner_xml": "Пар: КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_delete_dialog_msg"
+      },
+      "base_raw_inner_xml": "Are you sure you want to delete \\'%1$s\\'? This action cannot be undone.",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 61,
+          "exact_source_line": "            message = stringResource(R.string.shot_timer_delete_dialog_msg, session.title),",
+          "line": 158,
+          "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryScreen.kt",
+          "source_sha256": "4856d6aead75e3b5159d425132051dae18e87fb02be8b6e533f713e8e23678c5"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "shot_timer_delete_dialog_msg",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_delete_dialog_msg"
+      },
+      "serbian_line": 515,
+      "serbian_raw_inner_xml": "Да ли сте сигурни да желите да избришете \\'КСИЗ00\\'? Ова радња се не може опозвати. %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_notes_label"
+      },
+      "base_raw_inner_xml": "Notes: %1$s",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 61,
+          "exact_source_line": "                    text = stringResource(R.string.shot_timer_notes_label, session.notes),",
+          "line": 294,
+          "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryScreen.kt",
+          "source_sha256": "4856d6aead75e3b5159d425132051dae18e87fb02be8b6e533f713e8e23678c5"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "shot_timer_notes_label",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_notes_label"
+      },
+      "serbian_line": 519,
+      "serbian_raw_inner_xml": "Напомене: КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_tab_profiles"
+      },
+      "base_raw_inner_xml": "Profiles (%1$d)",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 52,
+          "exact_source_line": "                    text = { Text(stringResource(R.string.shot_timer_tab_profiles, availableProfiles.size), style = MaterialTheme.typography.labelMedium) }",
+          "line": 111,
+          "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ProfileSelectionDialog.kt",
+          "source_sha256": "21148e640effb0a2a7adbaf9ed8def45c82d2c936beb9680c3a7d271324459a6"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "shot_timer_tab_profiles",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_tab_profiles"
+      },
+      "serbian_line": 523,
+      "serbian_raw_inner_xml": "Профили (КСИЗ00) %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_trigger_threshold"
+      },
+      "base_raw_inner_xml": "Trigger Threshold: %1$.2f",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 55,
+          "exact_source_line": "                text = stringResource(R.string.shot_timer_trigger_threshold, threshold),",
+          "line": 67,
+          "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/SensitivityDialog.kt",
+          "source_sha256": "64044a464f995a1f38c113be73d003485ff3e0da7f66d846af8c427d1922d200"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$.2f"
+      ],
+      "key": "shot_timer_trigger_threshold",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_trigger_threshold"
+      },
+      "serbian_line": 535,
+      "serbian_raw_inner_xml": "Праг окидања: КСИЗ00 %1$.2f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_live_rms"
+      },
+      "base_raw_inner_xml": "LIVE: %1$.2f",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 55,
+          "exact_source_line": "                            text = stringResource(R.string.shot_timer_live_rms, liveRms),",
+          "line": 115,
+          "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/SensitivityDialog.kt",
+          "source_sha256": "64044a464f995a1f38c113be73d003485ff3e0da7f66d846af8c427d1922d200"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$.2f"
+      ],
+      "key": "shot_timer_live_rms",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_live_rms"
+      },
+      "serbian_line": 537,
+      "serbian_raw_inner_xml": "УЖИВО: КСИЗ00 %1$.2f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_drill_prefix"
+      },
+      "base_raw_inner_xml": "Drill: %1$s",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "shot_timer_drill_prefix",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_drill_prefix"
+      },
+      "serbian_line": 571,
+      "serbian_raw_inner_xml": "Бушилица: КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_default_caliber_format"
+      },
+      "base_raw_inner_xml": "Default: %1$s",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 52,
+          "exact_source_line": "                                            text = stringResource(R.string.shot_timer_default_caliber_format, caliberName),",
+          "line": 170,
+          "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ProfileSelectionDialog.kt",
+          "source_sha256": "21148e640effb0a2a7adbaf9ed8def45c82d2c936beb9680c3a7d271324459a6"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "shot_timer_default_caliber_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_default_caliber_format"
+      },
+      "serbian_line": 589,
+      "serbian_raw_inner_xml": "Подразумевано: КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_shot_num_format"
+      },
+      "base_raw_inner_xml": "Shot #%1$d",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 61,
+          "exact_source_line": "                                text = stringResource(R.string.shot_timer_shot_num_format, shot.shotNumber),",
+          "line": 357,
+          "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryScreen.kt",
+          "source_sha256": "4856d6aead75e3b5159d425132051dae18e87fb02be8b6e533f713e8e23678c5"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "shot_timer_shot_num_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_shot_num_format"
+      },
+      "serbian_line": 590,
+      "serbian_raw_inner_xml": "Снимак #КСИЗ00 %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_first_shot_split_format"
+      },
+      "base_raw_inner_xml": "%1$.2fs (1st)",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$.2f"
+      ],
+      "key": "shot_timer_first_shot_split_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_first_shot_split_format"
+      },
+      "serbian_line": 591,
+      "serbian_raw_inner_xml": "КСИЗ00с (1.) %1$.2f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_subsequent_split_format"
+      },
+      "base_raw_inner_xml": "+%1$.2fs",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$.2f"
+      ],
+      "key": "shot_timer_subsequent_split_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_subsequent_split_format"
+      },
+      "serbian_line": 592,
+      "serbian_raw_inner_xml": "+КСИЗ00с %1$.2f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_target_par_format"
+      },
+      "base_raw_inner_xml": "Target Par: %1$.1fs",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$.1f"
+      ],
+      "key": "shot_timer_target_par_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_target_par_format"
+      },
+      "serbian_line": 593,
+      "serbian_raw_inner_xml": "Таргет Пар: КСИЗ00с %1$.1f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_target_shots_format"
+      },
+      "base_raw_inner_xml": " • %1$d Shots",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "shot_timer_target_shots_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_target_shots_format"
+      },
+      "serbian_line": 594,
+      "serbian_raw_inner_xml": "• КСИЗ00 Снимци %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_a_hits"
+      },
+      "base_raw_inner_xml": "A Zone (%1$d pts)",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 34,
+          "exact_source_line": "                label = stringResource(R.string.shot_timer_hf_a_hits, 5),",
+          "line": 96,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorScoringCard.kt",
+          "source_sha256": "aeadbb090cd3ddbfbde02d3a854a66cad74ae84b96e4b5db1d84d9bc4d4affce"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "shot_timer_hf_a_hits",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_a_hits"
+      },
+      "serbian_line": 614,
+      "serbian_raw_inner_xml": "А зона (КСИЗ00 поена) %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_c_hits"
+      },
+      "base_raw_inner_xml": "C Zone (%1$d pts)",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 34,
+          "exact_source_line": "                label = stringResource(R.string.shot_timer_hf_c_hits, if (powerFactor == ScoringPowerFactor.MAJOR) 4 else 3),",
+          "line": 104,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorScoringCard.kt",
+          "source_sha256": "aeadbb090cd3ddbfbde02d3a854a66cad74ae84b96e4b5db1d84d9bc4d4affce"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "shot_timer_hf_c_hits",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_c_hits"
+      },
+      "serbian_line": 615,
+      "serbian_raw_inner_xml": "Ц зона (КСИЗ00 поена) %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_d_hits"
+      },
+      "base_raw_inner_xml": "D Zone (%1$d pts)",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 34,
+          "exact_source_line": "                label = stringResource(R.string.shot_timer_hf_d_hits, if (powerFactor == ScoringPowerFactor.MAJOR) 2 else 1),",
+          "line": 112,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorScoringCard.kt",
+          "source_sha256": "aeadbb090cd3ddbfbde02d3a854a66cad74ae84b96e4b5db1d84d9bc4d4affce"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "shot_timer_hf_d_hits",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_d_hits"
+      },
+      "serbian_line": 616,
+      "serbian_raw_inner_xml": "Д зона (КСИЗ00 поена) %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_points"
+      },
+      "base_raw_inner_xml": "Total Score: %1$d pts",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "shot_timer_hf_points",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_points"
+      },
+      "serbian_line": 620,
+      "serbian_raw_inner_xml": "Укупан резултат: КСИЗ00 поена %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_result"
+      },
+      "base_raw_inner_xml": "Hit Factor (HF): %1$.4f",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [
+        "%1$.4f"
+      ],
+      "key": "shot_timer_hf_result",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_result"
+      },
+      "serbian_line": 621,
+      "serbian_raw_inner_xml": "Хит фактор (ХФ): КСИЗ00 %1$.4f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_points_summary"
+      },
+      "base_raw_inner_xml": "Points: %1$d / %2$d (%3$.1f%%)",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 31,
+          "exact_source_line": "        appendLine(\"${context.getString(R.string.shot_timer_hf_points_summary, score.rawPoints, score.maxPossiblePoints, score.pointsPercentage)}\")",
+          "line": 54,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
+          "source_sha256": "332bffacb66fef3338ff6e34842febb030a23744070e7bffe4838c01aaa1d7f1"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$d",
+        "%2$d",
+        "%3$.1f",
+        "%%"
+      ],
+      "key": "shot_timer_hf_points_summary",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_points_summary"
+      },
+      "serbian_line": 622,
+      "serbian_raw_inner_xml": "Тачке: КСИЗ00 / КСИЗ00 (КСИЗ00КСИЗ00) %1$d %2$d %3$.1f %%",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_time_summary"
+      },
+      "base_raw_inner_xml": "Time: %1$.2fs",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 31,
+          "exact_source_line": "        appendLine(\"${context.getString(R.string.shot_timer_hf_time_summary, score.stageTimeSeconds)}\")",
+          "line": 55,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
+          "source_sha256": "332bffacb66fef3338ff6e34842febb030a23744070e7bffe4838c01aaa1d7f1"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$.2f"
+      ],
+      "key": "shot_timer_hf_time_summary",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_time_summary"
+      },
+      "serbian_line": 623,
+      "serbian_raw_inner_xml": "Време: КСИЗ00с %1$.2f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_accuracy_summary"
+      },
+      "base_raw_inner_xml": "Accuracy: %1$.1f%%",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 31,
+          "exact_source_line": "        appendLine(\"${context.getString(R.string.shot_timer_hf_accuracy_summary, score.accuracyPercentage)}\")",
+          "line": 56,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
+          "source_sha256": "332bffacb66fef3338ff6e34842febb030a23744070e7bffe4838c01aaa1d7f1"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$.1f",
+        "%%"
+      ],
+      "key": "shot_timer_hf_accuracy_summary",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_accuracy_summary"
+      },
+      "serbian_line": 624,
+      "serbian_raw_inner_xml": "Тачност: КСИЗ00КСИЗ00 %1$.1f %%",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_shots_accounted_format"
+      },
+      "base_raw_inner_xml": "Accounted: %1$d / %2$d shots",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 34,
+          "exact_source_line": "                        stringResource(R.string.shot_timer_hf_shots_accounted_format, totalShots, initialShotsCount) to MaterialTheme.colorScheme.primary",
+          "line": 77,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorScoringCard.kt",
+          "source_sha256": "aeadbb090cd3ddbfbde02d3a854a66cad74ae84b96e4b5db1d84d9bc4d4affce"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$d",
+        "%2$d"
+      ],
+      "key": "shot_timer_hf_shots_accounted_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_shots_accounted_format"
+      },
+      "serbian_line": 625,
+      "serbian_raw_inner_xml": "Урачунато: КСИЗ00 / КСИЗ00 снимака %1$d %2$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_shots_uncounted"
+      },
+      "base_raw_inner_xml": "Accounted: %1$d / %2$d (%3$d uncounted)",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 34,
+          "exact_source_line": "                        stringResource(R.string.shot_timer_hf_shots_uncounted, totalShots, initialShotsCount, initialShotsCount - totalShots) to MaterialTheme.colorScheme.tertiary",
+          "line": 80,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorScoringCard.kt",
+          "source_sha256": "aeadbb090cd3ddbfbde02d3a854a66cad74ae84b96e4b5db1d84d9bc4d4affce"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$d",
+        "%2$d",
+        "%3$d"
+      ],
+      "key": "shot_timer_hf_shots_uncounted",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_shots_uncounted"
+      },
+      "serbian_line": 626,
+      "serbian_raw_inner_xml": "Урачунато: КСИЗ00 / КСИЗ00 (КСИЗ00 неурачунато) %1$d %2$d %3$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_shots_extra"
+      },
+      "base_raw_inner_xml": "Accounted: %1$d / %2$d (+%3$d extra)",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 34,
+          "exact_source_line": "                        stringResource(R.string.shot_timer_hf_shots_extra, totalShots, initialShotsCount, totalShots - initialShotsCount) to MaterialTheme.colorScheme.secondary",
+          "line": 83,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorScoringCard.kt",
+          "source_sha256": "aeadbb090cd3ddbfbde02d3a854a66cad74ae84b96e4b5db1d84d9bc4d4affce"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$d",
+        "%2$d",
+        "%3$d"
+      ],
+      "key": "shot_timer_hf_shots_extra",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_shots_extra"
+      },
+      "serbian_line": 627,
+      "serbian_raw_inner_xml": "Урачунато: КСИЗ00 / КСИЗ00 (+КСИЗ00 екстра) %1$d %2$d %3$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_shots_total_format"
+      },
+      "base_raw_inner_xml": "Total Hits: %1$d",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 34,
+          "exact_source_line": "                        stringResource(R.string.shot_timer_hf_shots_total_format, totalHits) to MaterialTheme.colorScheme.onSurfaceVariant",
+          "line": 74,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorScoringCard.kt",
+          "source_sha256": "aeadbb090cd3ddbfbde02d3a854a66cad74ae84b96e4b5db1d84d9bc4d4affce"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$d"
+      ],
+      "key": "shot_timer_hf_shots_total_format",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_shots_total_format"
+      },
+      "serbian_line": 628,
+      "serbian_raw_inner_xml": "Укупно погодака: КСИЗ00 %1$d",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_reset_to_timer"
+      },
+      "base_raw_inner_xml": "Timer (%1$.2fs)",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 35,
+          "exact_source_line": "                        label = stringResource(R.string.shot_timer_hf_reset_to_timer, initialTimerSeconds),",
+          "line": 166,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorStageTimeCard.kt",
+          "source_sha256": "c15e2d676f841053bff03230798b0fd7d71391f7e3b90f57cbc1ead14a867d74"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$.2f"
+      ],
+      "key": "shot_timer_hf_reset_to_timer",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_reset_to_timer"
+      },
+      "serbian_line": 629,
+      "serbian_raw_inner_xml": "Тајмер (КСИЗ00с) %1$.2f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_break_even_ca"
+      },
+      "base_raw_inner_xml": "C→A Upgrade: +%1$.2fs max",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 31,
+          "exact_source_line": "            appendLine(\"âš¡ ${context.getString(R.string.shot_timer_hf_break_even_ca, score.cToABreakEvenTimeSeconds)}\")",
+          "line": 68,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
+          "source_sha256": "332bffacb66fef3338ff6e34842febb030a23744070e7bffe4838c01aaa1d7f1"
+        },
+        {
+          "caller_index": 36,
+          "exact_source_line": "                        text = \"• \" + stringResource(R.string.shot_timer_hf_break_even_ca, tacticalAnalysis?.cToABreakEvenSeconds ?: score.cToABreakEvenTimeSeconds),",
+          "line": 80,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorTacticalCard.kt",
+          "source_sha256": "fbca29eda2dfa9907c253717d1f0627cb9e0df65391b298b11dc92196204a291"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$.2f"
+      ],
+      "key": "shot_timer_hf_break_even_ca",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_break_even_ca"
+      },
+      "serbian_line": 630,
+      "serbian_raw_inner_xml": "Ц→А Надоградња: +КСИЗ00с мак %1$.2f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_break_even_miss"
+      },
+      "base_raw_inner_xml": "Miss Make-up: +%1$.2fs max",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 31,
+          "exact_source_line": "            appendLine(\"âš¡ ${context.getString(R.string.shot_timer_hf_break_even_miss, score.missMakeupBreakEvenTimeSeconds)}\")",
+          "line": 69,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
+          "source_sha256": "332bffacb66fef3338ff6e34842febb030a23744070e7bffe4838c01aaa1d7f1"
+        },
+        {
+          "caller_index": 36,
+          "exact_source_line": "                        text = \"• \" + stringResource(R.string.shot_timer_hf_break_even_miss, tacticalAnalysis?.missMakeupBreakEvenSeconds ?: score.missMakeupBreakEvenTimeSeconds),",
+          "line": 86,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorTacticalCard.kt",
+          "source_sha256": "fbca29eda2dfa9907c253717d1f0627cb9e0df65391b298b11dc92196204a291"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$.2f"
+      ],
+      "key": "shot_timer_hf_break_even_miss",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_break_even_miss"
+      },
+      "serbian_line": 631,
+      "serbian_raw_inner_xml": "Мисс Маке-уп: +КСИЗ00с мак %1$.2f",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_inc_cd"
+      },
+      "base_raw_inner_xml": "Increase %1$s count",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 34,
+          "exact_source_line": "    val incCd = stringResource(R.string.shot_timer_hf_inc_cd, label)",
+          "line": 132,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorScoringCard.kt",
+          "source_sha256": "aeadbb090cd3ddbfbde02d3a854a66cad74ae84b96e4b5db1d84d9bc4d4affce"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "shot_timer_hf_inc_cd",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_inc_cd"
+      },
+      "serbian_line": 634,
+      "serbian_raw_inner_xml": "Повећајте број КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_dec_cd"
+      },
+      "base_raw_inner_xml": "Decrease %1$s count",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 34,
+          "exact_source_line": "    val decCd = stringResource(R.string.shot_timer_hf_dec_cd, label)",
+          "line": 133,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorScoringCard.kt",
+          "source_sha256": "aeadbb090cd3ddbfbde02d3a854a66cad74ae84b96e4b5db1d84d9bc4d4affce"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "shot_timer_hf_dec_cd",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_dec_cd"
+      },
+      "serbian_line": 635,
+      "serbian_raw_inner_xml": "Смањите број КСИЗ00 %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_add_time_cd"
+      },
+      "base_raw_inner_xml": "Add %1$s seconds to stage time",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 35,
+          "exact_source_line": "                        contentDescription = stringResource(R.string.shot_timer_hf_add_time_cd, \"0.1\"),",
+          "line": 121,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorStageTimeCard.kt",
+          "source_sha256": "c15e2d676f841053bff03230798b0fd7d71391f7e3b90f57cbc1ead14a867d74"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "shot_timer_hf_add_time_cd",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_add_time_cd"
+      },
+      "serbian_line": 636,
+      "serbian_raw_inner_xml": "Додајте КСИЗ00 секунди времену на позорници %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "shot_timer_hf_sub_time_cd"
+      },
+      "base_raw_inner_xml": "Subtract %1$s seconds from stage time",
+      "direct_caller_occurrences": [
+        {
+          "caller_index": 35,
+          "exact_source_line": "                        contentDescription = stringResource(R.string.shot_timer_hf_sub_time_cd, \"0.1\"),",
+          "line": 85,
+          "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorStageTimeCard.kt",
+          "source_sha256": "c15e2d676f841053bff03230798b0fd7d71391f7e3b90f57cbc1ead14a867d74"
+        }
+      ],
+      "exact_format_tokens": [
+        "%1$s"
+      ],
+      "key": "shot_timer_hf_sub_time_cd",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "shot_timer_hf_sub_time_cd"
+      },
+      "serbian_line": 637,
+      "serbian_raw_inner_xml": "Одузмите КСИЗ00 секунди од времена на позорници %1$s",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    },
+    {
+      "base_attributes": {
+        "name": "zeroing_simple_description"
+      },
+      "base_raw_inner_xml": "Standard zeroing calculates trajectory assuming standard sea-level atmosphere (15°C, 1013.25 hPa, 50% RH) and no crosswind at zero range.",
+      "direct_caller_occurrences": [],
+      "exact_format_tokens": [],
+      "key": "zeroing_simple_description",
+      "qualification": "Static exact caller evidence; empty occurrences do not establish dormancy or reachability; generic string argument dimensions require caller context.",
+      "serbian_attributes": {
+        "name": "zeroing_simple_description"
+      },
+      "serbian_line": 647,
+      "serbian_raw_inner_xml": "Стандардно нулирање израчунава путању под претпоставком стандардне атмосфере на нивоу мора (15°Ц, 1013,25 хПа, 50КСИЗ00Х) и без бочног ветра на нултом домету. % R",
+      "source_correctness": "SOURCE_FAIL_SENTINELS99"
+    }
+  ],
+  "source": "core/common/src/main/res/values-sr/strings.xml",
+  "source_sha256": "e9ab03c0152d62fcd65210c27ea722cb64c74ba393a80cf2b037489520c63f18"
+}

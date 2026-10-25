@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "parser": {
+    "command": "System.Management.Automation.Language.Parser.ParseFile(capture-direct.ps1)",
+    "result": "PASS",
+    "exitCode": 0,
+    "output": "Capture helper parser PASS"
+  },
+  "runnerPlan": {
+    "command": "& ./scripts/agent/run_test.ps1 -Module :app -Class ParameterExplanationPhysicalCopyTest -Plan -q",
+    "result": "PASS",
+    "exitCode": 0,
+    "route": {
+      "Module": ":app",
+      "Kind": "unit",
+      "Task": ":app:testDebugUnitTest",
+      "Arguments": [
+        ":app:testDebugUnitTest",
+        "--tests",
+        "ParameterExplanationPhysicalCopyTest",
+        "-q"
+      ]
+    }
+  },
+  "qualification": "Parser and routing rerun after prepared2 single-line test revision. Both exit0. No Gradle process, test execution, native compilation, or resource compilation.",
+  "candidate": "prepared2",
+  "testSha256": "db14b2e55a493b94e022374f7d7f02401ea0fe9656cd44a5a5ab8c3643623021",
+  "prepared1Archive": {
+    "path": "prepared1-preflight-checks.json",
+    "sha256": "a3168e4961edcdd26b7bfc3b0826734359a55122e1609ac9674d3297a27db91e"
+  },
+  "recordedAtUtc": "2026-10-19T06:05:00.427Z"
+}

@@ -1,0 +1,12 @@
+{
+  "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetTouchPreviewLoupeDrawer.kt",
+  "before_sha": "4B7BE09E44FE7B951A76159573937268F6DDB9A74144F211D305F12E0E42D51A",
+  "after_sha": "953C17F61B6ECEBA97ACD62CA3D85FE788E306B92D4C471EEDAB8B568A445683",
+  "inverse_whole_file_exact": true,
+  "fixture": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetLoupeEdgeRenderingTest.kt",
+  "fixture_before_sha": "A0FEF15D0E00311E78280CBEA941A1631FC1B1F969C81619A8C91302F7144B74",
+  "fixture_after_sha": "DFDC00D9C847E89A20B87E9034C6504FBDFA70DF3F4718BFE622B25002217DBF",
+  "fixture_inverse_exact": true,
+  "scope": "Only crop/draw spans and required imports; reticle/title/background/clip/source bitmap ownership/caller/API byte-exact. No source bitmap creation/copy/recycle in repaired draw block.",
+  "eof": "Owned final LF restored if needed before tests; no whole-file recovery"
+}

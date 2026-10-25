@@ -1,0 +1,46 @@
+@{
+    FavoritesMetadataViews = @(@{
+        Manifest = 'docs/audits/math/reference/favorites-green-metadata-v1/metadata-view-manifest.json'
+        Sha256 = 'FBA985DEF7753D15717BE29C71830E2A14764D367DE138099BABBF2918F0D435'
+        SourceManifest = 'docs/audits/math/reference/favorites-math-repair-green-v1/green-review-packet.json'
+        SourceManifestSha256 = '821854C7C796F7C76EAA4826A193AE89629F3F806C3209D156CC13EB93D46DF2'
+        SourceRoot = 'docs/audits/math/reference/favorites-math-repair-green-v1'
+        SourceArtifactCount = 95
+        RawSnapshotPath = 'docs/audits/math/reference/favorites-green-metadata-v1/repair-report.original.snapshot'
+        RawBytes = 3038
+        RawSha256 = 'B15017E99F7679FBCFC5F97E0135C513AC7F35C476739EF32DE03555072AFA58'
+        PrefixPath = 'docs/audits/math/reference/favorites-green-metadata-v1/metadata-prefix.txt'
+        LivePath = 'docs/audits/math/reference/favorites-math-repair-green-v1/repair-report.md'
+    })
+    NativeMetadataViews = @(@{
+        Manifest = 'docs/audits/math/reference/native-log-metadata-v1/metadata-view-manifest.json'
+        Sha256 = '5EAF3ACDADBE782D66374D1F510A4099F159A1DE85C639ED2F94FD76FFC8379F'
+        ParentManifest = 'docs/audits/math/reference/native-log-resolution-v1/resolution-manifest.json'
+        ParentSha256 = '29BCFFE954F2A4A0D5334DFB14BE48112E5AD58C892905D4E84A6EFF18FEB5B8'
+        ArchivePath = 'docs/audits/math/reference/native-log-resolution-v1/original-h01.zip'
+        ArchiveSha256 = 'CC00DDB9877A7DE3D73A7666DBF64CA108AFFDAE43CA95E34664183035928122'
+        SourceManifestSha256 = '58A75648F4D956EC17DCE85D04636A01169FD81AF3A26E1F9AC1FB4002A30E50'
+        ArchiveEntry = 'execution-report.md'
+        RawBytes = 3812
+        RawSha256 = 'D099F482BDECAF7E659186B535DEC745CCAFE5B436A071EFFE6CBB660F36CFB5'
+        PrefixPath = 'docs/audits/math/reference/native-log-metadata-v1/metadata-prefix.txt'
+        LivePath = 'docs/audits/math/reference/hitfactor-share-long-v1/execution-report.md'
+    })
+    NativeLogResolutions = @(@{
+        Manifest = 'docs/audits/math/reference/native-log-resolution-v1/resolution-manifest.json'
+        Sha256 = '29BCFFE954F2A4A0D5334DFB14BE48112E5AD58C892905D4E84A6EFF18FEB5B8'
+        SourceManifestSha256 = '58A75648F4D956EC17DCE85D04636A01169FD81AF3A26E1F9AC1FB4002A30E50'
+        ArtifactCount = 31
+        ViewCount = 7
+    })
+    Roots = @('docs', '.agents', '.github', '.codex', '.claude')
+    OkfBundleRoot = 'docs'
+    Extensions = @('.md', '.txt', '.rst', '.adoc')
+    ExcludedDirectories = @('.git', 'build', '.gradle', '.venv', 'node_modules', 'tools', 'bmad-method-audit')
+    Skills = @('ballistic-table', 'data-layer', 'design-system', 'favorites-profiles',
+        'hit-factor', 'mvi-architecture', 'settings-prefs', 'shot-timer',
+        'sniper-mode', 'target-analysis', 'ui-navigation')
+    Roles = @('doc-maintainer', 'test-engineer', 'qa-inspector', 'ballistics-math-auditor',
+        'localization-specialist', 'artemis-runner', 'android-ui-designer')
+    Templates = @('.agents/skills/SKILL_TEMPLATE.md')
+}

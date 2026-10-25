@@ -1,0 +1,40 @@
+{
+  "verify_docs": {
+    "outcome": "FAIL",
+    "command": "& ./scripts/agent/verify_docs.ps1",
+    "log": "docs/audits/math/reference/w20-doc-verify-docs-v2.txt",
+    "exit_code": 1
+  },
+  "verify_okf": {
+    "outcome": "FAIL",
+    "command": "& ./scripts/agent/verify_okf.ps1 -Python ./.venv-docs/Scripts/python.exe",
+    "log": "docs/audits/math/reference/w20-doc-verify-okf-v1.txt",
+    "exit_code": 1
+  },
+  "scoped_git_diff_check": {
+    "exit_code": 0,
+    "outcome": "PASS"
+  },
+  "initial_file_lock": "FAIL (1) before checks; own empty redirected v1 log retained. Separate from actual gate diagnostics.",
+  "baseline_failures": [
+    {
+      "path": "docs/audits/math/reference/w20-apply-baseline-diff-v1.txt",
+      "diagnostics": [
+        "Possible mojibake",
+        "Unclosed fenced code block"
+      ]
+    },
+    {
+      "path": "docs/audits/math/reference/w20-native-plan-v1.md",
+      "diagnostics": [
+        "missing YAML frontmatter"
+      ],
+      "gate": "OKF project"
+    }
+  ],
+  "original_bare_baseline_gate": "NOT_RUN: six docs already appended; no temporary restoration performed. Diagnostic files predate this writer and are SHA-exact in start preservation. Therefore diagnostics concern preserved baseline artifacts; no actual bare-baseline gate execution is claimed.",
+  "application_tests": "NOT_RUN: frozen native evidence only; source/tests read-only",
+  "test_agent_tools": "NOT_RUN: no helper changes",
+  "attempts": "Two verify_docs launches (first file-lock; second actual baseline FAIL), one separate OKF check, no content repair hypotheses",
+  "overall": "FAIL: global documentation baseline diagnostics unresolved; bounded append prepared for fresh HIGH review"
+}

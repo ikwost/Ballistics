@@ -1,0 +1,78 @@
+[
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/baseline-head.txt",
+      "bytes": 41,
+      "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+    },
+    "stderr": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/baseline-head.txt.stderr",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    }
+  },
+  {
+    "command": [
+      "git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "exit": 0,
+    "stdout": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/baseline-status.txt",
+      "bytes": 981862,
+      "sha256": "7B67C6CF0F43035DF612E829BD1FD037B3A42500ADABB03D4EE2834EF536B94A"
+    },
+    "stderr": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/baseline-status.txt.stderr",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    }
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--binary",
+      "--no-ext-diff"
+    ],
+    "exit": 0,
+    "stdout": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/baseline-index.diff",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "stderr": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/baseline-index.diff.stderr",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    }
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--binary",
+      "--no-ext-diff"
+    ],
+    "exit": 0,
+    "stdout": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/baseline-worktree.diff",
+      "bytes": 5744574,
+      "sha256": "BD0E5FB2F1CC352529DB6590042A7B053DC063BDA818F40046649AD2E23D9A71"
+    },
+    "stderr": {
+      "path": "docs/audits/math/reference/wind-raw-diff-archival-v1/baseline-worktree.diff.stderr",
+      "bytes": 12886,
+      "sha256": "10692E9AD7661FDE095FD6425097DC0C771E4207B88422AC08159D77BC690C7D"
+    }
+  }
+]

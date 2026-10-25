@@ -1,0 +1,13 @@
+--- before/docs/features/sniper-mode.md
++++ docs/features/sniper-mode.md
+@@ -175,3 +175,10 @@
+ The three localized captions describe modeled variance. Notes explain unsampled angle, cant in the vertical denominator without a displayed cant bar (shown components may total less than 100 percent), and fixed click bias excluded from variance. No quantitative bias value or public cant field is inferred from centroid or added to the schema. Eleven tokens/four old labels map to shared core/common resources; unknown text stays visible. Existing Run/result guards/controls/tabs and physical drawing code remain unchanged. Only6dp before new notes resolves inspected Pareto paint intrusion without altering the viewport.
+ 
+ Final unchanged UI 19, actual German/Hebrew/Arabic/Persian4, ellipse15, contour11 and Wilson2 desktop tests pass, with retained language parity 4. The resource block adds17 keys to all 75 files / 760 keys while preserving old bytes/aliases. Fil/tl Air drag is a recorded English technical fallback; translations are drafts and parity is not linguistic certification. Desktop captures are readable/clear of overlap, not hardware/font/fullscreen or all-language quality proof. Native Koin bypass leaves DI validation NOT_RUN. Full-simulation timing is mixed/+184 B allocation and does not measure UI speed. W21 docs 0727 have high PASS; current102/history, wider queue, private/artistic policy, empirical/device evidence and final source reconciliation remain open.
++
++
++## Shared picker boundary checkpoint, 2026-10-09
++
++[O05 shared picker checkpoint](../audits/math/report.md#o05-bounded-picker-indices-and-current-callback-checkpoint-2026-10-09) repairs count/start Int overflow, both actual index routes and captured selection callback with bounded complete Long cycles and current callback state. Normal lists retain 10000 cycles, intermediate large lists fewer, and only n > Int.MAX_VALUE/2 uses one cycle; it is not universally endless. The picker still emits unitless index/original option T, and callers retain physical-unit interpretation. Empty/clamp/finite/singleton behavior, geometry/effects/haptic and Sheet exact-option commit/view policy are unchanged.
++
++High source PASS and unchanged core/native 12 + 12 establish bounded software behavior. Corrected modal controls use observed desktop accessibility/public dialog dispatcher, not physical touch/back; device instrumentation, runtime/allocation and geometry/reorder/reset policies remain unverified. No Sniper solver, reticle, WEZ kernel, resource or storage behavior changes in O05. W08 corrected doc gate has high PASS while frozen earlier metadata remains historical; current 102 and final reconciliation/wider queue remain open.

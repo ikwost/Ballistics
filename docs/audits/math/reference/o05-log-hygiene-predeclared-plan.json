@@ -1,0 +1,88 @@
+{
+  "status": "PLAN ONLY awaiting high path/hash approval and parent conversion authorization",
+  "validator": "o05-doc-verify-final-output.txt FAIL9 BOM only; diffPASS0",
+  "operation": "CREATE_NEW exact raw archive first, verify oldSHA and archiveSHA equal; strict UTF16 decode then UTF8noBOM at ONLYnine existing txt paths; semantic roundtrip exact. Preserve old packets/XML/tests/proofs; explicit historical log-only SHA exceptions via exact archive. No validator exclusions/source changes.",
+  "files": [
+    {
+      "path": "docs/audits/math/reference/o05-index-green-helper-output.txt",
+      "old_sha256": "F98FF49A12EA3935947655996F63107028B9A156C0239A04ABF837CFA061B5C6",
+      "BOM": "FFFE UTF16-LE",
+      "bytes": 114,
+      "archive": "docs/audits/math/reference/o05-index-green-helper-output.txt.utf16.raw",
+      "utf8_target_sha256": "9BB26036232ACE673BD9549FF1AB411C2CD6F24681035BFF4A4865002F23B4E2",
+      "semantic_roundtrip": true
+    },
+    {
+      "path": "docs/audits/math/reference/o05-index-red-helper-output.txt",
+      "old_sha256": "DED72F162039E01C1951C54F0230E1BDF91BB81F15825C05867EC8F8A4FDF9EB",
+      "BOM": "FFFE UTF16-LE",
+      "bytes": 2480,
+      "archive": "docs/audits/math/reference/o05-index-red-helper-output.txt.utf16.raw",
+      "utf8_target_sha256": "E6030DD6D6CAF9D71D466AE6A7000CC9767A33EA9382383609518EA64DD10797",
+      "semantic_roundtrip": true
+    },
+    {
+      "path": "docs/audits/math/reference/o05-modal-diagnostic-helper-output.txt",
+      "old_sha256": "9AB4B74711358BB581B3CD20F7A0B16B91CFC3F4C3F6E5CF0B80CFFE4E12AC82",
+      "BOM": "FFFE UTF16-LE",
+      "bytes": 112,
+      "archive": "docs/audits/math/reference/o05-modal-diagnostic-helper-output.txt.utf16.raw",
+      "utf8_target_sha256": "36E43BA4043BA7BA931FBCBA91BEC6701EB7C375546ED4510CBF009194BE6235",
+      "semantic_roundtrip": true
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-actual-helper-output.txt",
+      "old_sha256": "505BB5B038C8C7882E5545D3B6D192B374034B8FC335413A496E795F48CE295E",
+      "BOM": "FFFE UTF16-LE",
+      "bytes": 5472,
+      "archive": "docs/audits/math/reference/o05-native-controls3-actual-helper-output.txt.utf16.raw",
+      "utf8_target_sha256": "F18AE078374ED50DAF0550C56001AC464569FE6DDFD9FF2CCCF545966E604D49",
+      "semantic_roundtrip": true
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls3-red-helper-output.txt",
+      "old_sha256": "0958CE71128E23C9CC40585FF79B414E5FAF26104B911A20D1676F501D4152A7",
+      "BOM": "FFFE UTF16-LE",
+      "bytes": 346,
+      "archive": "docs/audits/math/reference/o05-native-controls3-red-helper-output.txt.utf16.raw",
+      "utf8_target_sha256": "F198360E15DF5A9689F955B027D239F31E31A66235480D973113D1C8B67DF5D2",
+      "semantic_roundtrip": true
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-controls-red-helper-output.txt",
+      "old_sha256": "91D872471AC24DE1C9C2A4340971E2F57B6E4284194AC01BFA280E918C9FD975",
+      "BOM": "FFFE UTF16-LE",
+      "bytes": 5472,
+      "archive": "docs/audits/math/reference/o05-native-controls-red-helper-output.txt.utf16.raw",
+      "utf8_target_sha256": "1350B4F913D9CE2AAC7573F7642A2D3A92C5E5CD504CFEE8B970558C9413BB16",
+      "semantic_roundtrip": true
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-green-helper-output.txt",
+      "old_sha256": "0063F149474CBBD7C30B9E78E202957470D07284C691155D8992E1EB17C4EC6E",
+      "BOM": "FFFE UTF16-LE",
+      "bytes": 108,
+      "archive": "docs/audits/math/reference/o05-native-green-helper-output.txt.utf16.raw",
+      "utf8_target_sha256": "A8DA61F91AC43665D183012D5E932BC613F7F577D77D02D02E8FE718E25EA7A5",
+      "semantic_roundtrip": true
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-red2-helper-output.txt",
+      "old_sha256": "F918F40B40D20BD930B682A20A32864A6612D1C95ABD6D25DB4389201DDBDA8C",
+      "BOM": "FFFE UTF16-LE",
+      "bytes": 5472,
+      "archive": "docs/audits/math/reference/o05-native-red2-helper-output.txt.utf16.raw",
+      "utf8_target_sha256": "FEF923A9AC66952C2490C56902E734804D6A6DF0BA8C2631EDCCE086840BCC51",
+      "semantic_roundtrip": true
+    },
+    {
+      "path": "docs/audits/math/reference/o05-native-red-helper-output.txt",
+      "old_sha256": "97318C814A37712516439048FCF942BB992D0F6C8B4576A970B8914E1E455977",
+      "BOM": "FFFE UTF16-LE",
+      "bytes": 6142,
+      "archive": "docs/audits/math/reference/o05-native-red-helper-output.txt.utf16.raw",
+      "utf8_target_sha256": "8DED516E9E8FBA26A10FE86C2DC8E79F246BC729815579C8E7750C0ED3115B02",
+      "semantic_roundtrip": true
+    }
+  ]
+}

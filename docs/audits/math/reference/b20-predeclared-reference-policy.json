@@ -1,0 +1,27 @@
+{
+  "status": "PREDECLARED before actual scalar outputs",
+  "scope": "Public dormant scalar calculateDragAcceleration only; retained private unused solveBoreAngle integration/bracket/time behavior NOT reviewed/closed",
+  "initial_audit": "Original B20 row DEAD/LATENT duplicate drag helper, not an explicit numerical FAIL; new high plan identifies SI normalization defect for actual regression",
+  "reference": "Standalone Decimal80 with fixed decimal pi constant; pinned published JBM G1/G7 Mach2 coefficients, conventional BC .45359237/.0254^2 and NASA drag/Sierra definition/Army provenance already recorded in evidence.md. No new download claim. No Kotlin imports/extraction or application output oracle.",
+  "formula": "pi*rho*Cd*V^2/(8*BC_unit*effectiveBC), rho=1.225*densityRatio; FloatstoredV680.58001708984375; effectiveBCfloor Float.01",
+  "literal_absolute_tolerance_mps2": 0.01,
+  "literals": {
+    "G1": 376.1262044491232,
+    "G7": 188.8871063799102,
+    "G1_ratio_half": 188.0631022245616,
+    "G7_ratio_half": 94.4435531899551,
+    "G1_floor": 18806.31064280996,
+    "G7_floor": 9444.355530093306
+  },
+  "guard_policy": "v/Mach/densityRatio finite nonnegative (signed negative zero supported), BC finite positive before zero shortcuts; v0 or ratio0 exact positive0; final Float acceleration finite nonnegative; supported tiny underflow positive0. No coherence constraint, cap, public/model/caller/privateODE change.",
+  "cost": "O(log table) lookup + O(1) scalar, dormant timing/allocation NOT_RUN",
+  "provenance_urls": [
+    "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/",
+    "https://www.sierrabullets.com/wp-content/uploads/2018/10/the_ballistic_coefficient.pdf",
+    "https://jbmballistics.com/downloads.html",
+    "https://jbmballistics.com/downloads/mcg1.txt",
+    "https://jbmballistics.com/downloads/mcg7.txt",
+    "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+  ],
+  "fixed_pi": "Decimal constant pinned in script; no fresh external pi measurement or field accuracy claim"
+}

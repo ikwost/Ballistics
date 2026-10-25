@@ -1,0 +1,22 @@
+{
+  "changed_inherited": [
+    "app/src/test/java/com/eli/ballisticspec/di/AppModuleRuntimeGraphTest.kt",
+    "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/di/SniperFeatureModule.kt",
+    "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+    "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperStageCountdownCharacterizationTest.kt",
+    "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModelTest.kt"
+  ],
+  "inherited_count": 12324,
+  "all_other_inherited_bytes_unchanged": true,
+  "eleven_red_methods_byte_exact": true,
+  "red_test_sha256": "59C7BEEC421ECEE54A5DE7C374818349961A3F914ECE89BF485EF1190A2ED9D6",
+  "header_unchanged": true,
+  "deleted_test_archive": {
+    "path": "docs/audits/math/reference/countdown-characterization-v1/historical-tests.zip",
+    "entry": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperStageCountdownCharacterizationTest.kt",
+    "bytes": 6868,
+    "sha256": "846F145AB9543DA0D4FB189A1DEBCEB92AB6F6F3EFE1C3EE266A33CAB6408ACA"
+  },
+  "native_green": "NOT_RUN; parent launch required",
+  "doc_handoff": "Update current W24 contract after GREEN; historical baseline packet remains unchanged."
+}

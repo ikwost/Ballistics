@@ -1,0 +1,209 @@
+{
+  "status": "W02 source/test packet frozen for high review; documentation unchanged",
+  "source": {
+    "before": "1130772C976506AB950CDCAD1F9C53EBDF7079CACE55ADDF6E99C7DEA2EA1D9B",
+    "after": "82229ECB020DCDE4DAE83EEFC7D617D37A05B34E66F7D70526F5B069CF3D9565",
+    "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/calibration/CalculateSightScaleFactorUseCase.kt"
+  },
+  "scope": "Only raw finite-positive range/observed, finite positive principal-branch angle, then finite-positive expected/SSF/TCV guards. Exact original R*tan(theta), expected/observed,1/SSF order and public types preserved. No cap or blanket subnormal rejection; no new caller/Koin/API/schema/resources/build change.",
+  "baseline": "Actual unchanged-source17 /10 assertion RED at18:47:34.824Z; seven already-PASS controls. Prep AC340 highPASS; unchanged17 after source repair. Earlier relative-executable/missinginit preparation stages NOT_EXECUTED/noXML.",
+  "xml": [
+    {
+      "path": "docs/audits/math/reference/w02-boundary-postrepair.xml",
+      "name": "com.eli.ballisticspec.domain.usecase.calibration.CalculateSightScaleFactorUseCaseTest",
+      "tests": "17",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T19:01:58.822Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.024"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-tall-target-compat.xml",
+      "name": "com.eli.ballisticspec.domain.util.VectorBallisticsEngineTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T19:02:23.028Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.043"
+    }
+  ],
+  "execution_history": "Initial17GREEN helper output actualPASS; XML was replaced by subsequent four-case task beforearchive. Afterfour-case archive, unchanged17named repeatPASS restored originalXML timestamp19:01:58.822Z. Authoritative retained17XML is restoredoriginal, NOT a freshrepeat execution. No source/test changes. Initialstagehash capture unavailable; recoveredbytes nowpinned.",
+  "reference": "Independent Decimal90/Taylor50 exactdecimal.01, NISTDLMF4.19 E1/E2 version1.2.8; fixed1e-10 absolute tolerance. Existing tall-target case Math.tan is compatibility only, not independent field benchmark.",
+  "gates": {
+    "named_tests": "17 /17 and existing4 /4 PASS; 17 originalXML restored bynamedrepeat, four-case freshXML retained. No fresh17repeat execution claim.",
+    "diff_check": "PASS exit0, git -c core.safecrlf=false diff --check",
+    "documentation": "NOT_RUN; no documentation edits in implementation phase"
+  },
+  "cost": "O(1) source guards; timing/allocation NOT_RUN, no physical calibration or field accuracy claim. Utility still has no production caller/Koin integration.",
+  "harness": "Reviewed early invocation kotlin.incremental=false; selected-only is not execution. Actual doFirst records prove executed compilers. No manual cache cleaning/build configuration edits. No app/native or emulator run.",
+  "protected": [
+    {
+      "packet": "docs/audits/math/reference/w07-w22-final-source-review-packet.json",
+      "sha256": "6A6CA4CA8DB7E18132E0A87429A8447C6EE6E35AC28086EBD72E0AAF1AE03CCA",
+      "unchanged_pins": 190
+    },
+    {
+      "packet": "docs/audits/math/reference/w07-w22-documentation-review-packet.json",
+      "sha256": "B934A4A13C1F73C3C262BF53DE1B22F851813DE9D8E9C2F0C152410CCE570C33",
+      "unchanged_pins": 22
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/calibration/CalculateSightScaleFactorUseCase.kt",
+      "sha256": "82229ECB020DCDE4DAE83EEFC7D617D37A05B34E66F7D70526F5B069CF3D9565"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/calibration/CalculateSightScaleFactorUseCaseTest.kt",
+      "sha256": "ABDDC464979DB56BBA21DEBC27B055A0DD9657F7D5A5EBB3B58C55539E66CE54"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngineTest.kt",
+      "sha256": "16513613987B4619525388EF3A8C60C776FA89739385F6A3C875F3DA4B36B610"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-before-usecase.kt.snapshot",
+      "sha256": "1130772C976506AB950CDCAD1F9C53EBDF7079CACE55ADDF6E99C7DEA2EA1D9B"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-finalcapture-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-finalcapture-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-finalcapture-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-finalcapture-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-finalcapture.init.gradle",
+      "sha256": "1272AA62F655F56BBEE96FF7F0B5C77C2945E790AF12242BBC7C8AF1BC08EB77"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-green-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-green-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-green.init.gradle",
+      "sha256": "998C5BA4F27A349EB0E222CDBFE60F4CB743227D9F898DBF05A77FB07A018091"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-postrepair.xml",
+      "sha256": "3A128528AE27DD14FE50250BE83BB0DD75BC5BB580D1CBBB1E788EDF8C73B2CB"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-prerepair.xml",
+      "sha256": "292F4C8317C99335C91D70CDF95ACE090ED0894E3D0A6F2272B93BDE80B0D78E"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-red-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-red-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-red-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-red-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-boundary-red.init.gradle",
+      "sha256": "1EF5522D62DB1D0413FE9371D1D1E1710F42587EDCA62B1EC0DCF3CB429E2535"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-decimal-reference-captured-stdout.json",
+      "sha256": "C31E844A99503D0C1D2DD594544CBE8EA5A0DC6606813B28233BCFC73653D90D"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-final-usecase.kt.snapshot",
+      "sha256": "82229ECB020DCDE4DAE83EEFC7D617D37A05B34E66F7D70526F5B069CF3D9565"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-first-green-xml-notarchived.json",
+      "sha256": "9D2ED6FA5ADFCC7E5EE8F0F409C3400A3CE08E28FC4D46866005A22FA21E37FC"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-method-selector-plan-notexecuted.json",
+      "sha256": "E62162D22523B07E6D2831417CF885FCF652B278B020407933901BF7077A1544"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-predeclared-reference-policy.json",
+      "sha256": "65362A1EF72E85E9797F65B7EFDED223B86AB6E4A48C0C7BE5F5FF222917C7E1"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-preparation-review-packet.json",
+      "sha256": "AC340A0CB944A53D1680130A33FA4CE246EFD9BE76E8F1BB70F6DFB064B2DD28"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-pretest-test.kt.snapshot",
+      "sha256": "ABDDC464979DB56BBA21DEBC27B055A0DD9657F7D5A5EBB3B58C55539E66CE54"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-tall-target-compat-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-tall-target-compat-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-tall-target-compat-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-tall-target-compat-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-tall-target-compat.init.gradle",
+      "sha256": "7522C42771BDC116D858596E48342C297D5E9D43E22FDF12158C8CB9D439DF86"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-tall-target-compat.xml",
+      "sha256": "560B02B192FB5A90D5BCC42164A6AD1D3BC5F5E22033CE43A18E787719D4CC8B"
+    },
+    {
+      "path": "docs/audits/math/reference/w02-usecase-own.diff",
+      "sha256": "78182696EC0A90BFD3AF75BAACDC915653431133880651547D2B25EF6451D697"
+    },
+    {
+      "path": "docs/audits/math/reference/w02_tall_target_decimal_reference.py",
+      "sha256": "9EE5AEC18569B2F9DBECF18153A4CBDD6C9160003D2DD9C97B6B925A5A4C522E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-w22-documentation-review-packet.json",
+      "sha256": "B934A4A13C1F73C3C262BF53DE1B22F851813DE9D8E9C2F0C152410CCE570C33"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-w22-final-source-review-packet.json",
+      "sha256": "6A6CA4CA8DB7E18132E0A87429A8447C6EE6E35AC28086EBD72E0AAF1AE03CCA"
+    }
+  ]
+}

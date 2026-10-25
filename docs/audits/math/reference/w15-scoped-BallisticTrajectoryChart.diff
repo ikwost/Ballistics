@@ -1,0 +1,93 @@
+--- docs\audits\math\reference\w15-before-BallisticTrajectoryChart.kt
++++ core\ui\src\main\java\com\eli\ballisticspec\core\ui\components\chart\BallisticTrajectoryChart.kt
+@@ -31,6 +31,7 @@
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.LaunchedEffect
++import androidx.compose.runtime.key
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableFloatStateOf
+ import androidx.compose.runtime.mutableStateOf
+@@ -52,6 +53,7 @@
+ import androidx.compose.ui.graphics.drawscope.clipPath
+ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+ import androidx.compose.ui.input.pointer.pointerInput
++import androidx.compose.ui.platform.testTag
+ import androidx.compose.ui.platform.LocalHapticFeedback
+ import androidx.compose.ui.res.stringResource
+ import androidx.compose.ui.text.TextStyle
+@@ -109,9 +111,9 @@
+         animProgress.animateTo(1f, animationSpec = BallisticMotion.telegramDecelSpring())
+     }
+ 
+-    var inspectPoint by remember { mutableStateOf<DenseTrajectoryPoint?>(null) }
+-    var retainedInspectPoint by remember { mutableStateOf<DenseTrajectoryPoint?>(null) }
+-    var lastHapticDist by remember { mutableFloatStateOf(-1f) }
++    var inspectPoint by remember(result) { mutableStateOf<DenseTrajectoryPoint?>(null) }
++    var retainedInspectPoint by remember(result) { mutableStateOf<DenseTrajectoryPoint?>(null) }
++    var lastHapticDist by remember(result) { mutableFloatStateOf(-1f) }
+ 
+     val densePath = remember { Path() }
+     val riseFillPath = remember { Path() }
+@@ -172,7 +174,8 @@
+             Canvas(
+                 modifier = Modifier
+                     .matchParentSize()
+-                    .pointerInput(Unit) {
++                    .testTag("trajectory_plot")
++                    .pointerInput(result) {
+                         detectTapGestures { offset ->
+                             val paddingLeft = 30.dp.toPx()
+                             val paddingRight = 8.dp.toPx()
+@@ -190,7 +193,7 @@
+                             }
+                         }
+                     }
+-                    .pointerInput(Unit) {
++                    .pointerInput(result) {
+                         detectDragGestures(
+                             onDragStart = { offset ->
+                                 val paddingLeft = 30.dp.toPx()
+@@ -503,23 +506,25 @@
+                 label = "tooltip_alignment"
+             )
+ 
+-            AnimatedVisibility(
+-                visible = inspectPoint != null,
+-                enter = fadeIn() + scaleIn(initialScale = 0.95f),
+-                exit = fadeOut() + scaleOut(targetScale = 0.95f),
+-                modifier = Modifier.align(BiasAlignment(horizontalBias, -1f))
+-            ) {
+-                retainedInspectPoint?.let { pt ->
+-                    TrajectoryInspectorCard(
+-                        point = pt,
+-                        isMetric = isMetric,
+-                        distanceSymbol = distanceSymbol,
+-                        devSymbol = devSymbol,
+-                        selectedCorrectionUnit = selectedCorrectionUnit,
+-                        riseColor = riseColor,
+-                        dropColor = dropColor,
+-                        onClose = { inspectPoint = null }
+-                    )
++            key(result) {
++                AnimatedVisibility(
++                    visible = inspectPoint != null,
++                    enter = fadeIn() + scaleIn(initialScale = 0.95f),
++                    exit = fadeOut() + scaleOut(targetScale = 0.95f),
++                    modifier = Modifier.align(BiasAlignment(horizontalBias, -1f))
++                ) {
++                    retainedInspectPoint?.let { pt ->
++                        TrajectoryInspectorCard(
++                            point = pt,
++                            isMetric = isMetric,
++                            distanceSymbol = distanceSymbol,
++                            devSymbol = devSymbol,
++                            selectedCorrectionUnit = selectedCorrectionUnit,
++                            riseColor = riseColor,
++                            dropColor = dropColor,
++                            onClose = { inspectPoint = null }
++                        )
++                    }
+                 }
+             }
+         }

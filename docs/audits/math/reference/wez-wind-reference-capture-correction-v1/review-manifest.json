@@ -1,0 +1,126 @@
+{
+  "schema": "ballisticspec.s1.capture-correction.v1",
+  "frozen_utc": "2026-10-16T13:50:36.363924+00:00",
+  "status": "STDLIB_CAPTURE5_PASS_PENDING_HIGH_SUPPLEMENT_REVIEW",
+  "executed_scientific_code": "8910705DC62A05D5139AA2D4C25CA402C5F89A1331FAE2848994E714A0F3C6A7",
+  "fixed_code": {
+    "bytes": 13065,
+    "sha256": "2C995794FB9212D5780ACD4FA8A803DB47003494DC18FC1FDD2E8378F654AA08"
+  },
+  "fixed_numerical_execution": "NOT_RUN",
+  "stub_tests": 5,
+  "records": [
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/baseline-status.txt",
+      "bytes": 961475,
+      "sha256": "59CAE0F94892651407BE6262933598E12C824FAE6409A48E5DBFC5EED86C41F6"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/baseline.json",
+      "bytes": 28763,
+      "sha256": "2C9D15E9CBF2CD6B2B872BD6C328D26BBD36C515D3FBF59CDD4DBDF94C0B502D"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/capture-only-generator.diff",
+      "bytes": 3424,
+      "sha256": "DBD3F7064B46CE0AA888E3A37F700E7EC5D584FF4C09FE28BC0B409C37651131"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/capture_stub_tests.py",
+      "bytes": 2144,
+      "sha256": "4CCA758EA5C0112A045248E527A373FE7122A9624C332BD6594ADB59C650480C"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/executed-v2-independent_reference.py.snapshot",
+      "bytes": 13997,
+      "sha256": "8910705DC62A05D5139AA2D4C25CA402C5F89A1331FAE2848994E714A0F3C6A7"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/finalize_packet.py",
+      "bytes": 9317,
+      "sha256": "A42C7344909149141B17D068D1A556660DC1A48DF1976CC174F9650CC960163F"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/independent_reference_fixed.py",
+      "bytes": 13065,
+      "sha256": "2C995794FB9212D5780ACD4FA8A803DB47003494DC18FC1FDD2E8378F654AA08"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/index.md",
+      "bytes": 464,
+      "sha256": "AC42D1BCCCE6885A4CF6C0EF546D5C052BA61C2A83AFC9F09EA60A783EA869F9"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/local-validation.json",
+      "bytes": 376,
+      "sha256": "AD2C6D81953D3049F2C61F21DA593E1DDE4BB4F9D0DDCFFAFE999D8E01A91523"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/preexecution-pins.json",
+      "bytes": 1063,
+      "sha256": "66E914E52FCE5AA84AF2916A02E32E6B46A0B36339DEE580604334AC37EF3B97"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/prepare_supplement.py",
+      "bytes": 4188,
+      "sha256": "F872EDEA32A6AB5926E562BAD142104ABCF630095A642B74C7AC8E258C7D04BD"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/preservation.json",
+      "bytes": 509,
+      "sha256": "B6FB8581BAA8CA7D968B627F927BD3FFF938629C45E4B0997D5F7E0AF056BCEB"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/protocol.json",
+      "bytes": 11471,
+      "sha256": "F49F4EFF8D1DB1CD1E9A674CC98F61BC858C07B032F363A246039168C9940DAB"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/protocol.md",
+      "bytes": 4420,
+      "sha256": "1F0DBA54B57A7BB446FC2EEFF53A0FC6BE8DE55A119FC31CE310C0F58DDC9A07"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/provenance.json",
+      "bytes": 1903,
+      "sha256": "DB91B846A2D8827BDEE4B31FF6300DEBAD36F64C0F8C8DF86DD90276F5CB9397"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/reference_aggregation.py",
+      "bytes": 3474,
+      "sha256": "37C35AAFC150A0484C535BB2D2ED47E26A7C512A74D0D3AF2523996037C1B4CA"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/report.md",
+      "bytes": 8557,
+      "sha256": "52BF1B3B8400701545498BBDC5F86FD6AD1FDF77ED487835A04ADF0B1FE84D3B"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/source-register.json",
+      "bytes": 24043,
+      "sha256": "A8001F05A85D11CBC9485F660FE562F27EC5021A63DF11280317EE1C9DC56920"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/stub-tests-execution.json",
+      "bytes": 906,
+      "sha256": "B86395A2A8551870A12AF432B7F5AF3789D5413C32ADA0D157BD73D86566975B"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/stub-tests-stderr.txt",
+      "bytes": 985,
+      "sha256": "F42215E21FE27D4522917C6E0B9ACD6EC66D624207157AF2E800B7906932D6AF"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/stub-tests-stdout.txt",
+      "bytes": 1172,
+      "sha256": "C0E0D699A1B9EBBA0BCF537D4CA12A171057CFB95903ABF3CE1B54F0BFFB7336"
+    },
+    {
+      "path": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/test_reference_aggregation.py",
+      "bytes": 7519,
+      "sha256": "3319D62EBDF7C6511E25D48837F59B8F9A5B2E1C8F914E1597306D451360F358"
+    }
+  ],
+  "self_hash_policy": "Manifest and digest sidecar excluded; sidecar hashes complete manifest bytes.",
+  "limits": "Append-only prospective capture correction; no original V2/S1/A05/shared mutation, no numerical rerun or empirical/app acceptance; required fresh-context review remains open."
+}

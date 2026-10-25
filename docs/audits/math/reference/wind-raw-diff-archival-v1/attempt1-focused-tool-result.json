@@ -1,0 +1,6 @@
+{
+  "exit": 1,
+  "capture_kind": "tool-returned diagnostic transcription; first manual focused run",
+  "diagnostic": "Expected CR in frozen diff; test fixture assumed CR but archived original uses LF. No archival payload changed.",
+  "correction": "Mutate an existing LF into CR to test exact line-ending byte retention without assuming original CRLF."
+}

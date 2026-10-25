@@ -1,0 +1,34 @@
+{
+  "baseline_readonly_pins": {
+    "files": 7344,
+    "all_path_hashes_sha256": "93f08ef499a2ac09bdf7a50f161b6fae7b3309597175003f007630c5975bd2e3",
+    "status_sha256": "67d5b9915dee0bba13f3e2c0799eb312c9a952ae7cbe16e7e1ee2715d93fb0a3",
+    "head": "3550f35125667b7a87838c52bb5f1c2a674834af",
+    "index": "250a6a2a60d5b9754ad9fbcc6c3e1e8966124ed9cc01a6e4cf2f3acbc4f63ee4",
+    "stage": "ed09c04dffcfe4cd6d84bf7965193f47646c6cb13d6970abbaae866d9dab43bf",
+    "staged": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shared_index": ""
+  },
+  "baseline_docs": {
+    "native_exit_code": 0,
+    "output": "Docs: 358; references: 1753; explicit resources: 205; referenced test files: 18; modules: 22; roles: 7\nOKF project: 36 concepts, 0 failures\nPASS: local documentation structure and references. Application tests, remote links and numerical behavior were not executed.\n"
+  },
+  "recorder_preparation_observations": [
+    {
+      "kind": "read_only_metadata_output_limit",
+      "result": "Initial full-file hash JSON output truncated by tool; JSON.parse failed. Short summary hash capture succeeded; later task-owned full baseline capture native0. No math process/gate/mutation."
+    },
+    {
+      "kind": "read_only_absent_guessed_pattern",
+      "result": "Guessed sniper registration-packet.json absent; actual review-packet.json used. A glob in rg Windows path rejected; no product finding."
+    }
+  ],
+  "historical_review_failures": {
+    "reference": "docs/audits/math/reference/timer-scoring-source-record-v1/transport-part16.snapshot",
+    "classification": "Windows206 before process creation; no code/test/gate. Short metadata checks PASS; A06 claim withdrawn."
+  },
+  "application_tests": {
+    "attempts": 0,
+    "status": "NOT_RUN"
+  }
+}

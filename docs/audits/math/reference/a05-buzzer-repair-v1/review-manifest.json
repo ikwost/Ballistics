@@ -1,0 +1,216 @@
+{
+  "schema": "ballisticspec.a05.repair.v1",
+  "frozen_utc": "2026-10-16T08:56:52.566585+00:00",
+  "status": "NATIVE18_GREEN_PENDING_WHOLE_FILE_HIGH",
+  "review_provenance": "Root-relayed reused-context HIGH plan approval; separate repair review pending",
+  "records": [
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/apply_candidate.py",
+      "bytes": 3522,
+      "sha256": "713E9036861E3038541F66CBEC40A0B51425C4A6130DF81D5817257C1D08C699"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/baseline-index.diff",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/baseline-status.txt",
+      "bytes": 956028,
+      "sha256": "1FFA5B93B882162DEB0DE4A89A07B42FB90E36AEFC66F7A1F27A91A5EAFE99BA"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/baseline-worktree.diff",
+      "bytes": 5733501,
+      "sha256": "28463FE4EE50C633F14340625A343D47B24042464112834226C9F89AC93BA62A"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/baseline.json",
+      "bytes": 12562,
+      "sha256": "47955DFC91935B62D13C6DB328592266C0D328FF84FF503D6EFE65F4A7679200"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/cancellation-green-attempt1-execution.json",
+      "bytes": 1136,
+      "sha256": "CAD185082D26EDB6D700329020411CDB7F67521D32CDC499F4E9994C76C2793A"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/cancellation-green-attempt1-native.xml",
+      "bytes": 2962,
+      "sha256": "5D4B7BB947756243311387F30CCCB9425457A92B40B4F3CC899FBA9B85868652"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/cancellation-green-attempt1-runner-stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/cancellation-green-attempt1-runner-stdout.txt",
+      "bytes": 67,
+      "sha256": "4408FB19D86761A9F63609962794CCD42DD9E71B165E2F4480AF65FEF44AF948"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/cancellation-green-attempt1-system-err.txt",
+      "bytes": 521,
+      "sha256": "77802D4AC1A4CEA450B55386F763C318FCD1F0E3D9A8263A48BCC6D83B33FDC0"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/cancellation-green-attempt1-system-out.txt",
+      "bytes": 1207,
+      "sha256": "EAB79AAA29ABF9DA19B0B5B1796691602155F1B587CEC30434E2356828B4BAA2"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/duration-green-attempt1-execution.json",
+      "bytes": 1145,
+      "sha256": "EBDD0B30F11525269E980982B95A452450ECA9AD37B153E6329E8442224F5061"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/duration-green-attempt1-native.xml",
+      "bytes": 5717,
+      "sha256": "99485100976792A9EEF885225608741BA38E8F32075F0BBD2BB53CCCC2B4C1DA"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/duration-green-attempt1-runner-stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/duration-green-attempt1-runner-stdout.txt",
+      "bytes": 71,
+      "sha256": "891E948A63A834E7A2A3525D6C875B493005C80611B22C3FE43CF1EC6020EB39"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/duration-green-attempt1-system-err.txt",
+      "bytes": 521,
+      "sha256": "77802D4AC1A4CEA450B55386F763C318FCD1F0E3D9A8263A48BCC6D83B33FDC0"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/duration-green-attempt1-system-out.txt",
+      "bytes": 2700,
+      "sha256": "82FC984ECB28FE598C260CCE0AFBD3E5B7EFD7B543EB97DA2DFC7DE76EEB2652"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/execution-report.md",
+      "bytes": 8903,
+      "sha256": "5E105C76FDF47DDA8821480BBA9F8AC26346938D54B3E48647B06226401318DE"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/finalize_packet.py",
+      "bytes": 7852,
+      "sha256": "A0F021954E5A1194FBC40D52F6188580B5EB40EB3F5975B386EA74EAF63CDD79"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/frozen-BuzzerBoundaryFixture.kt.snapshot",
+      "bytes": 4371,
+      "sha256": "5A871513DAD256ECE9A1A68C30EFE0F15C9373B9DEF220A36AE64DD42D47380F"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/frozen-BuzzerPlayer.kt.snapshot",
+      "bytes": 10978,
+      "sha256": "E4C2C0A7E9E59CA90BF679A8B4F9B7B8A587DF20B774F69755D5DAF63CD5B8D6"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/frozen-BuzzerPlayerCancellationTest.kt.snapshot",
+      "bytes": 4371,
+      "sha256": "3EE95A70518A1543226E76DEEBF3B412DA5A47891EAF3949690A6E517C59A3A5"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/frozen-BuzzerPlayerDurationBoundaryTest.kt.snapshot",
+      "bytes": 5100,
+      "sha256": "BA25787FEE116B27ACCC30BB97F424387BAF61A5FF1AF41AA2A390C4FA861CB6"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/frozen-protocol.md.snapshot",
+      "bytes": 4751,
+      "sha256": "4C20F46D735D8EE6975726B00F25C75B09176C9E658048B1B7FCFC1C50E14276"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/historical-BuzzerPlayer.kt.snapshot",
+      "bytes": 10107,
+      "sha256": "E02BEC95062FC0A359D9E5EB86ECCD74EF0FDDF7D852661E9FEC3AA7AF849CE2"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/historical-BuzzerPlayerDurationBoundaryTest.kt.snapshot",
+      "bytes": 4524,
+      "sha256": "8A57B013343EAE23143D578B2C274CD0AA80D8A2E5E63DF331C52F6D42AD2CBB"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/historical-external-aliases.json",
+      "bytes": 2347,
+      "sha256": "DBBE1FCA3F133A09F245044AA06C6905815752128E65709D33EB392D0169D8D7"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/index.md",
+      "bytes": 442,
+      "sha256": "8018B5C93AD93787A928C16FEB8E677E5F845FE6B8F5D248F7409062EF09501B"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/local-validation.json",
+      "bytes": 228,
+      "sha256": "D9CA0426E34E0272F9ADA8FD0BA41258707C27E48A2C69CDE85F56DF48E76B3A"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/packet_tools.py",
+      "bytes": 7806,
+      "sha256": "138CCB177DA045CDE3F5A97A06FA33B7FF2CD3D704CB5A635499ED14C15E150F"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/preexecution-pins.json",
+      "bytes": 1691,
+      "sha256": "5080A195846CA36FA3804DA6CB56406EA109602B221D0E728BA8B77942D00CC6"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/preparation-diagnostics.json",
+      "bytes": 536,
+      "sha256": "C675736EEB27083D4C1FBAEB1F8773F7F1772CFC1FC85751AC17BABC026D4BF0"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/preservation.json",
+      "bytes": 863,
+      "sha256": "9301B8A1A63995FEA083A4B562FA9E7623F46B174C394651B1915A7656F6C844"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/production-repair.diff",
+      "bytes": 3146,
+      "sha256": "C6143B010D00C7AEC9F47224D111DCB38A39FD6B54AAE870D6431FFEE039F049"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/protocol.md",
+      "bytes": 4751,
+      "sha256": "4C20F46D735D8EE6975726B00F25C75B09176C9E658048B1B7FCFC1C50E14276"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/result-summary.json",
+      "bytes": 3045,
+      "sha256": "3E3E3842104F1F2331E5FBEC809E4FDE305C7C9ECAD30EB924CF741F1A065331"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-repair-v1/test-additions.diff",
+      "bytes": 1773,
+      "sha256": "5C32530D83603ECCC70E225F5C3C2D11C156610B30C61913B1373335754B4AC6"
+    }
+  ],
+  "current_owned_source_records": [
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayer.kt",
+      "bytes": 10978,
+      "sha256": "E4C2C0A7E9E59CA90BF679A8B4F9B7B8A587DF20B774F69755D5DAF63CD5B8D6"
+    },
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/BuzzerBoundaryFixture.kt",
+      "bytes": 4371,
+      "sha256": "5A871513DAD256ECE9A1A68C30EFE0F15C9373B9DEF220A36AE64DD42D47380F"
+    },
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayerCancellationTest.kt",
+      "bytes": 4371,
+      "sha256": "3EE95A70518A1543226E76DEEBF3B412DA5A47891EAF3949690A6E517C59A3A5"
+    },
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayerDurationBoundaryTest.kt",
+      "bytes": 5100,
+      "sha256": "BA25787FEE116B27ACCC30BB97F424387BAF61A5FF1AF41AA2A390C4FA861CB6"
+    }
+  ],
+  "self_hash_policy": "Manifest and digest sidecar excluded; digest hashes full manifest bytes."
+}

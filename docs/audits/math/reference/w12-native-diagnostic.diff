@@ -1,0 +1,58 @@
+--- 
++++ 
+@@ -1,6 +1,10 @@
+ package com.eli.ballisticspec.ui.sniper
+ 
+ import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.SideEffect
++import androidx.compose.ui.platform.LocalDensity
++import androidx.compose.ui.platform.LocalView
+ import androidx.compose.ui.semantics.SemanticsActions
+ import androidx.compose.ui.semantics.SemanticsProperties
+ import androidx.compose.ui.semantics.ProgressBarRangeInfo
+@@ -25,8 +29,25 @@
+ @GraphicsMode(GraphicsMode.Mode.NATIVE)
+ class MovingTargetSpeedDisplayTest {
+     @get:Rule val rule = createComposeRule()
++    private fun setContent(content: @Composable () -> Unit) {
++        var host: android.view.View? = null
++        var density = Float.NaN
++        rule.setContent {
++            val view = LocalView.current
++            val scale = LocalDensity.current.density
++            SideEffect { host = view; density = scale }
++            content()
++        }
++        rule.runOnIdle {
++            val view = requireNotNull(host)
++            println("W12_NATIVE_HOST widthPx=${view.width} heightPx=${view.height} density=$density widthDp=${view.width / density} heightDp=${view.height / density}")
++            assertTrue("measured host width", view.width > 0)
++            assertTrue("measured host height", view.height > 0)
++            assertTrue("measured density", density.isFinite() && density > 0f)
++        }
++    }
+     private fun dialog(speed: Float, running: Boolean = false) {
+-        rule.setContent { MovingTargetSpeedDialog(500f,running,2f,2f,speed,true,{},{},{},{},{}) }
++        setContent { MovingTargetSpeedDialog(500f,running,2f,2f,speed,true,{},{},{},{},{}) }
+     }
+     @Test fun runningEstimateCannotApply() { dialog(.5f,true); rule.onNodeWithText("Apply to Target Lead").assertIsNotEnabled() }
+     @Test fun invalidEstimateIsUnavailableAndCannotApply() { dialog(Float.NaN); rule.onNodeWithText("—").assertExists(); rule.onNodeWithText("Apply to Target Lead").assertIsNotEnabled() }
+@@ -39,7 +60,7 @@
+     @Test fun existingSmallSpeedPolicyIsRetained() { dialog(.1f); rule.onNodeWithText("Apply to Target Lead").assertIsNotEnabled() }
+     @Test fun invalidSubtensionDoesNotCrashOrEmitAndCanRecover() {
+         val angle = mutableStateOf(Float.NaN); val emitted = mutableListOf<Float>()
+-        rule.setContent { MovingTargetSpeedDialog(500f,false,2f,angle.value,Float.NaN,true,{},{},emitted::add,{},{}) }
++        setContent { MovingTargetSpeedDialog(500f,false,2f,angle.value,Float.NaN,true,{},{},emitted::add,{},{}) }
+         val slider = rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress))
+         slider.assert(SemanticsMatcher.expectValue(SemanticsProperties.ProgressBarRangeInfo,ProgressBarRangeInfo(.5f,.5f..10f,18)))
+         rule.runOnIdle { assertTrue(angle.value.isNaN()); assertTrue(emitted.isEmpty()); angle.value=2f }
+@@ -48,7 +69,7 @@
+     }
+     @Test fun actualHudMoaReticleUsesMoaCaption() {
+         val moa=GetReticleDefinitionsUseCase()().first { it.unit==AngularCorrectionUnit.MOA }
+-        rule.setContent { SniperHudScreen(SniperUiState(showMovingTargetDialog=true,selectedReticle=moa,stopwatchSubtensionValue=4f),{},{}) }
++        setContent { SniperHudScreen(SniperUiState(showMovingTargetDialog=true,selectedReticle=moa,stopwatchSubtensionValue=4f),{},{}) }
+         rule.onNodeWithText("4.00 MOA").assertExists()
+     }
+ }

@@ -1,0 +1,13 @@
+--- docs/audit-remediation.md before
++++ docs/audit-remediation.md appended
+@@ -214,3 +214,10 @@
+ [T13 checkpoint](audits/math/report.md#t13-reflected-exif-decode-checkpoint-2026-10-11) has bounded high source/test PASS at B544FBF4 (76 pins). Actual desktop decoder SDK 27 and public warp SDK 34 each reproduce five first-assertion failures; unchanged fixtures then pass 20 and existing compatibility passes 15. Only two BitmapFactory orientation spans change: flip horizontally before clockwise EXIF/manual rotation for 2/4/5/7. Modern ImageDecoder, sampling/ownership, warp geometry and public types remain unchanged.
+ 
+ The normal-path performance probe is separately observational; no causal reflection speedup, allocation or device claim. T05 docs 3D261C67 now have final high PASS, with historical pending snapshots preserved. Current 102 cases/initial matrices remain. T13 physical API 26-27 camera/provider/codec checks remain TODO after software tasks: no emulator/device was used. Modern decoder integration, broader ownership/fault-injection, T02/T03/T15 and final reconciliation remain open. This documentation stage has its own review gate.
++
++
++## T02 shared pan-bound checkpoint, 2026-10-11
++
++[T02 checkpoint](audits/math/report.md#t02-synchronized-pan-bounds-checkpoint-2026-10-11) has high bounded source/test PASS EAE693C8 (94 pins). Three actual sidebar/resize first panX failures become unchanged nine native PASS; six helper FIRST references plus existing 4/8 compatibility pass, total 27. A shared internal clamp synchronizes owner zoom/pan and size/pan and serves both gesture sites. Existing factor 2, local coordinates, cached pan, zoom limits, handles and reset policies remain unchanged.
++
++The source0-to-tagged metadata seam and pre-execution diagnostic filename correction are separately preserved. T13 docs 497E9901 have final high PASS, retaining all prior freezes. Current 102 cases and original matrices remain. Device/resize/gesture parity, actual pinch, DI correctness and timing/allocation remain NOT_RUN/TODO; no emulator/device ran. T03/T15, unsupported geometry policies and final reconciliation remain open. This documentation has a separate high gate.

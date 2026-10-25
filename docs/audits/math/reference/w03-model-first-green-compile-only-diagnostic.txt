@@ -1,0 +1,8 @@
+Named TargetDimensionsBoundaryTest attempt after first contour source repair: exit1 BEFORE test execution.
+Tool-captured final excerpt summary, not complete Gradle stdout/stderr:
+Kotlin incremental JvmSourcesToCompileCalculator.calculateWithClasspathSnapshot failed.
+Caused by: java.lang.NegativeArraySizeException: -436149248
+at org.jetbrains.kotlin.com.intellij.util.io.IOUtil.readString(IOUtil.java:78)
+No fresh GREEN XML. Prior saved17/11 RED remains historical actual execution.
+No cache cleanup/clean/build settings change or repeated retry performed.
+Documented possible override (not yet applied): https://kotlinlang.org/docs/gradle-compilation-and-caches.html

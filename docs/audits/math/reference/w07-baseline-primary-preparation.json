@@ -1,0 +1,97 @@
+{
+  "status": "W07 BASELINE/PRIMARY EVIDENCE PREPARATION ONLY; no extraction or tests executed",
+  "local_date": "2026-10-08 Asia/Hebron",
+  "baseline_policy": "Snapshots preserve current inherited approved source and dirty diff. Await high concrete source-preserving Float extraction policy before any production edit or new test.",
+  "primary_sources": [
+    {
+      "url": "https://digital.library.unt.edu/ark:/67531/metadc837537/m2/1/high_res_d/1028931.pdf",
+      "identity": "Sandia SAND2008-6212, Philippe Pebay, original2008 report archived UNT; OSTI retrieval502",
+      "read_sections": "Mean/M2 eq1.1/1.2 and covariance singleton eq3.12; centered incremental stability vs raw powers; no app behavior claim"
+    },
+    {
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.cov.html",
+      "relevance": "Official normalization: ddof0/biasTrue divides byN; app populationN retained"
+    },
+    {
+      "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3666.htm",
+      "relevance": "NIST chi-square distribution; two squared independent standard normal coordinates yield df2. For df2, deriving CDF1-exp(-x/2) gives sqrt(-2ln(1-p)) radial multiplier"
+    },
+    {
+      "url": "https://developer.android.com/develop/ui/compose/graphics/draw/overview",
+      "relevance": "Official Canvas top-left origin, x right/y down, pixel coordinates"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/androidx/androidx/androidx-main/compose/ui/ui-graphics/src/commonMain/kotlin/androidx/compose/ui/graphics/drawscope/DrawTransform.kt",
+      "relevance": "Primary AndroidX rotate degrees clockwise; physical y-up tilt maps to negative Canvas angle"
+    }
+  ],
+  "already_approved_original_evidence": {
+    "location": "docs/audits/math/evidence.md W07 original reference paragraph; preserved historical initial audit",
+    "zero_mean_covariance_cm2": "diag(4,1)",
+    "existing_rounded_multipliers": {
+      "50": 1.1774,
+      "90": 2.146
+    },
+    "expected_axes_cm": {
+      "50": [
+        2.3548,
+        1.1774
+      ],
+      "90": [
+        4.292,
+        2.146
+      ]
+    },
+    "tilt": "0 degrees or equivalent180-axis orientation",
+    "predeclared_absolute_axis_tolerance_cm": 0.002,
+    "limitation": "Gaussian software contour interpretation only; nonGaussian/clutter/empirical coverage not established"
+  },
+  "probe_protocol": "Existing two probe sources unchanged; no measurement yet. Future before/after use same reviewed invocation-only compiler mode, seed/protocol20warm/21samples/rawcallingthreadallocation/env; solveoutsideclock; no thresholds or causalclaim.",
+  "protected": "All171 W06 source/evidence pins verified unchanged; DA26 docs highPASS closed; no W07 code/test/doc contract changes.",
+  "pinned_files": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+      "sha256": "1F99C0639B8A6F6658C34E0583C3234C841CFC23164B6A071CB7C90EE6963A8F"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-before-MonteCarloWezSimulator.kt.snapshot",
+      "sha256": "1F99C0639B8A6F6658C34E0583C3234C841CFC23164B6A071CB7C90EE6963A8F"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+      "sha256": "5C616C53B2497A597BA5566B65C5E1C45F622EAD10015603FC0813DB275A403F"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-before-WezSimulationSheet.kt.snapshot",
+      "sha256": "5C616C53B2497A597BA5566B65C5E1C45F622EAD10015603FC0813DB275A403F"
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
+      "sha256": "E18B1850033E14FA1051349C59BEF92444A22872F953851784A6F969676123BF"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-before-WezModels.kt.snapshot",
+      "sha256": "E18B1850033E14FA1051349C59BEF92444A22872F953851784A6F969676123BF"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezPerformanceProbeTest.kt",
+      "sha256": "E81EE79CCF943076DCEBE3D8ACE3E6C01F1F3D4567A1233B53C199208093926E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-before-WezPerformanceProbeTest.kt.snapshot",
+      "sha256": "E81EE79CCF943076DCEBE3D8ACE3E6C01F1F3D4567A1233B53C199208093926E"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezTargetPerformanceProbeTest.kt",
+      "sha256": "D702DFFEB437AFC3004D5F6AF13AA1B7F575A895FB3EE9B8A9D0A2A59389AC39"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-before-WezTargetPerformanceProbeTest.kt.snapshot",
+      "sha256": "D702DFFEB437AFC3004D5F6AF13AA1B7F575A895FB3EE9B8A9D0A2A59389AC39"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-inherited-before-source.diff",
+      "sha256": "59546BA15177A33A1E83BA9C1FE5862EC5C3F984B0988A6CB558D0E584323A76"
+    }
+  ]
+}

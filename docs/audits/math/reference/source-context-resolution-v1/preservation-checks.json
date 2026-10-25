@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "baseline_unchanged_count": 848,
+  "authorized_changed_inputs": [
+    {
+      "before": {
+        "path": "docs/agent-workflows.md",
+        "bytes": 21158,
+        "sha256": "9DAA145B23AA1F0CBE8BF38D3A67AB7300960149D947499367C27F37A08E3E8D"
+      },
+      "after": {
+        "path": "docs/agent-workflows.md",
+        "bytes": 21952,
+        "sha256": "235A92B88BDA3709F6EE27C58321EFC20E80A419355EE5A766E3D0EC365A3997"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/audits/math/reference/index.md",
+        "bytes": 6177,
+        "sha256": "E632235266FA05B0C311A28BF93AAF869E1DCE4A8FA666D40E35B2EE58D460F8"
+      },
+      "after": {
+        "path": "docs/audits/math/reference/index.md",
+        "bytes": 6297,
+        "sha256": "4C4B20064FAFE14C99DEC142ED96A250DBA97648B48D2FE3B0F7464FA6F63A45"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/agent/common.ps1",
+        "bytes": 78093,
+        "sha256": "DD50D99639FD4152C14140ED6B49EE1DFFB6719A0F7957F07FD7B857372EBD4D"
+      },
+      "after": {
+        "path": "scripts/agent/common.ps1",
+        "bytes": 83658,
+        "sha256": "E5C2342EA220041A259880AC28F7C7670F2812A515BF1530ECB9E70332CDE6FF"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/agent/documentation.psd1",
+        "bytes": 5386,
+        "sha256": "172A8E7B1487D646359E12588978FED522BFC654881263D3D567D421653716B5"
+      },
+      "after": {
+        "path": "scripts/agent/documentation.psd1",
+        "bytes": 5617,
+        "sha256": "26868198CC2EB1737B5C47039108F0630237AFA6915F74C7AE1E297C9C728ED3"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/agent/test_agent_tools.ps1",
+        "bytes": 93822,
+        "sha256": "15D501A35165B34B431E22CE5EB591398E92DB64328D9946319BD2EFF27EF2C9"
+      },
+      "after": {
+        "path": "scripts/agent/test_agent_tools.ps1",
+        "bytes": 93999,
+        "sha256": "706F29BE3AECAF5D33B68F8538456ECB4F01AF697B9957B4A04AE4907BB70BAD"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/agent/verify_docs.ps1",
+        "bytes": 7676,
+        "sha256": "06497CF028B1A0E1B50DDB5ACD74085141E2398E703566FA6E3B2D87D8E19EBC"
+      },
+      "after": {
+        "path": "scripts/agent/verify_docs.ps1",
+        "bytes": 7876,
+        "sha256": "1B921BAFF8574124258683EC39193F1030E3D2D037572799C3C62C3C1F8963B6"
+      }
+    }
+  ],
+  "head_unchanged": true,
+  "index_diff_unchanged": true,
+  "unaffected_tracked_diff_chunks_and_status_unchanged": true,
+  "old_wind_and_u06_packets": "unchanged all captured files",
+  "historical_external_index_aliases": "verified exact archived identities, not unchanged current live view",
+  "progress_checklist": "unchanged native pin",
+  "two_index_freshness": "PASS",
+  "local_metadata": "PASS",
+  "application_native": "NOT_RUN"
+}

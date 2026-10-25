@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "preservation": {
+    "status": "PASS",
+    "state": {
+      "head": {
+        "path": "docs/audits/math/reference/countdown-elapsed-v1/freeze-head.txt",
+        "bytes": 41,
+        "sha256": "90FD4A74DF20806ABCF1EB2670F48831910E181A37A015555716F71454411AA3"
+      },
+      "status": {
+        "path": "docs/audits/math/reference/countdown-elapsed-v1/freeze-status.txt",
+        "bytes": 30420,
+        "sha256": "2D9421080614BE4B9B7A3B050378453198EEE7E40BEE94777EEE87508A313B04"
+      },
+      "status-all": {
+        "path": "docs/audits/math/reference/countdown-elapsed-v1/freeze-status-all.txt",
+        "bytes": 1075820,
+        "sha256": "CB17BC342E3D4B4BE9720372ABE9AEF142C6E279783D432CCEE2671DDAE8AAEF"
+      },
+      "staged": {
+        "path": "docs/audits/math/reference/countdown-elapsed-v1/freeze-staged.patch",
+        "bytes": 0,
+        "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      "unstaged": {
+        "path": "docs/audits/math/reference/countdown-elapsed-v1/freeze-unstaged.patch",
+        "bytes": 5775097,
+        "sha256": "15BDEA7DE4C9C0CD303D9EF3543FA3985E802086ED7173F70C4511321CA7B12E"
+      },
+      "index": {
+        "path": ".git/index",
+        "bytes": 112704,
+        "sha256": "250A6A2A60D5B9754AD9FBCC6C3E1E8966124ED9CC01A6E4CF2F3ACBC4F63EE4"
+      },
+      "shared_indexes": []
+    },
+    "inherited_count": 12324,
+    "unchanged_inherited": 12318,
+    "modified_inherited": [
+      "app/src/test/java/com/eli/ballisticspec/di/AppModuleRuntimeGraphTest.kt",
+      "docs/audits/math/reference/index.md",
+      "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/di/SniperFeatureModule.kt",
+      "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+      "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModelTest.kt"
+    ],
+    "missing_inherited": [
+      "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperStageCountdownCharacterizationTest.kt"
+    ],
+    "added_outside_owned_leaf": [
+      "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/StageCountdownClock.kt",
+      "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/StageCountdownController.kt",
+      "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperStageCountdownElapsedTest.kt"
+    ],
+    "checks": {
+      "head_unchanged": true,
+      "index_unchanged": true,
+      "shared_indexes_unchanged": true,
+      "staged_unchanged": true,
+      "docphase_unstaged_unchanged": true
+    },
+    "preexisting_owned_unchanged": true,
+    "unstaged_scope": "Authorized elapsed production/test diff differs from implementation baseline; documentation phase preserves it byte-exact.",
+    "external_pins": [
+      {
+        "path": "app/src/test/java/com/eli/ballisticspec/di/AppModuleRuntimeGraphTest.kt",
+        "bytes": 9267,
+        "sha256": "DB185B0DC78C3F8207D1A613759A42F0DE6ACAF8C182716F467C1B46C1733623"
+      },
+      {
+        "path": "docs/audits/math/reference/index.md",
+        "bytes": 7209,
+        "sha256": "CB27900D120490492AD01F24F8A2B66D3F02567C0252977780B34BCE22ED0E80"
+      },
+      {
+        "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/di/SniperFeatureModule.kt",
+        "bytes": 2349,
+        "sha256": "8840A9423DBD52EC37536A7671BA0058385E9716E8BB273119C50AB8800AF291"
+      },
+      {
+        "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+        "bytes": 52956,
+        "sha256": "D959460E0A02230CF0184832294F035289CB5096FAC1F1E97B077A6AFB9B12D7"
+      },
+      {
+        "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/StageCountdownClock.kt",
+        "bytes": 371,
+        "sha256": "3D26F0DF71FA81F25D0382387D7EB754BCDE89740B2EE262CBE286E55FC3CC45"
+      },
+      {
+        "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/StageCountdownController.kt",
+        "bytes": 2571,
+        "sha256": "205B930DA7AF43E3884BBCBDFB9DC51C02B10F79C06534CE7D3F8A9925B02D2E"
+      },
+      {
+        "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperStageCountdownElapsedTest.kt",
+        "bytes": 9029,
+        "sha256": "5457BE18B70DDD03441B1F73C2FF219D6563126D643FA113DB4E7A51201C4FA5"
+      },
+      {
+        "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModelTest.kt",
+        "bytes": 31963,
+        "sha256": "9389CC5D31082AEAEC2FE72CE1A708083EC89E6AA0C2F9AE6ACB13B096762623"
+      }
+    ]
+  },
+  "native_archive_verification": "PASS",
+  "owned_boundary": "Manifest and sidecar excluded from self records",
+  "no_repository_writes_after_manifest": true
+}

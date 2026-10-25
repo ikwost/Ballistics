@@ -1,0 +1,136 @@
+{
+  "schema": "ballisticspec.s1.source-register.v1",
+  "frozen_utc": "2026-10-16T08:38:21.781856+00:00",
+  "protocol": {
+    "bytes": 10876,
+    "sha256": "85458CEC13070CA15958F2E407E4B9CE11FB95FAB7FEDB8C8FDCC2651FD638CD"
+  },
+  "records": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+      "bytes": 18315,
+      "sha256": "6921AFA81DD3D52858E6A7DE5CE183973D8F8B9793424A30571A1AC339B1FEA3",
+      "snapshot": "MonteCarloWezSimulator.kt.snapshot"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
+      "bytes": 27486,
+      "sha256": "9D120408A659893E1E7D65399D3A732D4CD5CDF6A7DBD4A049278B2B368ECDDB",
+      "snapshot": "SniperBallisticsSolver.kt.snapshot"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt",
+      "bytes": 27713,
+      "sha256": "A710B34CA1A19A37B380A5CD25D19242231A7666486C0DBCD2957F7195616534",
+      "snapshot": "VectorBallisticsEngine.kt.snapshot"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BryanLitzWezBenchmarkTest.kt",
+      "bytes": 7960,
+      "sha256": "8023C3F16CCEF7F0BFD4FF4D86C3937AD11422ED331E0E99282D016943A929F3",
+      "snapshot": "BryanLitzWezBenchmarkTest.kt.snapshot"
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
+      "bytes": 13208,
+      "sha256": "E18B1850033E14FA1051349C59BEF92444A22872F953851784A6F969676123BF",
+      "snapshot": "WezModels.kt.snapshot"
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/TargetContour.kt",
+      "bytes": 3026,
+      "sha256": "C5A9F7AEBFDDCAE8D7C948224F978DB0049BC989A1076AC7E2DFA705D9F18A53",
+      "snapshot": "TargetContour.kt.snapshot"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SimulateWezHitProbabilityUseCase.kt",
+      "bytes": 1223,
+      "sha256": "04C7CE0D18C0DD38C0061D0584835306811FAD63EB8A43B34E2E664473427E95",
+      "snapshot": "SimulateWezHitProbabilityUseCase.kt.snapshot"
+    },
+    {
+      "path": "docs/audits/math/reference/sniper_point_mass_reference.py",
+      "bytes": 8360,
+      "sha256": "76B4076740554DA26A7B849BCF6E2F97FC9846DECBA71391E07478F39BD1EE15",
+      "snapshot": "sniper_point_mass_reference.py.snapshot"
+    },
+    {
+      "path": "docs/audits/math/reference/sniper_point_mass_fixture.json",
+      "bytes": 5060,
+      "sha256": "3F431D1DF00E5E0A597AF97D63A244A89DAD3610CFB53253E52A4100CF35021D",
+      "snapshot": "sniper_point_mass_fixture.json.snapshot"
+    },
+    {
+      "path": "docs/audits/math/reference/jbm_mcg1.txt",
+      "bytes": 956,
+      "sha256": "0E40F44240ABC62427065D5BF2DB67FE4522A093E8A9A6C839F2ACC930074635",
+      "snapshot": "jbm_mcg1.txt.snapshot"
+    },
+    {
+      "path": "docs/audits/math/reference/w04-bryan-litz-final-postrepair.xml",
+      "bytes": 9892,
+      "sha256": "D42581691F51DD6F0DD455A4E3E34F64D0548F71F4D8B99153E0B21E58C82DBD",
+      "snapshot": "w04-bryan-litz-final-postrepair.xml.snapshot"
+    },
+    {
+      "path": "docs/audits/math/reference/w04-historical-bryan-litz-diagnostic.xml",
+      "bytes": 9939,
+      "sha256": "CE489FAE2F9E0702D62BD82D790EBE70645C1E7D1F09A0E4176B48B5C4DFD720",
+      "snapshot": "w04-historical-bryan-litz-diagnostic.xml.snapshot"
+    },
+    {
+      "path": "docs/audits/math/reference/w06-wilson-reference-postextract.xml",
+      "bytes": 1160,
+      "sha256": "BF69476C35F7DCD5FAF070E868412F1D9ECFFC4AD9BAC8EEDFDC29FD7E7FB5FB",
+      "snapshot": "w06-wilson-reference-postextract.xml.snapshot"
+    }
+  ],
+  "primary_sources": [
+    {
+      "id": "AB068",
+      "url": "https://appliedballisticsllc.com/wp-content/uploads/2019/11/Applied-Ballistics-Analytics-User-Manual.pdf",
+      "version": "Build068; printed pp18-20",
+      "consulted_utc_date": "2026-10-16",
+      "scope": "Uncertainty convention qualification only; p18 narrative approximately 95 percent, p19 Table3 labels one sigma. No support for inherited exact bands.",
+      "capture": "Live web text inspected; p19 PDF screenshot requested. No byte-pinned PDF download retained; metadata/URL citation only."
+    },
+    {
+      "id": "NWS",
+      "url": "https://forecast.weather.gov/glossary.php?word=wind",
+      "version": "Live glossary retrieved 2026-10-16; no fixed version",
+      "scope": "Wind FROM convention, observation averaging versus peak gust; no universal gust ratio",
+      "capture": "Live web text inspected; no byte-pinned HTML retained."
+    },
+    {
+      "id": "NIST-Wilson",
+      "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+      "version": "Existing primary control in protected evidence.md WEZ statistics",
+      "scope": "Wilson score interval; reused provenance, not new discovery"
+    },
+    {
+      "id": "JBM-G1",
+      "url": "https://jbmballistics.com/ballistics/downloads/text/mcg1.txt",
+      "version": "Pinned existing 79-node BRL/JBM G1 table",
+      "scope": "Mach/Cd nodes; exact raw bytes in snapshot"
+    },
+    {
+      "id": "NASA-drag",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/",
+      "version": "Existing primary provenance in evidence.md",
+      "scope": "Drag law only, not calibrated WEZ gains"
+    },
+    {
+      "id": "Sierra-BC",
+      "url": "https://www.sierrabullets.com/wp-content/uploads/2018/10/the_ballistic_coefficient.pdf",
+      "version": "Existing primary provenance in evidence.md",
+      "scope": "Conventional G-model BC normalization"
+    },
+    {
+      "id": "SciPy",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html",
+      "version": "Execution package pinned1.18.0; existing official reference",
+      "scope": "DOP853 high precision integrator; not field validation"
+    }
+  ],
+  "independence": "Application snapshots are source/API qualification only. Numerical solver is existing independently formulated SciPy reference; no Kotlin solver code is translated or invoked. Newly derived Gaussian/wind/Wilson controls use mathematical distributions, not application outputs."
+}

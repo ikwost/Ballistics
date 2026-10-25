@@ -1,0 +1,20 @@
+{
+  "samples_ns_unsorted": [
+    117829500,
+    86021500,
+    97333700,
+    146133200,
+    223775000,
+    135976600,
+    134688600,
+    84119500,
+    82409600
+  ],
+  "median_ms": 117.8295,
+  "lower_p90_index7_ms": 146.1332,
+  "min_ms": 82.4096,
+  "max_ms": 223.775,
+  "environment_output": "PROBE_ENV java.version=21.0.7 java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium java.home=C:\\Users\\ikwos\\.gradle\\jdks\\eclipse_adoptium-21-amd64-windows.2 os.name=Windows 11 os.arch=amd64 host=ELIYAHUOST robolectric.sdk=34 graphics.mode.property=unset(default)\nBITMAP_PROBE 2048_source_2047_quad n=9 median_ms=117.829500 p90_ms=146.133200 min_ms=82.409600 max_ms=223.775000 samples_ns=117829500,86021500,97333700,146133200,223775000,135976600,134688600,84119500,82409600 native_allocations=NOT_RUN\n",
+  "native_allocations": "NOT_RUN",
+  "scope": "Normal source orientation; full decode/warp/encode wall-clock onSDK34 desktop; not reflection-specific/hardware throughput or causal evidence"
+}

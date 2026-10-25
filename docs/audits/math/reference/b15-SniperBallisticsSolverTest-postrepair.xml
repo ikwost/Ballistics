@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-10-07T13:29:48.935Z" hostname="ELIYAHUOST" time="0.112">
+  <properties/>
+  <testcase name="solve computes realistic 3DOF firing solution for 308 Win at 500m" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.043"/>
+  <testcase name="solve applies True Click Value turret calibration scaling" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.008"/>
+  <testcase name="solve decouples moving target lead from physical turret dial clicks" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.006"/>
+  <testcase name="calculateCoriolisAndEotvosMil calculates directional hemisphere and azimuth shifts" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.0"/>
+  <testcase name="solve accounts for rifle cant angle error" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.007"/>
+  <testcase name="vertical Coriolis is included once in the integrated elevation" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.005"/>
+  <testcase name="solve with MOA turret increment calculates quarter-MOA clicks and flags isMilOptic false" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.001"/>
+  <testcase name="calculateMovingTargetLeadMil calculates proportional angular lead" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.001"/>
+  <testcase name="calculateGyroscopicStabilitySg calculates realistic stability factor across barrel twist rates" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.0"/>
+  <testcase name="getDragCoefficient returns accurate values for G1 and G7 across Mach transitions" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.0"/>
+  <testcase name="calculateSpinDriftMil deflects right for right-hand twist barrels" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.0"/>
+  <testcase name="computeAtmosphere at high altitude low pressure calculates positive density altitude" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.001"/>
+  <testcase name="unreached sniper range fails instead of labeling the terminal state as the target" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.007"/>
+  <testcase name="nonfinite and nonpositive sniper ranges fail and a later valid range recovers" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.004"/>
+  <testcase name="MonteCarloWezSimulator generates packed 2D dispersion impact coordinates" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.019"/>
+  <testcase name="computeAtmosphere calculates correct air density and speed of sound at standard sea level" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.0"/>
+  <testcase name="wind from cardinal clock directions maps to physical air velocity" classname="com.eli.ballisticspec.domain.util.SniperBallisticsSolverTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

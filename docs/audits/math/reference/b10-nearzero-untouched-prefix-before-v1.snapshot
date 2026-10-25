@@ -1,0 +1,153 @@
+package com.eli.ballisticspec.domain.util
+
+import com.eli.ballisticspec.core.model.BallisticTrajectoryParams
+import com.eli.ballisticspec.core.model.BallisticTrajectoryResult
+import com.eli.ballisticspec.core.model.DenseTrajectoryPoint
+import com.eli.ballisticspec.core.model.TrajectoryPoint
+import com.eli.ballisticspec.core.model.DragModel
+import com.eli.ballisticspec.core.model.isMetric
+import kotlin.math.abs
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.roundToInt
+import kotlin.math.sin
+
+/**
+ * Pure Domain Physics Utility for Exterior Ballistic Trajectory Calculations.
+ * Uses point-mass aerodynamic drag & gravity drop integration for accurate trajectory calculation.
+ */
+object BallisticTrajectoryMath {
+
+    private const val GRAVITY_MPS2 = 9.80665f // m/s^2
+    private const val STANDARD_AIR_DENSITY_KG_M3 = 1.225
+    private const val BC_LB_IN2_TO_KG_M2 = 703.069579639159
+    private const val GRAIN_TO_KG = 0.00006479891f // 1 grain = 6.479891e-5 kg
+
+    /**
+     * Compute full trajectory result for given parameters and distance list
+     * using a single-pass continuous numerical integration.
+     */
+    fun calculateTrajectory(params: BallisticTrajectoryParams): BallisticTrajectoryResult {
+        require(params.muzzleVelocityMps.isFinite() && params.muzzleVelocityMps > 0f)
+        require(params.ballisticCoefficientG1.isFinite() && params.ballisticCoefficientG1 > 0f)
+        require(params.zeroDistance.isFinite() && params.zeroDistance > 0f)
+        require(params.totalSightHeightInches.isFinite() && params.totalSightHeightInches >= 0f)
+        require(params.customDistances.all { it.isFinite() && it > 0f })
+        // Clamp parameters to realistic physical bounds for safe math
+        val v0Mps = params.muzzleVelocityMps.coerceIn(50f, 2000f)
+        val bcG1 = params.ballisticCoefficientG1.coerceIn(0.01f, 1.5f)
+        val sightHeightInches = params.totalSightHeightInches.coerceIn(0.1f, 10f)
+        val sightHeightMeters = UnitConverterUtil.inchesToCm(sightHeightInches) / 100f
+
+        val zeroDistanceMeters = params.zeroDistanceMeters
+        require(zeroDistanceMeters.isFinite() && zeroDistanceMeters >= 0.001f)
+        val isMetric = params.unitSystem.isMetric
+
+        // Bullet mass in kg from exact bulletWeightGrains
+        val bulletWeightGrains = if (params.bulletWeightGrains > 1f) {
+            params.bulletWeightGrains
+        } else {
+            params.ammoPreset.defaultGrain.toFloat()
+        }
+        val bulletMassKg = bulletWeightGrains * GRAIN_TO_KG
+        require(bulletMassKg.isFinite() && bulletMassKg > 0f) { "Bullet mass is not representable" }
+
+        // 1. Solve initial bore angle theta_bore so bullet hits LOS (y=0) at zeroDistanceMeters
+        val thetaBore = solveBoreAngle(v0Mps, bcG1, sightHeightMeters, zeroDistanceMeters)
+
+        // 2. Determine distance points to calculate
+        val defaultDistances = listOf(25f, 50f, 100f, 200f, 300f)
+        val allUserDistances = (defaultDistances + params.customDistances + params.zeroDistance)
+            .filter { it > 0f }
+            .distinct()
+            .sorted()
+
+        data class TargetSpec(
+            val distanceMeters: Float,
+            val displayDistance: Float,
+            val isZeroDistance: Boolean,
+            val isCustomDistance: Boolean
+        )
+
+        val targetSpecs = allUserDistances.map { userDist ->
+            val distM = if (isMetric) userDist else UnitConverterUtil.convertYardsToMeters(userDist)
+            TargetSpec(
+                distanceMeters = distM,
+                displayDistance = userDist,
+                isZeroDistance = abs(userDist - params.zeroDistance) < 0.05f,
+                isCustomDistance = userDist in params.customDistances
+            )
+        }
+
+        val maxDistM = (targetSpecs.maxOfOrNull { it.distanceMeters } ?: 300f).coerceAtLeast(100f)
+        val denseStepM = (maxDistM / 120f).coerceIn(0.5f, 5f)
+
+        // 3. Single-pass Continuous Simulation
+        val dt = 0.00025f // 0.25 ms keeps Euler outputs within the pinned range tolerances
+        var x = 0.0f
+        var y = -sightHeightMeters
+        var vx = v0Mps * cos(thetaBore)
+        var vy = v0Mps * sin(thetaBore)
+        var t = 0.0f
+        var stepCount = 0
+
+        val denseCurvePoints = mutableListOf<DenseTrajectoryPoint>()
+        var nextDenseDist = 0.0f
+
+        val discretePoints = mutableListOf<TrajectoryPoint>()
+        var targetDistIdx = 0
+
+        var maxDevMeters = -999f
+        var apexDistMeters = 0f
+        var nearZeroMeters: Float? = null
+
+        // Record initial origin dense point at d=0
+        val originDevCm = -sightHeightMeters * 100f
+        val originDevIn = UnitConverterUtil.cmToInches(originDevCm)
+        denseCurvePoints.add(
+            DenseTrajectoryPoint(
+                distance = 0f,
+                deviationCm = originDevCm,
+                deviationInches = originDevIn,
+                remainingVelocityMps = v0Mps,
+                remainingVelocityFps = UnitConverterUtil.mpsToFps(v0Mps),
+                flightTimeMs = 0f,
+                elevationMOA = 0f,
+                elevationMIL = 0f
+            )
+        )
+        nextDenseDist += denseStepM
+
+        while ((x <= maxDistM + denseStepM + 1.0f) && (t < 12.0f)) {
+            val v = hypot(vx.toDouble(), vy.toDouble()).toFloat()
+            val mach = v / 340.29f
+            val cd = VectorBallisticsEngine.getDragCoefficient(mach, DragModel.G1)
+            val dragAcc = (Math.PI * STANDARD_AIR_DENSITY_KG_M3 * cd.toDouble() *
+                v.toDouble() * v.toDouble() / (8.0 * BC_LB_IN2_TO_KG_M2 * bcG1)).toFloat()
+
+            val ax = -dragAcc * (vx / v)
+            val ay = -GRAVITY_MPS2 - dragAcc * (vy / v)
+
+            val prevX = x
+            val prevY = y
+            val prevV = v
+            val prevT = t
+
+            vx += ax * dt
+            vy += ay * dt
+
+            x += vx * dt
+            y += vy * dt
+            stepCount++
+            t = stepCount * dt
+
+            val currV = hypot(vx.toDouble(), vy.toDouble()).toFloat()
+
+            // Track Apex (Max Ordinate)
+            if (y > maxDevMeters) {
+                maxDevMeters = y
+                apexDistMeters = x
+            }
+
+            // Track Near Zero crossover

@@ -1,0 +1,111 @@
+{
+  "status": "U04 bounded velocity documentation frozen; final high review pending. Source/test high PASS.",
+  "source_packet_sha256": "7A3AE5D6BE815C55F7CF568F456C9A2214D8E6C8097BA0EF90F8C699E00CA27D",
+  "source50_pins": "All unchanged",
+  "prefixes": [
+    {
+      "path": "docs/audits/math/report.md",
+      "before_snapshot": "docs/audits/math/reference/u04-doc-before-report.md.snapshot",
+      "before_sha256": "9C69FFE76C7E324085B33138655B45672574DA308450306A0F1B381C695E819F",
+      "after_sha256": "06F17991640A5BEC5FA5AB69A1AF4DA31A6C636A6D70D82E1D6C3B87F352C36A",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u04-doc-report.md.diff"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "before_snapshot": "docs/audits/math/reference/u04-doc-before-evidence.md.snapshot",
+      "before_sha256": "4EC252E0A7514567385B2223B05B7A6E99C044CABE18A92FC901FC240FC91A85",
+      "after_sha256": "D7BA023B20775875AF0A42ED5A2343AAAA3E70E467C7E7123842CD5BEF7132BC",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u04-doc-evidence.md.diff"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "before_snapshot": "docs/audits/math/reference/u04-doc-before-inventory.md.snapshot",
+      "before_sha256": "284EC1F24BD124007EF0399D2D122447F44D55B582989B3C29B69C8615474B4F",
+      "after_sha256": "4DE569D4DE3C864E9DF2A8F6BC959B95D259FC7054D6B9EBBB97E369934309F9",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u04-doc-inventory.md.diff"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "before_snapshot": "docs/audits/math/reference/u04-doc-before-audit-remediation.md.snapshot",
+      "before_sha256": "FC5D2A43F1654A84338696E653F73845B879F5A48F4C06151ED343E05AE44A1A",
+      "after_sha256": "426DFD9ACDFFA5B83191575EF408262C3D2838D849314550C6E570378AA96D36",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u04-doc-audit-remediation.md.diff"
+    },
+    {
+      "path": "docs/features/favorites-profiles.md",
+      "before_snapshot": "docs/audits/math/reference/u04-doc-before-favorites-profiles.md.snapshot",
+      "before_sha256": "0C3E6098FF18E22F3E2BB255463320C751106E5A35C08EC38B9114A27492C433",
+      "after_sha256": "82B42F7DEF085F3D6CDF907A1279B868384E615F3E4F08D09AD94CAE0FF2BFB4",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u04-doc-favorites-profiles.md.diff"
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "before_snapshot": "docs/audits/math/reference/u04-doc-before-implementation-status.md.snapshot",
+      "before_sha256": "7D9D28F7297E32628C1F1C5A4948A0ABF06630DAD48D174030208280445B7DC8",
+      "after_sha256": "B17C352685E5B3946E2C559DE07CBE0CDBAD11FA21E3758FDC23746B2CCE9C68",
+      "prefix_preserved": true,
+      "diff": "docs/audits/math/reference/u04-doc-implementation-status.md.diff"
+    }
+  ],
+  "protected": [
+    {
+      "packet": "u23-final-source-review-packet.json",
+      "sha256": "5A09ABC22599B8E0117AEC54705AFFBA71EE88660F272B33165B3E3915763522",
+      "pins_checked": 66,
+      "approved_exceptions": [
+        {
+          "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
+          "reason": "Previously high-approved U04 current source counterpart"
+        }
+      ],
+      "other_mismatches": 0
+    },
+    {
+      "packet": "u23-documentation-corrected-review-packet.json",
+      "sha256": "16C859E15F874E7324A56BA7D21803A7EDD0441B1B2215A07C605A9A74309BA4",
+      "pins_checked": 11,
+      "approved_exceptions": [
+        {
+          "path": "docs/audits/math/evidence.md",
+          "reason": "Authorized append; exact prior prefix retained"
+        }
+      ],
+      "other_mismatches": 0
+    },
+    {
+      "packet": "o05-final-source-review-packet.json",
+      "sha256": "23094A4EB9340CC02869BC6621298F51D7AAC3296372E8ECA40A476F9088FB50",
+      "pins_checked": 50,
+      "approved_exceptions": [
+        {
+          "path": "docs/audits/math/reference/o05-index-green-helper-output.txt",
+          "reason": "Previously approved historical log encoding archive"
+        },
+        {
+          "path": "docs/audits/math/reference/o05-native-green-helper-output.txt",
+          "reason": "Previously approved historical log encoding archive"
+        }
+      ],
+      "other_mismatches": 0
+    },
+    {
+      "packet": "w08-ui-final-review-packet.json",
+      "sha256": "9BBD1196D2D5D9508C59A186A2A81FBC3ED3BFD7783D3BD8CC770982ABEB4D72",
+      "pins_checked": 636,
+      "approved_exceptions": [],
+      "other_mismatches": 0
+    }
+  ],
+  "gates": {
+    "verify_docs_exit": 0,
+    "git_diff_check_exit": 0
+  },
+  "all_stream_summary": "Docs: 150; references: 1318; explicit resources: 0; referenced test files: 18; modules: 22; roles: 7\nOKF project: 33 concepts, 0 failures\nPASS: local documentation structure and references. Application tests, remote links and numerical behavior were not executed.",
+  "current_case_count": 102,
+  "scope": "Bounded velocity helpers/form actions only; distance parsing/storage meanings and entire audit remain open. No application/test/resource/build edits or reruns during docs."
+}

@@ -1,0 +1,6 @@
+Command: & ./scripts/agent/run_test.ps1 -Class ProfileDraftStabilityCoherenceTest -Module :feature:favorites:impl -q
+Exit: 1
+Outcome: INFRASTRUCTURE; Gradle/test execution did not start.
+gradlew.bat : Access is denied.
+run_test.ps1:20 char:17
+FAIL: ProfileDraftStabilityCoherenceTest (unit)

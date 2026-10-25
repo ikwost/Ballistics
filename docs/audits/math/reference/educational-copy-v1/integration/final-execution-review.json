@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-10-19T10:55:31.532612+00:00",
+  "reviewer": "/root/failure_routes_high_fresh",
+  "context": "Same HIGH reviewer context reused after the fresh 25-file assignment; this followup is not a newly spawned clean-context review",
+  "status": "APPROVE_BOUNDED_EXISTING_EXECUTION_EVIDENCE",
+  "native_execution_review": {
+    "status": "APPROVE_BOUNDED_194_NATIVE_CASES",
+    "total": 194,
+    "rows": [
+      {
+        "attempt": "native-physical-1",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationPhysicalCopyTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "native_exit": 0,
+        "xml_timestamp": "2026-10-19T10:34:30.629Z",
+        "start": "2026-10-19T10:33:57.0498323Z",
+        "end": "2026-10-19T10:34:34.5528371Z",
+        "xml_sha256": "7c9da887c77199e2a4a1cc58a152fc5b891fd6a3b48e1e6350255d775a845e36",
+        "source_pre_post_equal": true,
+        "raw_archive_exact": true,
+        "utf8_decoded_not_raw_identical": true
+      },
+      {
+        "attempt": "native-semantic-1",
+        "class": "com.eli.ballisticspec.util.ResourcePresentationSemanticTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "native_exit": 0,
+        "xml_timestamp": "2026-10-19T10:41:53.512Z",
+        "start": "2026-10-19T10:41:51.2437282Z",
+        "end": "2026-10-19T10:41:56.5108557Z",
+        "xml_sha256": "7e5710d7215c4eb6a7106087a4c536399e024f6ed6ac100f4b4258ac4f8a5794",
+        "source_pre_post_equal": true,
+        "raw_archive_exact": true,
+        "utf8_decoded_not_raw_identical": true
+      },
+      {
+        "attempt": "native-parity-1",
+        "class": "com.eli.ballisticspec.util.AllLanguagesStringParityTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "native_exit": 0,
+        "xml_timestamp": "2026-10-19T10:42:28.806Z",
+        "start": "2026-10-19T10:42:26.7749502Z",
+        "end": "2026-10-19T10:42:32.0504300Z",
+        "xml_sha256": "21d78f84181893eba0f5441fdb33732bd0bef8c81ae0934f1282ebed78b33745",
+        "source_pre_post_equal": true,
+        "raw_archive_exact": true,
+        "utf8_decoded_not_raw_identical": true
+      },
+      {
+        "attempt": "native-distance-withdrawal-1",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+        "tests": 118,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "native_exit": 0,
+        "xml_timestamp": "2026-10-19T10:43:25.338Z",
+        "start": "2026-10-19T10:43:20.9002398Z",
+        "end": "2026-10-19T10:43:39.0951446Z",
+        "xml_sha256": "3ab4a91a7fa5255998c841f52ddf27c70e04f7925121883ae3506469ab76b31a",
+        "source_pre_post_equal": true,
+        "raw_archive_exact": true,
+        "utf8_decoded_not_raw_identical": true
+      },
+      {
+        "attempt": "native-distance-caller-1",
+        "class": "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
+        "tests": 59,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "native_exit": 0,
+        "xml_timestamp": "2026-10-19T10:44:07.570Z",
+        "start": "2026-10-19T10:44:03.8063462Z",
+        "end": "2026-10-19T10:44:25.0078524Z",
+        "xml_sha256": "34d11226c6ed5b238893371874f5b93cf3916cd1a472d6f6188687f7c49925e9",
+        "source_pre_post_equal": true,
+        "raw_archive_exact": true,
+        "utf8_decoded_not_raw_identical": true
+      }
+    ],
+    "all_763_protected_current_unchanged": true,
+    "all_766_source_manifest_current_unchanged": true,
+    "current_index_unchanged": true,
+    "verify_strings_temp": {
+      "path": "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec-copy-strings-c210b756fbe347c690060fbf477b854d.txt",
+      "exists": true,
+      "sha256": "68cf344c7d9d9ccd8df4c3610bb93c07e541a513795e432cc5bfb15434b6ea07",
+      "raw_encoding": "utf-16",
+      "text": "PASS: 75 resource files, 761 keys; argument signatures and required aliases.\r\n",
+      "exit_qualification": "Parent-attributed exit0; logfile contains PASS summary only"
+    },
+    "limits": [
+      "No native rerun by reviewer",
+      "Captured fresh XML, suite outcomes and native exit codes only",
+      "Quiet merged runner summaries, not complete Gradle stdout/stderr",
+      "No performance, science, translation fluency or RTL/device rendering claim"
+    ]
+  },
+  "source_delta_review": {
+    "kotlin_nonowned_bytes_unchanged": true,
+    "exact_changed_branches": 8,
+    "h04_original_sha256": "963a54cfeff03e3b833475d8100644a7017b10da6e0e56f3179ad410322bf22a",
+    "h04_corrected_sha256": "0c082f9921c151a85acd6ee7523b34d633df0029cc22b80b1548ce089bf38d66",
+    "h04_replacement_only": true,
+    "h04_correction_metadata": {
+      "scope": "One typography correction only; original report and frozen evidence-manifest remain byte-identical. Corrected report supersedes the literal range typo only.",
+      "original": "docs/audits/math/reference/h04-fresh-owner-restore-v1/result-supplement.md",
+      "original_sha256": "963a54cfeff03e3b833475d8100644a7017b10da6e0e56f3179ad410322bf22a",
+      "corrected": "docs/audits/math/reference/h04-fresh-owner-restore-v1/result-supplement-corrected.md",
+      "corrected_sha256": "0c082f9921c151a85acd6ee7523b34d633df0029cc22b80b1548ce089bf38d66",
+      "original_literal": "100?2000 m/s",
+      "corrected_literal": "100-2000 m/s",
+      "verification": "No test rerun or new source/science claim."
+    }
+  },
+  "evidence_pins": [
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-physical-1/native-outcome.json",
+      "bytes": 496,
+      "sha256": "df769e5da6cd7f4aa4030cc068b5266527379f88bccbf3f2d1d1221fdc9806de"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-physical-1/test-result.xml",
+      "bytes": 1382,
+      "sha256": "7c9da887c77199e2a4a1cc58a152fc5b891fd6a3b48e1e6350255d775a845e36"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-physical-1/pre-pins.json",
+      "bytes": 211482,
+      "sha256": "bb2b443273b0ed9297a24fc005478cbb60b6691b25e2ca1af18269c30ab51c54"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-physical-1/post-pins.json",
+      "bytes": 211482,
+      "sha256": "bb2b443273b0ed9297a24fc005478cbb60b6691b25e2ca1af18269c30ab51c54"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-physical-1/native-output-raw.zip",
+      "bytes": 226,
+      "sha256": "918ff87ae91daf9156c5c93e72a84ef37eb766aff1e42b89ecfd91ae6cd56260"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-physical-1/native-output-view.txt",
+      "bytes": 57,
+      "sha256": "d6a8a7d9e59820b61e8b1982d5809660ade40733eae696ee57887d0298575dc1"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-physical-1/output-encoding.json",
+      "bytes": 417,
+      "sha256": "0df4ed3e9ab8cdde04de8ae67de6bb7ddfc091fea024f77386da4aa48682bed9"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-semantic-1/native-outcome.json",
+      "bytes": 492,
+      "sha256": "a2a819544cc199ceab92f4815fdd15135e8f6cbf6bf985ddaf1a8ef4d05c0c6a"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-semantic-1/test-result.xml",
+      "bytes": 1462,
+      "sha256": "7e5710d7215c4eb6a7106087a4c536399e024f6ed6ac100f4b4258ac4f8a5794"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-semantic-1/pre-pins.json",
+      "bytes": 211482,
+      "sha256": "bb2b443273b0ed9297a24fc005478cbb60b6691b25e2ca1af18269c30ab51c54"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-semantic-1/post-pins.json",
+      "bytes": 211482,
+      "sha256": "bb2b443273b0ed9297a24fc005478cbb60b6691b25e2ca1af18269c30ab51c54"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-semantic-1/native-output-raw.zip",
+      "bytes": 220,
+      "sha256": "6f59f5f848e749abe4e87003809a6c5817dea3abc3c33740447fb5143fedecb4"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-semantic-1/native-output-view.txt",
+      "bytes": 53,
+      "sha256": "eeadbb9385a85f0a3d7f7c1620d8ffb72c932942c1fbbeb75baf1a221bd0af43"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-semantic-1/output-encoding.json",
+      "bytes": 417,
+      "sha256": "b1b8d8dd5260ec2b61069a0e83eb7239aa1c44634c0c1a5738c2afb0137c3d1f"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-parity-1/native-outcome.json",
+      "bytes": 488,
+      "sha256": "1e9df972d19670efd162a3176d9457becc5cff1535004c9e4f17fa81d68065fc"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-parity-1/test-result.xml",
+      "bytes": 932,
+      "sha256": "21d78f84181893eba0f5441fdb33732bd0bef8c81ae0934f1282ebed78b33745"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-parity-1/pre-pins.json",
+      "bytes": 211482,
+      "sha256": "bb2b443273b0ed9297a24fc005478cbb60b6691b25e2ca1af18269c30ab51c54"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-parity-1/post-pins.json",
+      "bytes": 211482,
+      "sha256": "bb2b443273b0ed9297a24fc005478cbb60b6691b25e2ca1af18269c30ab51c54"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-parity-1/native-output-raw.zip",
+      "bytes": 213,
+      "sha256": "19a2c53a1b4b52c78e386146a9bd3b80211c00cc363596b018d61b0982f5f1e1"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-parity-1/native-output-view.txt",
+      "bytes": 49,
+      "sha256": "ef70bdb73af0f4f6ece4f3c2e417ade1b2c99f53bea34f67da3b0b4845e20bb0"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-parity-1/output-encoding.json",
+      "bytes": 417,
+      "sha256": "f0474d35a4af3ed0d0c177c97636e3336f4f3ab3a3017f36c98ee516ca4003bf"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-distance-withdrawal-1/native-outcome.json",
+      "bytes": 502,
+      "sha256": "40343bad1868069ebf2f6b3b384bf1856c2759338eaeb024eb80359f1b6bc738"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-distance-withdrawal-1/test-result.xml",
+      "bytes": 18138,
+      "sha256": "3ab4a91a7fa5255998c841f52ddf27c70e04f7925121883ae3506469ab76b31a"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-distance-withdrawal-1/pre-pins.json",
+      "bytes": 211482,
+      "sha256": "bb2b443273b0ed9297a24fc005478cbb60b6691b25e2ca1af18269c30ab51c54"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-distance-withdrawal-1/post-pins.json",
+      "bytes": 211482,
+      "sha256": "bb2b443273b0ed9297a24fc005478cbb60b6691b25e2ca1af18269c30ab51c54"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-distance-withdrawal-1/native-output-raw.zip",
+      "bytes": 229,
+      "sha256": "a1316e0ed97e806b78cea0dd7c3d4a845d401c5d34f2a3f424f1f9b6703b487b"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-distance-withdrawal-1/native-output-view.txt",
+      "bytes": 63,
+      "sha256": "8e07087bf1e97d4704b64a2d502c05d2679e6f2c53765b0d0475205e69f9e642"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-distance-withdrawal-1/output-encoding.json",
+      "bytes": 417,
+      "sha256": "0b067c955de7ad7aa503a5a702344b0e4ca159dc87b99bc9f03b319b8d20ed9a"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-distance-caller-1/native-outcome.json",
+      "bytes": 498,
+      "sha256": "c73abc839ac679f5a89af2e7d622fbeb45b5a18fcd1c6ebec072953956e56a30"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-distance-caller-1/test-result.xml",
+      "bytes": 9137,
+      "sha256": "34d11226c6ed5b238893371874f5b93cf3916cd1a472d6f6188687f7c49925e9"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-distance-caller-1/pre-pins.json",
+      "bytes": 211482,
+      "sha256": "bb2b443273b0ed9297a24fc005478cbb60b6691b25e2ca1af18269c30ab51c54"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-distance-caller-1/post-pins.json",
+      "bytes": 211482,
+      "sha256": "bb2b443273b0ed9297a24fc005478cbb60b6691b25e2ca1af18269c30ab51c54"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-distance-caller-1/native-output-raw.zip",
+      "bytes": 228,
+      "sha256": "1c122af06a1993ae846889b5152eb74bc9f0492b9f57b5bf01411bd73d4f6de8"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-distance-caller-1/native-output-view.txt",
+      "bytes": 59,
+      "sha256": "967bbe88a365b8c470321abbfb9d192af3a8d41a33e31e8f76f479b754641be3"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/native-distance-caller-1/output-encoding.json",
+      "bytes": 417,
+      "sha256": "0644f72431b4b1b35a965971b3781e56fa167dfe0583b9570ad80b4c43621c74"
+    }
+  ],
+  "additional_input_pins": [
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/baseline.json",
+      "bytes": 170511,
+      "sha256": "13d6dd29a2a696ccb44fdecb25018b791a2339a76ad14d4d75bd86f05e6a5590"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/source-manifest.json",
+      "bytes": 171229,
+      "sha256": "f2d1dd0243e3d18a1d7bc6c0f12c9343f2441fb4154efb683186d10e2c558f45"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/baseline-kotlin-manifest.json",
+      "bytes": 506,
+      "sha256": "08a7e76a3d8d92b4bad86782e43c1cc0389caa57a1b2f0bcbfa8cb57000eded0"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/baseline-kotlin.zip",
+      "bytes": 13674,
+      "sha256": "e833c1c078375cd7cac54856c19480ae65a987c9af209393f09d5ae7f0043432"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/baseline-manifest.json",
+      "bytes": 14327,
+      "sha256": "32ce5bf7671e39b5ef4261c387c502e32fd993ea2b0149a009a8cc84f176f2df"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/baseline-strings.zip",
+      "bytes": 5298585,
+      "sha256": "4103139f75fbb3d66e01dd8b35c0558c3901e6b75623a8cce2e5dbda0eaecf56"
+    },
+    {
+      "path": "docs/audits/math/reference/educational-copy-v1/preservation-report.json",
+      "bytes": 29567,
+      "sha256": "f5282121d3922ee48a0ec6fb2f37394765b83c2733d00fbb1ab433e097858baa"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/result-typography-correction.json",
+      "bytes": 699,
+      "sha256": "4b07227c002bdebe005498d1ead9ac30f5e569ddf667fed3d5ea29f6022844a4"
+    }
+  ],
+  "retained_verify_strings": {
+    "raw_archive": {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/verify-strings-raw.zip",
+      "bytes": 240,
+      "sha256": "46d076f9be85abb64a29a5fb4010ad533868df32c30dbd557fc928b9d0ed953a"
+    },
+    "raw_entry": "verify-strings.raw",
+    "raw_sha256": "68cf344c7d9d9ccd8df4c3610bb93c07e541a513795e432cc5bfb15434b6ea07",
+    "detected_encoding": "utf-16",
+    "utf8_view": {
+      "path": "docs/audits/math/reference/educational-copy-v1/integration/verify-strings-utf8-view.txt",
+      "bytes": 78,
+      "sha256": "2a3c7647081704dda2501e65c327ef447a1559b7662c10684e2c27525a4d7511"
+    },
+    "qualification": "Closed parent-run merged PowerShell log preserved byte-exact inside ZIP; strict UTF8 decoded view is not raw-byte identical. Exit0 is parent-attributed; retained text independently records PASS75files761keys."
+  },
+  "verification_scope": "Read-only evidence review of five preexisting named-class native desktop executions, exactly194 cases; no rerun. Exact XML counts/classes/hashes/fresh start-end timestamps, native0, no skips, pinned sources/index and raw ZIP/decoded views independently checked.",
+  "h04_typography_approval": "APPROVE exact single literal replacement in a separately named corrected copy; original report raw hash remains exact. No H04 rerun or new science claim.",
+  "limits": [
+    "APPROVE ParameterExplanation is source routing only; other dynamic catalog wording/physical numbers remain qualified",
+    "Resource reviewed-exclusion applies only to executable-formula screening; U19/U24 math data, physical bounds/labels, semantic and translation obligations remain REVIEW",
+    "No scientific PASS, hardware/device/RTL, translation fluency, performance or release approval",
+    "Native194 is evidence review of existing five executions, not a reviewer rerun; quiet merged summaries are not full Gradle stdout/stderr",
+    "verify_strings exit0 is parent-attributed; the retained closed UTF16 log independently records75files761keys PASS",
+    "No sources, routes, canonical matrix/authority/index, tests or tooling changed by this packaging"
+  ],
+  "original_message_byte_identity": "UNAVAILABLE"
+}

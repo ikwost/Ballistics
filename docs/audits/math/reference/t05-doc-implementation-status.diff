@@ -1,0 +1,13 @@
+--- docs/architecture/implementation-status.md before
++++ docs/architecture/implementation-status.md appended
+@@ -221,3 +221,10 @@
+ [T17/T04 checkpoint](../audits/math/report.md#t17-and-t04-physical-direction-glyph-checkpoint-2026-10-10) has high bounded source/test PASS. Physical LEFT/RIGHT and CW/CCW glyphs in full/compact target correction and photo sidebar no longer follow ambient RTL mirroring. Navigation Undo still mirrors; explicit CCW flip, up/down, zero/NONE, callbacks, layout and numerical state are unchanged. Adequate seven RTL rendering failures across three files become native 12 PASS, with existing rotation 3/coordinate 4 PASS. Five controls and confirm/photo callback assertions already pass baseline; earlier mdpi backdrop/minimum-pixel/false-negative limitations are qualified separately.
+ 
+ This closes the presentation subset only. T17 quantization/ties/nonfinite/T16 integration, T04 zero-canvas/reinit and wider APP-01/APP-08 work remain. Controlled desktop composition does not certify device touch/full-screen language integration or physical correction accuracy. Static icon choice is source-inspected; UI runtime/allocation, device evidence and DI correctness under the temporary compiler-safety bypass are NOT_RUN. U04 final docs have high PASS, superseding pending prose chronologically while retaining frozen snapshots and 102-case history. Final current-source reconciliation and the entire audit remain unfinished; this documentation stage requires separate high review.
++
++
++## APP-01 image-space nearest calibration pin, 2026-10-10
++
++[T05 checkpoint](../audits/math/report.md#t05-image-space-calibration-pin-checkpoint-2026-10-10) has high bounded source/test PASS. CALIBRATE_SCALE now consumes current captured image aspect through an explicit additive overload, preserving the old two-argument ABI/body. Double image-relative squared distances select the nearest normalized reference point, with <= P1 ties and unchanged initial placement. VM 27/2 actual RED becomes unchanged 27 PASS; core legacy four plus seven FIRST-coverage analytical methods pass 11. No point/separation/rotation/reinit policy, resource or schema changes.
++
++T17/T04 presentation docs now have high PASS; their historical pending metadata is retained. Existing 102 cases and original matrices remain. This closes only the nearest-pin subset, not wider APP-01/APP-08/T05 behavior. Constant arithmetic is source-inspected; runtime/allocation, physical-device interaction, DI and physical-calibration accuracy remain NOT_RUN. Current documentation awaits separate review, and final audit reconciliation remains unfinished.

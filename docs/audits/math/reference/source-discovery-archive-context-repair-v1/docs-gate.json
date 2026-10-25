@@ -1,0 +1,13 @@
+{
+  "command": "& ./scripts/agent/verify_docs.ps1",
+  "status": "FAIL",
+  "exitCode": 1,
+  "exitCodeAuthority": "Native execution tool result exit1 after terminating PowerShell exception; script did not reach its own explicit exit.",
+  "startedUtc": null,
+  "endedUtc": null,
+  "timestampQualification": "Original capture assignment terminated before receipt write; exact UTC boundaries unavailable. No fabricated timestamps.",
+  "recordedUtc": "2026-10-15T17:21:07.382512+00:00",
+  "log": "docs-gate.failure-transcription.log",
+  "captureQualification": "Exact exception text transcribed from tool result; original all-stream capture was interrupted. Subsequent read-only bounded target diagnostic is docs-gate-diagnostic.json.",
+  "failureScope": "Preserved prior recovery TXT absolute Markdown target; no scanner or new-scope report failure detected. Frozen packet left unchanged."
+}

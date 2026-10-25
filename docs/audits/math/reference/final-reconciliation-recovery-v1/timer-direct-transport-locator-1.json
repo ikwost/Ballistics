@@ -1,0 +1,10 @@
+{
+  "session": "C:/Users/ikwos/.codex/sessions/2026/10/15/rollout-2026-10-15T09-02-22-01a13e27-90a7-79b2-b365-45c04f2d0f03.jsonl",
+  "physicalLine": 1110,
+  "ordinal": 1109,
+  "rawLFsha256": "5c75a05d029a1f0a6057cbe28fbf6e7ba123493e3b345fe36fcb17889a508bcb",
+  "record": "docs/audits/math/reference/final-reconciliation-recovery-v1/timer-direct-transport-record-1.jsonl.snapshot",
+  "classification": "NON_AUTHORITATIVE_SEARCH_TOOL_ECHO",
+  "excludedFromRoutingProof": true,
+  "explanation": "Matched the search query text in functions.exec, not a reviewer message; no original/transport approval inferred."
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.BallisticEnergyBoundaryTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-12T10:17:30.297Z" hostname="ELIYAHUOST" time="0.22">
+  <properties/>
+  <testcase name="rimfireFallbacksPreserveExactEnergyBits" classname="com.eli.ballisticspec.domain.util.BallisticEnergyBoundaryTest" time="0.052"/>
+  <testcase name="ordinaryRequiredRawGrainRemainsFinite" classname="com.eli.ballisticspec.domain.util.BallisticEnergyBoundaryTest" time="0.001"/>
+  <testcase name="infiniteRawGrainRejectsBeforePublishingRows" classname="com.eli.ballisticspec.domain.util.BallisticEnergyBoundaryTest" time="0.001"/>
+  <testcase name="actualUseCaseRejectsFiniteOverflowThenRecovers" classname="com.eli.ballisticspec.domain.util.BallisticEnergyBoundaryTest" time="0.11"/>
+  <testcase name="massScalingPreservesEveryNonenergyRowAndDensePoint" classname="com.eli.ballisticspec.domain.util.BallisticEnergyBoundaryTest" time="0.002"/>
+  <testcase name="actualUseCaseRejectsInvalidThenRecovers" classname="com.eli.ballisticspec.domain.util.BallisticEnergyBoundaryTest" time="0.003"/>
+  <testcase name="finiteGrainWithUnrepresentableEnergyRejects" classname="com.eli.ballisticspec.domain.util.BallisticEnergyBoundaryTest" time="0.002"/>
+  <testcase name="hugeButRepresentableSoftwareControlRemainsFinite" classname="com.eli.ballisticspec.domain.util.BallisticEnergyBoundaryTest" time="0.001"/>
+  <testcase name="win308FallbacksPreserveExactEnergyBits" classname="com.eli.ballisticspec.domain.util.BallisticEnergyBoundaryTest" time="0.008"/>
+  <testcase name="legacyProfileInfinityThroughResolverRejectsThenRecovers" classname="com.eli.ballisticspec.domain.util.BallisticEnergyBoundaryTest" time="0.033"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

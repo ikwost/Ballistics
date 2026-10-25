@@ -1,0 +1,89 @@
+{
+  "results": [
+    {
+      "stage": "w11-helper-final-green",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingRangeBoundaryTest",
+      "tests": "27",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-11T17:14:07.592Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.022",
+      "native_exit": 0,
+      "actual_doFirst_false": 9
+    },
+    {
+      "stage": "w11-display-final-green",
+      "name": "com.eli.ballisticspec.ui.sniper.SniperMillingDisplayTest",
+      "tests": "21",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-11T17:15:28.053Z",
+      "hostname": "ELIYAHUOST",
+      "time": "12.138",
+      "native_exit": 0,
+      "actual_doFirst_false": 22
+    },
+    {
+      "stage": "w11-viewmodel-final-compat",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.SniperViewModelTest",
+      "tests": "33",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-11T17:18:22.263Z",
+      "hostname": "ELIYAHUOST",
+      "time": "1.906",
+      "native_exit": 0,
+      "actual_doFirst_false": 9
+    }
+  ],
+  "total_selected_final": 81,
+  "excluded_native_method": "com.eli.ballisticspec.ui.sniper.SniperMillingDisplayTest.hudMillingAppliesCanonicalMetersAndDismissAction",
+  "selected_native_methods": [
+    "cardNegativeInfinityUsesUnavailableHeader",
+    "cardIntSafeMetersWithUnsafeYardsDoesNotShowTransitZero",
+    "invalidSliderPresentationRetainsCanonicalStateAndRecoversWithoutEmission",
+    "cardZeroRetainsExistingCanonicalStateFormatting",
+    "hudLandscapeLargeDoesNotShowTransitSentinel",
+    "cardYardFloatOverflowStillDisplaysFinitePromotedValue",
+    "cardBelowIntDoesNotShowSaturatedOrSentinelIntegers",
+    "hudOrdinaryYardsRetainsExistingConverter",
+    "hudIntSafeMetersWithUnsafeYardsDoesNotShowTransitZero",
+    "hudPortraitLargeDoesNotShowTransitSentinel",
+    "hudLandscapeNanDoesNotCrashOrFabricateRange",
+    "cardPositiveInfinityUsesUnavailableHeader",
+    "hudPortraitNanDoesNotCrashOrFabricateRange",
+    "hudPortraitInfinityDoesNotFabricateRange",
+    "cardNegativeFiniteRetainsExistingCanonicalStateFormatting",
+    "hudExistingPresetPublishesFiveHundredEightMetersAndDismisses",
+    "cardNanUsesUnavailableHeader",
+    "cardOrdinaryImperialRetainsSuppliedYards",
+    "cardOrdinaryMetersRetainTruncation",
+    "cardDirectInputCallbacksRetainBothHeaderAndIcon",
+    "cardAboveIntDoesNotShowSaturatedOrSentinelIntegers"
+  ],
+  "qualification": {
+    "math": "Original26 legacy-kernel FIRSTcases17fail9PASS ->26PASS unchangedoracles, plus newalready-supportedpresetoverflow FIRST1PASS ->final27PASS. Mechanical fullfile/bodyinverse established oldkernel sourceequivalence; no publicCustom callbackRED. FinalDoubleguards then finitepositive oldFloatpreset compatibility preserve exactnative508; customalwaysDouble/no default fallback/noIntcap.",
+    "native": "OriginalDisplay20/14FAIL =12 header/rounding+1NaNSlidergenuine +1Customidlefixturefailure,6controlsPASS. Slider supplement1NaNexception thenrecovery/noemit/canonical/public650 assertionsGREENonly. Nativepreset FIRST1PASS; firstGREEN21/20PASS1exact508FAIL preserved; compatibility sourcefix withoutoraclechanges ->final21/21PASS selectedof22. Actualexactexclusion recorded; no all22/full40GREEN.",
+    "stopped": "Three desktopCustom hypotheses legacy/native/fixed failed, lastfixedactual720preconditionpassedbeforeidle. Native6partial(5idle1skip)/14uncompleted afterboundedownedworkerabort; fixed1idle; no full21Dialogretry/fourthguess. Softwarecustomtext/callback/IME/layoutUNVERIFIED and physicaldeviceTODOaftersoftware.",
+    "preserved": "Publicsignatures/actions/storedunits/MILMOAconstants/>.05angle/>10confirm/alwaysdismiss/sliderquantization/presets/layouts/finiteSlider callback canonicalstate/solver/resources/schemas/build files unchanged. Sourceexactoutside listedtransforms andmechanicalseam; original99/current102 history unchanged.",
+    "limits": "Actual nameddesktopSDK34native display/control and purehelperreferences; no physicaloptical calibration/devicelifecycle/fontlocale/fullscreen/DIunderKoinbypass/timeallocation claims. O(1) arithmetic; parse/formattextdependent. VM33 includes existing800/100000 controls."
+  },
+  "protected": [
+    {
+      "packet": "t15-final-source-review-packet.json",
+      "sha256": "BBCB4DD4CF2EB1AF6FE76EF9D8C45604F0DA9069EF957204E64CD41F7F190957",
+      "pins_checked": 90,
+      "mismatches": 0
+    },
+    {
+      "packet": "t15-documentation-review-packet.json",
+      "sha256": "B527E1CCEAC8BC0E491952EB3E244C52A6CC21CA1CC403ED46FBE7E1A1D20D52",
+      "pins_checked": 27,
+      "mismatches": 0
+    }
+  ]
+}

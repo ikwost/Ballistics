@@ -17,3 +17,5 @@ Keep scoring in model/domain and guard tactical divisions. Use rendered accessib
 ## Verification
 
 Review APP-11; test score time boundaries and both unsaved and history handoffs.
+
+Optional supplements when installed (local OKF contracts take precedence): android-viewmodel-state-manager, compose-performance.

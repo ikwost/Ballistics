@@ -18,6 +18,13 @@ Designed specifically for field use on shooting ranges without cellular or inter
 
 ## Setup, limitations and developer workflows
 
+Audit evidence ZIP/JAR archives use Git LFS. After cloning, run `git lfs install`
+then `git lfs pull` before documentation verification; a source-only checkout
+without those objects cannot verify the archived evidence. Raw archived text
+under `docs/audits/math/reference/` intentionally bypasses line-ending
+normalization to preserve its recorded hashes.
+
+
 ML Kit document scanning downloads components through Google Play services on first
 use. Prepare scanning online before a range visit; camera/gallery/manual crop are
 separate workflows. See [Google scanner setup](https://developers.google.com/ml-kit/vision/doc-scanner/android).

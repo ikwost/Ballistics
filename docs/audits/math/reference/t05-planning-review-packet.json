@@ -1,0 +1,67 @@
+{
+  "status": "HIGH planning review pending; execution/patch NOT_RUN",
+  "protected": [
+    {
+      "packet": "t17-final-source-review-packet.json",
+      "sha256": "5C9A1F350529A6BE5DC74085BE964D876DF6425D7D3186301E35FC0C2C8C8F17",
+      "pins_checked": 93,
+      "mismatches": 0
+    },
+    {
+      "packet": "t17-documentation-review-packet.json",
+      "sha256": "A355F7E086254887B6905866111202E0FC6FD8AF65ACC77C089D89BD653EBD26",
+      "pins_checked": 30,
+      "mismatches": 0
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/t05-before-PlaceCalibrationPointUseCase.kt.snapshot",
+      "sha256": "C454828B87D27FF2CF055FB6B36648DC8934258D288F49D6A5A6417F4D9FDBB3"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-before-PlaceCalibrationPointUseCaseTest.kt.snapshot",
+      "sha256": "074FFA538F30E45E70262B747B236425879F216FD12DACD87DA42513C7AA5C19"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-before-TargetAnalysisViewModel.kt.snapshot",
+      "sha256": "FAB532C8035B7DB038131F0F273AD21F7AD3472EDD375AA7AA929A918D1F8FE1"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-before-TargetAnalysisViewModelTest.kt.snapshot",
+      "sha256": "7C4B9224938760662C5C7E67923F0D9485618098CA261239F7A23169A9EC898F"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-predeclared-planning.json",
+      "sha256": "532524BBD63A99A02380F8776B6EBD2AC3BD20C71D901CE91425835F379D5199"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-before-worktree-status.raw",
+      "sha256": "275D4CEDA7E9AB61CE7FBBF64C533D1188490EF2E3B28C04962EBF7AF330AB6D"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-before-owned-source-diff.txt",
+      "sha256": "0158AF4BD390243F8C46AF28C8162AB4DD4AD8FBD5CD7A950C1198A6F40EA87C"
+    },
+    {
+      "path": "docs/audits/math/reference/t05-freeze-planning.py",
+      "sha256": "FFFCCE64169BD2D6B8835F4B3D73BD1B5660B693C8F4FF2052DE541BCCEBE83F"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/PlaceCalibrationPointUseCase.kt",
+      "sha256": "C454828B87D27FF2CF055FB6B36648DC8934258D288F49D6A5A6417F4D9FDBB3"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/PlaceCalibrationPointUseCaseTest.kt",
+      "sha256": "074FFA538F30E45E70262B747B236425879F216FD12DACD87DA42513C7AA5C19"
+    },
+    {
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModel.kt",
+      "sha256": "FAB532C8035B7DB038131F0F273AD21F7AD3472EDD375AA7AA929A918D1F8FE1"
+    },
+    {
+      "path": "feature/target/impl/src/test/java/com/eli/ballisticspec/ui/target/TargetAnalysisViewModelTest.kt",
+      "sha256": "7C4B9224938760662C5C7E67923F0D9485618098CA261239F7A23169A9EC898F"
+    }
+  ]
+}

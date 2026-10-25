@@ -1,0 +1,38 @@
+{
+  "status": "Corrected pre-output init diagnostic leaf; tests NOT_RUN",
+  "pinned_files": [
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetCanvasPanBoundaryTest.kt",
+      "sha256": "285DDA60C1E945CEBB20FBDF0E48273CCC7539A5EB81EF95C9A6005AE103F6F9"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-native-pretest.kt.snapshot",
+      "sha256": "285DDA60C1E945CEBB20FBDF0E48273CCC7539A5EB81EF95C9A6005AE103F6F9"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-native-red.init.gradle",
+      "sha256": "5104EB05DDD786BB589F9DBFADC64D08020C5934D09E378372CFD747585DD79D"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-native-pretest-policy.json",
+      "sha256": "6465DED4C2B8BCB2FE57B0BE9DC45EB130B08E3A75D82931E7CEE3060C9330A5"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-freeze-pretest.py",
+      "sha256": "DA765720E18A0D0E60A06FEDB8CF9A807CBBD58799E99BA0E4547D3160A7287D"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-native-red-corrected.init.gradle",
+      "sha256": "8A84C9AB41D4E80F534AA74891DE6F41AD0297B53F2B910EAD334C0C8C929B64"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-correct-pretest-init.py",
+      "sha256": "39C8AE5D62C6BB44ABEDCF80B92FDD31295D2AE7609764CB7B03950C4DEA2C97"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-pretest-review-packet.json",
+      "sha256": "7053C8B217B7392B59F2102717B74242440580F037E9F4F282DD3E31800C632D"
+    }
+  ],
+  "pre_execution_correction": "Only Koin CREATE_NEW diagnostic path changed to absent T02 leaf; prior five-pin packet retained unchanged"
+}

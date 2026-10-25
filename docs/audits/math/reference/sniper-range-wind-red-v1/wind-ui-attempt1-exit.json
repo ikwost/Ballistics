@@ -1,0 +1,20 @@
+{
+    "class":  "com.eli.ballisticspec.ui.sniper.WindStoredGustPresentationTest",
+    "startUtc":  "2026-10-13T17:09:18.6057307Z",
+    "endUtc":  "2026-10-13T17:09:44.5105326Z",
+    "nativeExit":  1,
+    "xml":  [
+                {
+                    "archive":  "wind-ui-attempt1-TEST-com.eli.ballisticspec.ui.sniper.WindStoredGustPresentationTest.xml",
+                    "failures":  6,
+                    "suiteTimestampUtc":  "2026-10-13T17:09:31.8380000Z",
+                    "errors":  0,
+                    "mtimeUtc":  "2026-10-13T17:09:44.3064815Z",
+                    "tests":  19,
+                    "sha256":  "3175B43C5FD29BEABBB20162D4809E527C620BBB5AEA760CB8D85550E20E9310",
+                    "suite":  "com.eli.ballisticspec.ui.sniper.WindStoredGustPresentationTest",
+                    "fresh":  true
+                }
+            ],
+    "module":  ":app"
+}

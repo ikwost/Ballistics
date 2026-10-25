@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-10-15T05:58:20.116Z" hostname="ELIYAHUOST" time="2.529">
+  <properties/>
+  <testcase name="ordinaryCompositeMajorAndMinor" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest" time="2.399"/>
+  <testcase name="majorCThresholds" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest" time="0.015"/>
+  <testcase name="zeroBothPowerFactors" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest" time="0.007"/>
+  <testcase name="noShootThresholdsBothPowerFactors" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest" time="0.009"/>
+  <testcase name="aThresholdsBothPowerFactors" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest" time="0.012"/>
+  <testcase name="minorCThresholds" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest" time="0.007"/>
+  <testcase name="largeCancellationKeepsExactComponentsAndSmallHitFactor" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest" time="0.007"/>
+  <testcase name="proceduralThresholdsBothPowerFactors" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest" time="0.008"/>
+  <testcase name="freshNullAndSentinelTimerHandoffsReachFormatter" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest" time="0.019"/>
+  <testcase name="majorDThresholds" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest" time="0.01"/>
+  <testcase name="negativeInputsAreNormalizedByActualUseCase" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest" time="0.004"/>
+  <testcase name="minorDRepresentableEndpoints" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest" time="0.007"/>
+  <testcase name="allSixMaximumMajor" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest" time="0.005"/>
+  <testcase name="allSixMaximumMinor" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest" time="0.003"/>
+  <testcase name="missThresholdsBothPowerFactors" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorShareTextBoundaryTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (C:\Users\ikwos\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.18.2\62f38a6faf7f069d661b79a07d566f504b0b20c4\byte-buddy-agent-1.18.2.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

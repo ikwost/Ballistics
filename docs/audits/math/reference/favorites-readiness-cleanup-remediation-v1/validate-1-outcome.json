@@ -1,0 +1,76 @@
+{
+  "class": "ValidateProfileInputUseCaseTest.*",
+  "module": ":core:domain",
+  "command": "& ./scripts/agent/run_test.ps1 -Class ValidateProfileInputUseCaseTest.* -Module :core:domain -q",
+  "native_exit": 0,
+  "started_utc": "2026-10-13T16:28:39.6353298Z",
+  "ended_utc": "2026-10-13T16:28:45.0064507Z",
+  "init_script": false,
+  "di_bypass": false,
+  "tests": 14,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "timestamp": "2026-10-13T16:28:44.691Z",
+  "xml_source": "core\\domain\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest.xml",
+  "xml_sha256": "3b2065c4966fe4b5b8a2e74b0766c855f2ff1178c7cd0b7995b370f4a5344d77",
+  "xml_snapshot": "validate-1.xml.snapshot",
+  "testcases": [
+    {
+      "name": "ssf windage validation respects 0_5000 to 1_5000 range",
+      "outcome": "PASS"
+    },
+    {
+      "name": "out of range bullet grain returns grain error",
+      "outcome": "PASS"
+    },
+    {
+      "name": "b13InternalNodePredicateUsesExactFinitePositiveUniqueInvariants",
+      "outcome": "PASS"
+    },
+    {
+      "name": "zero offset validation respects 0_0 to 100_0 inches range",
+      "outcome": "PASS"
+    },
+    {
+      "name": "zero height validation respects 0_0 to 100_0 inches range",
+      "outcome": "PASS"
+    },
+    {
+      "name": "valid profile inputs pass validation with clean result",
+      "outcome": "PASS"
+    },
+    {
+      "name": "velocity validation respects mps vs fps velocity limits",
+      "outcome": "PASS"
+    },
+    {
+      "name": "notes longer than 300 characters returns notes error",
+      "outcome": "PASS"
+    },
+    {
+      "name": "bullet length validation respects 0_20 to 3_00 inches range",
+      "outcome": "PASS"
+    },
+    {
+      "name": "invalid barrel twist invalidates full profile result",
+      "outcome": "PASS"
+    },
+    {
+      "name": "empty title returns title error",
+      "outcome": "PASS"
+    },
+    {
+      "name": "ssf elevation validation respects 0_5000 to 1_5000 range",
+      "outcome": "PASS"
+    },
+    {
+      "name": "out of range ballistic coefficient returns BC error",
+      "outcome": "PASS"
+    },
+    {
+      "name": "barrel twist validation respects 5 to 35 inches range",
+      "outcome": "PASS"
+    }
+  ]
+}

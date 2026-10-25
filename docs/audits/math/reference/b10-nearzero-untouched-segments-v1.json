@@ -1,0 +1,29 @@
+{
+  "spans": [
+    {
+      "name": "prefix",
+      "bytes": 6289,
+      "before_sha256": "1C4BAE992BC71BE44F71C277AAE60C316EF9AF1C2671B69E833CEB6CE98118A4",
+      "after_sha256": "1C4BAE992BC71BE44F71C277AAE60C316EF9AF1C2671B69E833CEB6CE98118A4",
+      "byte_identical": true
+    },
+    {
+      "name": "middle",
+      "bytes": 7313,
+      "before_sha256": "0D953A3280C7CAF25EA8A852CC6723592271C874563F7894982BE19157BA2813",
+      "after_sha256": "0D953A3280C7CAF25EA8A852CC6723592271C874563F7894982BE19157BA2813",
+      "byte_identical": true
+    },
+    {
+      "name": "suffix",
+      "bytes": 1949,
+      "before_sha256": "6D5B9C0501DC0B80C73C4535BB6AE4492C620D44E8B7D619AB59B9C6D81643D0",
+      "after_sha256": "6D5B9C0501DC0B80C73C4535BB6AE4492C620D44E8B7D619AB59B9C6D81643D0",
+      "byte_identical": true
+    }
+  ],
+  "diff_exit_code": 1,
+  "before_sha256": "0DA48688D87186688E8AFA72D3C3CAAA1ECD3787FA0FD49899F39731D9F48D9E",
+  "after_sha256": "159155CF31DEC452534A84FDDADFD223FFC5A255E3D932CFD393C6BE19DAD695",
+  "changes": "One endpoint condition extracted; previousX intentionally unused; null guard preserved; no math behavior change"
+}

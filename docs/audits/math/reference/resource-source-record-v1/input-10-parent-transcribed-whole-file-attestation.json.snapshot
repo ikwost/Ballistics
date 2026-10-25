@@ -1,0 +1,1325 @@
+{
+  "frozen_cohort": {
+    "modules": [
+      "feature/favorites/api",
+      "feature/favorites/impl",
+      "feature/settings/api",
+      "feature/settings/impl"
+    ],
+    "path": "docs/audits/math/reference/current-scan-review-cohorts.json",
+    "sha256": "e4d6edd0138ddca10c78fe23ef95223f6e6395ec9de1e7cbd160aa09ce9712e2"
+  },
+  "original_completion": {
+    "cohort_sha256": "e4d6edd0138ddca10c78fe23ef95223f6e6395ec9de1e7cbd160aa09ce9712e2",
+    "correctness": {
+      "description": "Tagged distances and legacy velocity metadata remain unchanged,editable decimal filters/parsing retain Locale.US-compatible semantics,meter/cm offsets compose correctly,finite node guards and U04 failed-conversion raw/tag retention match documented repaired scope. Physical display precision and defaults remain implemented policies,not canonical exact round trips. Restored existing-profile draft Sg reads inconsistent fields;async epoch/re-entry leads remain below. No universal PASS.",
+      "status": "SOURCE_ROUTING_APPROVED_WITH_EXPLICIT_LEADS"
+    },
+    "independent_branches": "Both target and zero custom-distance truncation/limits reviewed separately;both dormant chrono last/average bounds/rounding reviewed separately;custom riser rounding/snap and dormant UiState base-plus-riser sum are independent B21 branches. Feature-private node validator is a separate B13 implementation equivalent to domain predicate,not an alias. B17/B22 remain separate. No new case including T19 is reused.",
+    "performance": {
+      "description": "B17 and node default arithmetic O(1),string work depends on length. Node validation O(n) space/time and Add sorts O(n log n);every form update also copies/fingerprints/snapshots and serializes dirty drafts O(text+nodes). Init does two draft resolutions and profile lookup scans repository lists;Favorites maps observed profiles O(n). Settings transforms/callbacks delegate persistence;coroutine scheduling/cancellation and allocation/latency unmeasured. Language filter/sort and six-action reorder geometry are nonphysical UI arithmetic,not new cases.",
+      "status": "RUNTIME_NOT_RUN_SOURCE_COMPLEXITY_REVIEWED"
+    },
+    "preservation": "No files touched;initial and final checks match36/36 frozen hashes. Concurrent sole writer was outside this source cohort. Original report/evidence/inventory/repair ledger/scientific failures/STOPPED3 tests not recertified.",
+    "purpose": "Fresh Sol6.1 HIGH whole-file source routing and boundary reconciliation only. All production,configuration,tests and evidence artifacts remain immutable. This audit ran no tests,benchmarks,gates,UI,ADB,ARTEMIS or commits.",
+    "science": {
+      "description": "B17 Favorites Miller rule is independent from B22 sniper estimate. This audit did not recertify the historical B17 analytical fixture,empirical projectile-shape/atmosphere limits,preset provenance or riser/optical calibration. B13's previously159 selected PASS is chronological repaired dormant interpolation/node-validation evidence;live ambient versus powder nodes,live consumption and full zero-context handoff remain OPEN. Historical failed matrices,repair ledger,scientific statuses and STOPPED3 entries remain unchanged.",
+      "status": "UNVERIFIED"
+    },
+    "scope": "36 production Kotlin files; entire5938 lines read; exactly22 mathematical mappings and14 explicit nonmathematical exclusions;215 original anchors+34 added=249,zero removed/replaced;12 distinct registered IDs;no new case candidate",
+    "verification": "Application tests/numerical benchmarks/gates/UI/DI/runtime-allocation NOT_RUN by assigned scope. Read-only path/hash/anchor/known-ID checks completed with0 errors."
+  },
+  "provenance": "Parent-authorized MEDIUM sole-writer transcription of completed fresh Sol 6.1 HIGH reviewer /root/favorites_settings_review_resume; direct immutable transport preserves exact original roles, reasons, decisions, flags and lead payload. Frozen base supplies only paths, source hashes and original anchors. Recorder mechanical registration checks are not a fresh whole-file or scientific audit. Recorder-authored proof.",
+  "rows": [
+    {
+      "anchors": [
+        "data class AddEditProfileRoute(val profileId: String? = null)"
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "f7d52690a5d717c57b78809bb22c5b69b827df22632d664bd364e806a701834a",
+        "frozen_sha256": "f7d52690a5d717c57b78809bb22c5b69b827df22632d664bd364e806a701834a",
+        "hash64": true,
+        "initial_sha256": "f7d52690a5d717c57b78809bb22c5b69b827df22632d664bd364e806a701834a"
+      },
+      "ids": [],
+      "index": 0,
+      "path": "feature/favorites/api/src/main/java/com/eli/ballisticspec/feature/favorites/api/AddEditProfileRoute.kt",
+      "reason": "Serializable profile-ID navigation payload; nullable ID/default has no numeric or physical calculation branch.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "f7d52690a5d717c57b78809bb22c5b69b827df22632d664bd364e806a701834a",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data object FavoritesRoute"
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "b56008045a0e2fc6f0a11f4f408ce7cff1aa0216fc59455582719868718af67b",
+        "frozen_sha256": "b56008045a0e2fc6f0a11f4f408ce7cff1aa0216fc59455582719868718af67b",
+        "hash64": true,
+        "initial_sha256": "b56008045a0e2fc6f0a11f4f408ce7cff1aa0216fc59455582719868718af67b"
+      },
+      "ids": [],
+      "index": 1,
+      "path": "feature/favorites/api/src/main/java/com/eli/ballisticspec/feature/favorites/api/FavoritesRoute.kt",
+      "reason": "Serializable payload-free Favorites destination; no numeric or physical calculation branch.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "b56008045a0e2fc6f0a11f4f408ce7cff1aa0216fc59455582719868718af67b",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "enum class ProfileSectionInfo {",
+        "data class AddEditProfileUiState(",
+        "data class InitWithProfile(val profileId: String?) : AddEditProfileUiAction",
+        "data class TitleChanged(val title: String) : AddEditProfileUiAction",
+        "data class GunTypeSelected(val preset: GunTypePreset) : AddEditProfileUiAction",
+        "data class CaliberSelected(val caliber: CaliberPreset) : AddEditProfileUiAction",
+        "data class TurretSelected(val turret: TurretIncrement) : AddEditProfileUiAction",
+        "data class RiserSelected(val riser: RiserPreset) : AddEditProfileUiAction",
+        "data class AmmoPresetSelected(val preset: AmmoTrajectoryPreset) : AddEditProfileUiAction",
+        "data class GrainChanged(val grain: String) : AddEditProfileUiAction",
+        "data class BcChanged(val bc: String) : AddEditProfileUiAction",
+        "data class VelocityChanged(val velocity: String) : AddEditProfileUiAction",
+        "data class VelocityUnitToggled(val toMps: Boolean) : AddEditProfileUiAction",
+        "data object ToggleMetricSystem : AddEditProfileUiAction",
+        "data class DistanceChanged(val distance: String) : AddEditProfileUiAction",
+        "data class ZeroDistanceChanged(val zeroDistance: String) : AddEditProfileUiAction",
+        "data class DistanceUnitChanged(val unit: DistanceUnit) : AddEditProfileUiAction",
+        "data class UnitChanged(val unit: MeasurementUnit) : AddEditProfileUiAction",
+        "data class NotesChanged(val notes: String) : AddEditProfileUiAction",
+        "data class ZeroingLevelChanged(val level: com.eli.ballisticspec.core.model.ZeroingLevel) : AddEditProfileUiAction",
+        "data class ZeroTempChanged(val temp: String) : AddEditProfileUiAction",
+        "data class ZeroPressureChanged(val pressure: String) : AddEditProfileUiAction",
+        "data class ZeroHumidityChanged(val humidity: String) : AddEditProfileUiAction",
+        "data class ZeroPowderTempChanged(val powderTemp: String) : AddEditProfileUiAction",
+        "data class ZeroLookAngleChanged(val angle: String) : AddEditProfileUiAction",
+        "data class ZeroAzimuthChanged(val azimuth: String) : AddEditProfileUiAction",
+        "data class ZeroCrosswindChanged(val crosswind: String) : AddEditProfileUiAction",
+        "data class ZeroOffsetElevationChanged(val offset: String) : AddEditProfileUiAction",
+        "data class ZeroOffsetWindageChanged(val offset: String) : AddEditProfileUiAction",
+        "data class ToggleMvTempTable(val enabled: Boolean) : AddEditProfileUiAction",
+        "data class AddMvTempNode(val node: com.eli.ballisticspec.core.model.MvTempNode) : AddEditProfileUiAction",
+        "data class RemoveMvTempNode(val index: Int) : AddEditProfileUiAction",
+        "data class TwistDirectionSelected(val direction: com.eli.ballisticspec.core.model.TwistDirection) : AddEditProfileUiAction",
+        "data class BarrelTwistChanged(val twist: String) : AddEditProfileUiAction",
+        "data class BulletLengthChanged(val length: String) : AddEditProfileUiAction",
+        "data class ZeroHeightChanged(val height: String) : AddEditProfileUiAction",
+        "data class ZeroHeightDirectionChanged(val direction: com.eli.ballisticspec.core.model.VerticalDirection) : AddEditProfileUiAction",
+        "data class ZeroOffsetChanged(val offset: String) : AddEditProfileUiAction",
+        "data class ZeroOffsetDirectionChanged(val direction: com.eli.ballisticspec.core.model.HorizontalDirection) : AddEditProfileUiAction",
+        "data class SsfElevationChanged(val ssf: String) : AddEditProfileUiAction",
+        "data class SsfWindageChanged(val ssf: String) : AddEditProfileUiAction",
+        "data class ImageUriSelected(val uri: String) : AddEditProfileUiAction",
+        "data object RemoveImage : AddEditProfileUiAction",
+        "data class SetGunTypePickerVisible(val visible: Boolean) : AddEditProfileUiAction",
+        "data class SetCaliberPickerVisible(val visible: Boolean) : AddEditProfileUiAction",
+        "data class SetTurretPickerVisible(val visible: Boolean) : AddEditProfileUiAction",
+        "data class SetRiserPickerVisible(val visible: Boolean) : AddEditProfileUiAction",
+        "data class SetAmmoPickerVisible(val visible: Boolean) : AddEditProfileUiAction",
+        "data class SetImagePickerSheetVisible(val visible: Boolean) : AddEditProfileUiAction",
+        "data class SetDiscardDialogVisible(val visible: Boolean) : AddEditProfileUiAction",
+        "data class ShowSectionInfo(val section: ProfileSectionInfo) : AddEditProfileUiAction",
+        "data object DismissSectionInfo : AddEditProfileUiAction",
+        "data object SaveProfile : AddEditProfileUiAction",
+        "data object SaveSuccessConsumed : AddEditProfileUiAction",
+        "data object DiscardDraft : AddEditProfileUiAction",
+        "data object ResetForm : AddEditProfileUiAction",
+        "val totalSightHeightInches: Float",
+        "get() = selectedGunType.baseSightHeightInches + selectedRiser.heightInches",
+        "val isSaveEnabled: Boolean"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "6c8f8c33af257e847f05be52f948a5a3eade25ed0796c8ce28d1d02efdcb4231",
+        "frozen_sha256": "6c8f8c33af257e847f05be52f948a5a3eade25ed0796c8ce28d1d02efdcb4231",
+        "hash64": true,
+        "initial_sha256": "6c8f8c33af257e847f05be52f948a5a3eade25ed0796c8ce28d1d02efdcb4231"
+      },
+      "ids": [
+        "B13",
+        "B17",
+        "B21",
+        "U06",
+        "U22"
+      ],
+      "index": 2,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileUiState.kt",
+      "reason": "Profile form defaults round finite preset FPS; independent dormant base-plus-riser inch getter; typed stability/node/zero/unit fields and complete save-enable error gate carry profile validation boundaries.",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "6c8f8c33af257e847f05be52f948a5a3eade25ed0796c8ce28d1d02efdcb4231",
+      "transport": {
+        "anchors_add": [
+          "val totalSightHeightInches: Float",
+          "get() = selectedGunType.baseSightHeightInches + selectedRiser.heightInches",
+          "val isSaveEnabled: Boolean"
+        ],
+        "original_anchor_count": 56
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data class AddEditProfileUseCases("
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "1517eba640ea0fabee50fb9417dd7c5aca5b649ae93598dabd8f90dbad27fbcf",
+        "frozen_sha256": "1517eba640ea0fabee50fb9417dd7c5aca5b649ae93598dabd8f90dbad27fbcf",
+        "hash64": true,
+        "initial_sha256": "1517eba640ea0fabee50fb9417dd7c5aca5b649ae93598dabd8f90dbad27fbcf"
+      },
+      "ids": [
+        "U06",
+        "U22"
+      ],
+      "index": 3,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileUseCases.kt",
+      "reason": "Use-case holder wires profile save, validation, observed calibration/settings, lookup and draft normalization; no independent arithmetic.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "1517eba640ea0fabee50fb9417dd7c5aca5b649ae93598dabd8f90dbad27fbcf",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data class ProfileFormDraft(",
+        "class AddEditProfileViewModel(",
+        "private fun calculateStability(",
+        "fun onAction(action: AddEditProfileUiAction) {",
+        "fun resetForm() {",
+        "fun discardDraft() {",
+        "fun initWithProfile(",
+        "private fun AddEditProfileUiState.withStoredZeroFields(",
+        "private fun AddEditProfileUiState.withZeroFieldValidation(): AddEditProfileUiState = copy(",
+        "private fun zeroFingerprint(state: AddEditProfileUiState): List<Any> = listOf(",
+        "private fun isMvTempTableValid(table: List<com.eli.ballisticspec.core.model.MvTempNode>): Boolean {",
+        "private fun persistDraft(state: AddEditProfileUiState) {",
+        "private fun clearSavedDraft() {",
+        "private inline fun updateFormState(crossinline block: (AddEditProfileUiState) -> AddEditProfileUiState) {",
+        "fun onTitleChanged(newTitle: String) {",
+        "fun onGunTypeSelected(preset: GunTypePreset) {",
+        "fun onCaliberSelected(caliber: CaliberPreset) {",
+        "fun onTurretSelected(turret: TurretIncrement) {",
+        "fun onRiserSelected(riser: RiserPreset) {",
+        "fun onAmmoPresetSelected(preset: AmmoTrajectoryPreset) {",
+        "fun onGrainChanged(grain: String) {",
+        "fun onBcChanged(bc: String) {",
+        "fun onVelocityChanged(velocity: String) {",
+        "fun onVelocityUnitToggled(toMps: Boolean) {",
+        "fun toggleMetricSystem() {",
+        "fun onDistanceChanged(distance: String) {",
+        "fun onZeroDistanceChanged(zeroDistance: String) {",
+        "fun onDistanceUnitChanged(unit: DistanceUnit) {",
+        "fun onUnitChanged(unit: MeasurementUnit) {",
+        "fun onNotesChanged(notes: String) {",
+        "fun showSectionInfo(section: ProfileSectionInfo) {",
+        "fun dismissSectionInfo() {",
+        "fun onImageUriSelected(uri: String) {",
+        "fun onRemoveImage() {",
+        "fun setGunTypePickerVisible(visible: Boolean) {",
+        "fun setCaliberPickerVisible(visible: Boolean) {",
+        "fun setTurretPickerVisible(visible: Boolean) {",
+        "fun setRiserPickerVisible(visible: Boolean) {",
+        "fun setAmmoPickerVisible(visible: Boolean) {",
+        "fun setImagePickerSheetVisible(visible: Boolean) {",
+        "fun setDiscardDialogVisible(visible: Boolean) {",
+        "fun saveProfile() {",
+        "companion object {",
+        "val proposed = state.mvTempTable + action.node",
+        "temperatures.add(if (node.temperatureCelsius == 0f) 0f else node.temperatureCelsius)",
+        "val editingTwist = editingProfile?.barrelTwistInches?.toString()",
+        "barrelTwistInches = savedDraft?.barrelTwistInches ?: editingTwist",
+        "zeroOffsetElevationCm = (profile.zeroOffsetElevationMeters * 100f).toString()",
+        "if (convertedVelocity.isEmpty() && state.velocityValue.toFloatOrNull() != null) return@updateFormState state",
+        "zeroOffsetElevationMeters = (currentState.zeroOffsetElevationCm.toFloatOrNull() ?: 0.0f) / 100f"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "83d96d6d2fa19514e3157cdb51536ce0f5dcdec919e8ca093de299af3b052da7",
+        "frozen_sha256": "83d96d6d2fa19514e3157cdb51536ce0f5dcdec919e8ca093de299af3b052da7",
+        "hash64": true,
+        "initial_sha256": "83d96d6d2fa19514e3157cdb51536ce0f5dcdec919e8ca093de299af3b052da7"
+      },
+      "ids": [
+        "B13",
+        "B17",
+        "B21",
+        "U03",
+        "U04",
+        "U06",
+        "U11",
+        "U19",
+        "U20",
+        "U22"
+      ],
+      "index": 4,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "reason": "Entire form/draft/init/save/action composite reviewed: tagged raw distances/velocity, Celsius/FPS node guard and sort/recovery, separate Favorites Sg adapter, meter-centimeter offsets, four-decimal SSF display, preset rounding, filtering/validation, dirty baselines and async publications. Restored-Sg mismatch and init/save stale publications remain explicit source leads; approval establishes routing only.",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "83d96d6d2fa19514e3157cdb51536ce0f5dcdec919e8ca093de299af3b052da7",
+      "transport": {
+        "anchors_add": [
+          "val proposed = state.mvTempTable + action.node",
+          "temperatures.add(if (node.temperatureCelsius == 0f) 0f else node.temperatureCelsius)",
+          "val editingTwist = editingProfile?.barrelTwistInches?.toString()",
+          "barrelTwistInches = savedDraft?.barrelTwistInches ?: editingTwist",
+          "zeroOffsetElevationCm = (profile.zeroOffsetElevationMeters * 100f).toString()",
+          "if (convertedVelocity.isEmpty() && state.velocityValue.toFloatOrNull() != null) return@updateFormState state",
+          "zeroOffsetElevationMeters = (currentState.zeroOffsetElevationCm.toFloatOrNull() ?: 0.0f) / 100f"
+        ],
+        "original_anchor_count": 43
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun AddProfileScreen(",
+        "viewModel: AddEditProfileViewModel = koinViewModel(key = profileId ?: \"new_profile\")",
+        "LaunchedEffect(uiState.saveSuccess)",
+        "BallisticSniperZeroSection("
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "3c1045a475fa6c56227efa77fdf958c2152d4467ed8416fa40776ec676c69276",
+        "frozen_sha256": "3c1045a475fa6c56227efa77fdf958c2152d4467ed8416fa40776ec676c69276",
+        "hash64": true,
+        "initial_sha256": "3c1045a475fa6c56227efa77fdf958c2152d4467ed8416fa40776ec676c69276"
+      },
+      "ids": [
+        "B13",
+        "B17",
+        "B21",
+        "U04",
+        "U06",
+        "U20",
+        "U22"
+      ],
+      "index": 5,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddProfileScreen.kt",
+      "reason": "Actual keyed form route wires every physical field, node actions, stability badge, validation/errors and save/discard/init callbacks. Save-success consumption resets/pops; physical arithmetic belongs to reviewed child boundaries; remaining dp/alpha/layout values are cosmetic.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "3c1045a475fa6c56227efa77fdf958c2152d4467ed8416fa40776ec676c69276",
+      "transport": {
+        "anchors_add": [
+          "viewModel: AddEditProfileViewModel = koinViewModel(key = profileId ?: \"new_profile\")",
+          "LaunchedEffect(uiState.saveSuccess)",
+          "BallisticSniperZeroSection("
+        ],
+        "original_anchor_count": 1
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun FavoritesRoute(",
+        "fun FavoritesScreen(",
+        "private fun ProfileItemCard(",
+        "private fun ProfileCardHeader(",
+        "private fun ProfileCardTagsRow(",
+        "val isDistanceMetric = profile.distanceUnitName == DistanceUnit.METERS.name",
+        "val isVelocityMps = profile.velocityUnit == VelocityUnit.METERS_PER_SECOND"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "c44fb9bba3096d96ed7553f10726d55e4b858ba9e5c41db5aaaca522e99d5779",
+        "frozen_sha256": "c44fb9bba3096d96ed7553f10726d55e4b858ba9e5c41db5aaaca522e99d5779",
+        "hash64": true,
+        "initial_sha256": "c44fb9bba3096d96ed7553f10726d55e4b858ba9e5c41db5aaaca522e99d5779"
+      },
+      "ids": [
+        "U06",
+        "U07",
+        "U19"
+      ],
+      "index": 6,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesScreen.kt",
+      "reason": "Profile list/selection boundary and independent tag summary: tagged raw distance truncates to Int with matching m/yd suffix; legacy velocity text retains FPS/m/s metadata; turret/caliber/platform labels delegate. Active/delete/list branches and premature selection navigation reviewed; visual dimensions are cosmetic.",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "c44fb9bba3096d96ed7553f10726d55e4b858ba9e5c41db5aaaca522e99d5779",
+      "transport": {
+        "anchors_add": [
+          "val isDistanceMetric = profile.distanceUnitName == DistanceUnit.METERS.name",
+          "val isVelocityMps = profile.velocityUnit == VelocityUnit.METERS_PER_SECOND"
+        ],
+        "original_anchor_count": 5
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data object Loading : FavoritesUiState",
+        "data class Loaded(",
+        "data class Error(val message: String) : FavoritesUiState",
+        "data class SelectProfile(val profile: ShootingProfile) : FavoritesUiAction",
+        "data class DeleteProfile(val id: String) : FavoritesUiAction",
+        "data object Refresh : FavoritesUiAction",
+        "data object Retry : FavoritesUiAction",
+        "data class MessageConsumed(val messageId: Long) : FavoritesUiAction"
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "1e999b235ff0c48b534c11b5d9c4e5ccc9808cb63fd339f610d12b64b9a546d4",
+        "frozen_sha256": "1e999b235ff0c48b534c11b5d9c4e5ccc9808cb63fd339f610d12b64b9a546d4",
+        "hash64": true,
+        "initial_sha256": "1e999b235ff0c48b534c11b5d9c4e5ccc9808cb63fd339f610d12b64b9a546d4"
+      },
+      "ids": [],
+      "index": 7,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesState.kt",
+      "reason": "Favorites list/loading/error/message states and ID/select/delete actions transport model objects without numerical defaults, conversion or arithmetic.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "1e999b235ff0c48b534c11b5d9c4e5ccc9808cb63fd339f610d12b64b9a546d4",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 8
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data class FavoritesUseCases("
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "f262ba9eb02defb9a24e460203f749eb0c14a2973fbd03627bf4b1ad73fda2bc",
+        "frozen_sha256": "f262ba9eb02defb9a24e460203f749eb0c14a2973fbd03627bf4b1ad73fda2bc",
+        "hash64": true,
+        "initial_sha256": "f262ba9eb02defb9a24e460203f749eb0c14a2973fbd03627bf4b1ad73fda2bc"
+      },
+      "ids": [
+        "U06",
+        "U07"
+      ],
+      "index": 8,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesUseCases.kt",
+      "reason": "Favorites use-case holder wires saved-profile listing/deletion and unit-synchronizing active-profile selection; no independent arithmetic.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "f262ba9eb02defb9a24e460203f749eb0c14a2973fbd03627bf4b1ad73fda2bc",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "class FavoritesViewModel(",
+        "fun onAction(action: FavoritesUiAction) {"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "053ad3e80c4bb888abb1ddaa6bddeb6d253739c7af6d32f1845e08b5c873908a",
+        "frozen_sha256": "053ad3e80c4bb888abb1ddaa6bddeb6d253739c7af6d32f1845e08b5c873908a",
+        "hash64": true,
+        "initial_sha256": "053ad3e80c4bb888abb1ddaa6bddeb6d253739c7af6d32f1845e08b5c873908a"
+      },
+      "ids": [
+        "U06",
+        "U07"
+      ],
+      "index": 9,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesViewModel.kt",
+      "reason": "Observed profiles choose first active ID and forward profile selection/deletion; refresh/retry/catch and broad exception paths reviewed. Selection delegates non-atomic synchronization and reports success after return; inherited APP-02 remains qualified; 5000-ms subscription grace is scheduling, not physical math.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "053ad3e80c4bb888abb1ddaa6bddeb6d253739c7af6d32f1845e08b5c873908a",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 2
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "val ProfileSaveError.messageResId: Int"
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "a88401d74bf6e5c027d93a5250070702ed690506327812ecc9e013487f619777",
+        "frozen_sha256": "a88401d74bf6e5c027d93a5250070702ed690506327812ecc9e013487f619777",
+        "hash64": true,
+        "initial_sha256": "a88401d74bf6e5c027d93a5250070702ed690506327812ecc9e013487f619777"
+      },
+      "ids": [],
+      "index": 10,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileSaveErrorExtensions.kt",
+      "reason": "Exhaustive saved-profile error-to-string-resource mapping only; resource Int IDs are not calculated measurements.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "a88401d74bf6e5c027d93a5250070702ed690506327812ecc9e013487f619777",
+      "transport": {
+        "anchors_add": [
+          "val ProfileSaveError.messageResId: Int"
+        ],
+        "original_anchor_count": 0
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun ProfileValidationError?.asStringRes(): Int? = when (this) {"
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "139804901f05ecc90385c0493c4f3197bc551043f3c7855a21e23b03a51c76c0",
+        "frozen_sha256": "139804901f05ecc90385c0493c4f3197bc551043f3c7855a21e23b03a51c76c0",
+        "hash64": true,
+        "initial_sha256": "139804901f05ecc90385c0493c4f3197bc551043f3c7855a21e23b03a51c76c0"
+      },
+      "ids": [],
+      "index": 11,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/ProfileValidationErrorExtensions.kt",
+      "reason": "Nullable validation-error-to-string-resource mapping only, including all basic/advanced errors; no numerical validation formula is implemented here.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "139804901f05ecc90385c0493c4f3197bc551043f3c7855a21e23b03a51c76c0",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun BallisticAmmunitionBallisticsSection(",
+        "private fun BallisticAmmunitionBallisticsSectionLightPreview() {",
+        "private fun BallisticAmmunitionBallisticsSectionDarkPreview() {",
+        "val hasValidLastShot = lastChronoShotVelocity != null && !lastChronoShotVelocity.isNaN() && lastChronoShotVelocity in 100f..5000f",
+        "val hasValidAverage = averageChronoVelocity != null && !averageChronoVelocity.isNaN() && averageChronoVelocity in 100f..5000f",
+        "onAddMvTempNode(defaultMvTemperatureNode(velocityValue, isVelocityMps, mvTempTable))"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "e2413c59b1eb6b82768b99de5972fc0bd2e6293b210ef5b059b98a867fcbe086",
+        "frozen_sha256": "e2413c59b1eb6b82768b99de5972fc0bd2e6293b210ef5b059b98a867fcbe086",
+        "hash64": true,
+        "initial_sha256": "e2413c59b1eb6b82768b99de5972fc0bd2e6293b210ef5b059b98a867fcbe086"
+      },
+      "ids": [
+        "B13",
+        "U06",
+        "U11",
+        "U19",
+        "U22",
+        "U23"
+      ],
+      "index": 12,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticAmmunitionBallisticsSection.kt",
+      "reason": "Ammo/velocity field and Add-node caller; Celsius/FPS table formats via Locale.US at one/zero decimals. Independent optional dormant chrono last/average branches guard 100..5000 finite-range values and round labels while forwarding original Float; actual AddProfileScreen supplies no chrono callbacks. No Sg calculation/classification branch exists in this file.",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "e2413c59b1eb6b82768b99de5972fc0bd2e6293b210ef5b059b98a867fcbe086",
+      "transport": {
+        "anchors_add": [
+          "val hasValidLastShot = lastChronoShotVelocity != null && !lastChronoShotVelocity.isNaN() && lastChronoShotVelocity in 100f..5000f",
+          "val hasValidAverage = averageChronoVelocity != null && !averageChronoVelocity.isNaN() && averageChronoVelocity in 100f..5000f",
+          "onAddMvTempNode(defaultMvTemperatureNode(velocityValue, isVelocityMps, mvTempTable))"
+        ],
+        "original_anchor_count": 3
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun BallisticDistanceSection(",
+        "private fun BallisticDistanceSectionLightPreview() {",
+        "private fun BallisticDistanceSectionDarkPreview() {",
+        "onApplyCustom = { onDistanceValueChange(it.toInt().toString()) }",
+        "onApplyCustom = { onZeroDistanceValueChange(it.toInt().toString()) }"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "87c23d7c6ea01324dae070dedc9668780df88703d08569fe4193d1386ef78ec0",
+        "frozen_sha256": "87c23d7c6ea01324dae070dedc9668780df88703d08569fe4193d1386ef78ec0",
+        "hash64": true,
+        "initial_sha256": "87c23d7c6ea01324dae070dedc9668780df88703d08569fe4193d1386ef78ec0"
+      },
+      "ids": [
+        "U04",
+        "U06",
+        "U19",
+        "U22"
+      ],
+      "index": 13,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticDistanceSection.kt",
+      "reason": "Independent target/zero-distance preset and custom branches preserve selected unit tag, parse fallback 100, truncate applied/displayed Float to Int, and impose custom 1..2000 bounds; finite checks occur in shared actual custom-input caller. Domain wider tagged limits remain separate.",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "87c23d7c6ea01324dae070dedc9668780df88703d08569fe4193d1386ef78ec0",
+      "transport": {
+        "anchors_add": [
+          "onApplyCustom = { onDistanceValueChange(it.toInt().toString()) }",
+          "onApplyCustom = { onZeroDistanceValueChange(it.toInt().toString()) }"
+        ],
+        "original_anchor_count": 3
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun BallisticFirearmPlatformSection(",
+        "private fun BallisticFirearmPlatformSectionLightPreview() {",
+        "private fun BallisticFirearmPlatformSectionDarkPreview() {"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "9218537d362de7556ffd33bc6a79383a578ff2abe4c9faa467c4bd1b1851c815",
+        "frozen_sha256": "9218537d362de7556ffd33bc6a79383a578ff2abe4c9faa467c4bd1b1851c815",
+        "hash64": true,
+        "initial_sha256": "9218537d362de7556ffd33bc6a79383a578ff2abe4c9faa467c4bd1b1851c815"
+      },
+      "ids": [
+        "U04",
+        "U06"
+      ],
+      "index": 14,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticFirearmPlatformSection.kt",
+      "reason": "Platform preset selection and guarded two-option local metric action feed profile normalization/velocity representation; title field delegates editing. Selected index is a bounded UI dispatch; remaining dimensions are cosmetic.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "9218537d362de7556ffd33bc6a79383a578ff2abe4c9faa467c4bd1b1851c815",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 3
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun BallisticNotesSection(",
+        "private fun BallisticNotesSectionLightPreview() {",
+        "private fun BallisticNotesSectionDarkPreview() {"
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "b1c962bd7f678bae2f4cecc4efc9a26e653f8b36f64ba97a198bcb719d79cfc3",
+        "frozen_sha256": "b1c962bd7f678bae2f4cecc4efc9a26e653f8b36f64ba97a198bcb719d79cfc3",
+        "hash64": true,
+        "initial_sha256": "b1c962bd7f678bae2f4cecc4efc9a26e653f8b36f64ba97a198bcb719d79cfc3"
+      },
+      "ids": [],
+      "index": 15,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticNotesSection.kt",
+      "reason": "Notes text/error/callback and character-count label only; min/max display lines and previews have no physical/numerical calculation.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "b1c962bd7f678bae2f4cecc4efc9a26e653f8b36f64ba97a198bcb719d79cfc3",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 3
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun BallisticOpticsMountingSection(",
+        "private fun BallisticOpticsMountingSectionLightPreview() {",
+        "private fun BallisticOpticsMountingSectionDarkPreview() {",
+        "val rounded = (rawVal * 100f).roundToInt() / 100f",
+        "val preset = RiserPreset.PRESETS.find { abs(it.heightInches - rounded) < 0.01f }"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "0485562c9bda0f8f7d05d58b997955c4d66e4770b16f2bb590aa7c6a6c1a41e9",
+        "frozen_sha256": "0485562c9bda0f8f7d05d58b997955c4d66e4770b16f2bb590aa7c6a6c1a41e9",
+        "hash64": true,
+        "initial_sha256": "0485562c9bda0f8f7d05d58b997955c4d66e4770b16f2bb590aa7c6a6c1a41e9"
+      },
+      "ids": [
+        "B21",
+        "U06",
+        "U19"
+      ],
+      "index": 16,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticOpticsMountingSection.kt",
+      "reason": "Caliber/turret delegates plus independently implemented custom-inch riser: finite shared-input gate, 0..3 validation, roundToInt(raw*100)/100 and strict abs(preset-rounded)<.01 snapping before profile callback. This rounding/snap policy is separate from domain requested-height calculation.",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "0485562c9bda0f8f7d05d58b997955c4d66e4770b16f2bb590aa7c6a6c1a41e9",
+      "transport": {
+        "anchors_add": [
+          "val rounded = (rawVal * 100f).roundToInt() / 100f",
+          "val preset = RiserPreset.PRESETS.find { abs(it.heightInches - rounded) < 0.01f }"
+        ],
+        "original_anchor_count": 3
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data class BallisticSpecSectionParamInfoItem(",
+        "fun BallisticSpecSectionExplanationBottomSheet(",
+        "private fun BallisticSpecSectionExplanationBottomSheetLightPreview() {",
+        "private fun BallisticSpecSectionExplanationBottomSheetDarkPreview() {"
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "cb4ce780b78df32f148ba74285d19c0b1b9759c3ffc362423df8cd269a4be8e7",
+        "frozen_sha256": "cb4ce780b78df32f148ba74285d19c0b1b9759c3ffc362423df8cd269a4be8e7",
+        "hash64": true,
+        "initial_sha256": "cb4ce780b78df32f148ba74285d19c0b1b9759c3ffc362423df8cd269a4be8e7"
+      },
+      "ids": [],
+      "index": 17,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticSectionExplanationBottomSheet.kt",
+      "reason": "Explanation-item text composition and optional influence rendering only; height ratio, dp, border and alpha are nonphysical presentation values.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "cb4ce780b78df32f148ba74285d19c0b1b9759c3ffc362423df8cd269a4be8e7",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 4
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun BallisticSniperZeroSection(",
+        "private fun BallisticSniperZeroSectionLightPreview() {",
+        "private fun BallisticSniperZeroSectionDarkPreview() {",
+        "if (stabilityFactor != null && stabilityClassification != null)",
+        "text = String.format(java.util.Locale.US, \"%.2f\", stabilityFactor),"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "70ec2787b69d27742f3e24caf78f3fbcae1edc75b45205db4acf81afcc9d8e1f",
+        "frozen_sha256": "70ec2787b69d27742f3e24caf78f3fbcae1edc75b45205db4acf81afcc9d8e1f",
+        "hash64": true,
+        "initial_sha256": "70ec2787b69d27742f3e24caf78f3fbcae1edc75b45205db4acf81afcc9d8e1f"
+      },
+      "ids": [
+        "B13",
+        "B17",
+        "U06",
+        "U19",
+        "U22",
+        "U23"
+      ],
+      "index": 18,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticSniperZeroSection.kt",
+      "reason": "Zero-environment/geometry, twist/length, SSF and physical offset fields preserve declared Celsius/hPa/percent/degrees/mps/cm/inch input units; typed direction indices delegate. Favorites-only Sg/classification badge formats two decimals with Locale.US and requires both nonnull values; styling/previews cosmetic, no independent Miller formula.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "70ec2787b69d27742f3e24caf78f3fbcae1edc75b45205db4acf81afcc9d8e1f",
+      "transport": {
+        "anchors_add": [
+          "if (stabilityFactor != null && stabilityClassification != null)",
+          "text = String.format(java.util.Locale.US, \"%.2f\", stabilityFactor),"
+        ],
+        "original_anchor_count": 3
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "internal fun defaultMvTemperatureNode(rawVelocity: String, isMps: Boolean, nodes: List<MvTempNode>): MvTempNode {",
+        "val fps = rawVelocity.toFloatOrNull()?.let { if (isMps) UnitConverterUtil.mpsToFps(it) else it } ?: 2800f",
+        "val celsius = if (nodes.isEmpty()) 15f else nodes.last().temperatureCelsius + 10f"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "633e65de5953f4afe5dc7ac96b23d950cf9e223eec9c1238237fdc27866cedd7",
+        "frozen_sha256": "633e65de5953f4afe5dc7ac96b23d950cf9e223eec9c1238237fdc27866cedd7",
+        "hash64": true,
+        "initial_sha256": "633e65de5953f4afe5dc7ac96b23d950cf9e223eec9c1238237fdc27866cedd7"
+      },
+      "ids": [
+        "B13",
+        "U06",
+        "U11"
+      ],
+      "index": 19,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/MvTemperatureNodeDefaults.kt",
+      "reason": "Independent node default parses velocity, converts metric once to FPS or preserves imperial, falls back 2800 FPS on parse failure; Celsius starts15 or last raw node+10. Actual Add validates finite/positive/unique nodes; no live interpolation or empirical thermal calibration follows.",
+      "reviewer_role": "implementation",
+      "role": "implementation",
+      "source_sha256": "633e65de5953f4afe5dc7ac96b23d950cf9e223eec9c1238237fdc27866cedd7",
+      "transport": {
+        "anchors_add": [
+          "val fps = rawVelocity.toFloatOrNull()?.let { if (isMps) UnitConverterUtil.mpsToFps(it) else it } ?: 2800f",
+          "val celsius = if (nodes.isEmpty()) 15f else nodes.last().temperatureCelsius + 10f"
+        ],
+        "original_anchor_count": 1
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "val favoritesFeatureModule = module {"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "5c1e37b343cf712cc42b672ed80c000f71c4f9972212c231e2117381fcde2f0c",
+        "frozen_sha256": "5c1e37b343cf712cc42b672ed80c000f71c4f9972212c231e2117381fcde2f0c",
+        "hash64": true,
+        "initial_sha256": "5c1e37b343cf712cc42b672ed80c000f71c4f9972212c231e2117381fcde2f0c"
+      },
+      "ids": [
+        "U06",
+        "U07",
+        "U22"
+      ],
+      "index": 20,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/di/FavoritesFeatureModule.kt",
+      "reason": "DI wires both profile form and Favorites selection use-case holders/ViewModels; no independent numerical branch and DI creation is NOT_RUN.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "5c1e37b343cf712cc42b672ed80c000f71c4f9972212c231e2117381fcde2f0c",
+      "transport": {
+        "anchors_add": [
+          "val favoritesFeatureModule = module {"
+        ],
+        "original_anchor_count": 0
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data class ProfileFormSnapshot(",
+        "* Helper object for creating form snapshots and checking dirty state (isModified).",
+        "object ProfileFormSnapshotMapper {",
+        "fun fromState(state: AddEditProfileUiState): ProfileFormSnapshot {",
+        "fun isModified(initial: ProfileFormSnapshot?, current: AddEditProfileUiState): Boolean {"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "dfda7d408ef81ee3a3f746d3d6cc735510a101f70f1ae8d0c88dd53c43391438",
+        "frozen_sha256": "dfda7d408ef81ee3a3f746d3d6cc735510a101f70f1ae8d0c88dd53c43391438",
+        "hash64": true,
+        "initial_sha256": "dfda7d408ef81ee3a3f746d3d6cc735510a101f70f1ae8d0c88dd53c43391438"
+      },
+      "ids": [
+        "B13",
+        "U06"
+      ],
+      "index": 21,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/util/ProfileFormSnapshotMapper.kt",
+      "reason": "Snapshot copies physical profile/draft/node fields unchanged; initial-null dirty disjunction and equality comparison preserve edit detection. Zero baseline is separately owned by ViewModel; no stability formula or unit conversion here.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "dfda7d408ef81ee3a3f746d3d6cc735510a101f70f1ae8d0c88dd53c43391438",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 5
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "class ProfileImageLaunchersHolder(",
+        "fun rememberProfileImageLaunchers("
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "6c8cb11a21297c313ec3e488c60e35d0a34d92e9660107ca3d810fbe3115165c",
+        "frozen_sha256": "6c8cb11a21297c313ec3e488c60e35d0a34d92e9660107ca3d810fbe3115165c",
+        "hash64": true,
+        "initial_sha256": "6c8cb11a21297c313ec3e488c60e35d0a34d92e9660107ca3d810fbe3115165c"
+      },
+      "ids": [],
+      "index": 22,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/util/ProfileImageLaunchers.kt",
+      "reason": "Photo permission/result/cache URI forwarding and gallery fallback only; image helper is attachment handling, no image calibration/measurement/coordinate arithmetic branch.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "6c8cb11a21297c313ec3e488c60e35d0a34d92e9660107ca3d810fbe3115165c",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 2
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data object SettingsRoute"
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "9f8a7f0acd590c6ffdcffee1478c0a26db80b5fa9c941d16662fd8196882d055",
+        "frozen_sha256": "9f8a7f0acd590c6ffdcffee1478c0a26db80b5fa9c941d16662fd8196882d055",
+        "hash64": true,
+        "initial_sha256": "9f8a7f0acd590c6ffdcffee1478c0a26db80b5fa9c941d16662fd8196882d055"
+      },
+      "ids": [],
+      "index": 23,
+      "path": "feature/settings/api/src/main/java/com/eli/ballisticspec/feature/settings/api/SettingsRoute.kt",
+      "reason": "Serializable payload-free Settings destination; no numerical or physical calculation branch.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "9f8a7f0acd590c6ffdcffee1478c0a26db80b5fa9c941d16662fd8196882d055",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun SettingsRoute(",
+        "typealias UnitCallback = () -> Unit",
+        "fun SettingsScreen(",
+        "private fun SettingsScreenLightPreview() {",
+        "private fun SettingsScreenDarkPreview() {",
+        "SettingsUnitsCard("
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "caf751e4b3c4754299ae8fd2a38c9614b938e7f51c0cdc111a2b09fed198dfbe",
+        "frozen_sha256": "caf751e4b3c4754299ae8fd2a38c9614b938e7f51c0cdc111a2b09fed198dfbe",
+        "hash64": true,
+        "initial_sha256": "caf751e4b3c4754299ae8fd2a38c9614b938e7f51c0cdc111a2b09fed198dfbe"
+      },
+      "ids": [
+        "U07"
+      ],
+      "index": 24,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsScreen.kt",
+      "reason": "Loading/error/success route, all eleven dimension callbacks and preset/reset dialog callbacks forward settings unit orchestration; display preferences remain presentation choices. No direct value conversion; dp and preview settings are cosmetic.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "caf751e4b3c4754299ae8fd2a38c9614b938e7f51c0cdc111a2b09fed198dfbe",
+      "transport": {
+        "anchors_add": [
+          "SettingsUnitsCard("
+        ],
+        "original_anchor_count": 5
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data object None : SettingsDialogState",
+        "data object ResetConfirmation : SettingsDialogState",
+        "data object TopBarCustomization : SettingsDialogState",
+        "data object LanguagePicker : SettingsDialogState",
+        "data object Loading : SettingsUiState",
+        "data class Success(",
+        "data class Error(val message: String) : SettingsUiState",
+        "data class SelectThemeMode(val themeMode: ThemeMode) : SettingsUiAction",
+        "data class SelectLanguage(val language: AppLanguage) : SettingsUiAction",
+        "data class SelectUnitSystem(val unitSystem: MeasurementUnitSystem) : SettingsUiAction",
+        "data class SelectScaleUnit(val scaleUnit: MeasurementUnit) : SettingsUiAction",
+        "data class SelectDistanceUnit(val distanceUnit: DistanceUnit) : SettingsUiAction",
+        "data class SelectTurretIncrement(val turretIncrement: TurretIncrement) : SettingsUiAction",
+        "data class SelectVelocityUnit(val velocityUnit: VelocityUnit) : SettingsUiAction",
+        "data class SelectBulletWeightUnit(val bulletWeightUnit: BulletWeightUnit) : SettingsUiAction",
+        "data class SelectTemperatureUnit(val temperatureUnit: TemperatureUnit) : SettingsUiAction",
+        "data class SelectPressureUnit(val pressureUnit: PressureUnit) : SettingsUiAction",
+        "data class SelectAltitudeUnit(val altitudeUnit: AltitudeUnit) : SettingsUiAction",
+        "data class SelectWindSpeedUnit(val windSpeedUnit: WindSpeedUnit) : SettingsUiAction",
+        "data class SelectEnergyUnit(val energyUnit: EnergyUnit) : SettingsUiAction",
+        "data class SelectBulletDimensionUnit(val bulletDimensionUnit: BulletDimensionUnit) : SettingsUiAction",
+        "data class SelectWindReferenceMode(val windReference: WindReferenceMode) : SettingsUiAction",
+        "data class SelectTargetDesignationMode(val targetDesignation: TargetDesignationMode) : SettingsUiAction",
+        "data class SelectHoldIndicatorStyle(val holdIndicatorStyle: HoldIndicatorStyle) : SettingsUiAction",
+        "data class SelectHoldPrecision(val holdPrecision: HoldPrecision) : SettingsUiAction",
+        "data class ToggleHideInlineMetricButtons(val hide: Boolean) : SettingsUiAction",
+        "data class UpdateVisibleTopBarActions(val actions: List<TopBarAction>) : SettingsUiAction",
+        "data class SelectCalibrationDotStyle(val style: CalibrationDotStyle) : SettingsUiAction",
+        "data class SelectCalibrationDotColor(val color: DotColorPreset) : SettingsUiAction",
+        "data class SelectAimDotStyle(val style: AimDotStyle) : SettingsUiAction",
+        "data class SelectAimDotColor(val color: DotColorPreset) : SettingsUiAction",
+        "data class SelectShotDotStyle(val style: ShotDotStyle) : SettingsUiAction",
+        "data class SelectShotDotColor(val color: DotColorPreset) : SettingsUiAction",
+        "data class SelectMoaDotStyle(val style: MoaDotStyle) : SettingsUiAction",
+        "data class SelectMoaDotColor(val color: DotColorPreset) : SettingsUiAction",
+        "data class ToggleShowImpactNumbers(val show: Boolean) : SettingsUiAction",
+        "data class ToggleHapticFeedback(val enabled: Boolean) : SettingsUiAction",
+        "data class ToggleAutoMagnifier(val enabled: Boolean) : SettingsUiAction",
+        "data object ShowResetConfirmation : SettingsUiAction",
+        "data object DismissResetConfirmation : SettingsUiAction",
+        "data object ConfirmResetToDefaults : SettingsUiAction",
+        "data object ShowTopBarCustomization : SettingsUiAction",
+        "data object DismissTopBarCustomization : SettingsUiAction",
+        "data object ShowLanguagePicker : SettingsUiAction",
+        "data object DismissLanguagePicker : SettingsUiAction",
+        "data class MessageConsumed(val messageId: Long) : SettingsUiAction"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "0af36c30ad846da2ad44bd0a0c1158521466bb2cadb3a3f71da8dfeceb362dd0",
+        "frozen_sha256": "0af36c30ad846da2ad44bd0a0c1158521466bb2cadb3a3f71da8dfeceb362dd0",
+        "hash64": true,
+        "initial_sha256": "0af36c30ad846da2ad44bd0a0c1158521466bb2cadb3a3f71da8dfeceb362dd0"
+      },
+      "ids": [
+        "U07"
+      ],
+      "index": 25,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsUiState.kt",
+      "reason": "Typed settings states/actions transport original-four and added granular units plus preset/reset requests; default UserSettings delegates model defaults. Dialog getter branches are Boolean presentation only; no numeric conversion.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "0af36c30ad846da2ad44bd0a0c1158521466bb2cadb3a3f71da8dfeceb362dd0",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 46
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "data class SettingsUseCases("
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "8235db04d3231bad9be6a4c883ae9fb871d57d510d7eebba820314cb173abebd",
+        "frozen_sha256": "8235db04d3231bad9be6a4c883ae9fb871d57d510d7eebba820314cb173abebd",
+        "hash64": true,
+        "initial_sha256": "8235db04d3231bad9be6a4c883ae9fb871d57d510d7eebba820314cb173abebd"
+      },
+      "ids": [
+        "U07"
+      ],
+      "index": 26,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsUseCases.kt",
+      "reason": "Use-case holder wires observed/direct settings writes, four synchronized unit changes, full preset and explicit reset; no arithmetic.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "8235db04d3231bad9be6a4c883ae9fb871d57d510d7eebba820314cb173abebd",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "class SettingsViewModel(",
+        "private fun updateDialogState(state: SettingsDialogState) {",
+        "fun onAction(action: SettingsUiAction) {",
+        "private fun updateSettings(transform: (UserSettings) -> UserSettings) {",
+        "companion object {",
+        "is SettingsUiAction.SelectBulletWeightUnit -> updateSettings { it.copy(bulletWeightUnit = action.bulletWeightUnit) }",
+        "SettingsUiAction.ConfirmResetToDefaults -> {"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "6c7e5e977de36ef41daf170d4157a369f105adcd0135454a795307c1512f9447",
+        "frozen_sha256": "6c7e5e977de36ef41daf170d4157a369f105adcd0135454a795307c1512f9447",
+        "hash64": true,
+        "initial_sha256": "6c7e5e977de36ef41daf170d4157a369f105adcd0135454a795307c1512f9447"
+      },
+      "ids": [
+        "U07"
+      ],
+      "index": 27,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsViewModel.kt",
+      "reason": "Whole settings composite routes four original units/preset/reset through sequential domain synchronization and seven added units directly through settings transforms; catches and unsynchronized concurrent launches reviewed. First-install versus Imperial reset and APP-02 partial-write limits retained; subscription grace and messages are nonphysical.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "6c7e5e977de36ef41daf170d4157a369f105adcd0135454a795307c1512f9447",
+      "transport": {
+        "anchors_add": [
+          "is SettingsUiAction.SelectBulletWeightUnit -> updateSettings { it.copy(bulletWeightUnit = action.bulletWeightUnit) }",
+          "SettingsUiAction.ConfirmResetToDefaults -> {"
+        ],
+        "original_anchor_count": 5
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun LanguagePickerBottomSheet("
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "a1442ff3856fb0ba7d766351c3de57a3e6b4b4c2564cf27fb70ab578381ccca2",
+        "frozen_sha256": "a1442ff3856fb0ba7d766351c3de57a3e6b4b4c2564cf27fb70ab578381ccca2",
+        "hash64": true,
+        "initial_sha256": "a1442ff3856fb0ba7d766351c3de57a3e6b4b4c2564cf27fb70ab578381ccca2"
+      },
+      "ids": [],
+      "index": 28,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/LanguagePickerBottomSheet.kt",
+      "reason": "Language text-search filtering/relevance sorting and native-name/flag UI only; unitless relevance scores and language counts affect presentation, no physical quantity.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "a1442ff3856fb0ba7d766351c3de57a3e6b4b4c2564cf27fb70ab578381ccca2",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun SettingsAppearanceCard("
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "a5a6bf89c4e067154e6f80d65a40a0b212897a81178088602bf2812009140537",
+        "frozen_sha256": "a5a6bf89c4e067154e6f80d65a40a0b212897a81178088602bf2812009140537",
+        "hash64": true,
+        "initial_sha256": "a5a6bf89c4e067154e6f80d65a40a0b212897a81178088602bf2812009140537"
+      },
+      "ids": [],
+      "index": 29,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/SettingsAppearanceCard.kt",
+      "reason": "Theme enum index clamped to zero and language display/callback only; three bounded theme choices and dp/alpha dimensions are presentation arithmetic.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "a5a6bf89c4e067154e6f80d65a40a0b212897a81178088602bf2812009140537",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun SettingsCanvasCard("
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "34a8c36f1126c9419c97bcb54a5a8b243fd09c75370225b624ef96188a7abaee",
+        "frozen_sha256": "34a8c36f1126c9419c97bcb54a5a8b243fd09c75370225b624ef96188a7abaee",
+        "hash64": true,
+        "initial_sha256": "34a8c36f1126c9419c97bcb54a5a8b243fd09c75370225b624ef96188a7abaee"
+      },
+      "ids": [],
+      "index": 30,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/SettingsCanvasCard.kt",
+      "reason": "Canvas style/color choices and interaction toggles only; ARGB color construction and shared preview icons/sliders affect presentation, not measured target/calibration values.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "34a8c36f1126c9419c97bcb54a5a8b243fd09c75370225b624ef96188a7abaee",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun SettingsSystemCard("
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "ef4bb484dc1192a52af4b86d726bbf90bf383dba784a7353b7741dae329e9f1d",
+        "frozen_sha256": "ef4bb484dc1192a52af4b86d726bbf90bf383dba784a7353b7741dae329e9f1d",
+        "hash64": true,
+        "initial_sha256": "ef4bb484dc1192a52af4b86d726bbf90bf383dba784a7353b7741dae329e9f1d"
+      },
+      "ids": [
+        "U07"
+      ],
+      "index": 31,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/SettingsSystemCard.kt",
+      "reason": "System reset button forwards confirmation callback into actual SettingsScreen reset/unit flow; no independent numeric formula.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "ef4bb484dc1192a52af4b86d726bbf90bf383dba784a7353b7741dae329e9f1d",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun SettingsTopBarCard("
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "532c3387a1bb7ae563099b8819128820ca23d7a13d6d15ea7181dbbc064603c2",
+        "frozen_sha256": "532c3387a1bb7ae563099b8819128820ca23d7a13d6d15ea7181dbbc064603c2",
+        "hash64": true,
+        "initial_sha256": "532c3387a1bb7ae563099b8819128820ca23d7a13d6d15ea7181dbbc064603c2"
+      },
+      "ids": [],
+      "index": 32,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/SettingsTopBarCard.kt",
+      "reason": "Visible top-bar action count label and customization click only; list size, weights and dp geometry are nonphysical presentation.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "532c3387a1bb7ae563099b8819128820ca23d7a13d6d15ea7181dbbc064603c2",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun SettingsUnitsCard("
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "48befd948ab564a85822af7a069901923055675833b62bd53cdd20df3429db03",
+        "frozen_sha256": "48befd948ab564a85822af7a069901923055675833b62bd53cdd20df3429db03",
+        "hash64": true,
+        "initial_sha256": "48befd948ab564a85822af7a069901923055675833b62bd53cdd20df3429db03"
+      },
+      "ids": [
+        "U07"
+      ],
+      "index": 33,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/SettingsUnitsCard.kt",
+      "reason": "Eleven dimension option lists and original-four/preset/added-unit callbacks preserve independent types; bounded system index and symbolic unit/hold/reference labels do not compute converted values. Settings hold/precision remain presentation; no missing conversion is treated as confirmed defect.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "48befd948ab564a85822af7a069901923055675833b62bd53cdd20df3429db03",
+      "transport": {
+        "anchors_add": [],
+        "original_anchor_count": 1
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "fun TopBarCustomizationBottomSheet(",
+        "val deltaIndex = (dragOffsetY / itemHeightPx).toInt()",
+        "dragOffsetY -= (targetIndex - currentIdx) * itemHeightPx"
+      ],
+      "classification": "explicit_nonmathematical_exclusion",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "c2132cb908dca65004d3785ccaef5b4ffaf34e1e353f82ceec4194a619d553da",
+        "frozen_sha256": "c2132cb908dca65004d3785ccaef5b4ffaf34e1e353f82ceec4194a619d553da",
+        "hash64": true,
+        "initial_sha256": "c2132cb908dca65004d3785ccaef5b4ffaf34e1e353f82ceec4194a619d553da"
+      },
+      "ids": [],
+      "index": 34,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/TopBarCustomizationBottomSheet.kt",
+      "reason": "Top-bar reorder/selection/save restoration only. dp-to-px height/spacing, drag delta division/truncation/clamping/residual, neighbor indices and first-three/overflow badges are explicitly nonphysical UI arithmetic; drag cancellation resets offsets.",
+      "reviewer_role": "nonmathematical exclusion",
+      "role": "cosmetic",
+      "source_sha256": "c2132cb908dca65004d3785ccaef5b4ffaf34e1e353f82ceec4194a619d553da",
+      "transport": {
+        "anchors_add": [
+          "val deltaIndex = (dragOffsetY / itemHeightPx).toInt()",
+          "dragOffsetY -= (targetIndex - currentIdx) * itemHeightPx"
+        ],
+        "original_anchor_count": 1
+      },
+      "whole_file_branches_reviewed": true
+    },
+    {
+      "anchors": [
+        "val settingsFeatureModule = module {"
+      ],
+      "classification": "mathematical_mapping",
+      "decision": "APPROVE",
+      "historical_validation": {
+        "end_sha256": "f4fb4f1d4e36107581f4f3dd32b84193eca531a0418a914869c3506da703aa9e",
+        "frozen_sha256": "f4fb4f1d4e36107581f4f3dd32b84193eca531a0418a914869c3506da703aa9e",
+        "hash64": true,
+        "initial_sha256": "f4fb4f1d4e36107581f4f3dd32b84193eca531a0418a914869c3506da703aa9e"
+      },
+      "ids": [
+        "U07"
+      ],
+      "index": 35,
+      "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/di/SettingsFeatureModule.kt",
+      "reason": "DI wires Settings use-case holder and ViewModel for original-four, preset/reset and direct settings paths; no arithmetic; DI creation NOT_RUN.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "source_sha256": "f4fb4f1d4e36107581f4f3dd32b84193eca531a0418a914869c3506da703aa9e",
+      "transport": {
+        "anchors_add": [
+          "val settingsFeatureModule = module {"
+        ],
+        "original_anchor_count": 0
+      },
+      "whole_file_branches_reviewed": true
+    }
+  ],
+  "schema_version": 1,
+  "transport_parts": {
+    "transport-part1.snapshot": {
+      "bytes": 1419,
+      "sha256": "174fd60830f61ba5df1cdcb47535220b45572c016d61868e04b5cdce90d9e079"
+    },
+    "transport-part2.json": {
+      "bytes": 4184,
+      "sha256": "fdfdf79273827bde12970a1dc7d03f08c41c7ce7d1210862d9ce384eaf613f11"
+    },
+    "transport-part3.json": {
+      "bytes": 3962,
+      "sha256": "2d59b27ff3352457956009b14fa6df9d58fa4ab73e2642192924549c4cac08f9"
+    },
+    "transport-part4.json": {
+      "bytes": 3496,
+      "sha256": "f0d2719c1b168932b40d8c11f5cdc200b73f27a23439a65f224947022176c986"
+    },
+    "transport-part5.json": {
+      "bytes": 3297,
+      "sha256": "e9f77fd96ba06618e3422fef9cc7f8b55452050380b63b05c34e7e0d1955aeb2"
+    },
+    "transport-part6-attribution.snapshot": {
+      "bytes": 296,
+      "sha256": "d4c03b794c7712a5449acba64e99b9208d4c86f5c55936165a4dfd8cef790951"
+    },
+    "transport-part6.json": {
+      "bytes": 8044,
+      "sha256": "b7913dda0fc07cf785e4ef71da64c3d6b2620b0149ffa87ec2462a817fdcde54"
+    },
+    "transport-part7-completion.snapshot": {
+      "bytes": 561,
+      "sha256": "77a35ba0a999b3621b19621642d49bf2dbc178e047a732536b4180085cc91a11"
+    },
+    "transport-part7.json": {
+      "bytes": 3207,
+      "sha256": "b4b8ca5473ba6a9d85b16a427c5274ada3154ed06a1197fe95383aad1eb31ac9"
+    }
+  }
+}

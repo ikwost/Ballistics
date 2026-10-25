@@ -1,0 +1,8 @@
+{
+  "transport": "Retained parent /root handoff to reused idle doc-maintainer context because platform thread limit prevented fresh agent",
+  "original_mailbox_bytes": "UNAVAILABLE",
+  "original_exact_messages": "UNAVAILABLE",
+  "native_summary": "Parent reports normal named pair PASS8+8 with source/inherited pins stable; doc-maintainer independently checks saved XML, source ZIPs, runner records and closed stream pins.",
+  "policy_summary": "Parent relays actual user choices: elapsed running/background time with retained pause fractions; future partial-save failure reporting with safe retry using existing stores, not rollback.",
+  "authority": "Choices authorize future separately granted implementation, not a retrospective elapsed-policy PASS; historical unanswered notes stay frozen."
+}

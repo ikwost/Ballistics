@@ -1,0 +1,22 @@
+{
+  "EXCLUDED": 116,
+  "MAPPED": 137,
+  "REVIEW": 190,
+  "archive_hashes": {
+    "review-scan.manifest.json.snapshot": {
+      "bytes": 2024750,
+      "sha256": "e8c854dffcf40489e4140ce0a2b6437e7a05fada3b1e459c1c6a7be71d3a48b8"
+    },
+    "review-scan.md.snapshot": {
+      "bytes": 194642,
+      "sha256": "5f4e85053b8ec8d6ba44be1c984d836da8d5489743839014a81be3bb4a29f538"
+    }
+  },
+  "check_command": ".venv-docs/Scripts/python.exe -B docs/audits/math/build_source_scan.py --check-current",
+  "check_native_exit_code": 0,
+  "generation_command": ".venv-docs/Scripts/python.exe -B docs/audits/math/build_source_scan.py --current-worktree",
+  "generation_native_exit_code": 0,
+  "inventory_ids": 108,
+  "qualification": "Exact archived review pair checked current before archive/new packet leaves were created; later final live pair is regenerated/validated separately. Archived pair is immutable historical review evidence, not a final freshness assertion.",
+  "sources": 443
+}

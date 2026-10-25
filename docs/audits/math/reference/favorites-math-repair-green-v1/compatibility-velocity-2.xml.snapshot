@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.core.model.VelocityStringBoundaryTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-10-13T11:28:33.732Z" hostname="ELIYAHUOST" time="0.031">
+  <properties/>
+  <testcase name="blankAndMalformedRemainEmpty" classname="com.eli.ballisticspec.core.model.VelocityStringBoundaryTest" time="0.021"/>
+  <testcase name="mpsNaNRejects" classname="com.eli.ballisticspec.core.model.VelocityStringBoundaryTest" time="0.001"/>
+  <testcase name="mpsExactFloatAboveIntMaxRejects" classname="com.eli.ballisticspec.core.model.VelocityStringBoundaryTest" time="0.0"/>
+  <testcase name="fpsPositiveInfinityRejects" classname="com.eli.ballisticspec.core.model.VelocityStringBoundaryTest" time="0.001"/>
+  <testcase name="mpsPositiveInfinityRejects" classname="com.eli.ballisticspec.core.model.VelocityStringBoundaryTest" time="0.0"/>
+  <testcase name="ordinaryValuesKeepExistingRounding" classname="com.eli.ballisticspec.core.model.VelocityStringBoundaryTest" time="0.0"/>
+  <testcase name="nearTenStrictBoundaryAndOutsideKeepExistingPolicy" classname="com.eli.ballisticspec.core.model.VelocityStringBoundaryTest" time="0.001"/>
+  <testcase name="negativeFiniteAndZeroRemainSupported" classname="com.eli.ballisticspec.core.model.VelocityStringBoundaryTest" time="0.0"/>
+  <testcase name="mpsFiniteOverflowRejects" classname="com.eli.ballisticspec.core.model.VelocityStringBoundaryTest" time="0.0"/>
+  <testcase name="fpsNaNRejects" classname="com.eli.ballisticspec.core.model.VelocityStringBoundaryTest" time="0.0"/>
+  <testcase name="fpsNegativeInfinityRejects" classname="com.eli.ballisticspec.core.model.VelocityStringBoundaryTest" time="0.0"/>
+  <testcase name="fpsFiniteOverflowRejects" classname="com.eli.ballisticspec.core.model.VelocityStringBoundaryTest" time="0.001"/>
+  <testcase name="mpsNegativeInfinityRejects" classname="com.eli.ballisticspec.core.model.VelocityStringBoundaryTest" time="0.0"/>
+  <testcase name="fpsExactFloatAboveIntMaxRejects" classname="com.eli.ballisticspec.core.model.VelocityStringBoundaryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,145 @@
+{
+  "status": "U04 bounded source/test repair frozen; high source review pending.",
+  "spans": [
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
+      "before_sha256": "4CDBE2E6E1C2039D26D05D2E1C3E91D340A9F310AEDAA605B0FE8E8E5116D72A",
+      "after_sha256": "E98D42C1AD84F86F8AE141EA591603E74703DD151631A5F31F4454E225ECAE30",
+      "outside_authorized_span": "byte-exact"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "before_sha256": "E08581F4CD94C4A9FFBD11C73A4BF2AF72D853F567FB9ED7E32AB3E4057AE592",
+      "after_sha256": "39BDFC822144340E42B336CBF7752482AA6D3C6ED9E7AC08FC9EF0A2E8BCF8FB",
+      "outside_authorized_span": "byte-exact"
+    }
+  ],
+  "prep78": "All unchanged except two authorized current production sources; fixture bytes exact.",
+  "protected": [
+    {
+      "packet": "u23-final-source-review-packet.json",
+      "sha256": "5A09ABC22599B8E0117AEC54705AFFBA71EE88660F272B33165B3E3915763522",
+      "pins_checked": 66,
+      "approved_exceptions": [
+        {
+          "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
+          "reason": "Authorized U04 current source counterpart; original snapshot retained"
+        }
+      ],
+      "other_mismatches": 0
+    },
+    {
+      "packet": "u23-documentation-corrected-review-packet.json",
+      "sha256": "16C859E15F874E7324A56BA7D21803A7EDD0441B1B2215A07C605A9A74309BA4",
+      "pins_checked": 11,
+      "approved_exceptions": [],
+      "other_mismatches": 0
+    },
+    {
+      "packet": "o05-final-source-review-packet.json",
+      "sha256": "23094A4EB9340CC02869BC6621298F51D7AAC3296372E8ECA40A476F9088FB50",
+      "pins_checked": 50,
+      "approved_exceptions": [
+        {
+          "path": "docs/audits/math/reference/o05-index-green-helper-output.txt",
+          "reason": "Previously approved log encoding archive"
+        },
+        {
+          "path": "docs/audits/math/reference/o05-native-green-helper-output.txt",
+          "reason": "Previously approved log encoding archive"
+        }
+      ],
+      "other_mismatches": 0
+    },
+    {
+      "packet": "w08-ui-final-review-packet.json",
+      "sha256": "9BBD1196D2D5D9508C59A186A2A81FBC3ED3BFD7783D3BD8CC770982ABEB4D72",
+      "pins_checked": 636,
+      "approved_exceptions": [],
+      "other_mismatches": 0
+    }
+  ],
+  "suites": [
+    {
+      "archive": "u04-converter-green.xml",
+      "attributes": {
+        "name": "com.eli.ballisticspec.core.model.VelocityStringBoundaryTest",
+        "tests": "14",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-09T10:48:59.590Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.032"
+      },
+      "helper_native_exit": 0
+    },
+    {
+      "archive": "u04-vm-green.xml",
+      "attributes": {
+        "name": "com.eli.ballisticspec.ui.favorites.AddEditProfileViewModelTest",
+        "tests": "77",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-09T10:50:03.640Z",
+        "hostname": "ELIYAHUOST",
+        "time": "3.944"
+      },
+      "helper_native_exit": 0
+    },
+    {
+      "archive": "u04-prepare-compat.xml",
+      "attributes": {
+        "name": "com.eli.ballisticspec.domain.usecase.PrepareProfileDraftUseCaseTest",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-09T10:51:18.391Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.053"
+      },
+      "helper_native_exit": 0
+    },
+    {
+      "archive": "u04-validation-compat.xml",
+      "attributes": {
+        "name": "com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCaseTest",
+        "tests": "13",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-09T10:51:35.423Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.023"
+      },
+      "helper_native_exit": 0
+    }
+  ],
+  "compiler": [
+    {
+      "stage": "u04-converter-green",
+      "actual_doFirst_false_records": 2
+    },
+    {
+      "stage": "u04-vm-green",
+      "actual_doFirst_false_records": 9
+    },
+    {
+      "stage": "u04-prepare-compat",
+      "actual_doFirst_false_records": 3
+    },
+    {
+      "stage": "u04-validation-compat",
+      "actual_doFirst_false_records": 3
+    }
+  ],
+  "gates": {
+    "git_diff_check_exit": 0
+  },
+  "behavior": "Finite converted Float within exact Double Int bounds before original rounding. Manual numeric failure retains raw/tag/error; local ToggleMetricSystem updates other form units while retaining failed velocity pair/error. Malformed and blank retain old empty/new-tag policy; finite negative/zero and strict near-ten<2.5 rounding unchanged.",
+  "attribution": "Core14/10 and final VM77/16 genuine RED -> unchanged GREEN. NaN runtime exceptions are JUnit failures, not assertion RED. Later no-write/recovery assertions only executed GREEN, not separately baseline RED. Four core and61 VM controls already passed. Initial compile/staleXML and resource expectation history preserved.",
+  "not_run": "Timing/allocation, device/IME/process lifecycle and DI graph validation. No simulator/physics accuracy or actual external settings-flow synchronization claim.",
+  "interfaces_schema_resources_build_PrepareDraft_validators": "unchanged"
+}

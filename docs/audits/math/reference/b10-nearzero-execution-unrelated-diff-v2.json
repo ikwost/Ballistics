@@ -1,0 +1,16 @@
+{
+  "exact": true,
+  "baseline_sha256": "E55486CE29378302A19E82B0A8C80D03CE07B85376AD11FBDD2D7DD974BAD5D9",
+  "final_sha256": "E55486CE29378302A19E82B0A8C80D03CE07B85376AD11FBDD2D7DD974BAD5D9",
+  "excluded_authorized_paths": [
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt",
+    "docs/architecture/implementation-status.md",
+    "docs/audit-remediation.md",
+    "docs/audits/math/evidence.md",
+    "docs/audits/math/index.md",
+    "docs/audits/math/inventory.md",
+    "docs/audits/math/reference/index.md",
+    "docs/audits/math/report.md",
+    "docs/features/ballistic-table.md"
+  ]
+}

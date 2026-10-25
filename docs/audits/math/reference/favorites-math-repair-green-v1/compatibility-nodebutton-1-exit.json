@@ -1,0 +1,10 @@
+{
+    "class":  "MvTemperatureNodeButtonTest",
+    "module":  ":app",
+    "command":  "\u0026 ./scripts/agent/run_test.ps1 -Class MvTemperatureNodeButtonTest -Module :app -q",
+    "native_exit":  0,
+    "started_utc":  "2026-10-13T11:27:46.9656658Z",
+    "ended_utc":  "2026-10-13T11:27:55.6720756Z",
+    "init_script":  false,
+    "di_bypass":  false
+}

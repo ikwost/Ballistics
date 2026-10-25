@@ -1,0 +1,7 @@
+{
+    "productionChanged":  false,
+    "preSha":  "7C6E498AAE8877412CEEEB54B4C0D29670256F39E1F76B584C85E473C6AF86B2",
+    "reason":  "Current add_distance resource is Range, not Add Distance; selector now resolves actual resource. Initial nine missed-control outcomes are fixture failures, not production RED.",
+    "postSha":  "1EBE495B7E6F2C93B0CDB6A74CA6843AEEFBF5ADC48B3BF86E4CCABD336175D3",
+    "oracleChanged":  false
+}

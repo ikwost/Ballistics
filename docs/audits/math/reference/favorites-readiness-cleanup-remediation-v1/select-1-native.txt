@@ -1,0 +1,1 @@
+PASS: SelectActiveProfileUseCaseTest.* (unit, :core:domain)

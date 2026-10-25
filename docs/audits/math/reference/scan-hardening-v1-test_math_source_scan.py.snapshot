@@ -1,0 +1,253 @@
+"""Named hermetic regression suite for current math source reconciliation."""
+from pathlib import Path
+import importlib.util
+import json
+import os
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+SPEC = importlib.util.spec_from_file_location('math_source_scan', ROOT / 'docs/audits/math/build_source_scan.py')
+scan = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(scan)
+
+
+class FakeGit:
+    def __init__(self, root, cached=b'', others=b'', status=b''):
+        self.root, self.cached, self.others, self.status = Path(root), cached, others, status
+        self.head, self.stage = b'1234567890\n', b'100644 object 0\tsrc/main/a.kt\0'
+
+    def run(self, *args):
+        if args[0] == 'status': return self.status
+        if args == ('rev-parse', 'HEAD'): return self.head
+        if args == ('rev-parse', '--git-path', 'index'): return b'.git/index\n'
+        if args == ('rev-parse', '--shared-index-path'): return b''
+        if args == ('ls-files', '--stage', '-z'): return self.stage
+        if args == ('ls-files', '--cached', '-z'): return self.cached
+        if args == ('ls-files', '--others', '--exclude-standard', '-z'): return self.others
+        raise AssertionError(args)
+
+
+class MathSourceScanTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        (self.root / '.git').mkdir()
+        (self.root / '.git/index').write_bytes(b'index bytes')
+        (self.root / scan.BASE).mkdir(parents=True)
+
+    def write(self, path, data):
+        file = self.root / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(data)
+        return file
+
+    def freeze(self, git, source='new-module/src/main/a.kt'):
+        self.write(source, b'fun a() = 2 * 3\n')
+        git.cached = source.encode() + b'\0'
+        record, _ = scan.read_source_record(self.root, source)
+        snapshot = scan.collect_git_snapshot(git, scan.OUTPUTS)
+        return scan.build_manifest(b'markdown\n', [record], {'U01': []}, snapshot, {}, {p: scan.fingerprint(self.root / p) for p in scan.OUTPUTS}, {'REVIEW': 1, 'EXCLUDED': 0})
+
+    def test_import_has_no_io_or_subprocess(self):
+        module = importlib.util.module_from_spec(SPEC)
+        with patch.object(Path, 'read_bytes', side_effect=AssertionError('read')), patch.object(Path, 'write_bytes', side_effect=AssertionError('write')), patch('subprocess.run', side_effect=AssertionError('process')):
+            SPEC.loader.exec_module(module)
+
+    def test_default_and_finalize_refuse_before_io(self):
+        with patch.object(Path, 'read_bytes', side_effect=AssertionError('read')), patch('subprocess.run', side_effect=AssertionError('process')):
+            for args in ([], ['--finalize'], ['--finalize', '--current-worktree']):
+                with self.assertRaises(SystemExit) as raised:
+                    scan.main(args)
+                self.assertEqual(raised.exception.code, 2)
+
+    def test_dynamic_inventory_unique_and_inverse(self):
+        ids = scan.parse_inventory(b'| U01 | a |\n| W99 | b |\n')
+        self.assertEqual(ids, ['U01', 'W99'])
+        self.assertEqual(scan.reconcile_routes([], {}, {'routes': []}, ids), {'U01': [], 'W99': []})
+        with self.assertRaises(ValueError): scan.parse_inventory(b'| U01 | a |\n| U01 | b |')
+
+    def test_full_path_collisions_new_modules_and_literal_segments(self):
+        git = FakeGit(self.root, b'core/src/main/a.kt\0new/src/main/a.kt\0x/src/mainly/a.kt\0x/build/src/main/a.kt\0', b'brand-new/src/main/b.kt\0')
+        self.assertEqual(scan.enumerate_production_paths(git), ['brand-new/src/main/b.kt', 'core/src/main/a.kt', 'new/src/main/a.kt'])
+
+    def test_ignored_untracked_excluded_tracked_ignored_included(self):
+        git = FakeGit(self.root, b'ignored/src/main/tracked.kt\0', b'normal/src/main/new.kt\0')
+        self.assertEqual(scan.enumerate_production_paths(git), ['ignored/src/main/tracked.kt', 'normal/src/main/new.kt'])
+
+    def test_real_git_temporary_index_ignored_and_staged_delete_rename(self):
+        # Reuse existing read-only objects; no fixture commit or production index write.
+        def git(*args):
+            return subprocess.run(['git', '--no-optional-locks', *args], cwd=self.root, env=environment, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True).stdout
+        environment = dict(os.environ)
+        environment['GIT_INDEX_FILE'] = str(self.root / 'fixture-index')
+        subprocess.run(['git', 'init', '--quiet', str(self.root)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+        objects = scan.GitReader(ROOT).run('rev-parse', '--git-path', 'objects').strip()
+        objects = Path(os.fsdecode(objects))
+        if not objects.is_absolute(): objects = ROOT / objects
+        self.write('.git/objects/info/alternates', (str(objects.absolute()).replace('\\', '/') + '\n').encode())
+        head = scan.GitReader(ROOT).run('rev-parse', 'HEAD').strip()
+        git('update-ref', 'HEAD', head.decode())
+        git('read-tree', head.decode())
+        existing = 'core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt'
+        stage = git('ls-files', '--stage', existing).decode().split()
+        blob = stage[1]
+        git('update-index', '--force-remove', existing)
+        renamed = 'brand-new/src/main/renamed.kt'
+        git('update-index', '--add', '--cacheinfo', '100644,' + blob + ',' + renamed)
+        tracked_ignored = 'ignored/src/main/tracked.kt'
+        git('update-index', '--add', '--cacheinfo', '100644,' + blob + ',' + tracked_ignored)
+        self.write('.gitignore', b'ignored/\n')
+        self.write('ignored/src/main/untracked.kt', b'ignored')
+        self.write('fresh/src/main/a.kt', b'fun a() = 1')
+        class RealReader(scan.GitReader):
+            def run(self, *args): return git(*args)
+        paths = scan.enumerate_production_paths(RealReader(self.root))
+        self.assertIn(existing, paths)  # Explicit staged deletion remains visible.
+        self.assertIn(renamed, paths)
+        self.assertIn(tracked_ignored, paths)
+        self.assertIn('fresh/src/main/a.kt', paths)
+        self.assertNotIn('ignored/src/main/untracked.kt', paths)
+
+    def test_staged_delete_and_both_rename_paths(self):
+        git = FakeGit(self.root, status=b'D  x/src/main/deleted.kt\0R  x/src/main/new.kt\0x/src/main/old.kt\0')
+        self.assertEqual(scan.enumerate_production_paths(git), ['x/src/main/deleted.kt', 'x/src/main/new.kt', 'x/src/main/old.kt'])
+        record, _ = scan.read_source_record(self.root, 'x/src/main/deleted.kt')
+        self.assertEqual(record['read_status'], 'deleted')
+
+    def test_strict_utf8_binary_unreadable_and_exact_byte_hash(self):
+        for data in (b'\xff', b'a\0b', 'fun λ() = 1 + 2'.encode()):
+            self.write('src/main/a.kt', data)
+            record, text = scan.read_source_record(self.root, 'src/main/a.kt')
+            self.assertEqual(record['sha256'], scan.digest(data))
+            self.assertEqual(record['read_status'], 'utf8' if b'\0' not in data and data != b'\xff' else 'binary')
+        with patch.object(Path, 'read_bytes', side_effect=PermissionError):
+            record, _ = scan.read_source_record(self.root, 'src/main/a.kt')
+            self.assertEqual(record['read_status'], 'unreadable')
+
+    def route(self, path='src/main/a.kt', **extra):
+        value = dict(path=path, ids=['U01'], reviewed_source_sha256=scan.digest(b'fun a() = 1'), role='implementation', anchors=['fun a()'], reason='proposed lead', evidence=['inventory.md'], decision='proposed-review')
+        value.update(extra)
+        return value
+
+    def test_alias_target_and_duplicate_path_validation(self):
+        for routes in ([self.route(role='alias', alias_target='missing')], [self.route(), self.route()]):
+            with self.assertRaises(ValueError): scan.load_routing(scan.json_bytes({'routes': routes}), ['U01'])
+        routes = [self.route(), self.route('alias/src/main/a.kt', role='alias', alias_target='src/main/a.kt')]
+        self.assertEqual(len(scan.load_routing(scan.json_bytes({'routes': routes}), ['U01'])['routes']), 2)
+
+    def test_unknown_branch_mapped_file_and_changed_hash_remain_review(self):
+        for data in (b'fun a() = 1', b'fun a() = 1\nfun unknown() = 5 / 0'):
+            self.write('src/main/a.kt', data)
+            record, text = scan.read_source_record(self.root, 'src/main/a.kt')
+            inverse = scan.reconcile_routes([record], {'src/main/a.kt': text}, {'routes': [self.route()]}, ['U01', 'W99'])
+            self.assertEqual(record['disposition'], 'REVIEW')
+            self.assertEqual(inverse['W99'], [])
+        record, _ = scan.read_source_record(self.root, 'src/main/a.kt')
+        scan.reconcile_routes([record], {}, {'routes': []}, [])
+        self.assertEqual(record['disposition'], 'REVIEW')
+
+    def test_exact_self_noise_filter_no_directory_blanket(self):
+        raw = b'?? docs/audits/math/exact.tmp\0?? docs/audits/math/other.tmp\0'
+        self.assertEqual(scan.filtered_status(raw, ['docs/audits/math/exact.tmp']), b'?? docs/audits/math/other.tmp\0')
+        rename = b'R  output\0source\0'
+        self.assertEqual(scan.filtered_status(rename, ['output']), rename)
+
+    def test_status_head_index_stage_and_source_mutations_abort(self):
+        for mutation in ('status', 'head', 'index', 'stage', 'source', 'newpath'):
+            with self.subTest(mutation=mutation):
+                git = FakeGit(self.root)
+                frozen = self.freeze(git)
+                if mutation == 'status': git.status = b'?? unrelated-evidence.log\0'
+                if mutation == 'head': git.head = b'changed\n'
+                if mutation == 'index': (self.root / '.git/index').write_bytes(os.urandom(8))
+                if mutation == 'stage': git.stage = b'changed'
+                if mutation == 'source': self.write('new-module/src/main/a.kt', b'changed')
+                if mutation == 'newpath': git.others = b'new/src/main/b.kt\0'
+                with patch.object(scan, 'GitReader', return_value=git), self.assertRaises(ValueError):
+                    scan.recheck_snapshot(self.root, frozen, scan.OUTPUTS)
+
+    def test_input_mutation_abort(self):
+        git = FakeGit(self.root)
+        frozen = self.freeze(git)
+        path = self.write('input.json', b'before')
+        frozen['inputs'] = {'input.json': scan.digest(b'before')}
+        path.write_bytes(b'after')
+        with patch.object(scan, 'GitReader', return_value=git), self.assertRaises(ValueError): scan.recheck_snapshot(self.root, frozen, scan.OUTPUTS)
+
+    def test_shared_index_dependency_mutation_abort(self):
+        git = FakeGit(self.root)
+        shared = self.write('.git/sharedindex.fixture', b'before')
+        original = git.run
+        def with_shared(*args):
+            return b'.git/sharedindex.fixture\n' if args == ('rev-parse', '--shared-index-path') else original(*args)
+        git.run = with_shared
+        frozen = self.freeze(git)
+        shared.write_bytes(b'after')
+        with patch.object(scan, 'GitReader', return_value=git), self.assertRaises(ValueError): scan.recheck_snapshot(self.root, frozen, scan.OUTPUTS)
+
+    def test_create_new_collision_preserves_foreign_leaf(self):
+        git = FakeGit(self.root)
+        frozen = self.freeze(git)
+        foreign = self.write(scan.BASE + '.current-scan-fixed.md.tmp', b'foreign')
+        class Fixed:
+            hex = 'fixed'
+        with patch.object(scan.uuid, 'uuid4', return_value=Fixed()), self.assertRaises(FileExistsError): scan.publish_pair(self.root, b'markdown\n', frozen)
+        self.assertEqual(foreign.read_bytes(), b'foreign')
+
+    def test_publication_source_mutation_aborts_and_cleans_only_owned(self):
+        git = FakeGit(self.root)
+        frozen = self.freeze(git)
+        foreign = self.write(scan.BASE + '.current-scan-foreign.tmp', b'foreign')
+        self.write('new-module/src/main/a.kt', b'changed')
+        with patch.object(scan, 'GitReader', return_value=git), self.assertRaises(ValueError): scan.publish_pair(self.root, b'markdown\n', frozen)
+        self.assertFalse((self.root / scan.OUTPUTS[0]).exists())
+        self.assertEqual(foreign.read_bytes(), b'foreign')
+        self.assertEqual(list((self.root / scan.BASE).glob('.current-scan-*')), [foreign])
+
+    def test_compare_and_swap_preserves_existing_output(self):
+        git = FakeGit(self.root)
+        frozen = self.freeze(git)
+        self.write(scan.OUTPUTS[0], b'user edit')
+        with patch.object(scan, 'recheck_snapshot'), self.assertRaises(ValueError): scan.publish_pair(self.root, b'markdown\n', frozen)
+        self.assertEqual((self.root / scan.OUTPUTS[0]).read_bytes(), b'user edit')
+        self.assertEqual(list((self.root / scan.BASE).glob('.current-scan-*')), [])
+
+    def test_ordered_pair_interruption_detected_without_restore(self):
+        git = FakeGit(self.root)
+        frozen = self.freeze(git)
+        original = os.replace
+        calls = []
+        def interrupted(source, destination):
+            calls.append(destination)
+            if len(calls) == 2: raise OSError('interrupted')
+            return original(source, destination)
+        with patch.object(scan, 'recheck_snapshot'), patch.object(scan.os, 'replace', side_effect=interrupted), self.assertRaises(OSError): scan.publish_pair(self.root, b'markdown\n', frozen)
+        self.assertEqual((self.root / scan.OUTPUTS[0]).read_bytes(), b'markdown\n')
+        self.write(scan.OUTPUTS[1], scan.json_bytes({'markdown_sha256': 'wrong'}))
+        with self.assertRaises(ValueError): scan.validate_output_pair(self.root, False)
+        self.assertEqual(list((self.root / scan.BASE).glob('.current-scan-*')), [])
+
+    def test_successful_pair_and_readonly_validation(self):
+        git = FakeGit(self.root)
+        frozen = self.freeze(git)
+        with patch.object(scan, 'GitReader', return_value=git):
+            scan.publish_pair(self.root, b'markdown\n', frozen)
+            self.assertEqual(scan.validate_output_pair(self.root)['counts']['REVIEW'], 1)
+
+    def test_reparse_ancestry_and_traversal_refused(self):
+        with self.assertRaises(ValueError): scan.validate_destination(self.root, '../outside')
+        actual = Path.lstat
+        class Reparse:
+            st_mode = 0o100644
+            st_file_attributes = 0x400
+        def fake(path):
+            return Reparse() if path == self.root / scan.BASE else actual(path)
+        with patch.object(Path, 'lstat', fake), self.assertRaises(ValueError): scan.validate_destination(self.root, scan.OUTPUTS[0])
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

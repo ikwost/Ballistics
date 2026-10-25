@@ -1,0 +1,3 @@
+Docs: 807; references: 2019; explicit resources: 205; referenced test files: 18; modules: 22; roles: 7
+FAIL: docs/audits/math/reference/timer-draft-wait-aware-reg-v1/frozen-protocol/index.md : Missing reference: protocol.md
+Documentation checks failed: 1

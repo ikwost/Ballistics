@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorTimeBoundaryTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-05T20:55:55.838Z" hostname="ELIYAHUOST" time="0.115">
+  <properties/>
+  <testcase name="infiniteTimerRouteUsesOrdinaryDefaultWithoutRetainingTimerValue" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorTimeBoundaryTest" time="0.061"/>
+  <testcase name="finiteTimerRouteRetainsTwoDecimalTimeAndScore" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorTimeBoundaryTest" time="0.004"/>
+  <testcase name="veryLargeFiniteTimerRouteClampsBeforeRounding" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorTimeBoundaryTest" time="0.0"/>
+  <testcase name="nonfiniteTypedTimeDoesNotChangeScoredSeconds" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorTimeBoundaryTest" time="0.041"/>
+  <testcase name="tinyPositiveTimerRouteUsesExistingMinimumEditableTime" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorTimeBoundaryTest" time="0.001"/>
+  <testcase name="nanStageActionLeavesScoreAndEditableTimeUnchanged" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorTimeBoundaryTest" time="0.001"/>
+  <testcase name="infiniteStageActionsLeaveScoreAndEditableTimeUnchanged" classname="com.eli.ballisticspec.feature.hitfactor.ui.HitFactorTimeBoundaryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

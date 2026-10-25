@@ -21,3 +21,5 @@ Keep solver units explicit and reticle physical under RTL. Follow current dialog
 ## Verification
 
 Review APP-07; use deterministic seeds for repeatability and benchmark provenance for any accuracy claim.
+
+Optional supplements when installed (local OKF contracts take precedence): compose-canvas-gestures, compose-performance, android-viewmodel-state-manager.

@@ -1,0 +1,7 @@
+{
+    "endUtc":  "2026-10-14T15:35:37.1790207Z",
+    "startUtc":  "2026-10-14T15:35:26.4140043Z",
+    "command":  "verify_docs.ps1",
+    "nativeExit":  1,
+    "capture":  "Derived UTF8 PS rendered all-streams output"
+}

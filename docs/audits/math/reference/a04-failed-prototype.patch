@@ -1,0 +1,97 @@
+diff --git a/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt b/docs/audits/math/reference/a04-failed-prototype.kt
+index 03601e2..92f38ae 100644
+--- a/feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt
++++ b/docs/audits/math/reference/a04-failed-prototype.kt
+@@ -85,6 +85,9 @@ class ShotDetector {
+     @Volatile private var previousFilteredSample: Float = 0.0f
+     @Volatile private var previousSample: Float = 0.0f
+     @Volatile private var prePreviousSample: Float = 0.0f
++    // Actual anchor of the last processed sample, needed when a dry-fire TKEO
++    // candidate is centered on the final sample of the preceding chunk.
++    @Volatile private var previousSampleNanoTime: Long = Long.MIN_VALUE
+ 
+     fun pauseDetectionUntil(nanoTime: Long) {
+         blankUntilNanoTime = maxOf(blankUntilNanoTime, nanoTime)
+@@ -101,6 +104,7 @@ class ShotDetector {
+         previousFilteredSample = 0f
+         previousSample = 0f
+         prePreviousSample = 0f
++        previousSampleNanoTime = Long.MIN_VALUE
+         shortTermEnergy = 0.0001f
+         dynamicThreshold = maxOf(ambientNoiseFloor, 0.05f)
+     }
+@@ -123,6 +127,7 @@ class ShotDetector {
+                 previousFilteredSample = 0f
+                 previousSample = 0f
+                 prePreviousSample = 0f
++                previousSampleNanoTime = Long.MIN_VALUE
+                 shortTermEnergy = 0.0001f
+                 if (currentState == DetectorState.TRANSIENT_EVALUATION) {
+                     currentState = DetectorState.ARMED
+@@ -146,15 +151,26 @@ class ShotDetector {
+             _liveRmsFlow.tryEmit(chunkRms)
+         }
+ 
+-        if (!isArmed || chunkNanoTime < minShotNanoTime || chunkNanoTime < blankUntilNanoTime) {
+-            // Update ambient baseline when disarmed
++        if (!isArmed) {
++            // Update ambient baseline when disarmed.
+             if (chunkRms < (sensitivityThreshold * 0.5f)) {
+                 ambientNoiseFloor = (0.99f * ambientNoiseFloor) + (0.01f * chunkRms)
+                 longTermEnergy = (0.99f * longTermEnergy) + (0.01f * (chunkRms * chunkRms))
+             }
++            previousSampleNanoTime = Long.MIN_VALUE
+             return
+         }
+ 
++        val gateNanoTime = maxOf(minShotNanoTime, blankUntilNanoTime)
++        // AudioRecord may re-estimate the hardware timestamp on every read.
++        // Preserve valid PCM history across calls; reset/arm and malformed input
++        // explicitly start a new sample epoch.
++        if (currentState == DetectorState.TRANSIENT_EVALUATION && candidateShotNanoTime < gateNanoTime) {
++            // A candidate begun before a newly imposed gate must not complete
++            // after it. Valid prefix samples still update the filter.
++            currentState = DetectorState.ARMED
++            evalSamplesRemaining = 0
++        }
+         // Synchronize physical elapsed time with lockout state
+         val elapsedSinceLastShotNano = chunkNanoTime - lastShotNanoTime
+         val lockoutNano = echoLockoutMs * 1_000_000L
+@@ -167,6 +183,7 @@ class ShotDetector {
+             previousFilteredSample = 0f
+             previousSample = 0f
+             prePreviousSample = 0f
++            previousSampleNanoTime = Long.MIN_VALUE
+             shortTermEnergy = 0f
+         }
+ 
+@@ -313,8 +330,12 @@ class ShotDetector {
+                         val minDryFireMag = (0.20f * sensitivityThreshold).coerceAtLeast(0.08f)
+ 
+                         if (tkeo > dynamicTkeoThreshold && currentMag >= minDryFireMag && currentMag > dynamicThreshold) {
+-                            val clickSampleIndex = (i - 1).coerceAtLeast(0)
+-                            val exactShotNanoTime = chunkNanoTime + (clickSampleIndex.toLong() * 1_000_000_000L / sampleRate)
++                            val exactShotNanoTime = if (i == 0) {
++                                previousSampleNanoTime.takeUnless { it == Long.MIN_VALUE }
++                                    ?: (chunkNanoTime + i.toLong() * 1_000_000_000L / sampleRate)
++                            } else {
++                                chunkNanoTime + (i - 1L) * 1_000_000_000L / sampleRate
++                            }
+ 
+                             if (exactShotNanoTime >= minShotNanoTime && exactShotNanoTime >= blankUntilNanoTime) {
+                                 candidateShotNanoTime = exactShotNanoTime
+@@ -340,6 +361,7 @@ class ShotDetector {
+             prePreviousSample = previousSample
+             previousSample = currentSample
+         }
++        previousSampleNanoTime = chunkNanoTime + (count - 1L) * 1_000_000_000L / sampleRate
+     }
+ 
+     private fun emitConfirmedShot(shotNanoTime: Long, peakMagnitude: Float, lockoutTotalSamples: Int) {
+@@ -380,5 +402,6 @@ class ShotDetector {
+         previousFilteredSample = 0.0f
+         previousSample = 0.0f
+         prePreviousSample = 0.0f
++        previousSampleNanoTime = Long.MIN_VALUE
+     }
+ }

@@ -1,0 +1,38 @@
+{
+  "frozen_utc": "2026-10-16T08:47:55.790591+00:00",
+  "seam_inverse_exact_text": true,
+  "seam_inverse_exact_raw_bytes": true,
+  "line_ending_qualification": "Text and raw byte inverse both match; original line endings preserved.",
+  "records": [
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayer.kt",
+      "bytes": 10107,
+      "sha256": "E02BEC95062FC0A359D9E5EB86ECCD74EF0FDDF7D852661E9FEC3AA7AF849CE2",
+      "snapshot": "frozen-BuzzerPlayer.kt.snapshot"
+    },
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/BuzzerBoundaryFixture.kt",
+      "bytes": 4371,
+      "sha256": "5A871513DAD256ECE9A1A68C30EFE0F15C9373B9DEF220A36AE64DD42D47380F",
+      "snapshot": "frozen-BuzzerBoundaryFixture.kt.snapshot"
+    },
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayerCancellationTest.kt",
+      "bytes": 4371,
+      "sha256": "3EE95A70518A1543226E76DEEBF3B412DA5A47891EAF3949690A6E517C59A3A5",
+      "snapshot": "frozen-BuzzerPlayerCancellationTest.kt.snapshot"
+    },
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayerDurationBoundaryTest.kt",
+      "bytes": 4524,
+      "sha256": "8A57B013343EAE23143D578B2C274CD0AA80D8A2E5E63DF331C52F6D42AD2CBB",
+      "snapshot": "frozen-BuzzerPlayerDurationBoundaryTest.kt.snapshot"
+    },
+    {
+      "path": "docs/audits/math/reference/a05-buzzer-regression-v1/protocol.md",
+      "bytes": 7650,
+      "sha256": "AA7516E8D0A514653DF35C20CB0AA13073C1032427449BC5EBC98D9F9C7B10C9",
+      "snapshot": "frozen-protocol.md.snapshot"
+    }
+  ]
+}

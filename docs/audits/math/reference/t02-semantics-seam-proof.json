@@ -1,0 +1,12 @@
+{
+  "original_sha": "887240572D48D7A339FAEAD2BEBBF7D823F2FF892680822F0C9EACB427A14AF4",
+  "tagged_sha": "C5BE40E3165EDFBC62B5EB5F1171B6DDF062027CE6766943F3E032924DB9A44B",
+  "inverse_whole_file_exact": true,
+  "only_spans": [
+    "import androidx.compose.ui.platform.testTag\nimport androidx.compose.ui.semantics.SemanticsPropertyKey\nimport androidx.compose.ui.semantics.semantics\n",
+    "internal val TargetCanvasZoomKey = SemanticsPropertyKey<Float>(\"TargetCanvasZoom\")\ninternal val TargetCanvasPanXKey = SemanticsPropertyKey<Float>(\"TargetCanvasPanX\")\ninternal val TargetCanvasPanYKey = SemanticsPropertyKey<Float>(\"TargetCanvasPanY\")\ninternal val TargetCanvasWidthKey = SemanticsPropertyKey<Float>(\"TargetCanvasWidth\")\ninternal val TargetCanvasHeightKey = SemanticsPropertyKey<Float>(\"TargetCanvasHeight\")\n\n",
+    "            .testTag(\"target-canvas-transform-state\")\n            .semantics {\n                this[TargetCanvasZoomKey] = zoomScale\n                this[TargetCanvasPanXKey] = panOffset.x\n                this[TargetCanvasPanYKey] = panOffset.y\n                this[TargetCanvasWidthKey] = canvasSize.width\n                this[TargetCanvasHeightKey] = canvasSize.height\n            }\n"
+  ],
+  "policy": "Internal read-only test metadata; no actions/setters/description/layout/callback/glyph/geometry changes; compile/tests NOT_RUN",
+  "eof": "Only owned missing final LF recovered if apply_patch removed it"
+}

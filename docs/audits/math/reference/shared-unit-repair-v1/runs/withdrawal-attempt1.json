@@ -1,0 +1,8 @@
+{
+    "class":  "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceWithdrawalTest",
+    "label":  "withdrawal-attempt1",
+    "plan":  false,
+    "startUtc":  "2026-10-14T05:09:10.5138996Z",
+    "endUtc":  "2026-10-14T05:09:10.6574745Z",
+    "nativeExit":  5
+}

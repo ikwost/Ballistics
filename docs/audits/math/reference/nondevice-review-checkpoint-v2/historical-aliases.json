@@ -1,0 +1,131 @@
+{
+  "scope": "Exact historical identities; no resolver registration, broad exemption, old manifest update or old repin",
+  "archives": [
+    {
+      "path": "docs/audits/math/reference/index.md",
+      "sha256": "C3CA0BC51CB44C236CB7DA1E116BBCC20F7746F4E8B3C49D92E4CAB8B00A2110",
+      "bytes": 5232,
+      "snapshot": "docs/audits/math/reference/nondevice-review-checkpoint-v2/before-reference-index.md.snapshot"
+    },
+    {
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+      "sha256": "223EF15CD92D82C182F5A53200E778FBE5B1F0BD46A058F7D96C814531573039",
+      "bytes": 7521,
+      "snapshot": "docs/audits/math/reference/nondevice-review-checkpoint-v2/before-progress-checklist.md.snapshot"
+    }
+  ],
+  "aliases": [
+    {
+      "container": "docs/audits/math/reference/a05-buzzer-regression-v1/baseline.json",
+      "field": "$.records[0].sha256",
+      "path": "docs/audits/math/reference/index.md",
+      "sha256": "C3CA0BC51CB44C236CB7DA1E116BBCC20F7746F4E8B3C49D92E4CAB8B00A2110",
+      "bytes": 5232,
+      "snapshot": "docs/audits/math/reference/nondevice-review-checkpoint-v2/before-reference-index.md.snapshot"
+    },
+    {
+      "container": "docs/audits/math/reference/a05-buzzer-regression-v1/baseline.json",
+      "field": "$.records[1].sha256",
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+      "sha256": "223EF15CD92D82C182F5A53200E778FBE5B1F0BD46A058F7D96C814531573039",
+      "bytes": 7521,
+      "snapshot": "docs/audits/math/reference/nondevice-review-checkpoint-v2/before-progress-checklist.md.snapshot"
+    },
+    {
+      "container": "docs/audits/math/reference/a05-buzzer-repair-v1/baseline.json",
+      "field": "$.records[6].sha256",
+      "path": "docs/audits/math/reference/index.md",
+      "sha256": "C3CA0BC51CB44C236CB7DA1E116BBCC20F7746F4E8B3C49D92E4CAB8B00A2110",
+      "bytes": 5232,
+      "snapshot": "docs/audits/math/reference/nondevice-review-checkpoint-v2/before-reference-index.md.snapshot"
+    },
+    {
+      "container": "docs/audits/math/reference/a05-buzzer-repair-v1/baseline.json",
+      "field": "$.records[7].sha256",
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+      "sha256": "223EF15CD92D82C182F5A53200E778FBE5B1F0BD46A058F7D96C814531573039",
+      "bytes": 7521,
+      "snapshot": "docs/audits/math/reference/nondevice-review-checkpoint-v2/before-progress-checklist.md.snapshot"
+    },
+    {
+      "container": "docs/audits/math/reference/s2-wez-gaussian-diagnostics-v1/baseline.json",
+      "field": "$.current_records[9].sha256",
+      "path": "docs/audits/math/reference/index.md",
+      "sha256": "C3CA0BC51CB44C236CB7DA1E116BBCC20F7746F4E8B3C49D92E4CAB8B00A2110",
+      "bytes": 5232,
+      "snapshot": "docs/audits/math/reference/nondevice-review-checkpoint-v2/before-reference-index.md.snapshot"
+    },
+    {
+      "container": "docs/audits/math/reference/s2-wez-gaussian-diagnostics-v1/baseline.json",
+      "field": "$.current_records[10].sha256",
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+      "sha256": "223EF15CD92D82C182F5A53200E778FBE5B1F0BD46A058F7D96C814531573039",
+      "bytes": 7521,
+      "snapshot": "docs/audits/math/reference/nondevice-review-checkpoint-v2/before-progress-checklist.md.snapshot"
+    },
+    {
+      "container": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/baseline.json",
+      "field": "$.current_and_prior_protected_records[13].sha256",
+      "path": "docs/audits/math/reference/index.md",
+      "sha256": "C3CA0BC51CB44C236CB7DA1E116BBCC20F7746F4E8B3C49D92E4CAB8B00A2110",
+      "bytes": 5232,
+      "snapshot": "docs/audits/math/reference/nondevice-review-checkpoint-v2/before-reference-index.md.snapshot"
+    },
+    {
+      "container": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/baseline.json",
+      "field": "$.current_and_prior_protected_records[14].sha256",
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+      "sha256": "223EF15CD92D82C182F5A53200E778FBE5B1F0BD46A058F7D96C814531573039",
+      "bytes": 7521,
+      "snapshot": "docs/audits/math/reference/nondevice-review-checkpoint-v2/before-progress-checklist.md.snapshot"
+    },
+    {
+      "container": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/source-register.json",
+      "field": "$.current_records[13].sha256",
+      "path": "docs/audits/math/reference/index.md",
+      "sha256": "C3CA0BC51CB44C236CB7DA1E116BBCC20F7746F4E8B3C49D92E4CAB8B00A2110",
+      "bytes": 5232,
+      "snapshot": "docs/audits/math/reference/nondevice-review-checkpoint-v2/before-reference-index.md.snapshot"
+    },
+    {
+      "container": "docs/audits/math/reference/wez-wind-reference-capture-correction-v1/source-register.json",
+      "field": "$.current_records[14].sha256",
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+      "sha256": "223EF15CD92D82C182F5A53200E778FBE5B1F0BD46A058F7D96C814531573039",
+      "bytes": 7521,
+      "snapshot": "docs/audits/math/reference/nondevice-review-checkpoint-v2/before-progress-checklist.md.snapshot"
+    },
+    {
+      "container": "docs/audits/math/reference/wez-wind-reference-convergence-v2/source-register.json",
+      "field": "$.current_records[13].sha256",
+      "path": "docs/audits/math/reference/index.md",
+      "sha256": "C3CA0BC51CB44C236CB7DA1E116BBCC20F7746F4E8B3C49D92E4CAB8B00A2110",
+      "bytes": 5232,
+      "snapshot": "docs/audits/math/reference/nondevice-review-checkpoint-v2/before-reference-index.md.snapshot"
+    },
+    {
+      "container": "docs/audits/math/reference/wez-wind-reference-convergence-v2/source-register.json",
+      "field": "$.current_records[14].sha256",
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+      "sha256": "223EF15CD92D82C182F5A53200E778FBE5B1F0BD46A058F7D96C814531573039",
+      "bytes": 7521,
+      "snapshot": "docs/audits/math/reference/nondevice-review-checkpoint-v2/before-progress-checklist.md.snapshot"
+    },
+    {
+      "container": "docs/audits/math/reference/wez-wind-scientific-acceptance-v1/review-manifest.json",
+      "field": "$.owned_external_views[0].sha256",
+      "path": "docs/audits/math/reference/index.md",
+      "sha256": "C3CA0BC51CB44C236CB7DA1E116BBCC20F7746F4E8B3C49D92E4CAB8B00A2110",
+      "bytes": 5232,
+      "snapshot": "docs/audits/math/reference/nondevice-review-checkpoint-v2/before-reference-index.md.snapshot"
+    },
+    {
+      "container": "docs/audits/math/reference/wez-wind-scientific-acceptance-v1/review-manifest.json",
+      "field": "$.owned_external_views[1].sha256",
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+      "sha256": "223EF15CD92D82C182F5A53200E778FBE5B1F0BD46A058F7D96C814531573039",
+      "bytes": 7521,
+      "snapshot": "docs/audits/math/reference/nondevice-review-checkpoint-v2/before-progress-checklist.md.snapshot"
+    }
+  ]
+}

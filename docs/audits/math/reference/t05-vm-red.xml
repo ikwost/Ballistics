@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" tests="27" skipped="0" failures="2" errors="0" timestamp="2026-10-10T19:23:41.659Z" hostname="ELIYAHUOST" time="4.187">
+  <properties/>
+  <testcase name="T05 exact binary image-space tie keeps P1 preference" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="2.684"/>
+  <testcase name="initial state starts as Loading then transitions to Success" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.069"/>
+  <testcase name="SetImageAspectRatio action updates aspect ratio in UI state" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.047"/>
+  <testcase name="editing calibration after settings unit change uses visible units" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.05"/>
+  <testcase name="ApproveScanner executes cropTargetDocument and sets new target image URI" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.07"/>
+  <testcase name="T05 normalized initial taps place P1 then P2" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.039"/>
+  <testcase name="SaveSession action saves current target session and emits confirmation message" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.032"/>
+  <testcase name="ActiveProfile emission updates domain calibration units and profiles synchronously" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.04"/>
+  <testcase name="AddGroup creates second group and activates it" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.024"/>
+  <testcase name="SelectDistanceUnit updates distance unit across calibration and user settings" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.035"/>
+  <testcase name="SetMode with MARK_IMPACTS without calibrated scale emits warning message and keeps CALIBRATE_SCALE" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.027"/>
+  <testcase name="SelectTurretIncrement updates turret increment across calibration and user settings" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.03"/>
+  <testcase name="CanvasTap in CALIBRATE_SCALE mode sets P1 then P2" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.031"/>
+  <testcase name="ApproveScanner failure keeps original image and clears processing" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.04"/>
+  <testcase name="ToggleStatsCard updates showStatsCard toggle" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.026"/>
+  <testcase name="SetMode with valid calibrated scale transitions to SET_AIM_POINT successfully" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.034"/>
+  <testcase name="T05 landscape chooses nearest image-space P2" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.028">
+    <failure message="java.lang.AssertionError: expected:&lt;PointF(x=0.7, y=0.5)&gt; but was:&lt;PointF(x=0.5, y=0.5)&gt;" type="java.lang.AssertionError">java.lang.AssertionError: expected:&lt;PointF(x=0.7, y=0.5)&gt; but was:&lt;PointF(x=0.5, y=0.5)&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest$assertT05Selection$2.invokeSuspend(TargetAnalysisViewModelTest.kt:681)
+	at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+	at app.cash.turbine.FlowKt$turbineScope$2$scopeFn$1.invokeSuspend(flow.kt:83)
+	at app.cash.turbine.FlowKt$turbineScope$2.invokeSuspend(flow.kt:88)
+	at app.cash.turbine.CoroutinesKt$reportTurbines$2.invokeSuspend(coroutines.kt:89)
+	at com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest$T05 landscape chooses nearest image-space P2$1.invokeSuspend(TargetAnalysisViewModelTest.kt:646)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+Caused by: java.lang.AssertionError: expected:&lt;PointF(x=0.7, y=0.5)&gt; but was:&lt;PointF(x=0.5, y=0.5)&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest$assertT05Selection$2.invokeSuspend(TargetAnalysisViewModelTest.kt:681)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.internal.ScopeCoroutine.afterResume(Scopes.kt:35)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:101)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0$default(TestBuilders.kt:159)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0$default(TestBuilders.kt:1)
+	at com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest.T05 landscape chooses nearest image-space P2(TargetAnalysisViewModelTest.kt:645)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="AddImpact adds bullet impact to active group and triggers calculation" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.031"/>
+  <testcase name="UpdateSightHeight calculates riser height via use case" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.03"/>
+  <testcase name="T05 portrait chooses nearest image-space P1" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.024">
+    <failure message="java.lang.AssertionError: expected:&lt;PointF(x=0.5, y=0.5)&gt; but was:&lt;PointF(x=0.8, y=0.5)&gt;" type="java.lang.AssertionError">java.lang.AssertionError: expected:&lt;PointF(x=0.5, y=0.5)&gt; but was:&lt;PointF(x=0.8, y=0.5)&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest$assertT05Selection$2.invokeSuspend(TargetAnalysisViewModelTest.kt:681)
+	at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+	at app.cash.turbine.FlowKt$turbineScope$2$scopeFn$1.invokeSuspend(flow.kt:83)
+	at app.cash.turbine.FlowKt$turbineScope$2.invokeSuspend(flow.kt:88)
+	at app.cash.turbine.CoroutinesKt$reportTurbines$2.invokeSuspend(coroutines.kt:89)
+	at com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest$T05 portrait chooses nearest image-space P1$1.invokeSuspend(TargetAnalysisViewModelTest.kt:651)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$1.invokeSuspend(TestBuilders.kt:317)
+Caused by: java.lang.AssertionError: expected:&lt;PointF(x=0.5, y=0.5)&gt; but was:&lt;PointF(x=0.8, y=0.5)&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest$assertT05Selection$2.invokeSuspend(TargetAnalysisViewModelTest.kt:681)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.internal.ScopeCoroutine.afterResume(Scopes.kt:35)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:101)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(Unknown Source)
+	at kotlinx.coroutines.test.TestBuildersJvmKt.createTestResult(TestBuildersJvm.kt:10)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:309)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:1)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0$default(TestBuilders.kt:159)
+	at kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0$default(TestBuilders.kt:1)
+	at com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest.T05 portrait chooses nearest image-space P1(TargetAnalysisViewModelTest.kt:650)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="T05 square image keeps nearest normalized pin" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.038"/>
+  <testcase name="UserSettings update in Settings screen updates target screen calibration units when active profile is present" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.025"/>
+  <testcase name="SelectUnit updates unit across calibration and user settings" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.021"/>
+  <testcase name="ResetCalibration clears reference points and impacts" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.024"/>
+  <testcase name="SetReferenceP1 and SetReferenceP2 update calibration state" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.025"/>
+  <testcase name="UserSettings update in Settings screen updates target screen calibration units" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.023"/>
+  <testcase name="SetAimPoint action synchronizes aim point with ActiveSessionRepository" classname="com.eli.ballisticspec.ui.target.TargetAnalysisViewModelTest" time="0.021"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

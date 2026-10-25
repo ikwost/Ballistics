@@ -1,0 +1,31 @@
+--- 
++++ 
+@@ -232,7 +232,14 @@
+                 ExifInterface.ORIENTATION_NORMAL
+             }
+ 
++            val flipHorizontally = exifOrientation == ExifInterface.ORIENTATION_FLIP_HORIZONTAL ||
++                exifOrientation == ExifInterface.ORIENTATION_FLIP_VERTICAL ||
++                exifOrientation == ExifInterface.ORIENTATION_TRANSPOSE ||
++                exifOrientation == ExifInterface.ORIENTATION_TRANSVERSE
+             val baseDegrees = when (exifOrientation) {
++                ExifInterface.ORIENTATION_FLIP_VERTICAL -> 180f
++                ExifInterface.ORIENTATION_TRANSPOSE -> 270f
++                ExifInterface.ORIENTATION_TRANSVERSE -> 90f
+                 ExifInterface.ORIENTATION_ROTATE_90 -> 90f
+                 ExifInterface.ORIENTATION_ROTATE_180 -> 180f
+                 ExifInterface.ORIENTATION_ROTATE_270 -> 270f
+@@ -241,8 +248,11 @@
+ 
+             val totalRotation = (baseDegrees + imageRotationDegrees) % 360f
+ 
+-            if (totalRotation != 0f) {
+-                val matrix = Matrix().apply { postRotate(totalRotation) }
++            if (flipHorizontally || totalRotation != 0f) {
++                val matrix = Matrix().apply {
++                    if (flipHorizontally) postScale(-1f, 1f)
++                    postRotate(totalRotation)
++                }
+                 val rotatedBitmap = Bitmap.createBitmap(
+                     rawBitmap, 0, 0, rawBitmap.width, rawBitmap.height, matrix, true
+                 )

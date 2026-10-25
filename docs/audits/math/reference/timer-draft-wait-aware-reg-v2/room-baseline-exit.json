@@ -1,0 +1,7 @@
+{
+    "endUtc":  "2026-10-14T20:02:20.2399294Z",
+    "startUtc":  "2026-10-14T20:02:10.2484209Z",
+    "command":  "\u0026 ./scripts/agent/run_test.ps1 -Class OfflineFirstShotTimerDraftRoomTest -q",
+    "nativeExit":  0,
+    "capture":  "PowerShell rendered harness summary/excerpts, not complete Gradle stdout/stderr"
+}

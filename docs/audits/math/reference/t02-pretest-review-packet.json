@@ -1,0 +1,25 @@
+{
+  "status": "HIGH fixture adequacy required before execution",
+  "pinned_files": [
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/target/TargetCanvasPanBoundaryTest.kt",
+      "sha256": "285DDA60C1E945CEBB20FBDF0E48273CCC7539A5EB81EF95C9A6005AE103F6F9"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-native-pretest.kt.snapshot",
+      "sha256": "285DDA60C1E945CEBB20FBDF0E48273CCC7539A5EB81EF95C9A6005AE103F6F9"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-native-red.init.gradle",
+      "sha256": "5104EB05DDD786BB589F9DBFADC64D08020C5934D09E378372CFD747585DD79D"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-native-pretest-policy.json",
+      "sha256": "6465DED4C2B8BCB2FE57B0BE9DC45EB130B08E3A75D82931E7CEE3060C9330A5"
+    },
+    {
+      "path": "docs/audits/math/reference/t02-freeze-pretest.py",
+      "sha256": "DA765720E18A0D0E60A06FEDB8CF9A807CBBD58799E99BA0E4547D3160A7287D"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-10-14T14:29:42.044Z" hostname="ELIYAHUOST" time="2.955">
+  <properties/>
+  <testcase name="freshCurrentAttemptCanSucceedAfterOldFailure" classname="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" time="1.988"/>
+  <testcase name="latestBSuccessThenOldASuccessKeepsB" classname="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" time="0.058"/>
+  <testcase name="sameSourceDistinctSessionOldSuccessIsObsolete" classname="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" time="0.029"/>
+  <testcase name="currentFailureAllowsFreshRetry" classname="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" time="0.03"/>
+  <testcase name="lateFailureAfterDiscardAndNewScannerKeepsBProcessing" classname="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" time="0.027"/>
+  <testcase name="lateSuccessAfterClearCannotChangeSavedTransientUri" classname="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" time="0.022"/>
+  <testcase name="nonCooperativeInterfaceLateSuccessAfterClearIsObsolete" classname="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" time="0.019"/>
+  <testcase name="cooperativeEngineCancelsWhenVmOwnershipEnds" classname="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" time="0.022"/>
+  <testcase name="lateSuccessAfterReplacementPreservesAllEditedBState" classname="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" time="0.025"/>
+  <testcase name="lateSuccessAfterClearCannotResurrectImage" classname="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" time="0.018"/>
+  <testcase name="latestBSuccessThenOldAErrorKeepsB" classname="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" time="0.02"/>
+  <testcase name="lateSuccessAfterDiscardCannotPublish" classname="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" time="0.016"/>
+  <testcase name="currentSuccessPublishesLiteralCrop" classname="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" time="0.018"/>
+  <testcase name="lateFailureAfterReplacementCannotNotify" classname="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" time="0.02"/>
+  <testcase name="sameSourceDistinctSessionOldErrorIsObsolete" classname="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" time="0.017"/>
+  <testcase name="lateSuccessAfterClearCannotNotify" classname="com.eli.ballisticspec.ui.target.TargetCropCompletionSupersessionTest" time="0.017"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

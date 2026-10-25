@@ -1,0 +1,232 @@
+{
+  "runs": [
+    {
+      "run": {
+        "endUtc": "2026-10-14T20:00:29.0771019Z",
+        "startUtc": "2026-10-14T19:59:58.3725803Z",
+        "command": "& ./scripts/agent/run_test.ps1 -Class ShotTimerDraftOwnershipWaitAwareV2Test -q",
+        "nativeExit": 1,
+        "capture": "PowerShell rendered harness summary/excerpts, not complete Gradle stdout/stderr"
+      },
+      "xml": "feature-baseline.tests.xml",
+      "xmlSha256": "f99f421c5c1b5bb8c3f0b06ebd714c467527a8f6fb0ee0ded75faec529d6e6cb",
+      "freshTimestampAfterStart": true,
+      "suite": {
+        "name": "com.eli.ballisticspec.shottimer.service.ShotTimerDraftOwnershipWaitAwareV2Test",
+        "tests": "12",
+        "skipped": "0",
+        "failures": "10",
+        "errors": "0",
+        "timestamp": "2026-10-14T20:00:22.401Z",
+        "hostname": "ELIYAHUOST",
+        "time": "6.231"
+      },
+      "cases": [
+        {
+          "name": "resetRejectsLateServiceWrite",
+          "failure": {
+            "message": "java.lang.AssertionError",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "replacementBRejectsLateServiceA",
+          "failure": {
+            "message": "java.lang.AssertionError: expected:<[ShotRecord(id=84b85fe0-007d-4bfe-ad55-0f7cbb536108, sessionId=d854cc17-6473-4ce6-99d1-8d6127c05a94, shotNumber=1, splitTimeMillis=702, absoluteTimeMillis=702, peakRms=1.0, isLate=false, deltaToParMillis=-98), ShotRecord(id=33d7dde6-e122-4283-8579-21d40f69a542, sessionId=d854cc17-6473-4ce6-99d1-8d6127c05a94, shotNumber=2, splitTimeMillis=400, absoluteTimeMillis=1102, peakRms=1.0, isLate=true, deltaToParMillis=302)]> but was:<[ShotRecord(id=4eaa7385-1ce2-480f-a2dc-0ea7f7af9aeb, sessionId=18b69ed3-3129-4491-86b0-d78ef7edb492, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198), ShotRecord(id=7c950bed-39e7-4c0c-8cff-8a9a90b48638, sessionId=18b69ed3-3129-4491-86b0-d78ef7edb492, shotNumber=2, splitTimeMillis=300, absoluteTimeMillis=902, peakRms=1.0, isLate=true, deltaToParMillis=102)]>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "actualViewModelStopHasOneWriterWithMatchingParentIds",
+          "failure": {
+            "message": "java.lang.AssertionError: VM Stop must use one persistence writer expected:<1> but was:<2>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "resetDuringRecordingRejectsStopWrite",
+          "failure": {
+            "message": "java.lang.AssertionError",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "oldSuccessfulSaveCompletionKeepsNewRecordingOwner",
+          "failure": {
+            "message": "java.lang.AssertionError",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "resetRejectsLateActualViewModelStopWrite",
+          "failure": {
+            "message": "java.lang.AssertionError",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "idleRecreationRestoresExactValidSnapshot",
+          "failure": null
+        },
+        {
+          "name": "replacementBRejectsLateActualViewModelStopA",
+          "failure": {
+            "message": "java.lang.AssertionError: expected:<[ShotRecord(id=4d1e83ab-913e-41dd-9375-29496b11f862, sessionId=5a31433d-3d72-4c34-b3fb-f787e96071ff, shotNumber=1, splitTimeMillis=702, absoluteTimeMillis=702, peakRms=1.0, isLate=false, deltaToParMillis=-98), ShotRecord(id=4fb91974-befb-449e-b29f-566d52a21a2b, sessionId=5a31433d-3d72-4c34-b3fb-f787e96071ff, shotNumber=2, splitTimeMillis=400, absoluteTimeMillis=1102, peakRms=1.0, isLate=true, deltaToParMillis=302)]> but was:<[ShotRecord(id=24112a9b-a4ad-4f25-9b57-b4d449f005c9, sessionId=c7e16d54-d5f4-4827-a84a-7d845a0a543e, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=1.0, isLate=false, deltaToParMillis=-198), ShotRecord(id=7a4a40c5-a6e3-4312-989a-3ec41a72b8a8, sessionId=c7e16d54-d5f4-4827-a84a-7d845a0a543e, shotNumber=2, splitTimeMillis=300, absoluteTimeMillis=902, peakRms=1.0, isLate=true, deltaToParMillis=102)]>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "stoppedSnapshotIsImmutableAndRestartPreservesValidDraft",
+          "failure": null
+        },
+        {
+          "name": "releasedAIsNotPublishedWhileClearIsHeld",
+          "failure": {
+            "message": "java.lang.AssertionError",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "successfulSaveUsesMatchingImmutableParentAndShotIds",
+          "failure": {
+            "message": "java.lang.AssertionError: Save parent must match retained shot FKs",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "recreatedViewModelResetRejectsPreviousOwnerWrite",
+          "failure": {
+            "message": "java.lang.AssertionError",
+            "type": "java.lang.AssertionError"
+          }
+        }
+      ]
+    },
+    {
+      "run": {
+        "endUtc": "2026-10-14T20:01:04.5279974Z",
+        "startUtc": "2026-10-14T20:00:59.1502178Z",
+        "command": "& ./scripts/agent/run_test.ps1 -Class OfflineFirstShotTimerDraftOrderingWaitAwareV2Test -q",
+        "nativeExit": 1,
+        "capture": "PowerShell rendered harness summary/excerpts, not complete Gradle stdout/stderr"
+      },
+      "xml": "ordering-baseline.tests.xml",
+      "xmlSha256": "4dcc12c6ef2ed6185076b8d2201d6265daa8fbc6ce25a7bf8b7beb99473e189a",
+      "freshTimestampAfterStart": true,
+      "suite": {
+        "name": "com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test",
+        "tests": "10",
+        "skipped": "0",
+        "failures": "8",
+        "errors": "0",
+        "timestamp": "2026-10-14T20:01:04.080Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.232"
+      },
+      "cases": [
+        {
+          "name": "enteredAClearSettlesNull",
+          "failure": {
+            "message": "java.lang.AssertionError: expected:<[]> but was:<[A]>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "noncooperativeEnteredAClearSettlesNull",
+          "failure": {
+            "message": "java.lang.AssertionError: expected:<[]> but was:<[A]>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "unrelatedSavedSessionDoesNotSkipDelayedClear",
+          "failure": null
+        },
+        {
+          "name": "noncooperativeEnteredABReplacementSettlesBOnly",
+          "failure": {
+            "message": "java.lang.AssertionError: expected:<[B]> but was:<[B, A]>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "resetClearIsNotSkippedWhenNewerReplacementFails",
+          "failure": {
+            "message": "java.lang.AssertionError: Reset still removes invalid A when B fails",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "delayedOldClearCannotDeleteLaterSuccessfulB",
+          "failure": {
+            "message": "java.lang.AssertionError: expected:<[B]> but was:<[]>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "unrelatedSavedSessionDoesNotSkipPendingDraft",
+          "failure": null
+        },
+        {
+          "name": "savedStagePromotionRejectsDelayedSameStageDraft",
+          "failure": {
+            "message": "java.lang.AssertionError: Promotion cannot be reconverted into draft expected null, but was:<ShotTimerSession(id=A, title=draft-A, timestampEpochMillis=1000, totalTimeMillis=902, shotCount=2, firstShotMillis=602, averageSplitMillis=300, bestSplitMillis=300, worstSplitMillis=300, parTimeMillis=800, sensitivityThreshold=0.8, echoLockoutMs=100, rangeEnvironment=OUTDOOR_FAST, operatingMode=LIVE_FIRE, drillPreset=FREE_PRACTICE, fkProfileId=null, profileName=profile label, fkTargetAnalysisId=null, isDraft=true, notes=raw-A, shots=[ShotRecord(id=A-1, sessionId=A, shotNumber=1, splitTimeMillis=602, absoluteTimeMillis=602, peakRms=0.99, isLate=false, deltaToParMillis=-198), ShotRecord(id=A-2, sessionId=A, shotNumber=2, splitTimeMillis=300, absoluteTimeMillis=902, peakRms=0.98, isLate=true, deltaToParMillis=102)])>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "preIoClearCompletesImmediatelyAndRejectsEarlierSubmission",
+          "failure": {
+            "message": "java.lang.AssertionError",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "enteredABReplacementSettlesBOnly",
+          "failure": {
+            "message": "java.lang.AssertionError: expected:<[B]> but was:<[B, A]>",
+            "type": "java.lang.AssertionError"
+          }
+        }
+      ]
+    },
+    {
+      "run": {
+        "endUtc": "2026-10-14T20:02:20.2399294Z",
+        "startUtc": "2026-10-14T20:02:10.2484209Z",
+        "command": "& ./scripts/agent/run_test.ps1 -Class OfflineFirstShotTimerDraftRoomTest -q",
+        "nativeExit": 0,
+        "capture": "PowerShell rendered harness summary/excerpts, not complete Gradle stdout/stderr"
+      },
+      "xml": "room-baseline.tests.xml",
+      "xmlSha256": "f7b744394e3aa58db54b3982909e946554d1b24158973b58f28cf3f108a74ae6",
+      "freshTimestampAfterStart": true,
+      "suite": {
+        "name": "com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftRoomTest",
+        "tests": "3",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-14T20:02:12.885Z",
+        "hostname": "ELIYAHUOST",
+        "time": "6.931"
+      },
+      "cases": [
+        {
+          "name": "matchingSessionIdsRoundTripAndClearPreservesSavedRows",
+          "failure": null
+        },
+        {
+          "name": "mismatchedParentAndShotSessionIdsCannotBeReportedAsSaved",
+          "failure": null
+        },
+        {
+          "name": "replacementFailureAfterClearDoesNotSilentlyCertifyAtomicity",
+          "failure": null
+        }
+      ]
+    }
+  ],
+  "initialAccessDenied": null,
+  "preservationPass": true
+}

@@ -1,0 +1,833 @@
+{
+  "status": "W07 DOMAIN-ONLY source/test/performance frozen for high review; Canvas baseline/repair BLOCKED / NOT_RUN pending external resource ownership. No native pixel evidence.",
+  "local_checkpoint": "2026-10-08 Asia/Hebron; XML timestamps explicitly UTC",
+  "scope": "First-sample-origin-centered Double Welford over exact stored Float pairs, population N; production-active eigen helper, determinant/major minor and negative determinant64ULP engineering allowance only. Rounded1.1774f/2.1460f preserved. RNG/packed/hits/averages/Wilson/W08/public models unchanged. Internal count must match actual nonempty samples. No per-sample allocation/varargs.",
+  "gates": "Moments10/5 RED ->10/10 GREEN; public wiring2/2 RED ->2/2 GREEN; new eigen policy11/11 firstPASS coverage, not historicalRED. Dependencies2/13/6/2/1/5/2 PASS. Original grouped first-failure qualifications preserved.",
+  "historical": "Float extraction9C7760 highPASS; original helper byte snapshot and reconstructed simulator hash exact0D1E archived separately; reconstructed snapshot is not a newly recovered execution. W06 current Simulator legitimately changes; historical packets immutable.",
+  "native": "Prepared15 literal native cases do not call domain solver; actual old Canvas baseline remains NOT_EXECUTED due external resource compile blocker. Sheet, fixture, components, build and resources not edited. Current external resource diagnostics are not historical unchanged-source pins.",
+  "compiler": "Invocation-only early kotlin.incremental=false; selected taskfalse plus actualdoFirst proofs distinguish execution. No manual clean/cache deletion or build changes. Native Koin safety bypass DI correctness NOT_RUN; no native attempt in this numerical phase.",
+  "remaining": "Canvas centering/sign/per-ellipse validation and degenerate drawing unresolved; W08 summaries, W21 dormant helper, private malformed scatter policy, nonGaussian/rank-specific/empirical coverage open. Bryan known5/2FAIL28.7/7.5000005 unchanged and not rerun. Hardware/emulator NOT_RUN.",
+  "performance_summary": "docs/audits/math/reference/w07-domain-performance-summary.json",
+  "xml": [
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-MonteCarloWezSimulatorTest.xml",
+      "name": "com.eli.ballisticspec.domain.util.MonteCarloWezSimulatorTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T05:50:39.044Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.065"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezDistanceCurveWithdrawalTest.xml",
+      "name": "com.eli.ballisticspec.domain.util.WezDistanceCurveWithdrawalTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T05:50:56.704Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.166"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezPerformanceProbeTest.xml",
+      "name": "com.eli.ballisticspec.domain.util.WezPerformanceProbeTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T05:51:38.415Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.123"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezRayleighReferenceTest.xml",
+      "name": "com.eli.ballisticspec.domain.util.WezRayleighReferenceTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T05:51:02.545Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.064"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezTargetBoundaryTest.xml",
+      "name": "com.eli.ballisticspec.domain.util.WezTargetBoundaryTest",
+      "tests": "6",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T05:50:50.661Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.081"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezTargetPerformanceProbeTest.xml",
+      "name": "com.eli.ballisticspec.domain.util.WezTargetPerformanceProbeTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T05:51:44.517Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.165"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezUncertaintyBoundaryTest.xml",
+      "name": "com.eli.ballisticspec.domain.util.WezUncertaintyBoundaryTest",
+      "tests": "13",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T05:50:44.901Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.131"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezWilsonEndpointWiringTest.xml",
+      "name": "com.eli.ballisticspec.domain.util.WezWilsonEndpointWiringTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T05:51:14.222Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.056"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezWilsonReferenceTest.xml",
+      "name": "com.eli.ballisticspec.domain.util.WezWilsonReferenceTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T05:51:08.472Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.017"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-eigen-policy-firstpass.xml",
+      "name": "com.eli.ballisticspec.domain.util.WezEigenPolicyReferenceTest",
+      "tests": "11",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T05:50:10.403Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.028"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-moments-postrepair.xml",
+      "name": "com.eli.ballisticspec.domain.util.WezMomentsReferenceTest",
+      "tests": "10",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T05:46:39.439Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.027"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-moments-prerepair.xml",
+      "name": "com.eli.ballisticspec.domain.util.WezMomentsReferenceTest",
+      "tests": "10",
+      "skipped": "0",
+      "failures": "5",
+      "errors": "0",
+      "timestamp": "2026-10-08T05:35:23.723Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.047"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-probe-before-gong.xml",
+      "name": "com.eli.ballisticspec.domain.util.WezPerformanceProbeTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T05:30:40.668Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.128"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-probe-before-target.xml",
+      "name": "com.eli.ballisticspec.domain.util.WezTargetPerformanceProbeTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T05:30:47.019Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.178"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-wiring-postrepair.xml",
+      "name": "com.eli.ballisticspec.domain.util.WezEllipseWiringTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-08T05:49:57.632Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.058"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-wiring-prerepair.xml",
+      "name": "com.eli.ballisticspec.domain.util.WezEllipseWiringTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "2",
+      "errors": "0",
+      "timestamp": "2026-10-08T05:35:59.316Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.064"
+    }
+  ],
+  "protected_baseline_pins": [
+    {
+      "path": "docs/audits/math/reference/w07-before-MonteCarloWezSimulator.kt.snapshot",
+      "sha256": "1F99C0639B8A6F6658C34E0583C3234C841CFC23164B6A071CB7C90EE6963A8F"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+      "sha256": "5C616C53B2497A597BA5566B65C5E1C45F622EAD10015603FC0813DB275A403F"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-before-WezSimulationSheet.kt.snapshot",
+      "sha256": "5C616C53B2497A597BA5566B65C5E1C45F622EAD10015603FC0813DB275A403F"
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
+      "sha256": "E18B1850033E14FA1051349C59BEF92444A22872F953851784A6F969676123BF"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-before-WezModels.kt.snapshot",
+      "sha256": "E18B1850033E14FA1051349C59BEF92444A22872F953851784A6F969676123BF"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezPerformanceProbeTest.kt",
+      "sha256": "E81EE79CCF943076DCEBE3D8ACE3E6C01F1F3D4567A1233B53C199208093926E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-before-WezPerformanceProbeTest.kt.snapshot",
+      "sha256": "E81EE79CCF943076DCEBE3D8ACE3E6C01F1F3D4567A1233B53C199208093926E"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezTargetPerformanceProbeTest.kt",
+      "sha256": "D702DFFEB437AFC3004D5F6AF13AA1B7F575A895FB3EE9B8A9D0A2A59389AC39"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-before-WezTargetPerformanceProbeTest.kt.snapshot",
+      "sha256": "D702DFFEB437AFC3004D5F6AF13AA1B7F575A895FB3EE9B8A9D0A2A59389AC39"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-inherited-before-source.diff",
+      "sha256": "59546BA15177A33A1E83BA9C1FE5862EC5C3F984B0988A6CB558D0E584323A76"
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+      "sha256": "1CE03D322C2CF1711B23BFF7AA54EC9F75C299D0B94BB282A116C21A62F172A0"
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/WezSampleMoments.kt",
+      "sha256": "BC3C7B05D161D8CE44F8CB50EB95C4486BF248156803DA6A39B61F5F570FE3B9"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezEigenPolicyReferenceTest.kt",
+      "sha256": "A234BF7633B3B671A6D034CE6F54D8E017BBB933B9AA51773892F9BCE4207FC6"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezEllipseWiringTest.kt",
+      "sha256": "7CA67CA12AF9BAD904616E876C90C1D316E8BD8A2A57B5D11D549A5DF54ACC17"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezMomentsReferenceTest.kt",
+      "sha256": "CC1E2F2BF39367924D605132270AC3ED0C8C5C37600F3513573592B156289997"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezPerformanceProbeTest.kt",
+      "sha256": "E81EE79CCF943076DCEBE3D8ACE3E6C01F1F3D4567A1233B53C199208093926E"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezTargetPerformanceProbeTest.kt",
+      "sha256": "D702DFFEB437AFC3004D5F6AF13AA1B7F575A895FB3EE9B8A9D0A2A59389AC39"
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
+      "sha256": "E18B1850033E14FA1051349C59BEF92444A22872F953851784A6F969676123BF"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-approved-supplemental-reference-plan.json",
+      "sha256": "5D46238C2FFBF5E9C5A2E63A5C724D6E56A5A7E2555F0DFEF734C2AEE8AAAF97"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-baseline-primary-preparation.json",
+      "sha256": "AD82EAF8F5A943F7FE6E106AE7128DD98FF65903C2117A080F0E853F963A3D7F"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-before-MonteCarloWezSimulator.kt.snapshot",
+      "sha256": "1F99C0639B8A6F6658C34E0583C3234C841CFC23164B6A071CB7C90EE6963A8F"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-before-WezModels.kt.snapshot",
+      "sha256": "E18B1850033E14FA1051349C59BEF92444A22872F953851784A6F969676123BF"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-before-WezPerformanceProbeTest.kt.snapshot",
+      "sha256": "E81EE79CCF943076DCEBE3D8ACE3E6C01F1F3D4567A1233B53C199208093926E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-before-WezSimulationSheet.kt.snapshot",
+      "sha256": "5C616C53B2497A597BA5566B65C5E1C45F622EAD10015603FC0813DB275A403F"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-before-WezTargetPerformanceProbeTest.kt.snapshot",
+      "sha256": "D702DFFEB437AFC3004D5F6AF13AA1B7F575A895FB3EE9B8A9D0A2A59389AC39"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-moments-own.diff",
+      "sha256": "21091A562F31A2109FC7B28B2E4952FFBA0FF67AF010677FE44736CF0C511EED"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-performance-summary.json",
+      "sha256": "DCB891C62DBA75676203B93EDCDD854D140A2D9BF24B98A164B6C0281D75AD84"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-MonteCarloWezSimulatorTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-MonteCarloWezSimulatorTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-MonteCarloWezSimulatorTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-MonteCarloWezSimulatorTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-MonteCarloWezSimulatorTest.init.gradle",
+      "sha256": "FFEF4EFB733AEE5893511D9B33B509E75345D14C5F3BFF5FF7986BF6C0292EDD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-MonteCarloWezSimulatorTest.xml",
+      "sha256": "38E3E9C51B9A2E964C8C0EA80BA5FD53CA982F12D9D04BA77492894D46EE8D3A"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezDistanceCurveWithdrawalTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezDistanceCurveWithdrawalTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezDistanceCurveWithdrawalTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezDistanceCurveWithdrawalTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezDistanceCurveWithdrawalTest.init.gradle",
+      "sha256": "E199776D1FE3A6A349586FBDD4D5DE13128F018266A09283C9E595EE766E9AF6"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezDistanceCurveWithdrawalTest.xml",
+      "sha256": "4990B85C69748205904506EA778307CEE9ED2570B64FFB9F5753FE457796D8FE"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezPerformanceProbeTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezPerformanceProbeTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezPerformanceProbeTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezPerformanceProbeTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezPerformanceProbeTest.init.gradle",
+      "sha256": "AAF3A9DA1D655C4506ACC4263B86E8202110E7E162A94BD82438CF152A6EA20B"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezPerformanceProbeTest.xml",
+      "sha256": "8B2A8E7792E2696846399F954F1118C660D8CFAD6257E32FCAD22C65B8020BAA"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezRayleighReferenceTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezRayleighReferenceTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezRayleighReferenceTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezRayleighReferenceTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezRayleighReferenceTest.init.gradle",
+      "sha256": "07B4A4A3255D41F3EC50FC9F1018FFBE5553622F74D7ABBEF78325D611DD1BDB"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezRayleighReferenceTest.xml",
+      "sha256": "9F5ED4F8CA7CCE4C60DA645D48C746215F954C463B196C4FA119108FE64944FE"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezTargetBoundaryTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezTargetBoundaryTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezTargetBoundaryTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezTargetBoundaryTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezTargetBoundaryTest.init.gradle",
+      "sha256": "BDDE88A7E24AF832E514E79ABAA2E22562EDCA6ECEB5CB6F8F1D49CA9AC139F8"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezTargetBoundaryTest.xml",
+      "sha256": "47884F11B35AEC97C205DBD26FD3AFFC1714A2C40666B7582D9E255A67D2A2F6"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezTargetPerformanceProbeTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezTargetPerformanceProbeTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezTargetPerformanceProbeTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezTargetPerformanceProbeTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezTargetPerformanceProbeTest.init.gradle",
+      "sha256": "3C3697FCDFB8E274C787FD4C0C6A65F971CA70026153EA9F8C343AE499F6C606"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezTargetPerformanceProbeTest.xml",
+      "sha256": "6133D1B5EBDCA7AF1D4BA5762E03E56EEE02E51EC109165D626D1A3E7A59DC9C"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezUncertaintyBoundaryTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezUncertaintyBoundaryTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezUncertaintyBoundaryTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezUncertaintyBoundaryTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezUncertaintyBoundaryTest.init.gradle",
+      "sha256": "1B4093FA8BBD4C887EAE3BB6AE8B35C5B416E011BA3098233B760BA16EBFD180"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezUncertaintyBoundaryTest.xml",
+      "sha256": "3F4308E44107EC77D581BA68E99E5EBED5E18DDFCDDF402DBECBB1861EFEB34A"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezWilsonEndpointWiringTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezWilsonEndpointWiringTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezWilsonEndpointWiringTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezWilsonEndpointWiringTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezWilsonEndpointWiringTest.init.gradle",
+      "sha256": "F71259CB1769D7DE310C60A9DD10238F6A5235DB9E97BCF4ACCA7DE10FB1DF93"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezWilsonEndpointWiringTest.xml",
+      "sha256": "058264230431C15B73628E09ABBF34D15CD391689BBC1A70AB24D7FEEFF390B2"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezWilsonReferenceTest-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezWilsonReferenceTest-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezWilsonReferenceTest-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezWilsonReferenceTest-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezWilsonReferenceTest.init.gradle",
+      "sha256": "E953FA272B078EC448DF50292E5631F2746A1B8BA623A95CB432B32D6CCE62DF"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-post-WezWilsonReferenceTest.xml",
+      "sha256": "64596ECD5C9D680841157396A98C8FED40A81D17ED1C4646FCA3F6887018BFF9"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-domain-simulator-own.diff",
+      "sha256": "C71ACFC5CAB928F481DBD47E324154B80DBC05E6C102FBA554BA4CDE5E2ECE00"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-eigen-new-reference-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-eigen-new-reference-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-eigen-new-reference-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-eigen-new-reference-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-eigen-new-reference.init.gradle",
+      "sha256": "D71E3DD65F4CFA9C60886034443F2ECBFF295011AE2F0CE61F30058FBEFB3BF9"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-eigen-policy-firstpass.xml",
+      "sha256": "2D6AAB6E6A1C67EFEACE932C8BC39D91929BCC842305077BAE8FC33B0FC811B5"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-eigen-policy-predeclared-inputs.json",
+      "sha256": "5F577FDB2992359899E9EE8D8FD85C3847AAD6019D00248456D64DEA5B96C62F"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-external-resource-diagnostic.json",
+      "sha256": "2B3B61D2323EF33A520C6035D8880DD9A9F9111B1FBC8914DD74E44AEA493527"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-extracted-float-helper.kt.snapshot",
+      "sha256": "1F5CEF00BB8337ED44B6D61A16BB050AB40BE5E52D2BA02DE1E393A595D32915"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-extracted-simulator-reconstructed.snapshot",
+      "sha256": "0D1E23962D1BD8AF1CCD894C9E39869B2510E9449FE78B17E53DFA435309966A"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-float-extraction-interim-review.json",
+      "sha256": "9C7760AFF3DBAA562442606662503AA3DD4717CE0C1D3BA6F6115E30450CCEC6"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-float-extraction-own.diff",
+      "sha256": "F1D0D81C267B4EDB9A26C62EB1C2C060DF9275443CBC37AE2275E4B00C4B0F0B"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-inherited-before-source.diff",
+      "sha256": "59546BA15177A33A1E83BA9C1FE5862EC5C3F984B0988A6CB558D0E584323A76"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-moments-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-moments-green-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-moments-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-moments-green-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-moments-green.init.gradle",
+      "sha256": "82274643FA420D7426E842B9CCA9A7FB9B3FB1B3D71A006180C3CE647A1FEBB0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-moments-postrepair.xml",
+      "sha256": "6B315DD902F0C3B2C0AC1C4AAABF8FCE973C19E344FF289DAF7816D292280CF8"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-moments-prerepair.xml",
+      "sha256": "FC5AA2EE291384B3F714A6076CAC281F4AD8E6EF1674EC73C39C6E75FA4133F5"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-moments-red-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-moments-red-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-moments-red-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-moments-red-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-moments-red.init.gradle",
+      "sha256": "710D39E595FEE30EF7E7691F6FDEADF238944BDF89FBF1D74C2E56D2C3E9FF32"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-baseline-compile-blocker.txt",
+      "sha256": "AC00E1DC3503CEA49E216199EE63E2C97CAB9CA527595CE74182CFA98969B95E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-ellipse-red.init.gradle",
+      "sha256": "A18B539EE05902F49E955FAD53A534D375EB7D7E74534D3FC95B645534047C20"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-native-predeclared-fixture.json",
+      "sha256": "C78B768F5B42EF80B93EB02A6BA2622E0633D0BEAE64B3640DEC2D05563C19C5"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-partial-baseline-blocker-packet.json",
+      "sha256": "D8D5EC3EB9EDC594EEC1CA934F00BB383633322D1A918AE9D0CBF54B97CA7288"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-probe-before-gong-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-probe-before-gong-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-probe-before-gong-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-probe-before-gong-helper.txt",
+      "sha256": "44191E6C416477B8ED0526AA72AEE61DDE94EFDE6E2F8AF35685B66C28393245"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-probe-before-gong-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-probe-before-gong.init.gradle",
+      "sha256": "BEF27D358E41E6CFF54B8CF665E90473EB3653477821B0210B179B5A38C31FB1"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-probe-before-gong.xml",
+      "sha256": "08CD8DDFB6869BD6DB918CADA49E7960B79C779FAB0B8EB6E4A1EEC715E7D210"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-probe-before-target-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-probe-before-target-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-probe-before-target-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-probe-before-target-helper.txt",
+      "sha256": "44191E6C416477B8ED0526AA72AEE61DDE94EFDE6E2F8AF35685B66C28393245"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-probe-before-target-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-probe-before-target.init.gradle",
+      "sha256": "D1D8B75C9F3A01001F8FB5D51C152EBFB8BD9DDD139B274812ECBE5F83A21DFA"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-probe-before-target.xml",
+      "sha256": "DE60F6C0819A4A3FF179C7E16C792061BFA1DF7B12FC4EB1AFB8B4760EC2E35C"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-wiring-green-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-wiring-green-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-wiring-green-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-wiring-green-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-wiring-green.init.gradle",
+      "sha256": "02BD5605371C2B7F162856E5F306350AF799363BB779A41CDF6B594B98E633D2"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-wiring-postrepair.xml",
+      "sha256": "C566351BAB6A652A91FF8F597F7449D37090E63738D7AC5440F68307DAA4023B"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-wiring-prerepair.xml",
+      "sha256": "71AF8DA0CAA5900CFAE800FFBC1EA64A1B8E676893DD92BFF9ED7426468D2ACF"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-wiring-red-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-wiring-red-executed_core_domain_compileDebugUnitTestKotlin.json",
+      "sha256": "0A077E00CFAF39056031DDF093C94595E5B221FF4B6143B63A8FA679544BE2AD"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-wiring-red-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-wiring-red-selected.json",
+      "sha256": "03D0A933036002E95E9FE921C779AF1A3E2742B7F7E8648D8F3303A83034CBD0"
+    },
+    {
+      "path": "docs/audits/math/reference/w07-wiring-red.init.gradle",
+      "sha256": "64E2244C1401A772E2240A29AA57B375C6D933C5A5B3CB20F3B2A18CE0934453"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt",
+      "sha256": "5C616C53B2497A597BA5566B65C5E1C45F622EAD10015603FC0813DB275A403F"
+    }
+  ]
+}

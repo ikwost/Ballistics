@@ -1,0 +1,36 @@
+{
+  "class": "StabilityCalculatorTest",
+  "module": ":core:domain",
+  "command": "& ./scripts/agent/run_test.ps1 -Class StabilityCalculatorTest -Module :core:domain -q",
+  "native_exit": 0,
+  "started_utc": "2026-10-13T11:27:44.7493217Z",
+  "ended_utc": "2026-10-13T11:27:46.8873010Z",
+  "init_script": false,
+  "di_bypass": false,
+  "tests": 4,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "timestamp": "2026-10-13T11:27:46.733Z",
+  "xml_source": "core\\domain\\build\\test-results\\testDebugUnitTest\\TEST-com.eli.ballisticspec.domain.util.StabilityCalculatorTest.xml",
+  "xml_sha256": "60cdcb88951a1718395ce2363ab364ead94736735a72587b218bd22f8427f341",
+  "xml_snapshot": "compatibility-stability-1.xml.snapshot",
+  "testcases": [
+    {
+      "name": "slowTwist_isUnstable",
+      "outcome": "PASS"
+    },
+    {
+      "name": "zeroOrNegativeInputs_returnsZero",
+      "outcome": "PASS"
+    },
+    {
+      "name": "standard65Creedmoor_isOptimal",
+      "outcome": "PASS"
+    },
+    {
+      "name": "marginalTwist_isMarginal",
+      "outcome": "PASS"
+    }
+  ]
+}

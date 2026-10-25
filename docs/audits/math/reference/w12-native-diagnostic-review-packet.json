@@ -1,0 +1,7 @@
+{
+  "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/MovingTargetSpeedDisplayTest.kt",
+  "sha256": "2BA944C95F020ED0E77CC947B4AA87F11742E6774FF2DDE6AA42E5AAEF1ED286",
+  "previous_sha256": "B0154E8C11A02EF4215AC8B361235B09543C4323CA6B99C2F1C56C68ED26E33F",
+  "qualification": "Additive LocalView size/LocalDensity SideEffect capture and positive actual host dimensions/density precondition. Same7testmethods and product assertions/inputs/layouts. Native launch remains pendingHIGH.",
+  "snapshot": "w12-diagnostic-MovingTargetSpeedDisplayTest.kt.snapshot"
+}

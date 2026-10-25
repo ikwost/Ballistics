@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.shottimer.ParTimeDecimalExpansionBoundaryTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-12T11:07:36.335Z" hostname="ELIYAHUOST" time="2.81">
+  <properties/>
+  <testcase name="scientificAboveMaximumBeforeTruncationRejected" classname="com.eli.ballisticspec.ui.shottimer.ParTimeDecimalExpansionBoundaryTest" time="2.034"/>
+  <testcase name="boundedStructuralProbeRecordsLegacyExpansion" classname="com.eli.ballisticspec.ui.shottimer.ParTimeDecimalExpansionBoundaryTest" time="0.043"/>
+  <testcase name="scientificMinimumAccepted" classname="com.eli.ballisticspec.ui.shottimer.ParTimeDecimalExpansionBoundaryTest" time="0.02"/>
+  <testcase name="safeLargeExponentRejected" classname="com.eli.ballisticspec.ui.shottimer.ParTimeDecimalExpansionBoundaryTest" time="0.017"/>
+  <testcase name="scientificFractionTruncatesDown" classname="com.eli.ballisticspec.ui.shottimer.ParTimeDecimalExpansionBoundaryTest" time="0.018"/>
+  <testcase name="decimalMinimumAccepted" classname="com.eli.ballisticspec.ui.shottimer.ParTimeDecimalExpansionBoundaryTest" time="0.018"/>
+  <testcase name="scientificMaximumAccepted" classname="com.eli.ballisticspec.ui.shottimer.ParTimeDecimalExpansionBoundaryTest" time="0.017"/>
+  <testcase name="safeSmallExponentRejected" classname="com.eli.ballisticspec.ui.shottimer.ParTimeDecimalExpansionBoundaryTest" time="0.016"/>
+  <testcase name="justBelowMinimumRejected" classname="com.eli.ballisticspec.ui.shottimer.ParTimeDecimalExpansionBoundaryTest" time="0.016"/>
+  <testcase name="scientificAdjacentAboveMaximumRejected" classname="com.eli.ballisticspec.ui.shottimer.ParTimeDecimalExpansionBoundaryTest" time="0.016"/>
+  <system-out><![CDATA[A08_DECIMAL_PROBE input=1e1000 parsed_precision=1 parsed_scale=-1000 legacy_expanded_precision=1004 legacy_expanded_scale=0 exceeds_max_seconds=true actual_parser_result=null
+A08_DECIMAL_ENV java=21.0.7 vm=OpenJDK 64-Bit Server VM os=Windows 11
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

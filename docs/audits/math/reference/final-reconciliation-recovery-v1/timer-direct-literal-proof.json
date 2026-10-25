@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/plan_h04_regression",
+  "scope": "Fresh bounded HIGH read-only whole-file source-routing review of seven current timer repair files. No tests, correctness re-audit, writes or native gates.",
+  "provenance": "Direct reviewer handoff from /root/plan_h04_regression. All seven current production files were read completely, including declarations, defaults, branches, exceptional paths and lifecycle cleanup; repository interface and entity/FK boundaries were inspected. Current hashes were independently calculated and matched the bound approved manifest. This is a fresh routing review, not an inference of whole-file approval from the existing results receipt.",
+  "bound_manifest": "docs/audits/math/reference/timer-draft-ownership-repair-v1/current-review-manifest.json",
+  "bound_manifest_sha256": "6996e686327312f87e9ab4595b4b06c04e0b9f31b19c2a899b1234876e433029",
+  "prior_results_receipt": "docs/audits/math/reference/studio-restart-resume-v1/timer-final-review-receipt.json",
+  "qualification": "Source routing only. No renewed scientific, acoustic, timing, runtime, allocation, hardware, OS, process-death, DI or release approval. Existing approved bounded test results remain attributed to their original receipt. No prior-P restoration guarantee after a superseded already-entered write succeeds. A04/W11/W20 STOPPED3 remain protected.",
+  "rows": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ShotTimerDraftOwnership.kt",
+      "source_sha256": "b1e3c23ed5b26c7e73a3c9408d02c584c4110c4176ddd11244d27149bd0075bd",
+      "ids": ["A06", "A07"],
+      "anchors": ["class ShotTimerDraftOwnership private constructor()", "internal fun observeRestorable(", "fun invalidate(): Owner", "fun restoreIfAllowed(", "suspend fun saveDraft(", "suspend fun saveSession(", "suspend fun clear(", "suspend fun clearIfOwned(", "fun forRepository("],
+      "reason": "Process-local stage ownership and saved-draft publication coordination for A06/A07 callers: weak referential repository registry, synchronous invalidation and guarded restoration, serialized admitted noncancellable mutations, successful-draft watermark and publication revision, and owner-conditional Save cleanup. No independent acoustic, timestamp or split formula.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "whole_file_branches_reviewed": true,
+      "decision": "APPROVE",
+      "provenance": "Fresh direct HIGH read-only /root/plan_h04_regression; entire current 115-line file read and exact current hash matched approved manifest. Explicit new route approval.",
+      "branch_coverage": ["Initial owner/restoration defaults, nullable accepted draft ID, mutation counters and revision flow; observation re-emits the repository draft on revision changes.", "Owner read/invalidation/ifCurrent and restoreAllowed plus accepted-ID guards are synchronized.", "saveDraft admission, superseded-owner and older-ticket no-write Success, write success/error, successful watermark update, and current-owner-only acceptance/revision publication.", "saveSession serializes the write without draft-watermark semantics; clear handles older-ticket no-write Success and successful watermark update.", "clearIfOwned returns null for obsolete owner, performs admitted write otherwise, and disables restoration only after successful write for still-current owner.", "NonCancellable plus mutation-lock boundaries and exception propagation; weak registry cleanup, referential identity hit and new-handle allocation."]
+    },
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ShotTimerUseCases.kt",
+      "source_sha256": "eebda233038ebce8da3b9241c50668d9b06cdd9e8d8d67cf38ba212b3af07bc6",
+      "ids": ["A07"],
+      "anchors": ["class ObserveShotTimerSessionsUseCase(", "class GetShotTimerSessionByIdUseCase(", "class SaveShotTimerSessionUseCase(", "class DeleteShotTimerSessionUseCase(", "class SaveShotTimerDraftUseCase(", "class ObserveLatestShotTimerDraftUseCase(", "class ClearShotTimerDraftUseCase(", "fun calculate(shots: List<ShotRecord>): SplitMetrics", "if (shots.isEmpty()) return SplitMetrics", "splits.average().toLong()"],
+      "reason": "A07 ordered-shot aggregation remains zero for empty input, first/last absolute times, draw-split omission, Double mean truncated to Long and min/max zero defaults. All persistence/observation wrappers are included: repository-shared ownership serializes Save/Draft/Clear, exposes owner-specific draft and cleanup calls, and combines latest-draft observation with successful-publication revision. No duplicate detector or physical clock algorithm.",
+      "reviewer_role": "implementation+integration",
+      "role": "implementation",
+      "whole_file_branches_reviewed": true,
+      "decision": "APPROVE",
+      "provenance": "Fresh direct HIGH read-only /root/plan_h04_regression; entire current 72-line file read and exact current hash matched approved manifest. Existing A07 attachment retained.",
+      "branch_coverage": ["Saved-list and ID observation forward unchanged; delete directly forwards repository result.", "Saved session serialization, ordinary draft current-owner capture, explicit saveOwned, restorable latest-draft flow, unconditional Clear and nullable owner-conditional Clear.", "SplitMetrics fields; empty input immediate zero; nonempty first and last absolute values.", "More-than-one-shot branch excludes the first split; nonempty/empty intershot mean and min/max defaults."]
+    },
+    {
+      "path": "core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerRepository.kt",
+      "source_sha256": "8f1e9e359241ef30e49e005ba0b75eba086804d1692f920d0480aaa17cd2833f",
+      "ids": ["A06", "A07", "A08"],
+      "anchors": ["class OfflineFirstShotTimerRepository(", "private fun validIdentity(", "private suspend fun mutate(", "override fun getSessionsStream()", "override fun getSessionByIdStream(", "override fun getLatestDraftStream()", "override suspend fun saveDraft(", "override suspend fun saveSession(", "override suspend fun deleteSession(", "override suspend fun clearDraft()"],
+      "reason": "A06/A07/A08 timing, aggregate and configuration transport through mapped Room relations; immutable shot-list snapshots and parent-identity validation precede mutation admission. Serialized noncancellable IO mutations distinguish successful draft/Clear order from unrelated saved sessions, suppress obsolete pending drafts after same-parent promotion, and retire promotion stamps when no older matching draft remains. Draft replacement now delegates its Clear and upsert to one compound DAO transaction; cancellation propagates and other storage failures map to WRITE_FAILED.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "whole_file_branches_reviewed": true,
+      "decision": "APPROVE",
+      "provenance": "Fresh direct HIGH read-only /root/plan_h04_regression; entire current 114-line file read and exact current hash matched approved manifest. Existing A06/A07/A08 attachments retained.",
+      "branch_coverage": ["Admission/watermark/pending/promotions defaults; empty-shot identity accepted, nonempty identity requires nonblank parent and all children matching it.", "IO plus NonCancellable boundary and mutation mutex; normal result, CancellationException rethrow and other Exception to WRITE_FAILED.", "List, ID and latest-draft mapping including nullable relation and flowOn IO.", "saveDraft snapshots before admission, rejects invalid parents, registers pending ticket, checks newer applied draft/Clear or same-ID promotion, forces draft flag, invokes compound DAO, updates watermark only after success, and finally prunes pending/promotions.", "saveSession snapshots and validates, admits before IO, forces saved flag, invokes compound DAO and records promotion only for older matching pending drafts.", "delete compound mutation; Clear older-ticket no-write Success versus actual DAO Clear and successful watermark update.", "Entity/FK failure travels through the compound transaction and repository error mapping; no claim that FK schema or entity relationships were redesigned."]
+    },
+    {
+      "path": "core/data/src/main/java/com/eli/ballisticspec/data/dao/ShotTimerDao.kt",
+      "source_sha256": "39484aa42356297a83b18824ff59fbc412efc70b6d6b2ffcdf546d5506d952be",
+      "ids": ["A06", "A07"],
+      "anchors": ["interface ShotTimerDao", "fun getSessionsStream()", "fun getSessionByIdStream(", "fun getLatestDraftStream()", "suspend fun upsertSessionWithShots(", "if (session.isDraft) clearDraftSessions()", "suspend fun deleteSessionWithShots(", "suspend fun clearDraftSessions()"],
+      "reason": "A06/A07 stored timing/aggregate transport and Room relation/transaction boundaries. Draft replacement conditionally clears existing drafts inside the same @Transaction as session upsert, prior-child deletion and child upsert; saved promotion skips global draft Clear. Parent/child/FK failures belong to this transaction boundary. No split calculation or independent physical transformation.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "whole_file_branches_reviewed": true,
+      "decision": "APPROVE",
+      "provenance": "Fresh direct HIGH read-only /root/plan_h04_regression; entire current 54-line file read and exact current hash matched approved manifest. Existing A06/A07 attachments retained.",
+      "branch_coverage": ["Transactional saved-list query excludes drafts and orders descending timestamp; ID query is limited one; latest-draft query orders descending and limits one.", "Primitive shot deletion, session/shot upserts and session deletion declarations.", "Draft-versus-saved conditional Clear inside upsertSessionWithShots; session upsert, same-parent old-shot deletion and new-shot upsert remain one transaction.", "Compound deletion removes children then parent; standalone Clear targets draft sessions only.", "Room transaction annotation is the source boundary for rollback on FK/upsert failure; no new runtime rollback result is claimed."]
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerService.kt",
+      "source_sha256": "0bcc0096663b9059090db13cbfd954b723e540ec6f4bb9c6c2ecb1cbac419c70",
+      "ids": ["A02", "A03", "A04", "A05", "A06", "A07", "A08", "U19"],
+      "anchors": ["class ShotTimerService : Service(), KoinComponent", "fun startSensitivityMonitoring(", "inner class LocalBinder", "override fun onCreate()", "override fun onStartCommand(", "fun startTimerStage(", "currentDraftOwner = draftOwnership.invalidate()", "val endDelayTime = startDelayTime + delayMs", "private fun stopTimerStage(persistDraft: Boolean)", "if (persistDraft && currentState is TimerState.Stopped) return", "val metrics = calculateShotSplits.calculate(stoppedShots)", "SaveShotTimerDraftUseCase(shotTimerRepository).saveOwned(owner, draftSession)", "fun resetTimerStage()", "private fun buildNotification(", "override fun onDestroy()"],
+      "reason": "A02-A08 service/detector/buzzer/controller integration and U19 notification presentation: guarded monitoring/start/Intent defaults, monotonic countdown/beep/blanking/par/ticker/event/split/late/target/inactivity branches, immutable stopped snapshot and shared split aggregation. Valid Start/Reset fence process-local draft ownership; repeated Stop suppresses duplicate writes, Reset suppresses draft persistence, and nonempty stopped state has one owner-bound service draft writer. Foreground/wake-lock/capture cleanup and Locale.US milliseconds-to-seconds notification formatting remain included. Existing A04 STOPPED3 and timing/hardware/policy limitations remain.",
+      "reviewer_role": "implementation+integration+presentation",
+      "role": "implementation",
+      "whole_file_branches_reviewed": true,
+      "decision": "APPROVE",
+      "provenance": "Fresh direct HIGH read-only /root/plan_h04_regression; entire current 533-line file read and exact current hash matched approved manifest. All eight existing attachments retained.",
+      "branch_coverage": ["Lazy provider/Koin fallbacks, initial fields/flows, finite sensitivity monitoring and capture-stop activity-state guards; complete binder forwarding and service error callback.", "Intent null/unknown/Stop/foreground/stage actions, absent extras, enum exception fallbacks and positive target filtering.", "Invalid sensitivity/lockout/par rejection precedes ownership invalidation; valid Start cancels prior stage, resets shots/session/baseline, configures detector/capture and acquires foreground resources.", "Positive/nonpositive delay, deadline subtraction loop and bounded sleep, beep baseline, detector reset/blanking/pause/arm and optional remaining blanking.", "Positive optional par job with recording guard, 40ms ticker with state exit and Steel cap, shot blanking rejection, first/subsequent splits, optional late/delta classification, target auto-stop and strict inactivity stop.", "Stop duplicate-Stopped early return; delay/beep/prebaseline abort-to-Idle; otherwise last-shot versus elapsed fallback, optional par-exceeded state, immutable snapshot and nonempty persistDraft-only owner-bound writer.", "Reset invalidation and persistDraft=false path; notification cancellation and SDK foreground alternatives.", "Wake-lock allocation/release/exception cleanup, channel and foreground SDK branches, notification intents/formatting, destroy cancellation/release and companion constants."]
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerViewModel.kt",
+      "source_sha256": "a39a1ed34a04ed0b3418e5668cabcbb812a05289904248fe478b7b45a1d4305c",
+      "ids": ["A06", "A07", "A08"],
+      "anchors": ["data class ShotTimerProfileState(", "sealed interface ShotTimerUiState", "sealed interface ShotTimerUiAction", "class ShotTimerViewModel(", "private val draftOwnership = useCases.observeLatestDraft.ownership", "private val splitsMetricsFlow", "draftOwnership.restoreIfAllowed(draft)", "fun onAction(action: ShotTimerUiAction)", "ShotTimerUiAction.StopTimer -> serviceCoordinator.stopTimerStage()", "val timerState = serviceCoordinator.timerController?.timerState?.value", "id = shots.firstOrNull()?.sessionId ?: UUID.randomUUID().toString()", "if (useCases.clearDraft.clearIfOwned(owner) is Result.Success)", "fun generateFormattedShareText("],
+      "reason": "A06/A07/A08 orchestration covers all state/action defaults, profile/settings combination, controller binding, shared split metrics and owner-authorized nonempty draft restoration with normalized configuration. Stop forwards to the sole service writer; Reset synchronously invalidates ownership before reset and admitted Clear. Save snapshots authoritative controller state or retained bridge fallback, preserves existing shot parent, computes matching metrics, and conditionally clears/resets only its still-current owner after successful save. Share delegates the captured state to the report formatter; no new detector or independent aggregate formula.",
+      "reviewer_role": "implementation+integration",
+      "role": "implementation",
+      "whole_file_branches_reviewed": true,
+      "decision": "APPROVE",
+      "provenance": "Fresh direct HIGH read-only /root/plan_h04_regression; entire current 337-line file read and exact current hash matched approved manifest. Existing A06/A07/A08 attachments retained.",
+      "branch_coverage": ["All profile/UI/action declarations and defaults, config/coordinator initialization, profiles/settings/display fallbacks, splits metrics, WhileSubscribed state and initial Ready values.", "Latest draft null/empty guards, ownership restoration authorization and Idle-only application, normalized nonnegative par and restored par-exceeded calculation.", "Every StartDelayMode branch and complete start configuration forwarding; Stop forwarding; Reset invalidation/reset/UNDISPATCHED Clear.", "Every configuration/rifle/profile/sensitivity-test action, finite sensitivity guard and async profile selection.", "Save Ready guard, owner capture, controller-versus-bridge fallback, Recording/Stopped/other shot selection and list snapshot, aggregate calculation, retained-parent versus fresh-empty UUID, blank-title fallback and custom-profile FK choice.", "Save Success/Error messages, owner-conditional Clear Success versus null/error, atomic current-owner reset authorization.", "Formatted-share forwarding of names, metrics, par and splits."]
+    },
+    {
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/state/ShotTimerServiceCoordinator.kt",
+      "source_sha256": "25f641c622e9a53ff1c8416b10ddf026c04d79888300b899cba96ef306df00a9",
+      "ids": ["A02", "A06", "A07", "A08"],
+      "anchors": ["data class ServiceBridgeState(", "class ShotTimerServiceCoordinator", "val splitsFlow: Flow<List<ShotRecord>>", "fun bindController(", "fun restoreTimerState(", "fun unbindController()", "fun startTimerStage(", "fun stopTimerStage()", "controller.timerState.value", "fun resetTimerState()", "fun startSensitivityMonitoring(", "fun stopSensitivityMonitoring()"],
+      "reason": "A02/A06/A07/A08 integration bridge: replaces and cancels controller state/RMS collectors, selects Recording/Stopped splits with distinctUntilChanged, restores retained state and forwards stage/configuration/monitor controls unchanged. Stop immediately refreshes bridge state from the actual controller after forwarding; reset publishes Idle, while unbind clears controller/jobs/RMS and retains bridge timer state. No independent timestamp or split calculation.",
+      "reviewer_role": "integration",
+      "role": "caller",
+      "whole_file_branches_reviewed": true,
+      "decision": "APPROVE",
+      "provenance": "Fresh direct HIGH read-only /root/plan_h04_regression; entire current 122-line file read and exact current hash matched approved manifest. Existing A02/A06/A07/A08 attachments retained.",
+      "branch_coverage": ["Initial bridge/controller/RMS/job fields; Recording/Stopped/other split selection and distinctUntilChanged.", "Binding assigns controller, cancels old collectors and starts state/RMS forwarding; direct restored-state update.", "Unbind cancels/nulls jobs/controller and resets RMS without clearing retained timer state.", "All nullable-controller stage/monitor forwarding and default target/preset arguments.", "Stop nullable forwarding plus immediate authoritative state copy; reset optional controller reset and unconditional bridge Idle."]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.domain.util.WezRayleighReferenceTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-08T05:01:33.717Z" hostname="ELIYAHUOST" time="0.052">
+  <properties/>
+  <testcase name="pureMechanicalCircularHitsMatchPredeclaredRayleighBandAndRepeatSeed" classname="com.eli.ballisticspec.domain.util.WezRayleighReferenceTest" time="0.049"/>
+  <system-out><![CDATA[W05_RAYLEIGH seed=42 n=1000 hits=393 probability_pct=39.3 sigma_cm=29.0888 radius_cm=29.0888 analytical_p=.3934693402873666 predeclared_hits=343..445
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

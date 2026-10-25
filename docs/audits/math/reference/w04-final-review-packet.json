@@ -1,0 +1,290 @@
+{
+  "checkpoint": "2026-10-07",
+  "scope": "W04 final branch/range revision awaiting high review; initial packet retained separately",
+  "sourceBaseline": {
+    "simulator": "52CDBC9BF6DD44D4C7EF44A2F69E2615A889115970006BAED03E3E66122586DF",
+    "viewModel": "2501C610986DB6C51750F5DC8C8AB1A548F2AE3A8C2C7E8CB4F5F5AD0CB9EA2D",
+    "viewModelInheritedDiff": "223 insertions / 63 deletions"
+  },
+  "frozenFiles": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+      "sha256": "84153AB7FC2623BFE50D2AD8AB720327AE8B9C52737E84AFBAA87BF46ACFF49B"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+      "sha256": "298E39ABC9971D01957224D5DC1B4870DACC97A0D11D1D0DBA334FF2293F4679"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezUncertaintyBoundaryTest.kt",
+      "sha256": "CB4AF017C4871572E0AFEA23422AACE30538F3300FFCC36C756D28B98F8B489E"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezPerformanceProbeTest.kt",
+      "sha256": "E81EE79CCF943076DCEBE3D8ACE3E6C01F1F3D4567A1233B53C199208093926E"
+    },
+    {
+      "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperAsyncPublicationTest.kt",
+      "sha256": "9EE9D7A665E282086BE41F028CF3402D2897EB99DEA1FFEE758AB6CB9DCE2BA0"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/W04HistoricalWezSimulator.kt",
+      "sha256": "1D84AB058643CEE80B4267246503A31BD58D7E243351C56E73F938EB683B1033"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/W04HistoricalWezDiagnosticTest.kt",
+      "sha256": "A775C1052A07679455D01709DD85DD90EFE65C9961094A9A3438102D8B917935"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BryanLitzWezBenchmarkTest.kt",
+      "sha256": "05A295E4E8DAE9E7AF21F598A18EE9C9F153259B7911EE25CED6546BF2917744"
+    }
+  ],
+  "evidence": [
+    {
+      "file": "w04-boundary-final-postrepair.xml",
+      "sha256": "B67177B63B63DD3FE0797FD98875EDCFC6E58777991397CF40404358BB0FD172",
+      "name": "com.eli.ballisticspec.domain.util.WezUncertaintyBoundaryTest",
+      "tests": "13",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T06:53:19.908Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.123"
+    },
+    {
+      "file": "w04-boundary-postrepair.xml",
+      "sha256": "3642CF79D330AA8549A6FBC885ADE9DB173A5C690D77372CDC21175C638A1BA1",
+      "name": "com.eli.ballisticspec.domain.util.WezUncertaintyBoundaryTest",
+      "tests": "9",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T06:49:50.238Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.11"
+    },
+    {
+      "file": "w04-boundary-prerepair.xml",
+      "sha256": "3352DA0BEAC5AAF76134E1BB219CC63FBDAF4587DE4D302F80E76C571D570F21",
+      "name": "com.eli.ballisticspec.domain.util.WezUncertaintyBoundaryTest",
+      "tests": "9",
+      "skipped": "0",
+      "failures": "8",
+      "errors": "0",
+      "timestamp": "2026-10-07T06:46:52.855Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.118"
+    },
+    {
+      "file": "w04-boundary-range-angle-prerepair.xml",
+      "sha256": "F24FDD6AAE82919224EEF93303AF43D3B9739CBD29B7F5946B1E9F1FD3F49F00",
+      "name": "com.eli.ballisticspec.domain.util.WezUncertaintyBoundaryTest",
+      "tests": "13",
+      "skipped": "0",
+      "failures": "3",
+      "errors": "0",
+      "timestamp": "2026-10-07T06:52:59.322Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.153"
+    },
+    {
+      "file": "w04-bryan-litz-final-postrepair.xml",
+      "sha256": "D42581691F51DD6F0DD455A4E3E34F64D0548F71F4D8B99153E0B21E58C82DBD",
+      "name": "com.eli.ballisticspec.domain.util.BryanLitzWezBenchmarkTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "2",
+      "errors": "0",
+      "timestamp": "2026-10-07T06:54:40.553Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.07"
+    },
+    {
+      "file": "w04-bryan-litz-postrepair.xml",
+      "sha256": "9221790658D3548120F2C4D0F22A428AFC8AB9126A73859EA321070383559901",
+      "name": "com.eli.ballisticspec.domain.util.BryanLitzWezBenchmarkTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "2",
+      "errors": "0",
+      "timestamp": "2026-10-07T06:49:57.557Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.072"
+    },
+    {
+      "file": "w04-historical-bryan-litz-diagnostic.xml",
+      "sha256": "CE489FAE2F9E0702D62BD82D790EBE70645C1E7D1F09A0E4176B48B5C4DFD720",
+      "name": "com.eli.ballisticspec.domain.util.W04HistoricalWezDiagnosticTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "2",
+      "errors": "0",
+      "timestamp": "2026-10-07T06:54:21.830Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.067"
+    },
+    {
+      "file": "w04-monte-carlo-final-postrepair.xml",
+      "sha256": "DC49C41EB361E96F4C5868E60CE939B3D3655074FA15529AC325E7725F518D99",
+      "name": "com.eli.ballisticspec.domain.util.MonteCarloWezSimulatorTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T06:53:23.384Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.058"
+    },
+    {
+      "file": "w04-monte-carlo-postrepair.xml",
+      "sha256": "4E30E3B22FF1DFC042983D6A5293F6F6AB1719F63A57E1FB63262B81FB5321A1",
+      "name": "com.eli.ballisticspec.domain.util.MonteCarloWezSimulatorTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T06:49:54.948Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.06"
+    },
+    {
+      "file": "w04-performance-final-postrepair.xml",
+      "sha256": "EB4C349A97BDAF4E09F216207317CFBB71961BDF18F0312A2DF26B0663E6239E",
+      "name": "com.eli.ballisticspec.domain.util.WezPerformanceProbeTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T06:53:21.644Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.117"
+    },
+    {
+      "file": "w04-performance-postrepair.xml",
+      "sha256": "9AE49E317006D89AA1B399FC48276D010BAB766C6534215310569205051BEE7B",
+      "name": "com.eli.ballisticspec.domain.util.WezPerformanceProbeTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T06:49:52.009Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.119"
+    },
+    {
+      "file": "w04-performance-prerepair.xml",
+      "sha256": "CBDF164B6A848D151873EBD65414123447BC15A61B7302FEBAB92313CA13AD67",
+      "name": "com.eli.ballisticspec.domain.util.WezPerformanceProbeTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T06:47:35.568Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.113"
+    },
+    {
+      "file": "w04-viewmodel-da-regression-postrepair.xml",
+      "sha256": "16845FFE5F50A2EF27F97F697BE5320CDEC8365DFC4D7C2C176F5BE9EFB18939",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.SniperViewModelTest",
+      "tests": "33",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T06:50:01.319Z",
+      "hostname": "ELIYAHUOST",
+      "time": "1.981"
+    },
+    {
+      "file": "w04-viewmodel-final-postrepair.xml",
+      "sha256": "38890D0F16FED28A0D11141FDC011D1C02BA424F3B6C56FF7F6596B29603EB5F",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest",
+      "tests": "20",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T06:54:36.831Z",
+      "hostname": "ELIYAHUOST",
+      "time": "2.031"
+    },
+    {
+      "file": "w04-viewmodel-postrepair.xml",
+      "sha256": "EF21C7D78136CBC6A6758ACCE953357CAE0AD64F829068AF2F7239C88391EF1D",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest",
+      "tests": "20",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T06:49:18.003Z",
+      "hostname": "ELIYAHUOST",
+      "time": "1.911"
+    },
+    {
+      "file": "w04-viewmodel-prerepair.xml",
+      "sha256": "48F6CEA017E49EF40C93FCC1A2AC2F9CB7F9B9C2D7A76FBF42806D6B5141BAC3",
+      "name": "com.eli.ballisticspec.feature.sniper.ui.SniperAsyncPublicationTest",
+      "tests": "20",
+      "skipped": "0",
+      "failures": "3",
+      "errors": "0",
+      "timestamp": "2026-10-07T06:47:58.520Z",
+      "hostname": "ELIYAHUOST",
+      "time": "2.006"
+    }
+  ],
+  "protocol": {
+    "seed": 42,
+    "draws": 1000,
+    "warmups": 20,
+    "samples": 21,
+    "nominalSolveOutsideClock": true,
+    "probeInput": "G7 BC0.243 weight175gr MV800m/s sight1.5in zero100m standard atmosphere range900m W4m/s forward solution; simulator W4.47m/s gong12inch SD12fps range1.5percent wind1m/s precision0.6MOA plus unchanged model defaults",
+    "runtime": "Eclipse Adoptium Java21.0.7+6-LTS Windows11 amd64",
+    "callingThreadAllocationOnly": true,
+    "thresholds": "none",
+    "accuracy": "NOT_RUN empirical calibration",
+    "before": {
+      "medianMs": 1.0529,
+      "p90LowerMs": 1.0995,
+      "minMs": 1.0173,
+      "maxMs": 1.2105,
+      "allocatedBytes": 11960,
+      "hitPercent": 4.1
+    },
+    "after": {
+      "medianMs": 1.204699,
+      "p90LowerMs": 1.293599,
+      "minMs": 1.1475,
+      "maxMs": 1.3723,
+      "allocatedBytes": 13928,
+      "hitPercent": 3.8
+    },
+    "finalAfter": {
+      "medianMs": 1.211,
+      "p90LowerMs": 1.3149,
+      "minMs": 1.155299,
+      "maxMs": 1.339,
+      "rawOutput": "WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64\nWEZ_PROBE seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 samples_ns=1314900,1339000,1211000,1236099,1256500,1281400,1240300,1295700,1258900,1210400,1203600,1213400,1203201,1210799,1204501,1173501,1205000,1156600,1158100,1155299,1326301 calling_thread_allocated_bytes=13928,13928,13928,13928,13928,13928,13928,13928,13928,13928,13928,13928,13928,13928,13928,13928,13928,13928,13928,13928,13928 blackHole=3.8\n"
+    }
+  },
+  "remaining": [
+    "Target5cm sizing floor and geometry model remain W03/W08 work",
+    "WindAngle SD validated but unused numerically",
+    "Caller still defaults W4.47 and lacks full angle/true-click context",
+    "Bryan legacy 5/2 failures reproduced by isolated pre-W04 simulator using current dependencies; no empirical provenance or threshold tuning",
+    "Float covariance representability may reject near-pole valid angles; W07 numerical work separate",
+    "Covariance floors/Pareto heuristics/analytic curve remain W06-W09 work",
+    "Cancellation propagation source reviewed; unavailable/recovery test does not distinguish swallowed CE",
+    "Empirical hit accuracy/hardware/runtime UI responsiveness NOT_RUN"
+  ],
+  "historicalDiagnostic": {
+    "source": "HEAD:core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+    "archive": "w04-historical-simulator.kt",
+    "originalSha256": "52CDBC9BF6DD44D4C7EF44A2F69E2615A889115970006BAED03E3E66122586DF",
+    "transformations": "Only simulator object rename, diagnostic test class rename and simulator call-target rename; added historical-only comments; UTF8 LF. All assertions/input literals preserved.",
+    "result": "5 tests, 2 failures, zero errors/skips; historical33.399998% and9.5% vs repaired28.7% and7.5000005% fail same broad legacy bounds",
+    "limitation": "Pre-W04 simulator against current frozen solver/model dependencies only, not complete HEAD or empirical accuracy."
+  }
+}

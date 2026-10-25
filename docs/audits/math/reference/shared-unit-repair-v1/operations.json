@@ -1,0 +1,27 @@
+{
+  "writer": "SOLE_WRITER",
+  "entryLeafAbsent": true,
+  "implementationAttempts": 1,
+  "testAttemptsPerClass": {
+    "preGradleDenied": 1,
+    "escalatedNative": 1
+  },
+  "preEditCaptureDiagnostics": [
+    "First receipt assertion copied parent hash with appended count suffix; actual 64-character SHA was inspected and corrected in new capture only. All146 artifacts then matched.",
+    "First source transformation assumed CRLF; substring guard failed before production write. New transformation detected source line endings, preserving exact other bytes."
+  ],
+  "commands": "Each runs/<label>-plan.log records supported Module :app run_test.ps1 -q -Plan. capture-run.ps1 invokes the same named selector for real runs without init script or additional Gradle flags. Initial and final JSON preserve invocation times and native exits.",
+  "sourceArchiveBeforeFirstNativeStart": true,
+  "sourceRecheckAfterLastNativeCompletion": true,
+  "nativeRunOrder": [
+    "withdrawal",
+    "caller",
+    "validator",
+    "field",
+    "setup",
+    "wheel"
+  ],
+  "sourceRuntimeCost": "SOURCE_ONLY; runtime NOT_RUN",
+  "historicalMetadataConsistency": "FAIL remains immutable",
+  "publication": "NOT_RUN; no route/ledger/current pair or mapping approval"
+}

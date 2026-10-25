@@ -1,0 +1,21 @@
+{
+  "pinned_files": [
+    {
+      "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/MovingTargetStopwatchTest.kt",
+      "sha256": "3899674B1B3E547392EEB713700862DA8236F1D4A5E2855D505B8AD008173E79",
+      "snapshot": "w12-pretest-MovingTargetStopwatchTest.kt.snapshot"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/MovingTargetSpeedDisplayTest.kt",
+      "sha256": "B0154E8C11A02EF4215AC8B361235B09543C4323CA6B99C2F1C56C68ED26E33F",
+      "snapshot": "w12-pretest-MovingTargetSpeedDisplayTest.kt.snapshot"
+    }
+  ],
+  "seam": "w12-seam-review-packet.json",
+  "policy": "Same assertions before/after; runCurrent+single50ms scheduler tick while independent fake clocks move. finally RESET even on RED. No physical device/ADB. Native SDK34 with declared720x1200dp viewport. Long16777217ms+1ms assertion checks Float presentation bits; no false submillisecond precision promise.",
+  "commands": [
+    "run_test.ps1 -Class MovingTargetStopwatchTest -q",
+    "run_test.ps1 -Class MovingTargetSpeedDisplayTest -q"
+  ],
+  "tolerances": "Frozen seam packet short2e-7s,ordinary1e-6m/s,2037rational6e-8,MOA4abs1e-7;51ms1.9608e1 speed abs2e-6; profile6.8755abs1e-6"
+}

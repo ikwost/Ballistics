@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "attempt": "red-attempt1",
+      "runner_exit": 1,
+      "counts": [
+        11,
+        5,
+        0,
+        0
+      ],
+      "timestamp": "2026-10-18T19:24:31.104Z",
+      "source_count": 784,
+      "archive": {
+        "path": "docs/audits/math/reference/countdown-elapsed-v1/red-attempt1-sources.zip",
+        "bytes": 2816759,
+        "sha256": "F0FEE8E8D3EFC5350E76B065BF53AB17ACB2717558D54DFABD5EED11A14AFCE5"
+      },
+      "xml": {
+        "path": "docs/audits/math/reference/countdown-elapsed-v1/red-attempt1-native.xml",
+        "bytes": 26052,
+        "sha256": "7C11557E8D7CC7B545FDECC291854696D9E06ACF153805A817AAA5023436CB4B"
+      }
+    },
+    {
+      "attempt": "green-attempt1",
+      "runner_exit": 0,
+      "counts": [
+        14,
+        0,
+        0,
+        0
+      ],
+      "timestamp": "2026-10-18T19:28:16.094Z",
+      "source_count": 789,
+      "archive": {
+        "path": "docs/audits/math/reference/countdown-elapsed-v1/green-attempt1-sources.zip",
+        "bytes": 2829094,
+        "sha256": "DD260BB89A1D79EEAD64E175694EB1946DA38D98E11E771CEF7303B32347FD82"
+      },
+      "xml": {
+        "path": "docs/audits/math/reference/countdown-elapsed-v1/green-attempt1-native.xml",
+        "bytes": 3292,
+        "sha256": "76E67A7492E809446CD7DEC7DEE6FC52194EEFF654DE19A05551EC2E4FA51105"
+      }
+    },
+    {
+      "attempt": "header-protection-attempt1",
+      "runner_exit": 0,
+      "counts": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "timestamp": "2026-10-18T19:29:02.490Z",
+      "source_count": 789,
+      "archive": {
+        "path": "docs/audits/math/reference/countdown-elapsed-v1/header-protection-attempt1-sources.zip",
+        "bytes": 2829094,
+        "sha256": "DD260BB89A1D79EEAD64E175694EB1946DA38D98E11E771CEF7303B32347FD82"
+      },
+      "xml": {
+        "path": "docs/audits/math/reference/countdown-elapsed-v1/header-protection-attempt1-native.xml",
+        "bytes": 2586,
+        "sha256": "DBFD1C95481EEEE94BB7CE3B7CEC10085D8A44A90697FA8805C49D5E7AD0CE0F"
+      }
+    },
+    {
+      "attempt": "existing-vm-protection-attempt1",
+      "runner_exit": 0,
+      "counts": [
+        33,
+        0,
+        0,
+        0
+      ],
+      "timestamp": "2026-10-18T19:29:53.925Z",
+      "source_count": 789,
+      "archive": {
+        "path": "docs/audits/math/reference/countdown-elapsed-v1/existing-vm-protection-attempt1-sources.zip",
+        "bytes": 2829094,
+        "sha256": "DD260BB89A1D79EEAD64E175694EB1946DA38D98E11E771CEF7303B32347FD82"
+      },
+      "xml": {
+        "path": "docs/audits/math/reference/countdown-elapsed-v1/existing-vm-protection-attempt1-native.xml",
+        "bytes": 6747,
+        "sha256": "F0C3718F8F3EB93A6C1EE96B01033E868843399F82BCFBE3203DED0501CD1F17"
+      }
+    },
+    {
+      "attempt": "graph-protection-attempt1",
+      "runner_exit": 0,
+      "counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "timestamp": "2026-10-18T19:30:24.831Z",
+      "source_count": 789,
+      "archive": {
+        "path": "docs/audits/math/reference/countdown-elapsed-v1/graph-protection-attempt1-sources.zip",
+        "bytes": 2829094,
+        "sha256": "DD260BB89A1D79EEAD64E175694EB1946DA38D98E11E771CEF7303B32347FD82"
+      },
+      "xml": {
+        "path": "docs/audits/math/reference/countdown-elapsed-v1/graph-protection-attempt1-native.xml",
+        "bytes": 686,
+        "sha256": "FCB130B5C245FD77B5C45D2C1AAA25D33827387760F7D808E1B315125D28203B"
+      }
+    }
+  ],
+  "green_cases": 56,
+  "red_failures": 5,
+  "old_packet_owned_retained": 136,
+  "limits": "RED source identities historical; GREEN source pins equal current freeze bytes. Closed stream copies verified; SYSTEMTEMP reread NOT_RUN; copy_matches_temp is original capture observation. Full Gradle streams UNAVAILABLE. No native rerun."
+}

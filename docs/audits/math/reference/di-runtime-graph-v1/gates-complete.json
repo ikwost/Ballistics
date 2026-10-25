@@ -1,0 +1,87 @@
+{
+  "utc": "2026-10-18T07:01:50.180594+00:00",
+  "gates": [
+    {
+      "command": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "& ./scripts/agent/verify_docs.ps1"
+      ],
+      "started_utc": "2026-10-18T07:00:35.562515+00:00",
+      "finished_utc": "2026-10-18T07:01:24.600764+00:00",
+      "native_exit": 0,
+      "streams": {
+        "stdout": {
+          "path": "docs/audits/math/reference/di-runtime-graph-v1/docs-gate-attempt2.stdout.txt",
+          "bytes": 269,
+          "sha256": "9219A1981D4A13DA21FE12D587EE73811870880C351E3EF3B21BDC1DC8202C23"
+        },
+        "stderr": {
+          "path": "docs/audits/math/reference/di-runtime-graph-v1/docs-gate-attempt2.stderr.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        }
+      }
+    },
+    {
+      "command": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "& ./scripts/agent/verify_okf.ps1"
+      ],
+      "started_utc": "2026-10-18T07:01:24.601015+00:00",
+      "finished_utc": "2026-10-18T07:01:49.661902+00:00",
+      "native_exit": 0,
+      "streams": {
+        "stdout": {
+          "path": "docs/audits/math/reference/di-runtime-graph-v1/okf-gate-attempt2.stdout.txt",
+          "bytes": 39,
+          "sha256": "F11B7D4D45A83D0682E707900B9E4B9DE14042BF4B8F03955642036C5B13A049"
+        },
+        "stderr": {
+          "path": "docs/audits/math/reference/di-runtime-graph-v1/okf-gate-attempt2.stderr.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        }
+      }
+    },
+    {
+      "command": [
+        "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\.venv-docs\\Scripts\\python.exe",
+        "-B",
+        "scripts/okf/okf.py",
+        "indexes",
+        "--bundle",
+        "docs",
+        "--check"
+      ],
+      "started_utc": "2026-10-18T07:01:49.662199+00:00",
+      "finished_utc": "2026-10-18T07:01:50.180430+00:00",
+      "native_exit": 0,
+      "streams": {
+        "stdout": {
+          "path": "docs/audits/math/reference/di-runtime-graph-v1/indexes-check-attempt2.stdout.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        "stderr": {
+          "path": "docs/audits/math/reference/di-runtime-graph-v1/indexes-check-attempt2.stderr.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        }
+      }
+    }
+  ],
+  "status": "PASS",
+  "historical_attempt": "gates-final.json: docs file-read failure from open capture; OKF failed2 missing not-yet-created gate/preservation links; retained unchanged.",
+  "correction": "Temporary streams outside docs; copy only after subprocess exit and stream close.",
+  "helper": "NOT_RUN: no helper changes; prior577PASS historical only",
+  "strings": "NOT_RUN: no resource changes",
+  "tests": "NOT_RUN during documentation freeze; captured fresh attempt2 result retained"
+}

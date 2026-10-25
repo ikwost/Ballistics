@@ -1,0 +1,29 @@
+{
+  "checked_utc": "2026-10-16T03:33:05.736545+00:00",
+  "baseline_artifacts_exact": 39,
+  "baseline_manifest_sha256": "dbcfe06c2c54278e62cc4ca2700e82dacfa04a6191a95e87f35fed1cb4d3df20",
+  "historical_changed_external_aliases": [
+    "app/src/test/java/com/eli/ballisticspec/ui/ballistics/BallisticTrajectoryChartCacheRetentionTest.kt",
+    "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/chart/BallisticTrajectoryChart.kt",
+    "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md"
+  ],
+  "unchanged_external_live": [
+    "app/src/test/java/com/eli/ballisticspec/ui/ballistics/BallisticTrajectoryChartEpochTest.kt",
+    "docs/audits/math/reference/nondevice-continuation-v1/baseline-head.txt",
+    "docs/audits/math/reference/nondevice-continuation-v1/baseline-index.diff",
+    "docs/audits/math/reference/nondevice-continuation-v1/baseline-status.txt",
+    "docs/audits/math/reference/nondevice-continuation-v1/baseline-worktree.diff",
+    "docs/audits/math/reference/nondevice-continuation-v1/index.md"
+  ],
+  "production_inverse_byte_exact": true,
+  "unowned_tracked_diff_unchanged": true,
+  "staged_diff_unchanged": true,
+  "own_markdown_metadata_parsed": true,
+  "own_and_parent_indexes_rendered_with_existing_okf": true,
+  "strict_utf8_no_bom": true,
+  "fresh_xml_timestamps_inside_runner_boundaries": true,
+  "unchanged_epoch_test_pin": true,
+  "final_test_matches_preexecution_attempt3_snapshot": true,
+  "documentation_batch_gate": "NOT_RUN: parent-owned batch verification",
+  "fresh_high_whole_chart_review": "PENDING"
+}

@@ -1,0 +1,275 @@
+{
+  "contract": "W15_LABEL_CACHE_REG_V1",
+  "frozen_utc": "2026-10-16T02:51:50.001736+00:00",
+  "head": "3550f35125667b7a87838c52bb5f1c2a674834af",
+  "attached_ids": [
+    "W15",
+    "U19"
+  ],
+  "native_result": {
+    "attempt1": "7/7 NOT_REACHED observer failures;exit1",
+    "attempt2": "7 tests/6PASS/1software-policyFAIL/0errors/0skips;exit1",
+    "launcher_denied": "exit5;NOT_EXECUTED"
+  },
+  "high_review": "Retrospective APPROVE with unique-largest-current-label causal Canvas proof; captureToImage alone does not force Robolectric redraw.",
+  "docs": "PASS0 after retained self-capture invocation failure1",
+  "production_repair": "NOT_AUTHORIZED_BY_THIS_ASSIGNMENT",
+  "physical": "DEFERRED",
+  "artifacts": [
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/attempt1-native-end-utc.txt",
+      "bytes": 29,
+      "sha256": "efdb42074653a982c4f550249ccd7864bb4bff31fb956bdd10b026f6503173bc"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/attempt1-native-exit.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/attempt1-native-runner-summary.txt",
+      "bytes": 835,
+      "sha256": "7a872b8f61603095a0609559c842999e1048470c0415bafcc4f69152b6d866ae"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/attempt1-native-start-utc.txt",
+      "bytes": 29,
+      "sha256": "a79a1d1b58e4d6b668d77a5dd341ca2b7aa4f252a2a690ef428c78cf6ccb7818"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/attempt1-native-tests.xml",
+      "bytes": 64201,
+      "sha256": "7e889af4f49156ce7b5fd0c601e531259565c8a24064863b8aaf7f6823acdcc8"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/attempt2-frozen-BallisticTrajectoryChartCacheRetentionTest.kt",
+      "bytes": 10265,
+      "sha256": "dd4015c666ee2c7bd243f3ed98a0009efeb127c369c28bb23597948d6c3447b5"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/attempt2-native-tests.xml",
+      "bytes": 50340,
+      "sha256": "160a7d8877ddaf40669b22bdbd52be2210393a9cea3bd4d7f4714e001be66fe6"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/attempt2-observation-stdout.txt",
+      "bytes": 34613,
+      "sha256": "83414c854770ae3d1e1dab39812015f4dff06be4e153b69759d06a1daf009ef8"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/attempt2-observer-qualification.md",
+      "bytes": 1590,
+      "sha256": "2e13167daa7e491e12b6724d1827eb745b4159f7c7187c64d7bd2718b6b567ec"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/attempt2-preexecution-pins.json",
+      "bytes": 699,
+      "sha256": "8fa9d2d402053003c8ba1bbe3d02bb3d8eeea0f4866cc08f13e95925e62abb00"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/attempt2-result-summary.json",
+      "bytes": 5418,
+      "sha256": "fb8281ce7264d1cc111152dffdea6d0e38ab0a54c83f93f952a148344efd4039"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/cached-api-Composer.kt",
+      "bytes": 65790,
+      "sha256": "96ed2c53d387d3b39e3f2f09c2de944e51af9f152c12e8a2d60bb25bec5240cc"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/cached-api-CompositionData.kt",
+      "bytes": 5582,
+      "sha256": "4188f47937fde93793339e373cb5fe6b383f366ef90db44a7750dd0790f09638"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/cached-api-gap-SlotTable.kt",
+      "bytes": 171877,
+      "sha256": "2ff909b643c97f30f23b21aee8d74cd2b59a5ed0609864e853de1c7258f3657f"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/cached-api-link-SlotTable.kt",
+      "bytes": 47758,
+      "sha256": "1d62e1c29f2cfa8902e915e5e4125b77763e8f1b83e2001b1af4eddd06cd01c8"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/cached-api-WindowCapture.android.kt",
+      "bytes": 9412,
+      "sha256": "63d8b0971f4d8ffc810010c816c4648786fceae5491312a1f2b2f46fe3fec976"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/denied-end-utc.txt",
+      "bytes": 29,
+      "sha256": "c83045d289723650be052d8b1a0ec8de5eae46b6c639f55cef6cc52e9dd4ad9d"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/denied-exit.txt",
+      "bytes": 2,
+      "sha256": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/denied-runner-summary.txt",
+      "bytes": 440,
+      "sha256": "6ebc817b3dbd7d5337c8e94029a86327086044066800e892db82519591191d46"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/denied-start-utc.txt",
+      "bytes": 29,
+      "sha256": "9a13564b0ff1f3075ee3a0b2b083638840c1b49b7b93146ebe74c8f6f89e104d"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/execution-report.md",
+      "bytes": 5285,
+      "sha256": "12e8535de75bcb4b773113f4ce2f8404073c324d09cabc5169e80b04bc6b0b4c"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/frozen-BallisticTrajectoryChart.kt",
+      "bytes": 29921,
+      "sha256": "2d12e2730dd949017c44aaf58e3541417debfd78c573e7fc7b2ac8e29e639868"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/frozen-BallisticTrajectoryChartCacheRetentionTest.kt",
+      "bytes": 10145,
+      "sha256": "7c601e6283f8717caeb6b1ffea5b3d6c8239d847a7580674b3ad0184c691a0fc"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/frozen-BallisticTrajectoryChartEpochTest.kt",
+      "bytes": 5038,
+      "sha256": "03952b32cd2d532279ad3c0f6854246b15e821af3b01aeb242db5806a4425763"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/high-observer-retrospective-receipt.json",
+      "bytes": 1407,
+      "sha256": "0023bc567b16063c2bb2b749c846aa40c3ee8c9d819509e97cb1ec3988a81829"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/index.md",
+      "bytes": 586,
+      "sha256": "3c3b7ec219050022785020b31335b4fdeee0cafdd69f989cca0eb444f570988f"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/native-end-utc.txt",
+      "bytes": 29,
+      "sha256": "adc12ab1c777fe384240704dd52ed9fa143952b20c66a28bf9d05c68ebc0379b"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/native-exit.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/native-runner-summary.txt",
+      "bytes": 832,
+      "sha256": "2d173050b6b08175f6522dd0b79a3228f139749af5851de9f0bf519249542e4c"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/native-start-utc.txt",
+      "bytes": 29,
+      "sha256": "3b8ca2e0c7f7bbe64adeb37bbba741b65ab48f71dcdba13ca36c0b4639170506"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/preexecution-pins.json",
+      "bytes": 2213,
+      "sha256": "c56b4b8949961b3564d9fdd703f6c6945ca35e1b8caff875d6c0db507b80af73"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/preexecution-protocol-original.txt",
+      "bytes": 3588,
+      "sha256": "dbd22a84af47a0101ac695253bdbcc2e5417139129f442dcc2121b49a6da6532"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/preservation-checks.json",
+      "bytes": 163,
+      "sha256": "c121f270dd5a496d7cfb30a6525b570394e00eb5ef266d51755058dd79d0a326"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/protocol.md",
+      "bytes": 3582,
+      "sha256": "e0f0bbfe99d7128f9ee475ae3b2989fcbb7e61f4fe4cfdb693838e437ee7b66a"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/runner-plan.json",
+      "bytes": 304,
+      "sha256": "ee3f930d6d1460f1fa471156ffbbc657329f14371b366077e4422f8c881e7e92"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/verify-docs-attempt1-result.json",
+      "bytes": 257,
+      "sha256": "8efdc52b3d96a2ffb2c334df53bd434c1c0b925572b9350dee5d407a8110cd7b"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/verify-docs-attempt1.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/verify-docs-exit.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "docs/audits/math/reference/w15-label-cache-reg-v1/verify-docs.txt",
+      "bytes": 271,
+      "sha256": "da40d7ce5208f304da5f4e0ce625868efba7d0771e92e69a13a90936eb21a1fa"
+    }
+  ],
+  "external_inputs_at_freeze": [
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/ballistics/BallisticTrajectoryChartCacheRetentionTest.kt",
+      "bytes": 10265,
+      "sha256": "dd4015c666ee2c7bd243f3ed98a0009efeb127c369c28bb23597948d6c3447b5",
+      "role": "at-freeze external input; progress/checklist remains parent-owned chronological work"
+    },
+    {
+      "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/chart/BallisticTrajectoryChart.kt",
+      "bytes": 29921,
+      "sha256": "2d12e2730dd949017c44aaf58e3541417debfd78c573e7fc7b2ac8e29e639868",
+      "role": "at-freeze external input; progress/checklist remains parent-owned chronological work"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/ballistics/BallisticTrajectoryChartEpochTest.kt",
+      "bytes": 5038,
+      "sha256": "03952b32cd2d532279ad3c0f6854246b15e821af3b01aeb242db5806a4425763",
+      "role": "at-freeze external input; progress/checklist remains parent-owned chronological work"
+    },
+    {
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/baseline-head.txt",
+      "bytes": 41,
+      "sha256": "90fd4a74df20806abcf1eb2670f48831910e181a37a015555716f71454411aa3",
+      "role": "at-freeze external input; progress/checklist remains parent-owned chronological work"
+    },
+    {
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/baseline-index.diff",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "role": "at-freeze external input; progress/checklist remains parent-owned chronological work"
+    },
+    {
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/baseline-status.txt",
+      "bytes": 929569,
+      "sha256": "e9280d79afa1a026deb4c45294120e61fa8a38019faed2de36115c3d39f81fab",
+      "role": "at-freeze external input; progress/checklist remains parent-owned chronological work"
+    },
+    {
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/baseline-worktree.diff",
+      "bytes": 5730645,
+      "sha256": "289dac44a5438e301fa1d8b8e84dc9edb6d8498791727196411789f83498f5b7",
+      "role": "at-freeze external input; progress/checklist remains parent-owned chronological work"
+    },
+    {
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/index.md",
+      "bytes": 190,
+      "sha256": "bdeccc88009e4d9ec6830593e78a691b816967f7a0977b63dd8f73284761c7ee",
+      "role": "at-freeze external input; progress/checklist remains parent-owned chronological work"
+    },
+    {
+      "path": "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+      "bytes": 2741,
+      "sha256": "aa2285c49c1f5151587cf0082e22a575c9f560c26daf9b767494289910ae5b8e",
+      "role": "at-freeze external input; progress/checklist remains parent-owned chronological work"
+    }
+  ],
+  "excluded_self_paths": [
+    "review-packet.json",
+    "packet-sha256.txt"
+  ]
+}

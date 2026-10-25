@@ -1,0 +1,22 @@
+--- docs/audits/math/reference/w02-before-usecase.kt.snapshot
++++ core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/calibration/CalculateSightScaleFactorUseCase.kt
+@@ -21,13 +21,16 @@
+  */
+ class CalculateSightScaleFactorUseCase {
+     operator fun invoke(input: TallTargetTestInput): SightScaleFactorResult {
+-        require(input.targetDistanceMeters > 0.0) { "Target distance must be positive" }
+-        require(input.measuredShiftMeters > 0.0) { "Measured shift must be positive" }
+-        require(input.dialedAngleRad > 0.0) { "Dialed angle must be positive" }
++        require(input.targetDistanceMeters.isFinite() && input.targetDistanceMeters > 0.0) { "Target distance must be positive" }
++        require(input.measuredShiftMeters.isFinite() && input.measuredShiftMeters > 0.0) { "Measured shift must be positive" }
++        require(input.dialedAngleRad.isFinite() && input.dialedAngleRad > 0.0 && input.dialedAngleRad < Math.PI / 2.0) { "Dialed angle must be within the positive principal branch" }
+ 
+         val expected = input.targetDistanceMeters * tan(input.dialedAngleRad)
++        require(expected.isFinite() && expected > 0.0) { "Expected shift must be finite and positive" }
+         val ssf = expected / input.measuredShiftMeters
++        require(ssf.isFinite() && ssf > 0.0) { "Sight scale factor must be finite and positive" }
+         val tcv = 1.0 / ssf
++        require(tcv.isFinite() && tcv > 0.0) { "True click value ratio must be finite and positive" }
+ 
+         return SightScaleFactorResult(
+             expectedShiftMeters = expected,

@@ -1,0 +1,91 @@
+{
+  "status": "U23 bounded source/test repair frozen; high source review pending.",
+  "before_sha256": "14CED6EAFCF01DDB68FDC75454D55E5CAD0DA1C9B638AEB1E38DCC44FA065542",
+  "after_sha256": "3AB341D4C89D909A5DDA2F91B7E374D996B74B3032D060FA637DECEDC42F88A8",
+  "exact_delta": "One canonical.isFinite guard before lastEmittedCanonical mutation and callback. Removing that line reconstructs exact before bytes. Raw edit and display validation paths remain unchanged; finite negative and zero values remain supported.",
+  "prepared_pins": {
+    "count": 112,
+    "authorized_exception": "core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/components/BallisticUnitTextField.kt",
+    "other_mismatches": 0
+  },
+  "protected": [
+    {
+      "packet": "o05-final-source-review-packet.json",
+      "sha256": "23094A4EB9340CC02869BC6621298F51D7AAC3296372E8ECA40A476F9088FB50",
+      "pins_checked": 50,
+      "approved_historical_log_exceptions": 2,
+      "previously_approved_W08_Sheet_exception": 0,
+      "other_mismatches": 0
+    },
+    {
+      "packet": "o05-documentation-corrected-review-packet.json",
+      "sha256": "3B13657200996B88908B2AA1D11B25E8CD7CFC4330B8A502E0AA9A96715E3603",
+      "pins_checked": 8,
+      "approved_historical_log_exceptions": 0,
+      "previously_approved_W08_Sheet_exception": 0,
+      "other_mismatches": 0
+    },
+    {
+      "packet": "w08-ui-final-review-packet.json",
+      "sha256": "9BBD1196D2D5D9508C59A186A2A81FBC3ED3BFD7783D3BD8CC770982ABEB4D72",
+      "pins_checked": 636,
+      "approved_historical_log_exceptions": 0,
+      "previously_approved_W08_Sheet_exception": 0,
+      "other_mismatches": 0
+    },
+    {
+      "packet": "w08-final-source-review-packet.json",
+      "sha256": "DA703DCC691E5698C862DC6D626E0AB8DF270D9C09ADF67680501EDCAEB77198",
+      "pins_checked": 127,
+      "approved_historical_log_exceptions": 0,
+      "previously_approved_W08_Sheet_exception": 1,
+      "other_mismatches": 0
+    }
+  ],
+  "suites": [
+    {
+      "archive": "u23-field-green.xml",
+      "attributes": {
+        "name": "com.eli.ballisticspec.ui.fields.BallisticUnitTextFieldBoundaryTest",
+        "tests": "12",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-09T10:20:47.358Z",
+        "hostname": "ELIYAHUOST",
+        "time": "18.874"
+      },
+      "helper_native_exit": 0
+    },
+    {
+      "archive": "u23-setup-green.xml",
+      "attributes": {
+        "name": "com.eli.ballisticspec.ui.fields.BallisticSetupUnitBoundaryTest",
+        "tests": "3",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-09T10:22:12.692Z",
+        "hostname": "ELIYAHUOST",
+        "time": "17.642"
+      },
+      "helper_native_exit": 0
+    }
+  ],
+  "compiler": [
+    {
+      "stage": "u23-field-green",
+      "actual_doFirst_false_count": 22
+    },
+    {
+      "stage": "u23-setup-green",
+      "actual_doFirst_false_count": 22
+    }
+  ],
+  "regression_attribution": "Three finite-edit converted NaN/+Infinity/-Infinity callback assertion REDs now pass with later raw retention/validator/recovery checks executed. These later checks were not individually RED on baseline. Nine field controls and three Setup first-coverage controls retain their expectations.",
+  "history": "Original EditableText visual-suffix fixture mismatch and aborted Python capture remain immutable in preparation. Corrected baseline uses InputText; no additional fixture changes during repair.",
+  "cost": "One O(1) finite guard by source inspection; runtime latency and allocation not measured.",
+  "not_run": "Device/emulator/IME/physical keyboard and DI compile-safety correctness. Temporary existing Koin compiler-safety bypass is not DI validation.",
+  "public_api_schema_resources_build_converter": "unchanged",
+  "git_diff_check_exit": 0
+}

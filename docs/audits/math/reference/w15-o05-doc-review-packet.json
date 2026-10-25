@@ -1,0 +1,317 @@
+{
+  "review": "PASS: final W15/O05 GPT-6.1 Sol high documentation review at historical snapshot3381D75BCE051FD6401A907AEDA0391D96C05D23F8002D13C15F0975BBFFF399. Stored doc hashes are that reviewed snapshot, not subsequent O01 docs.",
+  "docs": {
+    "docs/audits/math/report.md": "15E77A26BAFB7EF096AAF01DF5F46669622C7966F663FE06BB7FDEA2E36C830B",
+    "docs/audits/math/evidence.md": "1BF5598575D00F18A9E20B7BFE96E1414CA5CBB05EB3FD4F74B4A2064A0C74C6",
+    "docs/audits/math/inventory.md": "48413B005AD932A40AC26E87CB68B979A9BA8102BDC588136A80BF13795FF867",
+    "docs/features/sniper-mode.md": "AFE8BFBEDEB062B03C4421D9A6521F6A215F73DB3C375DEC95F1B06054EA872D",
+    "docs/features/ballistic-table.md": "37D5319CDBE0802515B2992BE72BA205611BE60FC1C522C231A0EF87EF5ABA74",
+    "docs/architecture/implementation-status.md": "5CF015393512B3B076D11485AB7F6E57463B94EFCF05EDB183530FAC3D72F505",
+    "docs/audit-remediation.md": "5F3234144727589FDD3BB6BE7C0088FD367C0B9B512985D71E8F4850769F9BC2"
+  },
+  "status_metadata_packet": {
+    "path": "docs\\audits\\math\\reference\\b15-application-doc-review-packet.json",
+    "sha256": "CA90DF4EED71BAE573B143726673A09383D1BF40A977C4C6B2D1799E8C911669",
+    "qualification": "Onlyprose reviewstatus/history changed. Stored sixdoc hashes remain reviewed91DBsnapshot not currentW15docs."
+  },
+  "original_frozen_review_packets": {
+    "b15_application": "38C18DAEE238C5B0D9AD7A4AD65D2C8D53910867C2C570F8802ABC669C84B656",
+    "w15_application": "06B23CCCD9EF72CBD5EC5F024F45A3F90FA8D4218742A43CB121A4E9A2E38473",
+    "b15_final_doc_reviewed_snapshot": "91DB8DBC463DAB66F1F7B7121DF9000BEE26D5BEB0FA1E3232166D55744AE444"
+  },
+  "frozen_checks": {
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt": {
+      "expected": "F4A20E53DF5C91A76CDED7BA423A5230F314EE94416F082EFFC573B81197BA71",
+      "actual": "F4A20E53DF5C91A76CDED7BA423A5230F314EE94416F082EFFC573B81197BA71",
+      "pass": true
+    },
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt": {
+      "expected": "A710B34CA1A19A37B380A5CD25D19242231A7666486C0DBCD2957F7195616534",
+      "actual": "A710B34CA1A19A37B380A5CD25D19242231A7666486C0DBCD2957F7195616534",
+      "pass": true
+    },
+    "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperIntegrationBoundaryTest.kt": {
+      "expected": "138ACCB32B216FE708F31E658EB9BB83C9D5753963B9AEA4CBD43306855DE7E9",
+      "actual": "138ACCB32B216FE708F31E658EB9BB83C9D5753963B9AEA4CBD43306855DE7E9",
+      "pass": true
+    },
+    "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperZeroAtmosphereReferenceTest.kt": {
+      "expected": "AA9ACBD2B9AFA13362C7D5CAF07A1F53A4499C46BE3B8137023DC8F69696A3A6",
+      "actual": "AA9ACBD2B9AFA13362C7D5CAF07A1F53A4499C46BE3B8137023DC8F69696A3A6",
+      "pass": true
+    },
+    "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperZeroAtmospherePerformanceProbeTest.kt": {
+      "expected": "9A5C0EA7B52390F6BE5ECE578A282A52DC68AB400AE809312E90B4D6F5B188DA",
+      "actual": "9A5C0EA7B52390F6BE5ECE578A282A52DC68AB400AE809312E90B4D6F5B188DA",
+      "pass": true
+    },
+    "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperPointMassReferenceTest.kt": {
+      "expected": "2070D9EF1F4BD41DC74C0C891ECE29714D2DA64230906385061C68159951EE1D",
+      "actual": "2070D9EF1F4BD41DC74C0C891ECE29714D2DA64230906385061C68159951EE1D",
+      "pass": true
+    },
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt": {
+      "expected": "EB0A399957C0FAAB60D2025D6291761657C60CA84F8A9FB7863A7DF7F1B5D0C0",
+      "actual": "EB0A399957C0FAAB60D2025D6291761657C60CA84F8A9FB7863A7DF7F1B5D0C0",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-BryanLitzWezBenchmarkTest-postrepair.xml": {
+      "expected": "A7838F9262AD879A96B88AD9EC8288D253958EBCC5F3686CE3B2985FD81D27F2",
+      "actual": "A7838F9262AD879A96B88AD9EC8288D253958EBCC5F3686CE3B2985FD81D27F2",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-integration-helper-initial-postrepair-fail.xml": {
+      "expected": "F314D152AD79A34E5F41642FAE67B5DAD9E30B5EC0DD895E98FAF0B3298A2614",
+      "actual": "F314D152AD79A34E5F41642FAE67B5DAD9E30B5EC0DD895E98FAF0B3298A2614",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-MonteCarloWezSimulatorTest-postrepair.xml": {
+      "expected": "6C8340B16777D19038CEBFDF4C4683DAFE353036CCE0E219A15D12CDD6BC00C4",
+      "actual": "6C8340B16777D19038CEBFDF4C4683DAFE353036CCE0E219A15D12CDD6BC00C4",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-performance-after.xml": {
+      "expected": "F2813CA6AFC4B892F2C5C4ACE9DAA7A5DD3A29DDC6142E39A78221FCEF47FA4F",
+      "actual": "F2813CA6AFC4B892F2C5C4ACE9DAA7A5DD3A29DDC6142E39A78221FCEF47FA4F",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-performance-before.xml": {
+      "expected": "620086CFD861BDB681F0E04C63F6B11FCF03EAB10A02C0840BD50A2218E694F2",
+      "actual": "620086CFD861BDB681F0E04C63F6B11FCF03EAB10A02C0840BD50A2218E694F2",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-reference-final-postrepair.xml": {
+      "expected": "3AD7927FB9BF519CCE7719BB73C57CB4CA0F2C20A5BF19A73327EF92C2E11465",
+      "actual": "3AD7927FB9BF519CCE7719BB73C57CB4CA0F2C20A5BF19A73327EF92C2E11465",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-reference-first-postrepair.xml": {
+      "expected": "CD7CB18E6AEB96A79AB259CA792B841382FC504A0938ABE4DB1CF46781DD5759",
+      "actual": "CD7CB18E6AEB96A79AB259CA792B841382FC504A0938ABE4DB1CF46781DD5759",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-reference-prerepair.xml": {
+      "expected": "4C83620E16A050DFA7D588D944F281AE843DA607FF33B7F9FE3E167B5492300A",
+      "actual": "4C83620E16A050DFA7D588D944F281AE843DA607FF33B7F9FE3E167B5492300A",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-SniperBallisticsSolverTest-postrepair.xml": {
+      "expected": "5CF2D93DF13B5FEA58775272368082B447EDF8C8BA3F02F203E6AE34A621047A",
+      "actual": "5CF2D93DF13B5FEA58775272368082B447EDF8C8BA3F02F203E6AE34A621047A",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-SniperIntegrationBoundaryTest-postrepair.xml": {
+      "expected": "528815D7D444EFDF50BF7F8F60834196D73E6425ABD7DEF54F4B6844C484E6AC",
+      "actual": "528815D7D444EFDF50BF7F8F60834196D73E6425ABD7DEF54F4B6844C484E6AC",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-SniperPointMassReferenceTest-postrepair.xml": {
+      "expected": "CEA8FB50B10C4BC8D16BEBEAAE2260606D4C1A23CF463341903B816952F9A7CE",
+      "actual": "CEA8FB50B10C4BC8D16BEBEAAE2260606D4C1A23CF463341903B816952F9A7CE",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-ValidateTrajectoryTruingBoundaryTest-postrepair.xml": {
+      "expected": "8ECA80A54F1EA7A007092ED3589465125015B49E5DC7AD7DBE2C0633C13D4E16",
+      "actual": "8ECA80A54F1EA7A007092ED3589465125015B49E5DC7AD7DBE2C0633C13D4E16",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-ValidateTrajectoryTruingUseCaseTest-postrepair.xml": {
+      "expected": "5C0C4005B154CE21D66184A01B9B578B3002F3B20267DFDCBC6D0DEDECB6AEAB",
+      "actual": "5C0C4005B154CE21D66184A01B9B578B3002F3B20267DFDCBC6D0DEDECB6AEAB",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-VectorBallisticsEngineTest-postrepair.xml": {
+      "expected": "8903E9097657711F5731F764622F648D9EA5224AA8191AB6FE8531BB1406BCD1",
+      "actual": "8903E9097657711F5731F764622F648D9EA5224AA8191AB6FE8531BB1406BCD1",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-VectorBallisticsReferenceTest-postrepair.xml": {
+      "expected": "AD8A5325C343D9FF6E1B1C080A90AE423BB3FA1ECF8EEFDAE46FFFA3C02F836F",
+      "actual": "AD8A5325C343D9FF6E1B1C080A90AE423BB3FA1ECF8EEFDAE46FFFA3C02F836F",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-VectorZeroBoundaryTest-postrepair.xml": {
+      "expected": "DCBC0EFBA4D460AC2A930CFC93AFFC5C7146F51EF3C733B954834EF615763A9B",
+      "actual": "DCBC0EFBA4D460AC2A930CFC93AFFC5C7146F51EF3C733B954834EF615763A9B",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15-VectorZeroLivenessTest-postrepair.xml": {
+      "expected": "F015B57F80392C884E7F56B0D076F6241EAA22C6D5AE9290596EC4AA56778BEF",
+      "actual": "F015B57F80392C884E7F56B0D076F6241EAA22C6D5AE9290596EC4AA56778BEF",
+      "pass": true
+    },
+    "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt": {
+      "expected": "7FA7F70AB0383D8B955B411A01D9070186443AA51447BA2C3149CF7EA335D330",
+      "actual": "7FA7F70AB0383D8B955B411A01D9070186443AA51447BA2C3149CF7EA335D330",
+      "pass": true
+    },
+    "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/chart/BallisticTrajectoryChart.kt": {
+      "expected": "5D988E7B785301961496DEC7F8BFE59F262434B14921F61C95D273773389672E",
+      "actual": "5D988E7B785301961496DEC7F8BFE59F262434B14921F61C95D273773389672E",
+      "pass": true
+    },
+    "app/src/test/java/com/eli/ballisticspec/ui/sniper/ReticleStageOverlayWithdrawalTest.kt": {
+      "expected": "6B98C22BDDC37FA7B8558E6A6F1B593E51543FDD0C193A4E239CE522A27C0262",
+      "actual": "6B98C22BDDC37FA7B8558E6A6F1B593E51543FDD0C193A4E239CE522A27C0262",
+      "pass": true
+    },
+    "app/src/test/java/com/eli/ballisticspec/ui/ballistics/BallisticTrajectoryChartEpochTest.kt": {
+      "expected": "03952B32CD2D532279AD3C0F6854246B15E821AF3B01AEB242DB5806A4425763",
+      "actual": "03952B32CD2D532279AD3C0F6854246B15E821AF3B01AEB242DB5806A4425763",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\w15-chart-corrected-prerepair.xml": {
+      "expected": "7E39D42E61B70EFAEB64E9FE4A58B060FCC57D6E978CF651AAC40AE6F5DC3935",
+      "actual": "7E39D42E61B70EFAEB64E9FE4A58B060FCC57D6E978CF651AAC40AE6F5DC3935",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\w15-chart-epoch-latch-diagnostic.xml": {
+      "expected": "37444F1B9E34E778CDDA1E8B4C322EC2D34A7B7A829A6075A294BFA3864010EE",
+      "actual": "37444F1B9E34E778CDDA1E8B4C322EC2D34A7B7A829A6075A294BFA3864010EE",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\w15-chart-first-postrepair.xml": {
+      "expected": "16593F21A34C7E8D2107ED6C7A2C664AB98D52353C3626A2E5D1F100697049B5",
+      "actual": "16593F21A34C7E8D2107ED6C7A2C664AB98D52353C3626A2E5D1F100697049B5",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\w15-chart-keyed-exit-first-postrepair.xml": {
+      "expected": "726683E5FAFC5FEEE9A134864DDA9E2372E10C7978EB18815BA4F51D883402C6",
+      "actual": "726683E5FAFC5FEEE9A134864DDA9E2372E10C7978EB18815BA4F51D883402C6",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\w15-chart-postrepair.xml": {
+      "expected": "51FBB41E0FD12985A6DFA3A70C075E90A86C7F1E1FFAFED702D38781B7D9B6C6",
+      "actual": "51FBB41E0FD12985A6DFA3A70C075E90A86C7F1E1FFAFED702D38781B7D9B6C6",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\w15-chart-prerepair.xml": {
+      "expected": "E0B50B10F28EBA361501FCE680100FEF3AABA9A0E97BD0FEBAE2F96548AEF5A4",
+      "actual": "E0B50B10F28EBA361501FCE680100FEF3AABA9A0E97BD0FEBAE2F96548AEF5A4",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\w15-ReticleCanvasGeometryTest-postrepair.xml": {
+      "expected": "A60E6405BDF7C3EF965B3E1B8B00501B9A214473A68348F2987255B80E532498",
+      "actual": "A60E6405BDF7C3EF965B3E1B8B00501B9A214473A68348F2987255B80E532498",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\w15-ReticleCanvasViewTest-postrepair.xml": {
+      "expected": "F4B33E1EB5C19CA4FF0D8416175923B0D412FC0DBB22F5CFFC8C1ACB8E99ECAD",
+      "actual": "F4B33E1EB5C19CA4FF0D8416175923B0D412FC0DBB22F5CFFC8C1ACB8E99ECAD",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\w15-stage-initial-prerepair.xml": {
+      "expected": "4BD8F749D8EA8680959A5E0D7C2AB9CBFFC609E3C6E7018D19F137163B7EB570",
+      "actual": "4BD8F749D8EA8680959A5E0D7C2AB9CBFFC609E3C6E7018D19F137163B7EB570",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\w15-stage-postrepair.xml": {
+      "expected": "154D18DAF752C289EC378BE0AE74443D36A064010C775BB67BE2D6A3B93715E0",
+      "actual": "154D18DAF752C289EC378BE0AE74443D36A064010C775BB67BE2D6A3B93715E0",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\w15-stage-prerepair.xml": {
+      "expected": "111640B4B8231E1C8F66635EDF63A785ABCFBAB496ABDB90EDEC038AC02C02B4",
+      "actual": "111640B4B8231E1C8F66635EDF63A785ABCFBAB496ABDB90EDEC038AC02C02B4",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15_zero_atmosphere_reference.py": {
+      "expected": "38869A0B60284189D35DA908F5682787DE5373292D9F0D1A84EF2171C4BEEA36",
+      "actual": "38869A0B60284189D35DA908F5682787DE5373292D9F0D1A84EF2171C4BEEA36",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\b15_zero_atmosphere_fixture.json": {
+      "expected": "778A8ADDE497E86676B98FADD3DCF6947029DCF4A636F121DB8BCE99EF065246",
+      "actual": "778A8ADDE497E86676B98FADD3DCF6947029DCF4A636F121DB8BCE99EF065246",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\sniper_point_mass_reference.py": {
+      "expected": "76B4076740554DA26A7B849BCF6E2F97FC9846DECBA71391E07478F39BD1EE15",
+      "actual": "76B4076740554DA26A7B849BCF6E2F97FC9846DECBA71391E07478F39BD1EE15",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\sniper_point_mass_fixture.json": {
+      "expected": "3F431D1DF00E5E0A597AF97D63A244A89DAD3610CFB53253E52A4100CF35021D",
+      "actual": "3F431D1DF00E5E0A597AF97D63A244A89DAD3610CFB53253E52A4100CF35021D",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\point_mass_reference.py": {
+      "expected": "D6C8FB3A72D19C265ECAF27AA5DFE99406E55E8F12752095FF8B19A0116894E6",
+      "actual": "D6C8FB3A72D19C265ECAF27AA5DFE99406E55E8F12752095FF8B19A0116894E6",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\point_mass_fixture.json": {
+      "expected": "7AB4C966EE1B85B1F30E3080949F53D1A0DEE5874470908BDF3C2027517C33D6",
+      "actual": "7AB4C966EE1B85B1F30E3080949F53D1A0DEE5874470908BDF3C2027517C33D6",
+      "pass": true
+    },
+    "docs\\audits\\math\\reference\\jbm_mcg1.txt": {
+      "expected": "0E40F44240ABC62427065D5BF2DB67FE4522A093E8A9A6C839F2ACC930074635",
+      "actual": "0E40F44240ABC62427065D5BF2DB67FE4522A093E8A9A6C839F2ACC930074635",
+      "pass": true
+    },
+    "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometry.kt": {
+      "expected": "72A11F57E9F6CDB9284B5CF0DEB23C78018EE69151F0FA4DED0957EFA5E78C0A",
+      "actual": "72A11F57E9F6CDB9284B5CF0DEB23C78018EE69151F0FA4DED0957EFA5E78C0A",
+      "pass": true
+    },
+    "app/src/test/java/com/eli/ballisticspec/ui/sniper/ReticleCanvasViewTest.kt": {
+      "expected": "B1720F094027EEE6174BBEF6D4E81D2BA5DC50C1368259B108BC072D9D2D7BA2",
+      "actual": "B1720F094027EEE6174BBEF6D4E81D2BA5DC50C1368259B108BC072D9D2D7BA2",
+      "pass": true
+    },
+    "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometryTest.kt": {
+      "expected": "0280B67E8A9616F36A54D3B080C3352BA108AC889EF4C3D30EBF3E21FDFD69D3",
+      "actual": "0280B67E8A9616F36A54D3B080C3352BA108AC889EF4C3D30EBF3E21FDFD69D3",
+      "pass": true
+    },
+    "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleScopeOrCardContent.kt": {
+      "expected": "A2DD1CCE98A32D40466E46E0BD904898C5407CDC2B333666E9747EDFF6F00DDC",
+      "actual": "A2DD1CCE98A32D40466E46E0BD904898C5407CDC2B333666E9747EDFF6F00DDC",
+      "pass": true
+    },
+    "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/StickyTacticalHudHeader.kt": {
+      "expected": "B229917E396B04CA2C2C795532E1FC051D1FEF64C9F23BB21912998B943A1353",
+      "actual": "B229917E396B04CA2C2C795532E1FC051D1FEF64C9F23BB21912998B943A1353",
+      "pass": true
+    },
+    "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MultiTargetRangeCardView.kt": {
+      "expected": "C3ADC42673F04D932344E91C7ABFC139CC578D3FE6295690AE6B17FD8D97CF6C",
+      "actual": "C3ADC42673F04D932344E91C7ABFC139CC578D3FE6295690AE6B17FD8D97CF6C",
+      "pass": true
+    },
+    "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt": {
+      "expected": "1AA1AB87163D49DCFBA3663D8377629C83BCD952EBAB81E4C96D7B14563162C9",
+      "actual": "1AA1AB87163D49DCFBA3663D8377629C83BCD952EBAB81E4C96D7B14563162C9",
+      "pass": true
+    },
+    "core\\ui\\src\\main\\java\\com\\eli\\ballisticspec\\core\\ui\\components\\picker\\BallisticWheelPicker.kt": {
+      "expected": "F9CB0DA427B53453714C1498B7C0E3D204331D058E0669FF5FE56DC110546303",
+      "actual": "F9CB0DA427B53453714C1498B7C0E3D204331D058E0669FF5FE56DC110546303",
+      "pass": true
+    },
+    "core\\ui\\src\\main\\java\\com\\eli\\ballisticspec\\core\\ui\\components\\picker\\BallisticPickerBottomSheet.kt": {
+      "expected": "258FAF4F1032C90C120333EAF9F1A5B327E17F9952DD7E9CC4AC4E0370EFDD68",
+      "actual": "258FAF4F1032C90C120333EAF9F1A5B327E17F9952DD7E9CC4AC4E0370EFDD68",
+      "pass": true
+    }
+  },
+  "inventory": {
+    "current_unique_cases": 100,
+    "historical_initial_cases": 99,
+    "new_initial_audit": "O05 GPT6.1Solhigh sourceauditCOMPLETEwithFAIL/openfindings; no runtime regression or repair yet",
+    "reconciliation": "Finalcurrentsource scanNOT_RUN; historical3550scan preserved"
+  },
+  "gates": {
+    "verify_docs": "PASS75docs1128references18testfiles22modules7roles33OKF0failures",
+    "git_diff_check": "PASS",
+    "application_tests": "NOT_RUN duringdocumentation; frozenexistingXMLhashes exact",
+    "strings": "NOT_RUN noresourceschanged",
+    "helper_tests": "NOT_RUN nohelperschanged",
+    "emulator_device": "NOT_RUN userpolicy"
+  },
+  "scope": "Seven docs plus B15docstatusmetadata only. W15corrected6/4->6/6 andcommittedepoch5/4->5/5,11XMLqualifications retained. O05 selectorincludedcosmeticexcluded. No performance/scientific/deviceclaim and no newpolicy for geometry/reorder/reset.",
+  "review_provenance": "Original0A9789F620E1B119545BA3983CFE3B20466E2731860CE6E71C1AD34CCC0F6975 highreview matched7docs55pins100IDs; required exit-animation duration wording correction plus datedO05supplemental modulo-overflow finding. This docs-only refreeze awaits final two-point highconfirmation; no source/test/XMLchange.",
+  "o05_supplemental": "SOURCE FAIL both ((virtual%n)+n)%n overflow nInt.MAX_VALUE virtual7 ->-2147483642. Future virtual%n for nonnegative frameworkindices bothroutes; Longcount/start alone insufficient. TestsNOT_RUN/repairpending.",
+  "reviewed_snapshot_sha256": "3381D75BCE051FD6401A907AEDA0391D96C05D23F8002D13C15F0975BBFFF399"
+}

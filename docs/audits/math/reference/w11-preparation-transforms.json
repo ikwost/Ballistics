@@ -1,0 +1,66 @@
+[
+  {
+    "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TargetMillingDialog.kt",
+    "before_sha256": "6C5E4E33A53AA80E8E763665550E28F981E49D943BD1F28F5F6683421B2E89E4",
+    "proposal_sha256": "7357E502363E2314796EB20ED88F6A9D5C21BEC9D9E6599CAF2F45AC9150A096",
+    "inverse": "Each exactunique authorized replacement reversed to priorcurrent source byteexact",
+    "replacements": [
+      {
+        "before": "import kotlin.math.roundToInt",
+        "after": "import java.util.Locale\nimport kotlin.math.roundToInt"
+      },
+      {
+        "before": "\ninternal fun calculateTargetMillingRange(\n    customHeightCmText: String,\n    isCustom: Boolean,\n    presetHeightCm: Float,\n    measuredSubtension: Float,\n    isMilUnit: Boolean\n): Float {\n    val effectiveHeightCm = if (isCustom) {\n        customHeightCmText.toFloatOrNull() ?: 76.2f\n    } else {\n        presetHeightCm\n    }\n\n    // Mil-Relation formula: Range (m) = (Height in cm * 10) / MIL\n    // MOA formula: Range (m) = (Height in cm * 34.3775) / MOA\n    return if (measuredSubtension > 0.05f) {\n        if (isMilUnit) {\n            (effectiveHeightCm * 10f) / measuredSubtension\n        } else {\n            (effectiveHeightCm * 34.3775f) / measuredSubtension\n        }\n    } else {\n        0.0f\n    }\n}\n",
+        "after": "\ninternal fun calculateTargetMillingRange(\n    customHeightCmText: String,\n    isCustom: Boolean,\n    presetHeightCm: Float,\n    measuredSubtension: Float,\n    isMilUnit: Boolean\n): Float {\n    val effectiveHeightCm = if (isCustom) customHeightCmText.toDoubleOrNull() else presetHeightCm.toDouble()\n    if (effectiveHeightCm == null || !effectiveHeightCm.isFinite() || effectiveHeightCm <= 0.0 ||\n        !measuredSubtension.isFinite() || measuredSubtension <= 0.05f\n    ) return Float.NaN\n\n    // Retain the declared MIL and rounded MOA angular relations in metres.\n    val numerator = effectiveHeightCm * if (isMilUnit) 10.0 else 34.3775\n    if (!numerator.isFinite() || numerator <= 0.0) return Float.NaN\n    val rangeMeters = numerator / measuredSubtension.toDouble()\n    if (!rangeMeters.isFinite() || rangeMeters <= 0.0) return Float.NaN\n    val representedMeters = rangeMeters.toFloat()\n    return if (representedMeters.isFinite() && representedMeters > 0f) representedMeters else Float.NaN\n}\n"
+      },
+      {
+        "before": "    val calculatedRangeYards = calculatedRangeMeters * 1.09361f\n",
+        "after": "    val calculatedRangeYards = calculatedRangeMeters * 1.09361f\n\n\n    fun roundedRangeLabel(value: Float, promotedValue: Double = value.toDouble()): String {\n        if (!calculatedRangeMeters.isFinite() || calculatedRangeMeters <= 0f) return \"\u2014\"\n        return if (value.isFinite() && value.toDouble() in Int.MIN_VALUE.toDouble()..Int.MAX_VALUE.toDouble()) {\n            value.roundToInt().toString()\n        } else {\n            String.format(Locale.US, \"%.3e\", promotedValue)\n        }\n    }\n    val metersLabel = roundedRangeLabel(calculatedRangeMeters)\n    val yardsLabel = roundedRangeLabel(calculatedRangeYards, calculatedRangeMeters.toDouble() * 1.09361)\n"
+      },
+      {
+        "before": "if (calculatedRangeMeters > 10f)",
+        "after": "if (calculatedRangeMeters.isFinite() && calculatedRangeMeters > 10f)"
+      },
+      {
+        "before": "\"${calculatedRangeMeters.roundToInt()}m (${calculatedRangeYards.roundToInt()} yd)\"",
+        "after": "\"${metersLabel}m (${yardsLabel} yd)\""
+      },
+      {
+        "before": "\"${calculatedRangeYards.roundToInt()} yd (${calculatedRangeMeters.roundToInt()} m)\"",
+        "after": "\"${yardsLabel} yd (${metersLabel} m)\""
+      }
+    ]
+  },
+  {
+    "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperHudScreen.kt",
+    "before_sha256": "E9A48FA552C955E9915E8FB7C1489A5D8AE2BF5E3BA3D2CFBA124BA9784AE767",
+    "proposal_sha256": "9FE4B570E8EB91E43A40D155D0AF36E215B6A6942033EA27D134D2AA70A0B8FC",
+    "inverse": "Each exactunique authorized replacement reversed to priorcurrent source byteexact",
+    "replacements": [
+      {
+        "before": "    val targetDistYards = UnitConverterUtil.convertMetersToYards(targetDistM).roundToInt()\n    val targetDistDisplay = if (isMetric) targetDistM.roundToInt() else targetDistYards\n",
+        "after": "    val targetDistYardsValue = UnitConverterUtil.convertMetersToYards(targetDistM)\n    // Existing Int props are transit values only; the card formats unsafe values from canonical metres.\n    val targetDistYards = if (targetDistYardsValue.isFinite() &&\n        targetDistYardsValue.toDouble() in Int.MIN_VALUE.toDouble()..Int.MAX_VALUE.toDouble()\n    ) targetDistYardsValue.roundToInt() else 0\n    val targetDistDisplay = if (isMetric) {\n        if (targetDistM.isFinite() && targetDistM.toDouble() in Int.MIN_VALUE.toDouble()..Int.MAX_VALUE.toDouble()) {\n            targetDistM.roundToInt()\n        } else 0\n    } else targetDistYards\n"
+      }
+    ]
+  },
+  {
+    "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/EngagementRangeCard.kt",
+    "before_sha256": "0AE68DB57A2394B03F3DB790A4EEC7EE63BD89BB66DFBA5E97CDE7B5B3FABE76",
+    "proposal_sha256": "326A1699ECF380B1ECBA69DC31644A2921A20A9DFA346892C9581FDA7C7192C7",
+    "inverse": "Each exactunique authorized replacement reversed to priorcurrent source byteexact",
+    "replacements": [
+      {
+        "before": "import com.eli.ballisticspec.domain.util.UnitConverterUtil",
+        "after": "import com.eli.ballisticspec.domain.util.UnitConverterUtil\nimport java.util.Locale"
+      },
+      {
+        "before": "                val primaryLabel = if (isMetric) \"${targetDistM.toInt()} m (${targetDistYards} yd)\" else \"${targetDistYards} yd (${targetDistM.toInt()} m)\"\n",
+        "after": "                val metersLabel = when {\n                    !targetDistM.isFinite() -> \"\u2014\"\n                    targetDistM.toDouble() in Int.MIN_VALUE.toDouble()..Int.MAX_VALUE.toDouble() -> targetDistM.toInt().toString()\n                    else -> String.format(Locale.US, \"%.3e\", targetDistM.toDouble())\n                }\n                val ordinaryYards = UnitConverterUtil.convertMetersToYards(targetDistM)\n                val yardsLabel = when {\n                    !targetDistM.isFinite() -> \"\u2014\"\n                    ordinaryYards.isFinite() && ordinaryYards.toDouble() in Int.MIN_VALUE.toDouble()..Int.MAX_VALUE.toDouble() -> targetDistYards.toString()\n                    else -> String.format(Locale.US, \"%.3e\", targetDistM.toDouble() / 0.9144)\n                }\n                val primaryLabel = if (isMetric) \"$metersLabel m ($yardsLabel yd)\" else \"$yardsLabel yd ($metersLabel m)\"\n"
+      },
+      {
+        "before": "                value = targetDistM,",
+        "after": "                value = if (targetDistM.isFinite()) targetDistM else 25f,"
+      }
+    ]
+  }
+]

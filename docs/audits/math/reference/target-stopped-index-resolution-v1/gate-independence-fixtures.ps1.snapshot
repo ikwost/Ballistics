@@ -1,0 +1,36 @@
+    # Independent fixed current discovery text; no resolver/renderer computes the oracle.
+    $f=New-FrozenIndexFixture
+    $bundleRoot=$f.Root
+    $okfPython=Join-Path $root '.venv-docs/Scripts/python.exe'
+    if (-not (Test-Path -LiteralPath $okfPython)) { throw 'Prepared docs Python required for frozen-index gate independence' }
+    $okfScript=Join-Path $root 'scripts/okf/okf.py'
+    Write-AgentText (Join-Path $bundleRoot 'live/concept.md') "---`ntype: Reference`ntitle: Current concept`ndescription: Fixed current fixture.`ntags: [fixture]`nsources:`n  - resource: nested/item01.snapshot`nstatus: draft`n---`n`n# Current concept`n"
+    Write-AgentText (Join-Path $bundleRoot 'index.md') "---`nokf_version: '0.2'`n---`n`n# Knowledge bundle`n`n## Directories`n`n* [Live](live/index.md) - Browse live concepts.`n"
+    $canonicalIndex="# Live`n`n## Reference`n`n* [Current concept](concept.md) - Fixed current fixture.`n"
+    function Set-FrozenFixtureCurrent($Fixture,[string]$Text) {
+        Write-AgentText (Join-Path $Fixture.Root 'live/index.md') $Text
+        $b=[IO.File]::ReadAllBytes((Join-Path $Fixture.Root 'live/index.md'));$pin=Get-NativeResolutionSha $b
+        $Fixture.Manifest.views[0].liveBytes=$b.Length;$Fixture.Manifest.views[0].liveSha256=$pin
+        $Fixture.Registration.LiveBytes=$b.Length;$Fixture.Registration.LiveSha256=$pin
+        Save-FrozenIndexFixture $Fixture
+    }
+    # An unregistered historical-looking index receives no exemption in the unchanged checker.
+    $out=@(& $okfPython -B $okfScript indexes --bundle $bundleRoot --check *>&1);$exit=$LASTEXITCODE
+    Assert-AgentCheck ($exit -eq 1 -and ($out -join "`n") -match 'Stale indexes:.*live') 'Unregistered stale index fails ordinary freshness'
+    Set-FrozenFixtureCurrent $f "# Stale but separately pinned`n"
+    $result=Test-FrozenDiscoveryIndexRegistrations $f.Root @($f.Registration)
+    Assert-AgentCheck ($result.Problems.Count -eq 0 -and $result.Qualification.Count -gt 0) 'Rebound stale live pins satisfy archival identity only'
+    $out=@(& $okfPython -B $okfScript indexes --bundle $bundleRoot --check *>&1);$exit=$LASTEXITCODE
+    Assert-AgentCheck ($exit -eq 1 -and ($out -join "`n") -match 'Stale indexes:.*live') 'Valid archival registration cannot suppress freshness failure'
+    Set-FrozenFixtureCurrent $f $canonicalIndex
+    $result=Test-FrozenDiscoveryIndexRegistrations $f.Root @($f.Registration)
+    $out=@(& $okfPython -B $okfScript indexes --bundle $bundleRoot --check *>&1);$exit=$LASTEXITCODE
+    Assert-AgentCheck ($result.Problems.Count -eq 0 -and $exit -eq 0) 'Independent canonical current index passes archival binding and unchanged freshness'
+    Set-FrozenFixtureCurrent $f ('```'+"`n")
+    $result=Test-FrozenDiscoveryIndexRegistrations $f.Root @($f.Registration)
+    Assert-AgentCheck ($result.Problems.Count -eq 0 -and @(Test-TextHygiene (Join-Path $f.Root 'live/index.md')) -contains 'Unclosed fenced code block') 'Rebound Markdown syntax remains subject to ordinary hygiene'
+    Set-FrozenFixtureCurrent $f $canonicalIndex
+    Write-AgentText (Join-Path $bundleRoot 'live/concept.md') "---`ntype: Reference`n---`n`n# Missing project metadata`n"
+    $result=Test-FrozenDiscoveryIndexRegistrations $f.Root @($f.Registration)
+    $out=@(& $okfPython -B $okfScript check --bundle $bundleRoot --repo-root $bundleRoot --profile project *>&1);$exit=$LASTEXITCODE
+    Assert-AgentCheck ($result.Problems.Count -eq 0 -and $exit -eq 1 -and ($out -join "`n") -match 'project requires') 'Valid archival registration cannot suppress project metadata failure'

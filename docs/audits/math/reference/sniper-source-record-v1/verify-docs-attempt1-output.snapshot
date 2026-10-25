@@ -1,0 +1,7 @@
+Docs: 358; references: 1753; explicit resources: 205; referenced test files: 18; modules: 22; roles: 7
+FAIL: docs/audit-remediation.md : Missing reference: audits/math/reference/sniper-source-record-v1/review-packet.json
+FAIL: docs/audits/math/evidence.md : Missing reference: reference/sniper-source-record-v1/gate-outcomes.json
+FAIL: docs/audits/math/evidence.md : Missing reference: reference/sniper-source-record-v1/preservation.json
+FAIL: docs/audits/math/evidence.md : Missing reference: reference/sniper-source-record-v1/review-packet.json
+FAIL: docs/audits/math/report.md : Missing reference: reference/sniper-source-record-v1/review-packet.json
+Documentation checks failed: 5

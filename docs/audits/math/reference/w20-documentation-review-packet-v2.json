@@ -1,0 +1,364 @@
+{
+  "scope": "W20 six historical docs append-only closure",
+  "source_high_pass": "7CEDB6FF903EA3552A30450F84D0F729DAA16A9BC7088A3464FBA3250BD1B4F6",
+  "source_high_pins": 39,
+  "gates": {
+    "verify_docs": {
+      "outcome": "FAIL",
+      "command": "& ./scripts/agent/verify_docs.ps1",
+      "log": "docs/audits/math/reference/w20-doc-verify-docs-v2.txt",
+      "exit_code": 1
+    },
+    "verify_okf": {
+      "outcome": "FAIL",
+      "command": "& ./scripts/agent/verify_okf.ps1 -Python ./.venv-docs/Scripts/python.exe",
+      "log": "docs/audits/math/reference/w20-doc-verify-okf-v1.txt",
+      "exit_code": 1
+    },
+    "scoped_git_diff_check": {
+      "exit_code": 0,
+      "outcome": "PASS"
+    },
+    "initial_file_lock": "FAIL (1) before checks; own empty redirected v1 log retained. Separate from actual gate diagnostics.",
+    "baseline_failures": [
+      {
+        "path": "docs/audits/math/reference/w20-apply-baseline-diff-v1.txt",
+        "diagnostics": [
+          "Possible mojibake",
+          "Unclosed fenced code block"
+        ]
+      },
+      {
+        "path": "docs/audits/math/reference/w20-native-plan-v1.md",
+        "diagnostics": [
+          "missing YAML frontmatter"
+        ],
+        "gate": "OKF project"
+      }
+    ],
+    "original_bare_baseline_gate": "NOT_RUN: six docs already appended; no temporary restoration performed. Diagnostic files predate this writer and are SHA-exact in start preservation. Therefore diagnostics concern preserved baseline artifacts; no actual bare-baseline gate execution is claimed.",
+    "application_tests": "NOT_RUN: frozen native evidence only; source/tests read-only",
+    "test_agent_tools": "NOT_RUN: no helper changes",
+    "attempts": "Two verify_docs launches (first file-lock; second actual baseline FAIL), one separate OKF check, no content repair hypotheses",
+    "overall": "FAIL: global documentation baseline diagnostics unresolved; bounded append prepared for fresh HIGH review"
+  },
+  "prefixes": [
+    {
+      "path": "docs/audits/math/report.md",
+      "prefix_bytes": 267886,
+      "prefix_sha256": "4F0CAC8DD8DAEDC2660953F7BD5542E137F67E18170561E0199FACFBA28EF631",
+      "sha256": "45845E958A2C82B1669EFDFA3F077DB832FDA8D867751118057CD41FF989711B",
+      "appended_bytes": 2627
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "prefix_bytes": 89296,
+      "prefix_sha256": "0BFAA17C1EDD3999979E8D4EECC9951AEF02EA09DE81FA315BD861762888873D",
+      "sha256": "BE19F43EA022161834374CE09619A996818D579C2AF936DEB22532A35A5BFA8B",
+      "appended_bytes": 1991
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "prefix_bytes": 129725,
+      "prefix_sha256": "81E2394193B3797C7D1927893292DDBBE8C7C7C149E24157EA7802EC2DB9A50A",
+      "sha256": "67FEB8A7D5D1754E2BF4E4202299CD83573E2D4EFFF986A02485FA535FFD754D",
+      "appended_bytes": 2230
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "prefix_bytes": 42731,
+      "prefix_sha256": "07229D0EDD7C62194977DEF3502F9DE5CC57371A7EBA915E0C425877B49E398B",
+      "sha256": "816B56D2B08540D04982DB343FEF9ECB3287FD3618C6C4A450E3883B7FA03E4C",
+      "appended_bytes": 2003
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "prefix_bytes": 61096,
+      "prefix_sha256": "9FF6870FAA14321C42E12F89989FB0E362B93B931E6CED433365F6276FBA2D91",
+      "sha256": "DC29D654C3BB4726C08EDCEFA449F81A3852C14D09211A16916340C7EE8CD34A",
+      "appended_bytes": 2006
+    },
+    {
+      "path": "docs/features/sniper-mode.md",
+      "prefix_bytes": 30747,
+      "prefix_sha256": "35B31829A772522BCD356AB1CBA8E13ACFE0553821190341DF9D2F1E7101A2BE",
+      "sha256": "68FA7F213B685C8AA47202B80E408C2D61F3AB2CE6FA5F1C4EF2FFFCF8FD7A6A",
+      "appended_bytes": 2006
+    }
+  ],
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-summary-v1.py",
+      "sha256": "0E1CDB7ACAB2925A381B32DB0FAE43AA9887CD48481FBF6288F81D6A0C95AB16"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gates-v1.json",
+      "sha256": "DE28ADCF433C1448C58C0CE02CF7CD4BA4C9EBBB6EAEBFFDFAC98D112B16D46A"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-own-audit-remediation.md-v1.diff",
+      "sha256": "4ACEC0BAC247FE594324C7C618D8A0EC22F51D893A20DC7EA469ABABA19522E3"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-own-evidence.md-v1.diff",
+      "sha256": "A2C190BCA1835D9D45BC15CC315B79CAB96B97B45B72168FB6DEC47969CB56A3"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-own-implementation-status.md-v1.diff",
+      "sha256": "1277D6EF0B60DCAD1CFC7684726CE015B7127C62884C237786FC7EB125BB8218"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-own-inventory.md-v1.diff",
+      "sha256": "60E6402007173DEBB584E7E6A1CE1BCF73CDE9A156110AEF146057571C94EDCC"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-own-report.md-v1.diff",
+      "sha256": "4FD30B3E12EED59A6DD6A0D39684F729B73D2C92ACBA13C92F74CEA5EE5E8479"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-own-sniper-mode.md-v1.diff",
+      "sha256": "59C7711FA0E9C74DE20BD930BF24CAB201401C5B7A8E6BC0425A5FEC9F9913C7"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-preservation-final-v1.json",
+      "sha256": "ABF923B2A92B5746DF91216E928E7A7B8075FE1D8F3EC1A6E4FE28ADDD016F43"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-scoped-diff-check-v1.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-start-preservation-v1.json",
+      "sha256": "CE7F412E052BFF142752A9DF6728CF4E4D3A2FCEBCAF01B906AC57F53C4CE4EA"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-start-status-v1.txt",
+      "sha256": "E30FDF093B06DAFE9DA6360E229F252BB9BDBD78144051914CED02C99D1EE4C2"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-unrelated-start-v1.diff",
+      "sha256": "429B5EAF5B6F25B860A95B7F65D706876D6284BC0D018CC816739E83C0CE8B6D"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-verify-docs-exit-v1.json",
+      "sha256": "F0CE4064BC0FA124179A389FD88EA83E38848D851C9CA9DBED126CB36DBC00A7"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-verify-docs-v1.txt",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-verify-okf-exit-v1.json",
+      "sha256": "E242F8674D2190D32F165F2E78038DE1759145CA0931978E5219D5C9CAE7DBAE"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-verify-okf-v1.txt",
+      "sha256": "47BD89E6A344EC06B6A2BB61FBE68F5F7C9F538F2E67F7B3D6F8767505542F95"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-documentation-closure-v1.py",
+      "sha256": "88B6BA24E448DB4A20D16B13D2F0D2AD37EA203F10968865201B153BA18F8FD9"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperLargeTurretDialView.kt",
+      "sha256": "2286A1CF236968901EE745CF28EA9D8DC0B407A91A2EA00D3BE01273FB316A6B"
+    },
+    {
+      "path": "app\\src\\test\\java\\com\\eli\\ballisticspec\\ui\\sniper\\TurretCapacityWithdrawalTest.kt",
+      "sha256": "80D1F0A2E327E0275F6D7A646C110721C116727B48ABCD76B23F76DC622ABFAD"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-strict-diff-prep-v1.json",
+      "sha256": "872E4644216AAC245BA4EE58B5D2076B0EF1E330FE285F8FF1596E50B5649BA8"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-production-only.diff",
+      "sha256": "F46E0FFCABA5A3960327861C68C6C8CF699871E187F0197C5BF1235D498F8F74"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-native-red-v1.xml",
+      "sha256": "773A684AAD867A58AAD5A0857992CA35735944A2CFD076037FA01B9F5CAECFF6"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_app_compileDebugKotlin.json",
+      "sha256": "0E56C636970E89E42DB46C20CC5A96E7C12DDF6909D938DAB80A0DC2D7E5E3E8"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_app_compileDebugUnitTestKotlin.json",
+      "sha256": "FF2264A9591B6697C5DA9DE90F59EBDCDB9411C35D1D3ADAF1A9707EFA746098"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_core_data_compileDebugKotlin.json",
+      "sha256": "E14B2303F37869CFA987D5D9FDCB5B5BC0F37E9609B9EBCAF4ECF155AAC76F99"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_core_designsystem_compileDebugKotlin.json",
+      "sha256": "2FDA79CCF7B0F7D4491BEDBDB8BA463548FB3099DF11D03C9224550D3A3EE879"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_core_domain_compileDebugKotlin.json",
+      "sha256": "B21A247199A03B17566207B58010D174BC2C6E592E1B1C6898D8A0D7DA85D713"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_core_model_compileDebugKotlin.json",
+      "sha256": "D73E534AD62601CD5F14325315AB371565066697D4089F1AB0A887D32B413E6E"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_core_navigation_compileDebugKotlin.json",
+      "sha256": "BA040D74332504FD86F772E9EC4654AFB1284A020926B37C43F4F0263B9A4237"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_core_ui_compileDebugKotlin.json",
+      "sha256": "20BD0EA211367E968E7CF7D07C3C03F5745DB53B545F86B74678A7895A770983"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_feature_ballistics_api_compileDebugKotlin.json",
+      "sha256": "09F1DA3DF18DAD690AF70BABCA38EE260F2DF7FBAAC96FDBD982EC8311EDB75E"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_feature_ballistics_impl_compileDebugKotlin.json",
+      "sha256": "299849A5B637375D229B413EFC6D2DE91947D94BAB605471C146FBE1482E27B4"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_feature_favorites_api_compileDebugKotlin.json",
+      "sha256": "05C97FA6EA5CF80CAE4A1430615B15557A0FD392A1C5027478D1F904D9751A2C"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_feature_favorites_impl_compileDebugKotlin.json",
+      "sha256": "164CFDA2511B018E149B1728AD21D63FBA82CCB858551D797BE8350929153642"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_feature_hitfactor_api_compileDebugKotlin.json",
+      "sha256": "BAF13CC0250F5EA87A28F9DF5719CF8E61924C6B689251E2A9DACE0E6CE6CCF2"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_feature_hitfactor_impl_compileDebugKotlin.json",
+      "sha256": "CF844378423583C1DADB30792C2B44C1FF57270D5CFC6976A84156C55C70492B"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_feature_settings_api_compileDebugKotlin.json",
+      "sha256": "9D0A4AFFE71101F5458297762B67F1AB453C608151A865A361E144F7D35BB996"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_feature_settings_impl_compileDebugKotlin.json",
+      "sha256": "C90140A49EF89E3B0D312B463D789118745E7A1246231FB6B3C2E8C833AC0CA8"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_feature_shottimer_api_compileDebugKotlin.json",
+      "sha256": "EAD917F9F7A05FD55A73311823C88D7B067F12CEF7E8A85AC7EDF927515BF67F"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_feature_shottimer_impl_compileDebugKotlin.json",
+      "sha256": "CCF62AD34C123DB826A722A5585EA1BD31344D49F755F8B5B79EFF4ABCE59EA9"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_feature_sniper_api_compileDebugKotlin.json",
+      "sha256": "020105C84D2F65857E76EC84C2899D72377106249D077DD44FB6F0E77A167C2C"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_feature_sniper_impl_compileDebugKotlin.json",
+      "sha256": "6C23792016B90DB7348E7831773C41091103BCA707F3C41C62085184D37D0F83"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_feature_target_api_compileDebugKotlin.json",
+      "sha256": "AE78CCC81F5B75197D1588E036591215329084A8EF3ABA6D86C30B83C22884B4"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-executed_feature_target_impl_compileDebugKotlin.json",
+      "sha256": "643E76F1388E373A58BCAB8DE91994F952062006FB0BBC4FEE0E3C29F8C5EE52"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-exit.json",
+      "sha256": "FE57A169C0D6B8B90CA43193D85D51EE89619B2F550B2360E93CFA7B100116B6"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-koin-diagnostic.json",
+      "sha256": "3978DCD9824EB7909D2F287C49E9C1FA3B9BBE7F62C95D3CD9291FC521AB0BC7"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1-selected.json",
+      "sha256": "EA9F6B4215E210F7C0F4379C8F23A42E66BE5CBE24895133EA4577669AF45F07"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1.init.gradle",
+      "sha256": "96206AFCBDDBA3A6AFAD94BE3E8ED206E20F22CA5ADF235794E1B431653638E9"
+    },
+    {
+      "path": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\w20-native-green-v1.xml",
+      "sha256": "30A48922202C4E1430453247C48DFF2EF02AB62415731D72453B351B7DB53B99"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-native-green-v2-exit.json",
+      "sha256": "87390AF9C6BE2E920F414DBD8BF2A9A89A95A1E5FD290AF765EC0795CC7B20D2"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-source-review-packet-v1.json",
+      "sha256": "C45F46414119FE20FE7B16C4D51C6FE7E023BD6877DA9BD58F75BA66D634A155"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-source-review-packet-v2.json",
+      "sha256": "7CEDB6FF903EA3552A30450F84D0F729DAA16A9BC7088A3464FBA3250BD1B4F6"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-apply-reviewed-v1.ps1",
+      "sha256": "1A40CF0A89918F6D6EB5DF653ACE1BA6666FB715AD509E58F416024A4BEB4818"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-source-handoff-v1.ps1",
+      "sha256": "B3E2A4A01A076693106B5DDAC2BD2C9EB4A8A72B04A2599598723E79CA633A5F"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-apply-baseline-status-v1.txt",
+      "sha256": "98E95C6A54D5C89A5CE0EFC3F9C2471B9B88D9C40783D5FF3B06041746AA6E7A"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-apply-baseline-diff-v1.txt",
+      "sha256": "503AC909A5948EF86977D58794C6D9AB0BEF2013731F2E2984D21472FECAE256"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-documentation-review-packet-v1.json",
+      "sha256": "19CAA5ECD3C0171C9FAB2F1B7BB9AF5A98945B63716C0A5C7CE947C333EC5387"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-verify-docs-v2.txt",
+      "sha256": "5099F9E7449808A32703AB9969F098E89266773AC55C687C0FC8272F46CFAD26"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-verify-docs-exit-v2.json",
+      "sha256": "F06DFF285F0B75CE6766F3B21FB3EEC5ACE66B98F9443373ABFE2EBFF34D92D6"
+    },
+    {
+      "path": "docs/audits/math/reference/w20-doc-gate-summary-v1.py",
+      "sha256": "0E1CDB7ACAB2925A381B32DB0FAE43AA9887CD48481FBF6288F81D6A0C95AB16"
+    },
+    {
+      "path": "docs/audits/math/report.md",
+      "sha256": "45845E958A2C82B1669EFDFA3F077DB832FDA8D867751118057CD41FF989711B"
+    },
+    {
+      "path": "docs/audits/math/inventory.md",
+      "sha256": "BE19F43EA022161834374CE09619A996818D579C2AF936DEB22532A35A5BFA8B"
+    },
+    {
+      "path": "docs/audits/math/evidence.md",
+      "sha256": "67FEB8A7D5D1754E2BF4E4202299CD83573E2D4EFFF986A02485FA535FFD754D"
+    },
+    {
+      "path": "docs/audit-remediation.md",
+      "sha256": "816B56D2B08540D04982DB343FEF9ECB3287FD3618C6C4A450E3883B7FA03E4C"
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "sha256": "DC29D654C3BB4726C08EDCEFA449F81A3852C14D09211A16916340C7EE8CD34A"
+    },
+    {
+      "path": "docs/features/sniper-mode.md",
+      "sha256": "68FA7F213B685C8AA47202B80E408C2D61F3AB2CE6FA5F1C4EF2FFFCF8FD7A6A"
+    }
+  ],
+  "tests_rerun": "NOT_RUN: frozen native6/6 evidence consumed only",
+  "source_and_tests": "UNCHANGED",
+  "next_gate": "Fresh HIGH documentation review required",
+  "writer_lease": "RELEASED; FINISH; no next task",
+  "qualification": "Supersedes v1 packet metadata only: adds pins for safely captured v2 FAIL gate log/exit, summary script and all six final docs; no content change or rerun. Global gates FAIL on preserved baseline evidence; original bare-baseline run NOT_RUN."
+}

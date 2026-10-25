@@ -1,0 +1,14 @@
+{
+    "Module":  ":core:domain",
+    "Kind":  "unit",
+    "Task":  ":core:domain:testDebugUnitTest",
+    "Arguments":  [
+                      ":core:domain:testDebugUnitTest",
+                      "--tests",
+                      "BallisticEnergyPerformanceProbeTest",
+                      "-q",
+                      "--init-script",
+                      "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\final-table-performance-v1.init.gradle",
+                      "--no-configuration-cache"
+                  ]
+}

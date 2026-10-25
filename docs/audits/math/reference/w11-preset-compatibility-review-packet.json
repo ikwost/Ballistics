@@ -1,0 +1,77 @@
+{
+  "status": "HIGHcompatibilityamendmentpending; assertionsunchanged",
+  "pinned_files": [
+    {
+      "path": "docs/audits/math/reference/w11-freeze-preset-compatibility.py",
+      "sha256": "685A50653F7D4EE65B51B5C611B5C0D352B809BBE91F916727AB299DF45AECD6"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-compatibility-TargetMillingDialog.kt.proposal",
+      "sha256": "3DC51D50488E22FF5023212DCF360660126AC4A6546B42B7BA4D404A574FD283"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-compatibility-helper-fixture.snapshot",
+      "sha256": "05F206A57269916A5219FE2696377A1CF1DE18E4488B7D12669062C483A7F966"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-compatibility-policy.json",
+      "sha256": "B1715F72A413E21F18E3497412FC847961E79A45604C11D6A204F86E3C01645B"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-helper-final-green.init.gradle",
+      "sha256": "163B89BEFC0921B4ACB6C8FE367A672271611F29E6F778C8112703EA75695868"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preset-fallback-first.init.gradle",
+      "sha256": "6A7FEF03EFC055A41371A775A677CD67783A414DBF60577471B22F2796C1DAF1"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-display-final-green.init.gradle",
+      "sha256": "01AB4011EE540B1AF6ADA4A996A202E78828AB5ACC9DF6B5CDEF03C136390386"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-viewmodel-final-compat.init.gradle",
+      "sha256": "6AF7FD32533471A23A0BCD9F6BBF455292FF0A02027B3DC761EC2E6BE9B0B7BB"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-helper-green.xml",
+      "sha256": "599061412E93947BE851374C283B5E7A7B1CA258CE177902A64E6BA396D85E6F"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-helper-green-helper-output.txt",
+      "sha256": "2DA471D1C8833A09CFC98140344F7B7D9BF542E071778B515271F6FEA3F1ABF2"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-display-green.xml",
+      "sha256": "6D97CD7A52FFE8F6133931FDEA8B79E95C7B8D1E8BFC199746DA2268E424F7C4"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-display-green-helper-output.txt",
+      "sha256": "553085D6104A713118978608B567C2039A7FA61D587EBD6B26E9B3C31E28B9DA"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-display-green-explicit-exclusion.json",
+      "sha256": "4E0A83B4EFE62447AE9AD6B84135CB90C3FBD5C7E90ABCFF1785FCF4157F22F9"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preparation-review-packet.json",
+      "sha256": "E0BDF17ECA62723974C65221DC7CC28CB00950047443194E524315BC25F474F2"
+    },
+    {
+      "path": "docs/audits/math/reference/w11-preparation-preset-review-packet.json",
+      "sha256": "4595E2985ED5E31AB92C986FFD5121A1BFE2AC5AA1CC96D0E43721D2908C9322"
+    },
+    {
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TargetMillingDialog.kt",
+      "sha256": "7357E502363E2314796EB20ED88F6A9D5C21BEC9D9E6599CAF2F45AC9150A096"
+    },
+    {
+      "path": "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/components/TargetMillingRangeBoundaryTest.kt",
+      "sha256": "05F206A57269916A5219FE2696377A1CF1DE18E4488B7D12669062C483A7F966"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperMillingDisplayTest.kt",
+      "sha256": "043BB536A241E017A0B00CD566E723C3C2E81C07FA78FFC0839907FA6C3B1FB2"
+    }
+  ]
+}

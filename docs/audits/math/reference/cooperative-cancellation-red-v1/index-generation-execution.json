@@ -1,0 +1,26 @@
+{
+  "command": [
+    "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\.venv-docs\\Scripts\\python.exe",
+    "-B",
+    "scripts/okf/okf.py",
+    "indexes",
+    "--bundle",
+    "docs"
+  ],
+  "started_utc": "2026-10-18T14:45:11.602631+00:00",
+  "finished_utc": "2026-10-18T14:45:12.150006+00:00",
+  "native_exit": 0,
+  "streams": [
+    {
+      "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/index-generation-stdout.txt",
+      "bytes": 113,
+      "sha256": "12BB8B1531095A5964790D298165A29C73DC008A8CE43B3DDA831303BA07FDED"
+    },
+    {
+      "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/index-generation-stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    }
+  ],
+  "capture": "subprocess.run(capture_output=True); files created only after process exit"
+}

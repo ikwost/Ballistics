@@ -1,0 +1,139 @@
+{
+  "suite": {
+    "name": "com.eli.ballisticspec.ui.target.TargetImageLaunchersSupersessionTest",
+    "tests": "30",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-10-14T14:30:06.202Z",
+    "hostname": "ELIYAHUOST",
+    "time": "18.458"
+  },
+  "expectedCases": 30,
+  "suiteTimestampStrictlyAfterStart": true,
+  "xmlPath": "app/build/test-results/testDebugUnitTest/TEST-com.eli.ballisticspec.ui.target.TargetImageLaunchersSupersessionTest.xml",
+  "xmlSha256": "D3E27AEB50430A46124FB03000081D8709A14D87D67310FEBD651FA140215E36",
+  "exit": 0,
+  "cases": [
+    {
+      "name": "oldScreenScannerTaskAfterDisposeReentryCannotLaunch",
+      "outcome": "PASS"
+    },
+    {
+      "name": "oldScannerStartSuccessAfterClearCannotLaunch",
+      "outcome": "PASS"
+    },
+    {
+      "name": "oldScreenScannerStartFailureAfterDisposalCannotDisplay",
+      "outcome": "PASS"
+    },
+    {
+      "name": "fallbackGetContentOldCacheAfterReplacementIsObsolete",
+      "outcome": "PASS"
+    },
+    {
+      "name": "scannerClipFallbackCurrentResultPublishesAndCaches",
+      "outcome": "PASS"
+    },
+    {
+      "name": "oldScannerStartSuccessAfterOtherArmReplacementCannotLaunch",
+      "outcome": "PASS"
+    },
+    {
+      "name": "policyCurrentSourceToCachePromotionPreservesEdits",
+      "outcome": "PASS"
+    },
+    {
+      "name": "galleryLateCacheAfterClearCannotResurrect",
+      "outcome": "PASS"
+    },
+    {
+      "name": "currentScreenScannerFailureReachesActualHostState",
+      "outcome": "PASS"
+    },
+    {
+      "name": "parserStubOrdinaryPageBranchTakesPriorityOverIntentData",
+      "outcome": "PASS"
+    },
+    {
+      "name": "cacheReturningOriginalUriKeepsSourceAndEdits",
+      "outcome": "PASS"
+    },
+    {
+      "name": "currentCameraSuccessPublishesOriginalFileUri",
+      "outcome": "PASS"
+    },
+    {
+      "name": "galleryLateCacheAfterEditedReplacementPreservesFullState",
+      "outcome": "PASS"
+    },
+    {
+      "name": "pendingCameraSuccessAfterReplacementCannotPublish",
+      "outcome": "PASS"
+    },
+    {
+      "name": "currentScannerStartTaskLaunchesRealContract",
+      "outcome": "PASS"
+    },
+    {
+      "name": "fallbackGetContentCurrentCopyPublishesCache",
+      "outcome": "PASS"
+    },
+    {
+      "name": "scannerLateCacheAfterClearCannotResurrect",
+      "outcome": "PASS"
+    },
+    {
+      "name": "pendingScannerResultAfterClearCannotSelectResetOrNotify",
+      "outcome": "PASS"
+    },
+    {
+      "name": "scannerDataFallbackCurrentResultPublishesAndCaches",
+      "outcome": "PASS"
+    },
+    {
+      "name": "disposedScreenGalleryCopyIsCooperativelyCancelled",
+      "outcome": "PASS"
+    },
+    {
+      "name": "oldScannerStartFailureAfterClearCannotNotifyAttempt",
+      "outcome": "PASS"
+    },
+    {
+      "name": "screenAThenDrawerBReverseCopyCompletionKeepsB",
+      "outcome": "PASS"
+    },
+    {
+      "name": "fallbackGetContentOldCacheAfterClearIsObsolete",
+      "outcome": "PASS"
+    },
+    {
+      "name": "nullGalleryResultLeavesStateUnchanged",
+      "outcome": "PASS"
+    },
+    {
+      "name": "cancelledScannerResultCannotNotifyOrSelect",
+      "outcome": "PASS"
+    },
+    {
+      "name": "sameUriDistinctGalleryOccurrencesKeepLatestCache",
+      "outcome": "PASS"
+    },
+    {
+      "name": "pendingCameraPermissionAfterClearCannotLaunchCamera",
+      "outcome": "PASS"
+    },
+    {
+      "name": "drawerAThenScreenBReverseCopyCompletionKeepsB",
+      "outcome": "PASS"
+    },
+    {
+      "name": "oldScreenScannerFailureAfterClearCannotReachHostState",
+      "outcome": "PASS"
+    },
+    {
+      "name": "currentGalleryCopyPublishesDeclaredCache",
+      "outcome": "PASS"
+    }
+  ]
+}

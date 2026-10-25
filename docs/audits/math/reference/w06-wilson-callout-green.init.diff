@@ -1,0 +1,20 @@
+--- w03-nonincremental-native-green
++++ w06-wilson-callout-green
+@@ -1,7 +1,7 @@
+ // Invocation-only compiler harness. No source/config edits or manual cache deletion.
+ // Verified KGP2.4.20 property precedence: project extraProperties before first lookup.
+ def records = []
+-def prefix = 'w03-nonincremental-native-green'
++def prefix = 'w06-wilson-callout-green'
+ def writeNew = { name, fields ->
+     def artifact = new File(gradle.rootProject.rootDir, "docs/audits/math/reference/${name}.json")
+     def json = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(fields)) + '\n'
+@@ -44,7 +44,7 @@
+     if (project.path == ':app') {
+         def observed = false
+         def record = { fields ->
+-            def artifact = new File(project.rootDir, 'docs/audits/math/reference/w03-nonincremental-native-green-koin-diagnostic.json')
++            def artifact = new File(project.rootDir, 'docs/audits/math/reference/w06-wilson-callout-green-koin-diagnostic.json')
+             def json = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(fields)) + '\n'
+             java.nio.file.Files.write(artifact.toPath(), json.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                 java.nio.file.StandardOpenOption.CREATE_NEW, java.nio.file.StandardOpenOption.WRITE)

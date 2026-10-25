@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest" tests="10" skipped="0" failures="5" errors="0" timestamp="2026-10-11T04:55:59.458Z" hostname="ELIYAHUOST" time="13.36">
+  <properties/>
+  <testcase name="exif1manual90" classname="com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest" time="7.554"/>
+  <testcase name="exif2manual0" classname="com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest" time="0.115">
+    <failure message="java.lang.AssertionError: quadrant 0 red" type="java.lang.AssertionError">java.lang.AssertionError: quadrant 0 red
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest.assertPixels(TargetCanvasExifOrientationTest.kt:119)
+	at com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest.assertOrientation(TargetCanvasExifOrientationTest.kt:79)
+	at com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest.exif2manual0(TargetCanvasExifOrientationTest.kt:30)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="exif7manual0" classname="com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest" time="0.078">
+    <failure message="java.lang.AssertionError: expected:&lt;300&gt; but was:&lt;400&gt;" type="java.lang.AssertionError">java.lang.AssertionError: expected:&lt;300&gt; but was:&lt;400&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest.assertPixels(TargetCanvasExifOrientationTest.kt:111)
+	at com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest.assertOrientation(TargetCanvasExifOrientationTest.kt:79)
+	at com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest.exif7manual0(TargetCanvasExifOrientationTest.kt:55)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="exif5manual0" classname="com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest" time="0.071">
+    <failure message="java.lang.AssertionError: expected:&lt;300&gt; but was:&lt;400&gt;" type="java.lang.AssertionError">java.lang.AssertionError: expected:&lt;300&gt; but was:&lt;400&gt;
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest.assertPixels(TargetCanvasExifOrientationTest.kt:111)
+	at com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest.assertOrientation(TargetCanvasExifOrientationTest.kt:79)
+	at com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest.exif5manual0(TargetCanvasExifOrientationTest.kt:45)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="exif3manual0" classname="com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest" time="0.069"/>
+  <testcase name="exif8manual0" classname="com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest" time="0.072"/>
+  <testcase name="exif2manual90" classname="com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest" time="0.079">
+    <failure message="java.lang.AssertionError: quadrant 0 red" type="java.lang.AssertionError">java.lang.AssertionError: quadrant 0 red
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest.assertPixels(TargetCanvasExifOrientationTest.kt:119)
+	at com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest.assertOrientation(TargetCanvasExifOrientationTest.kt:79)
+	at com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest.exif2manual90(TargetCanvasExifOrientationTest.kt:70)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="exif1manual0" classname="com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest" time="0.046"/>
+  <testcase name="exif6manual0" classname="com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest" time="0.051"/>
+  <testcase name="exif4manual0" classname="com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest" time="0.051">
+    <failure message="java.lang.AssertionError: quadrant 0 green" type="java.lang.AssertionError">java.lang.AssertionError: quadrant 0 green
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest.assertPixels(TargetCanvasExifOrientationTest.kt:120)
+	at com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest.assertOrientation(TargetCanvasExifOrientationTest.kt:79)
+	at com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasExifOrientationTest.exif4manual0(TargetCanvasExifOrientationTest.kt:40)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:542)
+	at org.robolectric.internal.SandboxTestRunner.lambda$executeInSandbox$4(SandboxTestRunner.java:429)
+	at org.robolectric.internal.SandboxTestRunner.runInSandbox(SandboxTestRunner.java:455)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:420)
+	at org.robolectric.internal.SandboxTestRunner$5.evaluate(SandboxTestRunner.java:405)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$000(SandboxTestRunner.java:64)
+	at org.robolectric.internal.SandboxTestRunner$4.evaluate(SandboxTestRunner.java:294)
+	at org.robolectric.internal.SandboxTestRunner$2.evaluate(SandboxTestRunner.java:260)
+	at org.robolectric.internal.SandboxTestRunner$3.lambda$evaluate$0(SandboxTestRunner.java:280)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThreadWithClassLoader$1(Sandbox.java:112)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <system-out><![CDATA[T13 actualSdk=27 actualDimensions=300x400 expected=300x400
+T13 quadrant=0 rgb=255,255,0
+T13 quadrant=1 rgb=254,0,0
+T13 quadrant=2 rgb=0,0,254
+T13 quadrant=3 rgb=0,255,1
+T13 actualSdk=27 actualDimensions=400x300 expected=400x300
+T13 quadrant=0 rgb=254,0,0
+T13 actualSdk=27 actualDimensions=400x300 expected=300x400
+T13 actualSdk=27 actualDimensions=400x300 expected=300x400
+T13 actualSdk=27 actualDimensions=400x300 expected=400x300
+T13 quadrant=0 rgb=0,0,254
+T13 quadrant=1 rgb=255,255,0
+T13 quadrant=2 rgb=0,255,1
+T13 quadrant=3 rgb=254,0,0
+T13 actualSdk=27 actualDimensions=300x400 expected=300x400
+T13 quadrant=0 rgb=0,255,1
+T13 quadrant=1 rgb=0,0,254
+T13 quadrant=2 rgb=254,0,0
+T13 quadrant=3 rgb=255,255,0
+T13 actualSdk=27 actualDimensions=300x400 expected=300x400
+T13 quadrant=0 rgb=255,255,0
+T13 actualSdk=27 actualDimensions=400x300 expected=400x300
+T13 quadrant=0 rgb=254,0,0
+T13 quadrant=1 rgb=0,255,1
+T13 quadrant=2 rgb=255,255,0
+T13 quadrant=3 rgb=0,0,254
+T13 actualSdk=27 actualDimensions=300x400 expected=300x400
+T13 quadrant=0 rgb=255,255,0
+T13 quadrant=1 rgb=254,0,0
+T13 quadrant=2 rgb=0,0,254
+T13 quadrant=3 rgb=0,255,1
+T13 actualSdk=27 actualDimensions=400x300 expected=400x300
+T13 quadrant=0 rgb=254,0,0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

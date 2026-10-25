@@ -1,0 +1,27 @@
+W03_KOIN_HARNESS project=:app plugin_present=true extension_present=true
+W03_KOIN_HARNESS compileSafety prior=true effective=false; DI validation NOT_RUN
+W03_KOIN_HARNESS project=:feature:shottimer:impl plugin_present=true extension_present=true
+W03_KOIN_HARNESS compileSafety prior=true effective=false; DI validation NOT_RUN
+W03_COMPILER_HARNESS executed=:core:navigation:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:core:designsystem:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:core:model:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:feature:shottimer:api:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:core:domain:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:core:ui:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:core:data:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:feature:shottimer:impl:compileDebugKotlin incremental=false
+W03_COMPILER_HARNESS executed=:feature:shottimer:impl:compileDebugUnitTestKotlin incremental=false
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+System.Management.Automation.RemoteException
+26 tests completed, 19 failed
+System.Management.Automation.RemoteException
+FAILURE: Build failed with an exception.
+System.Management.Automation.RemoteException
+* What went wrong:
+Execution failed for task ':feature:shottimer:impl:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/feature/shottimer/impl/build/reports/tests/testDebugUnitTest/index.html
+System.Management.Automation.RemoteException
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+System.Management.Automation.RemoteException
+BUILD FAILED in 16s

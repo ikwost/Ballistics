@@ -1,0 +1,114 @@
+{
+  "origin_xml": {
+    "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/capture-attempt1-native.xml",
+    "bytes": 230408,
+    "sha256": "9D380FE5329C9A7369D84C266A83E772DC459FC6472FE7CC0A39E0444FDA0D02"
+  },
+  "origin_system_out": {
+    "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/capture-attempt1-system-out.txt",
+    "bytes": 229867,
+    "sha256": "624976A07EEB7C32A2943657FC64F41FCC6F4BA599901E335EECF402E8A76828"
+  },
+  "transform": "Exactly one line starts with ASCII marker; remove that marker and terminal LF/CR only; preserve all JSON payload bytes without reserialization or appended newline.",
+  "marker": "CANCELLATION_COMPATIBILITY_JSON=",
+  "original_payload": {
+    "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/uncancelled-original-payload.json.snapshot",
+    "bytes": 229834,
+    "sha256": "804D346619C1537FB87604EEC7F71D0898997EFB4BFFFDB90D4D6A9AB0DDBD31"
+  },
+  "current_resource": {
+    "path": "core/domain/src/test/resources/cooperative-cancellation/uncancelled-v1.json",
+    "bytes": 229834,
+    "sha256": "804D346619C1537FB87604EEC7F71D0898997EFB4BFFFDB90D4D6A9AB0DDBD31"
+  },
+  "byte_identity": true,
+  "sniper_case_count": 26,
+  "wez_case_count": 16,
+  "sniper_stored_field_count": 40,
+  "wez_results": [
+    {
+      "case": "sync-false-42",
+      "total_rounds": 1000,
+      "packed_size": 2000,
+      "hit_ratio_text": "433 / 1000 hits (43.3%)",
+      "packed_raw_bits_sha256": "AA266B699A37E0F7543480CE22E16D9A9CE72613888C6DAB022A2B14079DC8C5"
+    },
+    {
+      "case": "sync-false-731",
+      "total_rounds": 1000,
+      "packed_size": 2000,
+      "hit_ratio_text": "426 / 1000 hits (42.6%)",
+      "packed_raw_bits_sha256": "017898C6BF49508E655D945CAE5DA582BF82F5565FAD36E9B1754E86278B801E"
+    },
+    {
+      "case": "suspend-false-42",
+      "total_rounds": 1000,
+      "packed_size": 2000,
+      "hit_ratio_text": "433 / 1000 hits (43.3%)",
+      "packed_raw_bits_sha256": "AA266B699A37E0F7543480CE22E16D9A9CE72613888C6DAB022A2B14079DC8C5"
+    },
+    {
+      "case": "sync-true-42",
+      "total_rounds": 1000,
+      "packed_size": 2000,
+      "hit_ratio_text": "441 / 1000 hits (44.1%)",
+      "packed_raw_bits_sha256": "4C7B75558C5C88120B65479BF356A24B6529DE62AEF297B7E84D7619ADE8FE59"
+    },
+    {
+      "case": "sync-true-731",
+      "total_rounds": 1000,
+      "packed_size": 2000,
+      "hit_ratio_text": "428 / 1000 hits (42.8%)",
+      "packed_raw_bits_sha256": "B92174184FE9C7E93F49D16256B8B4C0C652DA994C7A1FC8C16C0AE4AB7FBE76"
+    },
+    {
+      "case": "suspend-true-42",
+      "total_rounds": 1000,
+      "packed_size": 2000,
+      "hit_ratio_text": "441 / 1000 hits (44.1%)",
+      "packed_raw_bits_sha256": "4C7B75558C5C88120B65479BF356A24B6529DE62AEF297B7E84D7619ADE8FE59"
+    }
+  ],
+  "stored_type_counts": {
+    "com.eli.ballisticspec.core.model.ZeroConditions": 1,
+    "Float": 648,
+    "com.eli.ballisticspec.core.model.AtmosphericConditions": 3,
+    "com.eli.ballisticspec.core.model.SniperTargetInput": 1,
+    "com.eli.ballisticspec.core.model.WindBracket": 1,
+    "com.eli.ballisticspec.core.model.ShootingProfile": 4,
+    "String": 98,
+    "Boolean": 21,
+    "List": 10,
+    "Long": 8,
+    "com.eli.ballisticspec.core.model.SniperFiringSolution": 7,
+    "Int": 47,
+    "com.eli.ballisticspec.core.model.TransonicState": 7,
+    "com.eli.ballisticspec.core.model.TurretIncrement": 9,
+    "com.eli.ballisticspec.core.model.ZeroParameters": 4,
+    "com.eli.ballisticspec.core.model.ZeroingLevel": 4,
+    "com.eli.ballisticspec.domain.util.BoreVector": 6,
+    "com.eli.ballisticspec.domain.usecase.TruingInput": 2,
+    "com.eli.ballisticspec.domain.usecase.TruingMode": 2,
+    "com.eli.ballisticspec.domain.usecase.TruingResult": 2,
+    "com.eli.ballisticspec.core.model.TargetDimensions": 1,
+    "com.eli.ballisticspec.core.model.TargetGeometryType": 1,
+    "com.eli.ballisticspec.core.model.WezUncertainties": 2,
+    "com.eli.ballisticspec.core.model.AimingMethod": 2,
+    "com.eli.ballisticspec.core.model.PrecisionInputBasis": 2,
+    "com.eli.ballisticspec.core.model.WezSimulationResult": 6,
+    "com.eli.ballisticspec.core.model.WezConfidenceEllipse": 12,
+    "com.eli.ballisticspec.core.model.HorizontalParetoBreakdown": 6,
+    "FloatArray": 6,
+    "com.eli.ballisticspec.core.model.WezSensitivityAttribution": 6,
+    "com.eli.ballisticspec.core.model.VerticalParetoBreakdown": 6,
+    "com.eli.ballisticspec.core.model.WilsonConfidenceInterval": 6
+  },
+  "capture_source": {
+    "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/capture-only-test.kt.snapshot",
+    "bytes": 897,
+    "sha256": "CF53B9E066E45A8286E8166A3399260A6581A38EDA27FCBF3C1B15AF20716CD9"
+  },
+  "removed_temporary_source": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/CooperativeCancellationCompatibilityCaptureTest.kt",
+  "scientific_accuracy": "NOT_ASSESSED",
+  "compatibility": "Only observed literal inputs/seeds/platform; no performance, allocation or empirical claim"
+}

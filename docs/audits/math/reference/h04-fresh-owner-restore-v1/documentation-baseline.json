@@ -1,0 +1,110 @@
+{
+  "qualification": "Inherited raw byte identities before documentation-only edits; effort inherited, no configured-medium claim.",
+  "files": [
+    {
+      "path": "docs/features/sniper-mode.md",
+      "sha256": "26B64CE640A1C4449B1DE826B3A9BE68CF997FB7D76DAF1B22086A4EB3E9280D",
+      "bytes": 41978
+    },
+    {
+      "path": "docs/features/favorites-profiles.md",
+      "sha256": "B491D4A22BCEC2319D3BF75E842915717B5FC86219CFFA96AA3F6B378A9FA64D",
+      "bytes": 9588
+    },
+    {
+      "path": "docs/architecture/implementation-status.md",
+      "sha256": "179A1766C41239A20FE6B27A4388DF86623EFF49C1712DDB0B66252CA2576B9C",
+      "bytes": 101069
+    }
+  ],
+  "packetFiles": [
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/baseline-cached-diff.patch",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/baseline-diff.patch",
+      "sha256": "930ED8074331CAB5449A94066F1BF73922005A210E3FCDA37AC5805A408979D3"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/baseline-status.txt",
+      "sha256": "4C0B90FE2020CC5C76864439DA1AEDE7E5A7A1073739C7D998947AED4B5C30E3"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/baseline.json",
+      "sha256": "F2F4A41F81A398476D27269CE715E79BA94127668E7859D62B346CDAE47572C5"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/capture-direct.ps1",
+      "sha256": "0EA089080AFD8762D0B44E2A5FAACD30DE92895F42580A5F8A1AAA0A72C2F194"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/capture-native.ps1",
+      "sha256": "5E2C8F8229DB79F9787B8A3678298BA491E79C757D3BF6DA8C860CA5064FB479"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/native-outcome.json",
+      "sha256": "61377E638D8BE0D4FE6977DFC75F3DE8B7A174D4B6E304EAFCB2681289921FF9"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/native-output-raw.zip",
+      "sha256": "85A168463A9FA12AF1A0B1012DECFB541DBCDADAFCA23E448C1DCD21E720A5A8"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/native-output-view.txt",
+      "sha256": "D21A354F5852A879FCD6D179A0CEB1AFF22FBDFBD409892AD7A8680E06545A3F"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/output-encoding.json",
+      "sha256": "DD0EF43C59AB5E390DD2A694BDBCC497D02E01142BE8B293D4826E8EF5B23457"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/post-pins.json",
+      "sha256": "A5AEAD196186ECFBAA98C5D684BEA490E2CD0E36AFAE38515B89789F4F77504B"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/post-status.txt",
+      "sha256": "4F27CC572BCB6622E1F5F3BE17D7BB61F959D1106B5B2EF653B46BDE9FFF4594"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/pre-pins.json",
+      "sha256": "A5AEAD196186ECFBAA98C5D684BEA490E2CD0E36AFAE38515B89789F4F77504B"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/pre-status.txt",
+      "sha256": "0901193D0FC04E3FD92196FB11A2D1E23DB5382ECDD8081BEB2185493E179C2C"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/native-01/test-result.xml",
+      "sha256": "BC456027C337A01572CDED05B81568D906FF63EE0D788F663CF2FE06E09373E6"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/prepared-preservation.json",
+      "sha256": "9EBDF877CDA3E83BB000001E33E33495CA4A8D4200B567DAF258753A9BE33A76"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/prepared-status.txt",
+      "sha256": "B66396683374131304AB0C146CDA5BEDC3CA8601BBE7A4A1CD84B26FBE81C366"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/report.md",
+      "sha256": "4FD65AC1EFA725B4A6B415C20149FD85D363882E0A9CD04BF35755EBA6697CC5"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/source-manifest-invalid-attempt1.json",
+      "sha256": "A84CFD9DF7C9696029AF4F7E1892B842EEF7A204DF5E019F69348608AB3346A2"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/source-manifest.json",
+      "sha256": "17DC78CF409026A247036148FA99EFE83293B790418BC33B90C795ABB1D2B220"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/source-snapshot.zip",
+      "sha256": "8CA58145BD1C55ABD559E0DBB01506AEC067A44CBC55B37F7820BF896635C8E0"
+    },
+    {
+      "path": "docs/audits/math/reference/h04-fresh-owner-restore-v1/test-plan.json",
+      "sha256": "F98EA21452A59BFC0C4A1E845E58E6AD0B15F077D5F39F8A90C900B3F7779CFA"
+    }
+  ]
+}

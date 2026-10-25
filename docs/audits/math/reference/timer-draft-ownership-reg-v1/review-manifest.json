@@ -1,0 +1,556 @@
+{
+  "kind": "Timer draft ownership regression-only evidence freeze",
+  "createdUtc": "2026-10-14T15:40:25.496116+00:00",
+  "status": "FROZEN_PENDING_FRESH_HIGH",
+  "writer": "RELEASED",
+  "authority": "TIMER_DRAFT_OWNERSHIP_HIGH_REG_HANDOFF_V3; original GPT6.1 Sol MEDIUM assignment",
+  "reports": [
+    "docs/audits/math/reference/timer-draft-ownership-reg-v1/regression-report.md"
+  ],
+  "exclusions": [
+    "docs/audits/math/reference/timer-draft-ownership-reg-v1/review-manifest.json",
+    "docs/audits/math/reference/timer-draft-ownership-reg-v1/review-manifest.sha256.log"
+  ],
+  "exclusionReason": "No manifest self hash or derived digest cycle; every other leaf artifact registered.",
+  "artifacts": [
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/baseline/all-files.json",
+      "bytes": 2065381,
+      "sha256": "579812C76F5CEF581DD0441565C9166ACA0F42FB7F3EC2673FAC5B09FC2950DD"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/baseline/archive.json",
+      "bytes": 60428,
+      "sha256": "7405AFDEB2C881EDAC152AEDC9BBCFBE781DFF3DBA6B4BBCE93F7C2C89F6A9B6"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/baseline/reference-index-before.snapshot",
+      "bytes": 2364,
+      "sha256": "0CA0B386094AC36A41B436C23FC37B09929E8F91AFFEBD5F9AFA4FA52AA586C0"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/baseline/reference-index-reconstruction.json",
+      "bytes": 553,
+      "sha256": "6B03602F84F236CE074674A6825BA113AAE8B6616D9DEE7486DC61888B25A4DE"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/baseline/source.zip",
+      "bytes": 402335,
+      "sha256": "23717433F97502FE21350ED9BCCA9DB8DA2461F568DEC8FC6D0FE00B65D7D623"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/baseline/staged.bin",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/baseline/status-all.log",
+      "bytes": 775372,
+      "sha256": "9140C3A3FF9B795B80B787BAFA93BE267C0E2D7C5EFB7ECCD2679356811E0984"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/baseline/status-normal.log",
+      "bytes": 27293,
+      "sha256": "3E5AF3603DF738F87A84F3E2233EB9DCD91AD9972011A69CD00D1BA3C11D7EF1"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/baseline/unstaged.bin",
+      "bytes": 5621442,
+      "sha256": "80C4BCB6A0B10182C013700EF6236795E33AA37852D8177C0AA0C500C3CCEEFF"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/current-check-exit.json",
+      "bytes": 329,
+      "sha256": "952E76178007EE3C4C5E72DBAAF685204F3B1413C23EF7461E12494D4F40A346"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/current-check.bin",
+      "bytes": 1207,
+      "sha256": "43397D59EC910A2EA25759746BFD78718E0F67B5DE856D3F350E1302BEAD4BDC"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/current-check.log",
+      "bytes": 1207,
+      "sha256": "43397D59EC910A2EA25759746BFD78718E0F67B5DE856D3F350E1302BEAD4BDC"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/docs-gate-exit.json",
+      "bytes": 224,
+      "sha256": "F777F6821562279C6C546C776EA29F125D826669616A84C5069900F592AC13DD"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/docs-gate-final-exit.json",
+      "bytes": 323,
+      "sha256": "7F85995D64AED2D2FCD0EE70C323615601BBAC7FA8516C383C2C865BB90871F8"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/docs-gate-final.bin",
+      "bytes": 254,
+      "sha256": "1644E90B8892BA15C8338758DDDF00E099A6E1F70581E4FD144EC70BA9191A9B"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/docs-gate-final.log",
+      "bytes": 254,
+      "sha256": "1644E90B8892BA15C8338758DDDF00E099A6E1F70581E4FD144EC70BA9191A9B"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/docs-gate.bin",
+      "bytes": 379,
+      "sha256": "7241AC3FFBDCD00E4ECA83F3C04FD4984D6837AF4BC504D6CCD8EDDBB0851EA7"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/docs-gate.log",
+      "bytes": 379,
+      "sha256": "7241AC3FFBDCD00E4ECA83F3C04FD4984D6837AF4BC504D6CCD8EDDBB0851EA7"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/evidence-attribution-correction.json",
+      "bytes": 535,
+      "sha256": "2C457A1A5DD87948E3B90E505A0C0EDE2CC4AFEDA604CCF3E29509397A70E9F6"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/execution-results.json",
+      "bytes": 8803,
+      "sha256": "DB068E92641166BC10E76036E6E6E16FBD0BCDA0B76FBBDB388121BE2971C8C5"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt1/exit.json",
+      "bytes": 346,
+      "sha256": "A01E26B9F7ACC3E2C7E99AB697C94EFBCB2C6A3856DCD45A89B56D5E2E12E622"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt1/pre-run.json",
+      "bytes": 59088,
+      "sha256": "002C6F31E411550BD22A368B72F9913B7AB087152F96AECC311B336BECCF1CE9"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt1/runner.bin",
+      "bytes": 425,
+      "sha256": "08B013D1A49FF2413A23E898A793AF77BE75F0F13D6BEE8E9206D137D99ACEF7"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt1/runner.log",
+      "bytes": 425,
+      "sha256": "08B013D1A49FF2413A23E898A793AF77BE75F0F13D6BEE8E9206D137D99ACEF7"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt1/sources-oracles.zip",
+      "bytes": 413747,
+      "sha256": "0584FB8E59CB6901DF0C48E0FA98DD257492D8CFAB124766752BABACD293A771"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt2/exit.json",
+      "bytes": 346,
+      "sha256": "7CFC7F4525AE355686703A5F1D6F497D0B5BF001A153FED27B818F80394F519D"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt2/pre-run.json",
+      "bytes": 59088,
+      "sha256": "1F01805BA939414DEC99FA5D3AC53AC0A3CCDE3FB995899B727598B87CCD1CB0"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt2/runner.bin",
+      "bytes": 2955,
+      "sha256": "519A7474441C6C9BDFFEE9BD0080D1484693727B3598AAF87957D256CDF7628E"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt2/runner.log",
+      "bytes": 2955,
+      "sha256": "519A7474441C6C9BDFFEE9BD0080D1484693727B3598AAF87957D256CDF7628E"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt2/sources-oracles.zip",
+      "bytes": 413747,
+      "sha256": "ABB2F54DF77C6FCA077FFB6E3658C22B2982D9EF5859A88613251AF3E44A5783"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt3/exit.json",
+      "bytes": 346,
+      "sha256": "45DA08FE0FA7AA4A5965C9175AB0F6442E5588CAEECDD8F71FE387412C52CEE0"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt3/pre-run.json",
+      "bytes": 59088,
+      "sha256": "F04F8220017A013742D413FB02BC6C9841C8AA3E95BE3159C36E4A2041F2AD81"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt3/runner.bin",
+      "bytes": 1022,
+      "sha256": "7B1A338F4E444FF5D69BED5206AE36603EA6CA1F1540E7EF7F24CA13E49871FD"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt3/runner.log",
+      "bytes": 1022,
+      "sha256": "7B1A338F4E444FF5D69BED5206AE36603EA6CA1F1540E7EF7F24CA13E49871FD"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt3/sources-oracles.zip",
+      "bytes": 413835,
+      "sha256": "4E1866973B13E74487E1B42A811550CF4EC68A4C776555F7F9EF3E5A0C42393D"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt3/tests.xml",
+      "bytes": 67984,
+      "sha256": "46E988F8FC0943CF95C12A2DB1D2815173210A27D03DE988AE4C34D360B4D7AA"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt3/xml-metadata.json",
+      "bytes": 62703,
+      "sha256": "47C8704D562971A646ABB539D3414236CCA22DF1FE05BA9360B08CA487A0351E"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt4/exit.json",
+      "bytes": 340,
+      "sha256": "872AE9DA732A0103B0857B2A88FAE25697A8B3786798D616C495CC08E10C3BA8"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt4/pre-run.json",
+      "bytes": 59088,
+      "sha256": "321057D2CAA115DFB32810DA61F496B14DBAD552821D0FB78DD45B1F0EADBC47"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt4/runner.bin",
+      "bytes": 1021,
+      "sha256": "849C476463A13EDF380B15AF02EAEBDF61D269A8F01E0ED0B63C009000195A9F"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt4/runner.log",
+      "bytes": 1021,
+      "sha256": "849C476463A13EDF380B15AF02EAEBDF61D269A8F01E0ED0B63C009000195A9F"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt4/sources-oracles.zip",
+      "bytes": 413834,
+      "sha256": "2350CF10D6443BF3E4B13204C8A8AAFEB3443FEC9C0A1A68B3C278BE07AEF812"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt4/tests.xml",
+      "bytes": 73916,
+      "sha256": "D48156BEBBFCCDD1C701FCA8570E16987182826FB19A25313DD356C918D93200"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt4/xml-metadata.json",
+      "bytes": 74230,
+      "sha256": "DD73D1E671E43C94716C46FEDF91CFC7C55AF84D33FE8A1BA0177B7626002B53"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt5/exit.json",
+      "bytes": 340,
+      "sha256": "0E54D2F129564F4A8DDD3CC1C1F2EB5D01D506D63FDF50042EDC4B9D4940677C"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt5/pre-run.json",
+      "bytes": 59088,
+      "sha256": "6007AF7E8738251FC1DBCE4D2A3AA4A7E76BB3A3B27CAAAFE724EA70728135E6"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt5/runner.bin",
+      "bytes": 1021,
+      "sha256": "849C476463A13EDF380B15AF02EAEBDF61D269A8F01E0ED0B63C009000195A9F"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt5/runner.log",
+      "bytes": 1021,
+      "sha256": "849C476463A13EDF380B15AF02EAEBDF61D269A8F01E0ED0B63C009000195A9F"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt5/sources-oracles.zip",
+      "bytes": 414276,
+      "sha256": "0B7754DCDDDEE75BDD142D19ED9930E02CEB049FF08519212CEC30B79D62AEAC"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt5/tests.xml",
+      "bytes": 86882,
+      "sha256": "EF1304866B18E9D02EFF45493C8C0665B8C5CC13713173F173D7EF589D986272"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-attempt5/xml-metadata.json",
+      "bytes": 87196,
+      "sha256": "6F1E102D06313505820C743188FD873CBDF8DFE10093D16EF72396E3F75C6A20"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-plan.json",
+      "bytes": 199,
+      "sha256": "9B6CA56088C23B86BCFEE744D441A4762B44EEFE2C9E462ADC7A88A8DB9E031E"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/feature-plan.log",
+      "bytes": 356,
+      "sha256": "4A969F983867E95FF3230A2B73C68BD4275BCA262C2D53A58E9E9A9C56A047AD"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/final-status.log",
+      "bytes": 792063,
+      "sha256": "BD8DF45CAD1163443F46B23D6A820861A3349A86859C3F382EB0FF2E1D35A988"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/fixture-scheduler-correction.json",
+      "bytes": 672,
+      "sha256": "4804AB7FB02438B7CE356BF7D2FE4E9003015A49C3C799CCF0CDE259F780CA8D"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/index-review.diff",
+      "bytes": 1070,
+      "sha256": "6E812C853DD38544A055CBFDC385C555431D913EAF6D3C52D669AFBD24E740F0"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/index.md",
+      "bytes": 282,
+      "sha256": "80C000F745BDB51F06F5E5E046606BA023C82CFD4061A19B44E0E645E31F67DD"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/okf-gate-exit.json",
+      "bytes": 223,
+      "sha256": "ECCA8A50AA8D72A5B9B96B6FABECCF97E1D2BB3DBFE93226EF55510177265EEF"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/okf-gate.bin",
+      "bytes": 108,
+      "sha256": "37753C3E8026E4391CE760AF3BD2A2327E2813D7217E97FD1EA5BE6E15A638B2"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/okf-gate.log",
+      "bytes": 108,
+      "sha256": "37753C3E8026E4391CE760AF3BD2A2327E2813D7217E97FD1EA5BE6E15A638B2"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/oracles.json",
+      "bytes": 3808,
+      "sha256": "62B4C2F7F26CDDA00E2B44C328B4ABA3609000DD533D3915BBD062E32BF96160"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/owned-files.json",
+      "bytes": 10352,
+      "sha256": "34A42E9CD63A9EC8FACBA1FEA5C3B03E9D6B98B91FB3BD02137DF76AC9578D89"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/packet-audit.json",
+      "bytes": 10399,
+      "sha256": "56D02166768775D9473DFD4754F0270DCAF9D8AF6A1CE4B9E134E5FF1F1DF11D"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/preservation.json",
+      "bytes": 2645,
+      "sha256": "44BA444202099E7A85C1A5EEC21F745D9243A1C357C434353A7A04BA55A09E42"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/regression-report.md",
+      "bytes": 14753,
+      "sha256": "B3AF5CFED06DE78BD348586BE067F8B1617EF945F00E1B1FA71F39E01E3146DA"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/repository-attempt1/exit.json",
+      "bytes": 304,
+      "sha256": "17AA099C4078336566BAA56941F8166DF86A5075827BA390E2B717BD5F0EDA45"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/repository-attempt1/pre-run.json",
+      "bytes": 59088,
+      "sha256": "502FE28758176AB09EE93D49B9A584F7F6724E2CDEED12C6F531386C6A10A299"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/repository-attempt1/runner.bin",
+      "bytes": 436,
+      "sha256": "A9ED694C41F0446CCA2040D3F8F163FA589DFA5FB87AF8B0BB278D124A6B7FDE"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/repository-attempt1/runner.log",
+      "bytes": 436,
+      "sha256": "A9ED694C41F0446CCA2040D3F8F163FA589DFA5FB87AF8B0BB278D124A6B7FDE"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/repository-attempt1/sources-oracles.zip",
+      "bytes": 413834,
+      "sha256": "2350CF10D6443BF3E4B13204C8A8AAFEB3443FEC9C0A1A68B3C278BE07AEF812"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/repository-attempt2/exit.json",
+      "bytes": 304,
+      "sha256": "E5BDD8511062170F5C064F89F1EF5AFCCF2C5FA4F83334AC1FB18463DE487BC9"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/repository-attempt2/pre-run.json",
+      "bytes": 59088,
+      "sha256": "7D56EAE8D55FA7AF121FD865BAAF3663C5F0BE78F37454C287E2773ADC51323B"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/repository-attempt2/runner.bin",
+      "bytes": 839,
+      "sha256": "66063ECE90AAE3BF11EE3F027C8FE9C44A2F1AD0AA59C2C3B8174A463CFD0781"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/repository-attempt2/runner.log",
+      "bytes": 839,
+      "sha256": "66063ECE90AAE3BF11EE3F027C8FE9C44A2F1AD0AA59C2C3B8174A463CFD0781"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/repository-attempt2/sources-oracles.zip",
+      "bytes": 413834,
+      "sha256": "E691877C2A0239794AAB95CA7C99005BA0AFD5D305A42D0A14BF65793A90310B"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/repository-attempt2/tests.xml",
+      "bytes": 30684,
+      "sha256": "70FD2F14DFCEC0C6BB6496BC5688E924383E3299C93C9BBE96C0CB82B30029E2"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/repository-attempt2/xml-metadata.json",
+      "bytes": 30961,
+      "sha256": "9B7CF6B5AECB30465085CE16CF3CDE14F28DA0A6EFDC1E0F23F0BE3FEC560839"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/repository-plan.json",
+      "bytes": 197,
+      "sha256": "BEEE5A33A99F79BE566F178D07BD2A6ADF7469D00055EF03F46894BAE123A52D"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/repository-plan.log",
+      "bytes": 328,
+      "sha256": "E3F9C660E123FDA022FB50CAA0BAB9213C8491BA03CE6F7979BD5D476D4B3907"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/reserved-final-gates.json",
+      "bytes": 354,
+      "sha256": "6260523D69D69363EBD2BC3EC6CA90DB1B2A274D9AD410FCD9F19D8B0CFE38B8"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/reserved-paths.json",
+      "bytes": 580,
+      "sha256": "BF205E4D972992A591CA2768A22D0DE661FD26B56A87B80972578B878E08ECE7"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/room-attempt1/exit.json",
+      "bytes": 300,
+      "sha256": "731E6D1940B682C8567F6BF42F2D383FF883A37B6447CD93CF55EEE1B6340183"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/room-attempt1/pre-run.json",
+      "bytes": 59088,
+      "sha256": "925655952BBFD6620DD44ABBD36826DA07E98548C826928268BDC5096D109B74"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/room-attempt1/runner.bin",
+      "bytes": 432,
+      "sha256": "12E2295A1C00FCCA0DCD035606E94176306A97D4256060542194018476DA24B8"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/room-attempt1/runner.log",
+      "bytes": 432,
+      "sha256": "12E2295A1C00FCCA0DCD035606E94176306A97D4256060542194018476DA24B8"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/room-attempt1/sources-oracles.zip",
+      "bytes": 413834,
+      "sha256": "2350CF10D6443BF3E4B13204C8A8AAFEB3443FEC9C0A1A68B3C278BE07AEF812"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/room-attempt2/exit.json",
+      "bytes": 300,
+      "sha256": "BCF489E2D044D5D9D6A23CF24B2CA3F1BFD87B477658D1F612A0B4F787FABA3F"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/room-attempt2/pre-run.json",
+      "bytes": 59088,
+      "sha256": "D88DED0D45777FE774E20B4E2D1E6EBCCCFC7BBA6DD0A4D0CA3895B3D59A79B7"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/room-attempt2/runner.bin",
+      "bytes": 61,
+      "sha256": "0B547140E9BE33B32A56F0000CD303ABAD374ACA0016BDC7220EB589688E58AE"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/room-attempt2/runner.log",
+      "bytes": 61,
+      "sha256": "0B547140E9BE33B32A56F0000CD303ABAD374ACA0016BDC7220EB589688E58AE"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/room-attempt2/sources-oracles.zip",
+      "bytes": 413834,
+      "sha256": "26E223B068C63BEE834EFDB0CF24B0818A9DB2D5DA7F676240BF54D5D063CCC4"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/room-attempt2/tests.xml",
+      "bytes": 895,
+      "sha256": "3DEF452779E1990D7B195C5755415416DAC1ADB2CD9413959CC146F96B788FEF"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/room-attempt2/xml-metadata.json",
+      "bytes": 950,
+      "sha256": "895CFA1C6B7ACC9356FA96CFB93B24A562FD51EF3353EF20220B9F315FAF7C61"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/room-plan.json",
+      "bytes": 193,
+      "sha256": "AABF7E76F17A24350AA54CE20B12A26EC5CE177A90E288D9B60329531F0BAFD3"
+    },
+    {
+      "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/room-plan.log",
+      "bytes": 324,
+      "sha256": "6DF9D719A3BA50BF9EA03BBD7A9819A475434F3CD593FD7846F4714346659580"
+    }
+  ],
+  "newTestFixtureSources": [
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/service/ShotTimerDraftOwnershipTest.kt",
+      "sha256": "DA018AFF1695C2DDC317102556336A504719AFD3EA109DF90979B5756F6C0B0C",
+      "bytes": 10571
+    },
+    {
+      "path": "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/service/ShotTimerDraftOwnershipFixture.kt",
+      "sha256": "C7C50FB7960AB555A456E9C1B2688068B3BEED7ECDFFAEA455ECCF1C02E01EBE",
+      "bytes": 11571
+    },
+    {
+      "path": "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerDraftOrderingTest.kt",
+      "sha256": "7535FE22C4353AC326EA60855525A9695FFD25FABBCF3F6814368F0459FE658D",
+      "bytes": 4191
+    },
+    {
+      "path": "core/data/src/test/java/com/eli/ballisticspec/data/repository/DeferredShotTimerDaoFixture.kt",
+      "sha256": "20C3C2A4FA987226C74EF508039A097101617965BE968369DADA91B1107D25E2",
+      "bytes": 3863
+    },
+    {
+      "path": "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerDraftRoomTest.kt",
+      "sha256": "F713C886BF54874D45581CAC95873D8AF460752348473CDE9A69C3D0AC82DB01",
+      "bytes": 2753
+    }
+  ],
+  "baseline": {
+    "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/baseline/all-files.json",
+    "sha256": "579812C76F5CEF581DD0441565C9166ACA0F42FB7F3EC2673FAC5B09FC2950DD",
+    "capturedPaths": 9584,
+    "rawMatches": 9583,
+    "authorizedExistingChange": "docs/audits/math/reference/index.md"
+  },
+  "oracles": {
+    "path": "docs/audits/math/reference/timer-draft-ownership-reg-v1/oracles.json",
+    "sha256": "62B4C2F7F26CDDA00E2B44C328B4ABA3609000DD533D3915BBD062E32BF96160"
+  },
+  "nativeSummary": {
+    "attempts": 9,
+    "executedSuites": 5,
+    "preGradleDenied": 3,
+    "compilerBlocked": 1,
+    "finalMethods": 26,
+    "genuineOwnershipOrderingFailures": 12,
+    "passingControls": 14,
+    "finalNativeExits": [
+      1,
+      1,
+      0
+    ]
+  },
+  "documentation": {
+    "initialDocsExit": 1,
+    "finalDocsExit": 1,
+    "finalDocsReason": "Inherited Shared REG current-freshness-runner.txt unclosed fence only",
+    "okfExit": 1,
+    "okfConcepts": 56,
+    "okfConceptFailures": 0,
+    "okfReason": "Inherited frozen Target repair index stale",
+    "currentCheckExit": 1,
+    "currentReason": "filtered_status_sha256 changed; pair preserved"
+  },
+  "limits": "Bounded software regression; no production repair, DI bypass, device/acoustic/empirical accuracy/runtime allocation or HIGH design approval."
+}

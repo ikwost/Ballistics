@@ -1,0 +1,11 @@
+--- originalD6FC
++++ controlledBackground
+@@ -25,7 +25,7 @@
+ @GraphicsMode(GraphicsMode.Mode.NATIVE)
+ class WezEllipseRenderingTest {
+     @get:Rule val rule=createComposeRule()
+-    private val colors=lightColorScheme(surfaceContainerLowest=Color.Black,surfaceContainerHighest=Color.Black,
++    private val colors=lightColorScheme(surfaceContainer=Color.Black,surfaceContainerLowest=Color.Black,surfaceContainerHighest=Color.Black,
+         outline=Color.Black,outlineVariant=Color.Black,primary=Color.Blue,tertiary=Color.Green,error=Color.Red)
+     private val zero=WezConfidenceEllipse(0f,0f,0f,50)
+     private fun ellipse(major: Float,minor: Float,tilt: Float=0f,percent: Int=90)=WezConfidenceEllipse(major,minor,tilt,percent)

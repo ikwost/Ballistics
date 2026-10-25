@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.favorites.ProfileConstructorDefaultSaveCompatibilityTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-19T04:38:09.795Z" hostname="ELIYAHUOST" time="2.313">
+  <properties/>
+  <testcase name="constructorDefaultValidSaveGeneratesIdentityActivatesAndPublishesOwnedSuccess" classname="com.eli.ballisticspec.ui.favorites.ProfileConstructorDefaultSaveCompatibilityTest" time="1.772"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

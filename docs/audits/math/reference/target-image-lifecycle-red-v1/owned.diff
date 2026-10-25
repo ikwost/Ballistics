@@ -1,0 +1,361 @@
+diff --git a/app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageLifecycleFixture.kt b/app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageLifecycleFixture.kt
+new file mode 100644
+index 0000000..a47b532
+--- /dev/null
++++ b/app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageLifecycleFixture.kt
+@@ -0,0 +1,149 @@
++package com.eli.ballisticspec.ui.target
++
++import android.app.Activity
++import android.content.Intent
++import android.os.Bundle
++import android.os.Looper
++import androidx.activity.ComponentActivity
++import androidx.activity.compose.setContent
++import androidx.activity.compose.LocalActivityResultRegistryOwner
++import androidx.activity.result.ActivityResultRegistry
++import androidx.activity.result.ActivityResultRegistryOwner
++import androidx.activity.result.contract.ActivityResultContract
++import androidx.compose.material3.MaterialTheme
++import androidx.compose.runtime.*
++import androidx.compose.ui.test.junit4.ComposeContentTestRule
++import androidx.compose.ui.test.junit4.ComposeTestRule
++import androidx.core.app.ActivityOptionsCompat
++import com.eli.ballisticspec.ui.target.util.TargetImageLaunchersHolder
++import com.eli.ballisticspec.ui.target.util.rememberTargetImageLaunchers
++import kotlinx.coroutines.ExperimentalCoroutinesApi
++import org.junit.Assert.*
++import org.robolectric.Robolectric
++import org.robolectric.Shadows.shadowOf
++import org.robolectric.android.controller.ActivityController
++import java.util.concurrent.CopyOnWriteArrayList
++import io.mockk.*
++
++/** Externally hosted activity; the real saved-instance/nonconfig recreation path owns retention. */
++class TargetLifecycleActivity : ComponentActivity() {
++    internal val controlled = LifecycleRegistry()
++    internal var destroyedChangingConfigurations: Boolean? = null
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++        savedInstanceState?.getBundle("controlled.registry")?.let(controlled::onRestoreInstanceState)
++        val fixture = checkNotNull(current)
++        if (viewModelStore["target"] == null) viewModelStore.put("target", fixture.f.vm)
++        setContent {
++            MaterialTheme {
++                CompositionLocalProvider(LocalActivityResultRegistryOwner provides controlled) {
++                    if (fixture.visible) {
++                        val holder = rememberTargetImageLaunchers(onAction = {
++                            fixture.trace += "action:${it.javaClass.simpleName}:main=${Looper.myLooper() == Looper.getMainLooper()}"
++                            fixture.f.vm.onAction(it)
++                        }, appSnackbarManager = fixture.boundaries.app)
++                        SideEffect { fixture.holder = holder }
++                    }
++                }
++            }
++        }
++    }
++    override fun onSaveInstanceState(outState: Bundle) {
++        super.onSaveInstanceState(outState)
++        outState.putBundle("controlled.registry", controlled.saved())
++    }
++    override fun onDestroy() {
++        destroyedChangingConfigurations = isChangingConfigurations
++        super.onDestroy()
++    }
++    companion object { internal var current: TargetImageLifecycleFixture? = null }
++}
++
++internal class LifecycleRegistry : ActivityResultRegistry(), ActivityResultRegistryOwner {
++    data class Launch(val ordinal: Int, val code: Int, val contract: ActivityResultContract<*, *>, val input: Any?)
++    val launches = CopyOnWriteArrayList<Launch>()
++    val raw = CopyOnWriteArrayList<String>()
++    var failPicker = false
++    override val activityResultRegistry: ActivityResultRegistry get() = this
++    override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
++        check(Looper.myLooper() == Looper.getMainLooper())
++        launches += Launch(launches.size + 1, requestCode, contract, input)
++        if (failPicker && contract is androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia)
++            throw IllegalStateException("controlled picker unavailable")
++    }
++    fun saved() = Bundle().also(::onSaveInstanceState)
++    inline fun <reified C : ActivityResultContract<*, *>> latest() = launches.last { it.contract is C }
++    fun deliver(launch: Launch, result: Int = Activity.RESULT_OK, data: Intent? = null) {
++        check(Looper.myLooper() == Looper.getMainLooper())
++        raw += "ordinal=${launch.ordinal}:code=${launch.code}:result=$result:data=${data?.data}:clip=${data?.clipData}"
++        assertTrue("actual registry must recognize restored request code", dispatchResult(launch.code, result, data))
++    }
++    @Suppress("DEPRECATION")
++    fun registrations(): Map<String, Int> {
++        val state = saved()
++        val keys = checkNotNull(state.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS"))
++        val codes = checkNotNull(state.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS"))
++        return keys.zip(codes).toMap()
++    }
++}
++
++@OptIn(ExperimentalCoroutinesApi::class)
++internal class TargetImageLifecycleFixture(val rule: ComposeTestRule, val f: TargetCallerVmFixture) {
++    // Reuse only boundary mocks and controlled copy completions; its composable arms are never mounted.
++    private val boundaryRule = object : ComposeContentTestRule, ComposeTestRule by rule {
++        override fun setContent(composable: @Composable () -> Unit) = error("External activity owns content")
++    }
++    val boundaries = TargetLauncherHarness(boundaryRule, f)
++    val trace = CopyOnWriteArrayList<String>()
++    init {
++        // Instrument the exact handle already retained by the actual VM; every write calls through.
++        mockkObject(f.saved)
++        every { f.saved.set<String>(any(), any()) } answers {
++            trace += "savedWrite:key=${firstArg<String>()}:main=${Looper.myLooper() == Looper.getMainLooper()}:thread=${Thread.currentThread().name}"
++            callOriginal()
++        }
++    }
++    var visible by mutableStateOf(true)
++    lateinit var holder: TargetImageLaunchersHolder
++    lateinit var controller: ActivityController<TargetLifecycleActivity>
++    val activity get() = controller.get()
++    val registry get() = activity.controlled
++    fun mount() {
++        TargetLifecycleActivity.current = this
++        controller = Robolectric.buildActivity(TargetLifecycleActivity::class.java).setup()
++        settle()
++        assertSame(f.vm, activity.viewModelStore["target"])
++    }
++    fun settle() = boundaries.settle()
++    fun main(block: () -> Unit) { rule.runOnIdle(block); settle() }
++    fun recreate(pending: LifecycleRegistry.Launch) {
++        val old = activity
++        val oldRegistry = registry
++        val oldStore = old.viewModelStore
++        val registrations = oldRegistry.registrations()
++        val originalKey = registrations.entries.single { it.value == pending.code }.key
++        val launchedBefore = oldRegistry.saved().getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS")
++        assertTrue("pending contract is publicly saved as launched", launchedBefore!!.contains(originalKey))
++        main { controller.recreate() }
++        assertNotSame("CONTROL distinct activity", old, activity)
++        assertEquals("CONTROL genuine configuration destroy", true, old.destroyedChangingConfigurations)
++        assertNotSame("CONTROL distinct registry", oldRegistry, registry)
++        assertSame("CONTROL actual retained store", oldStore, activity.viewModelStore)
++        assertSame("CONTROL retained actual VM", f.vm, activity.viewModelStore["target"])
++        assertEquals("CONTROL stable saved registration", registrations, registry.registrations())
++        assertTrue(registry.saved().getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS")!!.contains(originalKey))
++        assertTrue("CONTROL no acquisition relaunch on restore", registry.launches.isEmpty())
++        trace += "recreated:code=${pending.code}:key=$originalKey:storeRetained=true"
++    }
++    fun deliver(launch: LifecycleRegistry.Launch, data: Intent? = null, result: Int = Activity.RESULT_OK) {
++        val before = registry.raw.size
++        main { registry.deliver(launch, result, data) }
++        assertEquals("CONTROL exactly one raw dispatch", before + 1, registry.raw.size)
++    }
++    fun close() {
++        if (::controller.isInitialized) { controller.pause().stop().destroy(); shadowOf(Looper.getMainLooper()).idle() }
++        boundaries.close()
++        unmockkObject(f.saved)
++        TargetLifecycleActivity.current = null
++    }
++}
+diff --git a/app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageRegistrationRestorationTest.kt b/app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageRegistrationRestorationTest.kt
+new file mode 100644
+index 0000000..0147337
+--- /dev/null
++++ b/app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageRegistrationRestorationTest.kt
+@@ -0,0 +1,124 @@
++package com.eli.ballisticspec.ui.target
++
++import android.Manifest
++import android.content.ClipData
++import android.content.Intent
++import android.content.pm.PackageManager
++import android.net.Uri
++import androidx.activity.result.contract.ActivityResultContracts
++import androidx.compose.ui.test.junit4.createEmptyComposeRule
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.ExperimentalCoroutinesApi
++import kotlinx.coroutines.test.*
++import org.junit.*
++import org.junit.Assert.*
++import org.junit.runner.RunWith
++import org.robolectric.RobolectricTestRunner
++import org.robolectric.annotation.Config
++import java.util.Locale
++import io.mockk.*
++
++@RunWith(RobolectricTestRunner::class)
++@Config(sdk = [34], qualifiers = "w600dp-h1000dp-xhdpi")
++@OptIn(ExperimentalCoroutinesApi::class)
++class TargetImageRegistrationRestorationTest {
++    @get:Rule val rule = createEmptyComposeRule()
++    private lateinit var f: TargetCallerVmFixture
++    private lateinit var h: TargetImageLifecycleFixture
++    private lateinit var locale: Locale
++    @Before fun setup() {
++        locale = Locale.getDefault(); Locale.setDefault(Locale.US)
++        val scheduler = TestCoroutineScheduler(); Dispatchers.setMain(StandardTestDispatcher(scheduler))
++        f = TargetCallerVmFixture(scheduler); h = TargetImageLifecycleFixture(rule, f); h.mount()
++    }
++    @After fun teardown() {
++        println("LIFECYCLE_TRACE ${h.trace} RAW ${h.registry.raw} STATE ${f.snapshot()}")
++        h.close(); Dispatchers.resetMain(); Locale.setDefault(locale)
++    }
++    @Test fun galleryRestoredRegistrationControl() { val a = gallery(); h.recreate(a); h.deliver(a, result = android.app.Activity.RESULT_CANCELED); assertTrue(h.boundaries.copies.isEmpty()) }
++    @Test fun galleryPendingAcrossConfigurationSelectsAndCachesOnce() = restoredGallery(false)
++    @Test fun fallbackPendingAcrossConfigurationSelectsAndCachesOnce() = restoredGallery(true)
++    private fun restoredGallery(fallback: Boolean) {
++        h.registry.failPicker = fallback
++        val a = gallery(); h.recreate(a); h.deliver(a, Intent().setData(Uri.parse(A)))
++        assertEquals("REG valid original gallery result survives configuration", A, f.state().targetImageUri)
++        assertEquals(1, h.trace.count { it.startsWith("action:SelectAuthorizedTargetImage:") })
++        rule.waitUntil(5000) { h.boundaries.copies.size == 1 }
++        val copy = h.boundaries.copies.single(); assertEquals("target_photo_", copy.prefix)
++        h.boundaries.release(copy, CACHE); assertEquals(CACHE, f.transientUri())
++    }
++    @Test fun scannerDataPendingAcrossConfigurationSelectsResetsNotifiesAndCachesOnce() = restoredScanner(false)
++    @Test fun scannerClipPendingAcrossConfigurationSelectsResetsNotifiesAndCachesOnce() = restoredScanner(true)
++    private fun restoredScanner(clip: Boolean) {
++        f.edited(B); val a = scanner(); h.recreate(a)
++        val data = if (clip) Intent().apply { clipData = ClipData.newRawUri("reg", Uri.parse(A)) } else Intent().setData(Uri.parse(A))
++        h.deliver(a, data)
++        assertEquals("REG valid scanner result survives configuration", A, f.state().targetImageUri)
++        assertNull(f.state().calibration.referenceP1)
++        assertEquals(1, h.trace.count { it.startsWith("action:SelectAuthorizedTargetImage:") })
++        assertEquals(1, h.boundaries.attempted.size)
++        rule.waitUntil(5000) { h.boundaries.copies.size == 1 }
++        val copy = h.boundaries.copies.single(); assertEquals("scanned_target_", copy.prefix)
++        h.boundaries.release(copy, CACHE); assertEquals(CACHE, f.transientUri())
++    }
++    @Test fun permissionGrantedAcrossConfigurationCreatesAndLaunchesOneCamera() {
++        val a = permission(); h.recreate(a); h.deliver(a, permissionData(true))
++        assertEquals("REG valid permission survives configuration", 1, h.registry.launches.count { it.contract is ActivityResultContracts.TakePicture })
++        io.mockk.verify(exactly = 1) { anyConstructed<com.eli.ballisticspec.data.util.TargetImageFileHelper>().createCameraTempUri() }
++    }
++    @Test fun permissionDeniedAcrossConfigurationNotifiesOnceWithoutFile() {
++        val a = permission(); h.recreate(a); h.deliver(a, permissionData(false))
++        assertEquals("REG denied permission still notifies", 1, h.boundaries.attempted.size)
++        io.mockk.verify(exactly = 0) { anyConstructed<com.eli.ballisticspec.data.util.TargetImageFileHelper>().createCameraTempUri() }
++        assertTrue(h.registry.launches.isEmpty())
++    }
++    @Test fun cameraRestoredRegistrationRawDeliveryControlRecoveryPolicyOpen() {
++        val p = permission(); h.deliver(p, permissionData(true))
++        val camera = h.registry.latest<ActivityResultContracts.TakePicture>(); h.recreate(camera); h.deliver(camera)
++        // No URI success oracle: historical remember-only temp camera URI recovery is POLICY_OPEN.
++        assertEquals(1, h.registry.raw.size); assertTrue(h.registry.launches.isEmpty())
++    }
++    @Test fun galleryClearBeforeConfigurationPreservesFullState() = obsolete("gallery", false)
++    @Test fun galleryReplacementAfterConfigurationPreservesFullState() = obsolete("gallery", true)
++    @Test fun scannerClearBeforeConfigurationPreservesFullState() = obsolete("scanner", false)
++    @Test fun scannerReplacementAfterConfigurationPreservesFullState() = obsolete("scanner", true)
++    @Test fun permissionClearBeforeConfigurationCannotCreateNotifyOrMutate() = obsolete("permission", false)
++    @Test fun permissionReplacementAfterConfigurationCannotCreateNotifyOrMutate() = obsolete("permission", true)
++    private fun obsolete(kind: String, after: Boolean) {
++        val a = when (kind) { "scanner" -> scanner(); "permission" -> permission(); else -> gallery() }
++        if (after) { h.recreate(a); f.edited(B) } else { f.action(TargetAnalysisUiAction.ClearTargetImage); h.recreate(a) }
++        val expected = f.snapshot(); val notices = h.boundaries.attempted.size
++        h.deliver(a, if (kind == "permission") permissionData(true) else Intent().setData(Uri.parse(A)))
++        f.assertPreserved(expected); assertEquals(notices, h.boundaries.attempted.size)
++        assertTrue(h.boundaries.copies.isEmpty()); assertTrue(h.registry.launches.isEmpty())
++        io.mockk.verify(exactly = 0) { anyConstructed<com.eli.ballisticspec.data.util.TargetImageFileHelper>().createCameraTempUri() }
++    }
++    @Test fun ordinaryScreenExitInvalidatesOldScannerTaskWithRetainedVm() {
++        h.main { h.holder.onLaunchMlKitScanner() }; val task = h.boundaries.scannerTasks.single()
++        h.main { h.visible = false }; f.edited(B); val expected = f.snapshot()
++        task.setException(IllegalStateException("obsolete exited screen")); h.settle()
++        assertEquals(false, h.activity.isChangingConfigurations); assertTrue(h.registry.launches.isEmpty())
++        assertTrue(h.boundaries.attempted.isEmpty()); f.assertPreserved(expected)
++    }
++    @Test fun ordinaryScreenExitCancelsActualCopyAndPreservesNewSelection() {
++        val a = gallery(); h.deliver(a, Intent().setData(Uri.parse(A)))
++        rule.waitUntil(5000) { h.boundaries.copies.size == 1 }; val copy = h.boundaries.copies.single()
++        h.main { h.visible = false }; f.edited(B); val expected = f.snapshot()
++        copy.answer.complete(Uri.parse(CACHE)); h.settle(); f.assertPreserved(expected); assertFalse(copy.completed)
++    }
++    private fun gallery(): LifecycleRegistry.Launch {
++        h.main { h.holder.onPickGalleryPhoto() }
++        return if (h.registry.failPicker) h.registry.latest<ActivityResultContracts.GetContent>() else h.registry.latest<ActivityResultContracts.PickVisualMedia>()
++    }
++    private fun permission(): LifecycleRegistry.Launch { h.main { h.holder.onTakeCameraPhoto() }; return h.registry.latest<ActivityResultContracts.RequestPermission>() }
++    private fun scanner(): LifecycleRegistry.Launch {
++        h.main { h.holder.onLaunchMlKitScanner() }; val task = h.boundaries.scannerTasks.last()
++        val sender = h.boundaries.intentSender(h.activity)
++        val worker = Thread { task.setResult(sender) }; worker.start(); worker.join(5000); assertFalse(worker.isAlive)
++        h.settle(); return h.registry.latest<ActivityResultContracts.StartIntentSenderForResult>()
++    }
++    private fun permissionData(granted: Boolean) = Intent()
++        .putExtra(ActivityResultContracts.RequestMultiplePermissions.EXTRA_PERMISSIONS, arrayOf(Manifest.permission.CAMERA))
++        .putExtra(ActivityResultContracts.RequestMultiplePermissions.EXTRA_PERMISSION_GRANT_RESULTS, intArrayOf(if (granted) PackageManager.PERMISSION_GRANTED else PackageManager.PERMISSION_DENIED))
++    companion object { const val A = "content://reg/lifecycle-A"; const val B = "content://reg/lifecycle-B"; const val CACHE = "file:///reg/lifecycle-cache.jpg" }
++}
+diff --git a/app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageLaunchOccurrenceTest.kt b/app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageLaunchOccurrenceTest.kt
+new file mode 100644
+index 0000000..f704752
+--- /dev/null
++++ b/app/src/test/java/com/eli/ballisticspec/ui/target/TargetImageLaunchOccurrenceTest.kt
+@@ -0,0 +1,70 @@
++package com.eli.ballisticspec.ui.target
++
++import android.content.Intent
++import android.net.Uri
++import androidx.activity.result.contract.ActivityResultContracts
++import androidx.compose.ui.test.junit4.createEmptyComposeRule
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.ExperimentalCoroutinesApi
++import kotlinx.coroutines.test.*
++import org.junit.*
++import org.junit.Assert.*
++import org.junit.runner.RunWith
++import org.robolectric.RobolectricTestRunner
++import org.robolectric.annotation.Config
++import java.util.concurrent.atomic.AtomicReference
++
++@RunWith(RobolectricTestRunner::class)
++@Config(sdk = [34], qualifiers = "w600dp-h1000dp-xhdpi")
++@OptIn(ExperimentalCoroutinesApi::class)
++class TargetImageLaunchOccurrenceTest {
++    @get:Rule val rule = createEmptyComposeRule()
++    private lateinit var f: TargetCallerVmFixture
++    private lateinit var h: TargetImageLifecycleFixture
++    @Before fun setup() {
++        val scheduler = TestCoroutineScheduler(); Dispatchers.setMain(StandardTestDispatcher(scheduler))
++        f = TargetCallerVmFixture(scheduler); h = TargetImageLifecycleFixture(rule, f); h.mount()
++    }
++    @After fun teardown() { println("OCCURRENCE_TRACE ${h.trace} RAW ${h.registry.raw} STATE ${f.snapshot()}"); h.close(); Dispatchers.resetMain() }
++    @Test fun twoLaunchesBeforeResultsReverseDeliveryProtocolProbe() = probe(true, false)
++    @Test fun twoLaunchesBeforeResultsForwardDeliveryProtocolProbe() = probe(false, false)
++    @Test fun equalUriReverseDeliveryStillHasDistinctLaunchOrdinalsProtocolProbe() = probe(true, true)
++    @Test fun equalUriForwardDeliveryStillHasDistinctLaunchOrdinalsProtocolProbe() = probe(false, true)
++    private fun probe(reverse: Boolean, equal: Boolean) {
++        h.main { h.holder.onPickGalleryPhoto() }; val a = h.registry.latest<ActivityResultContracts.PickVisualMedia>()
++        h.main { h.holder.onPickGalleryPhoto() }; val b = h.registry.latest<ActivityResultContracts.PickVisualMedia>()
++        assertNotEquals(a.ordinal, b.ordinal); assertEquals("CONTROL same contract code carries no origin ID", a.code, b.code)
++        assertEquals(2, h.registry.launches.size); assertTrue(h.boundaries.copies.isEmpty())
++        val first = if (reverse) b else a; val second = if (reverse) a else b
++        val firstUri = if (equal || !reverse) A else B
++        val secondUri = if (equal || reverse) A else B
++        h.deliver(first, Intent().setData(Uri.parse(firstUri)))
++        rule.waitUntil(5000) { h.boundaries.copies.size == 1 }
++        val firstCopy = h.boundaries.copies.single()
++        h.boundaries.release(firstCopy, if (reverse) CACHE_B else CACHE_A)
++        val stateAfterFirst = f.snapshot()
++        h.deliver(second, Intent().setData(Uri.parse(secondUri)))
++        // This records the current latest-slot behavior; it does not claim arbitrary origin association is implementable.
++        assertEquals("PROTOCOL_AMBIGUITY_OPEN second raw result is delivered but slot consumed", 1, h.boundaries.copies.size)
++        f.assertPreserved(stateAfterFirst)
++        println("PROTOCOL_AMBIGUITY_OPEN reverse=$reverse equal=$equal firstRawOrdinal=${first.ordinal} actualCopy=$firstCopy secondRawOrdinal=${second.ordinal}")
++    }
++    @Test fun clearBetweenLaunchAndResultIsSeparateObsoleteControl() {
++        h.main { h.holder.onPickGalleryPhoto() }; val a = h.registry.latest<ActivityResultContracts.PickVisualMedia>()
++        f.action(TargetAnalysisUiAction.ClearTargetImage); val expected = f.snapshot()
++        h.deliver(a, Intent().setData(Uri.parse(A))); f.assertPreserved(expected); assertTrue(h.boundaries.copies.isEmpty())
++    }
++    @Test fun replacementBetweenLaunchAndResultIsSeparateObsoleteControl() {
++        h.main { h.holder.onPickGalleryPhoto() }; val a = h.registry.latest<ActivityResultContracts.PickVisualMedia>()
++        f.edited(B); val expected = f.snapshot()
++        h.deliver(a, Intent().setData(Uri.parse(A))); f.assertPreserved(expected); assertTrue(h.boundaries.copies.isEmpty())
++    }
++    @Test fun publicWorkerVmActionMainAffinityDiagnosticPolicyOpen() {
++        val failure = AtomicReference<Throwable?>()
++        val worker = Thread { try { f.vm.onAction(TargetAnalysisUiAction.SetTargetImageUri(A)) } catch (t: Throwable) { failure.set(t) } }
++        worker.start(); worker.join(5000); assertFalse(worker.isAlive); f.drain()
++        println("MAIN_AFFINITY_DIAGNOSTIC_POLICY_OPEN failure=${failure.get()} state=${f.snapshot()}")
++        // Capture actual public entry behavior without choosing a new worker-entry or marshal policy.
++    }
++    companion object { const val A = "content://reg/occurrence-A"; const val B = "content://reg/occurrence-B"; const val CACHE_A = "file:///reg/occurrence-A.jpg"; const val CACHE_B = "file:///reg/occurrence-B.jpg" }
++}

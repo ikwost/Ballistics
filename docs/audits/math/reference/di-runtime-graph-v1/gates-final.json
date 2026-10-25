@@ -1,0 +1,110 @@
+{
+  "utc": "2026-10-18T06:59:40.016465+00:00",
+  "gates": [
+    {
+      "command": [
+        "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\.venv-docs\\Scripts\\python.exe",
+        "-B",
+        "scripts/okf/okf.py",
+        "indexes",
+        "--bundle",
+        "docs"
+      ],
+      "started_utc": "2026-10-18T06:59:01.109569+00:00",
+      "finished_utc": "2026-10-18T06:59:01.620265+00:00",
+      "native_exit": 0,
+      "streams": {
+        "stdout": {
+          "path": "docs/audits/math/reference/di-runtime-graph-v1/indexes-generate-final.stdout.txt",
+          "bytes": 101,
+          "sha256": "27A9D3D55CC1ADE91B226EAE29E617A5CAEAE01BE218103CD2C1AB5B9C5D46CC"
+        },
+        "stderr": {
+          "path": "docs/audits/math/reference/di-runtime-graph-v1/indexes-generate-final.stderr.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        }
+      }
+    },
+    {
+      "command": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "& ./scripts/agent/verify_docs.ps1"
+      ],
+      "started_utc": "2026-10-18T06:59:01.620499+00:00",
+      "finished_utc": "2026-10-18T06:59:15.432179+00:00",
+      "native_exit": 1,
+      "streams": {
+        "stdout": {
+          "path": "docs/audits/math/reference/di-runtime-graph-v1/docs-gate-final.stdout.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        "stderr": {
+          "path": "docs/audits/math/reference/di-runtime-graph-v1/docs-gate-final.stderr.txt",
+          "bytes": 601,
+          "sha256": "AD8980BC4685723F1EE9C5E3DF72F6B21000775B5711DB1F075F1A14F4E676FD"
+        }
+      }
+    },
+    {
+      "command": [
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "& ./scripts/agent/verify_okf.ps1"
+      ],
+      "started_utc": "2026-10-18T06:59:15.432384+00:00",
+      "finished_utc": "2026-10-18T06:59:39.506186+00:00",
+      "native_exit": 1,
+      "streams": {
+        "stdout": {
+          "path": "docs/audits/math/reference/di-runtime-graph-v1/okf-gate-final.stdout.txt",
+          "bytes": 246,
+          "sha256": "C9093243F99E5482D08A6138773A2669D4FB5D3B117DDC5E40DF125851775CF1"
+        },
+        "stderr": {
+          "path": "docs/audits/math/reference/di-runtime-graph-v1/okf-gate-final.stderr.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        }
+      }
+    },
+    {
+      "command": [
+        "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\.venv-docs\\Scripts\\python.exe",
+        "-B",
+        "scripts/okf/okf.py",
+        "indexes",
+        "--bundle",
+        "docs",
+        "--check"
+      ],
+      "started_utc": "2026-10-18T06:59:39.506549+00:00",
+      "finished_utc": "2026-10-18T06:59:40.016294+00:00",
+      "native_exit": 0,
+      "streams": {
+        "stdout": {
+          "path": "docs/audits/math/reference/di-runtime-graph-v1/indexes-check-final.stdout.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        },
+        "stderr": {
+          "path": "docs/audits/math/reference/di-runtime-graph-v1/indexes-check-final.stderr.txt",
+          "bytes": 0,
+          "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+        }
+      }
+    }
+  ],
+  "status": "FAIL",
+  "helper": "NOT_RUN: no helper changes; prior577PASS historical only",
+  "strings": "NOT_RUN: no resource changes",
+  "tests": "NOT_RUN during documentation freeze; captured fresh attempt2 result retained"
+}

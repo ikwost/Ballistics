@@ -1,0 +1,1 @@
+PASS: PlaceCalibrationPointUseCaseTest (unit, :core:domain)

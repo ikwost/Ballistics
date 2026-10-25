@@ -1,0 +1,1 @@
+PASS: com.eli.ballisticspec.ui.settings.SettingsUnitFailurePolicyTest (unit, :feature:settings:impl)

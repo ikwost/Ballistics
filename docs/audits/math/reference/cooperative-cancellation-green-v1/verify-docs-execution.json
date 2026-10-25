@@ -1,0 +1,28 @@
+{
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-Command",
+    "& ./scripts/agent/verify_docs.ps1"
+  ],
+  "started_utc": "2026-10-18T15:29:01.028941+00:00",
+  "finished_utc": "2026-10-18T15:29:52.357228+00:00",
+  "native_exit": 0,
+  "outcome": "PASS",
+  "streams": [
+    {
+      "path": "docs/audits/math/reference/cooperative-cancellation-green-v1/verify-docs-stdout.txt",
+      "bytes": 269,
+      "sha256": "DD434A823B22EE151A06D949CDE3740177EBE520497DD80C37588BCD4A352616"
+    },
+    {
+      "path": "docs/audits/math/reference/cooperative-cancellation-green-v1/verify-docs-stderr.txt",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    }
+  ],
+  "capture": "subprocess.run(capture_output=True); streams written under docs only after process returned and pipes closed; no live docs stream handles.",
+  "includes": "OKF and deterministic index freshness"
+}

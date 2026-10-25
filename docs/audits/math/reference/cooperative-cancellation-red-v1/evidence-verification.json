@@ -1,0 +1,394 @@
+{
+  "status": "PASS",
+  "runs": [
+    {
+      "attempt": "capture-attempt1",
+      "runner_exit": 0,
+      "fresh": true,
+      "native_xml": {
+        "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/capture-attempt1-native.xml",
+        "bytes": 230408,
+        "sha256": "9D380FE5329C9A7369D84C266A83E772DC459FC6472FE7CC0A39E0444FDA0D02"
+      },
+      "suite": {
+        "name": "com.eli.ballisticspec.domain.util.CooperativeCancellationCompatibilityCaptureTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-10-18T14:10:35.979Z",
+        "hostname": "ELIYAHUOST",
+        "time": "0.346"
+      },
+      "source_archive_and_pre_post_pins": "PASS",
+      "cases": [
+        {
+          "name": "captureActualUncancelledCompatibility",
+          "failure": null
+        }
+      ]
+    },
+    {
+      "attempt": "sniper-red-attempt1",
+      "runner_exit": 1,
+      "fresh": true,
+      "native_xml": {
+        "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/sniper-red-attempt1-native.xml",
+        "bytes": 70560,
+        "sha256": "2080A6FE79ED2A9EA7A828EF236E7E516D1309FEA033C01B87EBEF29BDEB5D44"
+      },
+      "suite": {
+        "name": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+        "tests": "13",
+        "skipped": "0",
+        "failures": "12",
+        "errors": "0",
+        "timestamp": "2026-10-18T14:16:57.576Z",
+        "hostname": "ELIYAHUOST",
+        "time": "92.597"
+      },
+      "source_archive_and_pre_post_pins": "PASS",
+      "cases": [
+        {
+          "name": "velocityForward2PrimaryStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.OutOfMemoryError: Java heap space",
+            "type": "java.lang.OutOfMemoryError"
+          }
+        },
+        {
+          "name": "velocityBaselineZeroStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<10830>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "rawPrimaryStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<2052>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "bcBaselinePrimaryStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<1129>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "profilePrimaryStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<2052>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "bcBaselineZeroStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<10830>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "velocityForward2ZeroStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.OutOfMemoryError: Java heap space",
+            "type": "java.lang.OutOfMemoryError"
+          }
+        },
+        {
+          "name": "rawZeroStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<11753>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "bcForward2ZeroStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.OutOfMemoryError: Java heap space",
+            "type": "java.lang.OutOfMemoryError"
+          }
+        },
+        {
+          "name": "velocityBaselinePrimaryStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<1129>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "profileZeroStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<11753>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "uncancelledSniperAndTruingMatchFrozenRawFields",
+          "failure": null
+        },
+        {
+          "name": "bcForward2PrimaryStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.OutOfMemoryError: Java heap space",
+            "type": "java.lang.OutOfMemoryError"
+          }
+        }
+      ]
+    },
+    {
+      "attempt": "wez-red-attempt1",
+      "runner_exit": 1,
+      "fresh": true,
+      "native_xml": {
+        "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/wez-red-attempt1-native.xml",
+        "bytes": 15478,
+        "sha256": "D3539294206386A9AD766160503E4DAA4891C6867B661534603B05AB100F9532"
+      },
+      "suite": {
+        "name": "com.eli.ballisticspec.domain.util.WezCooperativeCancellationTest",
+        "tests": "3",
+        "skipped": "0",
+        "failures": "2",
+        "errors": "0",
+        "timestamp": "2026-10-18T14:18:33.353Z",
+        "hostname": "ELIYAHUOST",
+        "time": "1.445"
+      },
+      "source_archive_and_pre_post_pins": "PASS",
+      "cases": [
+        {
+          "name": "cancelAfterRealPrepareStopsBeforeFirstContains",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL CONTOUR WORK continued after cancellation expected:<0> but was:<1000>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "uncancelledNormalAndTerrainMatchEveryFrozenImpactAndSummary",
+          "failure": null
+        },
+        {
+          "name": "cancelAfterRealContains32StopsBeforeContains33",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL CONTOUR WORK continued after cancellation expected:<0> but was:<968>",
+            "type": "java.lang.AssertionError"
+          }
+        }
+      ]
+    },
+    {
+      "attempt": "sniper-forward2-primary-red-attempt2",
+      "runner_exit": 1,
+      "fresh": true,
+      "native_xml": {
+        "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/sniper-forward2-primary-red-attempt2-native.xml",
+        "bytes": 8202,
+        "sha256": "2BC04D07C859A898D29C064501BE8454198EA7334233469BC5187042D16DD538"
+      },
+      "suite": {
+        "name": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "1",
+        "errors": "0",
+        "timestamp": "2026-10-18T14:38:17.366Z",
+        "hostname": "ELIYAHUOST",
+        "time": "4.897"
+      },
+      "source_archive_and_pre_post_pins": "PASS",
+      "cases": [
+        {
+          "name": "velocityForward2PrimaryStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<2862>",
+            "type": "java.lang.AssertionError"
+          }
+        }
+      ]
+    },
+    {
+      "attempt": "sniper-red-attempt2",
+      "runner_exit": 1,
+      "fresh": true,
+      "native_xml": {
+        "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/sniper-red-attempt2-native.xml",
+        "bytes": 89761,
+        "sha256": "9B5D568B468396DAA65E0DAC3224A41026ADB4D3D1EB8141732F9891DF8BA315"
+      },
+      "suite": {
+        "name": "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest",
+        "tests": "13",
+        "skipped": "0",
+        "failures": "12",
+        "errors": "0",
+        "timestamp": "2026-10-18T14:39:38.207Z",
+        "hostname": "ELIYAHUOST",
+        "time": "19.969"
+      },
+      "source_archive_and_pre_post_pins": "PASS",
+      "cases": [
+        {
+          "name": "velocityForward2PrimaryStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<2862>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "velocityBaselineZeroStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<10830>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "rawPrimaryStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<2052>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "bcBaselinePrimaryStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<1129>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "profilePrimaryStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<2052>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "bcBaselineZeroStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<10830>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "velocityForward2ZeroStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<27668>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "rawZeroStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<11753>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "bcForward2ZeroStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<15734>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "velocityBaselinePrimaryStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<1129>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "profileZeroStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<11753>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "uncancelledSniperAndTruingMatchFrozenRawFields",
+          "failure": null
+        },
+        {
+          "name": "bcForward2PrimaryStopsAtRealStep32",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL RK4 WORK continued after cancellation expected:<0> but was:<2067>",
+            "type": "java.lang.AssertionError"
+          }
+        }
+      ]
+    },
+    {
+      "attempt": "wez-red-attempt2",
+      "runner_exit": 1,
+      "fresh": true,
+      "native_xml": {
+        "path": "docs/audits/math/reference/cooperative-cancellation-red-v1/wez-red-attempt2-native.xml",
+        "bytes": 15479,
+        "sha256": "2717932552F134E54BD600EA060068C2A277C1472ACE7A040F2A463A7E031E29"
+      },
+      "suite": {
+        "name": "com.eli.ballisticspec.domain.util.WezCooperativeCancellationTest",
+        "tests": "3",
+        "skipped": "0",
+        "failures": "2",
+        "errors": "0",
+        "timestamp": "2026-10-18T14:40:00.114Z",
+        "hostname": "ELIYAHUOST",
+        "time": "1.358"
+      },
+      "source_archive_and_pre_post_pins": "PASS",
+      "cases": [
+        {
+          "name": "cancelAfterRealPrepareStopsBeforeFirstContains",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL CONTOUR WORK continued after cancellation expected:<0> but was:<1000>",
+            "type": "java.lang.AssertionError"
+          }
+        },
+        {
+          "name": "uncancelledNormalAndTerrainMatchEveryFrozenImpactAndSummary",
+          "failure": null
+        },
+        {
+          "name": "cancelAfterRealContains32StopsBeforeContains33",
+          "failure": {
+            "message": "java.lang.AssertionError: REAL CONTOUR WORK continued after cancellation expected:<0> but was:<968>",
+            "type": "java.lang.AssertionError"
+          }
+        }
+      ]
+    }
+  ],
+  "fixture_exact_single_payload_extraction": true,
+  "fixture_pin": {
+    "path": "core/domain/src/test/resources/cooperative-cancellation/uncancelled-v1.json",
+    "bytes": 229834,
+    "sha256": "804D346619C1537FB87604EEC7F71D0898997EFB4BFFFDB90D4D6A9AB0DDBD31"
+  },
+  "current_tests": [
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/SniperCooperativeCancellationTest.kt",
+      "bytes": 16536,
+      "sha256": "FAB9F78F70E6C71282C8FE202B3119CEA9B35A01569CC445323A61F24ED1F494"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/util/WezCooperativeCancellationTest.kt",
+      "bytes": 3837,
+      "sha256": "1E6871DEA53B61CC2CF891B202D7BE82605F55E46AFA1750DBFE673BA0FB5729"
+    }
+  ],
+  "final_sniper_markers": 12,
+  "final_sniper_extra_work_range": [
+    1129,
+    27668
+  ],
+  "final_actual_work_defect_reproductions": 14,
+  "final_compatibility_passes": 2,
+  "historical_helper_pins": "Verified in each archived context; not assumed equal to later helper revisions",
+  "application_tests_executed_by_documentation_phase": 0,
+  "scientific_accuracy": "NOT_ASSESSED"
+}

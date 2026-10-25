@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "parser": {
+    "command": "System.Management.Automation.Language.Parser.ParseFile(capture-direct.ps1)",
+    "result": "PASS",
+    "exitCode": 0,
+    "output": "Capture helper parser PASS"
+  },
+  "runnerPlan": {
+    "command": "& ./scripts/agent/run_test.ps1 -Module :app -Class ParameterExplanationPhysicalCopyTest -Plan -q",
+    "result": "PASS",
+    "exitCode": 0,
+    "route": {
+      "Module": ":app",
+      "Kind": "unit",
+      "Task": ":app:testDebugUnitTest",
+      "Arguments": [
+        ":app:testDebugUnitTest",
+        "--tests",
+        "ParameterExplanationPhysicalCopyTest",
+        "-q"
+      ]
+    }
+  },
+  "qualification": "Parser and routing only. No Gradle process, test execution, native compilation, or resource compilation."
+}

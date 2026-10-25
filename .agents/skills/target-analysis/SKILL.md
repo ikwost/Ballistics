@@ -17,3 +17,5 @@ Preserve image/display coordinate conversions and current mode/dirty state. Insp
 ## Verification
 
 Review APP-01/APP-08, then run targeted target state, coordinate, and crop tests for changed behavior; device crop inspection needs fresh evidence.
+
+Optional supplements when installed (local OKF contracts take precedence): compose-canvas-gestures, camerax, compose-performance.

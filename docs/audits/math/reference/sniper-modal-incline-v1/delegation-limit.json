@@ -1,0 +1,10 @@
+{
+  "agent": "/root/archive_review",
+  "phase": "Approved field fixture hypothesis2 implementation",
+  "outcome": "SERVICE_USAGE_LIMIT",
+  "reported_reason": "Agent usage limit;service offered later retry or account upgrade",
+  "retry_attempts": 0,
+  "partial_edits": "None;parent rechecked source still DE5CAE6CA214CB2112FC267ACEA454430EEEC1FF6CA2E96D2F6FC8DC881124F8",
+  "continuation": "Parent owns sole writer and implements already independently reviewed bounded plan locally;no upgrade,purchase or alternative-agent retry",
+  "independent_review": "Existing source/hypothesis review receipts retained;new final review must be reported separately and not fabricated"
+}

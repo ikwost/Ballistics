@@ -1,0 +1,21 @@
+{
+  "command_argv": [
+    "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\.venv-math\\Scripts\\python.exe",
+    "-B",
+    "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\docs\\audits\\math\\reference\\wez-wind-reference-capture-correction-v1\\test_reference_aggregation.py"
+  ],
+  "cwd": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec",
+  "started_utc": "2026-10-16T09:07:40.078870+00:00",
+  "ended_utc": "2026-10-16T09:07:40.643000+00:00",
+  "native_exit_code": 0,
+  "preexecution_pins_unchanged": true,
+  "stdout_pin": {
+    "bytes": 1172,
+    "sha256": "C0E0D699A1B9EBBA0BCF537D4CA12A171057CFB95903ABF3CE1B54F0BFFB7336"
+  },
+  "stderr_pin": {
+    "bytes": 985,
+    "sha256": "F42215E21FE27D4522917C6E0B9ACD6EC66D624207157AF2E800B7906932D6AF"
+  },
+  "scope": "Stdlib aggregation unit tests only; no scientific generator import/execution, SciPy/ODE/native/app/device process"
+}

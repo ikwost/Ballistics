@@ -1,0 +1,200 @@
+{
+  "checks": {
+    "all_anchors_present": true,
+    "all_current_source_hashes_match": true,
+    "all_ids_known": true,
+    "all_inherited_ids_retained": true,
+    "archive_exact_inventory_and_payloads": true,
+    "post_archive_source_hashes_stable": true,
+    "unique_source_rows": true,
+    "utf8_no_bom": true
+  },
+  "index_generation": "NOT_RUN",
+  "inputs": [
+    {
+      "bytes": 134654,
+      "path": "docs/audits/math/inventory.md",
+      "sha256": "8eae6d549dc6c05b45ae4df545cda52b1d82eeddf5fa606c4657b7e825d25079"
+    },
+    {
+      "bytes": 933651,
+      "path": "docs/audits/math/source-scan-routing.json",
+      "sha256": "7a0060d9e077a1a78d97be685aa494a595099c93d366594b7a022415fb9fea70"
+    },
+    {
+      "bytes": 7247,
+      "path": "docs/audits/math/reference/cooperative-cancellation-green-v1/self-review.json",
+      "sha256": "b846d05b6684020f4b2efe9ed330b9a8c895c995971f33bb211dc0eae5148604"
+    },
+    {
+      "bytes": 1795,
+      "path": "docs/audits/math/reference/cooperative-cancellation-green-v1/parent-review-provenance.json",
+      "sha256": "7055ac8a8429f8b691d7c2b0d48d20b10c318d7c4302e476fe50c4db11fff832"
+    },
+    {
+      "bytes": 625,
+      "path": "docs/audits/math/reference/countdown-elapsed-v1/parent-review-provenance.json",
+      "sha256": "53dbc4048419f0c314a7a4178f660c01e9aa4a9854e82a3a5abba67a64261de3"
+    }
+  ],
+  "limits": [
+    "Source routing only; no scientific, empirical, universal correctness or release approval",
+    "Fresh source reads in a reused HIGH context; no fresh-context claim",
+    "Cancellation162 and countdown56 native results are attributed bounded historical receipts; no native rerun here",
+    "Changed solver/vector/WEZ performance remains NOT_RUN for current sources",
+    "Physical work deferred; protected stop boundaries and withdrawn claims preserved"
+  ],
+  "native_execution": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "recorded_utc": "2026-10-19T06:03:43.412787+00:00",
+  "review": {
+    "bytes": 17612,
+    "path": "docs/audits/math/reference/final-source-routing-v2/numerical-whole-file-review.json",
+    "sha256": "0102a3436cb6c3e6a9d7bbe4fc29e0b8b4276a479bb34ea0b08ac01508bbd0dd"
+  },
+  "reviewer": "/root/consolidation_high_preflight",
+  "route_delta": [
+    {
+      "added_ids": [
+        "O02",
+        "O03"
+      ],
+      "classification": "reviewed_replacement",
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
+      "removed_ids": []
+    },
+    {
+      "added_ids": [
+        "O02",
+        "O03"
+      ],
+      "classification": "reviewed_replacement",
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt",
+      "removed_ids": []
+    },
+    {
+      "added_ids": [
+        "O03"
+      ],
+      "classification": "reviewed_replacement",
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+      "removed_ids": []
+    },
+    {
+      "added_ids": [],
+      "classification": "reviewed_replacement",
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt",
+      "removed_ids": []
+    },
+    {
+      "added_ids": [],
+      "classification": "reviewed_replacement",
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SimulateWezHitProbabilityUseCase.kt",
+      "removed_ids": []
+    },
+    {
+      "added_ids": [],
+      "classification": "reviewed_replacement",
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ValidateTrajectoryTruingUseCase.kt",
+      "removed_ids": []
+    },
+    {
+      "added_ids": [],
+      "classification": "reviewed_replacement",
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+      "removed_ids": []
+    },
+    {
+      "added_ids": [
+        "W24"
+      ],
+      "classification": "reviewed_replacement",
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/di/SniperFeatureModule.kt",
+      "removed_ids": []
+    },
+    {
+      "added_ids": [
+        "W24"
+      ],
+      "classification": "new",
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/StageCountdownClock.kt",
+      "removed_ids": []
+    },
+    {
+      "added_ids": [
+        "W24"
+      ],
+      "classification": "new",
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/StageCountdownController.kt",
+      "removed_ids": []
+    }
+  ],
+  "schema_version": 1,
+  "source_archive": {
+    "bytes": 36549,
+    "path": "docs/audits/math/reference/final-source-routing-v2/numerical-sources.zip",
+    "sha256": "8fde70d901e50e80661b16ee7f05bd490209a34a4b00140ffe181a4c2b213f6a"
+  },
+  "source_count": 10,
+  "source_pins": [
+    {
+      "bytes": 28876,
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
+      "sha256": "e9697f8f3e81a2a98a33e707ca8044738481a3f832c905496654c26177fe3b95"
+    },
+    {
+      "bytes": 29341,
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt",
+      "sha256": "a3f4fc96ad31953e8f08307228e746784c2dbf9ba4ac8edd392b44d1913a6ec9"
+    },
+    {
+      "bytes": 18939,
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+      "sha256": "a5ebfc8a47c66ac32b218bf1e2ab87b38fc1fece0ce1066b3bea8c52e410c71b"
+    },
+    {
+      "bytes": 5401,
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt",
+      "sha256": "4e9dd0a93293d82952e898bc9a5201e7133f0ed1a47ef9463cef2c9daebc8ef2"
+    },
+    {
+      "bytes": 1475,
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SimulateWezHitProbabilityUseCase.kt",
+      "sha256": "207b70df7e168c517f8f14e0afe6ba4ef7d34b2d58854afcf0e97254461534d7"
+    },
+    {
+      "bytes": 12047,
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ValidateTrajectoryTruingUseCase.kt",
+      "sha256": "123c53f41a8fe896c2c438dea6cc46eb16828c5191216295d63e1fe86ec2abc2"
+    },
+    {
+      "bytes": 52956,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+      "sha256": "d959460e0a02230cf0184832294f035289cb5096fac1f1e97b077a6afb9b12d7"
+    },
+    {
+      "bytes": 2349,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/di/SniperFeatureModule.kt",
+      "sha256": "8840a9423dbd52ec37536a7671ba0058385e9716e8bb273119c50ab8800af291"
+    },
+    {
+      "bytes": 371,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/StageCountdownClock.kt",
+      "sha256": "3d26f0df71fa81f25d0382387d7eb754bcde89740b2ee262cbe286e55fc3cc45"
+    },
+    {
+      "bytes": 2571,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/StageCountdownController.kt",
+      "sha256": "205b930da7af43e3884bbcbdfb9dc51c02b10f79c06534ce7d3f8a9925b02d2e"
+    }
+  ],
+  "status": "PASS_SOURCE_ROUTING_PROOF_CHECKS",
+  "transcription": {
+    "artifact_byte_identity": "SHA256 of the newly authored local physical file only; not historical mailbox bytes",
+    "context": "Retained HIGH reviewer context reused after fresh-agent creation was unavailable",
+    "origin": "Prior final-channel ten-row approval from this same reviewer, manually transcribed into the new JSON; row content preserved",
+    "original_message_byte_identity": "UNAVAILABLE"
+  },
+  "whole_file_line_count": 3422,
+  "writer_scope": "Only new numerical proof artifacts in final-source-routing-v2; no production, routing, canonical matrix, authority or index writes"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "historical_manifest": "docs/audits/math/reference/w15-label-cache-reg-v1/review-packet.json",
+    "historical_manifest_sha256": "dbcfe06c2c54278e62cc4ca2700e82dacfa04a6191a95e87f35fed1cb4d3df20",
+    "original_path": "app/src/test/java/com/eli/ballisticspec/ui/ballistics/BallisticTrajectoryChartCacheRetentionTest.kt",
+    "sha256": "dd4015c666ee2c7bd243f3ed98a0009efeb127c369c28bb23597948d6c3447b5",
+    "snapshot": "docs/audits/math/reference/w15-label-cache-repair-v1/historical-BallisticTrajectoryChartCacheRetentionTest.kt"
+  },
+  {
+    "historical_manifest": "docs/audits/math/reference/w15-label-cache-reg-v1/review-packet.json",
+    "historical_manifest_sha256": "dbcfe06c2c54278e62cc4ca2700e82dacfa04a6191a95e87f35fed1cb4d3df20",
+    "original_path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/chart/BallisticTrajectoryChart.kt",
+    "sha256": "2d12e2730dd949017c44aaf58e3541417debfd78c573e7fc7b2ac8e29e639868",
+    "snapshot": "docs/audits/math/reference/w15-label-cache-repair-v1/historical-BallisticTrajectoryChart.kt"
+  },
+  {
+    "historical_manifest": "docs/audits/math/reference/w15-label-cache-reg-v1/review-packet.json",
+    "historical_manifest_sha256": "dbcfe06c2c54278e62cc4ca2700e82dacfa04a6191a95e87f35fed1cb4d3df20",
+    "original_path": "docs/audits/math/reference/nondevice-continuation-v1/index.md",
+    "sha256": "bdeccc88009e4d9ec6830593e78a691b816967f7a0977b63dd8f73284761c7ee",
+    "snapshot": "docs/audits/math/reference/w15-label-cache-repair-v1/historical-index.snapshot"
+  },
+  {
+    "historical_manifest": "docs/audits/math/reference/w15-label-cache-reg-v1/review-packet.json",
+    "historical_manifest_sha256": "dbcfe06c2c54278e62cc4ca2700e82dacfa04a6191a95e87f35fed1cb4d3df20",
+    "original_path": "docs/audits/math/reference/nondevice-continuation-v1/progress-checklist.md",
+    "sha256": "aa2285c49c1f5151587cf0082e22a575c9f560c26daf9b767494289910ae5b8e",
+    "snapshot": "docs/audits/math/reference/w15-label-cache-repair-v1/historical-progress-checklist.snapshot"
+  }
+]

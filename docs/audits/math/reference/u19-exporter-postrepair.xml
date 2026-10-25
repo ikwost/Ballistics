@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.ui.ballistics.BallisticTableExporterTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-07T12:45:06.842Z" hostname="ELIYAHUOST" time="3.025">
+  <properties/>
+  <testcase name="exportTableBitmap creates valid cached png file" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableExporterTest" time="2.254"/>
+  <testcase name="liveMetricCsvLabelsActualFieldsAndPreservesFractionalDistance" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableExporterTest" time="0.061"/>
+  <testcase name="exportToRfc4180Csv enforces Locale US decimal dot under European locale" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableExporterTest" time="0.021"/>
+  <testcase name="emptyLiveCsvRetainsUnitHeaderAndSelectedEnumOrder" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableExporterTest" time="0.028"/>
+  <testcase name="liveImperialCsvLabelsActualFieldsAndPreservesFractionalDistance" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableExporterTest" time="0.038"/>
+  <testcase name="pendingSelectedUnitDoesNotRelabelExistingResultSnapshot" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableExporterTest" time="0.021"/>
+  <testcase name="exportTableCsv creates valid cached csv file" classname="com.eli.ballisticspec.ui.ballistics.BallisticTableExporterTest" time="0.028"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "inherited_count": 11918,
+  "unchanged_count": 11911,
+  "changed": [
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SimulateWezHitProbabilityUseCase.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ValidateTrajectoryTruingUseCase.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt",
+    "docs/audits/math/reference/index.md"
+  ],
+  "added": [],
+  "missing": [],
+  "head_index_shared_indexes_staged_unchanged": true,
+  "actual_unstaged_equals_baseline": false,
+  "actual_unstaged_equals_after_native": true,
+  "all_preexisting_owned_bytes_unchanged": true,
+  "external_archive": {
+    "path": "docs/audits/math/reference/cooperative-cancellation-green-v1/final-external-payloads.zip",
+    "bytes": 99957,
+    "sha256": "EC65D2DF051BB785CFA1E432D4908DB1D005C6160DA2920DD6D32DB4106E6796"
+  },
+  "external_archive_payloads_verified": true,
+  "native_tests": "162 PASS across 22 selected classes; no reruns during documentation phase",
+  "independent_review": "PASS; original mailbox bytes UNAVAILABLE; TEMP reread NOT_RUN permission denied",
+  "freeze_rule": "Manifest and sidecar excluded to avoid self-reference. No owned writes after freeze; raw manifest, sidecar and every owned/external record verified read-only."
+}

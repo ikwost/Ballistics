@@ -1,0 +1,18 @@
+{
+  "local_metadata": "PASS",
+  "local_issues": [],
+  "discovery_render": "PASS (existing okf.render_index; two affected indexes only)",
+  "reference_navigation_before": {
+    "path": "docs/audits/math/reference/index.md",
+    "bytes": 5979,
+    "sha256": "5D962FC1FEF2AAC1197381DB437922899E39AA53F2DF09DBECD81EFD0F0CE560"
+  },
+  "reference_navigation_after": {
+    "path": "docs/audits/math/reference/index.md",
+    "bytes": 6081,
+    "sha256": "79400D141167F9DA737BDAE0010A7566713605AF134569AA4FBD7252C713227D"
+  },
+  "ordinary_verify_docs": "NOT_RUN (inherited FAIL38; no repair in scope)",
+  "independent_join": "NOT_RUN",
+  "native": "NOT_RUN"
+}

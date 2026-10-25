@@ -1,0 +1,30 @@
+{
+  "documentation": {
+    "command": "& ./scripts/agent/verify_docs.ps1",
+    "exit": 1,
+    "outcome": "FAIL",
+    "baselineFailure": "shared-unit-regression-v1/current-freshness-runner.txt unclosed fence",
+    "capture": "verify-docs-final.txt"
+  },
+  "okf": {
+    "command": "& ./scripts/agent/verify_okf.ps1",
+    "exit": 1,
+    "outcome": "FAIL",
+    "profileConcepts": 55,
+    "profileFailures": 0,
+    "baselineFailure": "target-async-repair-v1/index.md stale",
+    "capture": "verify-okf-final.txt"
+  },
+  "helperRegressions": {
+    "outcome": "NOT_RUN",
+    "reason": "Repository helper behavior unchanged"
+  },
+  "localization": {
+    "outcome": "NOT_RUN",
+    "reason": "Resources unchanged"
+  },
+  "deviceScientificWiderApp": {
+    "outcome": "NOT_RUN",
+    "reason": "Outside bounded software verification scope"
+  }
+}

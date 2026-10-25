@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.eli.ballisticspec.shottimer.ui.state.ShotTimerConfigManagerTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-10-05T21:05:33.229Z" hostname="ELIYAHUOST" time="0.115">
+  <properties/>
+  <testcase name="testDefaultValues" classname="com.eli.ballisticspec.shottimer.ui.state.ShotTimerConfigManagerTest" time="0.022"/>
+  <testcase name="nonfiniteSensitivityLeavesConfigAndSavedStateUnchanged" classname="com.eli.ballisticspec.shottimer.ui.state.ShotTimerConfigManagerTest" time="0.065"/>
+  <testcase name="testGunTypePresetSelection" classname="com.eli.ballisticspec.shottimer.ui.state.ShotTimerConfigManagerTest" time="0.015"/>
+  <testcase name="restoredNegativeTimingValuesUseSafeDefaultsAndKeepValidSensitivity" classname="com.eli.ballisticspec.shottimer.ui.state.ShotTimerConfigManagerTest" time="0.002"/>
+  <testcase name="testCustomDrillPreservesCustomParTime" classname="com.eli.ballisticspec.shottimer.ui.state.ShotTimerConfigManagerTest" time="0.001"/>
+  <testcase name="negativeLockoutLeavesConfigAndSavedStateUnchanged" classname="com.eli.ballisticspec.shottimer.ui.state.ShotTimerConfigManagerTest" time="0.002"/>
+  <testcase name="testUpdatingConfigUpdatesSavedStateHandleAndFlow" classname="com.eli.ballisticspec.shottimer.ui.state.ShotTimerConfigManagerTest" time="0.002"/>
+  <testcase name="negativeParTimeLeavesConfigAndSavedStateUnchanged" classname="com.eli.ballisticspec.shottimer.ui.state.ShotTimerConfigManagerTest" time="0.001"/>
+  <testcase name="testSwitchingFromPresetToFreePracticeClearsParTime" classname="com.eli.ballisticspec.shottimer.ui.state.ShotTimerConfigManagerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

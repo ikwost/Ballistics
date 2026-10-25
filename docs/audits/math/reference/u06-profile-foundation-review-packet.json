@@ -1,0 +1,149 @@
+{
+  "checkpoint": "2026-10-07",
+  "scope": "U06 bounded profile-save and Add-node unit foundation; high source/math/test review PASS",
+  "baseline": {
+    "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCase.kt": "621E9234B96F121CF4326A35887A885C8748A8A861F65BF7430C08DE3963C652",
+    "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt": "3233851443A743537FF3D3EDBF66DE6D7C1A87DA7F95C60DE967D4751C8670B5",
+    "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticAmmunitionBallisticsSection.kt": "0EE286ECA2DEF72FDD1348B964785EC56C76A6D437EE6FAAA02F83D500926298"
+  },
+  "files": [
+    {
+      "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCase.kt",
+      "sha256": "0AFFB4832D01D33DBC47087F600674E8AA8D3F5AD16EAEB01230D036AEE85DAD"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt",
+      "sha256": "2F684731D7893A246B2C84EE7D49A5E161A541F4D3D2B93F710DF4B103088BAB"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/BallisticAmmunitionBallisticsSection.kt",
+      "sha256": "E2413C59B1EB6B82768B99DE5972FC0BD2E6293B210EF5B059B98A867FCBE086"
+    },
+    {
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/MvTemperatureNodeDefaults.kt",
+      "sha256": "633E65DE5953F4AFE5DC7AC96B23D950CF9E223EEC9C1238237FDC27866CEDD7"
+    },
+    {
+      "path": "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCaseTest.kt",
+      "sha256": "8850B5A87A75C055B23075B7E6BF448BA37AD3487E663DC88895D8539180BBC3"
+    },
+    {
+      "path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt",
+      "sha256": "B2A15551B5AEBAEFF9127722CAAA8E0E80ED013708CF66FB1C73CFD5C1EF3F59"
+    },
+    {
+      "path": "app/src/test/java/com/eli/ballisticspec/ui/favorites/MvTemperatureNodeButtonTest.kt",
+      "sha256": "5661483C312BD183D20A3205ABD7BE3D83082A8595C625BBB7C3618AEBDE397D"
+    }
+  ],
+  "evidence": [
+    {
+      "file": "u06-mv-node-button-postrepair.xml",
+      "sha256": "F03E269CD70309EFB0EE5DD376815B35D1816C791836AA06A1C99DEC62F1B0D5",
+      "name": "com.eli.ballisticspec.ui.favorites.MvTemperatureNodeButtonTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:29:07.976Z",
+      "hostname": "ELIYAHUOST",
+      "time": "4.975"
+    },
+    {
+      "file": "u06-mv-node-button-prerepair.xml",
+      "sha256": "AA225FD5FC2AEE944B429A112B32662A1BB332247E334128B83FFE3E1330B5F3",
+      "name": "com.eli.ballisticspec.ui.favorites.MvTemperatureNodeButtonTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "1",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:27:00.482Z",
+      "hostname": "ELIYAHUOST",
+      "time": "5.46"
+    },
+    {
+      "file": "u06-profile-save-postrepair.xml",
+      "sha256": "24B973EA37C1ED2DD5B5770F44CF2F892C68B43701FA654E5CFE959005E7B715",
+      "name": "com.eli.ballisticspec.domain.usecase.SaveFavoriteProfileUseCaseTest",
+      "tests": "13",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:28:16.114Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.202"
+    },
+    {
+      "file": "u06-profile-save-prerepair.xml",
+      "sha256": "A73F9F149D4288DE27EF8B99818D297339D6DDD01C3D81682F7DC60D0CAD6492",
+      "name": "com.eli.ballisticspec.domain.usecase.SaveFavoriteProfileUseCaseTest",
+      "tests": "13",
+      "skipped": "0",
+      "failures": "4",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:24:41.580Z",
+      "hostname": "ELIYAHUOST",
+      "time": "0.218"
+    },
+    {
+      "file": "u06-profile-viewmodel-postrepair.xml",
+      "sha256": "14026610CAB5937DAE0C94EF08CAB1843E0AEC42CA1706FE69D61DE332CA4A4E",
+      "name": "com.eli.ballisticspec.ui.favorites.AddEditProfileViewModelTest",
+      "tests": "30",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:29:02.505Z",
+      "hostname": "ELIYAHUOST",
+      "time": "3.016"
+    },
+    {
+      "file": "u06-profile-viewmodel-prerepair.xml",
+      "sha256": "440BDDCAD48FBD9CBC6B8E03183039EF8851CD4F3B716411EA7FCC55AE8B9BC5",
+      "name": "com.eli.ballisticspec.ui.favorites.AddEditProfileViewModelTest",
+      "tests": "30",
+      "skipped": "0",
+      "failures": "3",
+      "errors": "0",
+      "timestamp": "2026-10-07T07:26:17.028Z",
+      "hostname": "ELIYAHUOST",
+      "time": "2.946"
+    }
+  ],
+  "productionContract": [
+    "ProfileInput raw velocity retains its unit tag; ViewModel supplies METERS_PER_SECOND for metric raw 800 rather than default FPS.",
+    "Validate raw tagged distance with Float.toString, not rounded UI display; existing meters 1..2743 and yards 1..3000 ranges stay unchanged.",
+    "All existing advanced validator arguments come from ProfileInput. Persisted meter offsets multiply by 100 for the inclusive -100..100 cm validation boundary.",
+    "Separate finite latitude -90..90 degrees and finite nonnegative riser guards apply. Existing DatabaseError presents generic failed save because the sealed API has no advanced validation category.",
+    "Invalid requests reject before repository save or activation. No validator range, serialized schema, public API or resource change.",
+    "Edit lookup preserves exactly dragModelName, powderTempSensitivityFpsPerF, trueClickValueRatio and defaultReticleId absent from ProfileInput; new-profile defaults stay unchanged.",
+    "Normal edit and saved-draft restoration load uneditable zeroLatitude from the existing profile. No new serialized draft field or unrelated editable zero-field preservation.",
+    "The actual Add-node button consumes defaultMvTemperatureNode: metric 800 m/s -> 2624.671916 FPS, absolute tolerance 0.001 FPS; imperial 2800 FPS stays unchanged. Node temperature is 15 C by default, or previous 25 C + 10 -> 35 C.",
+    "Blank optional bullet grains remain valid; W01 blank-grain behavior is untouched."
+  ],
+  "evidenceQualifications": [
+    "Domain RED: 13 tests, 4 failures. Grouped cases stop at their first failure; this is not 51 independent RED requests. GREEN: 13/13 covers 51 nonfinite advanced requests over 17 numeric fields, required positive inputs, supported boundaries, no-write counters and corrected-request recovery.",
+    "Actual ViewModel RED 30/3 failures -> GREEN 30/30. The first fixture compile typo referenced a nonexistent metadata property and produced no test execution; it was corrected to existing tagged raw metadata.",
+    "Actual SDK 34 Compose Add-node click/callback RED 2/1 failure -> GREEN 2/2. Independent expected metric conversion verifies the active button path, not just a helper."
+  ],
+  "remaining": [
+    "Legacy advanced-input failures reuse generic DatabaseError for compatibility; the category does not mean a database operation failed.",
+    "Title read/check/write and multi-store auto-activation remain non-atomic APP-02/APP-09 work. Concurrent uniqueness and failure rollback are not repaired.",
+    "Other editable existing zero fields and their draft preservation remain a separate unresolved lead.",
+    "Node validity, duplicates and interpolation B13, and B13/U06 temperature-node consumption gap, remain open. No solver wiring before temperature context is resolved.",
+    "The unparseable new-node velocity fallback of 2800 FPS remains. Node range and nonfinite validation are not introduced.",
+    "Empirical profile/chronograph calibration and hardware behavior are not certified. Device/emulator/ARTEMIS/commit were not run.",
+    "Timing and allocation were not measured. Existing-profile scans plus metadata lookup are O(n); default node creation is O(1)."
+  ],
+  "frozenModelInterfaces": [
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/ProfileInput.kt",
+      "sha256": "2DA8CEC4661E5050E93FA6E8FC015FF927E76E6357B655845466CF35F16F1DE4"
+    },
+    {
+      "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/ShootingProfile.kt",
+      "sha256": "C0A1166F31B80D959097C7371FC3DBBC97C18E31170BA71D945B5A563CB121C4"
+    }
+  ],
+  "review": "PASS: prior bounded U06 foundation source/math/test and final documentation high review. Historical source hashes retain that stage; later zero-init correction has a separate packet."
+}

@@ -1,0 +1,13 @@
+--- docs/features/target-analysis.md before
++++ docs/features/target-analysis.md appended
+@@ -47,3 +47,10 @@
+ [T17/T04 checkpoint](../audits/math/report.md#t17-and-t04-physical-direction-glyph-checkpoint-2026-10-10) records the bounded physical-glyph repair. Full turret LEFT/RIGHT prescriptions, compact wind arrows, CW/CCW turret guidance and photo clockwise rotation use Filled icons independent of ambient RTL. CCW still explicitly flips RotateRight; navigation Undo remains AutoMirrored. Up/down, confirmation state/callbacks, image coordinates, layout and all existing numerical calculations are preserved. The +/-7 fixtures are displayed prescriptions; tapping a turret confirms rather than adjusting a signed count.
+ 
+ Actual controlled SDK34 desktop native 12 regressions and existing rotation 3/normalized transform 4 tests pass. This includes baseline-PASS confirmation callbacks and photo callback 90/180 with positive canvas bounds; it does not repair or redefine zero-canvas rotation/reinitialization. Only output capture prefixes differ between adequate RED/GREEN assertions. No resources, public API, schema, quantization or calibration math change occurs. Physical device/touch/full-language integration and UI timing/allocation remain NOT_RUN; broader APP-01/APP-08 and numerical audit policies remain open.
++
++
++## Nearest calibration pin in image space, 2026-10-10
++
++In CALIBRATE_SCALE, CanvasTap passes the captured image width/height aspect to the explicit image-aware PlaceCalibrationPointUseCase overload. For supported finite normalized points and positive finite aspect, x differences are scaled by aspect before squared-distance comparison; both operands are promoted before subtraction. Ties select P1 and first/second pin placement is unchanged. Positive .005 aspect is supported without the setter's .01 floor being imposed on this helper. The existing two-argument overload preserves its original normalized Euclidean behavior and signature.
++
++[T05 checkpoint](../audits/math/report.md#t05-image-space-calibration-pin-checkpoint-2026-10-10) records actual landscape/portrait failures, unchanged VM 27 PASS and core 11 PASS including seven new references. This repair does not change the 5 px reference-separation threshold, coordinate transforms, invalid-point/aspect, rotation or reinitialization policy. Desktop unit/state evidence does not certify physical calibration accuracy or physical-device interaction; those checks remain NOT_RUN.
