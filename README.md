@@ -68,14 +68,14 @@ This checkout has no LICENSE file; the previous unverified license badge was rem
 * **Tactical Break-Even Analytics**: Calculations estimating split-time tradeoffs required to justify make-up shots on misses or extra aim time for Alpha vs Charlie hits.
 
 ### 6. Sniper Mode Tactical HUD & Vector Reticle
-* **3DOF Ballistics**: A 3-degree-of-freedom point-mass solver incorporating station pressure, humidity-dependent density altitude and sound speed (live trajectory drag still uses dry pressure/temperature density), powder temperature sensitivity, rifle cant tilt correction, and transonic boundary determination ($0.8 \le \text{Mach} \le 1.2$).
+* **3DOF Ballistics**: A 3-degree-of-freedom point-mass solver incorporating station pressure, humidity-dependent density altitude, sound speed, and moist-air density in live RK4 trajectory integration, plus powder temperature sensitivity, rifle cant tilt correction, and transonic boundary determination ($0.8 \le \text{Mach} \le 1.2$).
 * **Interactive Reticle Canvas**: Hardware-accelerated vector reticle rendering (MIL / MOA stadia lines, Christmas tree wind hold dots, dynamic Point of Aim holdover indicator).
 * **Weapon Employment Zone (WEZ) Simulation**: Monte Carlo stochastic simulation ($N=1000$ iterations) perturbing muzzle velocity, wind, range estimation, and rifle dispersion to compute an estimated hit probability percentage against target silhouettes, with a Wilson 95% confidence interval. Sampling remains fixed rather than adaptive.
 * **Trajectory Truing & Target Milling**: Empirical muzzle velocity / BC calibration at transonic distance, and stadiametric range calculation from subtended reticle MIL measurements.
 
 ### 7. Profiles & Preferences
 * **Firearm & Ammo Profiles**: Save custom rifles, calibers, bullet weights (grains), ballistic coefficients (G1), and muzzle velocities.
-* **Granular Unit Orthogonality**: Eleven physical unit preferences, including grains/grams and environmental units. The original scale, distance, turret and velocity controls synchronize repositories sequentially; added granular controls update settings directly (see implementation status).
+* **Granular Unit Orthogonality**: Eleven physical unit preferences, including grains/grams, bullet dimensions, energy, wind speed, and environmental units. The original scale, distance, turret and velocity controls synchronize repositories sequentially; added granular controls update settings directly and drive display/input formatting across Favorites, Sniper HUD, Match Management, Shot Timer, and Trajectory Table readouts while preserving canonical storage (see [Unit System](docs/architecture/unit-system.md) and [Implementation Status](docs/architecture/implementation-status.md)).
 
 Match Management also supports sector/stage creation, listing and deletion, default DOPE cards, target entries, and compressed payload import/export. Loading a stage currently opens Sniper Mode without transferring its entries. Optional online weather uses fixed coordinates; phone sensor inputs and partial BLE paths have separate limitations. See [Match Management](docs/features/match-management.md) and [Sniper Mode](docs/features/sniper-mode.md).
 
@@ -119,9 +119,11 @@ Browse the curated contracts and architecture decisions in `docs/`:
 - [Ballistic Table](docs/features/ballistic-table.md): Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
 - [Shot Timer & Acoustic DSP](docs/features/shot-timer.md): Real-time acoustic shot timer, split analytics, and drill history.
 - [Hit Factor Scoring](docs/features/hit-factor.md): Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs.
+- [Match Management](docs/features/match-management.md): Sector/stage creation, listing/deletion, DOPE cards, import/export, and Sniper HUD stage handoff boundaries.
 - [Sniper Mode HUD & WEZ](docs/features/sniper-mode.md): Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing.
 - [Favorites & Profiles](docs/features/favorites-profiles.md): Firearm and ammunition profile management and active configuration selection.
 - [Settings & Unit System](docs/features/settings-prefs.md): Global unit preferences, top bar customization, visual canvas styles, and locale settings.
+- [Unit System Contract](docs/architecture/unit-system.md): Shipped physical unit dimensions, synchronization order, and storage meanings.
 - [UI Navigation & Deep Links](docs/architecture/ui-navigation.md): Navigation3 backstack scenes, NavKey destinations, modal transitions, and deep link contracts.
 - [Design System & UI Components](docs/architecture/design-system.md): Material 3 theme tokens, typography, atomic UI components, and numeric field synchronization.
 - [Data Layer & Multi-Module](docs/architecture/data-layer.md): Dependency boundaries, persistence tiers, Room, and typed JSON DataStore.

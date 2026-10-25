@@ -24,7 +24,7 @@ Saving and selection use existing use cases. Dirty forms require discard
 confirmation. Active calibration, a saved profile, and a saved target summary are
 different state. See [data lifetime](../architecture/data-layer.md).
 
-Profile names now use the [normalized uniqueness contract](../profile-name-uniqueness.md).
+Profile names now use the [normalized uniqueness contract](../reports/profile-name-uniqueness.md).
 Save checks at most 50 raw UTF-16 code units before trimming. Supported DAO writes
 recompute an NFC/ROOT-lowercase/NFC key, and a unique index on that stored key
 backs the transaction check. Sessions use NULL keys and may share titles. Same-ID
@@ -111,7 +111,7 @@ reselection, wider races, durable recovery and physical deletion are not proven.
 
 ## Favorites image retention supersession, 2026-10-20
 
-The [image safety repair](../favorites-image-retention-repair.md) supersedes the
+The [image safety repair](../reports/favorites-image-retention-repair.md) supersedes the
 older OPEN Favorites cleanup-admission finding above. Save and Discard no longer
 submit destructive cleanup for form image URIs; Reset retains them as well.
 Arbitrary URI strings do not establish exclusive temporary-file ownership.
@@ -122,7 +122,7 @@ accumulate and Android can still evict cached photos. Durable storage and safe
 garbage collection remain separate work. Original failed results remain historical.
 ## File-backed storage reopen checkpoint, 2026-10-20
 
-[Storage verification](../persistence-reopen-verification.md) adds eight real-file
+[Storage verification](../reports/persistence-reopen-verification.md) adds eight real-file
 host persistence cases; four named suites pass 17 unique tests including existing
 protection. Native Room close/reopen preserves complete tagged profile records,
 selection, edits and deletion fallback. Independently closed/recreated typed JSON
@@ -134,7 +134,7 @@ This is bounded host storage evidence, not cross-store atomicity or device closu
 
 ## Independent bullet weight display checkpoint, 2026-10-20
 
-The [Favorites weight editor](../favorites-bullet-weight-units.md) follows the
+The [Favorites weight editor](../reports/favorites-bullet-weight-units.md) follows the
 grains/grams preference independently of distance/velocity. It retains raw display
 text and callback ownership separately from canonical grain storage. Actual gram
 edits use existing validation/stability/save paths; untouched display or a unit
@@ -146,7 +146,7 @@ read-only displays and export policies remain separately scoped.
 
 ## Independent environment input checkpoint, 2026-10-20
 
-[Zero atmosphere and powder-temperature fields](../favorites-environment-unit-preferences.md)
+[Zero atmosphere and powder-temperature fields](../reports/favorites-environment-unit-preferences.md)
 follow independent temperature, pressure and wind preferences. Canonical Celsius,
 hPa and m/s storage, existing validation and save paths remain; represented drafts
 and generation guards protect incomplete and stale edits. Fresh157 selected host
@@ -155,7 +155,7 @@ presentation and bullet dimensions remain separately scoped.
 
 ## Independent bullet dimension checkpoint, 2026-10-21
 
-[Twist and bullet length](../favorites-bullet-dimension-units.md) now display
+[Twist and bullet length](../reports/favorites-bullet-dimension-units.md) now display
 independent inch/mm preferences. Canonical inch values and stability operands
 remain; exact decimal conversion protects endpoints and invalid-Save boundaries.
 The179 selected host cases, assembly and fresh HIGH review pass. Dirty comparison
@@ -163,7 +163,7 @@ retains its textual policy; device and full-route behavior remain unverified.
 
 ## Node readout unit checkpoint, 2026-10-21
 
-[Read-only MV-temperature rows](../remaining-unit-readouts.md) follow the selected
+[Read-only MV-temperature rows](../reports/remaining-unit-readouts.md) follow the selected
 temperature unit and actual form velocity tag. Celsius/FPS nodes and the existing
 Add/remove/default/dormancy policy remain. The selected144 host PASS include126
 current and18 retained/cached unchanged-source cases; resource gates, assembly

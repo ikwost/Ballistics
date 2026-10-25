@@ -12,7 +12,7 @@ status: stable
 
 # Shot timer
 
-[History and share localization](../shot-timer-history-localization.md) preserves
+[History and share localization](../reports/shot-timer-history-localization.md) preserves
 stored report aggregates, numeric precision and scoring transfer. Localized
 History/split rendering and actual share callbacks have bounded host evidence;
 native-language and matched-device acceptance remain separate.
@@ -37,10 +37,10 @@ Pending timer starts wait for service binding before launching the foreground
 service, then recheck microphone access and screen visibility. Backgrounding or
 disposal drops pending starts. Binding/start failures produce localized feedback;
 non-microphone security failures do not claim microphone denial. This covers
-synchronous route failures. The later [capture-error repair](../shot-timer-capture-error-repair.md) adds owned asynchronous startup/read failure cleanup and consumable localized feedback. Queued old failures cannot stop a newer capture; retry is explicit. Active recording continues across Home and route unbinding. Device failure injection remains unverified.
+synchronous route failures. The later [capture-error repair](../reports/shot-timer-capture-error-repair.md) adds owned asynchronous startup/read failure cleanup and consumable localized feedback. Queued old failures cannot stop a newer capture; retry is explicit. Active recording continues across Home and route unbinding. Device failure injection remains unverified.
 Manual-only fallback and audio-focus policy remain open; see APP-10 in the
 [requirements register](../architecture/implementation-status.md) and the
-[permission repair plan and checkpoint](../shot-timer-permission-plan.md).
+[permission repair plan and checkpoint](../reports/shot-timer-permission-plan.md).
 
 The service/controller/ViewModel govern idle, countdown, recording, and finished
 states. Preserve monotonic timing, fallback timestamps, listener cleanup, and
@@ -98,7 +98,7 @@ The [A06 final source analysis](../audits/math/reference/timer-scoring-source-re
 
 ## Delivered PCM continuity checkpoint, 2026-10-20
 
-The [continuity repair](../shot-detector-continuity-repair.md) supersedes the active
+The [continuity repair](../reports/shot-detector-continuity-repair.md) supersedes the active
 A04 gate/chunk and dry-index-zero software failures described above. Capture now
 supplies epoch identity and delivered-frame positions. Explicit gaps, overlaps,
 rate changes and restarts clear narrow signal history while preserving echo
@@ -115,7 +115,7 @@ and real-device timing remain unverified; source routing is not scientific PASS.
 
 ## Saved profile mass readout checkpoint, 2026-10-21
 
-[Saved-profile mass](../remaining-unit-readouts.md) follows independent grains/
+[Saved-profile mass](../reports/remaining-unit-readouts.md) follows independent grains/
 grams settings through the existing Ready-state observation. Invalid legacy text
 retains its grain representation; profile names, nominal presets, selection and
 recording behavior remain. Selected host/component results, resource gates,

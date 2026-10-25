@@ -22,16 +22,15 @@ Keep the richer sniper solver and uncertainty estimate separate from HUD present
 
 ## Consequences and alternatives
 
-This adds environmental/uncertainty inputs and lifecycle complexity. Atmospheric humidity outputs and Wilson confidence reporting exist; live dry-density drag and adaptive convergence remain gaps (APP-07); deterministic sampling is not proof of model accuracy.
+This adds environmental/uncertainty inputs and lifecycle complexity. Atmospheric humidity outputs, moist-air density in live RK4 trajectory integration, and Wilson confidence reporting exist; WEZ adaptive convergence and empirical calibration remain gaps (APP-07); deterministic sampling is not proof of model accuracy.
 
 A broader replacement requires a new proposed ADR with migration/compatibility costs
 and acceptance evidence, rather than silently changing an accepted contract.
 
-## Current implementation annotation (2026-10-01)
+## Current implementation annotation (2026-10-26)
 
-Moist atmosphere outputs and Wilson interval reporting are present. These code
-observations do not certify real-world accuracy or complete moist-density use in
-the live firing solution. The accepted solver/HUD separation remains unchanged.
+Moist atmosphere outputs, live moist-density trajectory integration in `SniperBallisticsSolver`, and Wilson interval reporting are present. These code
+observations do not certify real-world accuracy or adaptive WEZ convergence. The accepted solver/HUD separation remains unchanged.
 
 ## Current contract
 
@@ -53,8 +52,7 @@ A separate solver, environmental inputs and reticle presentation support a riche
 workflow than the simple trajectory table. Uncertainty estimates communicate the
 effect of the simulator's inputs but do not establish calibrated real-world accuracy.
 
-Current atmospheric outputs use humidity, but live trajectory integration still
-passes dry density. WEZ retains fixed sampling and a deterministic seed, and now
+Current atmospheric outputs and live `SniperBallisticsSolver` trajectory integration use moist-air density for represented pressure, temperature and humidity. WEZ retains fixed sampling and a deterministic seed, and now
 returns a Wilson 95% interval; adaptive convergence remains absent.
 Keep implemented behavior distinct from desired modeling extensions; see the
 [current contract](../features/sniper-mode.md) and APP-07 in

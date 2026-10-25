@@ -57,10 +57,10 @@ bumps require an explicit migration and real baseline-to-next recovery coverage.
 Historical exported schema JSON remains unchanged; keeping it does not promise
 recovery from disposable development databases. The native file policy tests
 exercise recreation/refusal and current-schema reopening. The additional
-[profile-name migration tests](../profile-name-uniqueness.md) recover real exported
+[profile-name migration tests](../reports/profile-name-uniqueness.md) recover real exported
 schema-12 records into 13 and preserve the original database on duplicate/invalid
 name refusal. Future version bumps still require their own recovery coverage.
-See the [policy checkpoint](../database-prerelease-policy.md).
+See the [policy checkpoint](../reports/database-prerelease-policy.md).
 The data module binds IO and Default dispatchers by name and also registers an
 unqualified IO `CoroutineDispatcher`. Existing entity fields retain yards, inches, grains, and legacy velocity
 metadata; do not reinterpret old records as SI. See the
@@ -88,7 +88,7 @@ reselection, wider races, durable recovery and physical deletion are not proven.
 
 ## Favorites image retention supersession, 2026-10-20
 
-The [image safety repair](../favorites-image-retention-repair.md) supersedes the
+The [image safety repair](../reports/favorites-image-retention-repair.md) supersedes the
 older OPEN Favorites cleanup-admission finding above. Save and Discard no longer
 submit destructive cleanup for form image URIs; Reset retains them as well.
 Arbitrary URI strings do not establish exclusive temporary-file ownership.
@@ -99,7 +99,7 @@ accumulate and Android can still evict cached photos. Durable storage and safe
 garbage collection remain separate work. Original failed results remain historical.
 ## File-backed storage reopen checkpoint, 2026-10-20
 
-[Storage verification](../persistence-reopen-verification.md) adds eight real-file
+[Storage verification](../reports/persistence-reopen-verification.md) adds eight real-file
 host persistence cases; four named suites pass 17 unique tests including existing
 protection. Native Room close/reopen preserves complete tagged profile records,
 selection, edits and deletion fallback. Independently closed/recreated typed JSON
@@ -111,7 +111,7 @@ This is bounded host storage evidence, not cross-store atomicity or device closu
 
 ## Profile-name integrity checkpoint, 2026-10-20
 
-[Normalized profile-name uniqueness](../profile-name-uniqueness.md) is implemented
+[Normalized profile-name uniqueness](../reports/profile-name-uniqueness.md) is implemented
 in schema 13, with an explicit non-destructive 12-to-13 migration. This supersedes
 earlier pending migration/uniqueness statements in this document. Seven host suites
 pass 42 cases. Destructive source versions remain 1-11. Android process death,

@@ -1216,7 +1216,7 @@ This checkpoint does not publish the pair.
 
 ## A04 explicit delivered PCM continuity checkpoint, 2026-10-20
 
-The [new continuity contract and evidence](../../shot-detector-continuity-repair.md)
+The [new continuity contract and evidence](../../reports/shot-detector-continuity-repair.md)
 supersede the ten represented active software failures without rewriting the
 STOPPED3 history or reactivating its prototype. The materially new input is an
 opaque capture epoch plus delivered-frame position; timestamp jitter is never
@@ -1261,7 +1261,7 @@ The underlying simplified moist ideal-mixture and Tetens-style model, numerical
 constants, physical bounds (−50–60 °C, 0–100% RH, 300–1200 hPa station pressure),
 and representation accommodations remain unchanged.
 
-The [2026-10-21 feedback report](../../density-altitude-feedback-recovery.md)
+The [2026-10-21 feedback report](../../reports/density-altitude-feedback-recovery.md)
 records 52 fresh host test executions across eight named suites with zero
 failures, errors, or skips (`DensityAltitudeCoordinatorTest` 5,
 `SniperDensityAltitudeFeedbackTest` 3, `DensityAltitudeFeedbackPresentationTest` 4,

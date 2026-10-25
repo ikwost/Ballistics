@@ -52,6 +52,32 @@
     },
     {
       "anchors": [
+        "class BallisticSpecApplication : Application() {",
+        "override fun onCreate() {",
+        "private fun warmUpAppAsync(koin: org.koin.core.Koin) {"
+      ],
+      "decision": "reviewed-exclusion",
+      "evidence": [
+        "docs/audits/math/inventory.md",
+        "docs/audits/math/source-scan.md",
+        "docs/audits/math/reference/shared-source-record-v1/parent-transcribed-whole-file-attestation.json"
+      ],
+      "ids": [],
+      "path": "app/src/main/java/com/eli/ballisticspec/BallisticSpecApplication.kt",
+      "reason": "Application startup and dependency/bootstrap handling; no numerical output algorithm.",
+      "review_qualification": "Completed HIGH whole-file source routing only; U24 confirmed unit-output failure OPEN; W15 cache/U23 editor leads UNVERIFIED; all independent scientific/runtime/performance/device limits retained. No repair or release approval.",
+      "reviewed_source_sha256": "407424ab1ab89faf3dbe46a8c2f2ca7c6bee915488bb4f9a8fc07fce2969d5b9",
+      "reviewer_role": "noncalculating-exclusion",
+      "role": "cosmetic",
+      "whole_file_review": {
+        "provenance": "Parent-authorized MEDIUM sole-writer recording of completed HIGH /root/shared_source_reconciliation, directly received FINAL67 parts0..13. Lost functions.store recovery used only pinned frozen bases and visible completed-task reviewer literals, without re-audit. Exact replacement IDs, reviewer and normalized roles, reasons, universal APPROVE/full_file_read=true and explicit fourteen additions are retained. Source routing only, not scientific/runtime/release approval.",
+        "reference": "docs/audits/math/reference/shared-source-record-v1/parent-transcribed-whole-file-attestation.json",
+        "sha256": "ac37ba040302cc1e915a7cbefad989176b953129f81f0bcc239f03da4108f222",
+        "whole_file_branches_reviewed": true
+      }
+    },
+    {
+      "anchors": [
         "class MainActivity : ComponentActivity() {",
         "override fun onCreate(savedInstanceState: Bundle?) {",
         "override fun onNewIntent(intent: Intent) {"
@@ -129,32 +155,6 @@
       "reviewed_source_sha256": "b25fdbe1410897d53d6fbfa52eb86fca23a84fbfae0ac8f42bff82332cdf990c",
       "reviewer_role": "deep-link-adapter",
       "role": "caller"
-    },
-    {
-      "anchors": [
-        "class TestAiApplication : Application() {",
-        "override fun onCreate() {",
-        "private fun warmUpAppAsync(koin: org.koin.core.Koin) {"
-      ],
-      "decision": "reviewed-exclusion",
-      "evidence": [
-        "docs/audits/math/inventory.md",
-        "docs/audits/math/source-scan.md",
-        "docs/audits/math/reference/shared-source-record-v1/parent-transcribed-whole-file-attestation.json"
-      ],
-      "ids": [],
-      "path": "app/src/main/java/com/eli/ballisticspec/TestAiApplication.kt",
-      "reason": "Application startup and dependency/bootstrap handling; no numerical output algorithm.",
-      "review_qualification": "Completed HIGH whole-file source routing only; U24 confirmed unit-output failure OPEN; W15 cache/U23 editor leads UNVERIFIED; all independent scientific/runtime/performance/device limits retained. No repair or release approval.",
-      "reviewed_source_sha256": "e00737edc2612c1c744da3363615d9a65063adc75312f5e425f5d87021ffc243",
-      "reviewer_role": "noncalculating-exclusion",
-      "role": "cosmetic",
-      "whole_file_review": {
-        "provenance": "Parent-authorized MEDIUM sole-writer recording of completed HIGH /root/shared_source_reconciliation, directly received FINAL67 parts0..13. Lost functions.store recovery used only pinned frozen bases and visible completed-task reviewer literals, without re-audit. Exact replacement IDs, reviewer and normalized roles, reasons, universal APPROVE/full_file_read=true and explicit fourteen additions are retained. Source routing only, not scientific/runtime/release approval.",
-        "reference": "docs/audits/math/reference/shared-source-record-v1/parent-transcribed-whole-file-attestation.json",
-        "sha256": "ac37ba040302cc1e915a7cbefad989176b953129f81f0bcc239f03da4108f222",
-        "whole_file_branches_reviewed": true
-      }
     },
     {
       "anchors": [

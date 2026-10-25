@@ -11,11 +11,11 @@ status: draft
 
 # Current worktree source reconciliation
 
-HEAD `3550f35125667b7a87838c52bb5f1c2a674834af`. This is a dirty-worktree snapshot, not a clean revision claim.
+HEAD `0cf6ba6c9bc52b4fc438178955a27357c48bd9b0`. This is a dirty-worktree snapshot, not a clean revision claim.
 
 MAPPED attests whole-file source routing at the exact reviewed hash, not scientific PASS. Every REVIEW requires fresh source review. Proposed IDs and anchors are caller leads, not numerical PASS or complete branch coverage. Numeric regex screening is incomplete. Exact resource exclusions concern executable-formula screening only; they do not prove absence of math data or presentation. Resource labels and physical bounds require a separate REVIEW handoff. Validate the markdown/manifest coherence marker with `--check-current`.
 
-Production paths: 464; MAPPED: 175; REVIEW: 210; EXCLUDED: 79; inventory IDs: 110.
+Production paths: 464; MAPPED: 175; REVIEW: 209; EXCLUDED: 80; inventory IDs: 110.
 
 W23 is registered in the current inventory; its mapping dispositions below do not certify scientific correctness.
 
@@ -23,11 +23,10 @@ W23 is registered in the current inventory; its mapping dispositions below do no
 | --- | --- | --- | --- | --- | --- |
 | app/src/main/AndroidManifest.xml | utf8 | False | REVIEW |  | Route source hash/anchor mismatch; fresh review required |
 | app/src/main/java/com/eli/ballisticspec/AppModule.kt | utf8 | False | EXCLUDED |  | DI wiring and application dependencies; no calculation or numerical constant model. |
-| app/src/main/java/com/eli/ballisticspec/BallisticSpecApplication.kt | utf8 | False | REVIEW |  | Unclassified current source; manual branch review required |
+| app/src/main/java/com/eli/ballisticspec/BallisticSpecApplication.kt | utf8 | False | EXCLUDED |  | Application startup and dependency/bootstrap handling; no numerical output algorithm. |
 | app/src/main/java/com/eli/ballisticspec/MainActivity.kt | utf8 | False | REVIEW | H04 | Route source hash/anchor mismatch; fresh review required |
 | app/src/main/java/com/eli/ballisticspec/MainActivityUseCases.kt | utf8 | True | EXCLUDED |  | Application flow/use-case orchestration, language/theme and profile lifecycle; no independently implemented physical formula. |
 | app/src/main/java/com/eli/ballisticspec/MainActivityViewModel.kt | utf8 | False | MAPPED | H04 | Ordered substring routing is payload-free; no parsing of time, score, range or physical numbers. Activity lifetime behavior is inherited APP11/APP16. |
-| app/src/main/java/com/eli/ballisticspec/TestAiApplication.kt | deleted | False | REVIEW |  | deleted; coverage cannot be inferred |
 | app/src/main/java/com/eli/ballisticspec/di/DomainModule.kt | utf8 | False | EXCLUDED |  | Domain use-case DI declarations only; calculations reside in injected implementations. |
 | app/src/main/java/com/eli/ballisticspec/ui/components/navigation/AppNavigationDrawer.kt | utf8 | True | REVIEW |  | Route source hash/anchor mismatch; fresh review required |
 | app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt | utf8 | True | REVIEW | H04, W15 | Route source hash/anchor mismatch; fresh review required |
@@ -409,6 +408,7 @@ W23 is registered in the current inventory; its mapping dispositions below do no
 | feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt | utf8 | True | REVIEW | O02, O03, U01, U06, U19, B02, B13, B15, B16, B18, B19, W01, W04, W05, W10, W11, W12, W13, W14, W15, W16, W17, W18, W20, W23, W24 | Route source hash/anchor mismatch; fresh review required |
 | feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/StageCountdownClock.kt | utf8 | False | MAPPED | W24 | Entire new file reviewed. The public clock interface exposes monotonic elapsed milliseconds; its internal Android singleton delegates directly to SystemClock.elapsedRealtime, including device sleep in the platform time base. Classify as the W24 platform-clock caller/adapter, with no independent trajectory or stopwatch formula and no physical timing-accuracy claim. |
 | feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/StageCountdownController.kt | utf8 | True | MAPPED | W24 | Entire new state holder reviewed: scope/clock/publication dependencies; synchronized exact remaining duration, deadline, running, generation and job state; cancellation on every toggle/reset; pause-time recomputation; stopped-zero branch; action-time deadline before coroutine launch; active/generation guards; elapsed recomputation and completion; ceiling-second boundary scheduling; reset to stopped90; bounded remaining duration and ceiling conversion. Classify as W24 implementation. It implements the accepted independent 90-second elapsed-running policy with preserved pause fractions; it does not connect Stage.timeLimitSeconds, alter W18, guarantee device scheduling delivery or establish measured physical timing accuracy. |
+| feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/TruingProfileSaveCoordinator.kt | utf8 | False | REVIEW |  | Unclassified current source; manual branch review required |
 | feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/WindClockMath.kt | utf8 | True | MAPPED | W13 | Independent normalized 12-hour/degree and touch-point atan2 clock branches, including negative modulo and origin policy. Unitless clock output, degrees input; no physical wind-speed estimate. |
 | feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/AtmosphereUnitPresentation.kt | utf8 | True | REVIEW |  | Unclassified current source; manual branch review required |
 | feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/AtmosphericSensorSheet.kt | utf8 | True | REVIEW | B02, B15, B18, U05, U09, U13, U14, U16, U19, W12, W14 | Route source hash/anchor mismatch; fresh review required |

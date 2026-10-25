@@ -67,9 +67,10 @@ inputs are −50–60 °C, RH 0–100% and station pressure 300–1200 hPa; Floa
 endpoint representation has a separately bounded ±0.001 hPa accommodation.
 Dialog editing bounds remain −2,000–20,000 ft and −40–60 °C. Nonfinite initial
 props use inert finite drafts and disable Apply until each affected slider is edited.
-The dialog omits its former humidity-free pressure preview; its hardcoded labels
-and feedback for finite but unsupported combinations remain UI gaps. This is
-conformance to the existing model, not empirical density-altitude accuracy.
+The dialog omits its former humidity-free pressure preview; rejected Apply
+attempts keep the dialog open with retained slider drafts, clear inline error
+feedback, and localized `core/common` strings (see [density-altitude feedback recovery](../reports/density-altitude-feedback-recovery.md)).
+This is conformance to the existing model, not empirical density-altitude accuracy.
 Dual-reference wind direction supports
 both Direction-of-Fire (relative clock) and Compass North (absolute geographical)
 modes with wind direction locking across target azimuth adjustments, and real-time
@@ -205,7 +206,7 @@ T15 docs B527E1CC now have HIGH PASS while frozen pending history remains. Curre
 
 [W12/W18 checkpoint](../audits/math/report.md#w12w18-moving-target-stopwatch-and-speed-checkpoint-2026-10-12) records bounded source/test HIGH PASS E2CF1C77 and unchanged selected 79 PASS. Start/Stop use synchronous monotonic elapsedRealtime timestamps; private Long carry excludes paused time without reconstructing milliseconds from public Float seconds. The existing 50 ms ticker checks generation/running state before publication. Public elapsed Float still loses long-duration detail. Stopped estimates refresh with subtension, selected-reticle/profile unit, manual/step/card/match/stage/BLE range changes inside atomic transforms.
 
-The generic subtension remains in selected reticle MIL/MOA, using the same small-angle divisors 1000/3437.75 with guarded Double intermediates and final positive finite Float speed. Only valid stopped speed above the existing 0.1 m/s policy applies, with broadside 90 degrees and success-only dismiss; rejected Apply preserves target speed/heading/dialog. Reset keeps public zeros. Actual unit captions reuse existing shared two-decimal formats, unavailable values show an emdash, and the public dialog wrapper remains. Original Slider.value/callback and resource/layout code are unchanged; existing hardcoded title/prose remains a localization gap. Metric finite-large auxiliary display has direct coverage, imperial large conversion source inspection only.
+The generic subtension remains in selected reticle MIL/MOA, using the same small-angle divisors 1000/3437.75 with guarded Double intermediates and final positive finite Float speed. Only valid stopped speed above the existing 0.1 m/s policy applies, with broadside 90 degrees and success-only dismiss; rejected Apply preserves target speed/heading/dialog. Reset keeps public zeros. Actual unit captions reuse existing shared two-decimal formats, unavailable values show an emdash, and the public dialog wrapper remains. At this 2026-10-12 checkpoint, original Slider.value/callback and resource/layout code were unchanged and hardcoded title/prose remained a localization gap (subsequently extracted to `core/common` across all 75 locales in the 2026-10-22/23 localization checkpoints below). Metric finite-large auxiliary display has direct coverage, imperial large conversion source inspection only.
 
 The checkpoint separates genuine VM/native/large REDs from initial outer-host measurement failures, NaN Slider compatibility and later GREEN-only assertions. Actual desktop dialog/root bounds and Locale.US controls do not establish calibrated angular drift, lead accuracy, every font/language or hardware lifecycle. DI under native bypass and runtime/allocation are NOT_RUN. Crucial device start/stop/pause/background/reticle/BLE checks are TODO after software work; no emulator/ADB/device ran. W11 docs have final HIGH PASS A92577BA while historical statuses remain; current 102 and final current-source reconciliation/wider groups remain open.
 
@@ -309,7 +310,7 @@ rerun or recertified.
 
 ## Independent wind display checkpoint, 2026-10-20
 
-[Both wind dial layouts](../wind-speed-preference.md) now follow the independent
+[Both wind dial layouts](../reports/wind-speed-preference.md) now follow the independent
 mph/m/s/knots/km/h preference. Existing settings observation publishes the enum;
 canonical m/s, stored gust, physical direction and slider/solver behavior remain.
 Fresh121/121 selected host cases and debug assembly pass with HIGH review.
@@ -317,7 +318,7 @@ Device validation is retained for the consolidated implementation handoff.
 
 ## Independent atmosphere display checkpoint, 2026-10-20
 
-[Atmosphere sheet and DA readouts](../atmosphere-unit-preferences.md) now follow
+[Atmosphere sheet and DA readouts](../reports/atmosphere-unit-preferences.md) now follow
 independent temperature, pressure and altitude preferences. Canonical sliders,
 drafts, provenance and solver scheduling retain their contracts. Fresh66 selected
 host cases, debug assembly and HIGH source/evidence review pass. DA rejection
@@ -325,7 +326,7 @@ feedback and localization follow in the remaining implementation queue.
 
 ## Independent energy display checkpoint, 2026-10-21
 
-[Both HUD layouts](../energy-unit-preferences.md) now follow the independent
+[Both HUD layouts](../reports/energy-unit-preferences.md) now follow the independent
 joule/foot-pound preference. Existing settings observation forwards the enum;
 canonical solution data and calculation counts remain unchanged. Historical HUD
 integer truncation remains. All 78 selected host cases, assembly and HIGH review

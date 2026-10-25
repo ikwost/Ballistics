@@ -22,7 +22,7 @@ Separate acoustic acquisition/detection from UI state and support distinct live/
 
 ## Consequences and alternatives
 
-This introduces permission/service lifecycle and device variability. Hardware hints do not establish measured accuracy. The permission edge cases and fallback requirements remain APP-10.
+This introduces permission/service lifecycle and device variability. Hardware hints do not establish measured accuracy. Microphone permission is evaluated independently of notification results with in-process capture fallback and localized startup/interruption error recovery, while device permission combinations, manual-only fallback and audio-focus policy remain APP-10.
 
 A broader replacement requires a new proposed ADR with migration/compatibility costs
 and acceptance evidence, rather than silently changing an accepted contract.

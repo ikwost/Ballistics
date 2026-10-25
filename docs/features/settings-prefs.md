@@ -30,10 +30,16 @@ Added granular bullet-weight, temperature, pressure, altitude, wind-speed, energ
 and bullet-dimension actions update settings directly. Preset changes propagate
 these values through `UpdateUnitPreferencesUseCase`; they are not profile or
 calibration fields. One granular change should preserve other preferences.
-The [Favorites weight editor](../favorites-bullet-weight-units.md) now consumes the
-grains/grams preference reactively while preserving canonical grain storage and
-unchanged-save text. Other weight displays and the remaining added dimensions
-still require separately scoped consumer integration. DataStore-only authority for the original four
+The [Favorites weight editor](../reports/favorites-bullet-weight-units.md),
+[Favorites bullet-dimension inputs](../reports/favorites-bullet-dimension-units.md),
+[Favorites environment inputs](../reports/favorites-environment-unit-preferences.md),
+[MV-temperature and saved-profile/timer mass readouts](../reports/remaining-unit-readouts.md),
+[Sniper HUD wind speed](../reports/wind-speed-preference.md),
+[Sniper HUD atmosphere](../reports/atmosphere-unit-preferences.md),
+[Match wind inputs](../reports/match-wind-unit-preferences.md), and
+[table/HUD/PNG energy displays](../reports/energy-unit-preferences.md) now consume
+these preferences reactively while preserving canonical storage and solver/CSV contracts
+(see the [unit contract](../architecture/unit-system.md)). DataStore-only authority for the original four
 dimensions and SI-only persistence remain proposed. APP-02 through APP-04 in the
 [requirements register](../architecture/implementation-status.md) track
 consistency, storage migration, and compatibility/round-trip evidence for added units.

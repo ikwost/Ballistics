@@ -22,8 +22,10 @@ stage creation, listing and deletion. Creating a stage also creates a default
 DOPE card. Target entries can be created and deleted within cards. These observed
 operations do not imply generic editing or a complete match adjudicator.
 
-Room persists sectors, stages, target cards and target entries. The 10-to-11
-migration introduced this hierarchy; the current database is version 12.
+Room persists sectors, stages, target cards and target entries. Schema 12 is
+the first preserved baseline and the current database is version 13 (which adds
+normalized profile-name uniqueness while allowing destructive fallback only for
+pre-release versions 1–11; see [data lifetime](../architecture/data-layer.md)).
 Repository/DAO relations and delete behavior govern storage, separately from
 transient [Sniper HUD](sniper-mode.md) state.
 

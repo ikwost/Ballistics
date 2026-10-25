@@ -87,7 +87,7 @@ remain centralized in the [requirements register](implementation-status.md).
 
 ## Favorites weight consumer checkpoint, 2026-10-20
 
-The [first added-unit consumer repair](../favorites-bullet-weight-units.md) wires
+The [first added-unit consumer repair](../reports/favorites-bullet-weight-units.md) wires
 the independent bulletWeightUnit into Favorites input. Presentation follows
 settings; bulletGrain/drafts/profiles/solver values remain grains. A represented
 unit/generation protects edits, invalid input is committed before raw publication,
@@ -99,15 +99,15 @@ consumers remain separately scoped rather than inferred from control existence.
 
 ## Independent HUD wind checkpoint, 2026-10-20
 
-[Sniper HUD wind readouts](../wind-speed-preference.md) consume windSpeedUnit
+[Sniper HUD wind readouts](../reports/wind-speed-preference.md) consume windSpeedUnit
 independently of distance, using existing conversion utilities and canonical m/s
 callbacks. Both average/gust labels use stored gust. Fresh121 selected host cases
 pass with HIGH review. Other explicit m/s surfaces and added dimensions remain
-in the [remaining queue](../remaining-implementation-execution.md).
+in the [remaining queue](../reports/remaining-implementation-execution.md).
 
 ## Independent HUD atmosphere checkpoint, 2026-10-20
 
-[Atmosphere sheet and DA readouts](../atmosphere-unit-preferences.md) consume
+[Atmosphere sheet and DA readouts](../reports/atmosphere-unit-preferences.md) consume
 temperatureUnit, pressureUnit and altitudeUnit independently. Existing hPa/Celsius
 controls and feet-to-metres DA submission remain canonical; live preferences do
 not reset drafts or schedule solves. Fresh66 selected host cases, assembly and
@@ -115,7 +115,7 @@ HIGH review pass. Favorites environmental fields and remaining outputs follow.
 
 ## Favorites environment input checkpoint, 2026-10-20
 
-[Four zero-condition fields](../favorites-environment-unit-preferences.md) now
+[Four zero-condition fields](../reports/favorites-environment-unit-preferences.md) now
 follow independent temperature, pressure and wind preferences while retaining
 canonical Celsius/hPa/m/s strings. Display echoes and preference changes preserve
 stored values; converted invalid edits block Save before raw publication. Fresh157
@@ -124,7 +124,7 @@ remaining display/export consumers follow in separate batches.
 
 ## Favorites dimension input checkpoint, 2026-10-21
 
-[Twist and bullet length](../favorites-bullet-dimension-units.md) consume the
+[Twist and bullet length](../reports/favorites-bullet-dimension-units.md) consume the
 independent bulletDimensionUnit preference while storing inches. Exact decimal
 25.4 conversion preserves supported endpoints; represented edits bypass legacy
 direct-action filters without changing validators. The179 selected host cases,
@@ -132,7 +132,7 @@ assembly and fresh HIGH review pass. Other geometric fields retain their units.
 
 ## Remaining readout checkpoint, 2026-10-21
 
-[MV-temperature rows and timer profile mass](../remaining-unit-readouts.md) now
+[MV-temperature rows and timer profile mass](../reports/remaining-unit-readouts.md) now
 consume independent display preferences. The form's actual velocity tag chooses
 node velocity readouts; stored Celsius/FPS nodes and grain profile values remain.
 The144 selected host PASS have explicit current-versus-retained qualifications;
@@ -140,7 +140,7 @@ resource gates, assembly and HIGH review pass. Energy and Match wind follow.
 
 ## Independent energy checkpoint, 2026-10-21
 
-[Table, PNG and HUD energy](../energy-unit-preferences.md) follow the global
+[Table, PNG and HUD energy](../reports/energy-unit-preferences.md) follow the global
 energyUnit independently of distance and local table overrides. Energy stays
 outside trajectory parameters; changing it triggers no extra calculation. CSV
 ENERGY_J remains canonical joules. Historical table rounding and HUD truncation

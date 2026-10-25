@@ -51,8 +51,12 @@ cursor/IME/device lifecycle behavior and the APP-05 migration remain open.
 `core/ui` holds composite components: pickers, wheel picker, bottom sheets,
 trajectory chart and data grid. Feature code still uses many raw `dp` and some
 `Color(0x…)` literals; `SniperHudTheme` is a deliberate feature palette.
-User-visible literals remain in `DensityAltitudeDialog` and the
-`BallisticTableExporter` PDF labels (APP-19). No screenshot-test tooling is
+User-visible labels in `DensityAltitudeDialog`, `MovingTargetSpeedDialog`,
+navigation controls, and `BallisticTableExporter` PNG exports are now extracted
+to `core/common` string resources across all 75 discovered locale XML files
+(1,081 keys with structural parity; see [localized export labels](../reports/localized-export-labels.md)
+and APP-19 in [implementation status](implementation-status.md)). Translations remain
+provisional AI pending native-speaker review, and no screenshot-test tooling is
 configured.
 
 
@@ -72,8 +76,10 @@ The [completed bounded initial resource audit](../audits/math/report.md#resource
 
 The [educational copy execution review](../audits/math/reference/educational-copy-v1/integration/final-execution-review.md)
 records194 PASS across PhysicalCopy6, ResourcePresentationSemantic7,
-StringParity4, DistanceWithdrawal118 and DistanceCaller59. All75 discovered
-locale XML files have761 keys with structural parity. Exactly two owned copy
+StringParity4, DistanceWithdrawal118 and DistanceCaller59. At that 2026-10-19
+checkpoint, all 75 discovered locale XML files had 761 keys with structural parity
+(later expanded to 1,081 keys across all 75 locale files as documented in
+[implementation status](implementation-status.md)). Exactly two owned copy
 bodies changed and one localized format key was added per file; only eight
 supported CALIBER callbacks changed in Kotlin. Gun presets describe baseline
 caliber/turret/riser values; caliber education describes marker preset diameter
@@ -89,7 +95,7 @@ wrapping them for scanner schema does not create a fresh review.
 
 ## Pending numeric drafts, 2026-10-19
 
-The [numeric editor recovery](../numeric-editor-recovery.md) distinguishes the last
+The [numeric editor recovery](../reports/numeric-editor-recovery.md) distinguishes the last
 observed canonical prop from the last value emitted by typing. Recomposition with
 unchanged old props no longer overwrites a pending draft, while a latest-value
 acknowledgment preserves its trailing decimal. Changed external values, explicit

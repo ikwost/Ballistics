@@ -14,7 +14,7 @@ status: stable
 
 ## Independent energy preference checkpoint, 2026-10-21
 
-[Energy readouts](../energy-unit-preferences.md) now follow the independent
+[Energy readouts](../reports/energy-unit-preferences.md) now follow the independent
 joule/foot-pound preference in the grid and PNG export. Local table unit overrides
 remain independent; energy-only settings updates preserve physical parameters,
 results and calculation counts. CSV ENERGY_J and its exact byte fixture remain.
@@ -23,7 +23,7 @@ assembly and HIGH source/evidence review pass; device sharing remains unverified
 
 ## Existing numerical and editing boundaries
 
-The [numeric editor recovery](../numeric-editor-recovery.md) keeps the parameter
+The [numeric editor recovery](../reports/numeric-editor-recovery.md) keeps the parameter
 card at one composition callsite across successful and failed calculations.
 Advanced expansion, focus and raw input survive those controlled publications;
 the shared field also retains pending text when canonical props are unchanged.
