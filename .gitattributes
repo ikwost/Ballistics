@@ -1,5 +1,4 @@
 * text=auto eol=lf
-graphify-out/graph.json merge=graphify
 
 # Frozen evidence manifests hash raw bytes; do not normalize archive contents.
 docs/audits/math/reference/** -text

@@ -19,7 +19,6 @@ __pycache__/
 
 .env
 .agents/bmad-method-audit/
-graphify-out/
 
 # Local translation discovery exports; maintained resources are in core/common.
 /all_strings.json

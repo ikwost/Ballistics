@@ -1,7 +1,0 @@
-# Exclude historical audits, verification scripts, and agent config noise
-docs/audits/
-scripts/
-.agents/
-.claude/
-.codex/
-.github/
