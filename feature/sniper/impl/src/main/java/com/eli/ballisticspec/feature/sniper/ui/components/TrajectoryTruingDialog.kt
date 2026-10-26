@@ -14,7 +14,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
@@ -39,7 +38,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButtonVariant
-import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
@@ -55,8 +53,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import java.util.Locale
-import kotlin.math.abs
-import kotlin.math.roundToInt
 
 @Composable
 fun TrajectoryTruingDialog(
@@ -287,152 +283,18 @@ fun TrajectoryTruingDialog(
 
             // Comparison Result Card
             truingResult?.let { result ->
-                val currentInput = distanceText.toFloatOrNull()?.let { currentDistance ->
-                    TruingInput(
-                        profile = profile,
-                        targetDistanceMeters = currentDistance,
-                        observedElevationClicks = observedClicks,
-                        turretIncrement = turretIncrement,
-                        mode = mode
-                    )
-                }
-                val calibratedValueValid = if (mode == TruingMode.MUZZLE_VELOCITY) {
-                    result.truedVelocityFps.isFinite() && result.truedVelocityFps > 0f
-                } else {
-                    result.truedBc.isFinite() && result.truedBc > 0f
-                }
-                val canApply = result.isConverged && acceptedInput == currentInput &&
-                    calibratedValueValid && result.simulatedElevationMil.isFinite() &&
-                    result.targetElevationMil.isFinite() &&
-                    abs(result.simulatedElevationMil - result.targetElevationMil) < 0.005f
-                BallisticSpecCard(
-                    modifier = Modifier.fillMaxWidth(),
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = if (!canApply) {
-                                    stringResource(R.string.sniper_solution_unavailable)
-                                } else if (mode == TruingMode.MUZZLE_VELOCITY) {
-                                    stringResource(R.string.truing_calibrated_velocity)
-                                } else {
-                                    stringResource(R.string.truing_calibrated_bc)
-                                },
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            if (canApply) {
-                                Icon(
-                                    imageVector = Icons.Default.CheckCircle,
-                                    contentDescription = stringResource(R.string.truing_converged_cd),
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.padding(2.dp)
-                                )
-                            }
-                        }
-
-                        if (canApply && mode == TruingMode.MUZZLE_VELOCITY) {
-                            Text(
-                                text = "${result.truedVelocityFps.roundToInt()} FPS (${result.truedVelocityMps.roundToInt()} m/s)",
-                                style = MaterialTheme.typography.titleLarge.withTabularDigits(),
-                                fontWeight = FontWeight.ExtraBold,
-                                fontFamily = FontFamily.Monospace,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            val deltaSign = if (result.deltaVelocityFps >= 0f) "+" else ""
-                            Text(
-                                text = stringResource(
-                                    R.string.truing_baseline_velocity_format,
-                                    result.originalVelocityFps.roundToInt().toString(),
-                                    "$deltaSign${result.deltaVelocityFps.roundToInt()}"
-                                ),
-                                style = MaterialTheme.typography.bodySmall.withTabularDigits(),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        } else if (canApply) {
-                            Text(
-                                text = "G1/G7 BC: ${"%.3f".format(result.truedBc)}",
-                                style = MaterialTheme.typography.titleLarge.withTabularDigits(),
-                                fontWeight = FontWeight.ExtraBold,
-                                fontFamily = FontFamily.Monospace,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            val deltaSign = if (result.deltaBc >= 0f) "+" else ""
-                            Text(
-                                text = stringResource(
-                                    R.string.truing_baseline_bc_format,
-                                    "%.3f".format(result.originalBc),
-                                    "$deltaSign${"%.3f".format(result.deltaBc)}"
-                                ),
-                                style = MaterialTheme.typography.bodySmall.withTabularDigits(),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-
-                        Text(
-                            text = stringResource(
-                                R.string.truing_simulated_elevation_format,
-                                "%.2f".format(result.simulatedElevationMil)
-                            ),
-                            style = MaterialTheme.typography.bodySmall.withTabularDigits(),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
-                        Spacer(modifier = Modifier.height(6.dp))
-
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            BallisticSpecButton(
-                                text = stringResource(R.string.truing_apply_session),
-                                onClick = {
-                                    if (canApply) {
-                                        if (mode == TruingMode.MUZZLE_VELOCITY) {
-                                            onApplyTruedVelocity(result.truedVelocityFps, false)
-                                        } else {
-                                            onApplyTruedBc(result.truedBc, false)
-                                        }
-                                        dismiss()
-                                    }
-                                },
-                                enabled = canApply,
-                                variant = BallisticSpecButtonVariant.OUTLINED,
-                                modifier = Modifier.weight(1f),
-                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)
-                            )
-
-                            BallisticSpecButton(
-                                text = stringResource(R.string.truing_apply_profile),
-                                onClick = {
-                                    if (canApply) {
-                                        if (mode == TruingMode.MUZZLE_VELOCITY) {
-                                            onApplyTruedVelocity(result.truedVelocityFps, true)
-                                        } else {
-                                            onApplyTruedBc(result.truedBc, true)
-                                        }
-                                        dismiss()
-                                    }
-                                },
-                                enabled = canApply,
-                                variant = BallisticSpecButtonVariant.PRIMARY,
-                                modifier = Modifier.weight(1.2f),
-                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)
-                            )
-                        }
-                    }
-                }
+                TrajectoryTruingResultCard(
+                    result = result,
+                    mode = mode,
+                    distanceText = distanceText,
+                    observedClicks = observedClicks,
+                    profile = profile,
+                    turretIncrement = turretIncrement,
+                    acceptedInput = acceptedInput,
+                    onApplyTruedVelocity = onApplyTruedVelocity,
+                    onApplyTruedBc = onApplyTruedBc,
+                    onDismiss = ::dismiss
+                )
             }
         }
     }

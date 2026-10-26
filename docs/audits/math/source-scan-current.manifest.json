@@ -1,15 +1,15 @@
 {
   "counts": {
-    "EXCLUDED": 80,
+    "EXCLUDED": 76,
     "MAPPED": 175,
-    "REVIEW": 209
+    "REVIEW": 241
   },
   "git": {
-    "filtered_status_sha256": "3b9ecaf46124b318b320384acf9ec48116a16784b4fd118d6af663c7ce6612ee",
-    "head": "0cf6ba6c9bc52b4fc438178955a27357c48bd9b0",
-    "index_sha256": "8f7227d262b435b0460c08c84974eb827ad313d51466aa9a6a895bbeb8689910",
-    "index_stage_sha256": "62a1604ecf43fc1c10710d29e575fe1361a6510ee078d4207175f211cf111c89",
-    "raw_status_base64": "IEQgRE9DVU1FTlRBVElPTl9FVklERU5DRV9JTVBST1ZFTUVOVF9QTEFOLm1kACBNIFJFQURNRS5tZAAgRCBTVFVESU9fUkVTVEFSVF9IQU5ET0ZGLm1kACBEIGFudGlncmF2aXR5LWF0bW9zcGhlcmljLXJlYWRvdXQtbGF5b3V0LXJlcGFpci1wbGFuLm1kACBEIGFudGlncmF2aXR5LWNvbXBsZXRlLWxvY2FsaXphdGlvbi1wbGFuLm1kACBEIGFudGlncmF2aXR5LWRldmVsb3BtZW50LXBoYXNlLWNsb3N1cmUtcGxhbi5tZAAgRCBhbnRpZ3Jhdml0eS1maW5hbC1kb2N1bWVudGF0aW9uLWNvcnJlY3Rpb25zLXBsYW4ubWQAIEQgYW50aWdyYXZpdHktZmluYWwtcmVjb25jaWxpYXRpb24tcHVibGljYXRpb24tcGxhbi5tZAAgRCBhbnRpZ3Jhdml0eS1sb2NhbGl6YXRpb24tY29tcGxldGlvbi1mb2xsb3d1cC5tZAAgRCBhbnRpZ3Jhdml0eS1taW5pZmllZC1yZWxlYXNlLWZvbGxvd3VwLXBsYW4ubWQAIEQgYW50aWdyYXZpdHktbWluaWZpZWQtcmVsZWFzZS12YWxpZGF0aW9uLXBsYW4ubWQAIEQgYW50aWdyYXZpdHktcmVsZWFzZS12YWxpZGF0aW9uLXBsYW4ubWQAIEQgYW50aWdyYXZpdHktcm91dGluZS12YWxpZGF0aW9uLWhhbmRvZmYtMjAyNjEwMjMubWQAIEQgYW50aWdyYXZpdHktc2NpZW50aWZpYy1hdWRpdC1iYXRjaDItcGxhbi5tZAAgRCBhbnRpZ3Jhdml0eS1zY2llbnRpZmljLWF1ZGl0LWJhdGNoMy1wbGFuLm1kACBEIGFudGlncmF2aXR5LXNjaWVudGlmaWMtYXVkaXQtYmF0Y2g0LXBsYW4ubWQAIEQgYW50aWdyYXZpdHktc2NpZW50aWZpYy1hdWRpdC1iYXRjaDUtZXhwYW5kZWQtcGxhbi5tZAAgRCBhbnRpZ3Jhdml0eS1zY2llbnRpZmljLWF1ZGl0LWV2aWRlbmNlLXJlcGFpci1wbGFuLm1kACBEIGFudGlncmF2aXR5LXNjaWVudGlmaWMtcmV2aWV3LWF1ZGl0LW9ubHktcGxhbi5tZAAgRCBhbnRpZ3Jhdml0eS10cmFuc2xhdGlvbi1wbGFuLm1kACBEIGFudGlncmF2aXR5LXRyYW5zbGF0aW9uLXJlcGFpci5tZAAgRCBjb25zdHJhaW50c19kdW1wLnR4dAAgRCBjb25zdHJhaW50c19kdW1wX3V0ZjgudHh0ACBEIGRvY3MvYWdlbnQtZGVsaXZlcnktcGhhc2VzLm1kACBEIGRvY3MvYW50aWdyYXZpdHktZm9sbG93dXAtcGhhc2VzLm1kACBEIGRvY3MvYW50aWdyYXZpdHktdmFsaWRhdGlvbi1wbGFuLm1kACBNIGRvY3MvYXJjaGl0ZWN0dXJlL0FEUi0wMDgtc2hvdC10aW1lci1kc3AubWQAIE0gZG9jcy9hcmNoaXRlY3R1cmUvQURSLTAxMC1zbmlwZXItbW9kZS5tZAAgTSBkb2NzL2FyY2hpdGVjdHVyZS9kYXRhLWxheWVyLm1kACBNIGRvY3MvYXJjaGl0ZWN0dXJlL2Rlc2lnbi1zeXN0ZW0ubWQAIE0gZG9jcy9hcmNoaXRlY3R1cmUvaW1wbGVtZW50YXRpb24tc3RhdHVzLm1kACBNIGRvY3MvYXJjaGl0ZWN0dXJlL3VuaXQtc3lzdGVtLm1kACBEIGRvY3MvYXRtb3NwaGVyZS11bml0LXByZWZlcmVuY2VzLm1kACBEIGRvY3MvYXVkaXQtcmVtZWRpYXRpb24ubWQAIE0gZG9jcy9hdWRpdHMvbWF0aC9yZXBvcnQubWQAIE0gZG9jcy9hdWRpdHMvbWF0aC9zb3VyY2Utc2Nhbi1yb3V0aW5nLmpzb24AIEQgZG9jcy9kYXRhYmFzZS1wcmVyZWxlYXNlLXBvbGljeS5tZAAgRCBkb2NzL2RlbnNpdHktYWx0aXR1ZGUtZmVlZGJhY2stcmVjb3ZlcnkubWQAIEQgZG9jcy9kb2N1bWVudGF0aW9uLWF1ZGl0LTIwMjYtMTAtMDEubWQAIEQgZG9jcy9lbmVyZ3ktdW5pdC1pbXBsZW1lbnRhdGlvbi1wbGFuLm1kACBEIGRvY3MvZW5lcmd5LXVuaXQtcHJlZmVyZW5jZXMubWQAIEQgZG9jcy9mYXZvcml0ZXMtYnVsbGV0LWRpbWVuc2lvbi11bml0cy5tZAAgRCBkb2NzL2Zhdm9yaXRlcy1idWxsZXQtd2VpZ2h0LXVuaXRzLm1kACBEIGRvY3MvZmF2b3JpdGVzLWVudmlyb25tZW50LXVuaXQtcHJlZmVyZW5jZXMubWQAIEQgZG9jcy9mYXZvcml0ZXMtaW1hZ2UtcmV0ZW50aW9uLXJlcGFpci5tZAAgTSBkb2NzL2ZlYXR1cmVzL2JhbGxpc3RpYy10YWJsZS5tZAAgTSBkb2NzL2ZlYXR1cmVzL2Zhdm9yaXRlcy1wcm9maWxlcy5tZAAgTSBkb2NzL2ZlYXR1cmVzL21hdGNoLW1hbmFnZW1lbnQubWQAIE0gZG9jcy9mZWF0dXJlcy9zZXR0aW5ncy1wcmVmcy5tZAAgTSBkb2NzL2ZlYXR1cmVzL3Nob3QtdGltZXIubWQAIE0gZG9jcy9mZWF0dXJlcy9zbmlwZXItbW9kZS5tZAAgTSBkb2NzL2luZGV4Lm1kACBEIGRvY3MvbG9jYWxpemVkLWV4cG9ydC1sYWJlbHMubWQAIEQgZG9jcy9tYXRjaC13aW5kLXVuaXQtcHJlZmVyZW5jZXMubWQAIEQgZG9jcy9udW1lcmljLWVkaXRvci1yZWNvdmVyeS5tZAAgRCBkb2NzL3BlcnNpc3RlbmNlLXJlb3Blbi12ZXJpZmljYXRpb24ubWQAIEQgZG9jcy9wcm9maWxlLW5hbWUtdW5pcXVlbmVzcy5tZAAgRCBkb2NzL3JlbWFpbmluZy1hZ2VudC13b3JrLXBsYW4ubWQAIEQgZG9jcy9yZW1haW5pbmctaW1wbGVtZW50YXRpb24tZXhlY3V0aW9uLm1kACBEIGRvY3MvcmVtYWluaW5nLXVuaXQtcmVhZG91dHMubWQAIEQgZG9jcy9zaG90LWRldGVjdG9yLWNvbnRpbnVpdHktcmVwYWlyLm1kACBEIGRvY3Mvc2hvdC10aW1lci1jYXB0dXJlLWVycm9yLXJlcGFpci5tZAAgRCBkb2NzL3Nob3QtdGltZXItaGlzdG9yeS1sb2NhbGl6YXRpb24ubWQAIEQgZG9jcy9zaG90LXRpbWVyLXBlcm1pc3Npb24tcGxhbi5tZAAgRCBkb2NzL3dpbmQtc3BlZWQtcHJlZmVyZW5jZS5tZAAgRCBkb2NzX2R1bXAudHh0ACBEIGV4dHJhY3QucHkAIEQgaGFyZF9jb25zdHJhaW50c19mdWxsLm1kACBEIGltcGxlbWVudGF0aW9uLWNvbnRpbnVhdGlvbi1jaGVja3BvaW50Lm1kACBNIGxsbXMudHh0ACBEIHJlZnNfZHVtcC50eHQAIEQgcmVtYWluaW5nLWltcGxlbWVudGF0aW9uLWNoZWNrcG9pbnQtMjAyNjEwMjMubWQAIEQgdHJhbnNsYXRpb24taW50ZWdyYXRpb24tY2hlY2twb2ludC5tZAA/PyBkb2NzL3JlcG9ydHMvYWdlbnQtZGVsaXZlcnktcGhhc2VzLm1kAD8/IGRvY3MvcmVwb3J0cy9hbnRpZ3Jhdml0eS1mb2xsb3d1cC1waGFzZXMubWQAPz8gZG9jcy9yZXBvcnRzL2FudGlncmF2aXR5LXZhbGlkYXRpb24tcGxhbi5tZAA/PyBkb2NzL3JlcG9ydHMvYXRtb3NwaGVyZS11bml0LXByZWZlcmVuY2VzLm1kAD8/IGRvY3MvcmVwb3J0cy9hdWRpdC1yZW1lZGlhdGlvbi5tZAA/PyBkb2NzL3JlcG9ydHMvZGF0YWJhc2UtcHJlcmVsZWFzZS1wb2xpY3kubWQAPz8gZG9jcy9yZXBvcnRzL2RlbnNpdHktYWx0aXR1ZGUtZmVlZGJhY2stcmVjb3ZlcnkubWQAPz8gZG9jcy9yZXBvcnRzL2RvY3VtZW50YXRpb24tYXVkaXQtMjAyNi0xMC0wMS5tZAA/PyBkb2NzL3JlcG9ydHMvZW5lcmd5LXVuaXQtaW1wbGVtZW50YXRpb24tcGxhbi5tZAA/PyBkb2NzL3JlcG9ydHMvZW5lcmd5LXVuaXQtcHJlZmVyZW5jZXMubWQAPz8gZG9jcy9yZXBvcnRzL2Zhdm9yaXRlcy1idWxsZXQtZGltZW5zaW9uLXVuaXRzLm1kAD8/IGRvY3MvcmVwb3J0cy9mYXZvcml0ZXMtYnVsbGV0LXdlaWdodC11bml0cy5tZAA/PyBkb2NzL3JlcG9ydHMvZmF2b3JpdGVzLWVudmlyb25tZW50LXVuaXQtcHJlZmVyZW5jZXMubWQAPz8gZG9jcy9yZXBvcnRzL2Zhdm9yaXRlcy1pbWFnZS1yZXRlbnRpb24tcmVwYWlyLm1kAD8/IGRvY3MvcmVwb3J0cy9pbmRleC5tZAA/PyBkb2NzL3JlcG9ydHMvbG9jYWxpemVkLWV4cG9ydC1sYWJlbHMubWQAPz8gZG9jcy9yZXBvcnRzL21hdGNoLXdpbmQtdW5pdC1wcmVmZXJlbmNlcy5tZAA/PyBkb2NzL3JlcG9ydHMvbnVtZXJpYy1lZGl0b3ItcmVjb3ZlcnkubWQAPz8gZG9jcy9yZXBvcnRzL3BlcnNpc3RlbmNlLXJlb3Blbi12ZXJpZmljYXRpb24ubWQAPz8gZG9jcy9yZXBvcnRzL3Byb2ZpbGUtbmFtZS11bmlxdWVuZXNzLm1kAD8/IGRvY3MvcmVwb3J0cy9yZW1haW5pbmctYWdlbnQtd29yay1wbGFuLm1kAD8/IGRvY3MvcmVwb3J0cy9yZW1haW5pbmctaW1wbGVtZW50YXRpb24tZXhlY3V0aW9uLm1kAD8/IGRvY3MvcmVwb3J0cy9yZW1haW5pbmctdW5pdC1yZWFkb3V0cy5tZAA/PyBkb2NzL3JlcG9ydHMvc2hvdC1kZXRlY3Rvci1jb250aW51aXR5LXJlcGFpci5tZAA/PyBkb2NzL3JlcG9ydHMvc2hvdC10aW1lci1jYXB0dXJlLWVycm9yLXJlcGFpci5tZAA/PyBkb2NzL3JlcG9ydHMvc2hvdC10aW1lci1oaXN0b3J5LWxvY2FsaXphdGlvbi5tZAA/PyBkb2NzL3JlcG9ydHMvc2hvdC10aW1lci1wZXJtaXNzaW9uLXBsYW4ubWQAPz8gZG9jcy9yZXBvcnRzL3dpbmQtc3BlZWQtcHJlZmVyZW5jZS5tZAA=",
+    "filtered_status_sha256": "16263e2695c10c1fe237361a9c7cd1fbd1b221ae99b307f7bdd47606edcca1c7",
+    "head": "129270365689acebbc277f9d4f39aa05b745a6d0",
+    "index_sha256": "865f1afe212ad5e5c2e912f362ef99244d355d9f02b539e9c65aa72afff650a8",
+    "index_stage_sha256": "cdb564c9791809f833f11c6291501b6b26c98e0d90d2258a6bf75611a3535b82",
+    "raw_status_base64": "IE0gYXBwL2J1aWxkLmdyYWRsZS5rdHMAIE0gYXBwL3Byb2d1YXJkLXJ1bGVzLnBybwAgTSBhcHAvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvY29tcG9uZW50cy9uYXZpZ2F0aW9uL0FwcE5hdmlnYXRpb25EcmF3ZXIua3QAIE0gYXBwL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL25hdmlnYXRpb24vQXBwU2NyZWVuTmF2aWdhdGlvbi5rdAAgTSBhcHAvc3JjL3Rlc3QvamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvdGFyZ2V0L1RhcmdldFBoeXNpY2FsR3JpZFJlbmRlcmluZ1Rlc3Qua3QAIE0gY29yZS9kYXRhL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2RhdGEvcmVwb3NpdG9yeS9BbmRyb2lkSW1hZ2VGaWxlUmVwb3NpdG9yeS5rdAAgTSBjb3JlL2RhdGEvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvZGF0YS9yZXBvc2l0b3J5L09mZmxpbmVGaXJzdFRhcmdldFJlcG9zaXRvcnkua3QAIE0gY29yZS9kYXRhL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2RhdGEvdXRpbC9UYXJnZXRJbWFnZUZpbGVIZWxwZXIua3QAIE0gY29yZS9kZXNpZ25zeXN0ZW0vYnVpbGQuZ3JhZGxlLmt0cwAgTSBjb3JlL2Rlc2lnbnN5c3RlbS9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9jb3JlL2Rlc2lnbnN5c3RlbS91aS90aGVtZS9CYWxsaXN0aWNNb3Rpb24ua3QAIE0gY29yZS91aS9idWlsZC5ncmFkbGUua3RzACBNIGNvcmUvdWkvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvY29yZS91aS9jb21wb25lbnRzL0JhbGxpc3RpY0RvdFN0eWxlUHJldmlld0ljb24ua3QAIE0gY29yZS91aS9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9jb3JlL3VpL2NvbXBvbmVudHMvZ3JpZC9CYWxsaXN0aWNEYXRhR3JpZC5rdAAgTSBjb3JlL3VpL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2NvcmUvdWkvbWFwcGVyL01vZGVsTWFwcGVycy5rdAAgTSBmZWF0dXJlL2JhbGxpc3RpY3MvaW1wbC9idWlsZC5ncmFkbGUua3RzACBNIGZlYXR1cmUvYmFsbGlzdGljcy9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL2JhbGxpc3RpY3MvQmFsbGlzdGljVGFibGVFeHBvcnRlci5rdAAgTSBmZWF0dXJlL2Zhdm9yaXRlcy9pbXBsL2J1aWxkLmdyYWRsZS5rdHMAIE0gZmVhdHVyZS9mYXZvcml0ZXMvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy91aS9mYXZvcml0ZXMvQWRkRWRpdFByb2ZpbGVWaWV3TW9kZWwua3QAIE0gZmVhdHVyZS9mYXZvcml0ZXMvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy91aS9mYXZvcml0ZXMvQWRkUHJvZmlsZVNjcmVlbi5rdAAgTSBmZWF0dXJlL2Zhdm9yaXRlcy9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL2Zhdm9yaXRlcy9jb21wb25lbnRzL0JhbGxpc3RpY0FtbXVuaXRpb25CYWxsaXN0aWNzU2VjdGlvbi5rdAAgTSBmZWF0dXJlL2Zhdm9yaXRlcy9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL2Zhdm9yaXRlcy9jb21wb25lbnRzL0JhbGxpc3RpY1NuaXBlclplcm9TZWN0aW9uLmt0ACBNIGZlYXR1cmUvaGl0ZmFjdG9yL2ltcGwvYnVpbGQuZ3JhZGxlLmt0cwAgTSBmZWF0dXJlL3NldHRpbmdzL2ltcGwvYnVpbGQuZ3JhZGxlLmt0cwAgTSBmZWF0dXJlL3Nob3R0aW1lci9pbXBsL2J1aWxkLmdyYWRsZS5rdHMAIE0gZmVhdHVyZS9zaG90dGltZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9zaG90dGltZXIvYXVkaW8vQXVkaW9DYXB0dXJlTWFuYWdlci5rdAAgTSBmZWF0dXJlL3Nob3R0aW1lci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3Nob3R0aW1lci9hdWRpby9TaG90RGV0ZWN0b3Iua3QAIE0gZmVhdHVyZS9zaG90dGltZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9zaG90dGltZXIvc2VydmljZS9TaG90VGltZXJTZXJ2aWNlLmt0ACBNIGZlYXR1cmUvc2hvdHRpbWVyL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvc2hvdHRpbWVyL3VpL1Nob3RUaW1lclNjcmVlbi5rdAAgTSBmZWF0dXJlL3Nob3R0aW1lci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3Nob3R0aW1lci91aS9jb21wb25lbnRzL1Byb2ZpbGVTZWxlY3Rpb25EaWFsb2cua3QAIE0gZmVhdHVyZS9zaG90dGltZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9zaG90dGltZXIvdWkvaGlzdG9yeS9TaG90VGltZXJIaXN0b3J5U2NyZWVuLmt0ACBNIGZlYXR1cmUvc25pcGVyL2ltcGwvYnVpbGQuZ3JhZGxlLmt0cwAgTSBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL2RpL1NuaXBlckZlYXR1cmVNb2R1bGUua3QAIE0gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9TbmlwZXJWaWV3TW9kZWwua3QAIE0gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9jb21wb25lbnRzL0F0bW9zcGhlcmljU2Vuc29yU2hlZXQua3QAIE0gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9jb21wb25lbnRzL01pcmFnZVdpbmRHdWlkZURpYWxvZy5rdAAgTSBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL2NvbXBvbmVudHMvU25pcGVyRWxldmF0aW9uV2luZENhcmQua3QAIE0gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9jb21wb25lbnRzL1N0aWNreVRhY3RpY2FsSHVkSGVhZGVyLmt0ACBNIGZlYXR1cmUvc25pcGVyL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvZmVhdHVyZS9zbmlwZXIvdWkvY29tcG9uZW50cy9UYXJnZXRNaWxsaW5nRGlhbG9nLmt0ACBNIGZlYXR1cmUvc25pcGVyL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvZmVhdHVyZS9zbmlwZXIvdWkvY29tcG9uZW50cy9UcmFqZWN0b3J5VHJ1aW5nRGlhbG9nLmt0ACBNIGZlYXR1cmUvc25pcGVyL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvZmVhdHVyZS9zbmlwZXIvdWkvY29tcG9uZW50cy9XZXpTaW11bGF0aW9uU2hlZXQua3QAIE0gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9jb21wb25lbnRzL1dpbmRSb3NlRGlhbC5rdAAgTSBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL21hdGNoL01hdGNoTWFuYWdlbWVudFNjcmVlbi5rdAAgTSBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL21hdGNoL01hdGNoTWFuYWdlbWVudFZpZXdNb2RlbC5rdAAgTSBmZWF0dXJlL3RhcmdldC9pbXBsL2J1aWxkLmdyYWRsZS5rdHMAIE0gZmVhdHVyZS90YXJnZXQvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy91aS90YXJnZXQvY29tcG9uZW50cy9UYXJnZXRHcm91cFN0YXRzQ2FyZC5rdAAgTSBmZWF0dXJlL3RhcmdldC9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL3RhcmdldC9jb21wb25lbnRzL2NhbnZhcy9UYXJnZXRDYW52YXNPdmVybGF5Lmt0ACBNIGZlYXR1cmUvdGFyZ2V0L2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvdGFyZ2V0L2NvbXBvbmVudHMvY2FudmFzL1RhcmdldFNob3RJbXBhY3REcmF3ZXIua3QAIE0gZmVhdHVyZS90YXJnZXQvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy91aS90YXJnZXQvZGkvVGFyZ2V0RmVhdHVyZU1vZHVsZS5rdAAgTSBmZWF0dXJlL3RhcmdldC9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL3RhcmdldC91dGlsL1RhcmdldEltYWdlTGF1bmNoZXJzLmt0AD8/IGFwcC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy91aS9jb21wb25lbnRzL25hdmlnYXRpb24vQXBwTmF2aWdhdGlvbkRyYXdlckl0ZW1zLmt0AD8/IGNvcmUvZGVzaWduc3lzdGVtL2NvbXBvc2Vfc3RhYmlsaXR5LmNvbmYAPz8gY29yZS9kZXNpZ25zeXN0ZW0vc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvY29yZS9kZXNpZ25zeXN0ZW0vdWkvdGhlbWUvQmFsbGlzdGljU2hhcmVkVHJhbnNpdGlvbnMua3QAPz8gY29yZS91aS9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9jb3JlL3VpL2NvbXBvbmVudHMvQmFsbGlzdGljTm92ZWx0eURvdFByZXZpZXdEcmF3ZXJzLmt0AD8/IGNvcmUvdWkvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvY29yZS91aS9jb21wb25lbnRzL2dyaWQvQmFsbGlzdGljVHJhamVjdG9yeVJvd0l0ZW0ua3QAPz8gY29yZS91aS9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9jb3JlL3VpL21hcHBlci9Vbml0QW5kU2V0dGluZ3NNYXBwZXJzLmt0AD8/IGZlYXR1cmUvYmFsbGlzdGljcy9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL2JhbGxpc3RpY3MvQmFsbGlzdGljRG9wZUNhcmRDYW52YXNSZW5kZXJlci5rdAA/PyBmZWF0dXJlL2Zhdm9yaXRlcy9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL2Zhdm9yaXRlcy9BZGRFZGl0UHJvZmlsZUZvcm1NYXBwZXIua3QAPz8gZmVhdHVyZS9mYXZvcml0ZXMvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy91aS9mYXZvcml0ZXMvQWRkRWRpdFByb2ZpbGVQcmVzZXRIYW5kbGVycy5rdAA/PyBmZWF0dXJlL2Zhdm9yaXRlcy9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL2Zhdm9yaXRlcy9BZGRQcm9maWxlTW9kYWxzLmt0AD8/IGZlYXR1cmUvZmF2b3JpdGVzL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvZmF2b3JpdGVzL2NvbXBvbmVudHMvR3lyb3Njb3BpY1N0YWJpbGl0eVNlY3Rpb24ua3QAPz8gZmVhdHVyZS9zaG90dGltZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9zaG90dGltZXIvYXVkaW8vU2hvdFNwZWN0cmFsRmVhdHVyZXMua3QAPz8gZmVhdHVyZS9zaG90dGltZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9zaG90dGltZXIvc2VydmljZS9TaG90VGltZXJGZWVkYmFja0FuZE5vdGlmaWNhdGlvbkhlbHBlci5rdAA/PyBmZWF0dXJlL3Nob3R0aW1lci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3Nob3R0aW1lci91aS9TaG90VGltZXJBY3RpdmVDb250ZW50Lmt0AD8/IGZlYXR1cmUvc2hvdHRpbWVyL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvc2hvdHRpbWVyL3VpL2NvbXBvbmVudHMvUHJvZmlsZVNlbGVjdGlvblJvdy5rdAA/PyBmZWF0dXJlL3Nob3R0aW1lci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3Nob3R0aW1lci91aS9oaXN0b3J5L1Nob3RUaW1lckhpc3RvcnlDYXJkcy5rdAA/PyBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL1NuaXBlckVudmlyb25tZW50QWN0aW9uSGFuZGxlci5rdAA/PyBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL1NuaXBlclN0YWdlVHJ1aW5nQWN0aW9uSGFuZGxlci5rdAA/PyBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL2NvbXBvbmVudHMvQXRtb3NwaGVyaWNBdHRpdHVkZUFuZFByb3ZlbmFuY2VTZWN0aW9uLmt0AD8/IGZlYXR1cmUvc25pcGVyL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvZmVhdHVyZS9zbmlwZXIvdWkvY29tcG9uZW50cy9TbmlwZXJTdGFuZGFyZERvcGVDYXJkQ29udGVudC5rdAA/PyBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL2NvbXBvbmVudHMvVHJhamVjdG9yeVRydWluZ1Jlc3VsdENhcmQua3QAPz8gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9jb21wb25lbnRzL1dlelNpbXVsYXRpb25Db250cm9sc1NlY3Rpb24ua3QAPz8gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9jb21wb25lbnRzL1dlelRhcmdldFNjYXR0ZXJDYW52YXMua3QAPz8gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9tYXRjaC9NYXRjaE1hbmFnZW1lbnREaWFsb2dzLmt0AD8/IGZlYXR1cmUvc25pcGVyL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvZmVhdHVyZS9zbmlwZXIvdWkvbWF0Y2gvTWF0Y2hTZWN0b3JEZXRhaWxTZWN0aW9uLmt0AD8/IGZlYXR1cmUvdGFyZ2V0L2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvdGFyZ2V0L2NvbXBvbmVudHMvVGFyZ2V0RGlzcGVyc2lvbk1ldHJpY3NHcmlkLmt0AD8/IGZlYXR1cmUvdGFyZ2V0L2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvdGFyZ2V0L2NvbXBvbmVudHMvVGFyZ2V0R3JvdXBNaW5pSHVkUm93Lmt0AD8/IGZlYXR1cmUvdGFyZ2V0L2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvdGFyZ2V0L2NvbXBvbmVudHMvVGFyZ2V0VHVycmV0RGlhbHNTZWN0aW9uLmt0AD8/IGZlYXR1cmUvdGFyZ2V0L2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvdGFyZ2V0L2NvbXBvbmVudHMvY2FudmFzL1RhcmdldENhbnZhc0RyYXdpbmdMYXllci5rdAA=",
     "shared_index_path": null,
     "shared_index_sha256": null
   },
@@ -15163,10 +15163,10 @@
       }
     ]
   },
-  "markdown_sha256": "96d4142271753f0bc2af6cbd8015b4e4569dbee9ba152a63890c5c8778eeaeac",
+  "markdown_sha256": "a73bffee38b46ba474abaabd31521e9a49ab7e04d43ad3b1678786edc1494d3d",
   "prior_outputs": {
-    "docs/audits/math/source-scan-current.manifest.json": "702a8d00876a0f2510357ace31c76c52ae16c85c07ef5bf487aa15eefff58177",
-    "docs/audits/math/source-scan-current.md": "7c3d59072d526a4b921a1b5dd4a0133b954ba514139fbeb651a829b44a4049b1"
+    "docs/audits/math/source-scan-current.manifest.json": "13a3520af932d1c75ff357d5c9a3ba43b563f5387388cc1f938ee18d448abc96",
+    "docs/audits/math/source-scan-current.md": "96d4142271753f0bc2af6cbd8015b4e4569dbee9ba152a63890c5c8778eeaeac"
   },
   "schema_version": 1,
   "scope": "current-worktree; scientific audit NOT_RUN",
@@ -15445,7 +15445,7 @@
       "sha256": "31278b2d89e2e7bef51090f0fed53a65e5611f301d15e17360d7b7d61237bdf4"
     },
     {
-      "byte_length": 22916,
+      "byte_length": 11868,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
@@ -15478,10 +15478,20 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "6c2c4f8d7498be65a66684559481db810ef99a790ce23b4cc69582da8827e59b"
+      "sha256": "07929ea0924c1ea70d4f79df4d94ea6e7c05e3c1a6b8e22c2f14c641c0762599"
     },
     {
-      "byte_length": 17712,
+      "byte_length": 8526,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "app/src/main/java/com/eli/ballisticspec/ui/components/navigation/AppNavigationDrawerItems.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "547784c7adb718ad4fe1d946b2484e730fdb1bd7fc32d91293d87efc4cf2a6e4"
+    },
+    {
+      "byte_length": 17110,
       "disposition": "REVIEW",
       "ids": [
         "H04",
@@ -15533,7 +15543,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "1d2926bdfb5700c6979465af518ff8ecc896504ac00a953b13d697d91964d01f"
+      "sha256": "45ec66b709c4a624531a64a4b46df7df2583abea1987552154a9ccf10cca80ec"
     },
     {
       "byte_length": 418,
@@ -19994,14 +20004,13 @@
       "sha256": "b94e5bfba850fea448ded894ed909924579d94b266c2964fbecb64faa50d5d7c"
     },
     {
-      "byte_length": 3489,
-      "disposition": "EXCLUDED",
-      "exclusion_scope": "executable-formula screening only",
+      "byte_length": 1906,
+      "disposition": "REVIEW",
       "ids": [],
-      "numeric_signature": true,
+      "numeric_signature": false,
       "path": "core/data/src/main/java/com/eli/ballisticspec/data/repository/AndroidImageFileRepository.kt",
       "read_status": "utf8",
-      "reason": "Byte copying, nonempty-file checks, URI/path handling and file lifetime only; no decoding, dimensions, orientation or physical-coordinate math.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "override suspend fun copyUriToCache(",
@@ -20022,9 +20031,9 @@
         "reviewer_role": "exclusion",
         "role": "cosmetic"
       },
-      "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "ab950fe165f051b66914910b1f8d44075c46f819ac108c9971826862f1a4ae62"
+      "route_anchors_match": false,
+      "route_hash_matches": false,
+      "sha256": "229847ef2bb518f5a388821b72a88af8aff4dcd23f2d9b1f14b7527c03781f8e"
     },
     {
       "byte_length": 1271,
@@ -20176,7 +20185,7 @@
       "sha256": "8f1e9e359241ef30e49e005ba0b75eba086804d1692f920d0480aaa17cd2833f"
     },
     {
-      "byte_length": 5715,
+      "byte_length": 5785,
       "disposition": "REVIEW",
       "ids": [
         "U05",
@@ -20220,7 +20229,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "1a9e2ace93923e5bfc0c09cca4a4514455bf967d5d5542e2a0eff86954e58900"
+      "sha256": "2a7f3e4aefe0ad677fbb7c2c599b4ecc76b4f0f1cbf2e6ecbbb1db01f64cf05e"
     },
     {
       "byte_length": 10307,
@@ -20426,14 +20435,13 @@
       "sha256": "5f7260180a322aa52feaa52b3fea521e6323dd190d5e9e2226292d484a27f62c"
     },
     {
-      "byte_length": 4342,
-      "disposition": "EXCLUDED",
-      "exclusion_scope": "executable-formula screening only",
+      "byte_length": 4899,
+      "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "core/data/src/main/java/com/eli/ballisticspec/data/util/TargetImageFileHelper.kt",
       "read_status": "utf8",
-      "reason": "URI/file copying and lifetime only; byte counts and buffer size are IO bookkeeping. Remove proposed T13 calculation attribution: no decoding/orientation/coordinate math.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "suspend fun copyUriToCacheFile(",
@@ -20455,9 +20463,9 @@
         "reviewer_role": "exclusion",
         "role": "cosmetic"
       },
-      "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "5fc8f5e2365e097f21792b8eeaed2ee0800a1b9c69758d208b1abf557f773c0b"
+      "route_anchors_match": false,
+      "route_hash_matches": false,
+      "sha256": "ea852802111539514350ceb01abe904f03124ba3d5b8d8ab583addb81698d55d"
     },
     {
       "byte_length": 3117,
@@ -21553,14 +21561,13 @@
       "sha256": "ac64802f4e25499d7e39e1963cb8f5697eebb67eda3fa99abe948014208baaca"
     },
     {
-      "byte_length": 18477,
-      "disposition": "EXCLUDED",
-      "exclusion_scope": "executable-formula screening only",
+      "byte_length": 10910,
+      "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/theme/BallisticMotion.kt",
       "read_status": "utf8",
-      "reason": "Animation tokens, easing, interpolation, ambient shimmers/pulses and gesture affordances; no physical or scored timeline.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "object BallisticMotion {",
@@ -21612,9 +21619,19 @@
           "whole_file_branches_reviewed": true
         }
       },
-      "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "7e3562d66d278925bcc5756475d292d6fafeea87b65621a773254dbd4697375d"
+      "route_anchors_match": false,
+      "route_hash_matches": false,
+      "sha256": "725b746b1b7f44afaced173c2b6ccf06fe48c2a7350c31fafc789001df6805fc"
+    },
+    {
+      "byte_length": 6585,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/theme/BallisticSharedTransitions.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "2b361f5ee02b0a7af4a77d4e8cdf217ba038fb7d9e5603822a98ce12e27b89f9"
     },
     {
       "byte_length": 2825,
@@ -26718,7 +26735,7 @@
       "sha256": "fee3521f683564aeeb4b642d8b77d3c3f874d4cd41992650c594f5b4680a44ed"
     },
     {
-      "byte_length": 41894,
+      "byte_length": 23632,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
@@ -26754,9 +26771,19 @@
           "whole_file_branches_reviewed": true
         }
       },
-      "route_anchors_match": true,
+      "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "2c63e5f56abf0e8852656cd73cd7f1f4a383dac9bf5594dbd955cb89807f5327"
+      "sha256": "7b05ee3a4c15abfda715d5846f0bae7ca329795657088600895ac8674e802099"
+    },
+    {
+      "byte_length": 19119,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/BallisticNoveltyDotPreviewDrawers.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "46aa2fc224fec838d5c1076d7fbd585deb20338e9deb53439822359896999650"
     },
     {
       "byte_length": 7737,
@@ -26898,7 +26925,7 @@
       "sha256": "0574b37aceaa6cb48d78147cdcbb87d22f283aa17e8044ad105b5084b7a5d407"
     },
     {
-      "byte_length": 24065,
+      "byte_length": 12298,
       "disposition": "REVIEW",
       "ids": [
         "U19",
@@ -26938,9 +26965,19 @@
         "reviewer_role": "grid-presentation-implementation",
         "role": "implementation"
       },
-      "route_anchors_match": true,
+      "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "ef82fd22f4e78b9310372b683127ac12dadae923e3916be646137e37d5aa6b92"
+      "sha256": "1af4e15d15e478194421e1791b446e7e2af534eadf9e225b9a79d9fbc1107e0e"
+    },
+    {
+      "byte_length": 12550,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/grid/BallisticTrajectoryRowItem.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "bf53fac64ae85d7f58d5c412338c66ae78a6b71a7d9c14a488c7df10580d0f87"
     },
     {
       "byte_length": 4505,
@@ -27479,7 +27516,7 @@
       "sha256": "6a47eaf1c49aa84438cadc05a2b54a3d1bc0bed88ab399c99cb1d7afedeaa2a5"
     },
     {
-      "byte_length": 23787,
+      "byte_length": 11471,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -27519,7 +27556,17 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "fba01ed3374caadada4c13370bc34a12b485067e9c96f01c99da42d55d9765ed"
+      "sha256": "5487e6529c08c440aa7fe6e7a0693fd85ee7e0e9d5eaba1e1fd501536a13fa75"
+    },
+    {
+      "byte_length": 12471,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/mapper/UnitAndSettingsMappers.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "7a51953a890f9ec5d87f0c867ddd6803b921ce2710b93af039f5b61fee1c5be8"
     },
     {
       "byte_length": 2369,
@@ -27641,7 +27688,17 @@
       "sha256": "98f7e7fd9b67ef5187da81e58f1b5c7881e11be5aa2cfa724f48791403fa2624"
     },
     {
-      "byte_length": 31406,
+      "byte_length": 20911,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticDopeCardCanvasRenderer.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "1019af942b1f36c601b4b78eb356c29353bca881d7f70ee85e1daa5ae217f64d"
+    },
+    {
+      "byte_length": 7875,
       "disposition": "REVIEW",
       "ids": [
         "U19",
@@ -27697,9 +27754,9 @@
           "whole_file_branches_reviewed": true
         }
       },
-      "route_anchors_match": true,
+      "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "3f15c226952232c9edb3b7f5f51fd600be14d31019778ee833740562ed58ddca"
+      "sha256": "663b0d77549a4d45c5b69db9329edde30d51599d1bb6ecf08c08ff4ff1f679ad"
     },
     {
       "byte_length": 8932,
@@ -28367,6 +28424,26 @@
       "sha256": "b56008045a0e2fc6f0a11f4f408ce7cff1aa0216fc59455582719868718af67b"
     },
     {
+      "byte_length": 20469,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileFormMapper.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "181dbc317d6295a5851ed804c682013852afea03eb223c5f6abcd0adafd202a6"
+    },
+    {
+      "byte_length": 16180,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfilePresetHandlers.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "8b8ca70497f04120356c59fdc8b5a951f2bf87cc6458741f2bf5e8a3747dcc44"
+    },
+    {
       "byte_length": 11935,
       "disposition": "REVIEW",
       "ids": [
@@ -28460,7 +28537,7 @@
       "sha256": "1517eba640ea0fabee50fb9417dd7c5aca5b649ae93598dabd8f90dbad27fbcf"
     },
     {
-      "byte_length": 64865,
+      "byte_length": 21759,
       "disposition": "REVIEW",
       "ids": [
         "B13",
@@ -28518,12 +28595,22 @@
         "reviewer_role": "implementation",
         "role": "implementation"
       },
-      "route_anchors_match": true,
+      "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "7e373bbebfcd53ea7ba44ea46362f9029cc94f13bf96e2f8cfab17e8ba1189b4"
+      "sha256": "3db6f759fb796c0ebc18627d9b74ba4e1e0cd990bdb848299be3ed6f5563d1a5"
     },
     {
-      "byte_length": 31911,
+      "byte_length": 11080,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": false,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddProfileModals.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "8015f51385f10d522bf9a6b2c02a086c2dc501b803434193cc743a10a31c8b40"
+    },
+    {
+      "byte_length": 20703,
       "disposition": "REVIEW",
       "ids": [
         "B13",
@@ -28575,7 +28662,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "1596599a699384643c355a5fbacce6d800ab16765b89aaeaa899253e159a631b"
+      "sha256": "05e7e867a65a9adb87a0dfe74cc46b3fa1065013c2c083c4b6fe59fb384fdc90"
     },
     {
       "byte_length": 18995,
@@ -28928,7 +29015,7 @@
       "sha256": "139804901f05ecc90385c0493c4f3197bc551043f3c7855a21e23b03a51c76c0"
     },
     {
-      "byte_length": 12514,
+      "byte_length": 12573,
       "disposition": "REVIEW",
       "ids": [
         "B13",
@@ -28984,7 +29071,7 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "f2449fcc7e9912fad9ae369891e9779a2b4010b801faab90f7ce33e43a707e5b"
+      "sha256": "2522c655037ad86ed865a3457bad7c1e91e6e7e416d4ee004d121b419956508f"
     },
     {
       "byte_length": 4976,
@@ -29206,7 +29293,7 @@
       "sha256": "a507217e04bbe576426178e7db594f0c051a2d8b53d33d1c1e5748299b7d87ff"
     },
     {
-      "byte_length": 24673,
+      "byte_length": 17589,
       "disposition": "REVIEW",
       "ids": [
         "B13",
@@ -29255,9 +29342,19 @@
         "reviewer_role": "integration",
         "role": "caller"
       },
-      "route_anchors_match": true,
+      "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "169563dab5c2ff840c0dcd11b7c9318d04e54dd7c8d29f802e26eb0b0cccd7f8"
+      "sha256": "4fe1ceda75b48b43faf31eb3ac483d7cc1dafd95363b098071c3b4a2bd66939d"
+    },
+    {
+      "byte_length": 9281,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": false,
+      "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/GyroscopicStabilitySection.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "6ca9a84489d81998089cfd5b7663ee3d11d925b3a48c4cc80a7911d2bac73cc1"
     },
     {
       "byte_length": 586,
@@ -30619,7 +30716,7 @@
       "sha256": "4bd3b17a58d3733e2ea7d2eab5894457a47b9e1904ab27b15e62fc14c3cbe37f"
     },
     {
-      "byte_length": 12188,
+      "byte_length": 12209,
       "disposition": "REVIEW",
       "ids": [
         "A01",
@@ -30665,7 +30762,7 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "10284c440ff746195e14c943f695af1b34932e472991e002fe89997101239b8c"
+      "sha256": "2d0b3fabcf80703cfda38abb3fff606a7d321f08defc2fdc61652e146c71dc89"
     },
     {
       "byte_length": 10978,
@@ -30771,7 +30868,7 @@
       "sha256": "e4c2c0a7e9e59ca90bf679a8b4f9b7b8a587df20b774f69755d5daf63cd5b8d6"
     },
     {
-      "byte_length": 21821,
+      "byte_length": 14901,
       "disposition": "REVIEW",
       "ids": [
         "A02",
@@ -30821,9 +30918,19 @@
         "reviewer_role": "implementation+input boundary",
         "role": "implementation"
       },
-      "route_anchors_match": true,
+      "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "ab425b8f47147cb4dbda47f4676ba42f37e823586d921876b4a26c61a29a0a60"
+      "sha256": "ea37a0161739ef436a6709645f5b29fa50236b8227f4414c367db885b14b7d44"
+    },
+    {
+      "byte_length": 6444,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotSpectralFeatures.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "9b8c949dd9b5cbb64d16d9dde3544f26d624f5bb106c0a1828b64b48d3b01d21"
     },
     {
       "byte_length": 949,
@@ -30920,7 +31027,17 @@
       "sha256": "9fa7de37c0475b7ca8ff7bc7962cbd94fdf9b0e736238038f9f0ab302650cdba"
     },
     {
-      "byte_length": 26729,
+      "byte_length": 8411,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerFeedbackAndNotificationHelper.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "83c212b7e34ea029f38d109be9749615a40129c65bffb567758ae97a51be02ff"
+    },
+    {
+      "byte_length": 18166,
       "disposition": "REVIEW",
       "ids": [
         "A02",
@@ -30986,7 +31103,17 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "e92e7ef5147b8a5704a66c388708a82cf9d8fe033592abf9e2d9da7b7044b6dd"
+      "sha256": "b21ff857539ffc65202dd943b6bb60fcffb805865a8833901bd9a0a6a352be3c"
+    },
+    {
+      "byte_length": 11987,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerActiveContent.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "3196fe93485bb593e572faa22e856c6d3fab41023ca65e0e27a92207b4127b0b"
     },
     {
       "byte_length": 3633,
@@ -30999,7 +31126,7 @@
       "sha256": "bafbafe16d99a18cad3dc9ba24b01915aae9f1b394ffef290ae9a1d8b4da8dc4"
     },
     {
-      "byte_length": 28436,
+      "byte_length": 16951,
       "disposition": "REVIEW",
       "ids": [
         "A06",
@@ -31047,9 +31174,9 @@
         "reviewer_role": "implementation+integration+presentation",
         "role": "implementation"
       },
-      "route_anchors_match": true,
+      "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "625f397221198e36a9fbb9a20db9d44d3cd3fcaa2b75fb595f3383dea409745d"
+      "sha256": "ac25cccc8fa5e55f9044907dd60bf9b0fe273bb0d632e873b09a53a84be81390"
     },
     {
       "byte_length": 1728,
@@ -31369,7 +31496,7 @@
       "sha256": "0be958e98fe7f8ff770b46ad3f4c3a10e2bcd16b51a23e590a54b36ffb01ca7d"
     },
     {
-      "byte_length": 21831,
+      "byte_length": 13246,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -31407,9 +31534,19 @@
         "reviewer_role": "presentation",
         "role": "caller"
       },
-      "route_anchors_match": true,
+      "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "b0c7cb5b9032c1af4a00e10df23cec8ea4b630399c9c9299bbbc2b85480007d4"
+      "sha256": "28e97fb51d9e23f4b8149cae0fc27a4c11997d3f4d9ea63ed6b76c01acab6670"
+    },
+    {
+      "byte_length": 8457,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ProfileSelectionRow.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "b255f255d3849a1be6aa0a0d8aae6e5348373467a3e9f28bc6f2a3d2d90d4a77"
     },
     {
       "byte_length": 2725,
@@ -31821,7 +31958,17 @@
       "sha256": "b4b90f5ea9037930d655f0bd930a298a28b9ce87e1e78dee80a2bb7853eddc24"
     },
     {
-      "byte_length": 25889,
+      "byte_length": 16394,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryCards.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "220e663b2ec1c0962f3f93eee75aea1fcf42820fc1daa42df6869729f16f7b7c"
+    },
+    {
+      "byte_length": 9616,
       "disposition": "REVIEW",
       "ids": [
         "A06",
@@ -31870,9 +32017,9 @@
         "reviewer_role": "implementation+presentation+integration",
         "role": "implementation"
       },
-      "route_anchors_match": true,
+      "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "62c9eafc266b37a50acde88c743270c8c2c36994b0cc86ead537b561842b3a8b"
+      "sha256": "81116cf527c4d18049057364d6753d202fea488648c684be9253d6c507eb01f0"
     },
     {
       "byte_length": 2305,
@@ -32070,7 +32217,7 @@
       "sha256": "ea4c63ae7d6c33dffd6c900e8a2d17810f4b6d0e034876f39828feb823eae9cd"
     },
     {
-      "byte_length": 2169,
+      "byte_length": 2239,
       "disposition": "REVIEW",
       "ids": [
         "O02",
@@ -32127,7 +32274,7 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "e4646b04cd82ff7369d58efc5a4acf525d52180f3dce195e208186a2db32ef48"
+      "sha256": "14cb40286209d3d0247d80276452930041e487ef41ed695fae9422a6c429b1f6"
     },
     {
       "byte_length": 4013,
@@ -32138,6 +32285,16 @@
       "read_status": "utf8",
       "reason": "Unclassified current source; manual branch review required",
       "sha256": "b654ea544d7a372383085463b6df20f180a4fc571c2fffbbf012681df9c04373"
+    },
+    {
+      "byte_length": 15149,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperEnvironmentActionHandler.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "6fc2477254b8288b3424d087f65ca9859eb33609b7c0762521c25e09c1e6f455"
     },
     {
       "byte_length": 19468,
@@ -32222,6 +32379,16 @@
       "route_anchors_match": true,
       "route_hash_matches": false,
       "sha256": "4fc605336bc51c121cd5f8922201a57df46593a05886c28739d0697295eda7e7"
+    },
+    {
+      "byte_length": 16704,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperStageTruingActionHandler.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "ccd4ad1c9bc56a87a95834f812000b2d08f4f88fc3579c7b577b693fb7bf4604"
     },
     {
       "byte_length": 9148,
@@ -32342,7 +32509,7 @@
       "sha256": "257e3e693e2fc0b901a971b11dc86981f1ba2c3f7e2b3e320ce709bd7d4286a1"
     },
     {
-      "byte_length": 50863,
+      "byte_length": 18338,
       "disposition": "REVIEW",
       "ids": [
         "O02",
@@ -32438,9 +32605,9 @@
         "reviewer_role": "implementation+integration",
         "role": "implementation"
       },
-      "route_anchors_match": true,
+      "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "c2df097d1b95e70eb031b38826f9339afe797fe35a03933626e6821b4fe8f3a9"
+      "sha256": "ee22d5d04ca15b898e6d8b26b3f15fd3afea9620254eb480f054ea253f3bb727"
     },
     {
       "byte_length": 371,
@@ -32594,7 +32761,17 @@
       "sha256": "783c1b3563bb23627f1bef5834772a4863e3b532297b8b00aef3c636a4cfcb35"
     },
     {
-      "byte_length": 24382,
+      "byte_length": 11798,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/AtmosphericAttitudeAndProvenanceSection.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "dc7ef775e41608c5f208e867ceda3cc967bd887b6e0d0dd0e38c1d7b24690517"
+    },
+    {
+      "byte_length": 12478,
       "disposition": "REVIEW",
       "ids": [
         "B02",
@@ -32650,9 +32827,9 @@
         "reviewer_role": "implementation+presentation+caller",
         "role": "implementation"
       },
-      "route_anchors_match": true,
+      "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "04f064db83694bd4bea6ddbbe2dbae607ec3562db5849270e892e60a4c112808"
+      "sha256": "1e264c718d80b57232ff86f118d52ac5d4e1c7e1127ee9fa6c2de339b503ae76"
     },
     {
       "byte_length": 7106,
@@ -32748,7 +32925,7 @@
       "sha256": "3643634418284cc4904b548c1e9cd115b7a886d0d703c710b063e2ca52f2f4ca"
     },
     {
-      "byte_length": 6600,
+      "byte_length": 6623,
       "disposition": "REVIEW",
       "ids": [
         "W23"
@@ -32793,7 +32970,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "2bd1fa0c856718af633385babd5c0431774e45addd3f6b594e11335d69d5635f"
+      "sha256": "758715745e71df1e437b99c4cec1b03abf1f8326db4a006f769cbd82d43ba048"
     },
     {
       "byte_length": 3999,
@@ -33223,7 +33400,7 @@
       "sha256": "b2a9d09fba66a80225f8ffcc01b27572c4fc2ef3fc86d9f9264e0f962465e310"
     },
     {
-      "byte_length": 34649,
+      "byte_length": 13696,
       "disposition": "REVIEW",
       "ids": [
         "B19",
@@ -33272,7 +33449,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "1168b1a70b9f74fc47f3f5ad5d96875793ae48bcce99310f946a63f5a5deb721"
+      "sha256": "2e34daefc80455d1b34a9d3a5e23a94ac30c4f2c69127f5848f1ec022f4eef09"
     },
     {
       "byte_length": 12698,
@@ -33506,7 +33683,17 @@
       "sha256": "014487c5c816b7020a7a2b5638dbaceb9aa43c2a3d7874fc63fd0925df07ddb1"
     },
     {
-      "byte_length": 5222,
+      "byte_length": 17791,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperStandardDopeCardContent.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "4a8de82343f3fc9294df85967e434cad0deb208ff13da28b5b8095e53d06bdea"
+    },
+    {
+      "byte_length": 5239,
       "disposition": "REVIEW",
       "ids": [
         "W24",
@@ -33551,7 +33738,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "fbc9cf866e37f62f1adc1298c11950f10ee57b4979247cad719c6a8bcc273f37"
+      "sha256": "d939535b831b12ba3d1d0e363b0bdf102ca593116c1f12bbf1c19739f7cf3452"
     },
     {
       "byte_length": 2352,
@@ -33649,7 +33836,7 @@
       "sha256": "6ea858a25777ecab3ee471ec536b947ac4fa40b51ff556fb4698cad415f56db7"
     },
     {
-      "byte_length": 13016,
+      "byte_length": 13033,
       "disposition": "REVIEW",
       "ids": [
         "W11",
@@ -33694,10 +33881,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "551282d2522b22a82475d50cab8b66de4f217d48eb01db3c629e97992c0eb560"
+      "sha256": "db6dbfbed858edf8de01359cfa28fb2747326a554aab6fe142d1798a79a52c81"
     },
     {
-      "byte_length": 21480,
+      "byte_length": 13535,
       "disposition": "REVIEW",
       "ids": [
         "W01",
@@ -33744,7 +33931,17 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "3e3ac9ed796f1513572d668380c76a1cd3711db361e79ee33a7aa07245bf15b4"
+      "sha256": "4a595463ee7d1542a3890ed6e8709840a2fdf45302ecce5cd74f48756f7c6103"
+    },
+    {
+      "byte_length": 8488,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TrajectoryTruingResultCard.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "bc937c351b8ed3ca33ef2110d9226b4e3dfb506064401af186932404a157fd60"
     },
     {
       "byte_length": 2712,
@@ -33836,7 +34033,17 @@
       "sha256": "ca9d1eb87bd61233aa7f384769f3d771ac6025b4d2842dff9047b275d574d785"
     },
     {
-      "byte_length": 40663,
+      "byte_length": 13477,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationControlsSection.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "93da91c02c64df882e9cb0dbfbca7b6321798781b619d8c9c51d57024cf623c4"
+    },
+    {
+      "byte_length": 16014,
       "disposition": "REVIEW",
       "ids": [
         "W03",
@@ -33893,12 +34100,22 @@
         "reviewer_role": "implementation+presentation+caller",
         "role": "implementation"
       },
-      "route_anchors_match": true,
+      "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "da51fb086f3a238c314427c50e839856170591cdff0fb566d0689661e3fda52e"
+      "sha256": "d06af5db5e6eb3c0cc0ba40bb4b10c288b99fa2ce773b537b59a23fb7988d802"
     },
     {
-      "byte_length": 16178,
+      "byte_length": 10517,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezTargetScatterCanvas.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "9669e0a417825e0465f9461bf20d7041c7b152339f92ac9404b3f9ecbf504b2f"
+    },
+    {
+      "byte_length": 16383,
       "disposition": "REVIEW",
       "ids": [
         "W13",
@@ -33950,10 +34167,20 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "25f2ae655705e5ef048030ecae034f697adde64accb78a94f8e81fe00a220a5c"
+      "sha256": "763d2ca51fd00a81d8c18773c64f5aec6ca7012081bdc0c4c27cfba54ad6ab0c"
     },
     {
-      "byte_length": 40659,
+      "byte_length": 15369,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/match/MatchManagementDialogs.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "563a401085f664efee8ba03fec05c7d6c315804b221ca2394f5f0d40809202ff"
+    },
+    {
+      "byte_length": 11039,
       "disposition": "REVIEW",
       "ids": [
         "W15",
@@ -34007,7 +34234,7 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "8805f3dfa748b33b3a9a06767b1363add68177b8e50d58c6fc3a1c122e8ca189"
+      "sha256": "5c09c5d158dae97e06f3e957bc4fc1a918805d85d2057403eaae8e05e0f1dbb6"
     },
     {
       "byte_length": 3002,
@@ -34069,7 +34296,7 @@
       "sha256": "2d2bba60048301f5084976f9aa10929ef733ee429122439a63bc8f1fefa8fe6d"
     },
     {
-      "byte_length": 11768,
+      "byte_length": 11742,
       "disposition": "REVIEW",
       "ids": [
         "W15"
@@ -34108,7 +34335,17 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "2453982dfead361f63e5b0deabbb7263129648260028e27cb40228b0b714b8df"
+      "sha256": "3c355fe887a4f99f4e5bd6c9a20fbd85fee5a094ad10cd706dbb523b7fa137c9"
+    },
+    {
+      "byte_length": 14145,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/match/MatchSectorDetailSection.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "346ce496a7c9279909aa08cd79992e13417919540a1106cb3d75c149fdce3668"
     },
     {
       "byte_length": 3907,
@@ -35060,7 +35297,27 @@
       "sha256": "3e969298f47ec8b572e9d81de842fdbfa0e542c43987f2d2fd42072fc6a68028"
     },
     {
-      "byte_length": 51213,
+      "byte_length": 7213,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetDispersionMetricsGrid.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "14e7a5ab2ec1928294d84c10ac76832817704b96453fd62e9f2978bcc1cb50ad"
+    },
+    {
+      "byte_length": 12587,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetGroupMiniHudRow.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "b05e939c51806d0650f4ebe5ab65926993cbfd9a07c282714ba2181d77acaace"
+    },
+    {
+      "byte_length": 19811,
       "disposition": "REVIEW",
       "ids": [
         "T16",
@@ -35124,9 +35381,19 @@
           "whole_file_branches_reviewed": true
         }
       },
-      "route_anchors_match": true,
+      "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "d59ae803e62eb1eb31be491282a5fb041e84cbe1777ab8375be10bf4d67be76e"
+      "sha256": "412c5cc59e9327226a0ca8ae2ff41d3799cb0281f743594135309793f5012c6f"
+    },
+    {
+      "byte_length": 10433,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetTurretDialsSection.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "a1ae0512c00ec2b700f6e62308bd07ac4d37d03a4ba9d2aaeb785e53737b509f"
     },
     {
       "byte_length": 13513,
@@ -35430,6 +35697,16 @@
       "sha256": "9aaebc005307a7558599e917452be993815b79237c58c71d2806f1d3968f99f8"
     },
     {
+      "byte_length": 12415,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasDrawingLayer.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "c759a8c60868eda36bb4b2ebf9a7cc0c3bb343f7df5b290bd5f834fd34675c8f"
+    },
+    {
       "byte_length": 8088,
       "disposition": "REVIEW",
       "ids": [],
@@ -35563,7 +35840,7 @@
       "sha256": "0cfdb57d2d639b07bc288477287ec214dbaf5555efc9834f74e6b59ffe6d575e"
     },
     {
-      "byte_length": 26626,
+      "byte_length": 14424,
       "disposition": "REVIEW",
       "ids": [
         "T01",
@@ -35631,7 +35908,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "759aa8a146951fb0f079cfe7d727a6c3a0a1cc5c40112764d254f2d6a82a716f"
+      "sha256": "b6e7062efa8e177f9e1ac67d2e38c0920fffd7c15888310f6e01b7e0b035cb3e"
     },
     {
       "byte_length": 604,
@@ -35983,7 +36260,7 @@
       "sha256": "6e05a1a271e49728ac2f2223796deb679a04a2997b551fbfe638af62f445867a"
     },
     {
-      "byte_length": 8476,
+      "byte_length": 8610,
       "disposition": "REVIEW",
       "ids": [
         "T01",
@@ -36036,9 +36313,9 @@
           "whole_file_branches_reviewed": true
         }
       },
-      "route_anchors_match": true,
+      "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "3948a0b17347faafe93fab8e55a25e9eecfe78a092614fd35b16e9c0ca10032d"
+      "sha256": "04ffb34740d3c82055c2ed874db5341e95ee71c90b41022c3eb2873165c04b45"
     },
     {
       "byte_length": 9914,
@@ -36094,14 +36371,13 @@
       "sha256": "953c17f61b6eceba97acd62ca3d85fe788e306b92d4c471eedab8b568a445683"
     },
     {
-      "byte_length": 1601,
-      "disposition": "EXCLUDED",
-      "exclusion_scope": "executable-formula screening only",
+      "byte_length": 1826,
+      "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": false,
       "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/di/TargetFeatureModule.kt",
       "read_status": "utf8",
-      "reason": "Koin scanner/use-case/ViewModel wiring only; no numeric or physical calculation.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "val targetFeatureModule = module {"
@@ -36127,8 +36403,8 @@
         }
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "4e3952c803e6899a45a684631d9a8fe681b77894bc4969a90a68bc613d652d96"
+      "route_hash_matches": false,
+      "sha256": "e799746fbffd800f0b72dcbf3959bb62e874cb19b0caa44ef6f66e1a1b429153"
     },
     {
       "byte_length": 3681,
@@ -36187,7 +36463,7 @@
       "sha256": "322377e9251d81ca59173f735b073feb833f557708fa1302eb886f756d6ba9b5"
     },
     {
-      "byte_length": 11717,
+      "byte_length": 11625,
       "disposition": "REVIEW",
       "ids": [
         "T13",
@@ -36259,7 +36535,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "1fd633c584a2e681242f8a1a232326c53c6a43adc283ec9c97123c2713b4b062"
+      "sha256": "778d8026c1341ff2d1156c4e70a3e0e7d4ba8e61060b24b3fca7024f347d2686"
     },
     {
       "byte_length": 1821,

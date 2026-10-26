@@ -119,18 +119,7 @@ fun AppScreenNavigation(
             deepLinkEvents.collect { dest ->
                 val current = backStack.lastOrNull() ?: startDestination
                 if (current != dest) {
-                    val idx = backStack.indexOf(AppDestinations.TargetAnalysis)
-                    if (idx != -1) {
-                        while (backStack.size > idx + 1) {
-                            backStack.removeAt(backStack.lastIndex)
-                        }
-                    } else {
-                        backStack.clear()
-                        backStack.add(AppDestinations.TargetAnalysis)
-                    }
-                    if (dest != AppDestinations.TargetAnalysis) {
-                        backStack.add(dest)
-                    }
+                    navigateTopLevel(backStack, dest)
                 }
             }
         }
@@ -169,20 +158,7 @@ fun AppScreenNavigation(
         onToggleTargetGrid = { targetViewModel.onAction(TargetAnalysisUiAction.ToggleTargetGrid) },
         onNavigateToRoute = { destinationRoute ->
             if (currentRoute != destinationRoute) {
-                // Clear backstack back to start destination if it's not the current
-                val idx = backStack.indexOf(AppDestinations.TargetAnalysis)
-                if (idx != -1) {
-                    while (backStack.size > idx + 1) {
-                        backStack.removeAt(backStack.lastIndex)
-                    }
-                } else {
-                    backStack.clear()
-                    backStack.add(AppDestinations.TargetAnalysis)
-                }
-                
-                if (destinationRoute != AppDestinations.TargetAnalysis) {
-                    backStack.add(destinationRoute as NavKey)
-                }
+                navigateTopLevel(backStack, destinationRoute as NavKey)
             }
         },
         onTakeCameraPhoto = {
@@ -389,4 +365,20 @@ fun AppScreenNavigation(
     }
 }
 }
+
+private fun navigateTopLevel(backStack: MutableList<NavKey>, destinationRoute: NavKey) {
+    val idx = backStack.indexOf(AppDestinations.TargetAnalysis)
+    if (idx != -1) {
+        while (backStack.size > idx + 1) {
+            backStack.removeAt(backStack.lastIndex)
+        }
+    } else {
+        backStack.clear()
+        backStack.add(AppDestinations.TargetAnalysis)
+    }
+    if (destinationRoute != AppDestinations.TargetAnalysis) {
+        backStack.add(destinationRoute)
+    }
+}
+
 

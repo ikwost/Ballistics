@@ -153,10 +153,10 @@ class AudioCaptureManager(
                             finish(capture, AudioCaptureFailure.INTERRUPTED)
                             break
                         }
-                        val readCount = if (floatEncoding) {
+                        val readCount = if (floatEncoding || shortBuffer == null) {
                             record.read(chunkBuffer, 0, chunkBuffer.size, AudioRecord.READ_BLOCKING)
                         } else {
-                            val count = record.read(shortBuffer!!, 0, shortBuffer.size, AudioRecord.READ_BLOCKING)
+                            val count = record.read(shortBuffer, 0, shortBuffer.size, AudioRecord.READ_BLOCKING)
                             if (count > 0) for (i in 0 until count) chunkBuffer[i] = shortBuffer[i] / 32768.0f
                             count
                         }

@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.content.pm.PackageManager
 import android.net.Uri
+import kotlinx.coroutines.CancellationException
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.PickVisualMediaRequest
@@ -84,6 +85,8 @@ fun rememberTargetImageLaunchers(
                 withContext(Dispatchers.Main.immediate) {
                     if (cachedUri != uri) submitAction.value(PromoteAuthorizedTargetImageCopy(token, cachedUri.toString(), lease))
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) { e.printStackTrace() }
         }
     }

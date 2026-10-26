@@ -135,24 +135,24 @@ fun BallisticAmmunitionBallisticsSection(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                if (hasValidLastShot) {
+                if (hasValidLastShot && lastChronoShotVelocity != null) {
                     OutlinedButton(
-                        onClick = { onApplyChronoVelocity(lastChronoShotVelocity!!) },
+                        onClick = { onApplyChronoVelocity(lastChronoShotVelocity) },
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(
-                            text = "${stringResource(R.string.chrono_use_last_shot)} (${lastChronoShotVelocity!!.roundToInt()})",
+                            text = "${stringResource(R.string.chrono_use_last_shot)} (${lastChronoShotVelocity.roundToInt()})",
                             style = MaterialTheme.typography.labelSmall
                         )
                     }
                 }
-                if (hasValidAverage) {
+                if (hasValidAverage && averageChronoVelocity != null) {
                     OutlinedButton(
-                        onClick = { onApplyChronoVelocity(averageChronoVelocity!!) },
+                        onClick = { onApplyChronoVelocity(averageChronoVelocity) },
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(
-                            text = "${stringResource(R.string.chrono_use_average)} (${averageChronoVelocity!!.roundToInt()})",
+                            text = "${stringResource(R.string.chrono_use_average)} (${averageChronoVelocity.roundToInt()})",
                             style = MaterialTheme.typography.labelSmall
                         )
                     }

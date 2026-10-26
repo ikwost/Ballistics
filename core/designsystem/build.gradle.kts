@@ -27,6 +27,10 @@ kotlin {
     }
 }
 
+composeCompiler {
+    stabilityConfigurationFiles.add(rootProject.layout.projectDirectory.file("core/designsystem/compose_stability.conf"))
+}
+
 
 dependencies {
     api(platform(libs.androidx.compose.bom))

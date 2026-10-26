@@ -12,6 +12,7 @@ import com.eli.ballisticspec.data.entity.TargetAnalysisEntity
 import com.eli.ballisticspec.data.mapper.toEntity
 import com.eli.ballisticspec.data.mapper.toShootingProfile
 import com.eli.ballisticspec.domain.repository.TargetRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.firstOrNull
@@ -95,6 +96,8 @@ class OfflineFirstTargetRepository(
                 )
                 targetDao.upsertTargetAnalysis(entity)
                 Result.Success(Unit)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Result.Error(DataError.LocalDatabase.WRITE_FAILED)
             }
@@ -116,6 +119,8 @@ class OfflineFirstTargetRepository(
                     }
                 }
                 Result.Success(Unit)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Result.Error(DataError.LocalDatabase.WRITE_FAILED)
             }

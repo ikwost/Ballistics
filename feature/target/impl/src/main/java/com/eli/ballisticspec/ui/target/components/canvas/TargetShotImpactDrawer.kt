@@ -164,8 +164,14 @@ fun DrawScope.drawShotGroupsOverlay(
         }
 
         if (group.result != null && screenImpacts.isNotEmpty()) {
-            val mpiX = screenImpacts.map { it.x.toDouble() }.average().toFloat()
-            val mpiY = screenImpacts.map { it.y.toDouble() }.average().toFloat()
+            var sumX = 0.0
+            var sumY = 0.0
+            for (impact in screenImpacts) {
+                sumX += impact.x
+                sumY += impact.y
+            }
+            val mpiX = (sumX / screenImpacts.size).toFloat()
+            val mpiY = (sumY / screenImpacts.size).toFloat()
             val mpiOffset = Offset(mpiX, mpiY)
             val mpiColor = moaDotColorOverride ?: secondaryAccentColor
 

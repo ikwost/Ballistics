@@ -111,7 +111,7 @@ fun TargetMillingDialog(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                items(presets) { preset ->
+                items(presets, key = { it.id }) { preset ->
                     val presetName = when (preset.id) {
                         "ipsc_full" -> stringResource(R.string.milling_preset_ipsc_full)
                         "ipsc_a" -> stringResource(R.string.milling_preset_ipsc_a)

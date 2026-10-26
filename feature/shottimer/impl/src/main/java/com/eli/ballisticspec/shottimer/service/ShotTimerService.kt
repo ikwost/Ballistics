@@ -1,20 +1,11 @@
 package com.eli.ballisticspec.shottimer.service
 
-import android.app.Notification
-import android.app.NotificationChannel
-import android.app.NotificationManager
-import android.app.PendingIntent
 import android.app.Service
-import android.content.Context
 import android.content.Intent
-import android.content.pm.ServiceInfo
 import android.os.Binder
-import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
 import android.os.SystemClock
-import androidx.core.app.NotificationCompat
-import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.model.DrillPreset
 import com.eli.ballisticspec.core.model.RangeEnvironment
 import com.eli.ballisticspec.core.model.ShotRecord
@@ -40,6 +31,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import java.util.UUID
@@ -48,10 +40,10 @@ class ShotTimerService : Service(), KoinComponent {
 
     private val binder = LocalBinder()
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-    private var wakeLock: PowerManager.WakeLock? = null
+    internal var wakeLock: PowerManager.WakeLock? = null
     private var stageJob: Job? = null
 
-    private val shotDetector = ShotDetector()
+    internal val shotDetector = ShotDetector()
     private val audioCaptureManager by lazy { AudioCaptureManager(this, shotDetector) }
     private var captureOwner: Any? = null
     private var destroyed = false
@@ -66,7 +58,7 @@ class ShotTimerService : Service(), KoinComponent {
     private var currentDraftOwner: ShotTimerDraftOwnership.Owner? = null
 
     internal var calculateShotSplitsProvider: (() -> CalculateShotSplitsUseCase)? = null
-    private val calculateShotSplits: CalculateShotSplitsUseCase by lazy {
+    internal val calculateShotSplits: CalculateShotSplitsUseCase by lazy {
         calculateShotSplitsProvider?.invoke() ?: getKoin().get()
     }
 
@@ -77,10 +69,10 @@ class ShotTimerService : Service(), KoinComponent {
     private val shotsList = java.util.concurrent.CopyOnWriteArrayList<ShotRecord>()
     @Volatile private var cachedSplitsSnapshot: List<ShotRecord> = emptyList()
     private var startBeepNanoTime = 0L
-    private var currentSessionId = UUID.randomUUID().toString()
-    private var currentParTimeMs: Long? = null
+    internal var currentSessionId = UUID.randomUUID().toString()
+    internal var currentParTimeMs: Long? = null
     private var currentTargetShots: Int? = null
-    private var currentDrillPreset: DrillPreset = DrillPreset.FREE_PRACTICE
+    internal var currentDrillPreset: DrillPreset = DrillPreset.FREE_PRACTICE
 
     fun startSensitivityMonitoring(sensitivity: Float) {
         if (!sensitivity.isFinite()) return
@@ -120,50 +112,19 @@ class ShotTimerService : Service(), KoinComponent {
     }
 
     inner class LocalBinder : Binder(), ShotTimerController {
-        override val timerState: StateFlow<TimerState>
-            get() = this@ShotTimerService.timerState
-
-        override val liveRmsFlow: kotlinx.coroutines.flow.Flow<Float>
-            get() = this@ShotTimerService.liveRmsFlow
-
+        override val timerState: StateFlow<TimerState> get() = this@ShotTimerService.timerState
+        override val liveRmsFlow: kotlinx.coroutines.flow.Flow<Float> get() = this@ShotTimerService.liveRmsFlow
         override fun startTimerStage(
-            delayMs: Long,
-            sensitivity: Float,
-            lockoutMs: Int,
-            parTimeMs: Long?,
-            rangeEnvironment: RangeEnvironment,
-            operatingMode: TimerOperatingMode,
-            targetShots: Int?,
-            drillPreset: DrillPreset
-        ) {
-            this@ShotTimerService.startTimerStage(
-                delayMs,
-                sensitivity,
-                lockoutMs,
-                parTimeMs,
-                rangeEnvironment,
-                operatingMode,
-                targetShots,
-                drillPreset
-            )
-        }
-
-        override fun stopTimerStage() {
-            this@ShotTimerService.stopTimerStage()
-        }
-
-        override fun resetTimerStage() {
-            this@ShotTimerService.resetTimerStage()
-        }
-
-        override fun startSensitivityMonitoring(sensitivity: Float) {
-            this@ShotTimerService.startSensitivityMonitoring(sensitivity)
-        }
-
-        override fun stopSensitivityMonitoring() {
-            this@ShotTimerService.stopSensitivityMonitoring()
-        }
-
+            delayMs: Long, sensitivity: Float, lockoutMs: Int, parTimeMs: Long?,
+            rangeEnvironment: RangeEnvironment, operatingMode: TimerOperatingMode,
+            targetShots: Int?, drillPreset: DrillPreset
+        ) = this@ShotTimerService.startTimerStage(
+            delayMs, sensitivity, lockoutMs, parTimeMs, rangeEnvironment, operatingMode, targetShots, drillPreset
+        )
+        override fun stopTimerStage() = this@ShotTimerService.stopTimerStage()
+        override fun resetTimerStage() = this@ShotTimerService.resetTimerStage()
+        override fun startSensitivityMonitoring(sensitivity: Float) = this@ShotTimerService.startSensitivityMonitoring(sensitivity)
+        override fun stopSensitivityMonitoring() = this@ShotTimerService.stopSensitivityMonitoring()
         fun getService(): ShotTimerService = this@ShotTimerService
     }
 
@@ -190,43 +151,16 @@ class ShotTimerService : Service(), KoinComponent {
                 }
                 if (captureOwner == null || stageJob?.isActive != true) removeForegroundNotification()
             }
-            ACTION_START_STAGE -> {
-                val delayMs = intent.getLongExtra(EXTRA_DELAY_MS, 0L)
-                val sensitivity = intent.getFloatExtra(EXTRA_SENSITIVITY, 0.80f)
-                val lockoutMs = intent.getIntExtra(EXTRA_LOCKOUT_MS, 100)
-                val parTimeMs = if (intent.hasExtra(EXTRA_PAR_TIME_MS)) intent.getLongExtra(EXTRA_PAR_TIME_MS, 0L) else null
-                val envName = intent.getStringExtra(EXTRA_RANGE_ENV) ?: RangeEnvironment.OUTDOOR_FAST.name
-                val modeName = intent.getStringExtra(EXTRA_OPERATING_MODE) ?: TimerOperatingMode.LIVE_FIRE.name
-                val targetShots = if (intent.hasExtra(EXTRA_TARGET_SHOTS)) intent.getIntExtra(EXTRA_TARGET_SHOTS, 0).takeIf { it > 0 } else null
-                val presetName = intent.getStringExtra(EXTRA_DRILL_PRESET) ?: DrillPreset.FREE_PRACTICE.name
-                val rangeEnvironment = try { RangeEnvironment.valueOf(envName) } catch (_: Exception) { RangeEnvironment.OUTDOOR_FAST }
-                val operatingMode = try { TimerOperatingMode.valueOf(modeName) } catch (_: Exception) { TimerOperatingMode.LIVE_FIRE }
-                val drillPreset = try { DrillPreset.valueOf(presetName) } catch (_: Exception) { DrillPreset.FREE_PRACTICE }
-
-                startTimerStage(
-                    delayMs = delayMs,
-                    sensitivity = sensitivity,
-                    lockoutMs = lockoutMs,
-                    parTimeMs = parTimeMs,
-                    rangeEnvironment = rangeEnvironment,
-                    operatingMode = operatingMode,
-                    targetShots = targetShots,
-                    drillPreset = drillPreset
-                )
-            }
+            ACTION_START_STAGE -> intent?.let { handleStartStageIntent(it) }
         }
         return START_STICKY
     }
 
     fun startTimerStage(
-        delayMs: Long,
-        sensitivity: Float,
-        lockoutMs: Int,
-        parTimeMs: Long?,
+        delayMs: Long, sensitivity: Float, lockoutMs: Int, parTimeMs: Long?,
         rangeEnvironment: RangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
         operatingMode: TimerOperatingMode = TimerOperatingMode.LIVE_FIRE,
-        targetShots: Int? = null,
-        drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE
+        targetShots: Int? = null, drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE
     ) {
         if (!sensitivity.isFinite() || lockoutMs < 0 || (parTimeMs != null && parTimeMs < 0L)) return
         if (destroyed) return
@@ -261,23 +195,10 @@ class ShotTimerService : Service(), KoinComponent {
 
         stageJob = serviceScope.launch {
             // Standby Delay
-            if (delayMs > 0) {
-                val startDelayTime = SystemClock.elapsedRealtime()
-                val endDelayTime = startDelayTime + delayMs
-                timerState.value = TimerState.Delay(delayMs, delayMs)
-                while (true) {
-                    val now = SystemClock.elapsedRealtime()
-                    val remaining = endDelayTime - now
-                    if (remaining <= 0) break
-                    val sleepTime = minOf(100L, remaining)
-                    delay(sleepTime)
-                    val updatedRemaining = maxOf(0L, endDelayTime - SystemClock.elapsedRealtime())
-                    timerState.value = TimerState.Delay(updatedRemaining, delayMs)
-                }
-            }
+            executeStandbyDelay(delayMs) { state -> timerState.update { state } }
 
             // Buzzer Sound & Start Timestamp Baseline
-            timerState.value = TimerState.Beep
+            timerState.update { TimerState.Beep }
             val buzzerDurationMs = 200
             val startBlankingMs = 400L
 
@@ -295,7 +216,7 @@ class ShotTimerService : Service(), KoinComponent {
             }
 
             shotDetector.armDetection(startBeepNanoTime + (startBlankingMs * 1_000_000L))
-            timerState.value = TimerState.Recording(0L, 0, emptyList())
+            timerState.update { TimerState.Recording(0L, 0, emptyList()) }
             updateNotification(0, 0L)
 
             // Schedule Audible Par Beep (Stop Tone)
@@ -320,11 +241,13 @@ class ShotTimerService : Service(), KoinComponent {
                     delay(40)
                     if (timerState.value !is TimerState.Recording) break
                     val currentElapsed = (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
-                    timerState.value = TimerState.Recording(
-                        elapsedMillis = currentElapsed,
-                        shotCount = shotsList.size,
-                        currentSplits = cachedSplitsSnapshot
-                    )
+                    timerState.update {
+                        TimerState.Recording(
+                            elapsedMillis = currentElapsed,
+                            shotCount = shotsList.size,
+                            currentSplits = cachedSplitsSnapshot
+                        )
+                    }
 
                     // Steel Challenge SCSA Rule 9.4: Strict 30.00s Stage Cap
                     if (currentDrillPreset == DrillPreset.STEEL_CHALLENGE && currentElapsed >= 30_000L) {
@@ -347,33 +270,22 @@ class ShotTimerService : Service(), KoinComponent {
                     if (absoluteTimeMs < startBlankingMs) {
                         return@collect
                     }
-                    val splitTimeMs = if (shotsList.isEmpty()) {
-                        absoluteTimeMs
-                    } else {
-                        absoluteTimeMs - shotsList.last().absoluteTimeMillis
-                    }
-                    val isLate = parTimeMs != null && absoluteTimeMs > parTimeMs
-                    val deltaToPar = if (parTimeMs != null) absoluteTimeMs - parTimeMs else null
-
-                    val record = ShotRecord(
-                        id = UUID.randomUUID().toString(),
-                        sessionId = currentSessionId,
-                        shotNumber = shotsList.size + 1,
-                        splitTimeMillis = splitTimeMs,
-                        absoluteTimeMillis = absoluteTimeMs,
+                    val record = createShotRecord(
                         peakRms = event.peakRms,
-                        isLate = isLate,
-                        deltaToParMillis = deltaToPar
+                        absoluteTimeMs = absoluteTimeMs,
+                        lastAbsoluteTimeMs = shotsList.lastOrNull()?.absoluteTimeMillis,
+                        shotNumber = shotsList.size + 1
                     )
                     shotsList.add(record)
                     cachedSplitsSnapshot = shotsList.toList()
                     lastActivityTime = SystemClock.elapsedRealtime()
                     val currentElapsed = (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
-                    timerState.value = TimerState.Recording(currentElapsed, shotsList.size, cachedSplitsSnapshot)
+                    timerState.update { TimerState.Recording(currentElapsed, shotsList.size, cachedSplitsSnapshot) }
                     updateNotification(shotsList.size, absoluteTimeMs)
 
                     // Target Shots Auto-Stop for Fixed-Round Drills (e.g., Bill Drill = 6 shots)
-                    if (currentTargetShots != null && shotsList.size >= currentTargetShots!!) {
+                    val targetShots = currentTargetShots
+                    if (targetShots != null && shotsList.size >= targetShots) {
                         launch {
                             buzzerPlayer.playCompletionBuzzer()
                         }
@@ -416,7 +328,7 @@ class ShotTimerService : Service(), KoinComponent {
             shotsList.clear()
             cachedSplitsSnapshot = emptyList()
             startBeepNanoTime = 0L
-            timerState.value = TimerState.Idle
+            timerState.update { TimerState.Idle }
         } else {
             val stoppedShots = shotsList.toList()
             cachedSplitsSnapshot = stoppedShots
@@ -425,37 +337,16 @@ class ShotTimerService : Service(), KoinComponent {
                 (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
             } else 0L
             val totalTime = lastShotTime ?: maxOf(0L, elapsedFallback)
-            val isParExceeded = currentParTimeMs != null && totalTime > currentParTimeMs!!
-            timerState.value = TimerState.Stopped(
-                totalTimeMillis = totalTime,
-                shotCount = stoppedShots.size,
-                splits = stoppedShots,
-                isParExceeded = isParExceeded
-            )
+            val parLimitMs = currentParTimeMs
+            val isParExceeded = parLimitMs != null && totalTime > parLimitMs
+            timerState.update {
+                TimerState.Stopped(totalTime, stoppedShots.size, stoppedShots, isParExceeded)
+            }
 
             // Auto-persist draft to Room DB so splits are never lost on process termination or background kill
             if (persistDraft && stoppedShots.isNotEmpty()) {
                 val owner = currentDraftOwner ?: draftOwnership.currentOwner()
-                val metrics = calculateShotSplits.calculate(stoppedShots)
-                val draftSession = ShotTimerSession(
-                    id = currentSessionId,
-                    title = "${currentDrillPreset.displayName} (${stoppedShots.size} shots)",
-                    timestampEpochMillis = System.currentTimeMillis(),
-                    totalTimeMillis = totalTime,
-                    shotCount = stoppedShots.size,
-                    firstShotMillis = metrics.firstShotMs,
-                    averageSplitMillis = metrics.avgSplitMs,
-                    bestSplitMillis = metrics.bestSplitMs,
-                    worstSplitMillis = metrics.worstSplitMs,
-                    parTimeMillis = currentParTimeMs,
-                    sensitivityThreshold = shotDetector.sensitivityThreshold,
-                    echoLockoutMs = shotDetector.echoLockoutMs,
-                    rangeEnvironment = shotDetector.rangeEnvironment,
-                    operatingMode = shotDetector.operatingMode,
-                    drillPreset = currentDrillPreset,
-                    isDraft = true,
-                    shots = stoppedShots
-                )
+                val draftSession = buildDraftSession(stoppedShots, totalTime)
                 serviceScope.launch(Dispatchers.IO, start = CoroutineStart.UNDISPATCHED) {
                     SaveShotTimerDraftUseCase(shotTimerRepository).saveOwned(owner, draftSession)
                 }
@@ -465,99 +356,13 @@ class ShotTimerService : Service(), KoinComponent {
         removeForegroundNotification()
     }
 
-    private fun removeForegroundNotification() {
-        val manager = getSystemService(NotificationManager::class.java)
-        manager?.cancel(NOTIFICATION_ID)
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            stopForeground(STOP_FOREGROUND_REMOVE)
-        } else {
-            @Suppress("DEPRECATION")
-            stopForeground(true)
-        }
-    }
-
     fun resetTimerStage() {
         currentDraftOwner = draftOwnership.invalidate()
         stopTimerStage(persistDraft = false)
         startBeepNanoTime = 0L
         shotsList.clear()
         cachedSplitsSnapshot = emptyList()
-        timerState.value = TimerState.Idle
-    }
-
-    private fun acquireWakeLock() {
-        if (wakeLock == null) {
-            val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
-            wakeLock = pm?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "BallisticSpec:ShotTimerWakeLock")?.apply {
-                acquire(30 * 60 * 1000L) // 30 minutes max
-            }
-        }
-    }
-
-    private fun releaseWakeLock() {
-        try {
-            wakeLock?.let {
-                if (it.isHeld) it.release()
-            }
-        } catch (_: Exception) {}
-        wakeLock = null
-    }
-
-    private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                CHANNEL_ID,
-                getString(R.string.notification_channel_shot_timer),
-                NotificationManager.IMPORTANCE_LOW
-            ).apply {
-                description = getString(R.string.notification_channel_shot_timer_desc)
-            }
-            val manager = getSystemService(NotificationManager::class.java)
-            manager?.createNotificationChannel(channel)
-        }
-    }
-
-    private fun startForegroundServiceNotification() {
-        val notification = buildNotification(0, 0L)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
-        } else {
-            startForeground(NOTIFICATION_ID, notification)
-        }
-    }
-
-    private fun updateNotification(shotCount: Int, elapsedMs: Long) {
-        val manager = getSystemService(NotificationManager::class.java)
-        manager?.notify(NOTIFICATION_ID, buildNotification(shotCount, elapsedMs))
-    }
-
-    private fun buildNotification(shotCount: Int, elapsedMs: Long): Notification {
-        val stopIntent = Intent(this, ShotTimerService::class.java).apply { action = ACTION_STOP }
-        val stopPendingIntent = PendingIntent.getService(this, 1, stopIntent, PendingIntent.FLAG_IMMUTABLE)
-
-        val contentIntent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("app://timer")).apply {
-            setPackage(packageName)
-            flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
-        }
-        val contentPendingIntent = PendingIntent.getActivity(
-            this,
-            0,
-            contentIntent,
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-        )
-
-        val seconds = elapsedMs / 1000.0
-        val contentText = "Shots: $shotCount | Time: ${String.format(java.util.Locale.US, "%.2f", seconds)}s"
-
-        return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle(getString(R.string.notification_shot_timer_title))
-            .setContentText(contentText)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentIntent(contentPendingIntent)
-            .setOngoing(true)
-            .addAction(R.drawable.ic_launcher_foreground, getString(R.string.notification_action_stop), stopPendingIntent)
-            .build()
+        timerState.update { TimerState.Idle }
     }
 
     override fun onDestroy() {

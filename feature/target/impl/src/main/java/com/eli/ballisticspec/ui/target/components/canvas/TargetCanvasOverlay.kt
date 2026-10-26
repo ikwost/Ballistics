@@ -3,10 +3,8 @@ package com.eli.ballisticspec.ui.target.components.canvas
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,18 +19,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.unit.toSize
 import com.eli.ballisticspec.core.model.AnalysisMode
 import com.eli.ballisticspec.core.model.BulletImpact
 import com.eli.ballisticspec.core.model.MeasurementUnit
@@ -43,7 +35,6 @@ import com.eli.ballisticspec.ui.target.util.UiPerspectiveQuad
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.delay
 import kotlin.math.hypot
-import androidx.compose.ui.platform.LocalConfiguration
 
 internal val TargetCanvasZoomKey = SemanticsPropertyKey<Float>("TargetCanvasZoom")
 internal val TargetCanvasPanXKey = SemanticsPropertyKey<Float>("TargetCanvasPanX")
@@ -154,18 +145,10 @@ fun TargetCanvasOverlay(
     }
 
     val shouldHideSidebar = isTouching || isDebouncedTouching || isTouchNearSidebar
-    val sidebarAlpha by animateFloatAsState(
-        targetValue = if (shouldHideSidebar) 0f else 1f,
-        animationSpec = tween(durationMillis = 150),
-        label = "sidebarAlpha"
-    )
+    val sidebarAlpha by animateFloatAsState(if (shouldHideSidebar) 0f else 1f, tween(150), label = "sidebarAlpha")
 
     val shouldHideBottomOverlays = isTouching || isDebouncedTouching || isTouchNearBottom
-    val bottomOverlayAlpha by animateFloatAsState(
-        targetValue = if (shouldHideBottomOverlays) 0f else 1f,
-        animationSpec = tween(durationMillis = 150),
-        label = "bottomOverlayAlpha"
-    )
+    val bottomOverlayAlpha by animateFloatAsState(if (shouldHideBottomOverlays) 0f else 1f, tween(150), label = "bottomOverlayAlpha")
 
     val currentOnBottomProximityChanged by rememberUpdatedState(callbacks.onBottomProximityChanged)
     LaunchedEffect(shouldHideBottomOverlays) {
@@ -262,8 +245,8 @@ fun TargetCanvasOverlay(
     }
 
     val animatedLoupeX by animateFloatAsState(
-        targetValue = if (canvasSize.width > 0f) targetLoupeX else (loupeRadius + loupeMargin),
-        animationSpec = androidx.compose.animation.core.spring(stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow),
+        if (canvasSize.width > 0f) targetLoupeX else (loupeRadius + loupeMargin),
+        androidx.compose.animation.core.spring(stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow),
         label = "animatedLoupeX"
     )
 
@@ -301,219 +284,46 @@ fun TargetCanvasOverlay(
                     }
                 }
                 is TargetBitmapState.Success -> {
-                    val targetBitmap = bState.bitmap
-                    val gridTertiaryColor = MaterialTheme.colorScheme.tertiary
-                    val calibrationAccentColor = MaterialTheme.colorScheme.primary
-                    val secondaryAccentColor = MaterialTheme.colorScheme.secondary
-                    val errorColor = MaterialTheme.colorScheme.error
-                    // Capture current localized templates; format only when the drawer paints a badge.
-                    val badgeLocale = LocalConfiguration.current.locales[0]
-                    val poaTemplate = androidx.compose.ui.res.stringResource(com.eli.ballisticspec.core.common.R.string.poa_group_format)
-                    val esTemplate = androidx.compose.ui.res.stringResource(com.eli.ballisticspec.core.common.R.string.es_group_format)
-                    val groupBadgeLabels = state.groups.map { group ->
-                        ShotGroupBadgeLabels(
-                            pointOfAim = { String.format(badgeLocale, poaTemplate, group.name) },
-                            extremeSpread = { roundedMoa -> String.format(badgeLocale, esTemplate, group.name, roundedMoa) }
-                        )
-                    }
-                    val dot1Label = androidx.compose.ui.res.stringResource(com.eli.ballisticspec.core.common.R.string.cd_dot_1)
-                    val dot2Label = androidx.compose.ui.res.stringResource(com.eli.ballisticspec.core.common.R.string.cd_dot_2)
-
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Canvas(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .onSizeChanged {
-                                    canvasSize = it.toSize()
-                                    panOffset = clampTargetCanvasPan(panOffset, canvasSize, zoomScale)
-                                }
-                                .graphicsLayer {
-                                    scaleX = zoomScale
-                                    scaleY = zoomScale
-                                    translationX = panOffset.x
-                                    translationY = panOffset.y
-                                }
-                                .pointerInput(scannerState.isScannerMode, state.mode, targetBitmap) {
-                                    detectTargetCanvasGestures(
-                                        isScannerMode = scannerState.isScannerMode,
-                                        mode = state.mode,
-                                        bitmapWidth = targetBitmap.width,
-                                        bitmapHeight = targetBitmap.height,
-                                        getCalibration = { currentCalibration },
-                                        getImpacts = { currentImpacts },
-                                        getGroups = { currentGroups },
-                                        getActiveGroupIndex = { currentActiveGroupIndex },
-                                        getScannerQuad = { currentScannerQuad },
-                                        getZoomScale = { currentZoomScale },
-                                        getPanOffset = { currentPanOffset },
-                                        onZoomChange = { updateCanvasZoom(it) },
-                                        onPanChange = { panOffset = clampTargetCanvasPan(it, canvasSize, zoomScale) },
-                                        onActiveTouchPosChange = { activeTouchPos = it },
-                                        onTap = {
-                                            if (state.styling.hapticFeedbackEnabled) {
-                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                            }
-                                            currentOnTap(it)
-                                        },
-                                        onDragP1 = {
-                                            if (state.styling.hapticFeedbackEnabled) {
-                                                haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                                            }
-                                            currentOnDragP1?.invoke(it)
-                                        },
-                                        onDragP2 = {
-                                            if (state.styling.hapticFeedbackEnabled) {
-                                                haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                                            }
-                                            currentOnDragP2?.invoke(it)
-                                        },
-                                        onDragImpact = { idx, offset ->
-                                            if (state.styling.hapticFeedbackEnabled) {
-                                                haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                                            }
-                                            currentOnDragImpact?.invoke(idx, offset)
-                                        },
-                                        onDragAimPoint = {
-                                            if (state.styling.hapticFeedbackEnabled) {
-                                                haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                                            }
-                                            currentOnDragAimPoint?.invoke(it)
-                                        },
-                                        onUpdateScannerCorner = { idx, offset -> currentOnUpdateScannerCorner(idx, offset) }
-                                    )
-                                }
-                        ) {
-                            drawTargetImage(targetBitmap)
-
-                            drawPhysicalTargetGrid(
-                                targetBitmap = targetBitmap,
-                                calibration = state.calibration,
-                                showTargetGrid = state.showTargetGrid,
-                                gridTertiaryColor = gridTertiaryColor,
-                                zoomScale = zoomScale
-                            )
-
-                            val isDraggingCanvas = isTouching || isDebouncedTouching
-
-                            val customCalColor = state.styling.calibrationDotColorHex?.let { Color(it) }
-                            val customAimColor = state.styling.aimDotColorHex?.let { Color(it) }
-                            val customShotColor = state.styling.shotDotColorHex?.let { Color(it) }
-                            val customMoaColor = state.styling.moaDotColorHex?.let { Color(it) }
-
-                            drawCalibrationOverlay(
-                                mode = state.mode,
-                                targetBitmap = targetBitmap,
-                                calibration = state.calibration,
-                                calibrationAccentColor = customCalColor ?: calibrationAccentColor,
-                                textMeasurer = textMeasurer,
-                                dot1Label = dot1Label,
-                                dot2Label = dot2Label,
-                                calibrationDotStyle = state.styling.calibrationDotStyle,
-                                showImpactNumbers = state.styling.showImpactNumbersOnCanvas,
-                                isDragging = isDraggingCanvas,
-                                zoomScale = zoomScale
-                            )
-
-                            drawShotGroupsOverlay(
-                                targetBitmap = targetBitmap,
-                                isScannerMode = scannerState.isScannerMode,
-                                groups = state.groups,
-                                groupBadgeLabels = groupBadgeLabels,
-                                activeGroupIndex = state.activeGroupIndex,
-                                calibration = state.calibration,
-                                secondaryAccentColor = secondaryAccentColor,
-                                textMeasurer = textMeasurer,
-                                aimDotStyle = state.styling.aimDotStyle,
-                                shotDotStyle = state.styling.shotDotStyle,
-                                aimDotColorOverride = customAimColor,
-                                shotDotColorOverride = customShotColor,
-                                moaDotStyle = state.styling.moaDotStyle,
-                                moaDotColorOverride = customMoaColor,
-                                showImpactNumbers = state.styling.showImpactNumbersOnCanvas,
-                                isDragging = isDraggingCanvas,
-                                zoomScale = zoomScale
-                            )
-
-                            drawScannerQuadOverlay(
-                                isScannerMode = scannerState.isScannerMode,
-                                scannerQuad = scannerState.scannerQuad,
-                                isQuadValid = scannerState.isQuadValid,
-                                gridTertiaryColor = gridTertiaryColor,
-                                errorColor = errorColor
-                            )
-                        }
-
-                        if (activeTouchPos != null && state.styling.autoMagnifierEnabled) {
-                            Canvas(
-                                modifier = Modifier.fillMaxSize()
-                            ) {
-                                val customCalColor = state.styling.calibrationDotColorHex?.let { Color(it) }
-                                val customAimColor = state.styling.aimDotColorHex?.let { Color(it) }
-                                val customShotColor = state.styling.shotDotColorHex?.let { Color(it) }
-
-                                drawTouchPreviewIndicator(
-                                    activeTouchPos = activeTouchPos,
-                                    targetBitmap = targetBitmap,
-                                    isScannerMode = scannerState.isScannerMode,
-                                    mode = state.mode,
-                                    calibration = state.calibration,
-                                    groups = state.groups,
-                                    activeGroupIndex = state.activeGroupIndex,
-                                    calibrationAccentColor = customCalColor ?: calibrationAccentColor,
-                                    gridTertiaryColor = gridTertiaryColor,
-                                    textMeasurer = textMeasurer,
-                                    loupeCenterXOverride = animatedLoupeX,
-                                    zoomScale = currentZoomScale,
-                                    calibrationDotStyle = state.styling.calibrationDotStyle,
-                                    aimDotStyle = state.styling.aimDotStyle,
-                                    shotDotStyle = state.styling.shotDotStyle,
-                                    aimDotColorOverride = customAimColor,
-                                    shotDotColorOverride = customShotColor,
-                                    showImpactNumbers = state.styling.showImpactNumbersOnCanvas
-                                )
-                            }
-                        }
-
-                        if (scannerState.isScannerMode && bottomOverlayAlpha > 0.01f) {
-                            TargetCanvasScannerControls(
-                                isScannerProcessing = scannerState.isScannerProcessing,
-                                isQuadValid = scannerState.isQuadValid,
-                                onDiscardScanner = callbacks.onDiscardScanner,
-                                onApproveScanner = { callbacks.onApproveScanner(canvasSize.width, canvasSize.height) },
-                                modifier = Modifier
-                                    .align(Alignment.BottomCenter)
-                                    .graphicsLayer { alpha = bottomOverlayAlpha }
-                            )
-                        }
-
-                        if (!scannerState.isScannerMode && sidebarAlpha > 0.01f) {
-                            TargetCanvasActionSidebar(
-                                mode = state.mode,
-                                targetBitmap = targetBitmap,
-                                zoomScale = zoomScale,
-                                panOffset = panOffset,
-                                onZoomIn = { updateCanvasZoom((zoomScale + 0.5f).coerceAtMost(5.0f)) },
-                                onZoomOut = { updateCanvasZoom((zoomScale - 0.5f).coerceAtLeast(1.0f)) },
-                                onRotatePhoto = { callbacks.onRotatePhoto(canvasSize.width, canvasSize.height) },
-                                onStartScannerEdit = { callbacks.onStartScannerEdit(canvasSize.width, canvasSize.height, targetBitmap.width, targetBitmap.height) },
-                                onResetZoom = {
-                                    zoomScale = 1.0f
-                                    panOffset = Offset.Zero
-                                },
-                                onBack = callbacks.onBack,
-                                onToggleStatsCard = callbacks.onToggleStatsCard,
-                                modifier = Modifier
-                                    .align(Alignment.TopEnd)
-                                    .graphicsLayer { alpha = sidebarAlpha }
-                            )
-                        }
-                    }
+                    TargetCanvasActiveBitmapLayer(
+                        targetBitmap = bState.bitmap,
+                        state = state,
+                        scannerState = scannerState,
+                        callbacks = callbacks,
+                        zoomScale = zoomScale,
+                        panOffset = panOffset,
+                        canvasSize = canvasSize,
+                        activeTouchPos = activeTouchPos,
+                        isTouching = isTouching,
+                        isDebouncedTouching = isDebouncedTouching,
+                        animatedLoupeX = animatedLoupeX,
+                        sidebarAlpha = sidebarAlpha,
+                        bottomOverlayAlpha = bottomOverlayAlpha,
+                        textMeasurer = textMeasurer,
+                        haptic = haptic,
+                        onCanvasSizeChanged = { canvasSize = it },
+                        onPanOffsetChanged = { panOffset = it },
+                        onUpdateCanvasZoom = { updateCanvasZoom(it) },
+                        onResetZoom = {
+                            zoomScale = 1.0f
+                            panOffset = Offset.Zero
+                        },
+                        onActiveTouchPosChanged = { activeTouchPos = it },
+                        currentCalibration = currentCalibration,
+                        currentImpacts = currentImpacts,
+                        currentGroups = currentGroups,
+                        currentActiveGroupIndex = currentActiveGroupIndex,
+                        currentScannerQuad = currentScannerQuad,
+                        currentZoomScale = currentZoomScale,
+                        currentPanOffset = currentPanOffset,
+                        currentOnTap = currentOnTap,
+                        currentOnDragP1 = currentOnDragP1,
+                        currentOnDragP2 = currentOnDragP2,
+                        currentOnDragImpact = currentOnDragImpact,
+                        currentOnDragAimPoint = currentOnDragAimPoint,
+                        currentOnUpdateScannerCorner = currentOnUpdateScannerCorner
+                    )
                 }
             }
         }
     }
 }
-

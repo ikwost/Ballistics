@@ -63,11 +63,11 @@ class ShotDetector {
     @Volatile var rangeEnvironment: RangeEnvironment = RangeEnvironment.OUTDOOR_FAST
     @Volatile var operatingMode: TimerOperatingMode = TimerOperatingMode.LIVE_FIRE
 
-    @Volatile private var currentState: DetectorState = DetectorState.ARMED
+    @Volatile internal var currentState: DetectorState = DetectorState.ARMED
     @Volatile private var lockoutSamplesRemaining: Long = 0L
-    @Volatile private var evalSamplesRemaining: Int = 0
-    @Volatile private var dynamicThreshold: Float = 0.01f
-    @Volatile private var ambientNoiseFloor: Float = 0.01f
+    @Volatile internal var evalSamplesRemaining: Int = 0
+    @Volatile internal var dynamicThreshold: Float = 0.01f
+    @Volatile internal var ambientNoiseFloor: Float = 0.01f
     @Volatile private var lastShotNanoTime: Long = 0L
     @Volatile private var lastPeakMagnitude: Float = 0.0f
     private var rmsEmissionCounter = 0
@@ -81,14 +81,14 @@ class ShotDetector {
     @Volatile private var runningVarianceEnergy: Float = 0.00001f
 
     // Transient Evaluation Window State
-    @Volatile private var candidateShotNanoTime: Long = 0L
-    @Volatile private var candidatePeakMagnitude: Float = 0.0f
-    @Volatile private var evalMaxSharpness: Float = 0.0f
-    @Volatile private var evalMaxMagnitude: Float = 0.0f
-    @Volatile private var evalClippedSampleCount: Int = 0
-    @Volatile private var evalHighEnergySampleCount: Int = 0
-    @Volatile private var evalIntegratedEnergy: Float = 0.0f
-    @Volatile private var evalWindowTotalSamples: Int = 24
+    @Volatile internal var candidateShotNanoTime: Long = 0L
+    @Volatile internal var candidatePeakMagnitude: Float = 0.0f
+    @Volatile internal var evalMaxSharpness: Float = 0.0f
+    @Volatile internal var evalMaxMagnitude: Float = 0.0f
+    @Volatile internal var evalClippedSampleCount: Int = 0
+    @Volatile internal var evalHighEnergySampleCount: Int = 0
+    @Volatile internal var evalIntegratedEnergy: Float = 0.0f
+    @Volatile internal var evalWindowTotalSamples: Int = 24
 
     @Volatile private var previousRawSample: Float = 0.0f
     @Volatile private var previousFilteredSample: Float = 0.0f
@@ -120,8 +120,8 @@ class ShotDetector {
     private var continuityEpoch: PcmCaptureEpoch? = null
     private var continuityRate = 0
     private var nextFramePosition = 0L
-    private var previousSampleNanoTime = 0L
-    private var hasPreviousSampleTime = false
+    internal var previousSampleNanoTime = 0L
+    internal var hasPreviousSampleTime = false
 
     /** Same-rate calls represent adjacent delivered PCM, independently of estimated anchors. */
     fun processChunk(samples: FloatArray, count: Int, chunkNanoTime: Long, sampleRate: Int) {
@@ -266,109 +266,14 @@ class ShotDetector {
                 }
 
                 DetectorState.TRANSIENT_EVALUATION -> {
-                    evalSamplesRemaining--
-                    evalMaxSharpness = max(evalMaxSharpness, sharpness)
-                    evalMaxMagnitude = max(evalMaxMagnitude, currentMag)
-                    evalIntegratedEnergy += sampleEnergy
-                    val clippingRailThreshold = (sensitivityThreshold * 0.95f).coerceIn(0.75f, 0.96f)
-                    if (currentMag >= clippingRailThreshold) evalClippedSampleCount++
-                    if (currentMag >= 0.45f) evalHighEnergySampleCount++
-
-                    if (evalSamplesRemaining <= 0) {
-                        val averageBurstEnergy = evalIntegratedEnergy / maxOf(1, evalWindowTotalSamples)
-
-                        if (operatingMode == TimerOperatingMode.LIVE_FIRE) {
-                            val minRequiredMag = sensitivityThreshold.coerceIn(0.70f, 0.98f)
-                            val isEnergySufficient = averageBurstEnergy >= (0.18f * sensitivityThreshold).coerceAtLeast(0.10f)
-                            val isPulseWideEnough = evalHighEnergySampleCount >= 4
-                            val isClippingValid = if (rangeEnvironment == RangeEnvironment.SUPPRESSED_22LR) {
-                                evalHighEnergySampleCount >= 5
-                            } else {
-                                evalClippedSampleCount >= 2
-                            }
-                            val isSharpnessValid = evalMaxSharpness >= 0.50f
-
-                            if (evalMaxMagnitude >= minRequiredMag && isEnergySufficient && isPulseWideEnough && isClippingValid && isSharpnessValid && evalMaxMagnitude >= dynamicThreshold) {
-                                // Valid ballistic live-fire gunshot confirmed!
-                                emitConfirmedShot(candidateShotNanoTime, evalMaxMagnitude, lockoutTotalSamples)
-                            } else {
-                                // Rejected: Finger snap, hand clap, slide racking, or voice
-                                currentState = DetectorState.ARMED
-                            }
-                        } else {
-                            // Dry Fire Mode: TKEO Mechanical Click Verification
-                            val minDryMag = (0.20f * sensitivityThreshold).coerceAtLeast(0.08f)
-                            val isSharpnessValid = evalMaxSharpness >= 0.75f
-                            val isNotExplosion = evalClippedSampleCount <= 2
-
-                            if (evalMaxMagnitude >= minDryMag && isSharpnessValid && isNotExplosion && evalMaxMagnitude >= dynamicThreshold) {
-                                emitConfirmedShot(candidateShotNanoTime, evalMaxMagnitude, lockoutTotalSamples)
-                            } else {
-                                currentState = DetectorState.ARMED
-                            }
-                        }
-                    }
+                    evaluateTransientSample(sampleEnergy, currentMag, sharpness, lockoutTotalSamples)
                 }
 
                 DetectorState.ARMED -> {
-                    if (operatingMode == TimerOperatingMode.LIVE_FIRE) {
-                        // Live Fire: Hard-Clipping Rail & Steep-Gradient Shockwave Analysis
-                        // Gunshot N-wave rises to clipping (>= sensitivityThreshold) in 1-3 samples
-                        val gradientRequired = (0.75f * sensitivityThreshold).coerceIn(0.55f, 0.90f)
-                        val minTriggerMag = sensitivityThreshold.coerceIn(0.70f, 0.98f)
-
-                        val isClippedImpulse = currentMag >= minTriggerMag && delta >= gradientRequired
-                        val isHighEnergyShockwave = currentMag >= minTriggerMag && delta >= (gradientRequired * 0.85f) && shortTermEnergy > (cfarTrigger * 1.5f)
-
-                        if (isClippedImpulse || isHighEnergyShockwave) {
-                            val exactShotNanoTime = chunkNanoTime + (i.toLong() * 1_000_000_000L / sampleRate)
-                            if (exactShotNanoTime >= minShotNanoTime && exactShotNanoTime >= blankUntilNanoTime) {
-                                candidateShotNanoTime = exactShotNanoTime
-                                candidatePeakMagnitude = currentMag.coerceAtMost(1.0f)
-                                evalMaxMagnitude = candidatePeakMagnitude
-                                evalMaxSharpness = sharpness
-                                evalClippedSampleCount = if (currentMag >= 0.94f) 1 else 0
-                                evalHighEnergySampleCount = if (currentMag >= 0.45f) 1 else 0
-                                evalIntegratedEnergy = sampleEnergy
-                                evalWindowTotalSamples = (sampleRate * 5 / 10000).coerceIn(12, 32) // ~0.5ms window
-                                evalSamplesRemaining = evalWindowTotalSamples - 1
-                                currentState = DetectorState.TRANSIENT_EVALUATION
-                            }
-                        } else {
-                            // Update ambient baseline during silence
-                            if (currentMag < (sensitivityThreshold * 0.4f)) {
-                                ambientNoiseFloor = (0.999f * ambientNoiseFloor) + (0.001f * currentMag)
-                            }
-                        }
-                    } else {
-                        // Dry Fire Mode: TKEO Mechanical Click Detection
-                        val tkeoFloor = maxOf(ambientNoiseFloor, 0.001f)
-                        val dynamicTkeoThreshold = maxOf(tkeoFloor * (2.0f + 2.0f * sensitivityThreshold), 0.006f * sensitivityThreshold)
-                        val minDryFireMag = (0.20f * sensitivityThreshold).coerceAtLeast(0.08f)
-
-                        if (tkeo > dynamicTkeoThreshold && currentMag >= minDryFireMag && currentMag > dynamicThreshold) {
-                            val exactShotNanoTime = if (i > 0) {
-                                chunkNanoTime + ((i - 1).toLong() * 1_000_000_000L / sampleRate)
-                            } else if (hasPreviousSampleTime) previousSampleNanoTime else chunkNanoTime
-
-                            if (exactShotNanoTime >= minShotNanoTime && exactShotNanoTime >= blankUntilNanoTime) {
-                                candidateShotNanoTime = exactShotNanoTime
-                                candidatePeakMagnitude = maxOf(currentMag, sqrt(abs(tkeo)))
-                                evalMaxMagnitude = candidatePeakMagnitude
-                                evalMaxSharpness = sharpness
-                                val clippingRailThreshold = (sensitivityThreshold * 0.95f).coerceIn(0.75f, 0.96f)
-                                evalClippedSampleCount = if (currentMag >= clippingRailThreshold) 1 else 0
-                                evalHighEnergySampleCount = if (currentMag >= 0.45f) 1 else 0
-                                evalIntegratedEnergy = sampleEnergy
-                                evalWindowTotalSamples = (sampleRate * 3 / 10000).coerceIn(8, 20) // ~0.3ms window
-                                evalSamplesRemaining = evalWindowTotalSamples - 1
-                                currentState = DetectorState.TRANSIENT_EVALUATION
-                            }
-                        } else {
-                            // Continuous Adaptive Exponential Moving Average (EMA) of ambient noise
-                            ambientNoiseFloor = (0.995f * ambientNoiseFloor) + (0.005f * maxOf(0f, tkeo))
-                        }
-                    }
+                    evaluateArmedSample(
+                        i, chunkNanoTime, sampleRate, currentMag, delta,
+                        sampleEnergy, shortTermEnergy, cfarTrigger, tkeo, sharpness
+                    )
                 }
             }
 
@@ -402,7 +307,7 @@ class ShotDetector {
         cancelPendingCandidate()
     }
 
-    private fun emitConfirmedShot(shotNanoTime: Long, peakMagnitude: Float, lockoutTotalSamples: Long) {
+    internal fun emitConfirmedShot(shotNanoTime: Long, peakMagnitude: Float, lockoutTotalSamples: Long) {
         if (!isArmed || shotNanoTime < minShotNanoTime || shotNanoTime < blankUntilNanoTime) {
             cancelPendingCandidate()
             return

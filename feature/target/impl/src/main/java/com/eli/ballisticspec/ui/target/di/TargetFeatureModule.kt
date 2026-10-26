@@ -4,7 +4,8 @@ import com.eli.ballisticspec.ui.target.TargetAnalysisViewModel
 import com.eli.ballisticspec.ui.target.TargetScannerManager
 import com.eli.ballisticspec.ui.target.TargetUseCases
 import org.koin.core.module.dsl.factoryOf
-import org.koin.core.module.dsl.viewModelOf
+import org.koin.core.module.dsl.viewModel
+import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val targetFeatureModule = module {
@@ -41,5 +42,12 @@ val targetFeatureModule = module {
         )
     }
 
-    viewModelOf(::TargetAnalysisViewModel)
+    viewModel {
+        TargetAnalysisViewModel(
+            useCases = get(),
+            scannerManager = get(),
+            savedStateHandle = get(),
+            defaultDispatcher = get(named("DefaultDispatcher"))
+        )
+    }
 }

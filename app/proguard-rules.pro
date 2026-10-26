@@ -18,9 +18,10 @@
     volatile <fields>;
 }
 
-# Koin - only keep framework registration entry points
--keepnames class io.insert.koin.core.** { *; }
--keep class io.insert.koin.android.** { *; }
+# Koin - keep framework registration entry points
+-keepnames class org.koin.core.** { *; }
+-keep class org.koin.android.** { *; }
+-dontwarn org.koin.**
 
 # Room - keep entities, DAOs, and DB classes
 -keep class * extends androidx.room.RoomDatabase { *; }
@@ -32,7 +33,8 @@
 -dontwarn androidx.room.paging.**
 
 # Navigation3 / Backstack
--keep class androidx.navigation.** { *; }
+-keep class androidx.navigation3.** { *; }
+-keep class * implements androidx.navigation3.runtime.NavKey { *; }
 
 # Jetpack Compose - keep Preview annotation methods (R8 handles the rest)
 -keepclassmembers class * {
@@ -41,8 +43,8 @@
 -dontwarn androidx.compose.animation.tooling.**
 
 # Open-Meteo JSON response DTOs
--keep class com.eli.ballisticspec.core.model.OpenMeteoResponse** { *; }
--keep class com.eli.ballisticspec.core.model.OpenMeteoHourly** { *; }
+-keep class com.eli.ballisticspec.data.remote.OpenMeteoWeatherResponse** { *; }
+-keep class com.eli.ballisticspec.data.remote.OpenMeteoCurrentData** { *; }
 
 # Suppress warnings for internal reflection usages
 -dontwarn kotlin.reflect.jvm.internal.**

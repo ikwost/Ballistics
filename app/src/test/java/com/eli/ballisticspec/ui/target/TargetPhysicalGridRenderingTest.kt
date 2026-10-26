@@ -95,7 +95,8 @@ class TargetPhysicalGridRenderingTest {
         val dir=System.getenv("LOCALIZED_EXPORT_EVIDENCE")?.let { File(it, System.getenv("EXPORT_RUN")).apply { mkdirs() } }
             ?: File("docs/audits/math/reference").let { if(it.isDirectory) it else File("../docs/audits/math/reference") }
         val path=File(dir,"t15-native-green-${name.methodName}.png").toPath()
-        Files.newOutputStream(path,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE).use {
+        Files.deleteIfExists(path)
+        Files.newOutputStream(path,StandardOpenOption.CREATE,StandardOpenOption.WRITE).use {
             assertTrue(image.asAndroidBitmap().compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))
         }
         return image

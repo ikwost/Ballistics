@@ -10,7 +10,6 @@ import com.eli.ballisticspec.feature.sniper.ui.StageCountdownClock
 import com.eli.ballisticspec.feature.sniper.ui.AndroidStageCountdownClock
 import com.eli.ballisticspec.feature.sniper.ui.match.MatchManagementViewModel
 import org.koin.core.module.dsl.factoryOf
-import org.koin.core.module.dsl.viewModelOf
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -42,5 +41,10 @@ val sniperFeatureModule = module {
             appSnackbarManager = get()
         )
     }
-    viewModelOf(::MatchManagementViewModel)
+    viewModel {
+        MatchManagementViewModel(
+            sectorRepository = get(),
+            ioDispatcher = get(named("IoDispatcher"))
+        )
+    }
 }

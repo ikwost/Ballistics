@@ -20,6 +20,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -197,6 +198,8 @@ fun WindRoseDial(
                     },
                 contentAlignment = Alignment.Center
             ) {
+                val boreArrowPath = remember { Path() }
+                val windArrowPath = remember { Path() }
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     val center = Offset(size.width / 2f, size.height / 2f)
                     val radius = (size.minDimension / 2f) - 8.dp.toPx()
@@ -243,7 +246,8 @@ fun WindRoseDial(
                     }
 
                     // Center Rifle Line of Sight Indicator (12 o'clock arrow)
-                    val boreArrowPath = Path().apply {
+                    boreArrowPath.apply {
+                        rewind()
                         moveTo(center.x, center.y - 18.dp.toPx())
                         lineTo(center.x - 6.dp.toPx(), center.y - 6.dp.toPx())
                         lineTo(center.x + 6.dp.toPx(), center.y - 6.dp.toPx())
@@ -282,13 +286,14 @@ fun WindRoseDial(
                             endY + headLen * sin(arrowHeadRad2).toFloat()
                         )
 
-                        val arrowPath = Path().apply {
+                        windArrowPath.apply {
+                            rewind()
                             moveTo(endX, endY)
                             lineTo(p1.x, p1.y)
                             lineTo(p2.x, p2.y)
                             close()
                         }
-                        drawPath(arrowPath, color = windColor)
+                        drawPath(windArrowPath, color = windColor)
 
                         // Wind 2 Gust indicator (outer dot)
                         drawCircle(

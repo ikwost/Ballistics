@@ -92,7 +92,7 @@ fun MirageWindGuideDialog(
                 .padding(bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(cards) { card ->
+            items(cards, key = { it.titleRes }) { card ->
                 BallisticSpecCard(
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {

@@ -104,7 +104,7 @@ fun StickyTacticalHudHeader(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    items(stageTargets) { stageTarget ->
+                    items(stageTargets, key = { it.id }) { stageTarget ->
                         val isSelected = activeStageTargetId == stageTarget.id
                         FilterChip(
                             selected = isSelected,

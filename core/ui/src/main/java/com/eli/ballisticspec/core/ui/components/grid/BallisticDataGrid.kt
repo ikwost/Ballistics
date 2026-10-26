@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -52,6 +53,7 @@ import com.eli.ballisticspec.core.ui.mapper.displayEnergy
 import com.eli.ballisticspec.core.ui.mapper.displayName
 import com.eli.ballisticspec.core.ui.mapper.displayVelocity
 import com.eli.ballisticspec.core.ui.mapper.title
+import java.util.Locale
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.toImmutableList
@@ -212,246 +214,16 @@ fun BallisticDataGrid(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 
         points.forEach { pt ->
-            TrajectoryRowItem(
-                pt = pt,
-                energyUnit = energyUnit,
-                unitSystem = unitSystem,
-                selectedCorrectionUnit = selectedCorrectionUnit,
-                activeColumns = activeColumns,
-                scrollState = tableHorizontalScrollState,
-                onRemoveCustom = onRemoveCustomDistance
-            )
-        }
-    }
-}
-
-@Composable
-private fun TrajectoryRowItem(
-    pt: TrajectoryPoint,
-    energyUnit: EnergyUnit,
-    unitSystem: MeasurementUnitSystem,
-    selectedCorrectionUnit: AngularCorrectionUnit,
-    activeColumns: ImmutableList<BallisticColumn>,
-    scrollState: androidx.compose.foundation.ScrollState,
-    onRemoveCustom: ((Float) -> Unit)?,
-    modifier: Modifier = Modifier
-) {
-    val devVal = if (unitSystem.isMetric) pt.deviationCm else pt.deviationInches
-    val devSymbol = unitSystem.deviationUnitSymbol
-
-    val zeroText = stringResource(R.string.badge_zero)
-    val badgeText = when {
-        pt.isZeroDistance -> zeroText
-        devVal > 0f -> "+${"%.1f".format(devVal)} $devSymbol"
-        else -> "${"%.1f".format(devVal)} $devSymbol"
-    }
-
-    val tagVariant = when {
-        pt.isZeroDistance -> BallisticSpecTagVariant.PRIMARY
-        devVal >= 0f -> BallisticSpecTagVariant.SUCCESS
-        else -> BallisticSpecTagVariant.ERROR
-    }
-
-    val isTransonic = pt.machNumber in 0.80f..1.20f
-    val isSubsonic = pt.machNumber < 0.80f
-
-    val rowBackgroundColor = when {
-        pt.isZeroDistance -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f)
-        isTransonic -> Color(0x33FF5252)
-        isSubsonic -> Color(0x229C27B0)
-        else -> Color.Transparent
-    }
-
-    Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = 3.dp),
-        shape = MaterialTheme.shapes.small,
-        color = rowBackgroundColor
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .widthIn(min = 105.dp)
-                    .padding(end = 4.dp),
-                contentAlignment = Alignment.CenterStart
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = "${UnitConverterUtil.formatWholeOrDecimal(pt.distance)} ${unitSystem.distanceUnitSymbol}",
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = if (pt.isZeroDistance) FontWeight.Bold else FontWeight.Normal
-                    )
-                    if (isTransonic) {
-                        Spacer(modifier = Modifier.width(4.dp))
-                        BallisticSpecTag(
-                            label = stringResource(R.string.aerodynamic_transonic_warning),
-                            variant = BallisticSpecTagVariant.ERROR
-                        )
-                    }
-                    if (pt.isCustomDistance && onRemoveCustom != null) {
-                        IconButton(
-                            onClick = { onRemoveCustom(pt.distance) },
-                            modifier = Modifier
-                                .padding(start = 2.dp)
-                                .minimumInteractiveComponentSize()
-                                .size(24.dp)
-                        ) {
-                            Icon(
-                                imageVector = BallisticIcons.Close,
-                                contentDescription = stringResource(R.string.cd_remove_custom_distance),
-                                tint = MaterialTheme.colorScheme.outline,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-                    }
-                }
-            }
-
-            Row(
-                modifier = Modifier
-                    .weight(1f)
-                    .horizontalScroll(scrollState),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                activeColumns.filter { it != BallisticColumn.DISTANCE }.forEach { col ->
-                    val colMinWidth = when (col) {
-                        BallisticColumn.TURRET_CLICKS -> 135.dp
-                        BallisticColumn.ELEVATION_ANGLE -> 130.dp
-                        BallisticColumn.WINDAGE_AVG, BallisticColumn.WINDAGE_GUST -> 120.dp
-                        BallisticColumn.MOVING_LEAD -> 110.dp
-                        BallisticColumn.DROP_OFFSET -> 115.dp
-                        BallisticColumn.MACH_NUMBER -> 100.dp
-                        BallisticColumn.HIT_PROBABILITY -> 105.dp
-                        BallisticColumn.DANGER_SPACE -> 125.dp
-                        BallisticColumn.MAX_ORDINATE -> 125.dp
-                        else -> 110.dp
-                    }
-                    Box(
-                        modifier = Modifier.widthIn(min = colMinWidth),
-                        contentAlignment = Alignment.CenterStart
-                    ) {
-                        when (col) {
-                            BallisticColumn.ELEVATION_ANGLE -> {
-                                BallisticSpecTag(
-                                    label = badgeText,
-                                    variant = tagVariant
-                                )
-                            }
-                            BallisticColumn.TURRET_CLICKS -> {
-                                Text(
-                                    text = pt.displayCorrection(selectedCorrectionUnit),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                            BallisticColumn.WINDAGE_AVG -> {
-                                val wVal = if (selectedCorrectionUnit == AngularCorrectionUnit.MIL || selectedCorrectionUnit == AngularCorrectionUnit.CLICKS_MIL) {
-                                    "${"%.1f".format(pt.windageMIL)} MIL"
-                                } else {
-                                    "${"%.1f".format(pt.windageMOA)} MOA"
-                                }
-                                Text(
-                                    text = wVal,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            BallisticColumn.WINDAGE_GUST -> {
-                                val wgVal = if (selectedCorrectionUnit == AngularCorrectionUnit.MIL || selectedCorrectionUnit == AngularCorrectionUnit.CLICKS_MIL) {
-                                    "${"%.1f".format(pt.windageGustMIL)} MIL"
-                                } else {
-                                    "${"%.1f".format(pt.windageGustMOA)} MOA"
-                                }
-                                Text(
-                                    text = wgVal,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            BallisticColumn.MOVING_LEAD -> {
-                                val lVal = if (selectedCorrectionUnit == AngularCorrectionUnit.MIL || selectedCorrectionUnit == AngularCorrectionUnit.CLICKS_MIL) {
-                                    "${"%.1f".format(pt.leadMIL)} MIL"
-                                } else {
-                                    "${"%.1f".format(pt.leadMOA)} MOA"
-                                }
-                                Text(
-                                    text = lVal,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            BallisticColumn.DROP_OFFSET -> {
-                                val dropVal = if (unitSystem.isMetric) pt.dropCm else pt.dropInches
-                                Text(
-                                    text = "${"%.1f".format(dropVal)} ${unitSystem.deviationUnitSymbol}",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            BallisticColumn.REMAINING_VELOCITY -> {
-                                Text(
-                                    text = pt.displayVelocity(unitSystem.isMetric),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            BallisticColumn.MACH_NUMBER -> {
-                                Text(
-                                    text = "M ${"%.2f".format(pt.machNumber)}",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    fontWeight = if (isTransonic) FontWeight.Bold else FontWeight.Normal,
-                                    color = if (isTransonic) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            BallisticColumn.FLIGHT_TIME -> {
-                                Text(
-                                    text = "${pt.flightTimeMs.roundToInt()} ms",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            BallisticColumn.ENERGY -> {
-                                Text(
-                                    text = pt.displayEnergy(energyUnit),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            BallisticColumn.HIT_PROBABILITY -> {
-                                Text(
-                                    text = "${pt.hitProbabilityPercent.roundToInt()}%",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            BallisticColumn.DANGER_SPACE -> {
-                                val dsVal = if (unitSystem.isMetric) pt.dangerSpaceMeters else pt.dangerSpaceYards
-                                Text(
-                                    text = "${"%.1f".format(dsVal)} ${unitSystem.distanceUnitSymbol}",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            BallisticColumn.MAX_ORDINATE -> {
-                                val moVal = if (unitSystem.isMetric) pt.maxOrdinateCm else pt.maxOrdinateInches
-                                Text(
-                                    text = "${"%.1f".format(moVal)} ${unitSystem.deviationUnitSymbol}",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            else -> {}
-                        }
-                    }
-                }
+            key(pt.distance) {
+                TrajectoryRowItem(
+                    pt = pt,
+                    energyUnit = energyUnit,
+                    unitSystem = unitSystem,
+                    selectedCorrectionUnit = selectedCorrectionUnit,
+                    activeColumns = activeColumns,
+                    scrollState = tableHorizontalScrollState,
+                    onRemoveCustom = onRemoveCustomDistance
+                )
             }
         }
     }

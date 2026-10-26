@@ -2,7 +2,9 @@ package com.eli.ballisticspec.data.util
 
 import android.content.Context
 import android.net.Uri
+import android.os.ParcelFileDescriptor
 import androidx.core.content.FileProvider
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -19,17 +21,22 @@ class TargetImageFileHelper (
     suspend fun copyUriToCacheFile(
         sourceUri: Uri,
         prefix: String = "target_photo_"
-    ): Uri = withContext(ioDispatcher) {
+    ): Uri = copyUriToCacheFileOrNull(sourceUri, prefix) ?: sourceUri
+
+    internal suspend fun copyUriToCacheFileOrNull(
+        sourceUri: Uri,
+        prefix: String = "target_photo_"
+    ): Uri? = withContext(ioDispatcher) {
+        val file = File(context.cacheDir, "${prefix}${System.currentTimeMillis()}.jpg")
         try {
-            val file = File(context.cacheDir, "${prefix}${System.currentTimeMillis()}.jpg")
             var bytesCopied = 0L
             val inputStream = try {
                 context.contentResolver.openInputStream(sourceUri)
             } catch (_: Exception) {
                 null
             } ?: try {
-                context.contentResolver.openFileDescriptor(sourceUri, "r")?.use { pfd ->
-                    java.io.FileInputStream(pfd.fileDescriptor)
+                context.contentResolver.openFileDescriptor(sourceUri, "r")?.let { pfd ->
+                    ParcelFileDescriptor.AutoCloseInputStream(pfd)
                 }
             } catch (_: Exception) {
                 null
@@ -54,11 +61,19 @@ class TargetImageFileHelper (
                 if (file.exists()) {
                     file.delete()
                 }
-                sourceUri
+                null
             }
+        } catch (e: CancellationException) {
+            if (file.exists()) {
+                file.delete()
+            }
+            throw e
         } catch (e: Exception) {
             e.printStackTrace()
-            sourceUri
+            if (file.exists()) {
+                file.delete()
+            }
+            null
         }
     }
 
@@ -72,13 +87,15 @@ class TargetImageFileHelper (
                 if (file != null && file.exists()) {
                     file.delete()
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 e.printStackTrace()
             }
         }
     }
 
-    private fun extractFileFromUriString(uriString: String): File? {
+    internal fun extractFileFromUriString(uriString: String): File? {
         if (!uriString.startsWith("file:", ignoreCase = true)) return null
         return try {
             val decoded = Uri.decode(uriString)

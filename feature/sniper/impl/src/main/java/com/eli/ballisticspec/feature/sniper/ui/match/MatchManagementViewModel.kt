@@ -13,6 +13,7 @@ import com.eli.ballisticspec.core.ui.qr.QrCodeGenerator
 import com.eli.ballisticspec.domain.match.MatchExchangeManager
 import com.eli.ballisticspec.domain.repository.SectorRepository
 import com.eli.ballisticspec.domain.repository.UserSettingsRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -197,6 +198,8 @@ class MatchManagementViewModel(
                                 isExportDialogVisible = true
                             )
                         }
+                    } catch (e: CancellationException) {
+                        throw e
                     } catch (e: Exception) {
                         _uiState.update { it.copy(errorMessage = "Failed to export match: ${e.message}") }
                     }
@@ -221,6 +224,8 @@ class MatchManagementViewModel(
                                 successMessage = "Match imported: ${imported.sector.name}"
                             )
                         }
+                    } catch (e: CancellationException) {
+                        throw e
                     } catch (e: Exception) {
                         _uiState.update { it.copy(errorMessage = "Invalid QR code or match format: ${e.message}") }
                     }

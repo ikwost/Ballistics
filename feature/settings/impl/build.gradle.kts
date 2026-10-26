@@ -36,6 +36,10 @@ kotlin {
     }
 }
 
+composeCompiler {
+    stabilityConfigurationFiles.add(rootProject.layout.projectDirectory.file("core/designsystem/compose_stability.conf"))
+}
+
 dependencies {
     implementation(project(":core:navigation"))
     implementation(project(":core:common"))
