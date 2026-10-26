@@ -186,7 +186,7 @@ fun WezSimulationSheet(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "${"%.1f".format(hitProb)}%",
+                            text = stringResource(R.string.wez_hit_probability_percent_format, hitProb),
                             style = MaterialTheme.typography.displayMedium.copy(
                                 fontFamily = FontFamily.Monospace,
                                 fontWeight = FontWeight.Black,
@@ -209,7 +209,7 @@ fun WezSimulationSheet(
                             Column {
                                 Text(text = stringResource(R.string.col_danger_space), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
                                 Text(
-                                    text = "${"%.1f".format(simulationResult.dangerSpaceMeters)} m",
+                                    text = stringResource(R.string.wez_danger_space_meters_format, simulationResult.dangerSpaceMeters),
                                     fontFamily = FontFamily.Monospace,
                                     fontWeight = FontWeight.Bold,
                                     style = MaterialTheme.typography.titleMedium.withTabularDigits(),

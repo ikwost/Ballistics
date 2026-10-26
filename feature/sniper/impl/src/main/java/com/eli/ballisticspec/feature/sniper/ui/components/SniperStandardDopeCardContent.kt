@@ -26,6 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
+import com.eli.ballisticspec.core.model.AngularCorrectionUnit
 import com.eli.ballisticspec.core.model.EnergyUnit
 import com.eli.ballisticspec.core.model.SniperFiringSolution
 import java.util.Locale
@@ -38,8 +39,8 @@ internal fun SniperStandardDopeCardContent(
     energyUnit: EnergyUnit,
     modifier: Modifier = Modifier
 ) {
-    val isMilOptic = solution.isMilOptic
-    val angularUnitLabel = if (isMilOptic) "MIL" else "MOA"
+    val angularUnit = solution.angularUnit
+    val angularUnitLabel = angularUnit.name
 
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
         val isNarrowScreen = maxWidth < 380.dp
@@ -64,7 +65,7 @@ internal fun SniperStandardDopeCardContent(
 
                     Spacer(modifier = Modifier.height(2.dp))
 
-                    val elevVal = if (isMilOptic) solution.elevationMil else solution.elevationMoa
+                    val elevVal = solution.activeElevationAngle
                     val elevSign = stringResource(if (elevVal >= 0f) R.string.sniper_direction_up_short else R.string.sniper_direction_down_short)
                     val elevAbs = abs(elevVal)
 
@@ -116,7 +117,7 @@ internal fun SniperStandardDopeCardContent(
                     Spacer(modifier = Modifier.height(4.dp))
 
                     val dropText = if (isMetric) "${"%.1f".format(Locale.US, solution.linearDropCm)} cm" else "${"%.1f".format(Locale.US, solution.linearDropInches)}\""
-                    val altAngleText = if (isMilOptic) "${"%.1f".format(Locale.US, solution.elevationMoa)} MOA" else "${"%.2f".format(Locale.US, solution.elevationMil)} MIL"
+                    val altAngleText = if (angularUnit == AngularCorrectionUnit.MIL) "${"%.1f".format(Locale.US, solution.elevationMoa)} MOA" else "${"%.2f".format(Locale.US, solution.elevationMil)} MIL"
                     Text(
                         text = sniperHudText(R.string.sniper_drop_format, dropText, altAngleText),
                         style = MaterialTheme.typography.labelSmall,
@@ -143,8 +144,8 @@ internal fun SniperStandardDopeCardContent(
 
                     Spacer(modifier = Modifier.height(2.dp))
 
-                    val windAvg = if (isMilOptic) solution.windageMilAvg else solution.windageMoaAvg
-                    val windGust = if (isMilOptic) solution.windageMilGust else solution.windageMoaGust
+                    val windAvg = solution.activeWindageAvgAngle
+                    val windGust = if (angularUnit == AngularCorrectionUnit.MIL) solution.windageMilGust else solution.windageMoaGust
                     val windSign = stringResource(if (windAvg >= 0f) R.string.sniper_direction_left_short else R.string.sniper_direction_right_short)
                     val wAvgAbs = abs(windAvg)
                     val wGustAbs = abs(windGust)
@@ -253,7 +254,7 @@ internal fun SniperStandardDopeCardContent(
                         }
                         val sgColor = if (sgVal >= 1.4f) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
                         Column(horizontalAlignment = Alignment.End) {
-                            Text(text = "Sg: ${"%.2f".format(Locale.US, sgVal)} \u2022 M${"%.2f".format(Locale.US, machVal)}", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = sgColor)
+                            Text(text = stringResource(R.string.sniper_stability_mach_format, sgVal, machVal), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = sgColor)
                         }
                     }
                 }
@@ -281,7 +282,7 @@ internal fun SniperStandardDopeCardContent(
                         Text(text = sniperHudText(R.string.sniper_energy_format, energyText), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(modifier = Modifier.height(2.dp))
                         val sgColor = if (sgVal >= 1.4f) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
-                        Text(text = "Sg: ${"%.2f".format(Locale.US, sgVal)} \u2022 M${"%.2f".format(Locale.US, machVal)}", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = sgColor)
+                        Text(text = stringResource(R.string.sniper_stability_mach_format, sgVal, machVal), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = sgColor)
                     }
                 }
             }

@@ -111,6 +111,14 @@ fun EngagementRangeCard(
                 valueRange = 25f..2000f,
                 modifier = Modifier.fillMaxWidth()
             )
+
+            // Quick Micro-Steppers (-10, -1, +1, +10)
+            DistanceMicroSteppers(
+                isMetric = isMetric,
+                unitSymbol = unitSymbol,
+                onAdjustDistance = onAdjustDistanceStep,
+                modifier = Modifier.padding(bottom = 4.dp)
+            )
         }
     }
 }
@@ -131,7 +139,7 @@ fun DistanceMicroSteppers(
             .padding(vertical = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        TextButton(
+        OutlinedButton(
             onClick = { onAdjustDistance(-step10) },
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(horizontal = 2.dp, vertical = 4.dp),
@@ -139,7 +147,7 @@ fun DistanceMicroSteppers(
         ) {
             Text("-10$unitSymbol", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
         }
-        TextButton(
+        OutlinedButton(
             onClick = { onAdjustDistance(-step1) },
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(horizontal = 2.dp, vertical = 4.dp),
@@ -147,7 +155,7 @@ fun DistanceMicroSteppers(
         ) {
             Text("-1$unitSymbol", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
         }
-        TextButton(
+        OutlinedButton(
             onClick = { onAdjustDistance(step1) },
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(horizontal = 2.dp, vertical = 4.dp),
@@ -155,7 +163,7 @@ fun DistanceMicroSteppers(
         ) {
             Text("+1$unitSymbol", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
         }
-        TextButton(
+        OutlinedButton(
             onClick = { onAdjustDistance(step10) },
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(horizontal = 2.dp, vertical = 4.dp),

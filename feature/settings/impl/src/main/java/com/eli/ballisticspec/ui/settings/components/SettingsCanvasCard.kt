@@ -26,7 +26,7 @@ import com.eli.ballisticspec.core.ui.components.BallisticCalibrationDotStyleIcon
 import com.eli.ballisticspec.core.ui.components.BallisticDotColorGradientSlider
 import com.eli.ballisticspec.core.ui.components.BallisticMoaDotStyleIcon
 import com.eli.ballisticspec.core.ui.components.BallisticShotDotStyleIcon
-import com.eli.ballisticspec.core.ui.mapper.displayName
+import com.eli.ballisticspec.core.ui.mapper.displayNameRes
 import kotlinx.collections.immutable.toImmutableList
 
 private val CalibrationDotStyles = CalibrationDotStyle.entries.toImmutableList()
@@ -66,7 +66,7 @@ fun SettingsCanvasCard(
             options = CalibrationDotStyles,
             selectedOption = settings.calibrationDotStyle,
             onOptionSelected = onSelectCalibrationDotStyle,
-            optionTitle = { it.displayName },
+            optionTitle = { stringResource(it.displayNameRes) },
             renderIcon = { style -> BallisticCalibrationDotStyleIcon(style = style, color = calibrationColor) }
         )
 
@@ -89,7 +89,7 @@ fun SettingsCanvasCard(
             options = AimDotStyles,
             selectedOption = settings.aimDotStyle,
             onOptionSelected = onSelectAimDotStyle,
-            optionTitle = { it.displayName },
+            optionTitle = { stringResource(it.displayNameRes) },
             renderIcon = { style -> BallisticAimDotStyleIcon(style = style, color = aimColor) }
         )
 
@@ -112,7 +112,7 @@ fun SettingsCanvasCard(
             options = ShotDotStyles,
             selectedOption = settings.shotDotStyle,
             onOptionSelected = onSelectShotDotStyle,
-            optionTitle = { it.displayName },
+            optionTitle = { stringResource(it.displayNameRes) },
             renderIcon = { style -> BallisticShotDotStyleIcon(style = style, color = shotColor) }
         )
 
@@ -135,7 +135,7 @@ fun SettingsCanvasCard(
             options = MoaDotStyles,
             selectedOption = settings.moaDotStyle,
             onOptionSelected = onSelectMoaDotStyle,
-            optionTitle = { it.displayName },
+            optionTitle = { stringResource(it.displayNameRes) },
             renderIcon = { style -> BallisticMoaDotStyleIcon(style = style, color = moaColor) }
         )
 

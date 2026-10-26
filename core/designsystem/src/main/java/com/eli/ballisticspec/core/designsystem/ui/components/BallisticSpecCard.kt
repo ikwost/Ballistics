@@ -23,10 +23,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.modifier.bounceClick
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
@@ -135,7 +137,7 @@ fun BallisticSpecStatCard(
                 ) {
                     Icon(
                         imageVector = BallisticIcons.Info,
-                        contentDescription = "Parameter info",
+                        contentDescription = stringResource(R.string.cd_parameter_explanation),
                         tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.8f),
                         modifier = Modifier.size(16.dp)
                     )

@@ -15,6 +15,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
@@ -27,6 +28,7 @@ import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.CalibrationDotStyle
 import com.eli.ballisticspec.core.model.MoaDotStyle
 import com.eli.ballisticspec.core.model.ShotDotStyle
+import com.eli.ballisticspec.core.ui.mapper.displayNameRes
 
 @Composable
 fun BallisticShotDotStyleIcon(
@@ -35,13 +37,14 @@ fun BallisticShotDotStyleIcon(
     color: Color = Color(0xFF00FF66),
     size: Dp = 36.dp
 ) {
+    val description = stringResource(style.displayNameRes)
     val textMeasurer = rememberTextMeasurer()
 
     Spacer(
         modifier = modifier
             .size(size)
             .semantics {
-                contentDescription = style.name
+                contentDescription = description
                 role = Role.Image
             }
             .drawWithCache {
@@ -180,11 +183,12 @@ fun BallisticMoaDotStyleIcon(
     color: Color = Color(0xFFFF1744),
     size: Dp = 36.dp
 ) {
+    val description = stringResource(style.displayNameRes)
     Spacer(
         modifier = modifier
             .size(size)
             .semantics {
-                contentDescription = style.name
+                contentDescription = description
                 role = Role.Image
             }
             .drawWithCache {

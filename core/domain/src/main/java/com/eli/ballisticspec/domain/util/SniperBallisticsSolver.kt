@@ -2,10 +2,12 @@ package com.eli.ballisticspec.domain.util
 
 import com.eli.ballisticspec.core.model.AtmosphericConditions
 import com.eli.ballisticspec.core.model.DragModel
+import com.eli.ballisticspec.core.model.HorizontalDirection
 import com.eli.ballisticspec.core.model.SniperFiringSolution
 import com.eli.ballisticspec.core.model.SniperTargetInput
 import com.eli.ballisticspec.core.model.TransonicState
 import com.eli.ballisticspec.core.model.TurretIncrement
+import com.eli.ballisticspec.core.model.VerticalDirection
 import com.eli.ballisticspec.core.model.WindBracket
 import com.eli.ballisticspec.core.model.ZeroConditions
 import kotlin.math.abs
@@ -466,9 +468,9 @@ object SniperBallisticsSolver {
             totalDialClicksWindGust = (staticWindageMoaGust / clickMoa).roundToInt()
         }
 
-        val dialDirectionElev = if (totalElevationMil >= 0f) "UP" else "DOWN"
+        val dialDirectionElev = if (totalElevationMil >= 0f) VerticalDirection.UP else VerticalDirection.DOWN
         // If static deflection is positive (left), dial must be turned RIGHT to steer bullet back to center
-        val dialDirectionWind = if (staticWindageMilAvg >= 0f) "R" else "L"
+        val dialDirectionWind = if (staticWindageMilAvg >= 0f) HorizontalDirection.RIGHT else HorizontalDirection.LEFT
 
         checkActive()
         return SniperFiringSolution(

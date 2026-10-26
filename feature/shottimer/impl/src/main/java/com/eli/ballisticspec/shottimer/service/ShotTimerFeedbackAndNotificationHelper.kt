@@ -18,6 +18,7 @@ import com.eli.ballisticspec.core.model.ShotRecord
 import com.eli.ballisticspec.core.model.ShotTimerSession
 import com.eli.ballisticspec.core.model.TimerOperatingMode
 import com.eli.ballisticspec.core.model.TimerState
+import com.eli.ballisticspec.core.ui.mapper.displayNameRes
 import kotlinx.coroutines.delay
 import java.util.Locale
 import java.util.UUID
@@ -93,9 +94,11 @@ internal fun ShotTimerService.buildDraftSession(
     totalTime: Long
 ): ShotTimerSession {
     val metrics = calculateShotSplits.calculate(stoppedShots)
+    val drillTitle = getString(currentDrillPreset.displayNameRes)
+    val shotSuffix = getString(R.string.shot_timer_session_shot_count_format, stoppedShots.size)
     return ShotTimerSession(
         id = currentSessionId,
-        title = "${currentDrillPreset.displayName} (${stoppedShots.size} shots)",
+        title = "$drillTitle $shotSuffix",
         timestampEpochMillis = System.currentTimeMillis(),
         totalTimeMillis = totalTime,
         shotCount = stoppedShots.size,
@@ -188,7 +191,7 @@ internal fun ShotTimerService.buildNotification(shotCount: Int, elapsedMs: Long)
     )
 
     val seconds = elapsedMs / 1000.0
-    val contentText = "Shots: $shotCount | Time: ${String.format(Locale.US, "%.2f", seconds)}s"
+    val contentText = getString(R.string.shot_timer_notification_content_format, shotCount, String.format(Locale.US, "%.2f", seconds))
 
     return NotificationCompat.Builder(this, ShotTimerService.CHANNEL_ID)
         .setContentTitle(getString(R.string.notification_shot_timer_title))

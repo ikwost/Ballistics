@@ -1,6 +1,8 @@
 package com.eli.ballisticspec.core.ui.mapper
 
 import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.model.AppLanguage
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
@@ -243,12 +245,15 @@ val MeasurementUnitSystem.displayName: String
         MeasurementUnitSystem.METRIC -> "Metric (Centimeters, Meters, MIL)"
     }
 
-val TopBarAction.title: String
-    get() = when (this) {
-        TopBarAction.PHOTO_DROPDOWN -> "Target Photo Actions"
-        TopBarAction.BALLISTIC_TABLE -> "Ballistic Trajectory Table"
-        TopBarAction.GRID_TOGGLE -> "Grid Overlay Toggle"
-        TopBarAction.GROUP_ROW_TOGGLE -> "Shot Group Bar Toggle"
-        TopBarAction.FAVORITES -> "Favorites Profiles"
-        TopBarAction.SHOT_TIMER -> "Shot Timer"
+val TopBarAction.titleRes: Int
+    @StringRes get() = when (this) {
+        TopBarAction.PHOTO_DROPDOWN -> R.string.top_bar_action_photo_dropdown
+        TopBarAction.BALLISTIC_TABLE -> R.string.top_bar_action_ballistic_table
+        TopBarAction.GRID_TOGGLE -> R.string.top_bar_action_grid_toggle
+        TopBarAction.GROUP_ROW_TOGGLE -> R.string.top_bar_action_group_row_toggle
+        TopBarAction.FAVORITES -> R.string.top_bar_action_favorites
+        TopBarAction.SHOT_TIMER -> R.string.top_bar_action_shot_timer
     }
+
+val TopBarAction.title: String
+    @Composable get() = stringResource(titleRes)

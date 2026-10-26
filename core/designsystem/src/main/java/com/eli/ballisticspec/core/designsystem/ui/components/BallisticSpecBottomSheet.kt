@@ -26,9 +26,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.BottomSheetShape
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
@@ -115,7 +117,7 @@ fun BallisticSpecBottomSheet(
                         IconButton(onClick = onDismissRequest) {
                             Icon(
                                 imageVector = BallisticIcons.Close,
-                                contentDescription = "Close bottom sheet",
+                                contentDescription = stringResource(R.string.cd_close_bottom_sheet),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }

@@ -15,10 +15,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.model.AimDotStyle
 import com.eli.ballisticspec.core.model.CalibrationDotStyle
+import com.eli.ballisticspec.core.ui.mapper.displayNameRes
 
 @Composable
 fun BallisticCalibrationDotStyleIcon(
@@ -27,11 +29,12 @@ fun BallisticCalibrationDotStyleIcon(
     color: Color = Color(0xFF00E5FF),
     size: Dp = 36.dp
 ) {
+    val description = stringResource(style.displayNameRes)
     Spacer(
         modifier = modifier
             .size(size)
             .semantics {
-                contentDescription = style.name
+                contentDescription = description
                 role = Role.Image
             }
             .drawWithCache {
@@ -219,11 +222,12 @@ fun BallisticAimDotStyleIcon(
     color: Color = Color(0xFFFFD600),
     size: Dp = 36.dp
 ) {
+    val description = stringResource(style.displayNameRes)
     Spacer(
         modifier = modifier
             .size(size)
             .semantics {
-                contentDescription = style.name
+                contentDescription = description
                 role = Role.Image
             }
             .drawWithCache {

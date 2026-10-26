@@ -138,7 +138,11 @@ internal fun AtmosphericAttitudeAndOpticCards(
                     Text(text = stringResource(R.string.sniper_moving_target_speed_label), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
                     val speedMph = targetInput.targetSpeedMps * 2.23694f
                     Text(
-                        text = "${"%.1f".format(targetInput.targetSpeedMps)} m/s (${"%.1f".format(speedMph)} mph)",
+                        text = stringResource(
+                            R.string.sniper_moving_target_speed_format,
+                            targetInput.targetSpeedMps,
+                            speedMph
+                        ),
                         style = MaterialTheme.typography.labelLarge.withTabularDigits(),
                         fontWeight = FontWeight.Bold,
                         color = if (targetInput.targetSpeedMps > 0f) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary
@@ -155,7 +159,12 @@ internal fun AtmosphericAttitudeAndOpticCards(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(text = stringResource(R.string.sniper_optic_magnification_label), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
-                    Text(text = "${"%.1f".format(scopeMagnification)}x", style = MaterialTheme.typography.labelLarge.withTabularDigits(), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                    Text(
+                        text = stringResource(R.string.sniper_scope_magnification_format, scopeMagnification),
+                        style = MaterialTheme.typography.labelLarge.withTabularDigits(),
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
                 }
                 Slider(value = scopeMagnification, onValueChange = onMagnificationChanged, valueRange = 1f..35f, modifier = Modifier.fillMaxWidth())
             }

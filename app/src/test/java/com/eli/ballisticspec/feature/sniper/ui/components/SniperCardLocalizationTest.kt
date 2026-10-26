@@ -25,7 +25,7 @@ internal fun hudSolution() = SniperFiringSolution(
     flightTimeSeconds = .678f, remainingVelocityMps = 567.9f, remainingVelocityFps = 1863.8f,
     remainingVelocityMach = 1.67f, kineticEnergyJoules = 1000.75f, kineticEnergyFtLbs = 738.1152f,
     transonicState = TransonicState.SUPERSONIC,
-    dialDirectionElevation = "UP", dialDirectionWindage = "R",
+    dialDirectionElevation = VerticalDirection.UP, dialDirectionWindage = HorizontalDirection.RIGHT,
     spinDriftMil = .12f, coriolisHorizontalMil = -.23f, movingTargetLeadMil = .4f,
     maxOrdinateMeters = .456f, maxOrdinateInches = 17.95f,
     dangerSpaceMeters = 12.3f, dangerSpaceYards = 13.5f)
@@ -50,7 +50,7 @@ class SniperCardLocalizationTest {
         visible("${text(R.string.sniper_direction_left_short)} 1.2-1.8")
         rule.runOnIdle { state.value = state.value.copy(
             elevationMil = 2.3f, windageMilAvg = -1.2f, windageMilGust = -1.8f,
-            dialDirectionElevation = "DOWN", dialDirectionWindage = "L",
+            dialDirectionElevation = VerticalDirection.DOWN, dialDirectionWindage = HorizontalDirection.LEFT,
             dialClicksElevation = 23, dialClicksWindageAvg = -12) }
         visible(text(R.string.sniper_dial_clicks_format, text(R.string.direction_down), 23))
         visible(text(R.string.sniper_dial_clicks_format, text(R.string.sniper_direction_left_short), 12))

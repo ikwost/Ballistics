@@ -8,9 +8,11 @@ import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
@@ -48,13 +50,13 @@ fun BallisticSpecTopAppBar(
                 BallisticSpecIconButton(
                     onClick = onBackClick,
                     icon = BallisticIcons.ArrowBack,
-                    contentDescription = "Navigate back"
+                    contentDescription = stringResource(R.string.cd_navigate_back)
                 )
             } else if (onOpenDrawer != null) {
                 BallisticSpecIconButton(
                     onClick = onOpenDrawer,
                     icon = BallisticIcons.Menu,
-                    contentDescription = "Open side menu"
+                    contentDescription = stringResource(R.string.cd_open_side_menu)
                 )
             }
         },
@@ -64,7 +66,7 @@ fun BallisticSpecTopAppBar(
                 BallisticSpecIconButton(
                     onClick = onOpenDrawer,
                     icon = BallisticIcons.Menu,
-                    contentDescription = "Open side menu"
+                    contentDescription = stringResource(R.string.cd_open_side_menu)
                 )
             }
         },

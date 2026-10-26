@@ -40,7 +40,9 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
+import com.eli.ballisticspec.core.model.AngularCorrectionUnit
 import com.eli.ballisticspec.core.model.TargetMillingPreset
+import com.eli.ballisticspec.core.model.isMilFamily
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -56,11 +58,11 @@ fun TargetMillingDialog(
     var customHeightCmText by remember { mutableStateOf("76.2") }
     var isCustom by remember { mutableStateOf(false) }
 
-    var isMilUnit by remember { mutableStateOf(true) }
+    var selectedUnit by remember { mutableStateOf(AngularCorrectionUnit.MIL) }
     var measuredSubtension by remember { mutableFloatStateOf(1.5f) }
 
     val calculatedRangeMeters = calculateTargetMillingRange(
-        customHeightCmText, isCustom, selectedPreset.heightCm, measuredSubtension, isMilUnit
+        customHeightCmText, isCustom, selectedPreset.heightCm, measuredSubtension, selectedUnit
     )
 
     val calculatedRangeYards = calculatedRangeMeters * 1.09361f
@@ -174,17 +176,15 @@ fun TargetMillingDialog(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
+                val millingUnits = remember { listOf(AngularCorrectionUnit.MIL, AngularCorrectionUnit.MOA) }
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    FilterChip(
-                        selected = isMilUnit,
-                        onClick = { isMilUnit = true },
-                        label = { Text("MIL", style = MaterialTheme.typography.labelSmall) }
-                    )
-                    FilterChip(
-                        selected = !isMilUnit,
-                        onClick = { isMilUnit = false },
-                        label = { Text("MOA", style = MaterialTheme.typography.labelSmall) }
-                    )
+                    millingUnits.forEach { unit ->
+                        FilterChip(
+                            selected = selectedUnit == unit,
+                            onClick = { selectedUnit = unit },
+                            label = { Text(unit.name, style = MaterialTheme.typography.labelSmall) }
+                        )
+                    }
                 }
             }
 
@@ -203,7 +203,7 @@ fun TargetMillingDialog(
                 Spacer(modifier = Modifier.width(16.dp))
 
                 Text(
-                    text = "${"%.2f".format(measuredSubtension)} ${if (isMilUnit) "MIL" else "MOA"}",
+                    text = stringResource(R.string.milling_subtension_readout_format, measuredSubtension, selectedUnit.name),
                     style = MaterialTheme.typography.headlineSmall.withTabularDigits(),
                     fontWeight = FontWeight.Bold,
                     fontFamily = FontFamily.Monospace,
@@ -213,7 +213,7 @@ fun TargetMillingDialog(
                 Spacer(modifier = Modifier.width(16.dp))
 
                 FilledTonalIconButton(
-                    onClick = { measuredSubtension = (measuredSubtension + 0.1f).coerceAtMost(if (isMilUnit) 15.0f else 50.0f) }
+                    onClick = { measuredSubtension = (measuredSubtension + 0.1f).coerceAtMost(if (selectedUnit.isMilFamily) 15.0f else 50.0f) }
                 ) {
                     Icon(Icons.Default.Add, contentDescription = stringResource(R.string.milling_increase_subtension_cd))
                 }
@@ -222,7 +222,7 @@ fun TargetMillingDialog(
             Slider(
                 value = measuredSubtension,
                 onValueChange = { measuredSubtension = ((it * 10f).roundToInt() / 10f) },
-                valueRange = 0.2f..(if (isMilUnit) 10.0f else 35.0f),
+                valueRange = 0.2f..(if (selectedUnit.isMilFamily) 10.0f else 35.0f),
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -268,7 +268,7 @@ internal fun calculateTargetMillingRange(
     isCustom: Boolean,
     presetHeightCm: Float,
     measuredSubtension: Float,
-    isMilUnit: Boolean
+    unit: AngularCorrectionUnit
 ): Float {
     val effectiveHeightCm = if (isCustom) customHeightCmText.toDoubleOrNull() else presetHeightCm.toDouble()
     if (effectiveHeightCm == null || !effectiveHeightCm.isFinite() || effectiveHeightCm <= 0.0 ||
@@ -276,7 +276,8 @@ internal fun calculateTargetMillingRange(
     ) return Float.NaN
 
     // Retain the declared MIL and rounded MOA angular relations in metres.
-    val numerator = effectiveHeightCm * if (isMilUnit) 10.0 else 34.3775
+    val factor = if (unit.isMilFamily) 10.0 else 34.3775
+    val numerator = effectiveHeightCm * factor
     if (!numerator.isFinite() || numerator <= 0.0) return Float.NaN
     val rangeMeters = numerator / measuredSubtension.toDouble()
     if (!rangeMeters.isFinite() || rangeMeters <= 0.0) return Float.NaN
@@ -284,8 +285,27 @@ internal fun calculateTargetMillingRange(
     if (!representedMeters.isFinite() || representedMeters <= 0f) return Float.NaN
     if (!isCustom) {
         // Preserve ordinary stored-preset Float arithmetic after validation; promote unsafe intermediates.
-        val presetRangeMeters = (presetHeightCm * if (isMilUnit) 10f else 34.3775f) / measuredSubtension
+        val factorFloat = if (unit.isMilFamily) 10f else 34.3775f
+        val presetRangeMeters = (presetHeightCm * factorFloat) / measuredSubtension
         if (presetRangeMeters.isFinite() && presetRangeMeters > 0f) return presetRangeMeters
     }
     return representedMeters
 }
+
+@Deprecated(
+    "Use calculateTargetMillingRange with AngularCorrectionUnit",
+    ReplaceWith("calculateTargetMillingRange(customHeightCmText, isCustom, presetHeightCm, measuredSubtension, if (isMilUnit) AngularCorrectionUnit.MIL else AngularCorrectionUnit.MOA)")
+)
+internal fun calculateTargetMillingRange(
+    customHeightCmText: String,
+    isCustom: Boolean,
+    presetHeightCm: Float,
+    measuredSubtension: Float,
+    isMilUnit: Boolean
+): Float = calculateTargetMillingRange(
+    customHeightCmText,
+    isCustom,
+    presetHeightCm,
+    measuredSubtension,
+    if (isMilUnit) AngularCorrectionUnit.MIL else AngularCorrectionUnit.MOA
+)

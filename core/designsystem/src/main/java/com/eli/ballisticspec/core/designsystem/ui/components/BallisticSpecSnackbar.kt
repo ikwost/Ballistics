@@ -20,9 +20,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
@@ -157,7 +159,7 @@ fun BallisticSpecSnackbar(
                 IconButton(onClick = onDismissClick) {
                     Icon(
                         imageVector = BallisticIcons.Close,
-                        contentDescription = "Dismiss notification",
+                        contentDescription = stringResource(R.string.cd_dismiss_notification),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }

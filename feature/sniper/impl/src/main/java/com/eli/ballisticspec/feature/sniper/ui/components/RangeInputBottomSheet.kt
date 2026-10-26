@@ -134,7 +134,7 @@ fun RangeInputBottomSheet(
                 listOf("1", "2", "3"),
                 listOf("4", "5", "6"),
                 listOf("7", "8", "9"),
-                listOf("CLR", "0", "âŒ«")
+                listOf("CLR", "0", "\u232B")
             )
 
             Column(
@@ -151,7 +151,7 @@ fun RangeInputBottomSheet(
                                 onClick = {
                                     when (key) {
                                         "CLR" -> textValue = ""
-                                        "âŒ«" -> if (textValue.isNotEmpty()) textValue = textValue.dropLast(1)
+                                        "\u232B" -> if (textValue.isNotEmpty()) textValue = textValue.dropLast(1)
                                         else -> {
                                             if (textValue.length < 5) {
                                                 textValue = if (textValue == "0") key else textValue + key
@@ -164,7 +164,7 @@ fun RangeInputBottomSheet(
                                     .height(48.dp),
                                 shape = MaterialTheme.shapes.small,
                                 colors = ButtonDefaults.filledTonalButtonColors(
-                                    containerColor = if (key == "CLR" || key == "âŒ«") {
+                                    containerColor = if (key == "CLR" || key == "\u232B") {
                                         MaterialTheme.colorScheme.surfaceContainerHighest
                                     } else {
                                         MaterialTheme.colorScheme.surfaceContainerHigh

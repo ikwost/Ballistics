@@ -25,8 +25,20 @@ enum class VerticalDirection {
             val normalized = value.trim().uppercase()
             return if (normalized.contains("DOWN") || normalized == "D") DOWN else UP
         }
+
+        fun fromSymbol(symbol: String): VerticalDirection? {
+            val normalized = symbol.trim().uppercase()
+            return when (normalized) {
+                "UP", "U" -> UP
+                "DOWN", "D" -> DOWN
+                else -> null
+            }
+        }
     }
 }
+
+val VerticalDirection.symbol: String
+    get() = name
 
 @Serializable
 enum class HorizontalDirection {
@@ -38,8 +50,20 @@ enum class HorizontalDirection {
             val normalized = value.trim().uppercase()
             return if (normalized.contains("LEFT") || normalized == "L") LEFT else RIGHT
         }
+
+        fun fromSymbol(symbol: String): HorizontalDirection? {
+            val normalized = symbol.trim().uppercase()
+            return when (normalized) {
+                "R", "RIGHT" -> RIGHT
+                "L", "LEFT" -> LEFT
+                else -> null
+            }
+        }
     }
 }
+
+val HorizontalDirection.symbol: String
+    get() = if (this == HorizontalDirection.RIGHT) "R" else "L"
 
 @Serializable
 enum class HoldIndicatorStyle {
@@ -71,6 +95,7 @@ enum class HoldPrecision {
 @Serializable
 enum class WindReferenceMode {
     DIRECTION_OF_FIRE,
+    COMPASS_NORTH,
     CLOCK_FACE;
 
     companion object {

@@ -141,7 +141,7 @@ fun BallisticAmmunitionBallisticsSection(
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(
-                            text = "${stringResource(R.string.chrono_use_last_shot)} (${lastChronoShotVelocity.roundToInt()})",
+                            text = stringResource(R.string.chrono_use_last_shot_with_val, lastChronoShotVelocity.roundToInt()),
                             style = MaterialTheme.typography.labelSmall
                         )
                     }
@@ -152,7 +152,7 @@ fun BallisticAmmunitionBallisticsSection(
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(
-                            text = "${stringResource(R.string.chrono_use_average)} (${averageChronoVelocity.roundToInt()})",
+                            text = stringResource(R.string.chrono_use_average_with_val, averageChronoVelocity.roundToInt()),
                             style = MaterialTheme.typography.labelSmall
                         )
                     }

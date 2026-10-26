@@ -5,6 +5,7 @@ import com.eli.ballisticspec.core.model.BallisticTrajectoryParams
 import com.eli.ballisticspec.core.model.CaliberPreset
 import com.eli.ballisticspec.core.model.DistanceUnit
 import com.eli.ballisticspec.core.model.GunTypePreset
+import com.eli.ballisticspec.core.model.MeasurementUnitSystem
 import com.eli.ballisticspec.core.model.ProfileOverride
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.TargetCalibration
@@ -36,13 +37,11 @@ class ResolveBallisticTrajectoryParamsUseCase {
             userSettings.unitSystem
         }
 
-        val sourceMetric = manualParams.unitSystem.isMetric
-        val targetMetric = effectiveUnit.isMetric
         val baseParams = manualParams.copy(
             unitSystem = effectiveUnit,
-            zeroDistance = convertDisplayDistance(manualParams.zeroDistance, sourceMetric, targetMetric),
+            zeroDistance = convertDisplayDistance(manualParams.zeroDistance, manualParams.unitSystem, effectiveUnit),
             customDistances = manualParams.customDistances.map {
-                convertDisplayDistance(it, sourceMetric, targetMetric)
+                convertDisplayDistance(it, manualParams.unitSystem, effectiveUnit)
             }
         )
 
@@ -154,10 +153,13 @@ class ResolveBallisticTrajectoryParamsUseCase {
             else -> value
         }
 
-    private fun convertDisplayDistance(value: Float, sourceMetric: Boolean, targetMetric: Boolean): Float =
-        when {
-            sourceMetric == targetMetric -> value
-            sourceMetric -> UnitConverterUtil.metersToYards(value)
-            else -> UnitConverterUtil.yardsToMeters(value)
-        }
+    private fun convertDisplayDistance(
+        value: Float,
+        fromSystem: MeasurementUnitSystem,
+        toSystem: MeasurementUnitSystem
+    ): Float = when {
+        fromSystem == toSystem -> value
+        fromSystem == MeasurementUnitSystem.METRIC -> UnitConverterUtil.metersToYards(value)
+        else -> UnitConverterUtil.yardsToMeters(value)
+    }
 }

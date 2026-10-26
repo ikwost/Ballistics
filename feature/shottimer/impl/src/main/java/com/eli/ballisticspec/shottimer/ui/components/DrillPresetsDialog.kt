@@ -6,6 +6,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -14,6 +15,8 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSelect
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.DrillPreset
+import com.eli.ballisticspec.core.ui.mapper.descriptionRes
+import com.eli.ballisticspec.core.ui.mapper.displayNameRes
 import kotlinx.collections.immutable.toImmutableList
 import java.util.Locale
 
@@ -24,6 +27,7 @@ fun DrillPresetsDialog(
     onDismiss: () -> Unit
 ) {
     val presets = remember { DrillPreset.entries.toImmutableList() }
+    val context = LocalContext.current
 
     BallisticSpecSelectionListBottomSheet(
         title = stringResource(R.string.shot_timer_competitive_drills),
@@ -33,14 +37,17 @@ fun DrillPresetsDialog(
             onSelectPreset(it)
             onDismiss()
         },
-        itemLabel = { it.displayName },
+        itemLabel = { context.getString(it.displayNameRes) },
         itemSupportingText = { preset ->
             val defaultPar = preset.defaultParMs
             val parInfo = if (defaultPar != null) {
-                " • Par: ${String.format(Locale.US, "%.1fs", defaultPar / 1000.0)}" +
-                        (preset.targetShots?.let { " ($it shots)" } ?: "")
+                context.getString(
+                    R.string.shot_timer_par_summary_format,
+                    String.format(Locale.US, "%.1fs", defaultPar / 1000.0),
+                    preset.targetShots ?: 0
+                )
             } else ""
-            "${preset.description}$parInfo"
+            "${context.getString(preset.descriptionRes)}$parInfo"
         },
         itemLeadingIcon = {
             Icon(

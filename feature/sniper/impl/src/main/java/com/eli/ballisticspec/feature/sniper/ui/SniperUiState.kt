@@ -29,10 +29,7 @@ enum class DataProvenance {
     CALCULATED_TOOL
 }
 
-enum class WindReferenceMode {
-    DIRECTION_OF_FIRE,
-    COMPASS_NORTH
-}
+typealias WindReferenceMode = com.eli.ballisticspec.core.model.WindReferenceMode
 
 enum class DensityAltitudeRejection { InvalidInput, InvalidHumidity, UnsupportedCombination }
 

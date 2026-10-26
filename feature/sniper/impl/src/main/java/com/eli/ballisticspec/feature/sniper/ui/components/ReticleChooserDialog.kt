@@ -20,6 +20,7 @@ import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecDialog
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.model.ReticleDefinition
+import com.eli.ballisticspec.core.ui.mapper.displayNameRes
 
 /**
  * Dialog for choosing between available scope reticles.
@@ -63,7 +64,7 @@ fun ReticleChooserDialog(
                     Spacer(modifier = Modifier.width(8.dp))
                     Column {
                         Text(
-                            text = reticle.name,
+                            text = stringResource(reticle.type.displayNameRes),
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                             style = MaterialTheme.typography.bodyMedium,
                             color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface

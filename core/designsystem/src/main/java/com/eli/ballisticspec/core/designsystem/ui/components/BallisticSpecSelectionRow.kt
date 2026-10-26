@@ -39,7 +39,7 @@ fun <T> BallisticSpecSelectionRow(
     options: ImmutableList<T>,
     selectedOption: T,
     onOptionSelected: (T) -> Unit,
-    optionTitle: (T) -> String,
+    optionTitle: @Composable (T) -> String,
     renderIcon: @Composable (T) -> Unit,
     modifier: Modifier = Modifier
 ) {

@@ -19,6 +19,15 @@ enum class AngularCorrectionUnit(val symbol: String) {
     CLICKS_MIL("clk")
 }
 
+val AngularCorrectionUnit.isMilFamily: Boolean
+    get() = this == AngularCorrectionUnit.MIL || this == AngularCorrectionUnit.CLICKS_MIL
+
+val AngularCorrectionUnit.isMoaFamily: Boolean
+    get() = this == AngularCorrectionUnit.MOA || this == AngularCorrectionUnit.CLICKS_MOA
+
+val AngularCorrectionUnit.stadiametricFactorCmToMeters: Double
+    get() = if (isMilFamily) 10.0 else 34.377468
+
 /**
  * Displayable columns in Ballistic Trajectory Table
  */
@@ -163,7 +172,12 @@ data class TrajectoryPoint(
     val dangerSpaceMeters: Float = 0f,
     val maxOrdinateInches: Float = 0f,
     val maxOrdinateCm: Float = 0f
-)
+) {
+    fun drop(system: MeasurementUnitSystem): Float = if (system.isMetric) dropCm else dropInches
+    fun dangerSpace(system: MeasurementUnitSystem): Float = if (system.isMetric) dangerSpaceMeters else dangerSpaceYards
+    fun maxOrdinate(system: MeasurementUnitSystem): Float = if (system.isMetric) maxOrdinateCm else maxOrdinateInches
+    fun remainingVelocity(system: MeasurementUnitSystem): Float = if (system.isMetric) remainingVelocityMps else remainingVelocityFps
+}
 
 /**
  * High-resolution point for continuous visual trajectory curve rendering

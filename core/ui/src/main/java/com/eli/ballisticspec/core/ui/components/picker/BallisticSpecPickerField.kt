@@ -13,6 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
@@ -20,6 +21,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextField
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
@@ -74,13 +76,15 @@ fun <T> BallisticSpecPickerField(
         )
 
         if (enabled) {
+            val semanticsDesc = stringResource(R.string.picker_field_semantics_format, label, selectedValueText)
+            val changeActionLabel = stringResource(R.string.cd_change_picker_format, label)
             Box(
                 modifier = Modifier
                     .matchParentSize()
                     .semantics {
                         role = Role.Button
-                        contentDescription = "$label: $selectedValueText"
-                        onClick(label = "Change $label") {
+                        contentDescription = semanticsDesc
+                        onClick(label = changeActionLabel) {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             showSheet = true
                             true

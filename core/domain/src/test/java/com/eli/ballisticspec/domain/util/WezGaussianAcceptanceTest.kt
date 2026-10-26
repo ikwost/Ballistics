@@ -1,12 +1,14 @@
 package com.eli.ballisticspec.domain.util
 
 import com.eli.ballisticspec.core.model.AimingMethod
+import com.eli.ballisticspec.core.model.HorizontalDirection
 import com.eli.ballisticspec.core.model.PrecisionInputBasis
 import com.eli.ballisticspec.core.model.SniperFiringSolution
 import com.eli.ballisticspec.core.model.TargetDimensions
 import com.eli.ballisticspec.core.model.TargetGeometryType
 import com.eli.ballisticspec.core.model.TransonicState
 import com.eli.ballisticspec.core.model.TurretIncrement
+import com.eli.ballisticspec.core.model.VerticalDirection
 import com.eli.ballisticspec.core.model.WezSimulationResult
 import com.eli.ballisticspec.core.model.WezUncertainties
 import java.security.MessageDigest
@@ -96,7 +98,7 @@ class WezGaussianAcceptanceTest {
         cantErrorElevationMil = 0f, cantErrorWindageMil = 0f,
         gyroscopicStabilityFactorSg = 2f, spinDriftMil = 0f, coriolisHorizontalMil = 0f,
         eotvosVerticalMil = 0f, aerodynamicJumpMil = 0f, movingTargetLeadMil = 0f,
-        dialDirectionElevation = "UP", dialDirectionWindage = "R", isMilOptic = true,
+        dialDirectionElevation = VerticalDirection.UP, dialDirectionWindage = HorizontalDirection.RIGHT, isMilOptic = true,
         turretIncrement = TurretIncrement.MIL_TENTH,
         maxOrdinateInches = 0f, maxOrdinateMeters = 0f, apexDistanceMeters = 0f, apexDistanceYards = 0f,
         angleFallDegrees = 0f, dangerSpaceMeters = 0f, dangerSpaceYards = 0f, trueAzimuthDegrees = 0f

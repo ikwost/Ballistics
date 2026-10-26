@@ -5,6 +5,7 @@ import com.eli.ballisticspec.core.model.DistanceUnit
 import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.VelocityUnit
+import com.eli.ballisticspec.core.model.VerticalDirection
 import com.eli.ballisticspec.core.model.velocityUnit
 import com.eli.ballisticspec.domain.repository.TargetRepository
 import com.eli.ballisticspec.domain.repository.WeatherRepository
@@ -348,7 +349,7 @@ class SniperViewModelTest {
         assertEquals(ReticleDisplayMode.LARGE_DIAL_VIEW, state.displayMode)
         assertNotNull(state.solution)
         assertTrue(state.solution!!.dialClicksElevation >= 0)
-        assertEquals("UP", state.solution!!.dialDirectionElevation)
+        assertEquals(VerticalDirection.UP, state.solution!!.dialDirectionElevation)
     }
 
     @Test

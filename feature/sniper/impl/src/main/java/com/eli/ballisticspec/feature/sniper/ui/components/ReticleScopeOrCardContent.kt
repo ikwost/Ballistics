@@ -168,6 +168,11 @@ fun ReticleScopeOrCardContent(
             SniperLargeTurretDialView(
                 solution = uiState.solution,
                 isMetric = isMetric,
+                dialedElevationMil = uiState.dialedElevationMil,
+                dialedWindageMil = uiState.dialedWindageMil,
+                onUpdateDialedTurret = { elev, wind ->
+                    onAction(SniperUiAction.UpdateDialedTurret(elev, wind))
+                },
                 modifier = modifier
                     .padding(vertical = 4.dp)
             )

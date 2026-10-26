@@ -1,24 +1,27 @@
 package com.eli.ballisticspec.feature.sniper.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 /**
  * Adaptive tactical split-screen scaffold providing single-handed thumb zone ergonomics.
  *
- * Smoothly animates the top [viewerContent] between 50% and 100% height, while collapsing
- * the bottom [controllerDeckContent] from 50% to 0%.
- *
- * Implements crash-safe animation guards to ensure [Modifier.weight] is never called with
- * values <= 0.0f, completely uncomposing [controllerDeckContent] when expanded.
+ * Allocates all available dynamic viewport space ([Modifier.weight]) to the top [viewerContent]
+ * so the reticle and turret views are never clipped or forced to scroll, while docking the bottom
+ * [controllerDeckContent] at its natural wrapped height and uncomposing it when expanded.
  */
 @Composable
 fun TacticalSplitScreenScaffold(
@@ -27,37 +30,40 @@ fun TacticalSplitScreenScaffold(
     controllerDeckContent: @Composable () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val viewerWeight by animateFloatAsState(
-        targetValue = if (isViewerExpanded) 1.0f else 0.50f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioNoBouncy,
-            stiffness = Spring.StiffnessMediumLow
-        ),
-        label = "viewerWeightAnimation"
-    )
-
     Column(modifier = modifier.fillMaxSize()) {
-        if (isViewerExpanded && viewerWeight >= 0.995f) {
-            // Full screen viewer mode - zero weight allocation to controller
-            Box(modifier = Modifier.fillMaxSize()) {
-                viewerContent()
-            }
-        } else {
-            val safeViewerWeight = viewerWeight.coerceIn(0.01f, 0.99f)
-            val safeControllerWeight = (1.0f - safeViewerWeight).coerceIn(0.01f, 0.99f)
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+        ) {
+            viewerContent()
+        }
 
+        AnimatedVisibility(
+            visible = !isViewerExpanded,
+            enter = fadeIn(
+                animationSpec = spring(stiffness = Spring.StiffnessMediumLow)
+            ) + expandVertically(
+                expandFrom = Alignment.Bottom,
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioNoBouncy,
+                    stiffness = Spring.StiffnessMediumLow
+                )
+            ),
+            exit = fadeOut(
+                animationSpec = spring(stiffness = Spring.StiffnessMediumLow)
+            ) + shrinkVertically(
+                shrinkTowards = Alignment.Bottom,
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioNoBouncy,
+                    stiffness = Spring.StiffnessMediumLow
+                )
+            )
+        ) {
             Box(
                 modifier = Modifier
-                    .weight(safeViewerWeight)
                     .fillMaxWidth()
-            ) {
-                viewerContent()
-            }
-
-            Box(
-                modifier = Modifier
-                    .weight(safeControllerWeight)
-                    .fillMaxWidth()
+                    .wrapContentHeight()
             ) {
                 controllerDeckContent()
             }

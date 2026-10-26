@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -19,6 +20,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextFi
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.DrillPreset
+import com.eli.ballisticspec.core.ui.mapper.displayNameRes
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -30,7 +32,10 @@ fun SaveSessionDialog(
     onSave: (title: String, notes: String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val defaultTitle = "${drillPreset.displayName} ($shotCount shots) - ${SimpleDateFormat("MMM dd HH:mm", Locale.getDefault()).format(Date())}"
+    val context = LocalContext.current
+    val shotCountSuffix = stringResource(R.string.shot_timer_session_shot_count_format, shotCount)
+    val drillName = context.getString(drillPreset.displayNameRes)
+    val defaultTitle = "$drillName $shotCountSuffix - ${SimpleDateFormat("MMM dd HH:mm", Locale.getDefault()).format(Date())}"
     var title by rememberSaveable { mutableStateOf(defaultTitle) }
     var notes by rememberSaveable { mutableStateOf("") }
 

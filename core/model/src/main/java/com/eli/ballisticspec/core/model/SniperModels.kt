@@ -184,8 +184,8 @@ data class SniperFiringSolution(
     val movingTargetLeadMil: Float = 0.0f,
 
     // Phase 3 & Optics Standardization
-    val dialDirectionElevation: String = "UP",
-    val dialDirectionWindage: String = "R",
+    val dialDirectionElevation: VerticalDirection = VerticalDirection.UP,
+    val dialDirectionWindage: HorizontalDirection = HorizontalDirection.RIGHT,
     val isMilOptic: Boolean = true,
     val turretIncrement: TurretIncrement = TurretIncrement.MIL_TENTH,
 
@@ -199,11 +199,17 @@ data class SniperFiringSolution(
     val dangerSpaceYards: Float = 0.0f,
     val trueAzimuthDegrees: Float = 0.0f
 ) {
+    val angularUnit: AngularCorrectionUnit get() = if (isMilOptic && turretIncrement.isMil) AngularCorrectionUnit.MIL else AngularCorrectionUnit.MOA
+    val activeElevationAngle: Float get() = if (angularUnit == AngularCorrectionUnit.MIL) elevationMil else elevationMoa
+    val activeWindageAvgAngle: Float get() = if (angularUnit == AngularCorrectionUnit.MIL) windageMilAvg else windageMoaAvg
+    @Deprecated("Use dialDirectionElevation enum", ReplaceWith("dialDirectionElevation.symbol")) val dialDirectionElevationString: String get() = dialDirectionElevation.symbol
+    @Deprecated("Use dialDirectionWindage enum", ReplaceWith("dialDirectionWindage.symbol")) val dialDirectionWindageString: String get() = dialDirectionWindage.symbol
+
     val dialElevationCallout: String
-        get() = "DIAL: $dialDirectionElevation ${kotlin.math.abs(dialClicksElevation)} clk"
+        get() = "DIAL: ${dialDirectionElevation.symbol} ${kotlin.math.abs(dialClicksElevation)} clk"
 
     val dialWindageCallout: String
-        get() = "DIAL: $dialDirectionWindage ${kotlin.math.abs(dialClicksWindageAvg)} clk"
+        get() = "DIAL: ${dialDirectionWindage.symbol} ${kotlin.math.abs(dialClicksWindageAvg)} clk"
 }
 
 /**

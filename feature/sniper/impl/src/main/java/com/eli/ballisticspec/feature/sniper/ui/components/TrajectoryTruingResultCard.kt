@@ -32,6 +32,7 @@ import com.eli.ballisticspec.domain.usecase.TruingMode
 import com.eli.ballisticspec.domain.usecase.TruingResult
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import java.util.Locale
 
 @Composable
 internal fun TrajectoryTruingResultCard(
@@ -101,7 +102,11 @@ internal fun TrajectoryTruingResultCard(
 
             if (canApply && mode == TruingMode.MUZZLE_VELOCITY) {
                 Text(
-                    text = "${result.truedVelocityFps.roundToInt()} FPS (${result.truedVelocityMps.roundToInt()} m/s)",
+                    text = stringResource(
+                        R.string.truing_velocity_dual_unit_format,
+                        result.truedVelocityFps.roundToInt(),
+                        result.truedVelocityMps.roundToInt()
+                    ),
                     style = MaterialTheme.typography.titleLarge.withTabularDigits(),
                     fontWeight = FontWeight.ExtraBold,
                     fontFamily = FontFamily.Monospace,
@@ -119,7 +124,7 @@ internal fun TrajectoryTruingResultCard(
                 )
             } else if (canApply) {
                 Text(
-                    text = "G1/G7 BC: ${"%.3f".format(result.truedBc)}",
+                    text = stringResource(R.string.truing_bc_header_format, result.truedBc),
                     style = MaterialTheme.typography.titleLarge.withTabularDigits(),
                     fontWeight = FontWeight.ExtraBold,
                     fontFamily = FontFamily.Monospace,
@@ -129,8 +134,8 @@ internal fun TrajectoryTruingResultCard(
                 Text(
                     text = stringResource(
                         R.string.truing_baseline_bc_format,
-                        "%.3f".format(result.originalBc),
-                        "$deltaSign${"%.3f".format(result.deltaBc)}"
+                        String.format(Locale.US, "%.3f", result.originalBc),
+                        "$deltaSign${String.format(Locale.US, "%.3f", result.deltaBc)}"
                     ),
                     style = MaterialTheme.typography.bodySmall.withTabularDigits(),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -140,7 +145,7 @@ internal fun TrajectoryTruingResultCard(
             Text(
                 text = stringResource(
                     R.string.truing_simulated_elevation_format,
-                    "%.2f".format(result.simulatedElevationMil)
+                    String.format(Locale.US, "%.2f", result.simulatedElevationMil)
                 ),
                 style = MaterialTheme.typography.bodySmall.withTabularDigits(),
                 color = MaterialTheme.colorScheme.onSurfaceVariant

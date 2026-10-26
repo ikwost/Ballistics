@@ -81,7 +81,7 @@ fun ParTimeDialog(
             ) {
                 presets.forEach { preset ->
                     BallisticSpecChip(
-                        label = "${preset}s",
+                        label = stringResource(R.string.shot_timer_par_seconds_chip_format, preset),
                         onClick = { textValue = String.format(Locale.US, "%.1f", preset) },
                         isSelected = textValue == String.format(Locale.US, "%.1f", preset)
                     )

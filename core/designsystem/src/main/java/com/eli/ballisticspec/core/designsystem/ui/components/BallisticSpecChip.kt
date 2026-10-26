@@ -18,9 +18,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.modifier.bounceClick
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
@@ -126,7 +128,7 @@ fun BallisticSpecDropdownChip(
             Spacer(modifier = Modifier.width(4.dp))
             Icon(
                 imageVector = BallisticIcons.ArrowDropDown,
-                contentDescription = "Dropdown",
+                contentDescription = stringResource(R.string.cd_dropdown),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(18.dp)
             )

@@ -56,4 +56,78 @@ class BallisticsEnumParsersTest {
         assertEquals(DistanceUnit.YARDS, DistanceUnit.fromValue("yd"))
         assertEquals(DistanceUnit.YARDS, DistanceUnit.fromValue("YARDS"))
     }
+
+    @Test
+    fun `VerticalDirection symbol and fromSymbol behave correctly`() {
+        assertEquals("UP", VerticalDirection.UP.symbol)
+        assertEquals("DOWN", VerticalDirection.DOWN.symbol)
+
+        assertEquals(VerticalDirection.UP, VerticalDirection.fromSymbol("UP"))
+        assertEquals(VerticalDirection.UP, VerticalDirection.fromSymbol("U"))
+        assertEquals(VerticalDirection.UP, VerticalDirection.fromSymbol(" up "))
+        assertEquals(VerticalDirection.DOWN, VerticalDirection.fromSymbol("DOWN"))
+        assertEquals(VerticalDirection.DOWN, VerticalDirection.fromSymbol("D"))
+        assertEquals(VerticalDirection.DOWN, VerticalDirection.fromSymbol(" down "))
+        org.junit.Assert.assertNull(VerticalDirection.fromSymbol("INVALID"))
+        org.junit.Assert.assertNull(VerticalDirection.fromSymbol(""))
+    }
+
+    @Test
+    fun `HorizontalDirection symbol and fromSymbol behave correctly`() {
+        assertEquals("R", HorizontalDirection.RIGHT.symbol)
+        assertEquals("L", HorizontalDirection.LEFT.symbol)
+
+        assertEquals(HorizontalDirection.RIGHT, HorizontalDirection.fromSymbol("R"))
+        assertEquals(HorizontalDirection.RIGHT, HorizontalDirection.fromSymbol("RIGHT"))
+        assertEquals(HorizontalDirection.RIGHT, HorizontalDirection.fromSymbol(" r "))
+        assertEquals(HorizontalDirection.LEFT, HorizontalDirection.fromSymbol("L"))
+        assertEquals(HorizontalDirection.LEFT, HorizontalDirection.fromSymbol("LEFT"))
+        assertEquals(HorizontalDirection.LEFT, HorizontalDirection.fromSymbol(" left "))
+        org.junit.Assert.assertNull(HorizontalDirection.fromSymbol("INVALID"))
+        org.junit.Assert.assertNull(HorizontalDirection.fromSymbol(""))
+    }
+
+    @Test
+    fun `WindReferenceMode includes COMPASS_NORTH and parses fromValue`() {
+        assertEquals(WindReferenceMode.DIRECTION_OF_FIRE, WindReferenceMode.fromValue("DIRECTION_OF_FIRE"))
+        assertEquals(WindReferenceMode.COMPASS_NORTH, WindReferenceMode.fromValue("COMPASS_NORTH"))
+        assertEquals(WindReferenceMode.CLOCK_FACE, WindReferenceMode.fromValue("CLOCK_FACE"))
+        assertEquals(WindReferenceMode.DIRECTION_OF_FIRE, WindReferenceMode.fromValue("UNKNOWN"))
+    }
+
+    @Test
+    fun `AngularCorrectionUnit families and stadiametric factor calculate correctly`() {
+        org.junit.Assert.assertTrue(AngularCorrectionUnit.MIL.isMilFamily)
+        org.junit.Assert.assertTrue(AngularCorrectionUnit.CLICKS_MIL.isMilFamily)
+        org.junit.Assert.assertFalse(AngularCorrectionUnit.MOA.isMilFamily)
+        org.junit.Assert.assertFalse(AngularCorrectionUnit.CLICKS_MOA.isMilFamily)
+
+        org.junit.Assert.assertTrue(AngularCorrectionUnit.MOA.isMoaFamily)
+        org.junit.Assert.assertTrue(AngularCorrectionUnit.CLICKS_MOA.isMoaFamily)
+        org.junit.Assert.assertFalse(AngularCorrectionUnit.MIL.isMoaFamily)
+        org.junit.Assert.assertFalse(AngularCorrectionUnit.CLICKS_MIL.isMoaFamily)
+
+        assertEquals(10.0, AngularCorrectionUnit.MIL.stadiametricFactorCmToMeters, 1e-6)
+        assertEquals(10.0, AngularCorrectionUnit.CLICKS_MIL.stadiametricFactorCmToMeters, 1e-6)
+        assertEquals(34.377468, AngularCorrectionUnit.MOA.stadiametricFactorCmToMeters, 1e-6)
+        assertEquals(34.377468, AngularCorrectionUnit.CLICKS_MOA.stadiametricFactorCmToMeters, 1e-6)
+
+        assertEquals(10.0, UnitConverterUtil.stadiametricFactor(AngularCorrectionUnit.MIL), 1e-6)
+        assertEquals(34.377468, UnitConverterUtil.stadiametricFactor(AngularCorrectionUnit.MOA), 1e-6)
+    }
+
+    @Test
+    fun `WezVarianceDriver contains all expected driver tokens`() {
+        assertEquals("wez_variance_wind", WezVarianceDriver.WIND.token)
+        assertEquals("wez_variance_cant", WezVarianceDriver.CANT.token)
+        assertEquals("wez_variance_precision", WezVarianceDriver.PRECISION.token)
+        assertEquals("wez_variance_azimuth", WezVarianceDriver.AZIMUTH.token)
+        assertEquals("wez_variance_range", WezVarianceDriver.RANGE.token)
+        assertEquals("wez_variance_muzzle_velocity", WezVarianceDriver.MV.token)
+        assertEquals("wez_variance_drag", WezVarianceDriver.DRAG.token)
+        assertEquals("wez_variance_temperature", WezVarianceDriver.TEMP.token)
+        assertEquals("wez_variance_pressure", WezVarianceDriver.PRESS.token)
+        assertEquals("wez_variance_inclination", WezVarianceDriver.INC.token)
+        assertEquals("wez_variance_none", WezVarianceDriver.NONE.token)
+    }
 }

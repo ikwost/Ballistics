@@ -195,14 +195,14 @@ internal fun TrajectoryRowItem(
                             }
                             BallisticColumn.MACH_NUMBER -> {
                                 Text(
-                                    text = "M ${"%.2f".format(Locale.US, pt.machNumber)}",
+                                    text = stringResource(R.string.col_mach_val_format, pt.machNumber),
                                     style = MaterialTheme.typography.bodySmall,
                                     fontWeight = if (isTransonic) FontWeight.Bold else FontWeight.Normal,
                                     color = if (isTransonic) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                             BallisticColumn.FLIGHT_TIME -> {
-                                Text(text = "${pt.flightTimeMs.roundToInt()} ms", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(text = stringResource(R.string.unit_time_ms_format, pt.flightTimeMs.roundToInt()), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             BallisticColumn.ENERGY -> {
                                 Text(text = pt.displayEnergy(energyUnit), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

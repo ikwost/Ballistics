@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.eli.ballisticspec.core.model.WindReferenceMode
 import com.eli.ballisticspec.feature.sniper.ui.SniperUiAction
 import com.eli.ballisticspec.feature.sniper.ui.SniperUiState
 
@@ -38,7 +39,6 @@ fun SniperInputDeck(
 ) {
     androidx.compose.material3.Surface(
         modifier = modifier.fillMaxWidth(),
-        shadowElevation = 8.dp,
         color = MaterialTheme.colorScheme.background
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
@@ -46,28 +46,30 @@ fun SniperInputDeck(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 4.dp)
-        ) {
-            SegmentedButton(
-                selected = activeTab == SniperInputTab.RANGE,
-                onClick = { onTabSelected(SniperInputTab.RANGE) },
-                shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2)
             ) {
-                Text(
-                    text = stringResource(R.string.sniper_target_range_tab),
-                    style = MaterialTheme.typography.labelSmall
-                )
+                SegmentedButton(
+                    selected = activeTab == SniperInputTab.RANGE,
+                    onClick = { onTabSelected(SniperInputTab.RANGE) },
+                    shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                    icon = {}
+                ) {
+                    Text(
+                        text = stringResource(R.string.sniper_target_range_tab),
+                        style = MaterialTheme.typography.labelSmall
+                    )
+                }
+                SegmentedButton(
+                    selected = activeTab == SniperInputTab.WIND,
+                    onClick = { onTabSelected(SniperInputTab.WIND) },
+                    shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+                    icon = {}
+                ) {
+                    Text(
+                        text = stringResource(R.string.sniper_wind_environment_tab),
+                        style = MaterialTheme.typography.labelSmall
+                    )
+                }
             }
-            SegmentedButton(
-                selected = activeTab == SniperInputTab.WIND,
-                onClick = { onTabSelected(SniperInputTab.WIND) },
-                shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2)
-            ) {
-                Text(
-                    text = stringResource(R.string.sniper_wind_environment_tab),
-                    style = MaterialTheme.typography.labelSmall
-                )
-            }
-        }
 
         // Dynamic content box for Range or Wind controls
         Box(modifier = Modifier.fillMaxWidth()) {
@@ -91,10 +93,10 @@ fun SniperInputDeck(
                     isWindDirectionLocked = uiState.isWindDirectionLocked,
                     aerodynamicJumpMil = uiState.aerodynamicJumpMil,
                     onToggleReferenceMode = {
-                        val next = if (uiState.windReferenceMode == com.eli.ballisticspec.feature.sniper.ui.WindReferenceMode.DIRECTION_OF_FIRE) {
-                            com.eli.ballisticspec.feature.sniper.ui.WindReferenceMode.COMPASS_NORTH
+                        val next = if (uiState.windReferenceMode == WindReferenceMode.DIRECTION_OF_FIRE) {
+                            WindReferenceMode.COMPASS_NORTH
                         } else {
-                            com.eli.ballisticspec.feature.sniper.ui.WindReferenceMode.DIRECTION_OF_FIRE
+                            WindReferenceMode.DIRECTION_OF_FIRE
                         }
                         onAction(SniperUiAction.SetWindReferenceMode(next))
                     },

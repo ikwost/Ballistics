@@ -15,7 +15,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.eli.ballisticspec.core.common.R
+import com.eli.ballisticspec.core.model.WindReferenceMode
 import com.eli.ballisticspec.feature.sniper.ui.ReticleDisplayMode
 import com.eli.ballisticspec.feature.sniper.ui.SniperUiAction
 import com.eli.ballisticspec.feature.sniper.ui.SniperUiState
@@ -79,10 +82,10 @@ fun SniperHudLandscapeLayout(
                 isWindDirectionLocked = uiState.isWindDirectionLocked,
                 aerodynamicJumpMil = uiState.aerodynamicJumpMil,
                 onToggleReferenceMode = {
-                    val next = if (uiState.windReferenceMode == com.eli.ballisticspec.feature.sniper.ui.WindReferenceMode.DIRECTION_OF_FIRE) {
-                        com.eli.ballisticspec.feature.sniper.ui.WindReferenceMode.COMPASS_NORTH
+                    val next = if (uiState.windReferenceMode == WindReferenceMode.DIRECTION_OF_FIRE) {
+                        WindReferenceMode.COMPASS_NORTH
                     } else {
-                        com.eli.ballisticspec.feature.sniper.ui.WindReferenceMode.DIRECTION_OF_FIRE
+                        WindReferenceMode.DIRECTION_OF_FIRE
                     }
                     onAction(SniperUiAction.SetWindReferenceMode(next))
                 },
@@ -95,11 +98,11 @@ fun SniperHudLandscapeLayout(
             )
         }
 
-        // Right Pane: Active Mode Content
+        // Right Pane: Active Mode Content (Non-scrollable viewport so reticle gestures never fight scroll)
         Column(
             modifier = Modifier
                 .weight(1.0f)
-                .verticalScroll(rememberScrollState())
+                .fillMaxSize()
                 .padding(start = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -116,7 +119,12 @@ fun SniperHudLandscapeLayout(
                 onSelectMode = { onAction(SniperUiAction.SetDisplayMode(it)) }
             )
 
-            Box(modifier = Modifier.fillMaxWidth().height(350.dp)) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .padding(bottom = 4.dp)
+            ) {
                 ReticleScopeOrCardContent(
                     uiState = uiState,
                     isMetric = isMetric,
@@ -131,7 +139,7 @@ fun SniperHudLandscapeLayout(
 
 /**
  * Portrait Layout for single-hand or phone viewports.
- * Stacks DOPE card, engagement controls, reticle, and wind dial sequentially.
+ * Uses a 3-Zone non-scrolling middle viewport with a content-wrapped bottom thumb deck.
  */
 @Composable
 fun SniperHudPortraitLayout(
@@ -154,8 +162,7 @@ fun SniperHudPortraitLayout(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 14.dp)
-                    .verticalScroll(rememberScrollState()),
+                    .padding(horizontal = 14.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 // Transonic Warning Banner (Mach 0.9 - 1.2 Destabilization corridor)
@@ -167,8 +174,8 @@ fun SniperHudPortraitLayout(
                     )
                 }
 
-                // Top Controls: Mode Segmented Selector + Fullscreen Viewer Toggle
-                androidx.compose.foundation.layout.Row(
+                // Top Controls: Mode Segmented Selector + Shot Simulation + Fullscreen Viewer Toggle
+                Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween
@@ -180,20 +187,35 @@ fun SniperHudPortraitLayout(
                         )
                     }
                     androidx.compose.material3.IconButton(
-                        onClick = { onAction(SniperUiAction.ToggleViewerExpanded) },
-                        modifier = Modifier.padding(start = 4.dp)
+                        onClick = { onAction(SniperUiAction.TriggerShotSimulation) },
+                        modifier = Modifier.padding(start = 2.dp)
+                    ) {
+                        androidx.compose.material3.Icon(
+                            imageVector = com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons.Target,
+                            contentDescription = stringResource(R.string.sniper_simulate_shot_cd),
+                            tint = if (uiState.isSimulatingShotTof) {
+                                androidx.compose.material3.MaterialTheme.colorScheme.tertiary
+                            } else {
+                                androidx.compose.material3.MaterialTheme.colorScheme.primary
+                            }
+                        )
+                    }
+                    androidx.compose.material3.IconButton(
+                        onClick = { onAction(SniperUiAction.ToggleViewerExpanded) }
                     ) {
                         androidx.compose.material3.Icon(
                             imageVector = if (uiState.isViewerExpanded) com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons.AspectRatio else com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons.ZoomOutMap,
-                            contentDescription = if (uiState.isViewerExpanded) "Collapse Viewer" else "Expand Full Screen",
+                            contentDescription = stringResource(
+                                if (uiState.isViewerExpanded) R.string.sniper_collapse_viewer_cd else R.string.sniper_expand_viewer_cd
+                            ),
                             tint = androidx.compose.material3.MaterialTheme.colorScheme.primary
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(2.dp))
 
-                // Active Tactical Cockpit Dashboard
+                // Active Tactical Cockpit Dashboard (Dynamic weight(1f) — zero scrolling or clipping)
                 when (uiState.displayMode) {
                     ReticleDisplayMode.RETICLE_VIEW -> {
                         // High-Visibility Hero DOPE Readout (Elevation + Wind + Clicks + TOF/Vel)
@@ -207,11 +229,12 @@ fun SniperHudPortraitLayout(
                             modifier = Modifier.padding(bottom = 6.dp)
                         )
 
-                        // Large Optical Scope Reticle View (Prominent, High-Detail Aim)
+                        // Optical Scope Reticle View dynamically sized to remaining viewport height
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(if (uiState.isViewerExpanded) 520.dp else 360.dp)
+                                .weight(1f)
+                                .padding(bottom = 4.dp)
                         ) {
                             ReticleScopeOrCardContent(
                                 uiState = uiState,
@@ -226,12 +249,19 @@ fun SniperHudPortraitLayout(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(if (uiState.isViewerExpanded) 480.dp else 340.dp)
+                                .weight(1f)
+                                .padding(bottom = 4.dp),
+                            contentAlignment = Alignment.Center
                         ) {
                             SniperLargeTurretDialView(
                                 solution = uiState.solution,
                                 isMetric = isMetric,
-                                modifier = Modifier.fillMaxSize()
+                                dialedElevationMil = uiState.dialedElevationMil,
+                                dialedWindageMil = uiState.dialedWindageMil,
+                                onUpdateDialedTurret = { elev, wind ->
+                                    onAction(SniperUiAction.UpdateDialedTurret(elev, wind))
+                                },
+                                modifier = Modifier.fillMaxWidth()
                             )
                         }
                     }
@@ -239,7 +269,8 @@ fun SniperHudPortraitLayout(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(if (uiState.isViewerExpanded) 520.dp else 360.dp)
+                                .weight(1f)
+                                .padding(bottom = 4.dp)
                         ) {
                             MultiTargetRangeCardView(
                                 targets = uiState.rangeCardTargets,
@@ -260,11 +291,10 @@ fun SniperHudPortraitLayout(
         controllerDeckContent = {
             Box(
                 modifier = Modifier
-                    .fillMaxSize()
+                    .fillMaxWidth()
                     .padding(horizontal = 14.dp)
-                    .verticalScroll(rememberScrollState())
             ) {
-                // Bottom Input Deck (Tactile Controls)
+                // Bottom Input Deck (Docked Tactile Controls)
                 SniperInputDeck(
                     activeTab = activeInputTab,
                     onTabSelected = { activeInputTab = it },
@@ -276,7 +306,7 @@ fun SniperHudPortraitLayout(
                     unitSymbol = unitSymbol,
                     onAction = onAction,
                     onOpenRangeInputSheet = onOpenRangeInputSheet,
-                    modifier = Modifier.padding(bottom = 16.dp)
+                    modifier = Modifier.padding(bottom = 8.dp)
                 )
             }
         },

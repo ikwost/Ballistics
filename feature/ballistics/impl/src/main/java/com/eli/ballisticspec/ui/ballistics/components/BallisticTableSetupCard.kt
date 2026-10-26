@@ -102,7 +102,7 @@ fun BallisticTableSetupCard(
                 Spacer(modifier = Modifier.height(6.dp))
                 BallisticSpecSegmentedControl(
                     items = UnitSystemOptions,
-                    selectedIndex = if (params.unitSystem.isMetric) 1 else 0,
+                    selectedIndex = UnitSystemOptions.indexOf(params.unitSystem).coerceAtLeast(0),
                     itemLabel = { system ->
                         if (system == MeasurementUnitSystem.METRIC) {
                             stringResource(R.string.unit_system_metric_label)

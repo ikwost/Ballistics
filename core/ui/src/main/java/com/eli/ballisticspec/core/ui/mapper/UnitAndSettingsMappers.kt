@@ -26,50 +26,62 @@ import com.eli.ballisticspec.core.model.deviationUnitSymbol
 import com.eli.ballisticspec.core.model.isMetric
 import kotlin.math.roundToInt
 
+val CalibrationDotStyle.displayNameRes: Int
+    @StringRes get() = when (this) {
+        CalibrationDotStyle.CALIPER_ARROW -> R.string.calibration_dot_style_caliper_arrow
+        CalibrationDotStyle.PRECISION_RETICULE -> R.string.calibration_dot_style_precision_reticle
+        CalibrationDotStyle.MINIMALIST_PIN -> R.string.calibration_dot_style_minimalist_pin
+        CalibrationDotStyle.CORNER_BRACKETS -> R.string.calibration_dot_style_corner_brackets
+        CalibrationDotStyle.DIAMOND_CROSSHAIR -> R.string.calibration_dot_style_diamond_crosshair
+        CalibrationDotStyle.BULLSEYE_RING -> R.string.calibration_dot_style_bullseye_ring
+        CalibrationDotStyle.OCTAGON_GRID -> R.string.calibration_dot_style_octagon_grid
+        CalibrationDotStyle.CROSS_HAIR_BOX -> R.string.calibration_dot_style_crosshair_box
+    }
+
 val CalibrationDotStyle.displayName: String
-    get() = when (this) {
-        CalibrationDotStyle.CALIPER_ARROW -> "Dynamic Caliper"
-        CalibrationDotStyle.PRECISION_RETICULE -> "Precision Reticle"
-        CalibrationDotStyle.MINIMALIST_PIN -> "Minimalist Pin"
-        CalibrationDotStyle.CORNER_BRACKETS -> "Corner Brackets"
-        CalibrationDotStyle.DIAMOND_CROSSHAIR -> "Diamond Crosshair"
-        CalibrationDotStyle.BULLSEYE_RING -> "Bullseye Ring"
-        CalibrationDotStyle.OCTAGON_GRID -> "Octagon Grid"
-        CalibrationDotStyle.CROSS_HAIR_BOX -> "Crosshair Box"
+    @Composable get() = stringResource(displayNameRes)
+
+val AimDotStyle.displayNameRes: Int
+    @StringRes get() = when (this) {
+        AimDotStyle.SCOPE_DIAMOND -> R.string.aim_dot_style_scope_diamond
+        AimDotStyle.MIL_DOT_CROSSHAIR -> R.string.aim_dot_style_mil_dot_crosshair
+        AimDotStyle.TACTICAL_CHEVRON -> R.string.aim_dot_style_tactical_chevron
+        AimDotStyle.OPEN_CIRCLE -> R.string.aim_dot_style_open_circle
+        AimDotStyle.REFLEX_DOT -> R.string.aim_dot_style_reflex_dot
+        AimDotStyle.HOLO_RING_CROSS -> R.string.aim_dot_style_holo_ring
+        AimDotStyle.DUAL_CHEVRON -> R.string.aim_dot_style_dual_chevron
     }
 
 val AimDotStyle.displayName: String
-    get() = when (this) {
-        AimDotStyle.SCOPE_DIAMOND -> "Scope Diamond"
-        AimDotStyle.MIL_DOT_CROSSHAIR -> "Mil-Dot Crosshair"
-        AimDotStyle.TACTICAL_CHEVRON -> "Tactical Chevron"
-        AimDotStyle.OPEN_CIRCLE -> "Open Circle"
-        AimDotStyle.REFLEX_DOT -> "Reflex Red Dot"
-        AimDotStyle.HOLO_RING_CROSS -> "Holographic Ring"
-        AimDotStyle.DUAL_CHEVRON -> "Dual Chevron"
+    @Composable get() = stringResource(displayNameRes)
+
+val ShotDotStyle.displayNameRes: Int
+    @StringRes get() = when (this) {
+        ShotDotStyle.RING_WITH_DOT -> R.string.shot_dot_style_ring_dot
+        ShotDotStyle.TACTICAL_CROSSHAIR -> R.string.shot_dot_style_tactical_crosshair
+        ShotDotStyle.SOLID_BULLET_HOLE -> R.string.shot_dot_style_solid_hole
+        ShotDotStyle.TRIANGLE_POINTER -> R.string.shot_dot_style_triangle
+        ShotDotStyle.NUMBERED_BADGE -> R.string.shot_dot_style_numbered_badge
+        ShotDotStyle.DIAMOND_BADGE -> R.string.shot_dot_style_diamond_badge
+        ShotDotStyle.HEXAGON_MARKER -> R.string.shot_dot_style_hexagon
     }
 
 val ShotDotStyle.displayName: String
-    get() = when (this) {
-        ShotDotStyle.RING_WITH_DOT -> "Ring with Dot"
-        ShotDotStyle.TACTICAL_CROSSHAIR -> "Tactical Crosshair"
-        ShotDotStyle.SOLID_BULLET_HOLE -> "Solid Bullet Hole"
-        ShotDotStyle.TRIANGLE_POINTER -> "Triangle Pointer"
-        ShotDotStyle.NUMBERED_BADGE -> "Numbered Badge Box"
-        ShotDotStyle.DIAMOND_BADGE -> "Diamond Badge"
-        ShotDotStyle.HEXAGON_MARKER -> "Hexagon Marker"
+    @Composable get() = stringResource(displayNameRes)
+
+val MoaDotStyle.displayNameRes: Int
+    @StringRes get() = when (this) {
+        MoaDotStyle.MPI_CROSSHAIR_RING -> R.string.moa_dot_style_mpi_crosshair
+        MoaDotStyle.TARGET_BULLSEYE -> R.string.moa_dot_style_bullseye
+        MoaDotStyle.CONCENTRIC_CIRCLES -> R.string.moa_dot_style_concentric
+        MoaDotStyle.TACTICAL_DIAMOND -> R.string.moa_dot_style_diamond
+        MoaDotStyle.STAR_RETICULE -> R.string.moa_dot_style_star
+        MoaDotStyle.QUAD_TICK_CIRCLE -> R.string.moa_dot_style_quad_tick
+        MoaDotStyle.DELTA_CENTER -> R.string.moa_dot_style_delta_center
     }
 
 val MoaDotStyle.displayName: String
-    get() = when (this) {
-        MoaDotStyle.MPI_CROSSHAIR_RING -> "MPI Crosshair Ring"
-        MoaDotStyle.TARGET_BULLSEYE -> "Target Bullseye"
-        MoaDotStyle.CONCENTRIC_CIRCLES -> "Concentric Circles"
-        MoaDotStyle.TACTICAL_DIAMOND -> "Tactical Diamond"
-        MoaDotStyle.STAR_RETICULE -> "Star Reticle"
-        MoaDotStyle.QUAD_TICK_CIRCLE -> "Quad-Tick Circle"
-        MoaDotStyle.DELTA_CENTER -> "Delta Center"
-    }
+    @Composable get() = stringResource(displayNameRes)
 
 val DotColorPreset.displayName: String
     get() = when (this) {

@@ -46,7 +46,10 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButtonVariant
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
+import com.eli.ballisticspec.core.model.HorizontalDirection
+import com.eli.ballisticspec.core.model.AngularCorrectionUnit
 import com.eli.ballisticspec.core.model.SniperFiringSolution
+import com.eli.ballisticspec.core.model.VerticalDirection
 import com.eli.ballisticspec.core.common.R
 import java.util.Locale
 import kotlin.math.PI
@@ -62,7 +65,10 @@ import kotlin.math.sin
 fun SniperLargeTurretDialView(
     solution: SniperFiringSolution?,
     isMetric: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    dialedElevationMil: Float = 0f,
+    dialedWindageMil: Float = 0f,
+    onUpdateDialedTurret: ((Float, Float) -> Unit)? = null
 ) {
     if (solution == null) {
         BallisticSpecCard(modifier = modifier.fillMaxWidth()) {
@@ -75,23 +81,23 @@ fun SniperLargeTurretDialView(
         return
     }
     val view = LocalView.current
-    var isElevationDialed by remember { mutableStateOf(false) }
-    var isWindageDialed by remember { mutableStateOf(false) }
+    var isElevationDialed by remember(dialedElevationMil) { mutableStateOf(abs(dialedElevationMil) > 0.05f) }
+    var isWindageDialed by remember(dialedWindageMil) { mutableStateOf(abs(dialedWindageMil) > 0.05f) }
 
-    val isMil = solution?.isMilOptic ?: true
-    val angularUnit = if (isMil) "MIL" else "MOA"
+    val angularUnit = solution?.angularUnit ?: AngularCorrectionUnit.MIL
+    val angularUnitLabel = angularUnit.name
 
     // Elevation metrics
     val elevClicks = solution?.dialClicksElevation ?: 0
-    val elevDir = sniperElevationDirection(solution?.dialDirectionElevation ?: "UP")
-    val elevAngle = if (isMil) (solution?.elevationMil ?: 0f) else (solution?.elevationMoa ?: 0f)
+    val elevDir = sniperElevationDirection(solution?.dialDirectionElevation ?: VerticalDirection.UP)
+    val elevAngle = solution?.activeElevationAngle ?: 0f
 
     // Windage metrics
     val windClicks = solution?.dialClicksWindageAvg ?: 0
-    val windDir = sniperWindDirection(solution?.dialDirectionWindage ?: "R")
-    val windAngle = if (isMil) (solution?.windageMilAvg ?: 0f) else (solution?.windageMoaAvg ?: 0f)
+    val windDir = sniperWindDirection(solution?.dialDirectionWindage ?: HorizontalDirection.RIGHT)
+    val windAngle = solution?.activeWindageAvgAngle ?: 0f
     val windGustClicks = solution?.dialClicksWindageGust ?: 0
-    val windGustAngle = if (isMil) (solution?.windageMilGust ?: 0f) else (solution?.windageMoaGust ?: 0f)
+    val windGustAngle = if (angularUnit == AngularCorrectionUnit.MIL) (solution?.windageMilGust ?: 0f) else (solution?.windageMoaGust ?: 0f)
 
     val turretLabel = when (solution?.turretIncrement) {
         com.eli.ballisticspec.core.model.TurretIncrement.MOA_QUARTER -> stringResource(R.string.turret_quarter_moa)
@@ -99,7 +105,7 @@ fun SniperLargeTurretDialView(
         com.eli.ballisticspec.core.model.TurretIncrement.MOA_EIGHTH -> stringResource(R.string.turret_eighth_moa)
         com.eli.ballisticspec.core.model.TurretIncrement.MIL_TENTH -> stringResource(R.string.turret_tenth_mil)
         com.eli.ballisticspec.core.model.TurretIncrement.MIL_HALF_TENTH -> stringResource(R.string.turret_half_tenth_mil)
-        else -> if (isMil) stringResource(R.string.turret_tenth_mil) else stringResource(R.string.turret_quarter_moa)
+        else -> if (angularUnit == AngularCorrectionUnit.MIL) stringResource(R.string.turret_tenth_mil) else stringResource(R.string.turret_quarter_moa)
     }
 
     BallisticSpecCard(
@@ -150,7 +156,7 @@ fun SniperLargeTurretDialView(
                     direction = elevDir,
                     clicks = abs(elevClicks),
                     angularValue = abs(elevAngle),
-                    angularUnit = angularUnit,
+                    angularUnit = angularUnitLabel,
                     revLabel = "",
                     subLabel = if (isMetric) {
                         sniperHudText(R.string.sniper_turret_drop_format, "${"%.1f".format(Locale.US, solution?.linearDropCm ?: 0f)} cm")
@@ -159,7 +165,12 @@ fun SniperLargeTurretDialView(
                     },
                     isDialed = isElevationDialed,
                     onToggleDialed = {
-                        isElevationDialed = !isElevationDialed
+                        val nextElev = !isElevationDialed
+                        isElevationDialed = nextElev
+                        onUpdateDialedTurret?.invoke(
+                            if (nextElev) solution.elevationMil else 0f,
+                            if (isWindageDialed) solution.windageMilAvg else 0f
+                        )
                         view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
                     },
                     modifier = Modifier.weight(1f)
@@ -171,12 +182,17 @@ fun SniperLargeTurretDialView(
                     direction = windDir,
                     clicks = abs(windClicks),
                     angularValue = abs(windAngle),
-                    angularUnit = angularUnit,
+                    angularUnit = angularUnitLabel,
                     revLabel = sniperHudText(R.string.sniper_turret_gust_clicks_format, windDir, abs(windGustClicks)),
-                    subLabel = sniperHudText(R.string.sniper_turret_hold_format, "%.1f".format(Locale.US, abs(windGustAngle)), angularUnit),
+                    subLabel = sniperHudText(R.string.sniper_turret_hold_format, "%.1f".format(Locale.US, abs(windGustAngle)), angularUnitLabel),
                     isDialed = isWindageDialed,
                     onToggleDialed = {
-                        isWindageDialed = !isWindageDialed
+                        val nextWind = !isWindageDialed
+                        isWindageDialed = nextWind
+                        onUpdateDialedTurret?.invoke(
+                            if (isElevationDialed) solution.elevationMil else 0f,
+                            if (nextWind) solution.windageMilAvg else 0f
+                        )
                         view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
                     },
                     modifier = Modifier.weight(1f)
@@ -220,6 +236,7 @@ fun SniperLargeTurretDialView(
                         onClick = {
                             isElevationDialed = false
                             isWindageDialed = false
+                            onUpdateDialedTurret?.invoke(0f, 0f)
                             view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
                         },
                         colors = ButtonDefaults.filledTonalButtonColors(

@@ -25,8 +25,11 @@ import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
+import com.eli.ballisticspec.core.model.AngularCorrectionUnit
 import com.eli.ballisticspec.core.model.EnergyUnit
+import com.eli.ballisticspec.core.model.HorizontalDirection
 import com.eli.ballisticspec.core.model.SniperFiringSolution
+import com.eli.ballisticspec.core.model.VerticalDirection
 import java.util.Locale
 import kotlin.math.abs
 
@@ -57,8 +60,8 @@ fun SniperElevationWindCard(
         }
         return
     }
-    val isMilOptic = solution?.isMilOptic ?: true
-    val angularUnitLabel = if (isMilOptic) "MIL" else "MOA"
+    val angularUnit = solution?.angularUnit ?: AngularCorrectionUnit.MIL
+    val angularUnitLabel = angularUnit.name
 
     if (isCompact) {
         Surface(
@@ -89,7 +92,7 @@ fun SniperElevationWindCard(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
                         )
-                        val elevVal = if (isMilOptic) (solution?.elevationMil ?: 0.0f) else (solution?.elevationMoa ?: 0.0f)
+                        val elevVal = solution?.activeElevationAngle ?: 0.0f
                         val elevSign = stringResource(if (elevVal >= 0f) R.string.sniper_direction_up_short else R.string.sniper_direction_down_short)
                         Row(verticalAlignment = Alignment.Bottom) {
                             Text(
@@ -118,7 +121,7 @@ fun SniperElevationWindCard(
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
                         ) {
                             Text(
-                                text = sniperHudText(R.string.sniper_dial_clicks_format, sniperElevationDirection(solution?.dialDirectionElevation ?: "UP"), abs(solution?.dialClicksElevation ?: 0)),
+                                text = sniperHudText(R.string.sniper_dial_clicks_format, sniperElevationDirection(solution?.dialDirectionElevation ?: VerticalDirection.UP), abs(solution?.dialClicksElevation ?: 0)),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.ExtraBold,
                                 fontFamily = FontFamily.Monospace,
@@ -146,8 +149,8 @@ fun SniperElevationWindCard(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.tertiary
                         )
-                        val windAvg = if (isMilOptic) (solution?.windageMilAvg ?: 0.0f) else (solution?.windageMoaAvg ?: 0.0f)
-                        val windGust = if (isMilOptic) (solution?.windageMilGust ?: 0.0f) else (solution?.windageMoaGust ?: 0.0f)
+                        val windAvg = solution?.activeWindageAvgAngle ?: 0.0f
+                        val windGust = if (angularUnit == AngularCorrectionUnit.MIL) (solution?.windageMilGust ?: 0.0f) else (solution?.windageMoaGust ?: 0.0f)
                         val windSign = stringResource(if (windAvg >= 0f) R.string.sniper_direction_left_short else R.string.sniper_direction_right_short)
                         Row(verticalAlignment = Alignment.Bottom) {
                             Text(
@@ -176,7 +179,7 @@ fun SniperElevationWindCard(
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.5f))
                         ) {
                             Text(
-                                text = sniperHudText(R.string.sniper_dial_clicks_format, sniperWindDirection(solution?.dialDirectionWindage ?: "R"), abs(solution?.dialClicksWindageAvg ?: 0)),
+                                text = sniperHudText(R.string.sniper_dial_clicks_format, sniperWindDirection(solution?.dialDirectionWindage ?: HorizontalDirection.RIGHT), abs(solution?.dialClicksWindageAvg ?: 0)),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.ExtraBold,
                                 fontFamily = FontFamily.Monospace,

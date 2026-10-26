@@ -4,6 +4,7 @@ import androidx.compose.ui.geometry.Offset
 import com.eli.ballisticspec.core.model.AngularCorrectionUnit
 import com.eli.ballisticspec.core.model.ReticleDefinition
 import com.eli.ballisticspec.core.model.SniperFiringSolution
+import com.eli.ballisticspec.core.model.isMoaFamily
 import kotlin.math.abs
 
 /** Internal mapping shared by actual Canvas marks and physical overlays. */
@@ -11,8 +12,15 @@ internal data class ReticleCanvasGeometry(
     val center: Offset,
     val markPixelsPerUnit: Float,
     val physicalPixelsPerUnit: Float,
-    val isMoa: Boolean
+    val unit: AngularCorrectionUnit = AngularCorrectionUnit.MIL
 ) {
+    val isMoa: Boolean get() = unit.isMoaFamily
+    @Deprecated(
+        message = "Use AngularCorrectionUnit constructor",
+        replaceWith = ReplaceWith("ReticleCanvasGeometry(center, markPixelsPerUnit, physicalPixelsPerUnit, if (isMoa) AngularCorrectionUnit.MOA else AngularCorrectionUnit.MIL)")
+    )
+    constructor(center: Offset, markPixelsPerUnit: Float, physicalPixelsPerUnit: Float, isMoa: Boolean) :
+        this(center, markPixelsPerUnit, physicalPixelsPerUnit, if (isMoa) AngularCorrectionUnit.MOA else AngularCorrectionUnit.MIL)
     fun mark(x: Float, y: Float) = center + Offset(x * markPixelsPerUnit, y * markPixelsPerUnit)
     fun physical(x: Float, y: Float) = center + Offset(x * physicalPixelsPerUnit, y * physicalPixelsPerUnit)
     fun milUnits(mil: Float) = if (isMoa) mil * 3.43775f else mil
@@ -40,11 +48,11 @@ internal data class ReticleCanvasGeometry(
                 !center.x.isFinite() || !center.y.isFinite() ||
                 !reticle.currentMagnification.isFinite() || reticle.currentMagnification <= 0f ||
                 !reticle.calibrationMagnification.isFinite() || reticle.calibrationMagnification <= 0f) return null
-            val isMoa = reticle.unit == AngularCorrectionUnit.MOA
+            val isMoa = reticle.unit.isMoaFamily
             val markScale = lensMinPx / (if (isMoa) 80f else 26f) * gesture
             val physicalScale = markScale * reticle.zoomStadiaScale
             if (!markScale.isFinite() || markScale <= 0f || !physicalScale.isFinite() || physicalScale <= 0f) return null
-            return ReticleCanvasGeometry(center, markScale, physicalScale, isMoa)
+            return ReticleCanvasGeometry(center, markScale, physicalScale, reticle.unit)
         }
     }
 }

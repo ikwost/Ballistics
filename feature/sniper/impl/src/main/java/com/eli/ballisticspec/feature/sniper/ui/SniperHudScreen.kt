@@ -137,18 +137,6 @@ fun SniperHudScreen(
                     onOpenAtmosphereSheet = { showAtmosphericSheet = true },
                     onOpenTacticalToolsSheet = { showTacticalToolsSheet = true }
                 )
-            },
-            floatingActionButton = {
-                androidx.compose.material3.FloatingActionButton(
-                    onClick = { onAction(SniperUiAction.TriggerShotSimulation) },
-                    containerColor = if (uiState.isSimulatingShotTof) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.primary,
-                    contentColor = if (uiState.isSimulatingShotTof) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onPrimary
-                ) {
-                    androidx.compose.material3.Icon(
-                        imageVector = if (uiState.isSimulatingShotTof) Icons.Default.PlayArrow else com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons.Target,
-                        contentDescription = stringResource(R.string.sniper_simulate_shot_cd)
-                    )
-                }
             }
         ) { innerPadding ->
             BoxWithConstraints(

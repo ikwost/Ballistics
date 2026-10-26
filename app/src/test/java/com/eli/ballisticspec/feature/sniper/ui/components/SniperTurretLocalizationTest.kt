@@ -34,7 +34,7 @@ class SniperTurretLocalizationTest {
         visible(text(R.string.sniper_turret_gust_clicks_format, text(R.string.sniper_direction_right_short), 18))
         visible(text(R.string.sniper_turret_drop_format, "-123.4 cm"))
         visible(text(R.string.sniper_turret_hold_format, "1.8", "MIL"))
-        rule.runOnIdle { state.value = state.value.copy(dialDirectionElevation = "DOWN", dialDirectionWindage = "L",
+        rule.runOnIdle { state.value = state.value.copy(dialDirectionElevation = VerticalDirection.DOWN, dialDirectionWindage = HorizontalDirection.LEFT,
             dialClicksElevation = 23, dialClicksWindageAvg = -12) }
         visible(text(R.string.direction_down)); visible(text(R.string.sniper_direction_left_short))
         visible("23"); visible("12")

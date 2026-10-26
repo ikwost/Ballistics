@@ -64,7 +64,7 @@ fun HitFactorHeroCard(
                     color = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f)
                 ) {
                     Text(
-                        text = "${score.rawPoints} / ${score.maxPossiblePoints} pts",
+                        text = stringResource(R.string.hit_factor_points_ratio_format, score.rawPoints, score.maxPossiblePoints),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,

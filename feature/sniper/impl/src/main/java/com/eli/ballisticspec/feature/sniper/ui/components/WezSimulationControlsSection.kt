@@ -148,35 +148,35 @@ internal fun WezSimulationControlsSection(
                 // MV SD
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Text(text = stringResource(R.string.wez_muzzle_velocity_sd), style = MaterialTheme.typography.labelMedium)
-                    Text(text = "±${mvSdFps.roundToInt()} fps", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium.withTabularDigits())
+                    Text(text = stringResource(R.string.wez_uncertainty_fps_format, mvSdFps.roundToInt()), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium.withTabularDigits())
                 }
                 Slider(value = mvSdFps, onValueChange = onMvSdFpsChange, valueRange = 3f..40f, modifier = Modifier.fillMaxWidth())
 
                 // Range SD
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Text(text = stringResource(R.string.wez_range_error_sd), style = MaterialTheme.typography.labelMedium)
-                    Text(text = "±${"%.1f".format(rangeSdPercent)}%", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium.withTabularDigits())
+                    Text(text = stringResource(R.string.wez_uncertainty_percent_format, rangeSdPercent), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium.withTabularDigits())
                 }
                 Slider(value = rangeSdPercent, onValueChange = onRangeSdPercentChange, valueRange = 0.2f..5.0f, modifier = Modifier.fillMaxWidth())
 
                 // Wind SD
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Text(text = stringResource(R.string.wez_wind_speed_uncertainty), style = MaterialTheme.typography.labelMedium)
-                    Text(text = "±${"%.1f".format(windSdMps)} m/s", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium.withTabularDigits())
+                    Text(text = stringResource(R.string.wez_uncertainty_mps_format, windSdMps), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium.withTabularDigits())
                 }
                 Slider(value = windSdMps, onValueChange = onWindSdMpsChange, valueRange = 0.2f..4.0f, modifier = Modifier.fillMaxWidth())
 
                 // Rifle Precision MOA
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Text(text = stringResource(R.string.wez_rifle_precision), style = MaterialTheme.typography.labelMedium)
-                    Text(text = "${"%.2f".format(rifleMoa)} MOA", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium.withTabularDigits())
+                    Text(text = stringResource(R.string.wez_uncertainty_moa_format, rifleMoa), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium.withTabularDigits())
                 }
                 Slider(value = rifleMoa, onValueChange = onRifleMoaChange, valueRange = 0.20f..2.0f, modifier = Modifier.fillMaxWidth())
 
                 // Drag Factor / BC SD
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Text(text = stringResource(R.string.wez_bc_sd), style = MaterialTheme.typography.labelMedium)
-                    Text(text = "±${"%.1f".format(bcSdPercent)}%", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium.withTabularDigits())
+                    Text(text = stringResource(R.string.wez_uncertainty_percent_format, bcSdPercent), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium.withTabularDigits())
                 }
                 Slider(value = bcSdPercent, onValueChange = onBcSdPercentChange, valueRange = 0.2f..3.5f, modifier = Modifier.fillMaxWidth())
 

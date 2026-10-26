@@ -290,11 +290,12 @@ internal fun renderTableBitmap(context: Context, state: BallisticTableUiState.Su
                     canvas.drawText(pt.displayVelocity(state.isMetric), cellX + 16f, rowY + 38f, cellTextPaint)
                 }
                 BallisticColumn.MACH_NUMBER -> {
-                    val mStr = String.format(Locale.US, "M %.2f", pt.machNumber)
+                    val mStr = context.getString(R.string.col_mach_val_format, pt.machNumber)
                     canvas.drawText(mStr, cellX + 16f, rowY + 38f, cellTextPaint)
                 }
                 BallisticColumn.FLIGHT_TIME -> {
-                    canvas.drawText("${pt.flightTimeMs.roundToInt()} ms", cellX + 16f, rowY + 38f, cellTextPaint)
+                    val timeStr = context.getString(R.string.unit_time_ms_format, pt.flightTimeMs.roundToInt())
+                    canvas.drawText(timeStr, cellX + 16f, rowY + 38f, cellTextPaint)
                 }
                 BallisticColumn.ENERGY -> {
                     canvas.drawText(pt.displayEnergy(state.energyUnit), cellX + 16f, rowY + 38f, cellTextPaint)

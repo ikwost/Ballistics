@@ -43,12 +43,7 @@ internal fun wezVariancePercent(variance: Double, total: Double): Float {
     return percent
 }
 
-internal enum class WezVarianceDriver(val token: String) {
-    WIND("wez_variance_wind"), CANT("wez_variance_cant"), PRECISION("wez_variance_precision"),
-    AZIMUTH("wez_variance_azimuth"), RANGE("wez_variance_range"), MV("wez_variance_muzzle_velocity"),
-    DRAG("wez_variance_drag"), TEMP("wez_variance_temperature"), PRESS("wez_variance_pressure"),
-    INC("wez_variance_inclination"), NONE("wez_variance_none")
-}
+typealias WezVarianceDriver = com.eli.ballisticspec.core.model.WezVarianceDriver
 
 /** Greatest grouped two-dimensional variance trace, fixed first-wins tie order. */
 internal fun selectWezVarianceDriver(traces: DoubleArray): WezVarianceDriver {

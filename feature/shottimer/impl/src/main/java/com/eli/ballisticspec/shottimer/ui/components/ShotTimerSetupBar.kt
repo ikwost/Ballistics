@@ -18,6 +18,7 @@ import com.eli.ballisticspec.core.model.DrillPreset
 import com.eli.ballisticspec.core.model.RangeEnvironment
 import com.eli.ballisticspec.core.model.StartDelayMode
 import com.eli.ballisticspec.core.model.TimerOperatingMode
+import com.eli.ballisticspec.core.ui.mapper.displayNameRes
 import java.util.Locale
 
 @Composable
@@ -38,7 +39,7 @@ fun ShotTimerSetupBar(
     onOpenParTimeDialog: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val drillValue = drillPreset.displayName
+    val drillValue = stringResource(drillPreset.displayNameRes)
     val modeValue = if (operatingMode == TimerOperatingMode.LIVE_FIRE) {
         stringResource(R.string.shot_timer_mode_live_chip)
     } else {
@@ -47,8 +48,8 @@ fun ShotTimerSetupBar(
     val delayValue = when (delayMode) {
         StartDelayMode.RANDOM_1_3S -> stringResource(R.string.shot_timer_delay_random_chip).removePrefix("Delay: ").removePrefix("Ret: ")
         StartDelayMode.RANDOM_1_4S -> stringResource(R.string.shot_timer_delay_random_1_4s_chip).removePrefix("Delay: ").removePrefix("Ret: ")
-        StartDelayMode.FIXED_2S -> "2.0s"
-        StartDelayMode.FIXED_3S -> "3.0s"
+        StartDelayMode.FIXED_2S -> stringResource(R.string.shot_timer_delay_2s_chip).removePrefix("Delay: ").removePrefix("Ret: ")
+        StartDelayMode.FIXED_3S -> stringResource(R.string.shot_timer_delay_3s_chip).removePrefix("Delay: ").removePrefix("Ret: ")
         StartDelayMode.INSTANT_0S -> stringResource(R.string.shot_timer_delay_instant_chip).removePrefix("Delay: ").removePrefix("Ret: ")
     }
     val envValue = when (rangeEnvironment) {
@@ -57,7 +58,7 @@ fun ShotTimerSetupBar(
         RangeEnvironment.SUPPRESSED_22LR -> stringResource(R.string.shot_timer_chip_suppressed)
     }
     val sensValue = String.format(Locale.US, "%.2f", sensitivityThreshold)
-    val lockoutValue = "${echoLockoutMs}ms"
+    val lockoutValue = stringResource(R.string.unit_time_ms_format, echoLockoutMs)
     val parValue = if (parTimeMillis != null) {
         String.format(Locale.US, "%.2fs", parTimeMillis / 1000.0)
     } else {

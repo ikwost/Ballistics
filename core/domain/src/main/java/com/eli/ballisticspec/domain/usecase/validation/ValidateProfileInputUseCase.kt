@@ -2,6 +2,7 @@ package com.eli.ballisticspec.domain.usecase.validation
 
 import com.eli.ballisticspec.core.model.DistanceUnit
 import com.eli.ballisticspec.core.model.ProfileValidationError
+import com.eli.ballisticspec.core.model.VelocityUnit
 
 data class ProfileValidationResult(
     val titleError: ProfileValidationError? = null,
@@ -78,6 +79,9 @@ class ValidateProfileInputUseCase () {
         val value = bcStr.toFloatOrNull() ?: return ProfileValidationError.INVALID_BC
         return if (value in 0.001f..1.500f) null else ProfileValidationError.INVALID_BC
     }
+
+    fun validateVelocity(velocityStr: String, unit: VelocityUnit): ProfileValidationError? =
+        validateVelocity(velocityStr, unit == VelocityUnit.METERS_PER_SECOND)
 
     fun validateVelocity(velocityStr: String, isMps: Boolean): ProfileValidationError? {
         val value = velocityStr.toFloatOrNull() ?: return if (isMps) ProfileValidationError.INVALID_VELOCITY_MPS else ProfileValidationError.INVALID_VELOCITY_FPS

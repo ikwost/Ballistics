@@ -39,5 +39,6 @@ dependencies {
     api(libs.androidx.compose.material3)
     api(libs.androidx.compose.material.icons.extended)
     api(libs.kotlinx.collections.immutable)
+    implementation(project(":core:common"))
 }
 

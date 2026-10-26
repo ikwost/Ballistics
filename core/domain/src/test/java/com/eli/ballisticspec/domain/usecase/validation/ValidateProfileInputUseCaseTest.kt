@@ -2,6 +2,7 @@ package com.eli.ballisticspec.domain.usecase.validation
 
 import com.eli.ballisticspec.core.model.DistanceUnit
 import com.eli.ballisticspec.core.model.ProfileValidationError
+import com.eli.ballisticspec.core.model.VelocityUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -87,6 +88,12 @@ class ValidateProfileInputUseCaseTest {
         // MPS bounds: 30 to 1524
         assertEquals(ProfileValidationError.INVALID_VELOCITY_MPS, useCase.validateVelocity("10", isMps = true))
         assertNull(useCase.validateVelocity("850", isMps = true))
+
+        // VelocityUnit enum overload
+        assertEquals(ProfileValidationError.INVALID_VELOCITY_FPS, useCase.validateVelocity("50", VelocityUnit.FEET_PER_SECOND))
+        assertNull(useCase.validateVelocity("2800", VelocityUnit.FEET_PER_SECOND))
+        assertEquals(ProfileValidationError.INVALID_VELOCITY_MPS, useCase.validateVelocity("10", VelocityUnit.METERS_PER_SECOND))
+        assertNull(useCase.validateVelocity("850", VelocityUnit.METERS_PER_SECOND))
     }
 
     @Test

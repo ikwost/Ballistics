@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -35,6 +36,7 @@ import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.modifier.shakeOnError
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
@@ -153,7 +155,7 @@ fun BallisticSpecTextField(
                     ) {
                         Icon(
                             imageVector = BallisticIcons.Close,
-                            contentDescription = "Clear text",
+                            contentDescription = stringResource(R.string.cd_clear_text),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(20.dp)
                         )
@@ -165,7 +167,7 @@ fun BallisticSpecTextField(
                 if (isValid == true && effectiveErrorText.isNullOrBlank()) {
                     Icon(
                         imageVector = BallisticIcons.CheckCircle,
-                        contentDescription = "Valid Input",
+                        contentDescription = stringResource(R.string.cd_valid_input),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp)
                     )
@@ -173,7 +175,7 @@ fun BallisticSpecTextField(
                 } else if (isErrorState) {
                     Icon(
                         imageVector = BallisticIcons.Warning,
-                        contentDescription = "Out of range",
+                        contentDescription = stringResource(R.string.cd_out_of_range),
                         tint = MaterialTheme.colorScheme.error,
                         modifier = Modifier.size(20.dp)
                     )

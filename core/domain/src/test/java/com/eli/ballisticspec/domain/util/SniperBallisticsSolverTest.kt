@@ -2,10 +2,12 @@ package com.eli.ballisticspec.domain.util
 
 import com.eli.ballisticspec.core.model.AtmosphericConditions
 import com.eli.ballisticspec.core.model.DragModel
+import com.eli.ballisticspec.core.model.HorizontalDirection
 import com.eli.ballisticspec.core.model.SniperTargetInput
 import com.eli.ballisticspec.core.model.TargetDimensions
 import com.eli.ballisticspec.core.model.TransonicState
 import com.eli.ballisticspec.core.model.TurretIncrement
+import com.eli.ballisticspec.core.model.VerticalDirection
 import com.eli.ballisticspec.core.model.WezUncertainties
 import com.eli.ballisticspec.core.model.WindBracket
 import com.eli.ballisticspec.core.model.ZeroConditions
@@ -367,8 +369,8 @@ class SniperBallisticsSolverTest {
         // 1 click = 0.25 MOA -> dialClicksElevation approx 4 * elevationMoa
         val expectedClicks = kotlin.math.round(solution.elevationMoa / 0.25f).toInt()
         assertEquals(expectedClicks, solution.dialClicksElevation)
-        assertEquals("UP", solution.dialDirectionElevation)
-        assertEquals("R", solution.dialDirectionWindage)
+        assertEquals(VerticalDirection.UP, solution.dialDirectionElevation)
+        assertEquals(HorizontalDirection.RIGHT, solution.dialDirectionWindage)
     }
 
     @Test

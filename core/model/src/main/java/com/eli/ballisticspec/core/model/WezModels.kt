@@ -230,6 +230,24 @@ data class WezDistanceCurvePoint(
 )
 
 /**
+ * Uncertainty variance drivers in Weapon Employment Zone analysis.
+ */
+@Serializable
+enum class WezVarianceDriver(val token: String) {
+    WIND("wez_variance_wind"),
+    CANT("wez_variance_cant"),
+    PRECISION("wez_variance_precision"),
+    AZIMUTH("wez_variance_azimuth"),
+    RANGE("wez_variance_range"),
+    MV("wez_variance_muzzle_velocity"),
+    DRAG("wez_variance_drag"),
+    TEMP("wez_variance_temperature"),
+    PRESS("wez_variance_pressure"),
+    INC("wez_variance_inclination"),
+    NONE("wez_variance_none")
+}
+
+/**
  * Sensitivity percentage attribution breakdown identifying which uncertainty driver causes the most misses.
  */
 @Serializable

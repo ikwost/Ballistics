@@ -1,5 +1,6 @@
 package com.eli.ballisticspec.domain.util
 
+import com.eli.ballisticspec.core.model.AngularCorrectionUnit
 import com.eli.ballisticspec.core.model.DistanceUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -81,5 +82,13 @@ class UnitConverterUtilTest {
     fun `formatWholeOrDecimal formats integers and decimals cleanly`() {
         assertEquals("100", UnitConverterUtil.formatWholeOrDecimal(100.0f))
         assertEquals("100.4", UnitConverterUtil.formatWholeOrDecimal(100.43f))
+    }
+
+    @Test
+    fun `stadiametricFactor calculates proper MIL and MOA factors`() {
+        assertEquals(10.0, UnitConverterUtil.stadiametricFactor(AngularCorrectionUnit.MIL), 1e-6)
+        assertEquals(10.0, UnitConverterUtil.stadiametricFactor(AngularCorrectionUnit.CLICKS_MIL), 1e-6)
+        assertEquals(34.377468, UnitConverterUtil.stadiametricFactor(AngularCorrectionUnit.MOA), 1e-6)
+        assertEquals(34.377468, UnitConverterUtil.stadiametricFactor(AngularCorrectionUnit.CLICKS_MOA), 1e-6)
     }
 }

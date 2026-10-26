@@ -137,7 +137,7 @@ fun SensitivityDialog(
                     onSelectThreshold(it)
                 },
                 valueRange = 0.20f..0.99f,
-                label = "Sensitivity",
+                label = stringResource(R.string.shot_timer_sensitivity_label),
                 valueFormatter = { String.format(Locale.US, "%.2f", it) }
             )
         }

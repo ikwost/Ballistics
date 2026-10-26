@@ -45,6 +45,8 @@ object UnitConverterUtil {
 
     fun milToMoa(mil: Float): Float = mil * MOA_PER_MIL
 
+    fun stadiametricFactor(unit: AngularCorrectionUnit): Double = unit.stadiametricFactorCmToMeters
+
     fun convertYardsToMetersString(yards: Float): String {
         val meters = convertYardsToMeters(yards)
         return if (abs(meters - round(meters)) < 0.05f) {

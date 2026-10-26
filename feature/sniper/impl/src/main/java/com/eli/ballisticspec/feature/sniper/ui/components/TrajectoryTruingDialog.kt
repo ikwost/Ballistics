@@ -190,6 +190,7 @@ fun TrajectoryTruingDialog(
 
                 val clickMil = turretIncrement.stepMOA / 3.43775f * profile.trueClickValueRatio
                 val dialMil = observedClicks * clickMil
+                val dialMoa = dialMil * 3.43775f
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         text = stringResource(R.string.truing_clicks_format, observedClicks),
@@ -199,7 +200,7 @@ fun TrajectoryTruingDialog(
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = "(${ "%.2f".format(Locale.US, dialMil) } MIL / ${ "%.2f".format(Locale.US, dialMil * 3.43775f) } MOA)",
+                        text = stringResource(R.string.truing_dual_angular_format, dialMil, dialMoa),
                         style = MaterialTheme.typography.labelSmall.withTabularDigits(),
                         color = MaterialTheme.colorScheme.secondary
                     )
