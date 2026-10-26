@@ -5,7 +5,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -22,10 +24,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.unit.toSize
 import com.eli.ballisticspec.core.common.R
-import com.eli.ballisticspec.core.model.BulletImpact
-import com.eli.ballisticspec.core.model.ShotGroup
-import com.eli.ballisticspec.core.model.TargetCalibration
-import com.eli.ballisticspec.ui.target.util.UiPerspectiveQuad
 
 @Composable
 internal fun TargetCanvasActiveBitmapLayer(
@@ -48,21 +46,19 @@ internal fun TargetCanvasActiveBitmapLayer(
     onPanOffsetChanged: (Offset) -> Unit,
     onUpdateCanvasZoom: (Float) -> Unit,
     onResetZoom: () -> Unit,
-    onActiveTouchPosChanged: (Offset?) -> Unit,
-    currentCalibration: TargetCalibration,
-    currentImpacts: List<BulletImpact>,
-    currentGroups: List<ShotGroup>,
-    currentActiveGroupIndex: Int,
-    currentScannerQuad: UiPerspectiveQuad?,
-    currentZoomScale: Float,
-    currentPanOffset: Offset,
-    currentOnTap: (Offset) -> Unit,
-    currentOnDragP1: ((Offset) -> Unit)?,
-    currentOnDragP2: ((Offset) -> Unit)?,
-    currentOnDragImpact: ((Int, Offset) -> Unit)?,
-    currentOnDragAimPoint: ((Offset) -> Unit)?,
-    currentOnUpdateScannerCorner: (Int, Offset) -> Unit
+    onActiveTouchPosChanged: (Offset?) -> Unit
 ) {
+    // Keep the State references in the same scope as pointerInput. Passing their
+    // values through composable parameters freezes them for this gesture loop.
+    val currentState by rememberUpdatedState(state)
+    val currentScannerState by rememberUpdatedState(scannerState)
+    val currentCallbacks by rememberUpdatedState(callbacks)
+    val currentZoomScale by rememberUpdatedState(zoomScale)
+    val currentPanOffset by rememberUpdatedState(panOffset)
+    val currentOnUpdateCanvasZoom by rememberUpdatedState(onUpdateCanvasZoom)
+    val currentOnPanOffsetChanged by rememberUpdatedState(onPanOffsetChanged)
+    val currentOnActiveTouchPosChanged by rememberUpdatedState(onActiveTouchPosChanged)
+
     val gridTertiaryColor = MaterialTheme.colorScheme.tertiary
     val calibrationAccentColor = MaterialTheme.colorScheme.primary
     val secondaryAccentColor = MaterialTheme.colorScheme.secondary
@@ -106,37 +102,38 @@ internal fun TargetCanvasActiveBitmapLayer(
                         mode = state.mode,
                         bitmapWidth = targetBitmap.width,
                         bitmapHeight = targetBitmap.height,
-                        getCalibration = { currentCalibration },
-                        getImpacts = { currentImpacts },
-                        getGroups = { currentGroups },
-                        getActiveGroupIndex = { currentActiveGroupIndex },
-                        getScannerQuad = { currentScannerQuad },
+                        getCalibration = { currentState.calibration },
+                        getImpacts = { currentState.impacts },
+                        getGroups = { currentState.groups },
+                        getActiveGroupIndex = { currentState.activeGroupIndex },
+                        getScannerQuad = { currentScannerState.scannerQuad },
                         getZoomScale = { currentZoomScale },
                         getPanOffset = { currentPanOffset },
-                        onZoomChange = { onUpdateCanvasZoom(it) },
-                        onPanChange = { onPanOffsetChanged(clampTargetCanvasPan(it, canvasSize, zoomScale)) },
-                        onActiveTouchPosChange = { onActiveTouchPosChanged(it) },
+                        onZoomChange = { currentOnUpdateCanvasZoom(it) },
+                        // The gesture handler clamps using this event's zoom and size.
+                        onPanChange = { currentOnPanOffsetChanged(it) },
+                        onActiveTouchPosChange = { currentOnActiveTouchPosChanged(it) },
                         onTap = {
-                            if (state.styling.hapticFeedbackEnabled) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            currentOnTap(it)
+                            if (currentState.styling.hapticFeedbackEnabled) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            currentCallbacks.onTap(it)
                         },
                         onDragP1 = {
-                            if (state.styling.hapticFeedbackEnabled) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                            currentOnDragP1?.invoke(it)
+                            if (currentState.styling.hapticFeedbackEnabled) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                            currentCallbacks.onDragP1?.invoke(it)
                         },
                         onDragP2 = {
-                            if (state.styling.hapticFeedbackEnabled) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                            currentOnDragP2?.invoke(it)
+                            if (currentState.styling.hapticFeedbackEnabled) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                            currentCallbacks.onDragP2?.invoke(it)
                         },
                         onDragImpact = { idx, offset ->
-                            if (state.styling.hapticFeedbackEnabled) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                            currentOnDragImpact?.invoke(idx, offset)
+                            if (currentState.styling.hapticFeedbackEnabled) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                            currentCallbacks.onDragImpact?.invoke(idx, offset)
                         },
                         onDragAimPoint = {
-                            if (state.styling.hapticFeedbackEnabled) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                            currentOnDragAimPoint?.invoke(it)
+                            if (currentState.styling.hapticFeedbackEnabled) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                            currentCallbacks.onDragAimPoint?.invoke(it)
                         },
-                        onUpdateScannerCorner = { idx, offset -> currentOnUpdateScannerCorner(idx, offset) }
+                        onUpdateScannerCorner = { idx, offset -> currentCallbacks.onUpdateScannerCorner(idx, offset) }
                     )
                 }
         ) {

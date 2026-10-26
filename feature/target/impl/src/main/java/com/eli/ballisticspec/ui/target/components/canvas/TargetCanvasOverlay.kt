@@ -156,18 +156,6 @@ fun TargetCanvasOverlay(
     }
 
     val currentCalibration by rememberUpdatedState(state.calibration)
-    val currentImpacts by rememberUpdatedState(state.impacts)
-    val currentGroups by rememberUpdatedState(state.groups)
-    val currentActiveGroupIndex by rememberUpdatedState(state.activeGroupIndex)
-    val currentOnDragP1 by rememberUpdatedState(callbacks.onDragP1)
-    val currentOnDragP2 by rememberUpdatedState(callbacks.onDragP2)
-    val currentOnDragImpact by rememberUpdatedState(callbacks.onDragImpact)
-    val currentOnDragAimPoint by rememberUpdatedState(callbacks.onDragAimPoint)
-    val currentOnTap by rememberUpdatedState(callbacks.onTap)
-    val currentScannerQuad by rememberUpdatedState(scannerState.scannerQuad)
-    val currentOnUpdateScannerCorner by rememberUpdatedState(callbacks.onUpdateScannerCorner)
-    val currentZoomScale by rememberUpdatedState(zoomScale)
-    val currentPanOffset by rememberUpdatedState(panOffset)
 
     val bitmapState = rememberTargetBitmapState(
         targetImageUri = state.targetImageUri,
@@ -307,20 +295,7 @@ fun TargetCanvasOverlay(
                             zoomScale = 1.0f
                             panOffset = Offset.Zero
                         },
-                        onActiveTouchPosChanged = { activeTouchPos = it },
-                        currentCalibration = currentCalibration,
-                        currentImpacts = currentImpacts,
-                        currentGroups = currentGroups,
-                        currentActiveGroupIndex = currentActiveGroupIndex,
-                        currentScannerQuad = currentScannerQuad,
-                        currentZoomScale = currentZoomScale,
-                        currentPanOffset = currentPanOffset,
-                        currentOnTap = currentOnTap,
-                        currentOnDragP1 = currentOnDragP1,
-                        currentOnDragP2 = currentOnDragP2,
-                        currentOnDragImpact = currentOnDragImpact,
-                        currentOnDragAimPoint = currentOnDragAimPoint,
-                        currentOnUpdateScannerCorner = currentOnUpdateScannerCorner
+                        onActiveTouchPosChanged = { activeTouchPos = it }
                     )
                 }
             }
