@@ -1,0 +1,100 @@
+COMPLETED HANDOFF: Shot Timer collapsing stopped-results visual acceptance
+
+Workspace: C:\Users\ikwos\AndroidStudioProjects\BallisticSpec
+Status: COMPLETE following the supplied qa-inspector visual acceptance report.
+Do not restart the implementation or commit without the user's explicit agreement.
+
+Acceptance record
+- The user supplied a COMPLETED qa-inspector handshake reporting PASS for both
+  host test classes, the native test class, verify_docs.ps1 and live ADB display
+  inspection on emulator-5554. No application source changes were reported.
+- The report accepts the collapsed header, fixed controls, final-row reachability,
+  constrained RTL/200% text layout and the live stopped screen at 46.82 seconds.
+- Visual closure is attributed to that supplied QA report. The earlier Codex
+  capture concern below is retained as historical diagnostic context, not a new
+  assertion of a production defect. Retained PNGs alone were inconclusive in
+  Codex's image viewer; this update does not claim independent pixel acceptance
+  of every retained capture.
+- Evidence is retained alongside this record: portrait-initial.png,
+  portrait-compact.png, portrait-final-row.png, short-rtl-double-text-initial.png,
+  short-rtl-double-text-final-row.png, live_stopped_initial.png and
+  live_stopped_46s.png.
+- Physical rotation, actual system locale switching, TalkBack, acoustic accuracy
+  and persistence remain outside the reported acceptance scope.
+
+User's accepted behavior
+- After stopping, scrolling collapses the full timer to total time, shot count and
+  textual par status. Scrolling back to the beginning expands it.
+- Profile/setup/chart/individual shot rows use one lazy review list. Header-started
+  gestures participate in the same scroll stream. Bottom actions remain accessible.
+- Preserve review across Save-dialog dismissal, recomposition and restoration.
+  Reset/new run gives the next stopped review fresh state.
+- Short windows adapt: supplemental metrics may scroll; if compact summary cannot
+  leave a 48 dp review viewport, summary also moves into the list.
+
+Changed files
+feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerActiveContent.kt
+feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerStoppedReview.kt
+feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotSplitTable.kt
+app/src/test/java/com/eli/ballisticspec/ui/shottimer/ShotTimerStoppedReviewTest.kt
+app/src/androidTest/java/com/eli/ballisticspec/ui/shottimer/ShotTimerStoppedReviewDeviceTest.kt
+docs/features/shot-timer.md
+
+Verified by Codex
+- ShotTimerStoppedReviewTest: 12 host tests PASS.
+- ShotSplitTableLocalizationTest: 7 compatibility tests PASS.
+- ShotTimerStoppedReviewDeviceTest: 2 native tests PASS on emulator-5554.
+- verify_docs.ps1: PASS, 147 OKF concepts, zero failures.
+- Fresh high-effort reviewer approved changed source with no remaining blocker.
+- No timing/DSP/service/ViewModel/model/persistence/scoring/dependency/resource edits.
+- Test data is synthetic, deliberately with stopped elapsed time different from
+  aggregate metrics. Do not treat its displayed sample numbers as a real session.
+
+Original handoff task (closed by the supplied QA report)
+1. Read AGENTS.md, docs/agent-workflows.md and applicable feature/design skills.
+2. Inspect the actual full timer screen with stopped synthetic results or a safe
+   existing stopped session. Do not clear storage, uninstall, modify saved data,
+   launch ARTEMIS or change global device settings without authorization.
+3. With a long list (native fixture has 200 shots), swipe the timer header upward.
+   Verify the app bar, compact total/count/par and Reset/START/Save remain visibly
+   rendered. Semantic bounds/assertIsDisplayed alone are insufficient.
+4. Scroll to the final shot and verify it is fully reachable above the controls.
+   Open Save and cancel; the review position should remain.
+5. Inspect the bounded short RTL/200% text fixture. Inline summary clipping at a
+   scrolling viewport boundary is expected; all data and controls must remain reachable.
+6. Decide whether missing pixels are a test/capture artifact or an actual runtime
+   rendering problem. If actual, reproduce before a narrowly scoped UI fix, preserve
+   existing changes and rerun only the affected named tests. Otherwise record visual
+   PASS with matched live evidence. No broad architecture or timing refactor.
+
+Historical reason Codex requested independent visual inspection
+Initial screenshots rendered correctly. Repeated scrolled captures omitted static
+layers, including the unchanged app bar and START text/icons; some also omitted the
+compact summary. This persisted with root captureToImage and with UiAutomation
+full-display screenshots while HardwareRendererCompat drawing was enabled for tests.
+It is inconclusive evidence, not proof of a production defect. Stop repeating the
+same screenshot methods; inspect the live screen through an independent path.
+
+Historical capture paths (temporary; may expire)
+C:\Users\ikwos\AppData\Local\Temp\ballisticspec-stopped-review-nwv5vas3\1793030467297-bdcc80a0-ba1c-41cd-8de4-7c67387ceeb1\portrait-initial.png
+C:\Users\ikwos\AppData\Local\Temp\ballisticspec-stopped-review-nwv5vas3\1793030467297-bdcc80a0-ba1c-41cd-8de4-7c67387ceeb1\portrait-compact.png
+C:\Users\ikwos\AppData\Local\Temp\ballisticspec-stopped-review-nwv5vas3\1793030467297-bdcc80a0-ba1c-41cd-8de4-7c67387ceeb1\portrait-final-row.png
+C:\Users\ikwos\AppData\Local\Temp\ballisticspec-stopped-review-nwv5vas3\1793030459737-5ed18e9e-decd-43f9-8599-dcf7041dc236\short-rtl-double-text-initial.png
+C:\Users\ikwos\AppData\Local\Temp\ballisticspec-stopped-review-nwv5vas3\1793030459737-5ed18e9e-decd-43f9-8599-dcf7041dc236\short-rtl-double-text-final-row.png
+
+Existing focused commands (PowerShell, repository root)
+& ./scripts/agent/run_test.ps1 -Class ShotTimerStoppedReviewTest -q
+& ./scripts/agent/run_test.ps1 -Class ShotSplitTableLocalizationTest -q
+& ./scripts/agent/run_test.ps1 -Kind instrumentation -Module :app -Class com.eli.ballisticspec.ui.shottimer.ShotTimerStoppedReviewDeviceTest -q
+& ./scripts/agent/verify_docs.ps1
+
+Built APKs
+app/build/outputs/apk/debug/app-debug.apk
+app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+The exact native class was also replayed directly for capture and passed both tests.
+Gradle connected-test cleanup can remove installed test packages and their images.
+Last direct replay installed the built debug/test APKs on emulator-5554.
+
+Return a truthful completion block separating source, tests and live visual evidence.
+Physical rotation, actual locale switching, TalkBack, acoustic timing and persistence
+were not verified by this task and must not be implied by its synthetic tests.

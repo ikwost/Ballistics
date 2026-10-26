@@ -54,6 +54,55 @@ internal fun ShotTimerActiveContent(
     onOpenParDialog: () -> Unit,
     onOpenSaveDialog: () -> Unit
 ) {
+    if (state.timerState is TimerState.Stopped) {
+        ShotTimerStoppedReview(
+            state = state,
+            isLandscape = isLandscape,
+            modifier = Modifier.fillMaxSize().padding(innerPadding)
+                .consumeWindowInsets(innerPadding).imePadding().padding(horizontal = 16.dp),
+            profileContent = {
+                ShotTimerRifleCard(
+                    displayRifleName = state.displayRifleName,
+                    displayCaliberName = state.displayCaliberName,
+                    activeProfile = state.activeProfile,
+                    onClick = onOpenProfileDialog
+                )
+            },
+            setupContent = {
+                ShotTimerSetupBar(
+                    drillPreset = state.drillPreset,
+                    operatingMode = state.operatingMode,
+                    delayMode = state.delayMode,
+                    rangeEnvironment = state.rangeEnvironment,
+                    sensitivityThreshold = state.sensitivityThreshold,
+                    echoLockoutMs = state.echoLockoutMs,
+                    parTimeMillis = state.parTimeMillis,
+                    onOpenDrillDialog = onOpenDrillDialog,
+                    onOpenModeDialog = onOpenModeDialog,
+                    onOpenDelayDialog = onOpenDelayDialog,
+                    onOpenEnvDialog = onOpenEnvDialog,
+                    onOpenSensitivityDialog = onOpenSensClick,
+                    onOpenLockoutDialog = onOpenLockoutDialog,
+                    onOpenParTimeDialog = onOpenParDialog
+                )
+            },
+            controls = {
+                ShotTimerControlsBar(
+                    timerState = state.timerState,
+                    hasRecordedSplits = state.splits.isNotEmpty(),
+                    onStartClick = onStartClick,
+                    onStopClick = { onAction(ShotTimerUiAction.StopTimer) },
+                    onResetClick = { onAction(ShotTimerUiAction.ResetTimer) },
+                    onSaveClick = onOpenSaveDialog,
+                    onHitFactorClick = {
+                        val totalTimeSec = if (state.splits.isNotEmpty()) state.metrics.totalTimeMs / 1000.0 else 0.0
+                        onNavigateToHitFactor?.invoke(totalTimeSec, state.splits.size, null)
+                    }
+                )
+            }
+        )
+        return
+    }
     val isSetupVisible = state.timerState is TimerState.Idle || state.timerState is TimerState.Stopped
 
     if (isLandscape) {

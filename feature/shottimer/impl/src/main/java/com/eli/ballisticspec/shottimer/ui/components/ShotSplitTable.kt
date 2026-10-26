@@ -1,5 +1,6 @@
 package com.eli.ballisticspec.shottimer.ui.components
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,6 +20,13 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -77,43 +85,7 @@ fun ShotSplitTable(
                 )
             }
 
-            // Header Row
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(R.string.shot_timer_col_shot_num),
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.width(48.dp),
-                    textAlign = TextAlign.Start
-                )
-                Text(
-                    text = stringResource(R.string.shot_timer_split),
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f),
-                    textAlign = TextAlign.Center
-                )
-                Text(
-                    text = stringResource(R.string.shot_timer_col_total_time),
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.End,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.width(95.dp)
-                )
-            }
-
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
-                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
-            )
+            ShotSplitHeader()
 
             if (splits.isEmpty()) {
                 BallisticSpecEmptyState(
@@ -142,6 +114,99 @@ fun ShotSplitTable(
                         key = { _, item -> item.id },
                         contentType = { _, _ -> "shot_split_row" }
                     ) { index, shot ->
+                        ShotSplitRow(shot, index, minSplit, maxSplit, hasDistinctSplits)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun SplitCadenceSparkline(
+    splits: List<ShotRecord>,
+    minSplit: Long,
+    maxSplit: Long,
+    modifier: Modifier = Modifier
+) {
+    val spread = (maxSplit - minSplit).coerceAtLeast(1L).toFloat()
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val tertiaryColor = MaterialTheme.colorScheme.tertiary
+    val errorColor = MaterialTheme.colorScheme.error
+    val neutralColor = MaterialTheme.colorScheme.outlineVariant
+
+    Canvas(modifier = modifier.clearAndSetSemantics {}) {
+        if (splits.isEmpty()) return@Canvas
+        val slotWidth = size.width / splits.size
+        val gap = minOf(4.dp.toPx(), slotWidth * 0.25f)
+        splits.forEachIndexed { index, shot ->
+            val isFirst = shot.shotNumber == 1
+            val fraction = if (isFirst) {
+                0.5f
+            } else if (minSplit == maxSplit) {
+                0.6f
+            } else {
+                ((shot.splitTimeMillis - minSplit).toFloat() / spread).coerceIn(0.2f, 1.0f)
+            }
+
+            val barColor = when {
+                shot.isLate -> errorColor
+                isFirst -> neutralColor
+                shot.splitTimeMillis == minSplit && minSplit != maxSplit -> primaryColor
+                else -> tertiaryColor
+            }
+
+            drawRect(barColor, Offset(index * slotWidth, size.height * (1f - fraction)),
+                Size((slotWidth - gap).coerceAtLeast(0f), size.height * fraction))
+        }
+    }
+}
+
+
+/** Reused in the stopped review without a nested scrolling container. */
+@Composable
+internal fun ShotSplitHeader() {
+            // Header Row
+            AdaptiveSplitRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 8.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.shot_timer_col_shot_num),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier,
+                    textAlign = TextAlign.Start
+                )
+                Text(
+                    text = stringResource(R.string.shot_timer_split),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier,
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    text = stringResource(R.string.shot_timer_col_total_time),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.End,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                )
+            }
+
+            HorizontalDivider(
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
+            )
+
+}
+
+@Composable
+internal fun ShotSplitRow(shot: ShotRecord, index: Int, minSplit: Long?, maxSplit: Long?, hasDistinctSplits: Boolean) {
                         val isEven = index % 2 == 0
                         val rowBg = if (isEven) {
                             MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.45f)
@@ -149,25 +214,25 @@ fun ShotSplitTable(
                             Color.Transparent
                         }
 
-                        Row(
+                        AdaptiveSplitRow(
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .testTag("shot_split_${shot.id}")
                                 .clip(MaterialTheme.shapes.small)
                                 .background(rowBg)
-                                .padding(horizontal = 8.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically
+                                .padding(horizontal = 8.dp, vertical = 8.dp)
                         ) {
                             Text(
                                 text = "#${shot.shotNumber}",
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.width(48.dp),
+                                modifier = Modifier,
                                 textAlign = TextAlign.Start
                             )
 
                             Box(
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier,
                                 contentAlignment = Alignment.Center
                             ) {
                                 if (shot.shotNumber == 1) {
@@ -279,58 +344,30 @@ fun ShotSplitTable(
                                 fontFamily = FontFamily.Monospace,
                                 textAlign = TextAlign.End,
                                 color = totalTimeColor,
-                                modifier = Modifier.width(95.dp)
+                                modifier = Modifier
                             )
                         }
-                    }
-                }
-            }
-        }
-    }
 }
 
 @Composable
-private fun SplitCadenceSparkline(
-    splits: List<ShotRecord>,
-    minSplit: Long,
-    maxSplit: Long,
-    modifier: Modifier = Modifier
-) {
-    val spread = (maxSplit - minSplit).coerceAtLeast(1L).toFloat()
-    val primaryColor = MaterialTheme.colorScheme.primary
-    val tertiaryColor = MaterialTheme.colorScheme.tertiary
-    val errorColor = MaterialTheme.colorScheme.error
-    val neutralColor = MaterialTheme.colorScheme.outlineVariant
-
-    Row(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.Bottom
-    ) {
-        splits.forEach { shot ->
-            val isFirst = shot.shotNumber == 1
-            val fraction = if (isFirst) {
-                0.5f
-            } else if (minSplit == maxSplit) {
-                0.6f
-            } else {
-                ((shot.splitTimeMillis - minSplit).toFloat() / spread).coerceIn(0.2f, 1.0f)
+private fun AdaptiveSplitRow(modifier: Modifier, content: @Composable () -> Unit) {
+    val density = LocalDensity.current
+    Layout(content = content, modifier = modifier) { measurables, constraints ->
+        val stacked = constraints.maxWidth < 360.dp.roundToPx() || density.fontScale > 1.3f
+        val widths = if (stacked) List(3) { constraints.maxWidth } else listOf(
+            constraints.maxWidth / 5, constraints.maxWidth * 2 / 5,
+            constraints.maxWidth - constraints.maxWidth / 5 - constraints.maxWidth * 2 / 5)
+        val children = measurables.mapIndexed { index, measurable ->
+            measurable.measure(Constraints.fixedWidth(widths[index]))
+        }
+        val gap = 4.dp.roundToPx()
+        val height = if (stacked) children.sumOf { it.height } + gap * 2 else children.maxOf { it.height }
+        layout(constraints.maxWidth, height) {
+            var cursor = 0
+            children.forEach { child ->
+                child.placeRelative(if (stacked) 0 else cursor, if (stacked) cursor else (height - child.height) / 2)
+                cursor += if (stacked) child.height + gap else child.width
             }
-
-            val barColor = when {
-                shot.isLate -> errorColor
-                isFirst -> neutralColor
-                shot.splitTimeMillis == minSplit && minSplit != maxSplit -> primaryColor
-                else -> tertiaryColor
-            }
-
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(fraction)
-                    .clip(MaterialTheme.shapes.extraSmall)
-                    .background(barColor)
-            )
         }
     }
 }
