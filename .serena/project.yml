@@ -1,0 +1,39 @@
+project_name: BallisticSpec
+language_backend: JetBrains
+agent_interface: tools
+encoding: utf-8
+ignore_all_files_in_gitignore: true
+ignored_paths:
+- '**/.gradle/**'
+- '**/build/**'
+- '**/.idea/**'
+- '**/.kotlin/**'
+- '**/.cxx/**'
+- '**/generated/**'
+- '**/captures/**'
+- '**/local.properties'
+included_optional_tools:
+- jet_brains_type_hierarchy
+- jet_brains_safe_delete
+excluded_tools:
+- write_memory
+- edit_memory
+- delete_memory
+language_servers: []
+default_modes:
+added_modes:
+included_apis: []
+excluded_apis: []
+fixed_tools: []
+symbol_info_budget:
+line_ending:
+read_only_memory_patterns: []
+ignored_memory_patterns: []
+ls_specific_settings: {}
+ls_workspace_folders:
+- .
+ls_additional_workspace_folders: []
+read_only: false
+initial_prompt: ''
+activation_command:
+activation_command_timeout: 180.0

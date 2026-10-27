@@ -1,0 +1,28 @@
+{
+  "serena-symbolic-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "^(read_file|view_file|grep_search|search_file_content|read|grep)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/Users/ikwos/AppData/Roaming/uv/python/cpython-3.13.15-windows-x86_64-none/python.exe C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/.gemini/hooks/serena_antigravity_hook.py --client=antigravity",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(call_mcp_tool|mcp_tool|mcp_serena_.*|.*jet_brains.*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/Users/ikwos/AppData/Roaming/uv/python/cpython-3.13.15-windows-x86_64-none/python.exe C:/Users/ikwos/AndroidStudioProjects/BallisticSpec/.gemini/hooks/serena_antigravity_hook.py --client=antigravity",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

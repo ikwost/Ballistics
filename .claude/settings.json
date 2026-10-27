@@ -1,0 +1,41 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/Users/ikwos/.local/bin/serena-hooks.exe activate --client=claude-code"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/Users/ikwos/.local/bin/serena-hooks.exe remind --client=claude-code"
+          },
+          {
+            "type": "command",
+            "command": "C:/Users/ikwos/.local/bin/serena-hooks.exe auto-approve --client=claude-code"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/Users/ikwos/.local/bin/serena-hooks.exe cleanup --client=claude-code"
+          }
+        ]
+      }
+    ]
+  }
+}
