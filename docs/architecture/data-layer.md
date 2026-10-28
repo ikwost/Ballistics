@@ -8,6 +8,9 @@ sources:
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/DefaultActiveSessionRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/entity/SectorEntities.kt
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/repository/ImageAcquisitionRepository.kt
+  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/AndroidImageAcquisitionRepository.kt
+  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/util/TargetImageFileHelper.kt
 status: stable
 ---
 

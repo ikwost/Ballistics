@@ -8,14 +8,6 @@
 
 * [Pre-release database reset and preservation policy](database-prerelease-policy.md) - Defines disposable development database versions and the first preserved schema baseline with real-file verification.
 
-## Implementation Plan
-
-* [Remaining agent work by phase and owner](agent-delivery-phases.md) - Sequences the remaining backlog between Codex implementation and Antigravity emulator validation.
-* [Independent energy display implementation](energy-unit-implementation-plan.md) - Defines a bounded display-only energy preference repair and its regression evidence.
-* [Remaining agent implementation queue](remaining-agent-work-plan.md) - Gives bounded implementation handoffs and the order before one consolidated Antigravity validation.
-* [Remaining implementation execution and consolidated handoff](remaining-implementation-execution.md) - Tracks the authorized implementation phases before one consolidated Antigravity validation assignment.
-* [Shot Timer microphone permission recovery](shot-timer-permission-plan.md) - Defines a bounded permission-flow repair, regression cases, ownership and verification limits.
-
 ## Implementation Report
 
 * [Independent HUD atmosphere unit preferences](atmosphere-unit-preferences.md) - Records independent atmosphere readouts and canonical draft and control preservation.
@@ -26,15 +18,12 @@
 * [Independent Favorites environment unit input](favorites-environment-unit-preferences.md) - Records represented environment drafts, canonical save protection and bounded host evidence.
 * [Localized export and Canvas labels](localized-export-labels.md) - Records PNG and navigation label extraction, Target badge resources and the reviewed guard repair.
 * [Match wind unit presentation](match-wind-unit-preferences.md) - Records qualified Match wind implementation evidence and the remaining actual-dialog validation gap.
+* [Completed implementation and validation record](remaining-implementation-execution.md) - Records completed implementation, qualified validation and retained evidence provenance.
 * [MV temperature and saved profile mass readouts](remaining-unit-readouts.md) - Records independent display units with unchanged canonical data and qualified host evidence.
 * [Shot detector delivered PCM continuity repair](shot-detector-continuity-repair.md) - Defines explicit stream continuity and records bounded gate, timestamp, regression and performance evidence.
 * [Shot timer capture error repair](shot-timer-capture-error-repair.md) - Records owned microphone failure cleanup, localized feedback, software evidence and remaining device coverage.
+* [Shot Timer microphone permission recovery](shot-timer-permission-plan.md) - Records the completed permission-flow repair and its scoped host verification evidence.
 * [Independent Sniper HUD wind speed preference](wind-speed-preference.md) - Records the four-unit HUD readouts, preserved canonical callbacks and bounded regression evidence.
-
-## Playbook
-
-* [Antigravity follow-up assignments by phase](antigravity-followup-phases.md) - Assigns pending emulator validation and evidence collection while keeping production implementation in Codex.
-* [Antigravity localization and device validation handoff](antigravity-validation-plan.md) - Defines an evidence-first native-language and Android device validation assignment without authorizing application changes or device execution.
 
 ## Repair Report
 
@@ -44,6 +33,7 @@
 ## Report
 
 * [Documentation and project skills audit, 2026-10-01](documentation-audit-2026-10-01.md) - Records coverage, evidence, repairs and verification for the phased documentation audit.
+* [Documentation cleanup and verification, 2026-10-28](documentation-audit-2026-10-28.md) - Records completed document retirement, clarified contracts and scoped documentation verification.
 * [Numeric editor recovery across calculation publications](numeric-editor-recovery.md) - Records bounded fixes for editor remounting and pending numeric drafts with separate unit-toggle controls.
 
 ## Verification Report

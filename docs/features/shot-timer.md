@@ -43,7 +43,7 @@ non-microphone security failures do not claim microphone denial. This covers
 synchronous route failures. The later [capture-error repair](../reports/shot-timer-capture-error-repair.md) adds owned asynchronous startup/read failure cleanup and consumable localized feedback. Queued old failures cannot stop a newer capture; retry is explicit. Active recording continues across Home and route unbinding. Device failure injection remains unverified.
 Manual-only fallback and audio-focus policy remain open; see APP-10 in the
 [requirements register](../architecture/implementation-status.md) and the
-[permission repair plan and checkpoint](../reports/shot-timer-permission-plan.md).
+[permission repair report](../reports/shot-timer-permission-plan.md).
 
 The service/controller/ViewModel govern idle, countdown, recording, and finished
 states. Preserve monotonic timing, fallback timestamps, listener cleanup, and

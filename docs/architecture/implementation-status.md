@@ -37,8 +37,13 @@ status: stable
 The prior review used `6df38e4` on 2026-09-17. Current behavior was reconciled
 against `9168d40418ae7f7da5893455d6d7eb831a9a84c1` in the 2026-10-01 source audit;
 Application tests, devices and numerical benchmarks were not run in that audit.
-Documentation repair does not implement the architectural migrations below. These are explicit product/code follow-ups,
-not guarantees satisfied by a passing documentation gate. Owners refer to the
+On 2026-10-28 the user confirmed that all prior implementation plans were
+implemented. Completed planning documents are retired; their old imperative
+queues do not assign new work. This register retains shipped contracts, accepted
+scope limits and dated evidence. Historical NOT_RUN statements do not reopen
+completed implementation, and completion does not turn unexecuted checks into
+fresh PASS results. Proposed architectural changes still require separate scope;
+a passing documentation gate does not implement them. Owners refer to the
 [role workflow](../agent-workflows.md); the parent schedules one writer at a time.
 
 | ID | Implemented behavior and evidence | Open requirement and acceptance evidence |
@@ -87,10 +92,13 @@ the unimplemented application requirements above.
 
 ## Evidence ledger
 
-Test file existence is not a test result. The evidence status column records the
-last actual outcome where available; `NOT RUN` means the test exists but was not
-executed as part of this documentation review. Targeted JVM results below are from
-`6df38e4` on Windows/PowerShell with the project Gradle wrapper.
+Test file existence is not a test result. This ledger contains mixed-date
+evidence: each result applies to its stated capture and scope. Historical
+`NOT RUN` entries do not imply that later implementation remains unfinished.
+Current contracts and scoped acceptance limits belong to the corresponding APP
+row and linked checkpoints. The original targeted JVM results were captured from
+`6df38e4` on Windows/PowerShell with the project Gradle wrapper; later rows identify
+their own evidence. No application tests were rerun for the 2026-10-28 cleanup.
 
 | APP | Existing test classes | Evidence status | Missing acceptance case |
 | :--- | :--- | :--- | :--- |
@@ -111,7 +119,7 @@ executed as part of this documentation review. Targeted JVM results below are fr
 | APP-15 | `OpenMeteoWeatherDataSourceTest`, `SniperViewModelTest` | `NOT RUN` | Selected location, merged permissions/network delivery, freshness/offline and hardware lifecycle. |
 | APP-16 | `MainActivityViewModelTest`, `AddEditProfileViewModelTest` | `NOT RUN` (2026-10-12 static audit) | Per-entry ViewModel lifetime: re-entry with new arguments, pop/clear and process recreation. No navigation-scoping test exists. |
 | APP-17 | `AppModuleRuntimeGraphTest`, `AppModuleKoinTest`, `verify_module_boundaries.ps1` | PASS (2026-10-23): runtime graph 2 cases, real creation test, source gate, 28 production and six test variant graphs; negative import/FQN/edge controls reject violations. | Actual repository lifetimes and 11 roots; guarded service fixtures do not establish Android hardware/provider behavior. |
-| APP-18 | `TargetDatabaseMigrationTest` | `NOT RUN` (2026-10-12 static audit) | Mocked DDL only; `MigrationTestHelper` recovery from exported schemas and fallback scope. |
+| APP-18 | `TargetDatabaseMigrationTest`, `ProfileNameMigrationTest` | Historical `NOT RUN` (2026-10-12 static audit). The later [schema-13 checkpoint](../reports/profile-name-uniqueness.md) records real exported-schema-12 recovery and unchanged-data refusal evidence. | Schema-12 recovery is implemented. Future schema versions need their own migration coverage; device/process-death evidence retains its recorded scope. |
 | APP-19 | `AllLanguagesStringParityTest`, `BallisticTableExporterTest`, `DensityAltitudeDialogTest` | `NOT RUN` (2026-10-12 static audit) | Non-English locale rendering of dialog action and exported PDF labels. |
 | APP-20 | `MainActivityViewModelTest` | Historical resolver PASS only (see route evidence below) | Scheme migration compatibility, exact path matching and OS delivery from browser/other apps. |
 

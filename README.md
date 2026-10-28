@@ -159,16 +159,35 @@ For autonomous AI agents, automated testing harnesses, and CI/CD pipelines:
 
 Use an Android Studio/JDK/SDK combination compatible with the current
 [version catalog](gradle/libs.versions.toml) and [app build configuration](app/build.gradle.kts).
+Native Windows commands use Windows PowerShell 5.1 or PowerShell 7. Bash commands
+require Bash/sh and PowerShell 7 (`pwsh`) for agent scripts. ADB commands require
+Android SDK platform-tools on PATH.
 
-### Gradle Commands
+### Native Windows PowerShell
+
+```powershell
+# Run the localized string parity test
+& ./scripts/agent/run_test.ps1 -Class AllLanguagesStringParityTest -q
+
+# Assemble Debug APK
+& ./gradlew.bat assembleDebug
+```
+
+### Bash
+
 ```bash
 # Run the localized string parity test
 pwsh -NoProfile -File ./scripts/agent/run_test.ps1 -Class AllLanguagesStringParityTest -q
 
 # Assemble Debug APK
 sh ./gradlew assembleDebug
+```
 
-# Install and launch via ADB
+### Install and launch
+
+Run these commands from either shell with an authorized device connected:
+
+```text
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -S -n com.eli.ballisticspec/.MainActivity
 ```

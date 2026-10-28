@@ -147,10 +147,11 @@ the corresponding SKILL.md for operational constraints when interacting with the
 ## 4. Operations and delegation
 
 Read [agent workflows](docs/agent-workflows.md) for supported hosts, prerequisites,
-command syntax, ownership and truthful verification. Use rg to locate symbols;
-when rg is not on PATH, use `Select-String` over `src` paths and exclude `build/`
-outputs, whose long paths break recursive scans. Then read small relevant file
-windows with tools available in the session.
+ownership and verification. Use `rg --files` for filename discovery and `rg` or
+`Select-String` for non-source text, excluding build outputs. Follow the Serena
+protocol below for source symbols and references. If required symbolic tooling
+is unavailable, report the affected source check as NOT_RUN and continue
+independent work. This does not authorize configuration or hook changes.
 
 - Within PowerShell use `& ./scripts/agent/run_test.ps1 -Class <ClassName> -q`.
   Never run unfiltered Gradle tests. Instrumentation requires `-Kind instrumentation`.

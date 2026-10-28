@@ -83,24 +83,19 @@ Reopening or spawning a separate final HIGH reviewer was blocked by the thread
 limit; the parent completed final source/evidence review without claiming a
 separate final approval. No reset, commit or ARTEMIS occurred.
 
-## Focused Antigravity follow-up
+## Historical device-validation scope
 
-Use the exact APK/hash above with the source manifest. Preserve application files
-and existing data; keep evidence outside the checkout. Observe normal Start/Stop,
-Sensitivity close, Home/background continuity, in-app navigation continuity and
-return/rebind. Confirm explicit Stop releases live AppOps capture and foreground
-state. Keep ordinary continuity checks separate from forced-failure validation.
+The original follow-up criteria covered matched-build Start/Stop, Sensitivity,
+Home/navigation continuity, return/rebind and observed AppOps/foreground cleanup.
+Startup and active-capture fault cases required separate evidence for feedback,
+cleanup, retained results, explicit retry and absence of stale failure replay.
+Permission revocation alone did not establish a particular AudioRecord error;
+visible screen state did not establish hardware cleanup.
 
-If a reproducible supported platform fault is available, record whether it is
-startup or active-capture failure, then verify one localized message, cleanup,
-retained result, explicit retry and no replay after rebind. If fault injection is
-unavailable, mark these device cases NOT_RUN or BLOCKED and request a bounded
-harness here. Permission revocation alone does not prove a particular AudioRecord
-error. Do not edit production, silently stop navigation recording, or infer
-hardware cleanup from a screen label. Broader APIs, real audio and device races
-remain separate coverage. Next implementation work follows Phase 3 of the
-[delivery plan](agent-delivery-phases.md).
-
+These criteria are retained as the checkpoint's evidence boundary, not an active
+assignment. The [completion record](remaining-implementation-execution.md) records
+later phase closure. Broader API, real-audio and fault-injection qualifications
+retain their historical scopes.
 
 ## Later detector checkpoint, 2026-10-20
 

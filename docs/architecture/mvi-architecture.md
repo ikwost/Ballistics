@@ -7,6 +7,9 @@ sources:
   - resource: ../../settings.gradle.kts
   - resource: ../../app/src/main/java/com/eli/ballisticspec/AppModule.kt
   - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/Result.kt
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/repository/ImageAcquisitionRepository.kt
+  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/AndroidImageAcquisitionRepository.kt
+  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/util/TargetImageFileHelper.kt
 status: stable
 ---
 

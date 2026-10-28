@@ -9,7 +9,7 @@ sources:
   - resource: ../../core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsPersistenceTest.kt
   - resource: ../../core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepositoryTest.kt
   - resource: ../../core/data/src/test/java/com/eli/ballisticspec/data/repository/DefaultActiveSessionRepositoryTest.kt
-  - resource: agent-delivery-phases.md
+  - resource: remaining-implementation-execution.md
 status: stable
 ---
 

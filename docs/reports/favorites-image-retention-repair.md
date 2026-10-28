@@ -10,7 +10,7 @@ sources:
   - resource: ../../feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileImageCleanupLivenessTest.kt
   - resource: ../../feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileAsyncPublicationTest.kt
   - resource: ../../core/data/src/test/java/com/eli/ballisticspec/data/repository/CleanUpTempImageUseCaseTest.kt
-  - resource: agent-delivery-phases.md
+  - resource: remaining-implementation-execution.md
 status: stable
 ---
 

@@ -1,51 +1,47 @@
 ---
-type: Implementation Plan
-title: Remaining implementation execution and consolidated handoff
-description: Tracks the authorized implementation phases before one consolidated Antigravity validation assignment.
-tags: [planning, implementation, validation, handoff]
+type: Implementation Report
+title: Completed implementation and validation record
+description: Records completed implementation, qualified validation and retained evidence provenance.
+tags: [implementation, validation, history]
 sources:
   - resource: ../../AGENTS.md
-  - resource: agent-delivery-phases.md
-  - resource: antigravity-followup-phases.md
+  - resource: database-prerelease-policy.md
+  - resource: shot-timer-capture-error-repair.md
   - resource: favorites-bullet-weight-units.md
-status: draft
+status: stable
 ---
 
-# Remaining implementation execution and consolidated handoff
+# Completed implementation and validation record
 
-## Authorization and workflow
+## Historical scope
 
-The user authorized the remaining implementation phases on 2026-10-20 with HIGH
-planning/review and fresh MEDIUM execution agents. Work continues here; the user
-does not need to switch CLIs during implementation. Prepare one consolidated
-Antigravity assignment after implementation, selected verification, review and
-artifact pinning. Antigravity supplies independent matched-build validation;
-host results do not replace device evidence.
+All prior implementation plans are complete, as confirmed by the user on
+2026-10-28. This record preserves their dated checkpoints, build identities and
+qualified evidence. It does not assign further implementation or validation.
 
-Keep one repository writer and one Gradle owner. Preserve the existing dirty
-worktree, exact baselines and prior frozen history. No resets, commits or ARTEMIS.
-When delegation is unavailable, state the actual limitation and execution owner;
-never claim an unavailable effort setting. User-approved optional features are
-distinct from the supported behavior below.
+The original work was authorized on 2026-10-20 and used separate implementation,
+review and matched-build validation. Host, device, physical and linguistic
+results retain their recorded scopes. Production-signing deferral and historical
+NOT_RUN limits remain evidence qualifications; they do not reopen the old plans.
 
-## Execution queue
+## Completed batches and recorded evidence
 
-| Order | Batch | Current status |
+| Order | Batch | Recorded completion and scope |
 | :--- | :--- | :--- |
-| 1 | Independent wind-speed consumers: mph, m/s, knots, km/h | HUD implementation/test/HIGH review PASS; explicit-unit Match/Favorites surfaces remain in later unit batches |
+| 1 | Independent wind-speed consumers: mph, m/s, knots, km/h | HUD implementation/test/HIGH review PASS; subsequent Match/Favorites checkpoints are retained below |
 | 2 | Temperature, pressure and altitude consumers | HUD66, Favorites environment157 and node readouts144 selected cases/build/HIGH PASS; see freshness qualifications |
 | 3 | Energy, bullet dimensions and remaining weight presentation/export policy | Dimensions/timer mass/energy HIGH PASS; Match wind qualified PASS with actual dialogs blocked |
 | 4 | Density-altitude rejection feedback and recovery | 52 fresh host cases/build/HIGH PASS |
 | 5 | Remaining user-visible resource extraction and provisional localization | Accepted localization implementation PASS; non-English copy PROVISIONAL_AI; actual Match dialog gaps retained |
 | 6 | Exact deep links and module boundaries | Accepted exact deep-link allowlist HIGH GO; module-boundary isolation HIGH GO-qualified; device gaps retained |
 | 7 | Numerical/performance evidence and changed-source/documentation consolidation | Completed (qualified); routine documentation reconciliation, evidence recovery and packaging completed; publication authorization transferred from Codex to Antigravity; final source scan published via --current-worktree and verified via --check-current |
-| 8 | One pinned-build Antigravity assignment covering pending device cases | Completed (qualified); routine validation completed on device base APK (path and sha256sum confirmed via ADB shell); deep links reconciled via 7 targeted reruns with historical selector/timing causes noted as inferred; observed Match/photo UI states verified while clipboard chronology and camera cancellation cleanup remain REPORTED; physical BLE/acoustic/optical and native-human localization remain external NOT_RUN |
+| 8 | Consolidated matched-build validation | Completed (qualified); routine validation completed on device base APK (path and sha256sum confirmed via ADB shell); deep links reconciled via 7 targeted reruns with historical selector/timing causes noted as inferred; observed Match/photo UI states verified while clipboard chronology and camera cancellation cleanup remain REPORTED; physical BLE/acoustic/optical and native-human localization remain external NOT_RUN |
 | 9 | Development phase closure, R8 minification, and atmospheric readout accessibility | Completed (qualified); release minification and resource shrinking enabled in app/build.gradle.kts and verified on device (app-release.apk SHA-256 6009477B2486F0D692A32A74781CCA2E5A532E24ED9187A09595C36BBE21C5CB, 7,326,307 bytes); atmospheric readout layout repaired in AtmosphericSensorSheet.kt and verified on device across font scales 1.0, 1.3, 2.0; runtime weather fetch confirmed live; production signing and production-release validation DEFERRED BY USER; development phase closed with all qualifications recorded |
 
-## Current continuation checkpoint, 2026-10-21
+## Historical integration checkpoint, 2026-10-21
 
-The [remaining agent queue](remaining-agent-work-plan.md) supplies bounded files,
-resource contracts, ownership and required verification for continuations.
+This dated checkpoint records an intermediate capture; later closure and
+publication entries supersede its build applicability.
 
 The reviewed source checkpoint includes HUD wind/atmosphere, Favorites weight,
 environment and dimensions, MV-temperature readouts and Shot Timer profile mass.
@@ -77,25 +73,21 @@ passed, and AllLanguagesStringParityTest passed four cases. Non-English copy is
 PROVISIONAL_AI; native linguistic review remains NOT_RUN. Resource additions
 postdate the Match APK and require the subsequent rebuilt checkpoint.
 
-Next, finish resource extraction/provisional localization,
-exact deep links/module boundaries and
-numerical/performance/source/documentation consolidation. Prepare one final
-Antigravity assignment afterward; this checkpoint is not an intermediate device
-handoff. Current source-scan publication remains deferred until consolidation.
+The later resource/localization, deep-link/module-boundary and numerical/source
+consolidation checkpoints below supersede this intermediate capture. Their final
+publication and validation evidence is retained separately from this build.
 
-The next History/Target report handoff added 15 structurally reviewed provisional
+The subsequent History/Target report handoff added 15 structurally reviewed provisional
 keys to all 75 discovered files, reaching 798 keys. This resource-only change
 postdates the reviewed guard-repair APK; separate Kotlin integration and rebuilt
-evidence follow. A fresh MEDIUM executor completed the
+evidence were recorded in the later checkpoint. A fresh MEDIUM executor completed the
 [History slice](shot-timer-history-localization.md). Thirty-five fresh selected
 host cases, resource/build gates and HIGH review passed. Its APK is
 `f24c7ed2c55ee3d5076c7d177ac14fcf6e93e38293c5f44e52696a81154fac96`.
-Target report integration follows; the remaining queue continues.
+The later closure entries record completion of the remaining integration.
 
-Each batch requires a bounded plan, actual regression evidence, implementation,
-relevant named checks and HIGH review. Record source/APK applicability and explicit
-limitations. Return to the next queue item after a batch; do not treat one batch
-as completion of all phases.
+Each historical batch retained its own source/APK applicability and explicit
+evidence limitations. These records are not new implementation assignments.
 
 ## Module boundaries, localization, and consolidation checkpoint, 2026-10-23
 
@@ -300,31 +292,30 @@ qualified people or hardware and stay outside agent-only completion claims.
 
 [The first batch](wind-speed-preference.md) has fresh121/121 host PASS and a pinned
 debug APK. Fresh MEDIUM execution returned writer ownership; HIGH source/evidence review passed.
-The next unit batch follows. Do not send this intermediate build to Antigravity as a
-manual mid-task handoff. Existing external validation packets remain historical.
+This was an intermediate build. Existing external validation packets retain
+their historical applicability.
 
 ## Atmosphere HUD implementation checkpoint
 
 [The second batch](atmosphere-unit-preferences.md) has66/66 selected host PASS
 and debug assembly PASS. Fresh MEDIUM execution returned writer ownership;
-HIGH source/evidence review passed. Favorites environmental fields and
-remaining dimensional/output consumers follow before the consolidated handoff.
+HIGH source/evidence review passed. Subsequent consumer and handoff checkpoints
+are recorded in this completion history.
 
 ## Favorites environment implementation checkpoint
 
 [Four environment fields](favorites-environment-unit-preferences.md) now consume
 independent temperature, pressure and wind units while keeping canonical storage.
 Fresh MEDIUM execution passed157 unique selected host cases and debug assembly;
-HIGH review passed. Bullet dimensions, node presentation, remaining output
-consumers and later queue items continue here.
+HIGH review passed. Later consumer checkpoints are retained in this record.
 
 ## Favorites dimension implementation checkpoint
 
 [Twist and bullet length](favorites-bullet-dimension-units.md) now consume the
 independent inch/mm preference. MEDIUM execution passed179 unique selected host
 cases and debug assembly; fresh HIGH review passed on 2026-10-21. This batch reused a MEDIUM agent
-because fresh creation was blocked by the session thread limit. Node presentation,
-energy, remaining outputs and later queue items continue here.
+because fresh creation was blocked by the session thread limit. Subsequent
+consumer evidence is retained in this record.
 
 ## Read-only unit consumers checkpoint
 
@@ -333,4 +324,5 @@ consume their selected units while keeping canonical nodes and selection payload
 MEDIUM execution passed144 selected cases (126 current executions and18 retained
 cached unchanged-source cases), resource gates and debug assembly. Fresh HIGH
 review passed. Fresh execution-agent creation was blocked, so an existing
-MEDIUM agent handled this bounded assignment. Energy and the later queue continue.
+MEDIUM agent handled this bounded assignment. Later energy evidence is retained
+in the completed energy implementation report.

@@ -111,7 +111,7 @@ Debug assembly PASS, exit 0. APK: app/build/outputs/apk/debug/app-debug.apk,
 `c8803002bd423bcede10547da5413d646b55092a74ad7e198177531451954b90`.
 No device installation, instrumentation, ARTEMIS, reset or commit occurred.
 
-## Evidence and remaining work
+## Evidence and historical scope
 
 External evidence: `C:\Users\ikwos\AppData\Local\Temp\detector-continuity-20261020`.
 Exact baselines, behavioral RED reports, final XML/native exits, six frozen
@@ -126,10 +126,10 @@ accuracy, hardware frame-loss recovery, anchor discontinuity policy, capture
 deadlines, native allocation and concurrent pause/emission remain unverified.
 Current numerical source routing must reflect changed hashes; software PASS is
 not scientific calibration. The earlier stopped history is not retrospectively
-approved. Subsequent implementation returns to supported unit/UI/boundary work in
-the [delivery plan](agent-delivery-phases.md).
+approved. The [completion record](remaining-implementation-execution.md)
+preserves subsequent implementation closure and its evidence qualifications.
 
-Antigravity should use this exact APK and source manifest for ordinary recording,
-Stop, background/navigation continuity and retry checks. Synthetic host PCM tests
-do not replace device evidence. Do not infer a hardware dropped-frame test from
-visible recording or manufacture failures by changing production sources.
+The historical device criteria used this exact APK/source manifest for ordinary
+recording, Stop, background/navigation continuity and retry. They are not an active
+assignment. Synthetic host PCM tests do not replace device evidence, and visible
+recording alone does not establish a hardware dropped-frame test.

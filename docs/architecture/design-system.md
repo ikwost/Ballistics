@@ -6,6 +6,7 @@ tags: [architecture, design, text-input]
 sources:
   - resource: ../../core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/components/BallisticUnitTextField.kt
   - resource: ../../core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/components/BallisticSpecTextField.kt
+  - resource: ../../scripts/agent/verify_strings.ps1
 status: stable
 ---
 
@@ -51,13 +52,31 @@ cursor/IME/device lifecycle behavior and the APP-05 migration remain open.
 `core/ui` holds composite components: pickers, wheel picker, bottom sheets,
 trajectory chart and data grid. Feature code still uses many raw `dp` and some
 `Color(0x…)` literals; `SniperHudTheme` is a deliberate feature palette.
-User-visible labels in `DensityAltitudeDialog`, `MovingTargetSpeedDialog`,
-navigation controls, and `BallisticTableExporter` PNG exports are now extracted
-to `core/common` string resources across all 75 discovered locale XML files
-(1,081 keys with structural parity; see [localized export labels](../reports/localized-export-labels.md)
-and APP-19 in [implementation status](implementation-status.md)). Translations remain
-provisional AI pending native-speaker review, and no screenshot-test tooling is
-configured.
+User-facing labels, actions, accessibility descriptions and export prose belong
+in `core/common` string resources; see [localized export labels](../reports/localized-export-labels.md)
+and APP-19 in [implementation status](implementation-status.md). Discover locale
+files and keys when validating instead of prescribing a fixed count. Structural
+parity does not establish native-language approval or rendered layout quality.
+
+### Localization boundaries
+
+- Keep machine identifiers, persistence keys, interchange/CSV schema headers,
+  developer inspection labels and preview-only samples as technical data. A
+  localization change must not silently change a storage or export schema.
+- Keep canonical cartridge designations and deliberately stable unit symbols as
+  technical data, with presentation mapping outside domain models. Do not replace
+  a compact Canvas symbol with a longer explanatory label without checking layout.
+- Put user-facing phrases and format masks in resources, including phrases that
+  contain numeric values, units or punctuation. Preserve placeholder signatures
+  and resource parity across all discovered locales. Editable and machine-readable
+  numerical formatting remains compatible with `Locale.US` parsing.
+- User-facing drill names and proper nouns use resource keys even when their
+  wording is retained across languages; locales can provide appropriate renderings.
+
+Run `verify_strings.ps1` for structural and argument-signature checks after resource
+changes. These rules preserve the applicable policy from the completed string
+audit; its historical migration totals and unsupported blanket PASS claims are
+not current verification.
 
 
 ## Shared education unit contract discovery, 2026-10-13
