@@ -228,7 +228,7 @@ fun ShotTimerRoute(
 @Composable
 fun ShotTimerScreen(
     state: ShotTimerUiState.Ready,
-    liveRmsFlow: kotlinx.coroutines.flow.StateFlow<Float>,
+    liveRmsFlow: kotlinx.coroutines.flow.StateFlow<Float> = kotlinx.coroutines.flow.MutableStateFlow(0f),
     onAction: (ShotTimerUiAction) -> Unit,
     onStartClick: () -> Unit,
     onOpenSensClick: () -> Unit,
@@ -301,7 +301,8 @@ fun ShotTimerScreen(
                 onOpenEnvDialog = { showEnvDialog = true },
                 onOpenLockoutDialog = { showLockoutDialog = true },
                 onOpenParDialog = { showParDialog = true },
-                onOpenSaveDialog = { showSaveDialog = true }
+                onOpenSaveDialog = { showSaveDialog = true },
+                liveRmsFlow = liveRmsFlow
             )
         }
     }

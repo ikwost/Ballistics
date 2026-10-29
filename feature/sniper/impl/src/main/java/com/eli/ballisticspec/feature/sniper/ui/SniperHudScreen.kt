@@ -5,7 +5,7 @@ import com.eli.ballisticspec.core.common.R
 import android.app.Activity
 import android.view.HapticFeedbackConstants
 import android.view.WindowManager
-import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -115,8 +115,9 @@ fun SniperHudScreen(
     }
 
     // Stage timer zero warning haptic
-    LaunchedEffect(uiState.stageTimerSecondsRemaining) {
-        if (uiState.stageTimerSecondsRemaining == 0) {
+    val isTimerAtZero = uiState.stageTimerSecondsRemaining == 0
+    LaunchedEffect(isTimerAtZero) {
+        if (isTimerAtZero) {
             view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         }
     }
@@ -139,13 +140,15 @@ fun SniperHudScreen(
                 )
             }
         ) { innerPadding ->
-            BoxWithConstraints(
+            val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+            val isLandscape = configuration.screenWidthDp > 600 ||
+                configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
-                val isLandscape = maxWidth > 600.dp
-
                 Column(modifier = Modifier.fillMaxSize()) {
                     // Sticky Tactical HUD Header: PRS Stage Timer & Stage Target Switcher
                     StickyTacticalHudHeader(

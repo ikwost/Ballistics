@@ -185,11 +185,17 @@ class SniperViewModel(
                         }
                     }
                 } else {
-                    _uiState.update {
-                        it.copy(
-                            isBarometerAvailable = sensorSnapshot.isBarometerAvailable,
-                            isOrientationAvailable = sensorSnapshot.isOrientationAvailable
-                        )
+                    _uiState.update { current ->
+                        if (current.isBarometerAvailable != sensorSnapshot.isBarometerAvailable ||
+                            current.isOrientationAvailable != sensorSnapshot.isOrientationAvailable
+                        ) {
+                            current.copy(
+                                isBarometerAvailable = sensorSnapshot.isBarometerAvailable,
+                                isOrientationAvailable = sensorSnapshot.isOrientationAvailable
+                            )
+                        } else {
+                            current
+                        }
                     }
                 }
             }
@@ -298,12 +304,11 @@ class SniperViewModel(
         ++wezGeneration
         wezJob?.cancel()
         _uiState.update { current ->
-            current.copy(
-                solution = null,
-                aerodynamicJumpMil = 0f,
-                wezSimulationResult = null,
-                rangeCardTargets = current.rangeCardTargets.map { it.copy(solution = null) }
-            )
+            if (current.wezSimulationResult != null) {
+                current.copy(wezSimulationResult = null)
+            } else {
+                current
+            }
         }
         calculationJob = viewModelScope.launch(defaultDispatcher) {
             delay(30)

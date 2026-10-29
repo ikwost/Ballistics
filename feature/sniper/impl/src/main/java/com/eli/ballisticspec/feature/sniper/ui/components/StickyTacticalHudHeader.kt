@@ -102,9 +102,15 @@ fun StickyTacticalHudHeader(
             if (stageTargets.isNotEmpty()) {
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(start = 8.dp)
                 ) {
-                    items(stageTargets, key = { it.id }) { stageTarget ->
+                    items(
+                        items = stageTargets,
+                        key = { it.id },
+                        contentType = { "stage_target" }
+                    ) { stageTarget ->
                         val isSelected = activeStageTargetId == stageTarget.id
                         FilterChip(
                             selected = isSelected,

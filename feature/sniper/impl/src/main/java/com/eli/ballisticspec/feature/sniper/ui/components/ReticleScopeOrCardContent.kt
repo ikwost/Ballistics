@@ -2,7 +2,8 @@ package com.eli.ballisticspec.feature.sniper.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -84,14 +85,12 @@ fun ReticleScopeOrCardContent(
 
                         Spacer(modifier = Modifier.height(2.dp))
 
-                        BoxWithConstraints(
+                        Box(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .weight(1f),
                             contentAlignment = Alignment.Center
                         ) {
-                            val canvasSize = minOf(maxWidth, maxHeight)
-                            
                             ReticleCanvasView(
                                 reticle = uiState.selectedReticle,
                                 solution = uiState.solution,
@@ -105,7 +104,8 @@ fun ReticleScopeOrCardContent(
                                 stageTargets = uiState.stageTargets,
                                 activeStageTargetId = uiState.activeStageTargetId,
                                 modifier = Modifier
-                                    .size(canvasSize)
+                                    .fillMaxSize()
+                                    .aspectRatio(1f, matchHeightConstraintsFirst = true)
                                     .clip(CircleShape)
                             )
                         }

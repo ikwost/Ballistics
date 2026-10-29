@@ -81,8 +81,8 @@ fun SniperLargeTurretDialView(
         return
     }
     val view = LocalView.current
-    var isElevationDialed by remember(dialedElevationMil) { mutableStateOf(abs(dialedElevationMil) > 0.05f) }
-    var isWindageDialed by remember(dialedWindageMil) { mutableStateOf(abs(dialedWindageMil) > 0.05f) }
+    val isElevationDialed = abs(dialedElevationMil) > 0.05f
+    val isWindageDialed = abs(dialedWindageMil) > 0.05f
 
     val angularUnit = solution?.angularUnit ?: AngularCorrectionUnit.MIL
     val angularUnitLabel = angularUnit.name
@@ -166,7 +166,6 @@ fun SniperLargeTurretDialView(
                     isDialed = isElevationDialed,
                     onToggleDialed = {
                         val nextElev = !isElevationDialed
-                        isElevationDialed = nextElev
                         onUpdateDialedTurret?.invoke(
                             if (nextElev) solution.elevationMil else 0f,
                             if (isWindageDialed) solution.windageMilAvg else 0f
@@ -188,7 +187,6 @@ fun SniperLargeTurretDialView(
                     isDialed = isWindageDialed,
                     onToggleDialed = {
                         val nextWind = !isWindageDialed
-                        isWindageDialed = nextWind
                         onUpdateDialedTurret?.invoke(
                             if (isElevationDialed) solution.elevationMil else 0f,
                             if (nextWind) solution.windageMilAvg else 0f
@@ -234,8 +232,6 @@ fun SniperLargeTurretDialView(
                 if (isElevationDialed || isWindageDialed) {
                     FilledTonalButton(
                         onClick = {
-                            isElevationDialed = false
-                            isWindageDialed = false
                             onUpdateDialedTurret?.invoke(0f, 0f)
                             view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
                         },

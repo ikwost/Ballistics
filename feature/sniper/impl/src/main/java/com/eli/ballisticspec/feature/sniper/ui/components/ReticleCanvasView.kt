@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.model.ReticleDefinition
 import com.eli.ballisticspec.core.model.ReticleElement
@@ -75,14 +76,17 @@ fun ReticleCanvasView(
     val silhouetteColor = MaterialTheme.colorScheme.tertiary
     val holdoverColor = MaterialTheme.colorScheme.primary
     val leadColor = MaterialTheme.colorScheme.secondary
+    val density = LocalDensity.current
 
-    val textPaint = remember(effectiveReticleColor) {
+    val textPaint = remember(effectiveReticleColor, density) {
         Paint().apply {
             color = effectiveReticleColor.copy(alpha = 0.85f).toArgb()
             textAlign = Paint.Align.LEFT
             isAntiAlias = true
+            textSize = with(density) { 9.dp.toPx() }
         }
     }
+    val silhouettePath = remember { Path() }
 
     Surface(
         modifier = modifier
@@ -109,7 +113,6 @@ fun ReticleCanvasView(
             Canvas(modifier = Modifier.fillMaxSize()) {
                 val center = Offset(size.width / 2f + panOffset.x, size.height / 2f + panOffset.y)
                 val ocularRadius = size.minDimension / 2f
-                textPaint.textSize = 9.dp.toPx()
 
                 // Outer Optical Scope Tube Ring (Fixed ocular boundary)
                 drawCircle(
@@ -207,15 +210,15 @@ fun ReticleCanvasView(
                                 drawOval(silhouetteColor.copy(alpha = .22f), topLeft, targetSize)
                                 drawOval(silhouetteColor.copy(alpha = .75f), topLeft, targetSize, style = Stroke(1.2.dp.toPx()))
                             } else {
-                                val path = Path()
+                                silhouettePath.rewind()
                                 for (i in 0 until contour.vertexCount) {
                                     val x = holdX + (contour.vertexX(i) * targetW / 2.0).toFloat()
                                     val y = holdY - (contour.vertexY(i) * targetH / 2.0).toFloat()
-                                    if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                                    if (i == 0) silhouettePath.moveTo(x, y) else silhouettePath.lineTo(x, y)
                                 }
-                                path.close()
-                                drawPath(path, silhouetteColor.copy(alpha = .22f))
-                                drawPath(path, silhouetteColor.copy(alpha = .75f), style = Stroke(1.2.dp.toPx()))
+                                silhouettePath.close()
+                                drawPath(silhouettePath, silhouetteColor.copy(alpha = .22f))
+                                drawPath(silhouettePath, silhouetteColor.copy(alpha = .75f), style = Stroke(1.2.dp.toPx()))
                             }
                         }
                     }

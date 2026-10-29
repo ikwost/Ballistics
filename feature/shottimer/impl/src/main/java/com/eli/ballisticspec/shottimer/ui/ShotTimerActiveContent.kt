@@ -36,7 +36,7 @@ import com.eli.ballisticspec.shottimer.ui.components.ShotTimerLiveDisplay
 import com.eli.ballisticspec.shottimer.ui.components.ShotTimerRifleCard
 import com.eli.ballisticspec.shottimer.ui.components.ShotTimerSetupBar
 import kotlinx.collections.immutable.persistentListOf
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 
 @Composable
 internal fun ShotTimerActiveContent(
@@ -54,7 +54,8 @@ internal fun ShotTimerActiveContent(
     onOpenEnvDialog: () -> Unit,
     onOpenLockoutDialog: () -> Unit,
     onOpenParDialog: () -> Unit,
-    onOpenSaveDialog: () -> Unit
+    onOpenSaveDialog: () -> Unit,
+    liveRmsFlow: StateFlow<Float>? = null
 ) {
     if (state.timerState is TimerState.Stopped) {
         ShotTimerStoppedReview(
@@ -184,6 +185,7 @@ internal fun ShotTimerActiveContent(
                         is TimerState.Recording -> R.string.shot_timer_no_shots_recording
                         else -> R.string.shot_timer_no_shots
                     }),
+                    liveRmsFlow = liveRmsFlow,
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -248,6 +250,7 @@ internal fun ShotTimerActiveContent(
                     is TimerState.Recording -> R.string.shot_timer_no_shots_recording
                     else -> R.string.shot_timer_no_shots
                 }),
+                liveRmsFlow = liveRmsFlow,
                 modifier = Modifier.weight(1f)
             )
 
@@ -292,7 +295,6 @@ private fun ShotTimerScreenLightPreview() {
                 highVisHud = false,
                 availableProfiles = persistentListOf()
             ),
-            liveRmsFlow = MutableStateFlow(0.1f),
             onAction = {},
             onStartClick = {},
             onOpenSensClick = {},
@@ -328,7 +330,6 @@ private fun ShotTimerScreenDarkPreview() {
                 highVisHud = false,
                 availableProfiles = persistentListOf()
             ),
-            liveRmsFlow = MutableStateFlow(0.45f),
             onAction = {},
             onStartClick = {},
             onOpenSensClick = {},
