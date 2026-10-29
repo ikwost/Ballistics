@@ -23,9 +23,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -53,7 +57,8 @@ internal fun ShotHistorySessionCard(
     onDeleteClick: () -> Unit,
     onHitFactorClick: () -> Unit
 ) {
-    var expanded by remember { mutableStateOf(false) }
+    var expanded by rememberSaveable(session.id) { mutableStateOf(false) }
+    val expandAction = stringResource(if (expanded) R.string.btn_collapse_details else R.string.btn_expand_details)
 
     val formattedDate = remember(session.timestampEpochMillis) {
         SimpleDateFormat("MMM dd, yyyy · HH:mm", Locale.getDefault()).format(Date(session.timestampEpochMillis))
@@ -76,6 +81,9 @@ internal fun ShotHistorySessionCard(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("session_card_${session.id}")
+            .semantics {
+                onClick(label = expandAction) { expanded = !expanded; true }
+            }
     ) {
         Column(
             modifier = Modifier
@@ -147,6 +155,18 @@ internal fun ShotHistorySessionCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(expandAction, style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary)
+                Icon(BallisticIcons.ArrowDropDown, contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(24.dp).rotate(if (expanded) 180f else 0f))
             }
 
             AnimatedVisibility(visible = expanded) {

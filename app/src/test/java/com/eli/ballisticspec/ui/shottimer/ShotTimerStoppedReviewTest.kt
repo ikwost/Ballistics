@@ -107,10 +107,20 @@ class ShotTimerStoppedReviewTest {
     @Test fun emptyStopKeepsElapsedSummaryAndControls() {
         rule.setContent { Review(count = 0) }
         assertSingleSummary()
-        rule.onNodeWithText(context.getString(R.string.shot_timer_no_shots)).assertIsDisplayed()
+        rule.onNodeWithText(context.getString(R.string.shot_timer_no_shots_stopped)).assertIsDisplayed()
         rule.onNodeWithTag("review_start").assertIsDisplayed().assertHasClickAction()
     }
 
+@Test fun shortLandscapeInitiallyShowsShotsAndKeepsReviewDetailsReachable() {
+        rule.setContent { Review(count = 6, width = 800, height = 296, landscape = true) }
+        assertSingleSummary()
+        rule.onNodeWithTag("shot_split_review-1").assertIsDisplayed()
+        rule.onNodeWithTag("review_start").assertIsDisplayed().assertHasClickAction()
+        list.performScrollToNode(hasTestTag("review_profile"))
+        rule.onNodeWithTag("review_profile").assertIsDisplayed()
+        list.performScrollToNode(hasTestTag("review_setup"))
+        rule.onNodeWithTag("review_setup").assertIsDisplayed()
+    }
     @Test fun oneShotIsReachable() { rule.setContent { Review(count = 1) }; assertLastAboveControls(1) }
     @Test fun fourShotsAreReachable() { rule.setContent { Review(count = 4) }; assertLastAboveControls(4) }
     @Test fun fiveShotsAreReachable() { rule.setContent { Review(count = 5) }; assertLastAboveControls(5) }

@@ -1192,4 +1192,7 @@
     <string name="exp_gun_type_service_handgun_specs">Active Pick: Service / Duty Handgun\n• Default Caliber: 9mm Luger\n• Sight Height: 0.80\" (Bore to RDS Window)\n• Typical Zero Distance: 15 yd / 25 yd</string>
     <string name="exp_gun_type_concealed_handgun_specs">Active Pick: Concealed Carry Handgun\n• Default Caliber: 9mm Luger\n• Sight Height: 0.60\" (Direct Mount RDS)\n• Typical Zero Distance: 15 yd</string>
     <string name="exp_gun_type_custom_specs">Active Pick: Custom Firearm Platform\n• Default Caliber: User Profile Preset\n• Sight Height: Fully Configurable\n• Typical Zero Distance: Defined in Ballistics Settings</string>
+    <string name="shot_timer_no_shots_countdown">Пригответе се. Засичането започва след звуковия сигнал.</string>
+    <string name="shot_timer_no_shots_recording">Слушане за изстрели…</string>
+    <string name="shot_timer_no_shots_stopped">Не са засечени изстрели по време на това упражнение.</string>
 </resources>

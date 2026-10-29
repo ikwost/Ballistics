@@ -20,8 +20,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.DrillPreset
 import com.eli.ballisticspec.core.model.RangeEnvironment
@@ -177,6 +179,11 @@ internal fun ShotTimerActiveContent(
 
                 ShotSplitTable(
                     splits = state.splits,
+                    emptyMessage = stringResource(when (state.timerState) {
+                        is TimerState.Delay, TimerState.Beep -> R.string.shot_timer_no_shots_countdown
+                        is TimerState.Recording -> R.string.shot_timer_no_shots_recording
+                        else -> R.string.shot_timer_no_shots
+                    }),
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -236,6 +243,11 @@ internal fun ShotTimerActiveContent(
 
             ShotSplitTable(
                 splits = state.splits,
+                emptyMessage = stringResource(when (state.timerState) {
+                    is TimerState.Delay, TimerState.Beep -> R.string.shot_timer_no_shots_countdown
+                    is TimerState.Recording -> R.string.shot_timer_no_shots_recording
+                    else -> R.string.shot_timer_no_shots
+                }),
                 modifier = Modifier.weight(1f)
             )
 

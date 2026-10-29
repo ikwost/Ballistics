@@ -10,6 +10,9 @@ sources:
   - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerStoppedReview.kt
   - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerActiveContent.kt
   - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotSplitTable.kt
+  - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerSetupBar.kt
+  - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerRifleCard.kt
+  - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryCards.kt
 status: stable
 ---
 
@@ -71,33 +74,80 @@ shots retains its elapsed stopped time and saves no draft. The bounded [A07
 service regression](../audits/math/report.md#a07-service-draft-split-aggregation-checkpoint-2026-10-06)
 uses a captured repository payload; existing saved aggregates are not rewritten.
 
+## Timer presentation and saved history
+
+Empty split copy follows the timer state: idle invites starting a drill,
+countdown/beep asks the user to get ready, recording indicates listening, and
+an empty stopped drill reports that no shots were detected during that drill.
+These localized messages describe the current state without changing capture,
+timing or drill transitions.
+
+The horizontal [setup bar](../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerSetupBar.kt)
+keeps its existing chip order and actions. A decorative directional chevron
+appears when the chips overflow, points toward further settings, and points back
+when the end is reached. It follows RTL direction; the scroll container retains
+its accessibility scroll actions. The cue is absent when all chips fit.
+The selected rifle name and caliber detail can wrap, with the detail using
+body-medium typography rather than a single truncated line.
+
+[Saved history cards](../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryCards.kt)
+show localized View Details/Hide text and a chevron, and label the card's
+accessibility click action accordingly. Expansion uses saveable state keyed by
+session ID inside the existing keyed lazy list, retaining expansion across saved
+UI state restoration and lazy-item disposal. This is presentation state;
+stored sessions, report aggregates, sharing, deletion and Hit Factor transfer
+remain unchanged.
+
 ## Stopped results review
 
 The [stopped-only review](../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerStoppedReview.kt)
-measures the full summary and collapses it to total time, shot count and par status
-with Material3 exit-until-collapsed scrolling. The displayed total and par status
-use the stopped elapsed time, including an empty stop. Header drags and the single
-review list share scrolling; profile, setup, cadence chart and shot rows remain
-reachable above fixed controls. In a sufficiently wide landscape window, measured
-content that fits uses two panes with the summary and controls beside the list;
-dragging the summary still scrolls the review.
+measures its full summary and collapses it to total time, shot count and par
+status with Material3 exit-until-collapsed scrolling. Displayed total and par
+status use stopped elapsed time, including an empty stop. Header drags and the
+single review list share scrolling; profile, setup, cadence chart and shot rows
+remain reachable above fixed controls. In a sufficiently wide landscape window,
+when measured content fits, two panes place summary and controls beside the
+review list; dragging the summary still scrolls the review.
 
-When height cannot accommodate the expanded summary and a 48 dp review viewport,
-the review starts compact and moves supplemental metrics into the list. If even
-the compact summary cannot leave that viewport above the controls, it also moves
-into the list. Shared [split headings and rows](../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotSplitTable.kt)
-adapt to available width and text size. Entering the stopped branch starts at the
-beginning, expanded when space permits. Dialogs, ordinary recomposition and saved
-UI state restoration retain the review position; leaving the branch for reset or
-a new run gives the next stopped review fresh state. The
-[screen integration](../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerActiveContent.kt)
+When the expanded summary cannot leave a 48 dp review viewport above controls,
+the review starts compact and moves supplemental metrics into the list.
+Single-pane landscape with less than 480 dp of available review height also
+starts compact. When that compact summary can remain pinned, cadence, headings
+and shots precede supplemental metrics, profile and setup in the same keyed
+list, making results visible sooner. If even the compact summary cannot leave
+the minimum viewport, the summary scrolls in the list too and the existing
+detail-first order remains. Compact summary metrics pair labels and values
+inline and wrap as space requires. Wide two-pane ordering is unchanged.
+
+Shared [split headings and rows](../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotSplitTable.kt)
+retain aligned columns at ordinary phone and wider widths, giving split and
+total values more space than the shot number. Below 280 dp of available row
+width or above 1.3 font scale, rows pair each localized field label with its
+value and omit the detached column headings. Badges use theme label typography
+and can wrap alongside the split value. These are presentation thresholds;
+timing, par classification and aggregates retain their existing calculations.
+
+Entering the stopped branch starts at the beginning, expanded when space permits.
+Dialogs, ordinary recomposition and saved UI state restoration retain review
+position; leaving the branch for reset or a new run gives the next stopped
+review fresh state. The [screen integration](../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerActiveContent.kt)
 preserves scoring handoff and calculation behavior.
 
 [Host composition tests](../../app/src/test/java/com/eli/ballisticspec/ui/shottimer/ShotTimerStoppedReviewTest.kt)
 and [native rendering tests](../../app/src/androidTest/java/com/eli/ballisticspec/ui/shottimer/ShotTimerStoppedReviewDeviceTest.kt)
-use synthetic stopped data. Their scope is layout, gestures and review state;
+use synthetic stopped data. They scope layout, gestures and review state;
 they do not establish acoustic timing accuracy or persistence behavior.
-
+For the 2026-10-29 presentation change, focused host stopped-review tests passed
+13 cases, including initial shot visibility in short landscape and unchanged
+constrained-height RTL/large-text reachability. Focused
+[setup overflow tests](../../app/src/test/java/com/eli/ballisticspec/ui/shottimer/ShotTimerSetupOverflowTest.kt)
+passed three cases covering narrow LTR/RTL last-chip actions and wide no-overflow
+layout. The focused
+[history suite](../../app/src/test/java/com/eli/ballisticspec/ui/ShotTimerHistoryLocalizationTest.kt)
+passed eight cases, including expansion restoration, lazy-item disposal and
+localized click labels; the focused split-localization suite also passed.
+Native device/instrumentation and acoustic checks were not run for this change;
+these host results do not renew earlier device or native-language acceptance.
 
 ## Exact par and direct-input guards, 2026-10-12
 

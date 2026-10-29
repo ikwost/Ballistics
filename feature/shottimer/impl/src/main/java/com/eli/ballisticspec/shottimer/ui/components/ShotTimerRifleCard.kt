@@ -75,8 +75,7 @@ fun ShotTimerRifleCard(
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Clip
                     )
                     val subtitle = if (!displayCaliberName.isNullOrBlank()) {
                         stringResource(R.string.shot_timer_tap_to_change_detail, displayCaliberName)
@@ -85,9 +84,9 @@ fun ShotTimerRifleCard(
                     }
                     Text(
                         text = subtitle,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1
+                        overflow = TextOverflow.Clip
                     )
                 } else {
                     Text(

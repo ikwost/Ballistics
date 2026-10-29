@@ -4,6 +4,8 @@ import android.app.Application
 import android.content.Context
 import android.content.Intent
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.core.app.ApplicationProvider
@@ -12,6 +14,7 @@ import com.eli.ballisticspec.core.model.ShotRecord
 import com.eli.ballisticspec.core.model.ShotTimerSession
 import com.eli.ballisticspec.shottimer.ui.history.*
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -91,6 +94,32 @@ class ShotTimerHistoryLocalizationTest {
     @Test fun oneShotRetainsDrawAndZeroParWithoutInventingIntershotAggregate() = assertShared(session().copy(
         shotCount = 1, bestSplitMillis = 0, averageSplitMillis = 0, parTimeMillis = 0,
         profileName = null, shots = session().shots.take(1)))
+@Test fun expandedSessionSurvivesRestorationAndLazyItemDisposal() {
+        val restoration = StateRestorationTester(rule)
+        val sessions = (1..45).map { session().copy(id = "restore-$it", title = "Drill $it") }.toImmutableList()
+        restoration.setContent {
+            MaterialTheme {
+                ShotTimerHistoryScreen(ShotTimerHistoryUiState.Success(sessions), {}, {})
+            }
+        }
+        val firstCard = rule.onNodeWithTag("session_card_restore-1")
+        firstCard.assert(SemanticsMatcher("localized expand action") {
+            it.config[SemanticsActions.OnClick].label == context.getString(R.string.btn_expand_details)
+        }).performClick()
+        firstCard.assert(SemanticsMatcher("localized collapse action") {
+            it.config[SemanticsActions.OnClick].label == context.getString(R.string.btn_collapse_details)
+        })
+        restoration.emulateSavedInstanceStateRestore()
+        rule.onNodeWithText(context.getString(R.string.shot_timer_detailed_splits)).assertExists()
+        rule.onNode(hasScrollToIndexAction()).performScrollToIndex(44)
+        rule.onNodeWithTag("session_card_restore-1").assertDoesNotExist()
+        rule.onNode(hasScrollToIndexAction()).performScrollToIndex(0)
+        rule.onNodeWithText(context.getString(R.string.shot_timer_detailed_splits)).assertExists()
+        rule.onNodeWithTag("session_card_restore-1").assert(SemanticsMatcher("restored collapse action") {
+            it.config[SemanticsActions.OnClick].label == context.getString(R.string.btn_collapse_details)
+        }).performClick()
+        rule.onNodeWithText(context.getString(R.string.shot_timer_detailed_splits)).assertDoesNotExist()
+    }
     @Test fun actualExpansionAccessibilityDeleteCancelConfirmationAndExactScoringTransfer() {
         val s = session(); val actions = mutableListOf<ShotTimerHistoryUiAction>()
         val scoring = mutableListOf<Triple<Double, Int, String?>>()

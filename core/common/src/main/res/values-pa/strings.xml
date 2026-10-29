@@ -1192,4 +1192,7 @@
     <string name="exp_gun_type_service_handgun_specs">Active Pick: Service / Duty Handgun\n• Default Caliber: 9mm Luger\n• Sight Height: 0.80\" (Bore to RDS Window)\n• Typical Zero Distance: 15 yd / 25 yd</string>
     <string name="exp_gun_type_concealed_handgun_specs">Active Pick: Concealed Carry Handgun\n• Default Caliber: 9mm Luger\n• Sight Height: 0.60\" (Direct Mount RDS)\n• Typical Zero Distance: 15 yd</string>
     <string name="exp_gun_type_custom_specs">Active Pick: Custom Firearm Platform\n• Default Caliber: User Profile Preset\n• Sight Height: Fully Configurable\n• Typical Zero Distance: Defined in Ballistics Settings</string>
+    <string name="shot_timer_no_shots_countdown">ਤਿਆਰ ਹੋ ਜਾਓ। ਬੀਪ ਤੋਂ ਬਾਅਦ ਗੋਲੀਬਾਰੀ ਦੀ ਪਛਾਣ ਸ਼ੁਰੂ ਹੋਵੇਗੀ।</string>
+    <string name="shot_timer_no_shots_recording">ਗੋਲੀਬਾਰੀ ਦੀ ਆਵਾਜ਼ ਸੁਣੀ ਜਾ ਰਹੀ ਹੈ…</string>
+    <string name="shot_timer_no_shots_stopped">ਇਸ ਅਭਿਆਸ ਦੌਰਾਨ ਕੋਈ ਗੋਲੀਬਾਰੀ ਨਹੀਂ ਮਿਲੀ।</string>
 </resources>

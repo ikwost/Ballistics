@@ -105,8 +105,10 @@ fun ShotTimerStoppedReview(
         }.single().measure(Constraints.fixedWidth(listWidth))
         // Short/large-text windows move supplemental metrics into the same list.
         // If compact summary and controls cannot leave 48dp, the compact summary scrolls too.
-        mode.summaryInList = !mode.twoPane && effectiveExpanded.height + effectiveButtons.height + gap + 48.dp.roundToPx() > height
+        val shortLandscape = isLandscape && !mode.twoPane && height < 480.dp.roundToPx()
+        mode.summaryInList = !mode.twoPane && (shortLandscape || effectiveExpanded.height + effectiveButtons.height + gap + 48.dp.roundToPx() > height)
         mode.entireSummaryInList = mode.summaryInList && compact.height + effectiveButtons.height + gap + 48.dp.roundToPx() > height
+        val resultsFirst = shortLandscape && !mode.entireSummaryInList
         if (!mode.twoPane && !mode.summaryInList) {
             val limit = (compact.height - effectiveExpanded.height).coerceAtMost(0).toFloat()
             if (headerState.heightOffsetLimit != limit) {
@@ -132,23 +134,27 @@ fun ShotTimerStoppedReview(
                 item(key = "compact_summary", contentType = "summary") {
                     if (mode.entireSummaryInList) ReviewSummary(state, true, active = { true }, alpha = { 1f })
                 }
-                item(key = "supplemental_metrics", contentType = "metrics") {
-                    if (mode.summaryInList) ReviewSupplementalMetrics(state)
+                fun androidx.compose.foundation.lazy.LazyListScope.reviewDetails() {
+                    item(key = "supplemental_metrics", contentType = "metrics") {
+                        if (mode.summaryInList) ReviewSupplementalMetrics(state)
+                    }
+                    item(key = "profile", contentType = "profile") { profileContent() }
+                    item(key = "setup", contentType = "setup") { setupContent() }
                 }
-                item(key = "profile", contentType = "profile") { profileContent() }
-                item(key = "setup", contentType = "setup") { setupContent() }
+                if (!resultsFirst) reviewDetails()
                 if (state.splits.size >= 2) item(key = "cadence", contentType = "chart") {
                     SplitCadenceSparkline(state.splits, min ?: 0L, max ?: 1L,
                         Modifier.fillMaxWidth().height(spacing.extraLarge).padding(vertical = spacing.extraSmall))
                 }
                 item(key = "headings", contentType = "heading") { ShotSplitHeader() }
                 if (state.splits.isEmpty()) item(key = "empty", contentType = "empty") {
-                    Text(stringResource(R.string.shot_timer_no_shots), Modifier.padding(spacing.regular),
+                        Text(stringResource(R.string.shot_timer_no_shots_stopped), Modifier.padding(spacing.regular),
                         style = MaterialTheme.typography.bodyLarge)
                 }
                 itemsIndexed(state.splits, key = { _, shot -> shot.id }, contentType = { _, _ -> "shot" }) { index, shot ->
                     ShotSplitRow(shot, index, min, max, distinct)
                 }
+                if (resultsFirst) reviewDetails()
             }
         }.single().measure(Constraints.fixed(listWidth, listHeight))
         val header = subcompose("header") {
@@ -204,8 +210,8 @@ private fun ReviewSummary(
         Text(stringResource(if (overPar) R.string.shot_timer_over_par else R.string.shot_timer_finished),
             color = color, style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing.large), verticalArrangement = Arrangement.spacedBy(spacing.small)) {
-            ReviewMetric(stringResource(R.string.shot_timer_col_total_time), String.format(Locale.US, "%.2fs", stopped.totalTimeMillis / 1000.0), color, prominent = !compact)
-            ReviewMetric(stringResource(R.string.shot_timer_shots), state.splits.size.toString(), color)
+            ReviewMetric(stringResource(R.string.shot_timer_col_total_time), String.format(Locale.US, "%.2fs", stopped.totalTimeMillis / 1000.0), color, prominent = !compact, inline = compact)
+            ReviewMetric(stringResource(R.string.shot_timer_shots), state.splits.size.toString(), color, inline = compact)
         }
         if (!compact) ReviewSupplementalMetrics(state)
     }
@@ -214,11 +220,28 @@ private fun ReviewSummary(
 private fun metricTime(millis: Long) = if (millis > 0) String.format(Locale.US, "%.2fs", millis / 1000.0) else "--"
 
 @Composable
-private fun ReviewMetric(label: String, value: String, color: androidx.compose.ui.graphics.Color, prominent: Boolean = false) {
-    Column(Modifier.widthIn(max = if (prominent) 320.dp else 180.dp)) {
-        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value, style = if (prominent) MaterialTheme.typography.displaySmall else MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
-            fontFamily = FontFamily.Monospace, color = color)
+private fun ReviewMetric(
+    label: String,
+    value: String,
+    color: androidx.compose.ui.graphics.Color,
+    prominent: Boolean = false,
+    inline: Boolean = false
+) {
+    if (inline) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(LocalSpacing.current.extraSmall),
+            itemVerticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+        ) {
+            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily.Monospace, color = color)
+        }
+    } else {
+        Column(Modifier.widthIn(max = if (prominent) 320.dp else 180.dp)) {
+            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(value, style = if (prominent) MaterialTheme.typography.displaySmall else MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily.Monospace, color = color)
+        }
     }
 }
 

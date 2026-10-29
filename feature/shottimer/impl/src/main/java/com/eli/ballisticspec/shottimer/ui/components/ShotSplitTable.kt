@@ -5,8 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -24,6 +23,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.Constraints
@@ -37,7 +37,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecEmptyState
@@ -51,7 +50,8 @@ import java.util.Locale
 @Composable
 fun ShotSplitTable(
     splits: ImmutableList<ShotRecord>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    emptyMessage: String = stringResource(R.string.shot_timer_no_shots)
 ) {
     val subsequentSplits = remember(splits) {
         if (splits.size >= 2) splits.drop(1).map { it.splitTimeMillis } else emptyList()
@@ -89,7 +89,7 @@ fun ShotSplitTable(
 
             if (splits.isEmpty()) {
                 BallisticSpecEmptyState(
-                    title = stringResource(R.string.shot_timer_no_shots),
+                    title = emptyMessage,
                     subtitle = "",
                     icon = BallisticIcons.Analytics,
                     modifier = Modifier
@@ -168,6 +168,7 @@ internal fun SplitCadenceSparkline(
 internal fun ShotSplitHeader() {
             // Header Row
             AdaptiveSplitRow(
+                isHeader = true,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp, vertical = 8.dp)
@@ -218,6 +219,7 @@ internal fun ShotSplitRow(shot: ShotRecord, index: Int, minSplit: Long?, maxSpli
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("shot_split_${shot.id}")
+                            .semantics(mergeDescendants = true) {}
                                 .clip(MaterialTheme.shapes.small)
                                 .background(rowBg)
                                 .padding(horizontal = 8.dp, vertical = 8.dp)
@@ -236,8 +238,8 @@ internal fun ShotSplitRow(shot: ShotRecord, index: Int, minSplit: Long?, maxSpli
                                 contentAlignment = Alignment.Center
                             ) {
                                 if (shot.shotNumber == 1) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
+                                    FlowRow(
+                                        itemVerticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.Center
                                     ) {
                                         Text(
@@ -254,7 +256,7 @@ internal fun ShotSplitRow(shot: ShotRecord, index: Int, minSplit: Long?, maxSpli
                                         ) {
                                             Text(
                                                 text = stringResource(R.string.shot_timer_badge_first),
-                                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                                                style = MaterialTheme.typography.labelSmall,
                                                 fontWeight = FontWeight.Bold,
                                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                                                 modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
@@ -265,8 +267,8 @@ internal fun ShotSplitRow(shot: ShotRecord, index: Int, minSplit: Long?, maxSpli
                                     val isBest = hasDistinctSplits && shot.splitTimeMillis == minSplit
                                     val isSlow = hasDistinctSplits && shot.splitTimeMillis == maxSplit
 
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
+                                    FlowRow(
+                                        itemVerticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.Center
                                     ) {
                                         Text(
@@ -285,7 +287,7 @@ internal fun ShotSplitRow(shot: ShotRecord, index: Int, minSplit: Long?, maxSpli
                                             ) {
                                                 Text(
                                                     text = stringResource(R.string.shot_timer_badge_best),
-                                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                                                    style = MaterialTheme.typography.labelSmall,
                                                     fontWeight = FontWeight.Black,
                                                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                                                     modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
@@ -299,7 +301,7 @@ internal fun ShotSplitRow(shot: ShotRecord, index: Int, minSplit: Long?, maxSpli
                                             ) {
                                                 Text(
                                                     text = stringResource(R.string.shot_timer_badge_slow),
-                                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                                                    style = MaterialTheme.typography.labelSmall,
                                                     fontWeight = FontWeight.Black,
                                                     color = MaterialTheme.colorScheme.onErrorContainer,
                                                     modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
@@ -350,23 +352,64 @@ internal fun ShotSplitRow(shot: ShotRecord, index: Int, minSplit: Long?, maxSpli
 }
 
 @Composable
-private fun AdaptiveSplitRow(modifier: Modifier, content: @Composable () -> Unit) {
+private fun AdaptiveSplitRow(
+    modifier: Modifier,
+    isHeader: Boolean = false,
+    content: @Composable () -> Unit
+) {
     val density = LocalDensity.current
-    Layout(content = content, modifier = modifier) { measurables, constraints ->
-        val stacked = constraints.maxWidth < 360.dp.roundToPx() || density.fontScale > 1.3f
-        val widths = if (stacked) List(3) { constraints.maxWidth } else listOf(
-            constraints.maxWidth / 5, constraints.maxWidth * 2 / 5,
-            constraints.maxWidth - constraints.maxWidth / 5 - constraints.maxWidth * 2 / 5)
-        val children = measurables.mapIndexed { index, measurable ->
-            measurable.measure(Constraints.fixedWidth(widths[index]))
+    Layout(content = {
+        content()
+        if (!isHeader) {
+            listOf(R.string.shot_timer_col_shot_num, R.string.shot_timer_split, R.string.shot_timer_col_total_time)
+                .forEachIndexed { index, label ->
+                    Text(
+                        stringResource(label),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = when (index) {
+                            0 -> TextAlign.Start
+                            1 -> TextAlign.Center
+                            else -> TextAlign.End
+                        }
+                    )
+                }
         }
-        val gap = 4.dp.roundToPx()
-        val height = if (stacked) children.sumOf { it.height } + gap * 2 else children.maxOf { it.height }
-        layout(constraints.maxWidth, height) {
-            var cursor = 0
-            children.forEach { child ->
-                child.placeRelative(if (stacked) 0 else cursor, if (stacked) cursor else (height - child.height) / 2)
-                cursor += if (stacked) child.height + gap else child.width
+    }, modifier = modifier) { measurables, constraints ->
+        // Ordinary phone widths retain the same column relationships as wide windows.
+        // Large text and very narrow windows label each field inside its own row.
+        val stacked = constraints.maxWidth < 280.dp.roundToPx() || density.fontScale > 1.3f
+        if (stacked && isHeader) {
+            layout(constraints.maxWidth, 0) {}
+        } else {
+            val numberWidth = constraints.maxWidth * 14 / 100
+            val splitWidth = (constraints.maxWidth - numberWidth) / 2
+            val labelWidth = constraints.maxWidth / 3
+            val widths = if (stacked) List(3) { constraints.maxWidth - labelWidth } else listOf(
+                numberWidth, splitWidth, constraints.maxWidth - numberWidth - splitWidth)
+            val children = measurables.take(3).mapIndexed { index, measurable ->
+                measurable.measure(Constraints.fixedWidth(widths[index]))
+            }
+            val labels = if (stacked) measurables.drop(3).map {
+                it.measure(Constraints.fixedWidth(labelWidth))
+            } else emptyList()
+            val gap = 4.dp.roundToPx()
+            val rowHeights = children.mapIndexed { index, child ->
+                if (stacked) maxOf(child.height, labels[index].height) else child.height
+            }
+            val height = if (stacked) rowHeights.sum() + gap * 2 else children.maxOf { it.height }
+            layout(constraints.maxWidth, height) {
+                var cursor = 0
+                children.forEachIndexed { index, child ->
+                    if (stacked) {
+                        labels[index].placeRelative(0, cursor + (rowHeights[index] - labels[index].height) / 2)
+                        child.placeRelative(labelWidth, cursor + (rowHeights[index] - child.height) / 2)
+                        cursor += rowHeights[index] + gap
+                    } else {
+                        child.placeRelative(cursor, (height - child.height) / 2)
+                        cursor += child.width
+                    }
+                }
             }
         }
     }
