@@ -95,7 +95,10 @@ fun TargetCanvasOverlay(
     state: TargetCanvasState,
     scannerState: TargetCanvasScannerState,
     callbacks: TargetCanvasCallbacks,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    // Null keeps asynchronous URI decoding. A supplied state is owned by the caller;
+    // the same rendering and aspect/error notifications apply to both paths.
+    predecodedBitmapState: TargetBitmapState? = null
 ) {
     val haptic = LocalHapticFeedback.current
     val textMeasurer = rememberTextMeasurer()
@@ -157,7 +160,7 @@ fun TargetCanvasOverlay(
 
     val currentCalibration by rememberUpdatedState(state.calibration)
 
-    val bitmapState = rememberTargetBitmapState(
+    val bitmapState = predecodedBitmapState ?: rememberTargetBitmapState(
         targetImageUri = state.targetImageUri,
         imageRotationDegrees = state.imageRotationDegrees,
         isExternalProcessing = scannerState.isScannerProcessing || scannerState.isImportingPhoto

@@ -56,6 +56,33 @@ fun SniperHudRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    val view = LocalView.current
+
+    // Field Wakelock: Keep screen awake while sniper HUD is active
+    val context = LocalContext.current
+    DisposableEffect(Unit) {
+        val window = (context as? Activity)?.window
+        window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        onDispose {
+            window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+    }
+
+    // Shot simulation TOF haptic cues
+    LaunchedEffect(uiState.isSimulatingShotTof) {
+        if (uiState.isSimulatingShotTof) {
+            view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        }
+    }
+
+    // Stage timer zero warning haptic
+    val isTimerAtZero = uiState.stageTimerSecondsRemaining == 0
+    LaunchedEffect(isTimerAtZero) {
+        if (isTimerAtZero) {
+            view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        }
+    }
+
     SniperHudScreen(
         uiState = uiState,
         onAction = viewModel::onAction,
@@ -94,33 +121,6 @@ fun SniperHudScreen(
         } else 0
     } else targetDistYards
     val unitSymbol = if (isMetric) "m" else "yd"
-
-    val view = LocalView.current
-
-    // Field Wakelock: Keep screen awake while sniper HUD is active
-    val context = LocalContext.current
-    DisposableEffect(Unit) {
-        val window = (context as? Activity)?.window
-        window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        onDispose {
-            window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        }
-    }
-
-    // Shot simulation TOF haptic cues
-    LaunchedEffect(uiState.isSimulatingShotTof) {
-        if (uiState.isSimulatingShotTof) {
-            view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-        }
-    }
-
-    // Stage timer zero warning haptic
-    val isTimerAtZero = uiState.stageTimerSecondsRemaining == 0
-    LaunchedEffect(isTimerAtZero) {
-        if (isTimerAtZero) {
-            view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-        }
-    }
 
     MaterialTheme(
         colorScheme = if (uiState.isNightVisionMode) SniperNightVisionColorScheme else MaterialTheme.colorScheme

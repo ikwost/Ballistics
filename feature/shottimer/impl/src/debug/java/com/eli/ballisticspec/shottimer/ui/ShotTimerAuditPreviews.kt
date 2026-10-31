@@ -6,6 +6,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.tooling.preview.Preview
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
 import com.eli.ballisticspec.core.model.DrillPreset
 import com.eli.ballisticspec.core.model.RangeEnvironment
 import com.eli.ballisticspec.core.model.ShotRecord
@@ -53,10 +54,10 @@ private fun auditState(timerState: TimerState, shots: List<ShotRecord>, parMilli
 
 @Composable
 private fun AuditTimerScreen(state: ShotTimerUiState.Ready, dark: Boolean = false, sensitivity: Boolean = false) {
-    BallisticSpecTheme(darkTheme = dark) {
+    BallisticPreviewEnvironment(darkTheme = dark) {
         ShotTimerScreen(
             state = state,
-            liveRmsFlow = MutableStateFlow(0.55f),
+            liveRmsFlow = androidx.compose.runtime.remember { MutableStateFlow(0.55f) },
             onAction = {},
             onStartClick = {},
             onOpenSensClick = {},
@@ -75,6 +76,20 @@ private fun AuditTimerScreen(state: ShotTimerUiState.Ready, dark: Boolean = fals
 private fun AuditStoppedSixShots() {
     val shots = auditShots(6)
     AuditTimerScreen(auditState(TimerState.Stopped(2320L, shots.size, shots), shots, 3000L))
+}
+
+@Preview(name = "P0 - Stopped six shots - light", widthDp = 360, heightDp = 800, locale = "en", fontScale = 1f)
+@Composable
+private fun PreviewStoppedSixShotsLight() {
+    val shots = auditShots(6)
+    AuditTimerScreen(auditState(TimerState.Stopped(2320L, shots.size, shots), shots, 3000L))
+}
+
+@Preview(name = "P0 - Stopped six shots - dark", widthDp = 360, heightDp = 800, locale = "en", fontScale = 1f)
+@Composable
+private fun PreviewStoppedSixShotsDark() {
+    val shots = auditShots(6)
+    AuditTimerScreen(auditState(TimerState.Stopped(2320L, shots.size, shots), shots, 3000L), dark = true)
 }
 
 @Preview(name = "Audit - Stopped - over par dark", widthDp = 390, heightDp = 844, showBackground = true)

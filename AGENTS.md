@@ -172,6 +172,37 @@ independent work. This does not authorize configuration or hook changes.
 - ARTEMIS is strictly on demand, including its Doctor and UI modes. Do not launch
   it automatically. Never commit without explicit user agreement.
 
+### Compose UI preview verification
+
+When developing or fixing Compose UI, agents MUST use Android CLI's
+`android preview` to visually verify the affected screens or components before
+reporting completion. Read the available `android-cli` skill first.
+
+- Resolve `android` from PATH. On this Windows host, Android Studio also bundles
+  it at `C:\Program Files\Android\Android Studio\plugins\android\resources\android-cli\bin\android.exe`;
+  invoke that executable directly with PowerShell's `&` when PATH lacks it.
+  Check `preview --help` and subcommand help for the installed version. Normal
+  sandbox and approval requirements still apply.
+- Use `android preview list <target>` to discover previews in the affected
+  module, then `android preview render <target> --fqn=<discovered-name>
+  --output=<evidence-directory>` to render the relevant previews. Use the actual
+  module/build reference and discovered fully qualified names; do not guess them.
+- Visually inspect the generated PNGs. Cover the states and configurations
+  relevant to the change, such as compact/expanded widths, light/dark themes,
+  font scaling, or long localized text. Export `--component-tree` when bounds
+  or semantics help diagnose the issue. A successful command alone does not
+  establish that the UI is correct.
+- In UI implementation tasks, add or adapt focused previews with representative
+  state when relevant coverage is missing. Documentation-only tasks must keep
+  application source read-only. If rendering is unavailable or fails, report
+  preview verification as NOT_RUN or FAIL with the reason; preserve diagnostics
+  and continue independent checks. Do not claim visual verification passed.
+- Preview rendering complements the existing checks. Use device/emulator checks
+  and targeted tests for interactions, navigation, keyboard/insets, permissions,
+  hardware, and runtime behavior that static previews cannot establish.
+- Report the target, preview names, inspected configurations, evidence paths,
+  and actual PASS/FAIL/NOT_RUN outcome in the task's verification summary.
+
 ## 5. Specialized roles
 
 Delegate broad independent work when it spans module boundaries, needs specialized

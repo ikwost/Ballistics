@@ -18,6 +18,7 @@ import com.eli.ballisticspec.MainActivityViewModel
 import com.eli.ballisticspec.core.model.*
 import com.eli.ballisticspec.core.ui.AppSnackbarManager
 import com.eli.ballisticspec.domain.repository.ShotTimerRepository
+import com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository
 import com.eli.ballisticspec.domain.usecase.*
 import com.eli.ballisticspec.feature.hitfactor.di.hitFactorFeatureModule
 import com.eli.ballisticspec.feature.hitfactor.ui.*
@@ -110,6 +111,8 @@ internal class HitFactorRouteReentryFixture(val rule: ComposeTestRule) {
         stopKoin()
         startKoin {
             modules(hitFactorFeatureModule, module {
+                // The real navigation drawer resolves this adapter; scoring must never acquire an image.
+                single<ImageAcquisitionRepository> { mockk() }
                 single { CalculateHitFactorUseCase() }
                 single { CalculateTacticalBreakEvenUseCase() }
                 // Same production factory; observing construction is its only added behavior.

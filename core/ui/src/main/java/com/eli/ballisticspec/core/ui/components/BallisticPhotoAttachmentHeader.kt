@@ -41,7 +41,8 @@ fun BallisticPhotoAttachmentHeader(
     onRemoveImage: () -> Unit,
     modifier: Modifier = Modifier,
     title: String = stringResource(R.string.add_picture),
-    description: String = stringResource(R.string.attach_photo_desc)
+    description: String = stringResource(R.string.attach_photo_desc),
+    imagePainter: androidx.compose.ui.graphics.painter.Painter? = null
 ) {
     val haptic = LocalHapticFeedback.current
 
@@ -107,7 +108,14 @@ fun BallisticPhotoAttachmentHeader(
                     .fillMaxWidth()
                     .height(200.dp)
             ) {
-                AsyncImage(
+                if (imagePainter != null) {
+                    androidx.compose.foundation.Image(
+                        painter = imagePainter,
+                        contentDescription = title,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else AsyncImage(
                     model = selectedImageUri,
                     contentDescription = title,
                     contentScale = ContentScale.Crop,

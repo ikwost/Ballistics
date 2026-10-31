@@ -89,6 +89,33 @@ fun HitFactorScreen(
         viewModel.initialize(initialTimeSeconds, initialShotsCount, sessionId)
     }
 
+    val minorLabel = stringResource(R.string.shot_timer_hf_minor_short)
+    val majorLabel = stringResource(R.string.shot_timer_hf_major_short)
+    HitFactorContent(
+        state = state,
+        onAction = viewModel::onAction,
+        onNavigateBack = onNavigateBack,
+        onShare = { score ->
+            val shareText = generateHitFactorShareText(context, score, majorLabel, minorLabel)
+            val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                putExtra(Intent.EXTRA_TEXT, shareText)
+                type = "text/plain"
+            }
+            val shareIntent = Intent.createChooser(sendIntent, context.getString(R.string.shot_timer_hf_share_btn))
+            context.startActivity(shareIntent)
+        },
+        modifier = modifier
+    )
+}
+
+@Composable
+fun HitFactorContent(
+    state: HitFactorUiState,
+    onAction: (HitFactorUiAction) -> Unit,
+    onNavigateBack: () -> Unit,
+    onShare: (HitFactorScore) -> Unit,
+    modifier: Modifier = Modifier
+) {
     BallisticBackground(modifier = modifier) {
         when (val readyState = state) {
             is HitFactorUiState.Loading -> {
@@ -111,16 +138,6 @@ fun HitFactorScreen(
                     )
                 }
 
-                val onShareClick: () -> Unit = {
-                    val shareText = generateHitFactorShareText(context, readyState.score, majorLabel, minorLabel)
-                    val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                        putExtra(Intent.EXTRA_TEXT, shareText)
-                        type = "text/plain"
-                    }
-                    val shareIntent = Intent.createChooser(sendIntent, context.getString(R.string.shot_timer_hf_share_btn))
-                    context.startActivity(shareIntent)
-                }
-
                 Scaffold(
                     topBar = {
                         BallisticSpecTopAppBar(
@@ -130,7 +147,7 @@ fun HitFactorScreen(
                                 BallisticSpecIconButton(
                                     icon = BallisticIcons.Share,
                                     contentDescription = stringResource(R.string.shot_timer_hf_share_btn),
-                                    onClick = onShareClick
+                                    onClick = { onShare(readyState.score) }
                                 )
                             }
                         )
@@ -154,7 +171,7 @@ fun HitFactorScreen(
                             selectedIndex = if (readyState.score.powerFactor == ScoringPowerFactor.MINOR) 0 else 1,
                             onItemSelected = { index ->
                                 val pf = if (index == 0) ScoringPowerFactor.MINOR else ScoringPowerFactor.MAJOR
-                                viewModel.onAction(HitFactorUiAction.SetPowerFactor(pf))
+                                onAction(HitFactorUiAction.SetPowerFactor(pf))
                             },
                             itemLabel = { it.second },
                             modifier = Modifier.fillMaxWidth()
@@ -166,10 +183,10 @@ fun HitFactorScreen(
                             rawTimeString = readyState.rawTimeString,
                             initialTimerSeconds = readyState.initialTimerSeconds,
                             onTimeChange = { newTime ->
-                                viewModel.onAction(HitFactorUiAction.SetStageTime(newTime))
+                                onAction(HitFactorUiAction.SetStageTime(newTime))
                             },
                             onRawTimeChange = { newRawString ->
-                                viewModel.onAction(HitFactorUiAction.SetRawTimeString(newRawString))
+                                onAction(HitFactorUiAction.SetRawTimeString(newRawString))
                             }
                         )
 
@@ -182,12 +199,12 @@ fun HitFactorScreen(
                             totalShots = readyState.score.totalShots,
                             totalHits = readyState.score.totalHits,
                             initialShotsCount = readyState.initialShotsCount,
-                            onIncrementA = { viewModel.onAction(HitFactorUiAction.IncrementA) },
-                            onDecrementA = { viewModel.onAction(HitFactorUiAction.DecrementA) },
-                            onIncrementC = { viewModel.onAction(HitFactorUiAction.IncrementC) },
-                            onDecrementC = { viewModel.onAction(HitFactorUiAction.DecrementC) },
-                            onIncrementD = { viewModel.onAction(HitFactorUiAction.IncrementD) },
-                            onDecrementD = { viewModel.onAction(HitFactorUiAction.DecrementD) }
+                            onIncrementA = { onAction(HitFactorUiAction.IncrementA) },
+                            onDecrementA = { onAction(HitFactorUiAction.DecrementA) },
+                            onIncrementC = { onAction(HitFactorUiAction.IncrementC) },
+                            onDecrementC = { onAction(HitFactorUiAction.DecrementC) },
+                            onIncrementD = { onAction(HitFactorUiAction.IncrementD) },
+                            onDecrementD = { onAction(HitFactorUiAction.DecrementD) }
                         )
 
                         // 5. Penalties & Procedurals Card
@@ -195,12 +212,12 @@ fun HitFactorScreen(
                             misses = readyState.score.misses,
                             noShoots = readyState.score.noShoots,
                             procedurals = readyState.score.procedurals,
-                            onIncrementMisses = { viewModel.onAction(HitFactorUiAction.IncrementMiss) },
-                            onDecrementMisses = { viewModel.onAction(HitFactorUiAction.DecrementMiss) },
-                            onIncrementNoShoots = { viewModel.onAction(HitFactorUiAction.IncrementNoShoot) },
-                            onDecrementNoShoots = { viewModel.onAction(HitFactorUiAction.DecrementNoShoot) },
-                            onIncrementProcedurals = { viewModel.onAction(HitFactorUiAction.IncrementProcedural) },
-                            onDecrementProcedurals = { viewModel.onAction(HitFactorUiAction.DecrementProcedural) }
+                            onIncrementMisses = { onAction(HitFactorUiAction.IncrementMiss) },
+                            onDecrementMisses = { onAction(HitFactorUiAction.DecrementMiss) },
+                            onIncrementNoShoots = { onAction(HitFactorUiAction.IncrementNoShoot) },
+                            onDecrementNoShoots = { onAction(HitFactorUiAction.DecrementNoShoot) },
+                            onIncrementProcedurals = { onAction(HitFactorUiAction.IncrementProcedural) },
+                            onDecrementProcedurals = { onAction(HitFactorUiAction.DecrementProcedural) }
                         )
 
                         // 6. Tactical Insights Card
@@ -209,7 +226,7 @@ fun HitFactorScreen(
                                 score = readyState.score,
                                 tacticalAnalysis = readyState.tacticalAnalysis,
                                 isExpanded = readyState.isTacticalExpanded,
-                                onToggleExpand = { viewModel.onAction(HitFactorUiAction.ToggleTacticalExpand) }
+                                onToggleExpand = { onAction(HitFactorUiAction.ToggleTacticalExpand) }
                             )
                         }
 
@@ -221,7 +238,7 @@ fun HitFactorScreen(
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             OutlinedButton(
-                                onClick = { viewModel.onAction(HitFactorUiAction.ResetScores) },
+                                onClick = { onAction(HitFactorUiAction.ResetScores) },
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Text(stringResource(R.string.shot_timer_hf_reset_btn))

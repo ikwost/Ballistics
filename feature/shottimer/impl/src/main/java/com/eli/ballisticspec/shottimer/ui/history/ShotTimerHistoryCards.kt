@@ -4,6 +4,7 @@ import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -31,6 +32,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -128,23 +130,39 @@ internal fun ShotHistorySessionCard(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Metrics Row
+            // Keep all metrics readable as available width and font size change.
             Surface(
                 shape = MaterialTheme.shapes.small,
                 color = MaterialTheme.colorScheme.surfaceContainer
             ) {
-                Row(
+                BoxWithConstraints(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                        .padding(12.dp)
                 ) {
-                    MetricColumn(stringResource(R.string.shot_timer_col_time), String.format(Locale.US, "%.2fs", session.totalTimeMillis / 1000.0))
-                    MetricColumn(stringResource(R.string.shot_timer_shots), "${session.shotCount}")
-                    MetricColumn(stringResource(R.string.shot_timer_first_shot), String.format(Locale.US, "%.2fs", session.firstShotMillis / 1000.0))
-                    MetricColumn(stringResource(R.string.shot_timer_best_split), String.format(Locale.US, "%.2fs", session.bestSplitMillis / 1000.0))
-                    MetricColumn(stringResource(R.string.shot_timer_avg_split), String.format(Locale.US, "%.2fs", session.averageSplitMillis / 1000.0))
+                    val spacing = 12.dp
+                    val minimumCellWidth = 88.dp * LocalDensity.current.fontScale
+                    val columnCount = ((maxWidth + spacing) / (minimumCellWidth + spacing))
+                        .toInt().coerceIn(1, 5)
+                    val metrics = listOf(
+                        stringResource(R.string.shot_timer_col_time) to String.format(Locale.US, "%.2fs", session.totalTimeMillis / 1000.0),
+                        stringResource(R.string.shot_timer_shots) to "${session.shotCount}",
+                        stringResource(R.string.shot_timer_first_shot) to String.format(Locale.US, "%.2fs", session.firstShotMillis / 1000.0),
+                        stringResource(R.string.shot_timer_best_split) to String.format(Locale.US, "%.2fs", session.bestSplitMillis / 1000.0),
+                        stringResource(R.string.shot_timer_avg_split) to String.format(Locale.US, "%.2fs", session.averageSplitMillis / 1000.0)
+                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(spacing)) {
+                        metrics.chunked(columnCount).forEach { row ->
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing)) {
+                                row.forEach { (label, value) ->
+                                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                                        MetricColumn(label, value)
+                                    }
+                                }
+                                repeat(columnCount - row.size) { Spacer(Modifier.weight(1f)) }
+                            }
+                        }
+                    }
                 }
             }
 

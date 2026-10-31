@@ -170,6 +170,50 @@ fun WezSimulationSheet(
                 lastRequestedTarget == currentTarget &&
                 lastRequestedUncertainties == currentUncertainties
             ) {
+            WezSimulationResultContent(simulationResult, activeViewTab, targetDimensions = currentTarget)
+        }
+
+            WezSimulationControlsSection(
+                selectedPreset = selectedPreset,
+                onSelectPreset = { applyPreset(it) },
+                selectedSilhouette = selectedSilhouette,
+                onSelectSilhouette = { selectedSilhouette = it },
+                aspectAngleDeg = aspectAngleDeg,
+                onAspectAngleChange = { aspectAngleDeg = it; selectedPreset = WezConfidencePreset.CUSTOM },
+                mvSdFps = mvSdFps,
+                onMvSdFpsChange = { mvSdFps = it; selectedPreset = WezConfidencePreset.CUSTOM },
+                rangeSdPercent = rangeSdPercent,
+                onRangeSdPercentChange = { rangeSdPercent = it; selectedPreset = WezConfidencePreset.CUSTOM },
+                windSdMps = windSdMps,
+                onWindSdMpsChange = { windSdMps = it; selectedPreset = WezConfidencePreset.CUSTOM },
+                rifleMoa = rifleMoa,
+                onRifleMoaChange = { rifleMoa = it; selectedPreset = WezConfidencePreset.CUSTOM },
+                bcSdPercent = bcSdPercent,
+                onBcSdPercentChange = { bcSdPercent = it; selectedPreset = WezConfidencePreset.CUSTOM },
+                aimingMethod = aimingMethod,
+                onAimingMethodChange = { aimingMethod = it },
+                terrainClutterEnabled = terrainClutterEnabled,
+                onTerrainClutterEnabledChange = { terrainClutterEnabled = it },
+                onRunSimulation = {
+                    lastRequestedTarget = currentTarget
+                    lastRequestedUncertainties = currentUncertainties
+                    onRunSimulation(currentTarget, currentUncertainties)
+                }
+            )
+        }
+    }
+}
+
+/** Already accepted result visuals; request identity remains owned by WezSimulationSheet. */
+@Composable
+internal fun WezSimulationResultContent(
+    simulationResult: WezSimulationResult,
+    activeViewTab: Int = 0,
+    modifier: Modifier = Modifier,
+    targetDimensions: TargetDimensions = TargetDimensions.GONG_12_INCH
+) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+
                 val hitProb = simulationResult.hitProbabilityPercent
                 val probColor = when {
                     hitProb >= 75f -> MaterialTheme.colorScheme.primary
@@ -233,7 +277,7 @@ fun WezSimulationSheet(
                             0 -> {
                                 Text(text = stringResource(R.string.wez_ellipses_title_format, "50%/90%"), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                                 Spacer(modifier = Modifier.height(6.dp))
-                                WezScatterPlotCanvas(simulationResult = simulationResult, targetDimensions = currentTarget, modifier = Modifier.fillMaxWidth().height(220.dp))
+                        WezScatterPlotCanvas(simulationResult = simulationResult, targetDimensions = targetDimensions, modifier = Modifier.fillMaxWidth().height(220.dp))
                             }
                             1 -> {
                                 Text(text = stringResource(R.string.wez_variance_horizontal_caption), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
@@ -254,35 +298,6 @@ fun WezSimulationSheet(
                         Text(text = stringResource(R.string.wez_variance_fixed_bias_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
-            }
 
-            WezSimulationControlsSection(
-                selectedPreset = selectedPreset,
-                onSelectPreset = { applyPreset(it) },
-                selectedSilhouette = selectedSilhouette,
-                onSelectSilhouette = { selectedSilhouette = it },
-                aspectAngleDeg = aspectAngleDeg,
-                onAspectAngleChange = { aspectAngleDeg = it; selectedPreset = WezConfidencePreset.CUSTOM },
-                mvSdFps = mvSdFps,
-                onMvSdFpsChange = { mvSdFps = it; selectedPreset = WezConfidencePreset.CUSTOM },
-                rangeSdPercent = rangeSdPercent,
-                onRangeSdPercentChange = { rangeSdPercent = it; selectedPreset = WezConfidencePreset.CUSTOM },
-                windSdMps = windSdMps,
-                onWindSdMpsChange = { windSdMps = it; selectedPreset = WezConfidencePreset.CUSTOM },
-                rifleMoa = rifleMoa,
-                onRifleMoaChange = { rifleMoa = it; selectedPreset = WezConfidencePreset.CUSTOM },
-                bcSdPercent = bcSdPercent,
-                onBcSdPercentChange = { bcSdPercent = it; selectedPreset = WezConfidencePreset.CUSTOM },
-                aimingMethod = aimingMethod,
-                onAimingMethodChange = { aimingMethod = it },
-                terrainClutterEnabled = terrainClutterEnabled,
-                onTerrainClutterEnabledChange = { terrainClutterEnabled = it },
-                onRunSimulation = {
-                    lastRequestedTarget = currentTarget
-                    lastRequestedUncertainties = currentUncertainties
-                    onRunSimulation(currentTarget, currentUncertainties)
-                }
-            )
-        }
     }
 }

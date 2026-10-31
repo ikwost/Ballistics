@@ -29,8 +29,8 @@ class WezSheetWithdrawalTest {
         rule.onNodeWithText("Probability of Hit vs Distance (100y - 1500y)").assertDoesNotExist()
         for ((tab, heading) in listOf(
             "Scatter" to "2D Dispersion & 50%/90% Confidence Ellipses",
-            "H-Pareto" to "Horizontal Miss Budget (Pareto Attribution)",
-            "V-Pareto" to "Vertical Miss Budget (Pareto Attribution)")) {
+            "H-Pareto" to "Horizontal modeled variance",
+            "V-Pareto" to "Shown vertical variance components")) {
             rule.onNodeWithText(tab).performScrollTo().performClick()
             rule.onNodeWithText(heading).assertExists()
         }

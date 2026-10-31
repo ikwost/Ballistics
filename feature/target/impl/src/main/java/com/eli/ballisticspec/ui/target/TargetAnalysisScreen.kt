@@ -47,6 +47,7 @@ import com.eli.ballisticspec.ui.target.components.MultiGroupTabBar
 import com.eli.ballisticspec.ui.target.components.TargetAnalysisTopBar
 import com.eli.ballisticspec.ui.target.components.TargetGroupStatsCard
 import com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasCallbacks
+import com.eli.ballisticspec.ui.target.components.canvas.TargetBitmapState
 import com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasOverlay
 import com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasScannerState
 import com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasState
@@ -64,16 +65,37 @@ fun TargetAnalysisRoute(
     viewModel: TargetAnalysisViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val onAction = viewModel::onAction
     val snackbarHostState = remember { SnackbarHostState() }
     val successState = uiState as? TargetAnalysisUiState.Success
     val hasSavedProfiles = successState?.hasSavedProfiles ?: false
+
+    val launcherHolder = if (successState != null) {
+        val launchers = rememberTargetImageLaunchers(
+            onAction = onAction,
+            snackbarHostState = snackbarHostState
+        )
+
+        // Intercept system Back gesture when document scanner editor is active to discard crop mode without exiting app
+        BackHandler(enabled = successState.isScannerMode) {
+            onAction(TargetAnalysisUiAction.DiscardScanner)
+        }
+
+        ObserveUserMessages(
+            messages = successState.userMessages,
+            snackbarHostState = snackbarHostState,
+            onMessageConsumed = { onAction(TargetAnalysisUiAction.MessageConsumed(it)) }
+        )
+
+        launchers
+    } else null
 
     TargetAnalysisScreen(
         uiState = uiState,
         snackbarHostState = snackbarHostState,
         visibleTopBarActions = successState?.visibleTopBarActions ?: TopBarAction.entries,
         hideInlineMetricButtons = successState?.hideInlineMetricButtons ?: true,
-        onAction = viewModel::onAction,
+        onAction = onAction,
         onOpenDrawer = onOpenDrawer,
         onNavigateToFavorites = {
             if (hasSavedProfiles) {
@@ -84,7 +106,11 @@ fun TargetAnalysisRoute(
         },
         onNavigateToBallisticTable = onNavigateToBallisticTable,
         onNavigateToShotTimer = onNavigateToShotTimer,
-        modifier = modifier
+        modifier = modifier,
+        onPickGalleryPhoto = launcherHolder?.onPickGalleryPhoto ?: {},
+        onTakeCameraPhoto = launcherHolder?.onTakeCameraPhoto ?: {},
+        onLaunchMlKitScanner = launcherHolder?.onLaunchMlKitScanner ?: {},
+        isImportingPhoto = launcherHolder?.isImportingPhoto ?: false
     )
 }
 
@@ -102,7 +128,12 @@ fun TargetAnalysisScreen(
     hideInlineMetricButtons: Boolean = false,
     onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null,
-    onNavigateToShotTimer: (() -> Unit)? = null
+    onNavigateToShotTimer: (() -> Unit)? = null,
+    onPickGalleryPhoto: () -> Unit = {},
+    onTakeCameraPhoto: () -> Unit = {},
+    onLaunchMlKitScanner: () -> Unit = {},
+    isImportingPhoto: Boolean = false,
+    predecodedBitmapState: TargetBitmapState? = null
 ) {
     BallisticBackground {
         when (uiState) {
@@ -139,7 +170,12 @@ fun TargetAnalysisScreen(
                     onNavigateToFavorites = onNavigateToFavorites,
                     onNavigateToBallisticTable = onNavigateToBallisticTable,
                     onNavigateToShotTimer = onNavigateToShotTimer,
-                    modifier = modifier
+                    modifier = modifier,
+                    onPickGalleryPhoto = onPickGalleryPhoto,
+                    onTakeCameraPhoto = onTakeCameraPhoto,
+                    onLaunchMlKitScanner = onLaunchMlKitScanner,
+                    isImportingPhoto = isImportingPhoto,
+                    predecodedBitmapState = predecodedBitmapState
                 )
             }
         }
@@ -157,24 +193,13 @@ private fun TargetAnalysisSuccessContent(
     modifier: Modifier = Modifier,
     onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null,
-    onNavigateToShotTimer: (() -> Unit)? = null
+    onNavigateToShotTimer: (() -> Unit)? = null,
+    onPickGalleryPhoto: () -> Unit,
+    onTakeCameraPhoto: () -> Unit,
+    onLaunchMlKitScanner: () -> Unit,
+    isImportingPhoto: Boolean,
+    predecodedBitmapState: TargetBitmapState?
 ) {
-    val launcherHolder = rememberTargetImageLaunchers(
-        onAction = onAction,
-        snackbarHostState = snackbarHostState
-    )
-
-    // Intercept system Back gesture when document scanner editor is active to discard crop mode without exiting app
-    BackHandler(enabled = successState.isScannerMode) {
-        onAction(TargetAnalysisUiAction.DiscardScanner)
-    }
-
-    ObserveUserMessages(
-        messages = successState.userMessages,
-        snackbarHostState = snackbarHostState,
-        onMessageConsumed = { onAction(TargetAnalysisUiAction.MessageConsumed(it)) }
-    )
-
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -184,9 +209,9 @@ private fun TargetAnalysisSuccessContent(
                 showGroupRow = successState.showGroupRow,
                 visibleTopBarActions = visibleTopBarActions,
                 onOpenDrawer = onOpenDrawer,
-                onTakeCameraPhoto = launcherHolder.onTakeCameraPhoto,
-                onPickGalleryPhoto = launcherHolder.onPickGalleryPhoto,
-                onLaunchMlKitScanner = launcherHolder.onLaunchMlKitScanner,
+                onTakeCameraPhoto = onTakeCameraPhoto,
+                onPickGalleryPhoto = onPickGalleryPhoto,
+                onLaunchMlKitScanner = onLaunchMlKitScanner,
                 onAction = onAction,
                 onNavigateToBallisticTable = onNavigateToBallisticTable,
                 onNavigateToFavorites = onNavigateToFavorites,
@@ -260,18 +285,18 @@ private fun TargetAnalysisSuccessContent(
                     )
                 }
 
-                val scannerState = remember(successState, launcherHolder.isImportingPhoto) {
+                val scannerState = remember(successState, isImportingPhoto) {
                     TargetCanvasScannerState(
                         isScannerMode = successState.isScannerMode,
                         scannerQuad = successState.scannerQuad,
                         isMagicColorEnabled = successState.isMagicColorEnabled,
                         isQuadValid = successState.isQuadValid,
                         isScannerProcessing = successState.isScannerProcessing,
-                        isImportingPhoto = launcherHolder.isImportingPhoto
+                        isImportingPhoto = isImportingPhoto
                     )
                 }
 
-                val callbacks = remember(launcherHolder) {
+                val callbacks = remember(onAction, onPickGalleryPhoto, onTakeCameraPhoto, onLaunchMlKitScanner, isImportingPhoto) {
                     TargetCanvasCallbacks(
                         onImageLoadError = { onAction(TargetAnalysisUiAction.ImageLoadFailed(it)) },
                         onAspectRatioMeasured = { onAction(TargetAnalysisUiAction.SetImageAspectRatio(it)) },
@@ -286,9 +311,9 @@ private fun TargetAnalysisSuccessContent(
                         onApproveScanner = { w, h -> onAction(TargetAnalysisUiAction.ApproveScanner(w, h)) },
                         onDiscardScanner = { onAction(TargetAnalysisUiAction.DiscardScanner) },
                         onToggleGrid = { onAction(TargetAnalysisUiAction.ToggleTargetGrid) },
-                        onTakeCameraPhoto = launcherHolder.onTakeCameraPhoto,
-                        onPickGalleryPhoto = launcherHolder.onPickGalleryPhoto,
-                        onLaunchMlKitScanner = launcherHolder.onLaunchMlKitScanner,
+                        onTakeCameraPhoto = onTakeCameraPhoto,
+                        onPickGalleryPhoto = onPickGalleryPhoto,
+                        onLaunchMlKitScanner = onLaunchMlKitScanner,
                         onRotatePhoto = { w, h -> onAction(TargetAnalysisUiAction.RotateTargetImage(w, h)) },
                         onBack = { onAction(TargetAnalysisUiAction.UndoImpact) },
                         onToggleStatsCard = { onAction(TargetAnalysisUiAction.ToggleStatsCard) },
@@ -299,7 +324,8 @@ private fun TargetAnalysisSuccessContent(
                 TargetCanvasOverlay(
                     state = canvasState,
                     scannerState = scannerState,
-                    callbacks = callbacks
+                    callbacks = callbacks,
+                    predecodedBitmapState = predecodedBitmapState
                 )
 
                 val hasShots = successState.impacts.isNotEmpty()

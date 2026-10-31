@@ -51,6 +51,21 @@ fun SettingsRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    SettingsStateContent(
+        uiState = uiState,
+        onAction = viewModel::onAction,
+        onNavigateBack = onNavigateBack,
+        modifier = modifier
+    )
+}
+
+@Composable
+fun SettingsStateContent(
+    uiState: SettingsUiState,
+    onAction: (SettingsUiAction) -> Unit,
+    onNavigateBack: UnitCallback,
+    modifier: Modifier = Modifier
+) {
     when (val state = uiState) {
         is SettingsUiState.Loading -> {
             BallisticBackground {
@@ -85,7 +100,7 @@ fun SettingsRoute(
                             icon = BallisticIcons.Warning,
                             primaryActionText = stringResource(R.string.btn_reset_defaults),
                             onPrimaryAction = {
-                                viewModel.onAction(SettingsUiAction.ConfirmResetToDefaults)
+                                    onAction(SettingsUiAction.ConfirmResetToDefaults)
                             }
                         )
                     }
@@ -95,7 +110,7 @@ fun SettingsRoute(
         is SettingsUiState.Success -> {
             SettingsScreen(
                 uiState = state,
-                onAction = viewModel::onAction,
+                onAction = onAction,
                 onNavigateBack = onNavigateBack,
                 modifier = modifier
             )

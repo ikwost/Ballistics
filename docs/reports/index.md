@@ -25,6 +25,10 @@
 * [Shot Timer microphone permission recovery](shot-timer-permission-plan.md) - Records the completed permission-flow repair and its scoped host verification evidence.
 * [Independent Sniper HUD wind speed preference](wind-speed-preference.md) - Records the four-unit HUD readouts, preserved canonical callbacks and bounded regression evidence.
 
+## Reference
+
+* [Android CLI preview readiness implementation plan](android-preview-readiness-plan.md) - Plans incremental state-driven preview coverage, deterministic fixtures, visual environments, configurations, and runtime boundaries.
+
 ## Repair Report
 
 * [Favorites image retention safety repair](favorites-image-retention-repair.md) - Records removal of unsafe form image deletion, real-file regressions and the remaining cache ownership limits.

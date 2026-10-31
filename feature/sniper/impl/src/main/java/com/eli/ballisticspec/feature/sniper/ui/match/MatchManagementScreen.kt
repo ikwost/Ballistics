@@ -49,6 +49,30 @@ fun MatchManagementScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
+    MatchManagementContent(
+        state = state,
+        onAction = viewModel::onAction,
+        onNavigateBack = onNavigateBack,
+        onLoadStageIntoSniperHud = onLoadStageIntoSniperHud,
+        onCopyExportPayload = { payload ->
+            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            clipboard.setPrimaryClip(
+                ClipData.newPlainText(context.getString(R.string.match_qr_clipboard_label), payload)
+            )
+        },
+        modifier = modifier
+    )
+}
+
+@Composable
+internal fun MatchManagementContent(
+    state: MatchManagementUiState,
+    onAction: (MatchManagementUiAction) -> Unit,
+    onNavigateBack: () -> Unit,
+    onLoadStageIntoSniperHud: (List<TargetEntry>) -> Unit,
+    onCopyExportPayload: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
     BallisticBackground(modifier = modifier) {
         Column(modifier = Modifier.fillMaxSize()) {
             BallisticSpecTopAppBar(
@@ -58,10 +82,10 @@ fun MatchManagementScreen(
                     BallisticSpecIconButton(
                         icon = Icons.Default.QrCodeScanner,
                         contentDescription = stringResource(R.string.match_import_qr_cd),
-                        onClick = { viewModel.onAction(MatchManagementUiAction.OpenImportDialog) }
+                        onClick = { onAction(MatchManagementUiAction.OpenImportDialog) }
                     )
                     IconButton(
-                        onClick = { viewModel.onAction(MatchManagementUiAction.SetCreateSectorDialogVisible(true)) }
+                        onClick = { onAction(MatchManagementUiAction.SetCreateSectorDialogVisible(true)) }
                     ) {
                         Icon(
                             imageVector = Icons.Default.Add,
@@ -74,7 +98,7 @@ fun MatchManagementScreen(
 
             if (state.sectors.isEmpty()) {
                 EmptyMatchView(
-                    onCreateMatch = { viewModel.onAction(MatchManagementUiAction.SetCreateSectorDialogVisible(true)) }
+                    onCreateMatch = { onAction(MatchManagementUiAction.SetCreateSectorDialogVisible(true)) }
                 )
             } else {
                 // Horizontal Match (Sector) Tabs
@@ -99,7 +123,7 @@ fun MatchManagementScreen(
                     state.sectors.forEachIndexed { index, sectorWithStages ->
                         Tab(
                             selected = index == safeIndex,
-                            onClick = { viewModel.onAction(MatchManagementUiAction.SelectSector(sectorWithStages.sector.id)) },
+                            onClick = { onAction(MatchManagementUiAction.SelectSector(sectorWithStages.sector.id)) },
                             text = {
                                 Text(
                                     text = sectorWithStages.sector.name,
@@ -118,13 +142,13 @@ fun MatchManagementScreen(
                     expandedStageIds = state.expandedStageIds,
                     isMetric = state.isMetric,
                     windSpeedUnit = state.windSpeedUnit,
-                    onToggleStageExpanded = { viewModel.onAction(MatchManagementUiAction.ToggleStageExpanded(it)) },
-                    onDeleteSector = { viewModel.onAction(MatchManagementUiAction.DeleteSector(it)) },
-                    onExportSector = { viewModel.onAction(MatchManagementUiAction.ExportSector(it)) },
-                    onAddStage = { viewModel.onAction(MatchManagementUiAction.OpenCreateStageDialog(it)) },
-                    onDeleteStage = { viewModel.onAction(MatchManagementUiAction.DeleteStage(it)) },
-                    onAddTarget = { viewModel.onAction(MatchManagementUiAction.OpenCreateTargetDialog(it)) },
-                    onDeleteTarget = { viewModel.onAction(MatchManagementUiAction.DeleteTargetEntry(it)) },
+                    onToggleStageExpanded = { onAction(MatchManagementUiAction.ToggleStageExpanded(it)) },
+                    onDeleteSector = { onAction(MatchManagementUiAction.DeleteSector(it)) },
+                    onExportSector = { onAction(MatchManagementUiAction.ExportSector(it)) },
+                    onAddStage = { onAction(MatchManagementUiAction.OpenCreateStageDialog(it)) },
+                    onDeleteStage = { onAction(MatchManagementUiAction.DeleteStage(it)) },
+                    onAddTarget = { onAction(MatchManagementUiAction.OpenCreateTargetDialog(it)) },
+                    onDeleteTarget = { onAction(MatchManagementUiAction.DeleteTargetEntry(it)) },
                     onLoadStage = { onLoadStageIntoSniperHud(it) }
                 )
             }
@@ -134,8 +158,8 @@ fun MatchManagementScreen(
     // Dialogs
     if (state.isCreateSectorDialogVisible) {
         CreateSectorDialog(
-            onConfirm = { name -> viewModel.onAction(MatchManagementUiAction.CreateSector(name)) },
-            onDismiss = { viewModel.onAction(MatchManagementUiAction.SetCreateSectorDialogVisible(false)) }
+            onConfirm = { name -> onAction(MatchManagementUiAction.CreateSector(name)) },
+            onDismiss = { onAction(MatchManagementUiAction.SetCreateSectorDialogVisible(false)) }
         )
     }
 
@@ -148,9 +172,9 @@ fun MatchManagementScreen(
             sectorId = targetSectorId,
             suggestedStageName = stringResource(R.string.match_suggested_stage_format, nextStageNum),
             onConfirm = { sectorId, name, timeLimit, desc ->
-                viewModel.onAction(MatchManagementUiAction.CreateStage(sectorId, name, timeLimit, desc, defaultCardName))
+                onAction(MatchManagementUiAction.CreateStage(sectorId, name, timeLimit, desc, defaultCardName))
             },
-            onDismiss = { viewModel.onAction(MatchManagementUiAction.SetCreateStageDialogVisible(false)) }
+            onDismiss = { onAction(MatchManagementUiAction.SetCreateStageDialogVisible(false)) }
         )
     }
 
@@ -164,9 +188,9 @@ fun MatchManagementScreen(
             isMetric = state.isMetric,
             windSpeedUnit = state.windSpeedUnit,
             onConfirm = { cardId, label, dist, inc, az, windSpd, windDir ->
-                viewModel.onAction(MatchManagementUiAction.CreateTargetEntry(cardId, label, dist, inc, az, windSpd, windDir))
+                onAction(MatchManagementUiAction.CreateTargetEntry(cardId, label, dist, inc, az, windSpd, windDir))
             },
-            onDismiss = { viewModel.onAction(MatchManagementUiAction.SetCreateTargetDialogVisible(false)) }
+            onDismiss = { onAction(MatchManagementUiAction.SetCreateTargetDialogVisible(false)) }
         )
     }
 
@@ -176,18 +200,15 @@ fun MatchManagementScreen(
         ExportQrDialog(
             qrBitmap = qrBitmap,
             payload = qrPayload,
-            onCopy = {
-                val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.match_qr_clipboard_label), qrPayload))
-            },
-            onDismiss = { viewModel.onAction(MatchManagementUiAction.DismissExportDialog) }
+            onCopy = { onCopyExportPayload(qrPayload) },
+            onDismiss = { onAction(MatchManagementUiAction.DismissExportDialog) }
         )
     }
 
     if (state.isImportDialogVisible) {
         ImportMatchDialog(
-            onImport = { viewModel.onAction(MatchManagementUiAction.ImportSector(it)) },
-            onDismiss = { viewModel.onAction(MatchManagementUiAction.DismissImportDialog) }
+            onImport = { onAction(MatchManagementUiAction.ImportSector(it)) },
+            onDismiss = { onAction(MatchManagementUiAction.DismissImportDialog) }
         )
     }
 }

@@ -59,19 +59,10 @@ fun AddProfileScreen(
     viewModel: AddEditProfileViewModel = koinViewModel(key = profileId ?: "new_profile")
 ) {
     val context = LocalContext.current
-    val focusManager = LocalFocusManager.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val environmentEditor by viewModel.environmentEditorState.collectAsStateWithLifecycle()
-    val environmentTemperature = environmentEditor.getValue(ProfileEnvironmentUnitEditor.Field.TEMPERATURE)
-    val environmentPressure = environmentEditor.getValue(ProfileEnvironmentUnitEditor.Field.PRESSURE)
-    val environmentPowderTemperature = environmentEditor.getValue(ProfileEnvironmentUnitEditor.Field.POWDER_TEMPERATURE)
-    val environmentCrosswind = environmentEditor.getValue(ProfileEnvironmentUnitEditor.Field.CROSSWIND)
     val dimensions by viewModel.bulletDimensionEditorState.collectAsStateWithLifecycle()
-    val twist = dimensions.getValue(ProfileBulletDimensionEditor.Field.TWIST)
-    val length = dimensions.getValue(ProfileBulletDimensionEditor.Field.LENGTH)
     val weightEditor by viewModel.bulletWeightEditorState.collectAsStateWithLifecycle()
-    // Capture the represented pair for callbacks retained from this composition.
-    val representedWeight = weightEditor
 
     LaunchedEffect(profileId) {
         viewModel.onAction(AddEditProfileUiAction.InitWithProfile(profileId))
@@ -91,15 +82,54 @@ fun AddProfileScreen(
         viewModel.onAction(AddEditProfileUiAction.SetDiscardDialogVisible(true))
     }
 
+
+
+    val imageLaunchers = rememberProfileImageLaunchers(onAction = viewModel::onAction)
+
+    AddProfileContent(
+        uiState = uiState,
+        environmentEditor = environmentEditor,
+        dimensions = dimensions,
+        weightEditor = weightEditor,
+        onAction = viewModel::onAction,
+        onNavigateBack = onNavigateBack,
+        onTakeCameraPhoto = imageLaunchers.onTakeCameraPhoto,
+        onPickGalleryPhoto = imageLaunchers.onPickGalleryPhoto,
+        modifier = modifier
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AddProfileContent(
+    uiState: AddEditProfileUiState,
+    environmentEditor: Map<ProfileEnvironmentUnitEditor.Field, ProfileEnvironmentUnitEditor.Value>,
+    dimensions: Map<ProfileBulletDimensionEditor.Field, ProfileBulletDimensionEditor.Value>,
+    weightEditor: com.eli.ballisticspec.ui.favorites.util.ProfileBulletWeightEditor.State,
+    onAction: (AddEditProfileUiAction) -> Unit,
+    onNavigateBack: () -> Unit,
+    onTakeCameraPhoto: () -> Unit,
+    onPickGalleryPhoto: () -> Unit,
+    modifier: Modifier = Modifier,
+    imagePainter: androidx.compose.ui.graphics.painter.Painter? = null
+) {
+    val focusManager = LocalFocusManager.current
+    val environmentTemperature = environmentEditor.getValue(ProfileEnvironmentUnitEditor.Field.TEMPERATURE)
+    val environmentPressure = environmentEditor.getValue(ProfileEnvironmentUnitEditor.Field.PRESSURE)
+    val environmentPowderTemperature = environmentEditor.getValue(ProfileEnvironmentUnitEditor.Field.POWDER_TEMPERATURE)
+    val environmentCrosswind = environmentEditor.getValue(ProfileEnvironmentUnitEditor.Field.CROSSWIND)
+    val twist = dimensions.getValue(ProfileBulletDimensionEditor.Field.TWIST)
+    val length = dimensions.getValue(ProfileBulletDimensionEditor.Field.LENGTH)
+    // Capture the represented pair for callbacks retained from this composition.
+    val representedWeight = weightEditor
+
     val safeNavigateBack = {
         if (uiState.isModified) {
-            viewModel.onAction(AddEditProfileUiAction.SetDiscardDialogVisible(true))
+            onAction(AddEditProfileUiAction.SetDiscardDialogVisible(true))
         } else {
             onNavigateBack()
         }
     }
-
-    val imageLaunchers = rememberProfileImageLaunchers(onAction = viewModel::onAction)
 
     val nameErrorMessage = uiState.nameErrorResId?.let { stringResource(it) }
     val grainErrorMessage = uiState.grainErrorResId?.let { stringResource(it) }
@@ -147,7 +177,7 @@ fun AddProfileScreen(
                             .padding(horizontal = 16.dp, vertical = 12.dp)
                     ) {
                         BallisticSpecButton(
-                            onClick = { viewModel.onAction(AddEditProfileUiAction.SaveProfile) },
+                            onClick = { onAction(AddEditProfileUiAction.SaveProfile) },
                             text = if (uiState.isEditing) stringResource(R.string.btn_save_changes) else stringResource(R.string.btn_save_profile),
                             icon = BallisticIcons.Save,
                             enabled = uiState.isSaveEnabled,
@@ -174,143 +204,144 @@ fun AddProfileScreen(
             ) {
                 BallisticPhotoAttachmentHeader(
                     selectedImageUri = uiState.selectedImageUri,
-                    onRequestImagePicker = { viewModel.onAction(AddEditProfileUiAction.SetImagePickerSheetVisible(true)) },
-                    onRemoveImage = { viewModel.onAction(AddEditProfileUiAction.RemoveImage) }
+                    imagePainter = imagePainter,
+                    onRequestImagePicker = { onAction(AddEditProfileUiAction.SetImagePickerSheetVisible(true)) },
+                    onRemoveImage = { onAction(AddEditProfileUiAction.RemoveImage) }
                 )
 
                 BallisticFirearmPlatformSection(
                     profileTitle = uiState.profileTitle,
-                    onTitleChange = { viewModel.onAction(AddEditProfileUiAction.TitleChanged(it)) },
+                    onTitleChange = { onAction(AddEditProfileUiAction.TitleChanged(it)) },
                     nameErrorMessage = nameErrorMessage,
                     selectedGunType = uiState.selectedGunType,
-                    onGunTypeSelected = { viewModel.onAction(AddEditProfileUiAction.GunTypeSelected(it)) },
+                    onGunTypeSelected = { onAction(AddEditProfileUiAction.GunTypeSelected(it)) },
                     isMetric = uiState.isMetric,
-                    onToggleMetric = { viewModel.onAction(AddEditProfileUiAction.ToggleMetricSystem) },
-                    onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.PROFILE_IDENTITY)) }
+                    onToggleMetric = { onAction(AddEditProfileUiAction.ToggleMetricSystem) },
+                    onInfoClick = { onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.PROFILE_IDENTITY)) }
                 )
 
                 BallisticOpticsMountingSection(
                     selectedCaliber = uiState.selectedCaliber,
-                    onCaliberSelected = { viewModel.onAction(AddEditProfileUiAction.CaliberSelected(it)) },
+                    onCaliberSelected = { onAction(AddEditProfileUiAction.CaliberSelected(it)) },
                     selectedTurret = uiState.selectedTurret,
-                    onTurretSelected = { viewModel.onAction(AddEditProfileUiAction.TurretSelected(it)) },
+                    onTurretSelected = { onAction(AddEditProfileUiAction.TurretSelected(it)) },
                     selectedRiser = uiState.selectedRiser,
-                    onRiserSelected = { viewModel.onAction(AddEditProfileUiAction.RiserSelected(it)) },
-                    onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.OPTICS_MOUNTING)) }
+                    onRiserSelected = { onAction(AddEditProfileUiAction.RiserSelected(it)) },
+                    onInfoClick = { onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.OPTICS_MOUNTING)) }
                 )
 
                 BallisticDistanceSection(
                     distanceValue = uiState.distanceValue,
-                    onDistanceValueChange = { viewModel.onAction(AddEditProfileUiAction.DistanceChanged(it)) },
+                    onDistanceValueChange = { onAction(AddEditProfileUiAction.DistanceChanged(it)) },
                     distanceErrorMessage = distanceErrorMessage,
                     selectedDistanceUnit = uiState.selectedDistanceUnit,
                     zeroDistanceValue = uiState.zeroDistanceValue,
-                    onZeroDistanceValueChange = { viewModel.onAction(AddEditProfileUiAction.ZeroDistanceChanged(it)) },
+                    onZeroDistanceValueChange = { onAction(AddEditProfileUiAction.ZeroDistanceChanged(it)) },
                     zeroDistanceErrorMessage = zeroDistanceErrorMessage,
-                    onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.DISTANCE_RANGE)) }
+                    onInfoClick = { onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.DISTANCE_RANGE)) }
                 )
 
                 BallisticAmmunitionBallisticsSection(
                     selectedAmmoPreset = uiState.selectedAmmoPreset,
-                    onAmmoPresetSelected = { viewModel.onAction(AddEditProfileUiAction.AmmoPresetSelected(it)) },
+                    onAmmoPresetSelected = { onAction(AddEditProfileUiAction.AmmoPresetSelected(it)) },
                     bulletGrain = representedWeight.text,
                     bulletWeightUnit = representedWeight.unit,
-                    onBulletGrainChange = { viewModel.onAction(AddEditProfileUiAction.BulletWeightTextChanged(
+                    onBulletGrainChange = { onAction(AddEditProfileUiAction.BulletWeightTextChanged(
                         it, representedWeight.unit, representedWeight.generation)) },
                     grainErrorMessage = grainErrorMessage,
                     ballisticCoefficient = uiState.ballisticCoefficient,
-                    onBallisticCoefficientChange = { viewModel.onAction(AddEditProfileUiAction.BcChanged(it)) },
+                    onBallisticCoefficientChange = { onAction(AddEditProfileUiAction.BcChanged(it)) },
                     bcErrorMessage = bcErrorMessage,
                     velocityValue = uiState.velocityValue,
-                    onVelocityValueChange = { viewModel.onAction(AddEditProfileUiAction.VelocityChanged(it)) },
+                    onVelocityValueChange = { onAction(AddEditProfileUiAction.VelocityChanged(it)) },
                     velocityErrorMessage = velocityErrorMessage,
                     isVelocityMps = uiState.isVelocityMps,
                     temperatureUnit = environmentTemperature.unit as com.eli.ballisticspec.core.model.TemperatureUnit,
                     isMvTempTableEnabled = uiState.isMvTempTableEnabled,
-                    onToggleMvTempTable = { viewModel.onAction(AddEditProfileUiAction.ToggleMvTempTable(it)) },
+                    onToggleMvTempTable = { onAction(AddEditProfileUiAction.ToggleMvTempTable(it)) },
                     mvTempTable = uiState.mvTempTable,
-                    onAddMvTempNode = { viewModel.onAction(AddEditProfileUiAction.AddMvTempNode(it)) },
-                    onRemoveMvTempNode = { viewModel.onAction(AddEditProfileUiAction.RemoveMvTempNode(it)) },
-                    onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.AMMUNITION_BALLISTICS)) }
+                    onAddMvTempNode = { onAction(AddEditProfileUiAction.AddMvTempNode(it)) },
+                    onRemoveMvTempNode = { onAction(AddEditProfileUiAction.RemoveMvTempNode(it)) },
+                    onInfoClick = { onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.AMMUNITION_BALLISTICS)) }
                 )
 
                 BallisticSniperZeroSection(
                     zeroTemperatureCelsius = environmentTemperature.text,
                     temperatureUnit = environmentTemperature.symbol,
-                    onZeroTemperatureChange = { viewModel.onAction(AddEditProfileUiAction.EnvironmentTextChanged(
+                    onZeroTemperatureChange = { onAction(AddEditProfileUiAction.EnvironmentTextChanged(
                         ProfileEnvironmentUnitEditor.Field.TEMPERATURE,
                         it, environmentTemperature.unit, environmentTemperature.generation)) },
                     zeroTemperatureErrorMessage = zeroTemperatureErrorMessage,
                     zeroPressureHpa = environmentPressure.text,
                     pressureUnit = environmentPressure.symbol,
-                    onZeroPressureChange = { viewModel.onAction(AddEditProfileUiAction.EnvironmentTextChanged(
+                    onZeroPressureChange = { onAction(AddEditProfileUiAction.EnvironmentTextChanged(
                         ProfileEnvironmentUnitEditor.Field.PRESSURE,
                         it, environmentPressure.unit, environmentPressure.generation)) },
                     zeroPressureErrorMessage = zeroPressureErrorMessage,
                     zeroRelativeHumidityPercent = uiState.zeroRelativeHumidityPercent,
-                    onZeroRelativeHumidityChange = { viewModel.onAction(AddEditProfileUiAction.ZeroHumidityChanged(it)) },
+                    onZeroRelativeHumidityChange = { onAction(AddEditProfileUiAction.ZeroHumidityChanged(it)) },
                     zeroRelativeHumidityErrorMessage = zeroRelativeHumidityErrorMessage,
                     zeroPowderTempCelsius = environmentPowderTemperature.text,
                     powderTemperatureUnit = environmentPowderTemperature.symbol,
-                    onZeroPowderTempChange = { viewModel.onAction(AddEditProfileUiAction.EnvironmentTextChanged(
+                    onZeroPowderTempChange = { onAction(AddEditProfileUiAction.EnvironmentTextChanged(
                         ProfileEnvironmentUnitEditor.Field.POWDER_TEMPERATURE,
                         it, environmentPowderTemperature.unit, environmentPowderTemperature.generation)) },
                     zeroPowderTempErrorMessage = zeroPowderTempErrorMessage,
                     zeroLookAngleDegrees = uiState.zeroLookAngleDegrees,
-                    onZeroLookAngleChange = { viewModel.onAction(AddEditProfileUiAction.ZeroLookAngleChanged(it)) },
+                    onZeroLookAngleChange = { onAction(AddEditProfileUiAction.ZeroLookAngleChanged(it)) },
                     zeroLookAngleErrorMessage = zeroLookAngleErrorMessage,
                     zeroAzimuthDegrees = uiState.zeroAzimuthDegrees,
-                    onZeroAzimuthChange = { viewModel.onAction(AddEditProfileUiAction.ZeroAzimuthChanged(it)) },
+                    onZeroAzimuthChange = { onAction(AddEditProfileUiAction.ZeroAzimuthChanged(it)) },
                     zeroAzimuthErrorMessage = zeroAzimuthErrorMessage,
                     zeroCrosswindMps = environmentCrosswind.text,
                     crosswindUnit = environmentCrosswind.symbol,
-                    onZeroCrosswindChange = { viewModel.onAction(AddEditProfileUiAction.EnvironmentTextChanged(
+                    onZeroCrosswindChange = { onAction(AddEditProfileUiAction.EnvironmentTextChanged(
                         ProfileEnvironmentUnitEditor.Field.CROSSWIND,
                         it, environmentCrosswind.unit, environmentCrosswind.generation)) },
                     zeroCrosswindErrorMessage = zeroCrosswindErrorMessage,
                     zeroOffsetElevationCm = uiState.zeroOffsetElevationCm,
-                    onZeroOffsetElevationChange = { viewModel.onAction(AddEditProfileUiAction.ZeroOffsetElevationChanged(it)) },
+                    onZeroOffsetElevationChange = { onAction(AddEditProfileUiAction.ZeroOffsetElevationChanged(it)) },
                     zeroOffsetElevationErrorMessage = zeroOffsetElevationErrorMessage,
                     zeroOffsetWindageCm = uiState.zeroOffsetWindageCm,
-                    onZeroOffsetWindageChange = { viewModel.onAction(AddEditProfileUiAction.ZeroOffsetWindageChanged(it)) },
+                    onZeroOffsetWindageChange = { onAction(AddEditProfileUiAction.ZeroOffsetWindageChanged(it)) },
                     zeroOffsetWindageErrorMessage = zeroOffsetWindageErrorMessage,
                     zeroHeightInches = uiState.zeroHeightInches,
-                    onZeroHeightChange = { viewModel.onAction(AddEditProfileUiAction.ZeroHeightChanged(it)) },
+                    onZeroHeightChange = { onAction(AddEditProfileUiAction.ZeroHeightChanged(it)) },
                     zeroHeightErrorMessage = zeroHeightErrorMessage,
                     zeroHeightDirection = uiState.zeroHeightDirection,
-                    onZeroHeightDirectionChange = { viewModel.onAction(AddEditProfileUiAction.ZeroHeightDirectionChanged(it)) },
+                    onZeroHeightDirectionChange = { onAction(AddEditProfileUiAction.ZeroHeightDirectionChanged(it)) },
                     zeroOffsetInches = uiState.zeroOffsetInches,
-                    onZeroOffsetChange = { viewModel.onAction(AddEditProfileUiAction.ZeroOffsetChanged(it)) },
+                    onZeroOffsetChange = { onAction(AddEditProfileUiAction.ZeroOffsetChanged(it)) },
                     zeroOffsetErrorMessage = zeroOffsetErrorMessage,
                     zeroOffsetDirection = uiState.zeroOffsetDirection,
-                    onZeroOffsetDirectionChange = { viewModel.onAction(AddEditProfileUiAction.ZeroOffsetDirectionChanged(it)) },
+                    onZeroOffsetDirectionChange = { onAction(AddEditProfileUiAction.ZeroOffsetDirectionChanged(it)) },
                     twistDirection = uiState.twistDirection,
-                    onTwistDirectionSelected = { viewModel.onAction(AddEditProfileUiAction.TwistDirectionSelected(it)) },
+                    onTwistDirectionSelected = { onAction(AddEditProfileUiAction.TwistDirectionSelected(it)) },
                     bulletDimensionUnit = twist.unit,
                     barrelTwistInches = twist.text,
-                    onBarrelTwistChange = { viewModel.onAction(AddEditProfileUiAction.BulletDimensionTextChanged(
+                    onBarrelTwistChange = { onAction(AddEditProfileUiAction.BulletDimensionTextChanged(
                         ProfileBulletDimensionEditor.Field.TWIST, it, twist.unit, twist.generation)) },
                     barrelTwistErrorMessage = barrelTwistErrorMessage,
                     bulletLengthInches = length.text,
-                    onBulletLengthChange = { viewModel.onAction(AddEditProfileUiAction.BulletDimensionTextChanged(
+                    onBulletLengthChange = { onAction(AddEditProfileUiAction.BulletDimensionTextChanged(
                         ProfileBulletDimensionEditor.Field.LENGTH, it, length.unit, length.generation)) },
                     bulletLengthErrorMessage = bulletLengthErrorMessage,
                     stabilityFactor = uiState.stabilityFactor,
                     stabilityClassification = uiState.stabilityClassification,
                     ssfElevation = uiState.ssfElevation,
-                    onSsfElevationChange = { viewModel.onAction(AddEditProfileUiAction.SsfElevationChanged(it)) },
+                    onSsfElevationChange = { onAction(AddEditProfileUiAction.SsfElevationChanged(it)) },
                     ssfElevationErrorMessage = ssfElevationErrorMessage,
                     ssfWindage = uiState.ssfWindage,
-                    onSsfWindageChange = { viewModel.onAction(AddEditProfileUiAction.SsfWindageChanged(it)) },
+                    onSsfWindageChange = { onAction(AddEditProfileUiAction.SsfWindageChanged(it)) },
                     ssfWindageErrorMessage = ssfWindageErrorMessage,
-                    onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.SNIPER_ZERO)) }
+                    onInfoClick = { onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.SNIPER_ZERO)) }
                 )
 
                 BallisticNotesSection(
                     notes = uiState.notes,
-                    onNotesChange = { viewModel.onAction(AddEditProfileUiAction.NotesChanged(it)) },
+                    onNotesChange = { onAction(AddEditProfileUiAction.NotesChanged(it)) },
                     notesErrorMessage = notesErrorMessage,
-                    onInfoClick = { viewModel.onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.NOTES)) }
+                    onInfoClick = { onAction(AddEditProfileUiAction.ShowSectionInfo(ProfileSectionInfo.NOTES)) }
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -319,9 +350,9 @@ fun AddProfileScreen(
 
         AddProfileModals(
             uiState = uiState,
-            onAction = viewModel::onAction,
-            onTakeCameraPhoto = imageLaunchers.onTakeCameraPhoto,
-            onPickGalleryPhoto = imageLaunchers.onPickGalleryPhoto,
+            onAction = onAction,
+            onTakeCameraPhoto = onTakeCameraPhoto,
+            onPickGalleryPhoto = onPickGalleryPhoto,
             onNavigateBack = onNavigateBack
         )
     }
