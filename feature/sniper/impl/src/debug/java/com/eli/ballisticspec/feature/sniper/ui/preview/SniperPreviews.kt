@@ -2,6 +2,8 @@ package com.eli.ballisticspec.feature.sniper.ui.preview
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import com.eli.ballisticspec.core.designsystem.ui.preview.BallisticThemePreviews
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
 import com.eli.ballisticspec.feature.sniper.ui.SniperHudScreen
 import com.eli.ballisticspec.feature.sniper.ui.SniperUiState
@@ -15,6 +17,21 @@ private fun SniperNoSolutionPreview() {
                 targetInput = com.eli.ballisticspec.core.model.SniperTargetInput(distanceMeters = 500f),
                 isMetric = true
             ),
+            onAction = {},
+            onNavigateBack = {},
+            onOpenDrawer = {}
+        )
+    }
+}
+
+@BallisticThemePreviews
+@Composable
+private fun SniperHudScreen_StateMatrix_Preview(
+    @PreviewParameter(SniperHudUiStateProvider::class) state: SniperUiState
+) {
+    BallisticPreviewEnvironment {
+        SniperHudScreen(
+            uiState = state,
             onAction = {},
             onNavigateBack = {},
             onOpenDrawer = {}

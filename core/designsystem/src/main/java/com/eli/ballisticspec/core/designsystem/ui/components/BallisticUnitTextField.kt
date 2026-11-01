@@ -10,6 +10,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import com.eli.ballisticspec.core.designsystem.ui.preview.BallisticThemePreviews
+import com.eli.ballisticspec.core.designsystem.ui.preview.BallisticUnitFieldPresets
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
 
 /**
  * A highly abstracted text field that internally manages the String state while
@@ -90,4 +93,23 @@ fun BallisticUnitTextField(
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
         keyboardActions = keyboardActions
     )
+}
+
+@BallisticThemePreviews
+@Composable
+private fun BallisticUnitTextField_DraftRejection_Preview() {
+    BallisticPreviewEnvironment(darkTheme = false, fullScreen = false) {
+        BallisticUnitTextField(
+            canonicalValue = 850f,
+            onCanonicalValueChange = {},
+            isMetric = true,
+            metricUnitBadge = "m/s",
+            imperialUnitBadge = "fps",
+            metricToImperial = BallisticUnitFieldPresets.velocityMps,
+            imperialToMetric = BallisticUnitFieldPresets.velocityFps,
+            formatDisplay = BallisticUnitFieldPresets.formatVelocity,
+            validateDisplay = BallisticUnitFieldPresets.validatePositive,
+            label = "Muzzle Velocity"
+        )
+    }
 }

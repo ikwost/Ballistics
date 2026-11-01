@@ -18,7 +18,9 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
+import com.eli.ballisticspec.core.designsystem.ui.preview.BallisticThemePreviews
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticMotion
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
 import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
 
 /**
@@ -70,5 +72,16 @@ fun BallisticAnimatedCounter(
                 }
             }
         }
+    }
+}
+
+@BallisticThemePreviews
+@Composable
+private fun BallisticAnimatedCounter_Nominal_Preview() {
+    BallisticPreviewEnvironment(darkTheme = false, fullScreen = false) {
+        BallisticAnimatedCounter(
+            value = "1,420.50 m/s",
+            style = androidx.compose.material3.MaterialTheme.typography.headlineMedium
+        )
     }
 }

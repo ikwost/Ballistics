@@ -1,6 +1,7 @@
 package com.eli.ballisticspec.core.designsystem.ui.components
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -17,8 +18,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-
 import com.eli.ballisticspec.core.designsystem.ui.modifier.bounceClick
+import com.eli.ballisticspec.core.designsystem.ui.preview.BallisticThemePreviews
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
 
 /**
  * Standardized navigation drawer destination item.
@@ -127,4 +129,40 @@ fun BallisticSpecDrawerExpandableItem(
             .padding(vertical = 2.dp)
             .bounceClick(interactionSource = interactionSource, enabled = true)
     )
+}
+
+@BallisticThemePreviews
+@Composable
+private fun BallisticSpecDrawerItem_Active_Preview() {
+    BallisticPreviewEnvironment(darkTheme = false, fullScreen = false) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            BallisticSpecDrawerItem(
+                label = "Target Analysis",
+                icon = BallisticIcons.Target,
+                selected = true,
+                onClick = {}
+            )
+            BallisticSpecDrawerItem(
+                label = "Ballistic Table",
+                icon = BallisticIcons.TableChart,
+                selected = false,
+                onClick = {}
+            )
+        }
+    }
+}
+
+@BallisticThemePreviews
+@Composable
+private fun BallisticSpecDrawerExpandableItem_Expanded_Preview() {
+    BallisticPreviewEnvironment(darkTheme = false, fullScreen = false) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            BallisticSpecDrawerExpandableItem(
+                label = "Ballistic Tools",
+                icon = BallisticIcons.Tune,
+                isExpanded = true,
+                onToggleExpand = {}
+            )
+        }
+    }
 }

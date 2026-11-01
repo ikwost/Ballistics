@@ -31,6 +31,8 @@ import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.modifier.bounceClick
+import com.eli.ballisticspec.core.designsystem.ui.preview.BallisticThemePreviews
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 /**
@@ -193,6 +195,27 @@ private fun BallisticSpecStatCardLightPreview() {
                 unit = "m/s",
                 onInfoClick = {}
             )
+        }
+    }
+}
+
+@BallisticThemePreviews
+@Composable
+private fun BallisticSpecCard_Content_Preview() {
+    BallisticPreviewEnvironment(darkTheme = false, fullScreen = false) {
+        BallisticSpecCard(modifier = Modifier.padding(16.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(
+                    text = "Standard Card Header",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = "BallisticSpec glassmorphic container supporting responsive padding and elevation tokens.",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
         }
     }
 }

@@ -3,7 +3,9 @@ package com.eli.ballisticspec.ui.settings.preview
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import com.eli.ballisticspec.core.common.R
+import com.eli.ballisticspec.core.designsystem.ui.preview.BallisticThemePreviews
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
 import com.eli.ballisticspec.ui.settings.SettingsDialogState
 import com.eli.ballisticspec.ui.settings.SettingsStateContent
@@ -35,3 +37,13 @@ private fun SettingsReadyStatePreview() = SettingsStatePreview(SettingsPreviewFi
 private fun SettingsResetConfirmationPreview() = SettingsStatePreview(
     SettingsPreviewFixtures.defaults.copy(dialogState = SettingsDialogState.ResetConfirmation)
 )
+
+@BallisticThemePreviews
+@Composable
+private fun SettingsScreen_StateMatrix_Preview(
+    @PreviewParameter(SettingsUiStateProvider::class) state: SettingsUiState
+) {
+    BallisticPreviewEnvironment {
+        SettingsStateContent(uiState = state, onAction = {}, onNavigateBack = {})
+    }
+}

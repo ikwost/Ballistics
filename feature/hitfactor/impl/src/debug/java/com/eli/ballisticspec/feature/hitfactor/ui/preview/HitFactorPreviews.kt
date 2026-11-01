@@ -2,6 +2,8 @@ package com.eli.ballisticspec.feature.hitfactor.ui.preview
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import com.eli.ballisticspec.core.designsystem.ui.preview.BallisticThemePreviews
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
 import com.eli.ballisticspec.core.model.HitFactorScore
 import com.eli.ballisticspec.core.model.ScoringPowerFactor
@@ -84,3 +86,13 @@ private fun HitFactorPartialTimePreview() = HitFactorPreview(HitFactorPreviewFix
 @Preview(name = "Hit factor - transferred timer", widthDp = 360, heightDp = 800, locale = "en")
 @Composable
 private fun HitFactorTransferredTimerPreview() = HitFactorPreview(HitFactorPreviewFixtures.transferred)
+
+@BallisticThemePreviews
+@Composable
+private fun HitFactorScreen_StateMatrix_Preview(
+    @PreviewParameter(HitFactorUiStateProvider::class) state: HitFactorUiState
+) {
+    BallisticPreviewEnvironment {
+        HitFactorContent(state = state, onAction = {}, onNavigateBack = {}, onShare = {})
+    }
+}

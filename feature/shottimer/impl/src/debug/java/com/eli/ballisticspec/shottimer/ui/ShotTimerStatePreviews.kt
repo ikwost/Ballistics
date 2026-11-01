@@ -3,6 +3,8 @@ package com.eli.ballisticspec.shottimer.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import com.eli.ballisticspec.core.designsystem.ui.preview.BallisticThemePreviews
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
 import com.eli.ballisticspec.core.model.*
 import com.eli.ballisticspec.domain.usecase.CalculateShotSplitsUseCase
@@ -97,3 +99,25 @@ private fun TimerHistoryEmptyPreview() = TimerHistoryPreview(ShotTimerHistoryUiS
 @Preview(name = "Timer history - populated UTC", widthDp = 360, heightDp = 800, locale = "en")
 @Composable
 private fun TimerHistoryPopulatedPreview() = TimerHistoryPreview(ShotTimerPreviewFixtures.history)
+
+@BallisticThemePreviews
+@Composable
+private fun ShotTimerScreen_StateMatrix_Preview(
+    @PreviewParameter(com.eli.ballisticspec.shottimer.ui.preview.ShotTimerUiStateProvider::class) state: ShotTimerUiState.Ready
+) {
+    BallisticPreviewEnvironment {
+        ShotTimerScreen(
+            state = state,
+            liveRmsFlow = remember { MutableStateFlow(0.55f) },
+            onAction = {},
+            onStartClick = {},
+            onOpenSensClick = {},
+            showSensDialog = false,
+            onDismissSensDialog = {},
+            onShareClick = {},
+            onNavigateBack = {},
+            onNavigateToHistory = {},
+            onNavigateToHitFactor = { _, _, _ -> }
+        )
+    }
+}

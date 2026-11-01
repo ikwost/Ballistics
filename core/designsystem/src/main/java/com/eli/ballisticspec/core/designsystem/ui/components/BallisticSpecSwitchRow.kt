@@ -18,6 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eli.ballisticspec.core.designsystem.ui.preview.BallisticThemePreviews
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
 
 @Composable
 fun BallisticSpecSwitchRow(
@@ -60,5 +62,27 @@ fun BallisticSpecSwitchRow(
             checked = checked,
             onCheckedChange = null
         )
+    }
+}
+
+@BallisticThemePreviews
+@Composable
+private fun BallisticSpecSwitchRow_Toggle_Preview() {
+    BallisticPreviewEnvironment(darkTheme = false, fullScreen = false) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            BallisticSpecSwitchRow(
+                label = "AMOLED Dark Mode",
+                description = "Force true pitch black backgrounds for tactical night vision",
+                checked = true,
+                onCheckedChange = {}
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            BallisticSpecSwitchRow(
+                label = "Transonic Warning",
+                description = "Alert when projectile decays below Mach 1.2",
+                checked = false,
+                onCheckedChange = {}
+            )
+        }
     }
 }

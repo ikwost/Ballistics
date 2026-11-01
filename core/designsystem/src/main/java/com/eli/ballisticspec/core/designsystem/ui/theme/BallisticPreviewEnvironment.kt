@@ -1,5 +1,6 @@
 package com.eli.ballisticspec.core.designsystem.ui.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.LocalAbsoluteTonalElevation
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -10,7 +11,7 @@ import androidx.compose.ui.unit.dp
 /** Visual-only app environment shared by main and debug preview callers. */
 @Composable
 fun BallisticPreviewEnvironment(
-    darkTheme: Boolean,
+    darkTheme: Boolean = isSystemInDarkTheme(),
     modifier: Modifier = Modifier,
     fullScreen: Boolean = true,
     content: @Composable () -> Unit

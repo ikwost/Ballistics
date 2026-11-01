@@ -3,7 +3,9 @@ package com.eli.ballisticspec.ui.favorites.preview
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import com.eli.ballisticspec.core.common.R
+import com.eli.ballisticspec.core.designsystem.ui.preview.BallisticThemePreviews
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
 import com.eli.ballisticspec.core.model.BulletDimensionUnit
 import com.eli.ballisticspec.core.model.BulletWeightUnit
@@ -76,3 +78,11 @@ private fun ProfileDiscardPreview() = ProfileFormPreview(ProfileFormPreviewFixtu
 @Preview(name = "Profile form - precision zero", widthDp = 360, heightDp = 800, locale = "en")
 @Composable
 private fun ProfilePrecisionPreview() = ProfileFormPreview(ProfileFormPreviewFixtures.precision)
+
+@BallisticThemePreviews
+@Composable
+private fun AddProfileScreen_StateMatrix_Preview(
+    @PreviewParameter(FavoritesProfileUiStateProvider::class) form: AddEditProfileUiState
+) {
+    ProfileFormPreview(form = form)
+}

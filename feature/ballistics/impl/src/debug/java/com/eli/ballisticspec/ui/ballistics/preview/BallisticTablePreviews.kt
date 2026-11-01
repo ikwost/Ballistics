@@ -5,7 +5,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import com.eli.ballisticspec.core.common.R
+import com.eli.ballisticspec.core.designsystem.ui.preview.BallisticThemePreviews
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
 import com.eli.ballisticspec.core.model.*
 import com.eli.ballisticspec.core.ui.components.chart.BallisticTrajectoryChart
@@ -108,5 +110,23 @@ private fun BallisticDenseChartPreview() {
 private fun BallisticSummaryPreview() {
     BallisticPreviewEnvironment(darkTheme = false) {
         BallisticSummaryCard(BallisticTablePreviewFixtures.populated)
+    }
+}
+
+@BallisticThemePreviews
+@Composable
+private fun BallisticTableScreen_StateMatrix_Preview(
+    @PreviewParameter(BallisticTableUiStateProvider::class) state: BallisticTableUiState
+) {
+    BallisticPreviewEnvironment {
+        BallisticTableScreen(
+            uiState = state,
+            snackbarHostState = remember { SnackbarHostState() },
+            onNavigateBack = {},
+            onAction = {},
+            onShareTable = {},
+            onShareCsv = {},
+            onNavigateToSniperMode = {}
+        )
     }
 }
