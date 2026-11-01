@@ -26,7 +26,9 @@ if (-not $SkipRender) {
     Write-Host "=== Rendering Previews via Android CLI ===" -ForegroundColor Cyan
     foreach ($mod in $modules) {
         Write-Host "Discovering previews for $mod..." -ForegroundColor Yellow
-        $previews = & $androidCmd preview list $mod
+        $target = if ($mod -match '^\.\?:') { $mod } else { ".?${mod}@debug" }
+        $previews = & $androidCmd preview list $target
+        if ($LASTEXITCODE -ne 0) { throw "Preview discovery failed for $target (exit $LASTEXITCODE)." }
         $fqns = @()
         foreach ($line in $previews) {
             if ($line -match '^[a-zA-Z0-9_\.]+\.[a-zA-Z0-9_]+$') {
@@ -35,11 +37,12 @@ if (-not $SkipRender) {
         }
         if ($fqns.Count -gt 0) {
             Write-Host "Rendering $($fqns.Count) previews in $mod in batch..." -ForegroundColor Yellow
-            $batchArgs = @("preview", "render", $mod, "--output=$OutputDir", "--component-tree", "--daemon")
+            $batchArgs = @("preview", "render", $target, "--output=$OutputDir", "--component-tree", "--daemon")
             foreach ($fqn in $fqns) {
                 $batchArgs += "--fqn=$fqn"
             }
             & $androidCmd $batchArgs
+            if ($LASTEXITCODE -ne 0) { throw "Preview rendering failed for $target (exit $LASTEXITCODE)." }
         } else {
             Write-Host "No previews discovered in $mod." -ForegroundColor Gray
         }
@@ -179,5 +182,6 @@ $html = @"
 </html>
 "@
 
-Set-Content -Path "$OutputDir\index.html" -Value $html -Encoding utf8
+$utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+[System.IO.File]::WriteAllText((Join-Path (Resolve-Path $OutputDir).Path 'index.html'), $html, $utf8NoBom)
 Write-Host "Living Styleguide generated at: $OutputDir\index.html" -ForegroundColor Green

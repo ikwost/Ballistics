@@ -43,8 +43,11 @@ foreach ($mod in $modules) {
     Write-Host "Listing previews for $mod..." -ForegroundColor Gray
     $oldEap = $ErrorActionPreference
     $ErrorActionPreference = "SilentlyContinue"
-    $listOutput = & $androidCmd preview list $mod
+    $target = if ($mod -match '^\.\?:') { $mod } else { ".?${mod}@debug" }
+    $listOutput = & $androidCmd preview list $target
+    $listExitCode = $LASTEXITCODE
     $ErrorActionPreference = $oldEap
+    if ($listExitCode -ne 0) { throw "Preview discovery failed for $target (exit $listExitCode)." }
     foreach ($line in $listOutput) {
         if ($line -match '^[a-zA-Z0-9_\.]+\.([a-zA-Z0-9_]+)$') {
             $registeredPreviews += $matches[1]

@@ -245,10 +245,9 @@ fun MultiTargetRangeCardView(
                                         BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
                                     }
                                 ) {
-                                    Row(
+                                    Column(
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.SpaceBetween
+                                        verticalArrangement = Arrangement.spacedBy(2.dp)
                                     ) {
                                         Text(
                                             text = stringResource(R.string.range_elevation),
@@ -281,10 +280,9 @@ fun MultiTargetRangeCardView(
                                         BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.3f))
                                     }
                                 ) {
-                                    Row(
+                                    Column(
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.SpaceBetween
+                                        verticalArrangement = Arrangement.spacedBy(2.dp)
                                     ) {
                                         Text(
                                             text = stringResource(R.string.range_wind),

@@ -1195,4 +1195,7 @@
     <string name="shot_timer_no_shots_countdown">సిద్ధంగా ఉండండి. బీప్ తర్వాత గుర్తించడం ప్రారంభమవుతుంది.</string>
     <string name="shot_timer_no_shots_recording">తుపాకీ కాల్పుల శబ్దాలను వింటోంది…</string>
     <string name="shot_timer_no_shots_stopped">ఈ సాధన సమయంలో తుపాకీ కాల్పులు గుర్తించబడలేదు.</string>
+    <string name="action_discard">మార్పులను విస్మరించండి</string>
+    <string name="exp_turret_moa_specs_format">ప్రస్తుత ఎంపిక: %1$s\n• ఒక్కో క్లిక్ విలువ: %2$s MOA\n• తాకే బిందువు స్థానభ్రంశం: %3$s in / 100 yd (%4$s cm / 100 m)</string>
+    <string name="exp_turret_mil_specs_format">ప్రస్తుత ఎంపిక: %1$s\n• ఒక్కో క్లిక్ విలువ: %2$s mrad\n• తాకే బిందువు స్థానభ్రంశం: %3$s cm / 100 m (%4$s in / 100 yd)</string>
 </resources>

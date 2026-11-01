@@ -73,7 +73,7 @@ private fun ProfileSavingPreview() = ProfileFormPreview(ProfileFormPreviewFixtur
 
 @Preview(name = "Profile form - dirty discard", widthDp = 360, heightDp = 800, locale = "en")
 @Composable
-private fun ProfileDiscardPreview() = ProfileFormPreview(ProfileFormPreviewFixtures.discard)
+internal fun ProfileDiscardPreview() = ProfileFormPreview(ProfileFormPreviewFixtures.discard)
 
 @Preview(name = "Profile form - precision zero", widthDp = 360, heightDp = 800, locale = "en")
 @Composable

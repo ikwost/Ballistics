@@ -37,7 +37,7 @@ private fun WeatherSheetPreview(fetching: Boolean, error: UiText?) {
 
 @Preview(name = "Weather sheet fetching", widthDp = 360, heightDp = 1100, locale = "en")
 @Composable
-private fun SniperWeatherSheetLoadingPreview() = WeatherSheetPreview(fetching = true, error = null)
+internal fun SniperWeatherSheetLoadingPreview() = WeatherSheetPreview(fetching = true, error = null)
 
 @Preview(name = "Weather sheet error", widthDp = 360, heightDp = 1100, locale = "en")
 @Composable

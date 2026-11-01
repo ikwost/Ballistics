@@ -88,7 +88,7 @@ class AddProfileContentTest {
         var backs = 0
         rule.setContent { Content(form.copy(showDiscardDialog = true), onAction = { actions += it }, onBack = { backs++ }) }
 
-        rule.onNodeWithText(context.getString(R.string.delete)).performClick()
+        rule.onNodeWithText(context.getString(R.string.action_discard)).performClick()
         assertEquals(listOf(AddEditProfileUiAction.SetDiscardDialogVisible(false), AddEditProfileUiAction.DiscardDraft), actions)
         assertEquals(1, backs)
     }

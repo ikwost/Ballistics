@@ -7,6 +7,10 @@ sources:
   - resource: ../../core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/components/BallisticUnitTextField.kt
   - resource: ../../core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/components/BallisticSpecTextField.kt
   - resource: ../../scripts/agent/verify_strings.ps1
+  - resource: ../../core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/picker/ParameterExplanation.kt
+  - resource: ../../core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/theme/BallisticPreviewEnvironment.kt
+  - resource: ../../core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/preview/BallisticMultiPreviews.kt
+  - resource: ../../core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/preview/BallisticUnitFieldPresets.kt
 status: stable
 ---
 
@@ -97,7 +101,8 @@ The [educational copy execution review](../audits/math/reference/educational-cop
 records194 PASS across PhysicalCopy6, ResourcePresentationSemantic7,
 StringParity4, DistanceWithdrawal118 and DistanceCaller59. At that 2026-10-19
 checkpoint, all 75 discovered locale XML files had 761 keys with structural parity
-(later expanded to 1,081 keys across all 75 locale files as documented in
+(now expanded to 1,196 keys across all 75 locale files as checked by
+`verify_strings.ps1` on 2026-11-01; see also
 [implementation status](implementation-status.md)). Exactly two owned copy
 bodies changed and one localized format key was added per file; only eight
 supported CALIBER callbacks changed in Kotlin. Gun presets describe baseline
@@ -122,3 +127,25 @@ reset keys and units still reconcile. The String API, finite-conversion rejectio
 and validation/emission policy remain unchanged. No arbitrary callback-version or
 device cursor guarantee follows. New controlled composition7 plus existing
 boundary12, screen9 and ViewModel34 tests pass; matched device retesting is pending.
+
+## Current education and preview infrastructure, 2026-11-01
+
+The historical U24 discovery above is superseded by the distance-callback
+withdrawal recorded in the 2026-10-19 checkpoint. `ParameterExplanation` now
+uses `UiText` for its title, description, influence, recommendations and optional
+item specs. GUN_TYPE, RISER_HEIGHT, CALIBER, TURRET_INCREMENT, UNIT_SYSTEM and
+AMMO_PRESET use `UiText.StringResource` keys in `core/common`. Resource-backed
+format masks alone do not establish complete translation of arguments. The
+[Phase 4 repair](../reports/phase4-application-repair.md) moves turret prose into
+localized MOA/MIL masks with technical numeric arguments and isolated RTL fields.
+TARGET_DISTANCE and ZERO_DISTANCE item callbacks
+remain withdrawn; this is not a new unit-aware education implementation.
+
+`BallisticPreviewEnvironment` in `ui/theme/` supplies the shared visual preview
+wrapper. `ui/preview/BallisticMultiPreviews.kt` defines `BallisticThemePreviews`,
+`BallisticDevicePreviews`, `BallisticFontScalePreviews`, `BallisticLocalePreviews`
+and the combined `BallisticScreenPreviews`. `BallisticUnitFieldPresets.kt`
+provides reusable numeric-field presets. Feature-owned debug state providers
+keep deterministic samples outside runtime route wiring. See the
+[preview implementation record](../reports/android-preview-readiness-plan.md)
+for recorded evidence, remaining visual defects and runtime limitations.

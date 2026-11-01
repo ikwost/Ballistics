@@ -6,6 +6,8 @@ tags: [architecture, mvi, modules]
 sources:
   - resource: ../../settings.gradle.kts
   - resource: ../../app/src/main/java/com/eli/ballisticspec/AppModule.kt
+  - resource: ../../app/src/main/java/com/eli/ballisticspec/MainActivityViewModel.kt
+  - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperHudScreen.kt
   - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/Result.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/repository/ImageAcquisitionRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/AndroidImageAcquisitionRepository.kt
@@ -38,7 +40,8 @@ real implementation fixtures. The
 
 ViewModels expose state in three ways: `combine`/`stateIn` with
 `WhileSubscribed`, `MutableStateFlow` with `asStateFlow`, and one explicit backing
-field. Two ViewModels use an event `SharedFlow`; app-wide messages use the
+field. `MainActivityViewModel.deepLinkEvents` uses `SharedFlow<NavKey>` for
+navigation events; app-wide messages use the
 state-based `UiMessageManager`/`AppSnackbarManager`. The executable
 [module boundary gate](../../scripts/agent/verify_module_boundaries.ps1) rejects
 production data imports and fully qualified references, then resolves debug and
@@ -61,6 +64,18 @@ sequentially; see [settings](../features/settings-prefs.md),
 [unit ownership](unit-system.md), and APP-01/APP-02 in the
 [requirements register](implementation-status.md).
 
+
+## Runtime routes and preview content
+
+Feature `*Route` composables bind Koin ViewModels, collect lifecycle-aware state
+and own platform adapters such as clipboard/share actions, permission and image
+launchers. For example, `SniperHudRoute` owns the Activity window's
+`FLAG_KEEP_SCREEN_ON` lifetime and haptic effects. Visual `*Screen`/`*Content`
+composables receive state and actions/callbacks so debug previews can supply
+deterministic fixtures inside `BallisticPreviewEnvironment`. Some content also
+accepts a focused dependency, such as Sniper's trajectory-truing validation use
+case; the seam does not imply identical signatures or preview safety by naming
+alone. See the [preview implementation record](../reports/android-preview-readiness-plan.md).
 
 ## Final nondevice integration checkpoint, 2026-10-19
 

@@ -89,6 +89,19 @@ From a Windows shell without PowerShell semantics, use
   `python -B scripts/okf/okf.py indexes --bundle docs --check` checks freshness
   without writing. Generation omits `--check` and needs review.
 - Tooling regressions: `& ./scripts/agent/test_agent_tools.ps1` (no device/Gradle).
+- Production dependency source checks:
+  `& ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly`. This leaves
+  resolved variant graphs NOT_RUN; omit the switch for the Gradle graph audit.
+- Preview discovery heuristic: `& ./scripts/agent/verify_preview_coverage.ps1`.
+  It matches composable and preview names; it does not prove visual coverage.
+  `& ./scripts/agent/render_all_previews.ps1` renders previews and writes the
+  HTML gallery under `build/previews`; `-TargetModule :feature:sniper:impl`
+  selects one module and `-SkipRender` rebuilds only the existing gallery.
+  Both helpers use installed Android CLI/build prerequisites and pass debug
+  references such as `.?:feature:sniper:impl@debug`, and fail on native CLI
+  discovery errors. Missing name matches are advisory and do not make coverage
+  exit nonzero; exit 0 does not certify complete coverage. Inspect actual PNGs
+  and keep runtime checks separate.
 - Unit tests: `& ./scripts/agent/run_test.ps1 -Class <ClassName> -q`.
 - Instrumentation: add `-Kind instrumentation -Module :app` and use the fully
   qualified test class. A connected authorized test device and Android SDK are needed.

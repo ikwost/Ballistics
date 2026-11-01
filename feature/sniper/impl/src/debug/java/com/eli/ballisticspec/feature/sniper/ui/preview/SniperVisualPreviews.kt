@@ -101,7 +101,7 @@ private fun SniperDialPreview() = SniperVisualScreen(SniperVisualFixtures.solved
 
 @Preview(name = "Sniper range card", widthDp = 360, heightDp = 1100, locale = "en")
 @Composable
-private fun SniperRangeCardPreview() = SniperVisualScreen(SniperVisualFixtures.solved.copy(displayMode = ReticleDisplayMode.RANGE_CARD_VIEW, rangeCardTargets = SniperVisualFixtures.rangeTargets, activeTargetId = "preview-range-500", wezSimulationResult = SniperVisualFixtures.wez))
+internal fun SniperRangeCardPreview() = SniperVisualScreen(SniperVisualFixtures.solved.copy(displayMode = ReticleDisplayMode.RANGE_CARD_VIEW, rangeCardTargets = SniperVisualFixtures.rangeTargets, activeTargetId = "preview-range-500", wezSimulationResult = SniperVisualFixtures.wez))
 
 // Weather loading/error live in the atmosphere sheet; see SniperWeatherPreviews.kt for real witnesses.
 

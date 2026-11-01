@@ -12,12 +12,14 @@
 
 * [Independent HUD atmosphere unit preferences](atmosphere-unit-preferences.md) - Records independent atmosphere readouts and canonical draft and control preservation.
 * [Density-altitude feedback and recovery](density-altitude-feedback-recovery.md) - Records typed rejection feedback, open-dialog draft retention and qualified host verification.
+* [Documentation and preview tooling reconciliation](documentation-tooling-reconciliation.md) - Records the bounded documentation repair, preview helper regressions and current verification outcomes.
 * [Independent energy unit presentation](energy-unit-preferences.md) - Records table, HUD and PNG energy preference consumption with canonical solver and CSV protection.
 * [Independent Favorites bullet dimension input](favorites-bullet-dimension-units.md) - Records inch and millimetre presentation with canonical validation and stability protection.
 * [Favorites bullet weight preference integration](favorites-bullet-weight-units.md) - Records grams editing over canonical grain storage and the remaining added-unit consumer backlog.
 * [Independent Favorites environment unit input](favorites-environment-unit-preferences.md) - Records represented environment drafts, canonical save protection and bounded host evidence.
 * [Localized export and Canvas labels](localized-export-labels.md) - Records PNG and navigation label extraction, Target badge resources and the reviewed guard repair.
 * [Match wind unit presentation](match-wind-unit-preferences.md) - Records qualified Match wind implementation evidence and the remaining actual-dialog validation gap.
+* [Phase 4 application and presentation repair](phase4-application-repair.md) - Records explicit weather permission, localized turret copy and bounded UI repair verification.
 * [Completed implementation and validation record](remaining-implementation-execution.md) - Records completed implementation, qualified validation and retained evidence provenance.
 * [MV temperature and saved profile mass readouts](remaining-unit-readouts.md) - Records independent display units with unchanged canonical data and qualified host evidence.
 * [Shot detector delivered PCM continuity repair](shot-detector-continuity-repair.md) - Defines explicit stream continuity and records bounded gate, timestamp, regression and performance evidence.

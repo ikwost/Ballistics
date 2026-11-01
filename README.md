@@ -48,7 +48,7 @@ This checkout has no LICENSE file; the previous unverified license badge was rem
 * **Scale Calibration**: Dual-pin visual calibration against real-world reference lengths (inches or centimeters).
 * **Multi-Group Impact Marking**: Color-coded grouping supporting multiple shot strings per target.
 * **Dispersion Metrics**: Real-time Extreme Spread (in, mm, MOA), Mean Radius, Radial Standard Deviation, and Center of Impact (MPI) offset.
-* **Scope Turret Correction**: Calculated turret click recommendations ($1/4\text{ MOA}$, $1/2\text{ MOA}$, or $0.1\text{ MIL}$) rounded to the nearest integer click, with directional guidance ($\text{UP}/\text{DOWN}/\text{LEFT}/\text{RIGHT}$).
+* **Scope Turret Correction**: Calculated turret click recommendations ($1/4\text{ MOA}$, $1/8\text{ MOA}$, $1/2\text{ MOA}$, $0.1\text{ MIL}$, or $0.05\text{ MIL}$) rounded to the nearest integer click, with directional guidance ($\text{UP}/\text{DOWN}/\text{LEFT}/\text{RIGHT}$).
 
 ### 3. G1 Exterior Ballistics Trajectory Table
 * **Aerodynamic Drag Solver**: Float state with Euler-style trajectory integration and Mach-dependent G1 drag-table lookup. Bore zeroing uses the shared Double/RK4 engine. Main-loop RK4 migration, G7 selection, explicit impossible-zero failure and accuracy guarantees remain open requirements.
@@ -144,11 +144,13 @@ For autonomous AI agents, automated testing harnesses, and CI/CD pipelines:
 * **Language**: Kotlin; see [version catalog](gradle/libs.versions.toml) for the current plugin version.
 * **UI Toolkit**: Jetpack Compose (Material 3 + Compose BOM)
 * **Navigation**: Jetpack Navigation 3 (`androidx.navigation3`)
-* **Dependency Injection**: Koin (`koin-android`, `koin-androidx-compose`)
+* **Dependency Injection**: Koin BOM 4.2.2 (`koin-android`, `koin-androidx-compose`) with Koin Compiler Plugin 1.2.1
 * **Database**: Room Database with KSP Code Generation
 * **Persistence**: Jetpack typed JSON DataStore
 * **Computer Vision**: Google ML Kit Document Scanner
 * **Concurrency**: Kotlin Coroutines & `StateFlow`
+* **Images and QR**: Coil 3.6.3; ZXing 3.5.4
+* **Serialization and collections**: `kotlinx-serialization-json` 1.12.0; `kotlinx-collections-immutable` 0.5.2
 * **Testing**: JUnit 4, Turbine, MockK, Robolectric, Kotlin Coroutines Test
 
 ---
@@ -159,6 +161,11 @@ For autonomous AI agents, automated testing harnesses, and CI/CD pipelines:
 
 Use an Android Studio/JDK/SDK combination compatible with the current
 [version catalog](gradle/libs.versions.toml) and [app build configuration](app/build.gradle.kts).
+
+The current app uses compile SDK 37, target SDK 37, minimum SDK 26 and JVM 21.
+The `release` build enables R8 minification and resource shrinking, and currently
+uses `signingConfigs.getByName("debug")`; configure distribution signing before
+publishing a release.
 Native Windows commands use Windows PowerShell 5.1 or PowerShell 7. Bash commands
 require Bash/sh and PowerShell 7 (`pwsh`) for agent scripts. ADB commands require
 Android SDK platform-tools on PATH.

@@ -26,7 +26,7 @@ Use existing feature action/state patterns and domain use cases; keep continuous
   - One-off messages: model them as consumable state (`UiMessageManager`/`AppSnackbarManager`). Do not add new `Channel` or event `SharedFlow` streams without a documented reason.
 - Route discrete UI events through the feature's existing `onAction(UiAction)`; immutable UiState only.
 - Do not add new `feature:*:impl` imports from `com.eli.ballisticspec.data`. Depend on `core:domain` interfaces; production features now exclude `core:data`. Explicit test-only data edges retain real implementation fixtures.
-- Do not add responsibilities to `AddEditProfileViewModel` or `SniperViewModel` (both are near 1,000 lines); extract a state holder or use case.
+- Keep ViewModels below 450 lines by placing mapping and action logic in focused helpers or domain use cases. `AddEditProfileViewModel` delegates form/preset work to helpers in `AddEditProfileFormMapper.kt` and `AddEditProfilePresetHandlers.kt`; `SniperViewModel` delegates environment and stage/truing actions to `SniperEnvironmentActionHandler.kt` and `SniperStageTruingActionHandler.kt`. Extend those helpers or add a focused handler rather than growing the ViewModels.
 - Parameterized routes: ViewModels are Activity-scoped today; see the [navigation contract](../../../docs/architecture/ui-navigation.md) before relying on per-entry lifetime.
 - Long-running domain solvers and Monte Carlo loops must check `currentCoroutineContext().ensureActive()` cooperatively so cancelled jobs exit immediately.
 

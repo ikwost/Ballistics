@@ -23,7 +23,7 @@ Keep repository interfaces in core/domain and implementations in core/data. Pres
 - Inject `named("IoDispatcher")` / `named("DefaultDispatcher")`; do not consume the unqualified `CoroutineDispatcher` binding in new code.
 - Schema 12 is the first preserved baseline. Zero-user development databases 1-11 are explicitly disposable; only those source versions permit destructive recreation. Do not extend that fixed allowlist automatically when bumping the schema. New versions require an explicit migration and real baseline-to-next recovery tests.
 - Additive `UserSettings` fields need Kotlin defaults; a corrupt `user_settings.json` is replaced with defaults by the corruption handler.
-- Never reinterpret stored yards/inches/grains/legacy velocity values as SI (APP-03), and preserve committed Favorites image files on draft Discard/Reset while cleaning up unreferenced replaced images only after Save succeeds.
+- Never reinterpret stored yards/inches/grains/legacy velocity values as SI (APP-03). `AddEditProfileViewModel` never deletes local image files on Save, replacement/removal, Discard, or Reset: URI strings do not prove exclusive ownership, and `TargetHistoryEntity` or sibling `UserProfile` records may share them. See the [image-retention repair](../../../docs/reports/favorites-image-retention-repair.md).
 - Inspect devices with `query_db.ps1` (consistent backup or `-Snapshot`), never a copied live database file.
 
 ## Checklist: database version bump

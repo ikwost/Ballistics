@@ -147,7 +147,8 @@ the corresponding SKILL.md for operational constraints when interacting with the
 ## 4. Operations and delegation
 
 Read [agent workflows](docs/agent-workflows.md) for supported hosts, prerequisites,
-ownership and verification. Use `rg --files` for filename discovery and `rg` or
+ownership and verification. Use `rg --files` (or `git ls-files` when `rg` is
+unavailable on PATH) for filename discovery and `rg` or
 `Select-String` for non-source text, excluding build outputs. Follow the Serena
 protocol below for source symbols and references. If required symbolic tooling
 is unavailable, report the affected source check as NOT_RUN and continue
@@ -159,6 +160,12 @@ independent work. This does not authorize configuration or hook changes.
   Do not paste raw unfiltered hierarchy dumps or guess tap coordinates.
 - Documentation: `& ./scripts/agent/verify_docs.ps1`; helper regressions:
   `& ./scripts/agent/test_agent_tools.ps1`.
+- Production dependency source checks: `& ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly`
+  (resolved Gradle graphs remain NOT_RUN).
+- Preview discovery heuristic: `& ./scripts/agent/verify_preview_coverage.ps1`;
+  render/gallery helper: `& ./scripts/agent/render_all_previews.ps1`.
+  Both require the installed Android CLI and build prerequisites. Coverage uses
+  name matching, not a proof of visual outcomes; inspect the rendered PNGs.
 - OKF validation: `& ./scripts/agent/verify_okf.ps1` with a prepared
   `.venv-docs` or explicit `-Python`; no helper installs dependencies.
 - Use available official Android documentation tools for API questions. Run

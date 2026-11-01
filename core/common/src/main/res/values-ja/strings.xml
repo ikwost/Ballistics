@@ -1211,4 +1211,7 @@
     <string name="shot_timer_no_shots_countdown">準備してください。ビープ音の後に検出を開始します。</string>
     <string name="shot_timer_no_shots_recording">発砲音を待っています…</string>
     <string name="shot_timer_no_shots_stopped">このドリルでは発砲が検出されませんでした。</string>
+    <string name="action_discard">破棄</string>
+    <string name="exp_turret_moa_specs_format">現在の選択: %1$s\n• 1クリックの調整量: %2$s MOA\n• 着弾点の移動量: %3$s in / 100 yd (%4$s cm / 100 m)</string>
+    <string name="exp_turret_mil_specs_format">現在の選択: %1$s\n• 1クリックの調整量: %2$s mrad\n• 着弾点の移動量: %3$s cm / 100 m (%4$s in / 100 yd)</string>
 </resources>

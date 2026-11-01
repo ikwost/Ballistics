@@ -1195,4 +1195,7 @@
     <string name="shot_timer_no_shots_countdown">Get ready. Detection starts after the beep.</string>
     <string name="shot_timer_no_shots_recording">Listening for shots…</string>
     <string name="shot_timer_no_shots_stopped">No shots detected during this drill.</string>
+    <string name="action_discard">മാറ്റങ്ങൾ ഉപേക്ഷിക്കുക</string>
+    <string name="exp_turret_moa_specs_format">നിലവിലെ തിരഞ്ഞെടുപ്പ്: %1$s\n• ഓരോ ക്ലിക്കിന്റെയും മൂല്യം: %2$s MOA\n• പതിക്കുന്ന ബിന്ദുവിന്റെ സ്ഥാനമാറ്റം: %3$s in / 100 yd (%4$s cm / 100 m)</string>
+    <string name="exp_turret_mil_specs_format">നിലവിലെ തിരഞ്ഞെടുപ്പ്: %1$s\n• ഓരോ ക്ലിക്കിന്റെയും മൂല്യം: %2$s mrad\n• പതിക്കുന്ന ബിന്ദുവിന്റെ സ്ഥാനമാറ്റം: %3$s cm / 100 m (%4$s in / 100 yd)</string>
 </resources>

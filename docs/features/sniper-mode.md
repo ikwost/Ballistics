@@ -4,6 +4,7 @@ title: Sniper Mode
 description: Describes the tactical HUD, separate solver, and WEZ estimate boundaries.
 tags: [ballistics, sniper, wez]
 sources:
+  - resource: ../../app/src/main/AndroidManifest.xml
   - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometry.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt
@@ -25,6 +26,11 @@ status: stable
 ---
 
 # Sniper Mode
+
+The app explicitly declares `android.permission.INTERNET` for the online weather
+adapter. This normal permission does not add a runtime prompt. Weather lookup
+continues to use the existing fixed-coordinate request and existing failure UI;
+the declaration does not establish local-range weather or network delivery.
 
 Sniper Mode uses a separate solver, environmental inputs, and a vector reticle
 HUD, beyond the simpler [trajectory table](ballistic-table.md). Follow the active
@@ -222,7 +228,7 @@ All 4,440 inherited reference leaves and owned production inverses are exact. O(
 
 ## Primary aerodynamic-jump publication, 2026-10-12
 
-The [W17 checkpoint](../audits/math/report.md#w17-primary-aerodynamic-jump-publication-checkpoint-2026-10-12) replaces the duplicate nominal-stability preview with the exact primary solution AJ value under existing generation/input guards. The HUD field remains zero while that solution is pending or unavailable; late inactive-card and stale results cannot supply it. Relative wind clocks/locking and solver math remain unchanged. Software publication and real-profile twist/length agreement pass; empirical aerodynamic-jump accuracy, physical-device behavior and runtime/allocation distributions were not measured. Persisted/editable LEFT_HAND is still ignored by the profile-overload solver handoff, which retains the raw right-hand default; signed fake publication tests do not establish left-hand profile support.
+The [W17 checkpoint](../audits/math/report.md#w17-primary-aerodynamic-jump-publication-checkpoint-2026-10-12) replaces the duplicate nominal-stability preview with the exact primary solution AJ value under existing generation/input guards. During recalculation, the previous valid primary solution, aerodynamic-jump value and range-card solutions remain visible through the 30 ms debounce and background solve; only the WEZ result is cleared immediately. Before the first solution or on calculation failure, the primary solution is null, aerodynamic jump is zero and card solutions are null; late inactive-card and stale results cannot supply it. Relative wind clocks/locking and solver math remain unchanged. Software publication and real-profile twist/length agreement pass; empirical aerodynamic-jump accuracy, physical-device behavior and runtime/allocation distributions were not measured. Persisted/editable LEFT_HAND is still ignored by the profile-overload solver handoff, which retains the raw right-hand default; signed fake publication tests do not establish left-hand profile support.
 
 
 ## Profile twist-direction handoff, 2026-10-12

@@ -13,6 +13,8 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -89,6 +91,7 @@ internal fun elevationPrescriptionClicks(result: ShotGroupResult, calibration: T
  * Tactical target analysis shot group calculation statistics card & HUD.
  */
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 fun TargetGroupStatsCard(
     calibration: TargetCalibration,
     activeGroup: ShotGroup?,
@@ -126,7 +129,7 @@ fun TargetGroupStatsCard(
                     .padding(horizontal = 14.dp, vertical = 12.dp)
             ) {
                 // Top Header Row: Group Name & Shot Count & Mode Toggle
-                Row(
+                FlowRow(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable(
@@ -138,36 +141,33 @@ fun TargetGroupStatsCard(
                             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                             isExpanded = !isExpanded
                         },
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     val groupTitle = activeGroup?.let {
                         stringResource(R.string.label_group_name_format, it.name)
                     } ?: stringResource(R.string.default_shot_group)
                     val groupColor = activeGroup?.let { Color(it.colorHex) } ?: MaterialTheme.colorScheme.primary
 
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.weight(1f, fill = false)
-                    ) {
-                        if (showGroupRow) {
+                    if (showGroupRow) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(modifier = Modifier.size(10.dp).clip(CircleShape).background(groupColor))
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = groupTitle,
+                                modifier = Modifier.weight(1f, fill = false),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = groupColor,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
-                            Spacer(modifier = Modifier.width(8.dp))
                         }
-                        BallisticSpecTag(
-                            label = stringResource(R.string.label_shots_count, result.shotCount),
-                            variant = BallisticSpecTagVariant.TONAL
-                        )
                     }
+                    BallisticSpecTag(
+                        label = stringResource(R.string.label_shots_count, result.shotCount),
+                        variant = BallisticSpecTagVariant.TONAL
+                    )
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Surface(

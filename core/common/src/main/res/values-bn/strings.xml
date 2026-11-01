@@ -1203,4 +1203,7 @@
     <string name="shot_timer_no_shots_countdown">প্রস্তুত হন। বিপ শব্দের পরে শনাক্তকরণ শুরু হবে।</string>
     <string name="shot_timer_no_shots_recording">গুলির শব্দ শোনা হচ্ছে…</string>
     <string name="shot_timer_no_shots_stopped">এই অনুশীলনে কোনো গুলি শনাক্ত হয়নি।</string>
+    <string name="action_discard">বাদ দিন</string>
+    <string name="exp_turret_moa_specs_format">বর্তমান নির্বাচন: %1$s\n• প্রতি ক্লিকের মান: %2$s MOA\n• আঘাতের স্থানচ্যুতি: %3$s in / 100 yd (%4$s cm / 100 m)</string>
+    <string name="exp_turret_mil_specs_format">বর্তমান নির্বাচন: %1$s\n• প্রতি ক্লিকের মান: %2$s mrad\n• আঘাতের স্থানচ্যুতি: %3$s cm / 100 m (%4$s in / 100 yd)</string>
 </resources>

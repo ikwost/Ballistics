@@ -149,43 +149,38 @@ object ParameterExplanations {
         getItemSpecs = { item ->
             when (item) {
                 TurretIncrement.MIL_TENTH -> UiText.StringResource(
-                    R.string.exp_turret_specs_format,
+                    R.string.exp_turret_mil_specs_format,
                     args = listOf(
                         "0.1 MIL (MRAD)",
-                        "1 click = 0.1 mrad",
-                        "1.0 cm at 100 m (0.36 in at 100 yd)."
+                        "0.1", "1.0", "0.36"
                     )
                 )
                 TurretIncrement.MOA_QUARTER -> UiText.StringResource(
-                    R.string.exp_turret_specs_format,
+                    R.string.exp_turret_moa_specs_format,
                     args = listOf(
                         "1/4 MOA",
-                        "1 click = 0.25 MOA",
-                        "0.26 in at 100 yd (0.73 cm at 100 m)."
+                        "0.25", "0.26", "0.73"
                     )
                 )
                 TurretIncrement.MOA_HALF -> UiText.StringResource(
-                    R.string.exp_turret_specs_format,
+                    R.string.exp_turret_moa_specs_format,
                     args = listOf(
                         "1/2 MOA",
-                        "1 click = 0.50 MOA",
-                        "0.52 in at 100 yd (1.45 cm at 100 m)."
+                        "0.50", "0.52", "1.45"
                     )
                 )
                 TurretIncrement.MOA_EIGHTH -> UiText.StringResource(
-                    R.string.exp_turret_specs_format,
+                    R.string.exp_turret_moa_specs_format,
                     args = listOf(
                         "1/8 MOA",
-                        "1 click = 0.125 MOA",
-                        "0.13 in at 100 yd (0.36 cm at 100 m)."
+                        "0.125", "0.13", "0.36"
                     )
                 )
                 TurretIncrement.MIL_HALF_TENTH -> UiText.StringResource(
-                    R.string.exp_turret_specs_format,
+                    R.string.exp_turret_mil_specs_format,
                     args = listOf(
                         "0.05 MIL",
-                        "1 click = 0.05 mrad",
-                        "0.5 cm at 100 m (0.18 in at 100 yd)."
+                        "0.05", "0.5", "0.18"
                     )
                 )
                 else -> null

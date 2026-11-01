@@ -78,8 +78,15 @@ class ParameterExplanationTest {
             assertNotNull("Failed for $preset", result)
             assertTrue("Expected StringResource for $preset", result is UiText.StringResource)
             val res = result as UiText.StringResource
-            assertEquals(R.string.exp_turret_specs_format, res.resId)
-            assertEquals(3, res.args.size)
+            val expectedFormat = when (preset) {
+                TurretIncrement.MIL_TENTH, TurretIncrement.MIL_HALF_TENTH -> R.string.exp_turret_mil_specs_format
+                else -> R.string.exp_turret_moa_specs_format
+            }
+            assertEquals(expectedFormat, res.resId)
+            assertEquals(4, res.args.size)
+            assertTrue("Localized prose belongs in the format resource", res.args.drop(1).all {
+                it is String && it.toDoubleOrNull() != null
+            })
         }
     }
 

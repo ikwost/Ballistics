@@ -26,14 +26,50 @@ sources:
   - resource: https://developer.android.com/tools/agents/android-cli/commands/preview_list
   - resource: https://developer.android.com/tools/agents/android-cli/commands/preview_render
   - resource: https://developer.android.com/tools/agents/android-cli/commands/build
-status: draft
+status: stable
 ---
 
 # Android CLI preview readiness implementation plan
 
-Prepared on 2026-10-29. This is an implementation proposal based on six separate read-only planning sessions using GPT-6.1 Sol with maximum reasoning. Application changes, actual preview discovery, rendering, and runtime verification have not been performed by this planning exercise.
+Prepared on 2026-10-29 from six read-only planning sessions; implementation subsequently landed through P1-P5, including the shared preview infrastructure in `deabeeaf`. The dated checkpoints below preserve that rollout history. The latest reconciliation supersedes their earlier not-started summaries; implemented infrastructure does not establish full visual or runtime acceptance.
 
 Revised on 2026-10-30 following an independent review and the user's coverage and rollout decisions. The review's acceptance-coverage and milestone-ordering corrections are incorporated below.
+
+## Phase 4 application repair - 2026-11-01
+
+The [application repair record](phase4-application-repair.md) supersedes the five
+presentation follow-ups listed in the documentation checkpoint below. Discard
+wording, range-card pills, sensor-strip wrapping, Target summary wrapping and
+segmented text overflow have focused repairs and fresh preview evidence.
+Explicit RTL first/last probes confirm the existing start-relative indicator;
+its direction logic remains correct. This bounded repair does not recertify the
+historical 131-outcome ledger or the rest of the app's presentation.
+
+## Documentation reconciliation (Phases 1-3) - 2026-11-01
+
+P1-P5 implementation and the recorded preview/test rollout are present at
+`deabeeaf`. Shared multipreview annotations, numeric presets, eight debug state
+providers and preview helper scripts are implemented. P0/P1/P2 not-started or
+partial statements below are historical checkpoints, not current task status.
+
+The final ledger is reported below as 131 PASS outcomes across 128 images, but
+its artifacts are absent from this checkout and its blanket acceptance conflicts
+with the five retained visual defects. This reconciliation does not recertify
+that count or claim full preview readiness. Discard wording, range-card overlap,
+sensor-header clipping, compact Target metrics and German/Arabic segmented
+controls remain application follow-ups; physical/runtime checks remain NOT_RUN.
+No application or resource changes or fresh visual inspection accompany this
+documentation repair.
+
+Actual shared annotations are `BallisticThemePreviews`, `BallisticDevicePreviews`,
+`BallisticFontScalePreviews`, `BallisticLocalePreviews` and `BallisticScreenPreviews`.
+The wrapper lives in `core/designsystem/.../ui/theme/`, while annotations and
+numeric presets live in `ui/preview/`. The installed CLI uses `--format=json`
+for structured discovery; helpers currently consume its default text format.
+The [documentation/tooling reconciliation](documentation-tooling-reconciliation.md)
+records current gates and qualifications separately from earlier render claims.
+
+## Historical implementation checkpoints
 
 ## Implementation checkpoint — 2026-10-30 session handoff
 

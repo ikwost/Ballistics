@@ -51,7 +51,7 @@ import com.eli.ballisticspec.feature.sniper.ui.DataProvenance
  * 2. Rifle Attitude & Incline (Look Angle, Cant, Azimuth)
  * 3. Target & Optic Dynamics (Target Speed, Optic Magnification)
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun AtmosphericSensorSheet(
     atmosphere: AtmosphericConditions,
@@ -123,10 +123,10 @@ fun AtmosphericSensorSheet(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             // Sensor Status & Lock Strip
-            Row(
+            androidx.compose.foundation.layout.FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Column {
                     val statusDetail = if (isSensorLocked) {

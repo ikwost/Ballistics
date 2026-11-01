@@ -1,22 +1,22 @@
 {
   "counts": {
-    "EXCLUDED": 76,
-    "MAPPED": 175,
-    "REVIEW": 241
+    "EXCLUDED": 71,
+    "MAPPED": 159,
+    "REVIEW": 268
   },
   "git": {
-    "filtered_status_sha256": "16263e2695c10c1fe237361a9c7cd1fbd1b221ae99b307f7bdd47606edcca1c7",
-    "head": "129270365689acebbc277f9d4f39aa05b745a6d0",
-    "index_sha256": "865f1afe212ad5e5c2e912f362ef99244d355d9f02b539e9c65aa72afff650a8",
-    "index_stage_sha256": "cdb564c9791809f833f11c6291501b6b26c98e0d90d2258a6bf75611a3535b82",
-    "raw_status_base64": "IE0gYXBwL2J1aWxkLmdyYWRsZS5rdHMAIE0gYXBwL3Byb2d1YXJkLXJ1bGVzLnBybwAgTSBhcHAvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvY29tcG9uZW50cy9uYXZpZ2F0aW9uL0FwcE5hdmlnYXRpb25EcmF3ZXIua3QAIE0gYXBwL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL25hdmlnYXRpb24vQXBwU2NyZWVuTmF2aWdhdGlvbi5rdAAgTSBhcHAvc3JjL3Rlc3QvamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvdGFyZ2V0L1RhcmdldFBoeXNpY2FsR3JpZFJlbmRlcmluZ1Rlc3Qua3QAIE0gY29yZS9kYXRhL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2RhdGEvcmVwb3NpdG9yeS9BbmRyb2lkSW1hZ2VGaWxlUmVwb3NpdG9yeS5rdAAgTSBjb3JlL2RhdGEvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvZGF0YS9yZXBvc2l0b3J5L09mZmxpbmVGaXJzdFRhcmdldFJlcG9zaXRvcnkua3QAIE0gY29yZS9kYXRhL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2RhdGEvdXRpbC9UYXJnZXRJbWFnZUZpbGVIZWxwZXIua3QAIE0gY29yZS9kZXNpZ25zeXN0ZW0vYnVpbGQuZ3JhZGxlLmt0cwAgTSBjb3JlL2Rlc2lnbnN5c3RlbS9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9jb3JlL2Rlc2lnbnN5c3RlbS91aS90aGVtZS9CYWxsaXN0aWNNb3Rpb24ua3QAIE0gY29yZS91aS9idWlsZC5ncmFkbGUua3RzACBNIGNvcmUvdWkvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvY29yZS91aS9jb21wb25lbnRzL0JhbGxpc3RpY0RvdFN0eWxlUHJldmlld0ljb24ua3QAIE0gY29yZS91aS9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9jb3JlL3VpL2NvbXBvbmVudHMvZ3JpZC9CYWxsaXN0aWNEYXRhR3JpZC5rdAAgTSBjb3JlL3VpL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2NvcmUvdWkvbWFwcGVyL01vZGVsTWFwcGVycy5rdAAgTSBmZWF0dXJlL2JhbGxpc3RpY3MvaW1wbC9idWlsZC5ncmFkbGUua3RzACBNIGZlYXR1cmUvYmFsbGlzdGljcy9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL2JhbGxpc3RpY3MvQmFsbGlzdGljVGFibGVFeHBvcnRlci5rdAAgTSBmZWF0dXJlL2Zhdm9yaXRlcy9pbXBsL2J1aWxkLmdyYWRsZS5rdHMAIE0gZmVhdHVyZS9mYXZvcml0ZXMvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy91aS9mYXZvcml0ZXMvQWRkRWRpdFByb2ZpbGVWaWV3TW9kZWwua3QAIE0gZmVhdHVyZS9mYXZvcml0ZXMvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy91aS9mYXZvcml0ZXMvQWRkUHJvZmlsZVNjcmVlbi5rdAAgTSBmZWF0dXJlL2Zhdm9yaXRlcy9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL2Zhdm9yaXRlcy9jb21wb25lbnRzL0JhbGxpc3RpY0FtbXVuaXRpb25CYWxsaXN0aWNzU2VjdGlvbi5rdAAgTSBmZWF0dXJlL2Zhdm9yaXRlcy9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL2Zhdm9yaXRlcy9jb21wb25lbnRzL0JhbGxpc3RpY1NuaXBlclplcm9TZWN0aW9uLmt0ACBNIGZlYXR1cmUvaGl0ZmFjdG9yL2ltcGwvYnVpbGQuZ3JhZGxlLmt0cwAgTSBmZWF0dXJlL3NldHRpbmdzL2ltcGwvYnVpbGQuZ3JhZGxlLmt0cwAgTSBmZWF0dXJlL3Nob3R0aW1lci9pbXBsL2J1aWxkLmdyYWRsZS5rdHMAIE0gZmVhdHVyZS9zaG90dGltZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9zaG90dGltZXIvYXVkaW8vQXVkaW9DYXB0dXJlTWFuYWdlci5rdAAgTSBmZWF0dXJlL3Nob3R0aW1lci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3Nob3R0aW1lci9hdWRpby9TaG90RGV0ZWN0b3Iua3QAIE0gZmVhdHVyZS9zaG90dGltZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9zaG90dGltZXIvc2VydmljZS9TaG90VGltZXJTZXJ2aWNlLmt0ACBNIGZlYXR1cmUvc2hvdHRpbWVyL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvc2hvdHRpbWVyL3VpL1Nob3RUaW1lclNjcmVlbi5rdAAgTSBmZWF0dXJlL3Nob3R0aW1lci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3Nob3R0aW1lci91aS9jb21wb25lbnRzL1Byb2ZpbGVTZWxlY3Rpb25EaWFsb2cua3QAIE0gZmVhdHVyZS9zaG90dGltZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9zaG90dGltZXIvdWkvaGlzdG9yeS9TaG90VGltZXJIaXN0b3J5U2NyZWVuLmt0ACBNIGZlYXR1cmUvc25pcGVyL2ltcGwvYnVpbGQuZ3JhZGxlLmt0cwAgTSBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL2RpL1NuaXBlckZlYXR1cmVNb2R1bGUua3QAIE0gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9TbmlwZXJWaWV3TW9kZWwua3QAIE0gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9jb21wb25lbnRzL0F0bW9zcGhlcmljU2Vuc29yU2hlZXQua3QAIE0gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9jb21wb25lbnRzL01pcmFnZVdpbmRHdWlkZURpYWxvZy5rdAAgTSBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL2NvbXBvbmVudHMvU25pcGVyRWxldmF0aW9uV2luZENhcmQua3QAIE0gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9jb21wb25lbnRzL1N0aWNreVRhY3RpY2FsSHVkSGVhZGVyLmt0ACBNIGZlYXR1cmUvc25pcGVyL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvZmVhdHVyZS9zbmlwZXIvdWkvY29tcG9uZW50cy9UYXJnZXRNaWxsaW5nRGlhbG9nLmt0ACBNIGZlYXR1cmUvc25pcGVyL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvZmVhdHVyZS9zbmlwZXIvdWkvY29tcG9uZW50cy9UcmFqZWN0b3J5VHJ1aW5nRGlhbG9nLmt0ACBNIGZlYXR1cmUvc25pcGVyL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvZmVhdHVyZS9zbmlwZXIvdWkvY29tcG9uZW50cy9XZXpTaW11bGF0aW9uU2hlZXQua3QAIE0gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9jb21wb25lbnRzL1dpbmRSb3NlRGlhbC5rdAAgTSBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL21hdGNoL01hdGNoTWFuYWdlbWVudFNjcmVlbi5rdAAgTSBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL21hdGNoL01hdGNoTWFuYWdlbWVudFZpZXdNb2RlbC5rdAAgTSBmZWF0dXJlL3RhcmdldC9pbXBsL2J1aWxkLmdyYWRsZS5rdHMAIE0gZmVhdHVyZS90YXJnZXQvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy91aS90YXJnZXQvY29tcG9uZW50cy9UYXJnZXRHcm91cFN0YXRzQ2FyZC5rdAAgTSBmZWF0dXJlL3RhcmdldC9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL3RhcmdldC9jb21wb25lbnRzL2NhbnZhcy9UYXJnZXRDYW52YXNPdmVybGF5Lmt0ACBNIGZlYXR1cmUvdGFyZ2V0L2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvdGFyZ2V0L2NvbXBvbmVudHMvY2FudmFzL1RhcmdldFNob3RJbXBhY3REcmF3ZXIua3QAIE0gZmVhdHVyZS90YXJnZXQvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy91aS90YXJnZXQvZGkvVGFyZ2V0RmVhdHVyZU1vZHVsZS5rdAAgTSBmZWF0dXJlL3RhcmdldC9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL3RhcmdldC91dGlsL1RhcmdldEltYWdlTGF1bmNoZXJzLmt0AD8/IGFwcC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy91aS9jb21wb25lbnRzL25hdmlnYXRpb24vQXBwTmF2aWdhdGlvbkRyYXdlckl0ZW1zLmt0AD8/IGNvcmUvZGVzaWduc3lzdGVtL2NvbXBvc2Vfc3RhYmlsaXR5LmNvbmYAPz8gY29yZS9kZXNpZ25zeXN0ZW0vc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvY29yZS9kZXNpZ25zeXN0ZW0vdWkvdGhlbWUvQmFsbGlzdGljU2hhcmVkVHJhbnNpdGlvbnMua3QAPz8gY29yZS91aS9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9jb3JlL3VpL2NvbXBvbmVudHMvQmFsbGlzdGljTm92ZWx0eURvdFByZXZpZXdEcmF3ZXJzLmt0AD8/IGNvcmUvdWkvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvY29yZS91aS9jb21wb25lbnRzL2dyaWQvQmFsbGlzdGljVHJhamVjdG9yeVJvd0l0ZW0ua3QAPz8gY29yZS91aS9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9jb3JlL3VpL21hcHBlci9Vbml0QW5kU2V0dGluZ3NNYXBwZXJzLmt0AD8/IGZlYXR1cmUvYmFsbGlzdGljcy9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL2JhbGxpc3RpY3MvQmFsbGlzdGljRG9wZUNhcmRDYW52YXNSZW5kZXJlci5rdAA/PyBmZWF0dXJlL2Zhdm9yaXRlcy9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL2Zhdm9yaXRlcy9BZGRFZGl0UHJvZmlsZUZvcm1NYXBwZXIua3QAPz8gZmVhdHVyZS9mYXZvcml0ZXMvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy91aS9mYXZvcml0ZXMvQWRkRWRpdFByb2ZpbGVQcmVzZXRIYW5kbGVycy5rdAA/PyBmZWF0dXJlL2Zhdm9yaXRlcy9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3VpL2Zhdm9yaXRlcy9BZGRQcm9maWxlTW9kYWxzLmt0AD8/IGZlYXR1cmUvZmF2b3JpdGVzL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvZmF2b3JpdGVzL2NvbXBvbmVudHMvR3lyb3Njb3BpY1N0YWJpbGl0eVNlY3Rpb24ua3QAPz8gZmVhdHVyZS9zaG90dGltZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9zaG90dGltZXIvYXVkaW8vU2hvdFNwZWN0cmFsRmVhdHVyZXMua3QAPz8gZmVhdHVyZS9zaG90dGltZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9zaG90dGltZXIvc2VydmljZS9TaG90VGltZXJGZWVkYmFja0FuZE5vdGlmaWNhdGlvbkhlbHBlci5rdAA/PyBmZWF0dXJlL3Nob3R0aW1lci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3Nob3R0aW1lci91aS9TaG90VGltZXJBY3RpdmVDb250ZW50Lmt0AD8/IGZlYXR1cmUvc2hvdHRpbWVyL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvc2hvdHRpbWVyL3VpL2NvbXBvbmVudHMvUHJvZmlsZVNlbGVjdGlvblJvdy5rdAA/PyBmZWF0dXJlL3Nob3R0aW1lci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL3Nob3R0aW1lci91aS9oaXN0b3J5L1Nob3RUaW1lckhpc3RvcnlDYXJkcy5rdAA/PyBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL1NuaXBlckVudmlyb25tZW50QWN0aW9uSGFuZGxlci5rdAA/PyBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL1NuaXBlclN0YWdlVHJ1aW5nQWN0aW9uSGFuZGxlci5rdAA/PyBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL2NvbXBvbmVudHMvQXRtb3NwaGVyaWNBdHRpdHVkZUFuZFByb3ZlbmFuY2VTZWN0aW9uLmt0AD8/IGZlYXR1cmUvc25pcGVyL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvZmVhdHVyZS9zbmlwZXIvdWkvY29tcG9uZW50cy9TbmlwZXJTdGFuZGFyZERvcGVDYXJkQ29udGVudC5rdAA/PyBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL2NvbXBvbmVudHMvVHJhamVjdG9yeVRydWluZ1Jlc3VsdENhcmQua3QAPz8gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9jb21wb25lbnRzL1dlelNpbXVsYXRpb25Db250cm9sc1NlY3Rpb24ua3QAPz8gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9jb21wb25lbnRzL1dlelRhcmdldFNjYXR0ZXJDYW52YXMua3QAPz8gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9tYXRjaC9NYXRjaE1hbmFnZW1lbnREaWFsb2dzLmt0AD8/IGZlYXR1cmUvc25pcGVyL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvZmVhdHVyZS9zbmlwZXIvdWkvbWF0Y2gvTWF0Y2hTZWN0b3JEZXRhaWxTZWN0aW9uLmt0AD8/IGZlYXR1cmUvdGFyZ2V0L2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvdGFyZ2V0L2NvbXBvbmVudHMvVGFyZ2V0RGlzcGVyc2lvbk1ldHJpY3NHcmlkLmt0AD8/IGZlYXR1cmUvdGFyZ2V0L2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvdGFyZ2V0L2NvbXBvbmVudHMvVGFyZ2V0R3JvdXBNaW5pSHVkUm93Lmt0AD8/IGZlYXR1cmUvdGFyZ2V0L2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvdGFyZ2V0L2NvbXBvbmVudHMvVGFyZ2V0VHVycmV0RGlhbHNTZWN0aW9uLmt0AD8/IGZlYXR1cmUvdGFyZ2V0L2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvdGFyZ2V0L2NvbXBvbmVudHMvY2FudmFzL1RhcmdldENhbnZhc0RyYXdpbmdMYXllci5rdAA=",
+    "filtered_status_sha256": "115be684475c3903ad75b4fcf593f7e107adbb31c4e3d38ce0377c0f4d704b4c",
+    "head": "deabeeaf331e3721cd3c8c0e8b59e40fbfbba562",
+    "index_sha256": "2fe212c7d8a3b6e10d6eca0bc48590d296ec0c73468b344d2954a031f78425b8",
+    "index_stage_sha256": "993c248be324bb0ed51ed92ceb1fbd5cb72ba7c27b0a5310f759f125edc7a05a",
+    "raw_status_base64": "IE0gLmFnZW50cy9za2lsbHMvZGF0YS1sYXllci9TS0lMTC5tZAAgTSAuYWdlbnRzL3NraWxscy9kZXNpZ24tc3lzdGVtL1NLSUxMLm1kACBNIC5hZ2VudHMvc2tpbGxzL212aS1hcmNoaXRlY3R1cmUvU0tJTEwubWQAIE0gLmFnZW50cy9za2lsbHMvc25pcGVyLW1vZGUvU0tJTEwubWQAIE0gQUdFTlRTLm1kACBNIFJFQURNRS5tZAAgTSBhcHAvc3JjL21haW4vQW5kcm9pZE1hbmlmZXN0LnhtbAAgTSBhcHAvc3JjL3Rlc3QvamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvZmF2b3JpdGVzL0FkZFByb2ZpbGVDb250ZW50VGVzdC5rdAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLWFmL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtYW0vc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1hci1yRUcvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1hci1ySUwvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1hci1ySVEvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1hci1yTEIvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1hci1yTUEvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1hci1yU0Qvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1hci9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLWF6L3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtYmUvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1iZy9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLWJuL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtY2Evc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1jcy9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLWRhL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtZGUvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1lbC9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLWVuLXJHQi9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLWVuLXJVUy9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLWVzL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtZXQvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1mYS9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLWZpL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtZmlsL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtZnIvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1ndS9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLWhlL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtaGkvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1oci9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLWh1L3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtaHkvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1pZC9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLWluL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtaXQvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1pdy9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLWphL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMta2Evc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1ray9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLWttL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMta24vc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1rby9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLWx0L3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtbHYvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1tbC9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLW1yL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtbXMvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1teS9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLW5iL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtbmUvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1ubC9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLW5vL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtcGEvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1wbC9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLXB0L3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtcm8vc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1ydS9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLXNpL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtc2svc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1zbC9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLXNyL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtc3Yvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy1zdy9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLXRhL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtdGUvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy10aC9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLXRsL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtdHIvc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy11ay9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLXVyL3N0cmluZ3MueG1sACBNIGNvcmUvY29tbW9uL3NyYy9tYWluL3Jlcy92YWx1ZXMtdXovc3RyaW5ncy54bWwAIE0gY29yZS9jb21tb24vc3JjL21haW4vcmVzL3ZhbHVlcy12aS9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLXpoLXJDTi9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzLXpoLXJUVy9zdHJpbmdzLnhtbAAgTSBjb3JlL2NvbW1vbi9zcmMvbWFpbi9yZXMvdmFsdWVzL3N0cmluZ3MueG1sACBNIGNvcmUvZGVzaWduc3lzdGVtL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2NvcmUvZGVzaWduc3lzdGVtL3VpL2NvbXBvbmVudHMvQmFsbGlzdGljU3BlY1NlZ21lbnRlZENvbnRyb2wua3QAIE0gY29yZS91aS9zcmMvbWFpbi9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9jb3JlL3VpL2NvbXBvbmVudHMvcGlja2VyL1BhcmFtZXRlckV4cGxhbmF0aW9uLmt0ACBNIGNvcmUvdWkvc3JjL3Rlc3QvamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvY29yZS91aS9jb21wb25lbnRzL3BpY2tlci9QYXJhbWV0ZXJFeHBsYW5hdGlvblRlc3Qua3QAIE0gZG9jcy9hZ2VudC13b3JrZmxvd3MubWQAIE0gZG9jcy9hcmNoaXRlY3R1cmUvQURSLTAwMi1tdWx0aS1tb2R1bGUubWQAIE0gZG9jcy9hcmNoaXRlY3R1cmUvZGVzaWduLXN5c3RlbS5tZAAgTSBkb2NzL2FyY2hpdGVjdHVyZS9pbXBsZW1lbnRhdGlvbi1zdGF0dXMubWQAIE0gZG9jcy9hcmNoaXRlY3R1cmUvbXZpLWFyY2hpdGVjdHVyZS5tZAAgTSBkb2NzL2F1ZGl0cy9tYXRoL3NvdXJjZS1zY2FuLWN1cnJlbnQubWFuaWZlc3QuanNvbgAgTSBkb2NzL2F1ZGl0cy9tYXRoL3NvdXJjZS1zY2FuLWN1cnJlbnQubWQAIE0gZG9jcy9mZWF0dXJlcy9zbmlwZXItbW9kZS5tZAAgTSBkb2NzL3JlcG9ydHMvYW5kcm9pZC1wcmV2aWV3LXJlYWRpbmVzcy1wbGFuLm1kACBNIGRvY3MvcmVwb3J0cy9pbmRleC5tZAAgTSBmZWF0dXJlL2Zhdm9yaXRlcy9pbXBsL3NyYy9kZWJ1Zy9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy91aS9mYXZvcml0ZXMvcHJldmlldy9Qcm9maWxlRm9ybVByZXZpZXdzLmt0ACBNIGZlYXR1cmUvZmF2b3JpdGVzL2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvZmF2b3JpdGVzL0FkZFByb2ZpbGVNb2RhbHMua3QAIE0gZmVhdHVyZS9zbmlwZXIvaW1wbC9zcmMvZGVidWcvamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvZmVhdHVyZS9zbmlwZXIvdWkvcHJldmlldy9TbmlwZXJWaXN1YWxQcmV2aWV3cy5rdAAgTSBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9kZWJ1Zy9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9mZWF0dXJlL3NuaXBlci91aS9wcmV2aWV3L1NuaXBlcldlYXRoZXJQcmV2aWV3cy5rdAAgTSBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL2NvbXBvbmVudHMvQXRtb3NwaGVyaWNTZW5zb3JTaGVldC5rdAAgTSBmZWF0dXJlL3NuaXBlci9pbXBsL3NyYy9tYWluL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL2NvbXBvbmVudHMvTXVsdGlUYXJnZXRSYW5nZUNhcmRWaWV3Lmt0ACBNIGZlYXR1cmUvdGFyZ2V0L2ltcGwvc3JjL21haW4vamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvdGFyZ2V0L2NvbXBvbmVudHMvVGFyZ2V0R3JvdXBTdGF0c0NhcmQua3QAIE0gc2NyaXB0cy9hZ2VudC9yZW5kZXJfYWxsX3ByZXZpZXdzLnBzMQAgTSBzY3JpcHRzL2FnZW50L3Rlc3RfYWdlbnRfdG9vbHMucHMxACBNIHNjcmlwdHMvYWdlbnQvdmVyaWZ5X3ByZXZpZXdfY292ZXJhZ2UucHMxAD8/IGFwcC9zcmMvdGVzdC9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy91aS9waWNrZXIvVHVycmV0RXhwbGFuYXRpb25Mb2NhbGl6YXRpb25UZXN0Lmt0AD8/IGNvcmUvZGVzaWduc3lzdGVtL3NyYy9kZWJ1Zy9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9jb3JlL2Rlc2lnbnN5c3RlbS91aS9jb21wb25lbnRzL1BoYXNlNFNlZ21lbnRlZENvbnRyb2xQcmV2aWV3cy5rdAA/PyBjb3JlL3VpL3NyYy9kZWJ1Zy9qYXZhL2NvbS9lbGkvYmFsbGlzdGljc3BlYy9jb3JlL3VpL3ByZXZpZXcvUGFyYW1ldGVyRXhwbGFuYXRpb25QcmV2aWV3cy5rdAA/PyBkb2NzL3JlcG9ydHMvZG9jdW1lbnRhdGlvbi10b29saW5nLXJlY29uY2lsaWF0aW9uLm1kAD8/IGRvY3MvcmVwb3J0cy9waGFzZTQtYXBwbGljYXRpb24tcmVwYWlyLmV2aWRlbmNlLmpzb24APz8gZG9jcy9yZXBvcnRzL3BoYXNlNC1hcHBsaWNhdGlvbi1yZXBhaXIubWQAPz8gZmVhdHVyZS9mYXZvcml0ZXMvaW1wbC9zcmMvZGVidWcvamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvZmF2b3JpdGVzL3ByZXZpZXcvUGhhc2U0UHJvZmlsZVByZXZpZXdzLmt0AD8/IGZlYXR1cmUvc25pcGVyL2ltcGwvc3JjL2RlYnVnL2phdmEvY29tL2VsaS9iYWxsaXN0aWNzcGVjL2ZlYXR1cmUvc25pcGVyL3VpL3ByZXZpZXcvUGhhc2U0U25pcGVyUHJldmlld3Mua3QAPz8gZmVhdHVyZS90YXJnZXQvaW1wbC9zcmMvZGVidWcvamF2YS9jb20vZWxpL2JhbGxpc3RpY3NwZWMvdWkvdGFyZ2V0L3ByZXZpZXcvUGhhc2U0VGFyZ2V0UHJldmlld3Mua3QAPz8gc2NyaXB0cy9hZ2VudC90ZXN0X3ByZXZpZXdfaGVscGVycy5wczEA",
     "shared_index_path": null,
     "shared_index_sha256": null
   },
   "inputs": {
-    "AGENTS.md": "69a66f0e167574e68d0cf48de119d7d0b94919447bb1ca1e6377b411de3452c4",
-    "docs/agent-workflows.md": "845ffa4a8fbb053ee2ef4c0bb62e7f7e95236c719d55755f2b77b6a0a85fd5b9",
-    "docs/architecture/implementation-status.md": "5dc24c2ebb6da7f2a73fd8ad3ea32a821c420eed85167149a2216df8590c2a00",
+    "AGENTS.md": "bc93c19ccab6a61efb352d2bed0fbc4cc5f8884aca9ecf6eaa96f034925e7a22",
+    "docs/agent-workflows.md": "b7b9e475e2ebb9f843160947c693bf6065e09980316e42c62ae9175d0862c9d9",
+    "docs/architecture/implementation-status.md": "bd5133ac68c3a69f3ff943a9d2e637717efc691228ef23d0453a30e6b5e988d1",
     "docs/audits/math/build_source_scan.py": "95121e9b1d3c8fef9e0517aec4fdbde7f090d447127f8b39ae0f291568e68942",
     "docs/audits/math/evidence.md": "8f76dafbef54c1707ee127a47eb3fb16caeb474485c64af53a618c3b0dec5802",
     "docs/audits/math/index.md": "2686a91bebb5d0b9516b8673c9ceb7a7d483ae6f92357376a075076e9e81e1ec",
@@ -1382,7 +1382,7 @@
           "fun calculateDragAcceleration(",
           "private fun solveBoreAngle("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
         "role": "implementation"
       },
@@ -1433,7 +1433,7 @@
           "fun calculateDragAcceleration(",
           "private fun solveBoreAngle("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
         "role": "implementation"
       },
@@ -1514,7 +1514,7 @@
           "fun calculateDragAcceleration(",
           "private fun solveBoreAngle("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
         "role": "implementation"
       },
@@ -1683,7 +1683,7 @@
           "val machNumber: Float = remainingVelocityMps / 340.29f",
           "data class BallisticTrajectoryResult("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticTrajectoryModels.kt",
         "role": "implementation"
       }
@@ -1797,7 +1797,7 @@
           "val machNumber: Float = remainingVelocityMps / 340.29f",
           "data class BallisticTrajectoryResult("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticTrajectoryModels.kt",
         "role": "implementation"
       }
@@ -1912,7 +1912,7 @@
           "fun validateSsfElevation(",
           "fun validateZeroHeight("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCase.kt",
         "role": "implementation"
       },
@@ -1940,7 +1940,7 @@
           "fun calculateDragAcceleration(",
           "private fun solveBoreAngle("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
         "role": "implementation"
       },
@@ -1958,7 +1958,7 @@
           "enum class BulletDimensionUnit(val symbol: String)",
           "data class MvTempNode("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt",
         "role": "caller"
       },
@@ -2009,7 +2009,7 @@
           "val STANDARD_PRESETS = listOf(",
           "data class StageTarget("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
         "role": "implementation"
       },
@@ -2179,7 +2179,7 @@
           "fun calculateDragAcceleration(",
           "private fun solveBoreAngle("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
         "role": "implementation"
       },
@@ -2216,7 +2216,7 @@
           "val STANDARD_PRESETS = listOf(",
           "data class StageTarget("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
         "role": "implementation"
       }
@@ -2249,7 +2249,7 @@
           "fun calculateDragAcceleration(",
           "private fun solveBoreAngle("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
         "role": "implementation"
       },
@@ -2272,7 +2272,7 @@
           "val STANDARD_PRESETS = listOf(",
           "data class StageTarget("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
         "role": "implementation"
       },
@@ -2348,7 +2348,7 @@
           "fun calculateDragAcceleration(",
           "private fun solveBoreAngle("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
         "role": "implementation"
       },
@@ -2385,7 +2385,7 @@
           "val STANDARD_PRESETS = listOf(",
           "data class StageTarget("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
         "role": "implementation"
       },
@@ -2517,7 +2517,7 @@
           "fun calculateDragAcceleration(",
           "private fun solveBoreAngle("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
         "role": "implementation"
       },
@@ -2535,7 +2535,7 @@
           "enum class BulletDimensionUnit(val symbol: String)",
           "data class MvTempNode("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt",
         "role": "caller"
       },
@@ -2558,7 +2558,7 @@
           "val STANDARD_PRESETS = listOf(",
           "data class StageTarget("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
         "role": "implementation"
       },
@@ -2636,7 +2636,7 @@
           "fun calculateDragAcceleration(",
           "private fun solveBoreAngle("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
         "role": "implementation"
       },
@@ -2659,7 +2659,7 @@
           "val STANDARD_PRESETS = listOf(",
           "data class StageTarget("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
         "role": "implementation"
       },
@@ -2762,7 +2762,7 @@
           "fun calculateDragAcceleration(",
           "private fun solveBoreAngle("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
         "role": "implementation"
       }
@@ -2822,7 +2822,7 @@
           "private fun convertDistance(",
           "private fun convertDisplayDistance("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResolveBallisticTrajectoryParamsUseCase.kt",
         "role": "implementation"
       },
@@ -2838,7 +2838,7 @@
           "val machNumber: Float = remainingVelocityMps / 340.29f",
           "data class BallisticTrajectoryResult("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticTrajectoryModels.kt",
         "role": "implementation"
       },
@@ -2987,7 +2987,7 @@
           "fun calculateDragAcceleration(",
           "private fun solveBoreAngle("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
         "role": "implementation"
       },
@@ -3214,7 +3214,7 @@
           "if (sessionId == null) append(\"|N\")",
           "else append(\"|S\").append(sessionId.length).append(':').append(sessionId)"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
         "role": "implementation"
       },
@@ -3273,7 +3273,7 @@
         "anchors": [
           "fun HitFactorHeroCard("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorHeroCard.kt",
         "role": "caller"
       },
@@ -3370,7 +3370,7 @@
           "if (sessionId == null) append(\"|N\")",
           "else append(\"|S\").append(sessionId.length).append(':').append(sessionId)"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
         "role": "implementation"
       },
@@ -3429,7 +3429,7 @@
         "anchors": [
           "fun HitFactorHeroCard("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorHeroCard.kt",
         "role": "caller"
       },
@@ -3529,7 +3529,7 @@
           "if (sessionId == null) append(\"|N\")",
           "else append(\"|S\").append(sessionId.length).append(':').append(sessionId)"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
         "role": "implementation"
       },
@@ -3684,7 +3684,7 @@
           "if (sessionId == null) append(\"|N\")",
           "else append(\"|S\").append(sessionId.length).append(':').append(sessionId)"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
         "role": "implementation"
       },
@@ -3927,7 +3927,7 @@
           "fun calculateDragAcceleration(",
           "private fun solveBoreAngle("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
         "role": "implementation"
       },
@@ -4126,7 +4126,7 @@
           "fun calculateDragAcceleration(",
           "private fun solveBoreAngle("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
         "role": "implementation"
       },
@@ -4617,7 +4617,7 @@
           "val rounded = (rawVal * 100f).roundToInt() / 100f",
           "bc in 0.01f..1.50f"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticTableSetupCard.kt",
         "role": "implementation"
       },
@@ -5566,7 +5566,7 @@
           "const val MOA_FACTOR_AT_100_YARDS",
           "const val MIL_FACTOR_AT_100_YARDS"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
         "role": "implementation"
       },
@@ -6560,7 +6560,7 @@
         "anchors": [
           "fun BallisticAnimatedCounter("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/components/BallisticAnimatedCounter.kt",
         "role": "caller"
       },
@@ -6851,7 +6851,7 @@
           "private fun convertDistance(",
           "private fun convertDisplayDistance("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResolveBallisticTrajectoryParamsUseCase.kt",
         "role": "implementation"
       },
@@ -6935,7 +6935,7 @@
           "const val MOA_FACTOR_AT_100_YARDS",
           "const val MIL_FACTOR_AT_100_YARDS"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
         "role": "implementation"
       },
@@ -7150,7 +7150,7 @@
           "const val MOA_FACTOR_AT_100_YARDS",
           "const val MIL_FACTOR_AT_100_YARDS"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
         "role": "implementation"
       },
@@ -7158,7 +7158,7 @@
         "anchors": [
           "fun ReticleCanvasView("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt",
         "role": "implementation"
       },
@@ -7289,7 +7289,7 @@
           "const val MOA_FACTOR_AT_100_YARDS",
           "const val MIL_FACTOR_AT_100_YARDS"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
         "role": "implementation"
       },
@@ -7418,7 +7418,7 @@
           "fun validateSsfElevation(",
           "fun validateZeroHeight("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCase.kt",
         "role": "implementation"
       },
@@ -7473,7 +7473,7 @@
           "const val MOA_FACTOR_AT_100_YARDS",
           "const val MIL_FACTOR_AT_100_YARDS"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
         "role": "implementation"
       },
@@ -7683,7 +7683,7 @@
           "val machNumber: Float = remainingVelocityMps / 340.29f",
           "data class BallisticTrajectoryResult("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticTrajectoryModels.kt",
         "role": "implementation"
       },
@@ -7739,7 +7739,7 @@
           "val STANDARD_PRESETS = listOf(",
           "data class StageTarget("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
         "role": "implementation"
       },
@@ -7942,7 +7942,7 @@
           "private fun convertDistance(",
           "private fun convertDisplayDistance("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResolveBallisticTrajectoryParamsUseCase.kt",
         "role": "implementation"
       },
@@ -8006,7 +8006,7 @@
           "fun validateSsfElevation(",
           "fun validateZeroHeight("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCase.kt",
         "role": "implementation"
       },
@@ -8627,7 +8627,7 @@
           "enum class BulletDimensionUnit(val symbol: String)",
           "data class MvTempNode("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt",
         "role": "caller"
       },
@@ -8960,7 +8960,7 @@
           "private fun convertDistance(",
           "private fun convertDisplayDistance("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResolveBallisticTrajectoryParamsUseCase.kt",
         "role": "implementation"
       },
@@ -8976,7 +8976,7 @@
           "val machNumber: Float = remainingVelocityMps / 340.29f",
           "data class BallisticTrajectoryResult("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticTrajectoryModels.kt",
         "role": "implementation"
       },
@@ -9144,7 +9144,7 @@
           "val rounded = (rawVal * 100f).roundToInt() / 100f",
           "bc in 0.01f..1.50f"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticTableSetupCard.kt",
         "role": "implementation"
       }
@@ -9244,7 +9244,7 @@
           "val STANDARD_PRESETS = listOf(",
           "data class StageTarget("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
         "role": "implementation"
       },
@@ -9324,7 +9324,7 @@
           "const val MOA_FACTOR_AT_100_YARDS",
           "const val MIL_FACTOR_AT_100_YARDS"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
         "role": "implementation"
       },
@@ -9396,7 +9396,7 @@
           "private fun convertDistance(",
           "private fun convertDisplayDistance("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResolveBallisticTrajectoryParamsUseCase.kt",
         "role": "implementation"
       },
@@ -9464,7 +9464,7 @@
           "val machNumber: Float = remainingVelocityMps / 340.29f",
           "data class BallisticTrajectoryResult("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticTrajectoryModels.kt",
         "role": "implementation"
       },
@@ -9525,7 +9525,7 @@
           "const val MOA_FACTOR_AT_100_YARDS",
           "const val MIL_FACTOR_AT_100_YARDS"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
         "role": "implementation"
       },
@@ -9535,7 +9535,7 @@
           "val rounded = (rawVal * 100f).roundToInt() / 100f",
           "bc in 0.01f..1.50f"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticTableSetupCard.kt",
         "role": "implementation"
       },
@@ -9633,7 +9633,7 @@
           "const val MOA_FACTOR_AT_100_YARDS",
           "const val MIL_FACTOR_AT_100_YARDS"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
         "role": "implementation"
       }
@@ -9690,7 +9690,7 @@
           "const val MOA_FACTOR_AT_100_YARDS",
           "const val MIL_FACTOR_AT_100_YARDS"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
         "role": "implementation"
       },
@@ -9764,7 +9764,7 @@
           "const val MOA_FACTOR_AT_100_YARDS",
           "const val MIL_FACTOR_AT_100_YARDS"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
         "role": "implementation"
       },
@@ -9830,7 +9830,7 @@
           "const val MOA_FACTOR_AT_100_YARDS",
           "const val MIL_FACTOR_AT_100_YARDS"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
         "role": "implementation"
       }
@@ -9887,7 +9887,7 @@
           "const val MOA_FACTOR_AT_100_YARDS",
           "const val MIL_FACTOR_AT_100_YARDS"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
         "role": "implementation"
       },
@@ -9986,7 +9986,7 @@
           "const val MOA_FACTOR_AT_100_YARDS",
           "const val MIL_FACTOR_AT_100_YARDS"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
         "role": "implementation"
       },
@@ -10052,7 +10052,7 @@
           "const val MOA_FACTOR_AT_100_YARDS",
           "const val MIL_FACTOR_AT_100_YARDS"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
         "role": "implementation"
       },
@@ -10895,7 +10895,7 @@
         "anchors": [
           "fun BallisticAnimatedCounter("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/components/BallisticAnimatedCounter.kt",
         "role": "caller"
       },
@@ -10957,7 +10957,7 @@
           "enum class BulletDimensionUnit(val symbol: String)",
           "data class MvTempNode("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt",
         "role": "caller"
       },
@@ -10991,7 +10991,7 @@
           "val STANDARD_PRESETS = listOf(",
           "data class StageTarget("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
         "role": "implementation"
       },
@@ -11013,7 +11013,7 @@
           "override fun equals(other: Any?): Boolean",
           "override fun hashCode(): Int"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
         "role": "implementation"
       },
@@ -11161,7 +11161,7 @@
           "val rounded = (rawVal * 100f).roundToInt() / 100f",
           "bc in 0.01f..1.50f"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticTableSetupCard.kt",
         "role": "implementation"
       },
@@ -11277,7 +11277,7 @@
           "if (sessionId == null) append(\"|N\")",
           "else append(\"|S\").append(sessionId.length).append(':').append(sessionId)"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
         "role": "implementation"
       },
@@ -11285,7 +11285,7 @@
         "anchors": [
           "fun HitFactorHeroCard("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorHeroCard.kt",
         "role": "caller"
       },
@@ -11498,7 +11498,7 @@
         "anchors": [
           "fun ReticleCanvasView("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt",
         "role": "implementation"
       },
@@ -11838,7 +11838,7 @@
           "const val MOA_FACTOR_AT_100_YARDS",
           "const val MIL_FACTOR_AT_100_YARDS"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
         "role": "implementation"
       },
@@ -11870,7 +11870,7 @@
           "val rounded = (rawVal * 100f).roundToInt() / 100f",
           "bc in 0.01f..1.50f"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticTableSetupCard.kt",
         "role": "implementation"
       },
@@ -11970,7 +11970,7 @@
           "const val MOA_FACTOR_AT_100_YARDS",
           "const val MIL_FACTOR_AT_100_YARDS"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
         "role": "implementation"
       },
@@ -11999,7 +11999,7 @@
           "val rounded = (rawVal * 100f).roundToInt() / 100f",
           "bc in 0.01f..1.50f"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticTableSetupCard.kt",
         "role": "implementation"
       },
@@ -12037,7 +12037,7 @@
           "fun validateSsfElevation(",
           "fun validateZeroHeight("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCase.kt",
         "role": "implementation"
       },
@@ -12339,7 +12339,7 @@
           "R.string.exp_caliber_preset_specs,",
           "CaliberPreset.CAL_223_REM.diameterInches * 25.4)"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/picker/ParameterExplanation.kt",
         "role": "implementation"
       },
@@ -12611,7 +12611,7 @@
           "override fun equals(other: Any?): Boolean",
           "override fun hashCode(): Int"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
         "role": "implementation"
       },
@@ -12629,7 +12629,7 @@
         "anchors": [
           "fun ReticleCanvasView("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt",
         "role": "implementation"
       },
@@ -12706,7 +12706,7 @@
           "override fun equals(other: Any?): Boolean",
           "override fun hashCode(): Int"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
         "role": "implementation"
       },
@@ -12828,7 +12828,7 @@
           "override fun equals(other: Any?): Boolean",
           "override fun hashCode(): Int"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
         "role": "implementation"
       },
@@ -12961,7 +12961,7 @@
           "override fun equals(other: Any?): Boolean",
           "override fun hashCode(): Int"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
         "role": "implementation"
       },
@@ -13060,7 +13060,7 @@
           "override fun equals(other: Any?): Boolean",
           "override fun hashCode(): Int"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
         "role": "implementation"
       },
@@ -13141,7 +13141,7 @@
           "internal fun wezVariancePercent(",
           "internal fun selectWezVarianceDriver("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/WezVarianceSummary.kt",
         "role": "implementation"
       },
@@ -13163,7 +13163,7 @@
           "override fun equals(other: Any?): Boolean",
           "override fun hashCode(): Int"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
         "role": "implementation"
       },
@@ -13250,7 +13250,7 @@
           "override fun equals(other: Any?): Boolean",
           "override fun hashCode(): Int"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
         "role": "implementation"
       },
@@ -13410,7 +13410,7 @@
           "val STANDARD_PRESETS = listOf(",
           "data class StageTarget("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
         "role": "implementation"
       },
@@ -13609,7 +13609,7 @@
           "enum class BulletDimensionUnit(val symbol: String)",
           "data class MvTempNode("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt",
         "role": "caller"
       },
@@ -13791,7 +13791,7 @@
           "val STANDARD_PRESETS = listOf(",
           "data class StageTarget("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
         "role": "implementation"
       },
@@ -13923,7 +13923,7 @@
           "companion object {",
           "fun create(reticle: ReticleDefinition, lensMinPx: Float, gesture: Float = 1f,"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometry.kt",
         "role": "implementation"
       },
@@ -13931,7 +13931,7 @@
         "anchors": [
           "fun ReticleCanvasView("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt",
         "role": "implementation"
       },
@@ -14110,7 +14110,7 @@
           "val STANDARD_PRESETS = listOf(",
           "data class StageTarget("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
         "role": "implementation"
       },
@@ -14351,7 +14351,7 @@
           "companion object {",
           "fun create(reticle: ReticleDefinition, lensMinPx: Float, gesture: Float = 1f,"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometry.kt",
         "role": "implementation"
       },
@@ -14359,7 +14359,7 @@
         "anchors": [
           "fun ReticleCanvasView("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt",
         "role": "implementation"
       },
@@ -14741,7 +14741,7 @@
           "companion object {",
           "fun create(reticle: ReticleDefinition, lensMinPx: Float, gesture: Float = 1f,"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometry.kt",
         "role": "implementation"
       },
@@ -14749,7 +14749,7 @@
         "anchors": [
           "fun ReticleCanvasView("
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt",
         "role": "implementation"
       }
@@ -14926,7 +14926,7 @@
           "companion object {",
           "fun create(reticle: ReticleDefinition, lensMinPx: Float, gesture: Float = 1f,"
         ],
-        "disposition": "MAPPED",
+        "disposition": "REVIEW",
         "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometry.kt",
         "role": "implementation"
       }
@@ -15163,16 +15163,16 @@
       }
     ]
   },
-  "markdown_sha256": "a73bffee38b46ba474abaabd31521e9a49ab7e04d43ad3b1678786edc1494d3d",
+  "markdown_sha256": "46ae33767c07367bc619c7b59bceabb22e8bd8303809f428b910416d2b7aa43f",
   "prior_outputs": {
-    "docs/audits/math/source-scan-current.manifest.json": "13a3520af932d1c75ff357d5c9a3ba43b563f5387388cc1f938ee18d448abc96",
-    "docs/audits/math/source-scan-current.md": "96d4142271753f0bc2af6cbd8015b4e4569dbee9ba152a63890c5c8778eeaeac"
+    "docs/audits/math/source-scan-current.manifest.json": "d06ee3198be9b2487683dd00f0e5a6b0336d430f94e437a78c3b33d73b454fa6",
+    "docs/audits/math/source-scan-current.md": "46ae33767c07367bc619c7b59bceabb22e8bd8303809f428b910416d2b7aa43f"
   },
   "schema_version": 1,
   "scope": "current-worktree; scientific audit NOT_RUN",
   "sources": [
     {
-      "byte_length": 3137,
+      "byte_length": 3205,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": false,
@@ -15207,7 +15207,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "dec347da695bcd9ac651a370a27265184bcfc112093916cc4db44522796a9aeb"
+      "sha256": "55c523e813119929f081ffcd7fda7ee741054bf3211ef2c7f2c089d9ae431d61"
     },
     {
       "byte_length": 1428,
@@ -16240,7 +16240,7 @@
       "sha256": "e5b0dfdb7d3662b11207b4e44b4e0328ac36b551e202138e3aa33293661d75c1"
     },
     {
-      "byte_length": 84332,
+      "byte_length": 95741,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16278,10 +16278,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "9795040561d5dd0b642052f47c54499b87f5a66003ea6a6d423926cf3a08f19d"
+      "sha256": "b437ec3bcb2a3ec28ed3bfaff0e511592dd8db22276de79c1c500d9976ea0f90"
     },
     {
-      "byte_length": 105422,
+      "byte_length": 116883,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16319,10 +16319,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "82d81c971f4ae0cd7909d6d60fea7a863c050f6cee31fa82177082621db414b0"
+      "sha256": "76dcba8160e3fe74ec45884ca6ba4e2588c6c8b077b9eddfa57be2c00c27bc2c"
     },
     {
-      "byte_length": 102099,
+      "byte_length": 113732,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16360,10 +16360,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "0703288fb1f8b774a402526ed3654ba174553bedeb3fa97d0ff62f001bc2e7c2"
+      "sha256": "aa2eea60915723b9115a0d0afd19725f8c4f6eecb1cd2cba5bc8537f58af853b"
     },
     {
-      "byte_length": 102099,
+      "byte_length": 113732,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16401,10 +16401,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "0703288fb1f8b774a402526ed3654ba174553bedeb3fa97d0ff62f001bc2e7c2"
+      "sha256": "aa2eea60915723b9115a0d0afd19725f8c4f6eecb1cd2cba5bc8537f58af853b"
     },
     {
-      "byte_length": 102099,
+      "byte_length": 113732,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16442,10 +16442,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "0703288fb1f8b774a402526ed3654ba174553bedeb3fa97d0ff62f001bc2e7c2"
+      "sha256": "aa2eea60915723b9115a0d0afd19725f8c4f6eecb1cd2cba5bc8537f58af853b"
     },
     {
-      "byte_length": 102099,
+      "byte_length": 113732,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16483,10 +16483,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "0703288fb1f8b774a402526ed3654ba174553bedeb3fa97d0ff62f001bc2e7c2"
+      "sha256": "aa2eea60915723b9115a0d0afd19725f8c4f6eecb1cd2cba5bc8537f58af853b"
     },
     {
-      "byte_length": 102099,
+      "byte_length": 113732,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16524,10 +16524,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "0703288fb1f8b774a402526ed3654ba174553bedeb3fa97d0ff62f001bc2e7c2"
+      "sha256": "aa2eea60915723b9115a0d0afd19725f8c4f6eecb1cd2cba5bc8537f58af853b"
     },
     {
-      "byte_length": 102099,
+      "byte_length": 113732,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16565,10 +16565,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "0703288fb1f8b774a402526ed3654ba174553bedeb3fa97d0ff62f001bc2e7c2"
+      "sha256": "aa2eea60915723b9115a0d0afd19725f8c4f6eecb1cd2cba5bc8537f58af853b"
     },
     {
-      "byte_length": 102099,
+      "byte_length": 113732,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16606,10 +16606,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "0703288fb1f8b774a402526ed3654ba174553bedeb3fa97d0ff62f001bc2e7c2"
+      "sha256": "aa2eea60915723b9115a0d0afd19725f8c4f6eecb1cd2cba5bc8537f58af853b"
     },
     {
-      "byte_length": 91216,
+      "byte_length": 102681,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16647,10 +16647,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "63325157bced6cba62ffcb262469bbb0cf494eda65d8161ed35a79cd2c63cf63"
+      "sha256": "c8f4ee11b96544c005536006abbaecdc5bf784397139f92e3a3b7f53f43c9612"
     },
     {
-      "byte_length": 111007,
+      "byte_length": 122658,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16688,10 +16688,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "5a987f91a32567a54c558e16f4a807d8f32bf7f68cb9ca2925a5d6ebef01a87a"
+      "sha256": "a26470d0e6e44819bf2ad461ef5641b228eaca303781ee88e228f80f3f9a47b2"
     },
     {
-      "byte_length": 111497,
+      "byte_length": 123160,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16729,10 +16729,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "86938aae9be8bb8d2483a3b67d0d36d3d51e2e74ebe7ced4bfba1451a1d12bc9"
+      "sha256": "0e9ecd3000ca095de3dc43a4f7f332d8679fca5717285a58441ad42ea55cf7fa"
     },
     {
-      "byte_length": 125520,
+      "byte_length": 137316,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16770,10 +16770,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "e4aa0c2316aafbfb57b806974401bdcd07c13f03dd7141ff7569f6c59e381cdd"
+      "sha256": "97e4ed27de2284beeaef7abe03574f6743c5da2c305dab352c3f7b38bcce3c57"
     },
     {
-      "byte_length": 88948,
+      "byte_length": 100411,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16811,10 +16811,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "957667304067206ca27f362751d5a726fa6938c291876ad6adfe611ba0f05afd"
+      "sha256": "756bf3a7deac83d3eaf2fb4bd136a35f979687cbaad6dcfcba68168b0856e0ef"
     },
     {
-      "byte_length": 88090,
+      "byte_length": 99532,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16852,10 +16852,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "eae147fa6a1f18cb6fc75d2536974df417575fd97614fbcc7141e54fcbb3fefa"
+      "sha256": "2434adf1cbef21767d99981910ca108a839dfb555183802771b61345814ce993"
     },
     {
-      "byte_length": 85088,
+      "byte_length": 96500,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16893,10 +16893,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "a6e35b72203087482505714a8cad24d2de6370e1fbfd29896adba62ee1d583d1"
+      "sha256": "761bf387fe10ff7a14fdd2ba676d6d9a5965bc862f79bad4a4583ab47664e962"
     },
     {
-      "byte_length": 87826,
+      "byte_length": 99262,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16934,10 +16934,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "0d308573080f186533c0a662048a0322ae78381484785d515977e2fafbcc815a"
+      "sha256": "b62e3261b849001707545d9383c1b0320994c3f51ec5d34cbd8edebd2db93ef3"
     },
     {
-      "byte_length": 111645,
+      "byte_length": 123319,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -16975,10 +16975,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "90d5d1d51ef56ad170906fa21de0f91310f7bc5cb81aedb908127db5f82fe612"
+      "sha256": "a5e1e4f2e47bf78da928500901b8f826fb49fe8da6f85914b749663ac7d680c6"
     },
     {
-      "byte_length": 83609,
+      "byte_length": 94990,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17016,10 +17016,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "2e4d6dd36002b0a1314b93c46cbc9f9978cefd58c81d85e8c9b5293447e91ed1"
+      "sha256": "73e30817f8945dc811e5637afa3357cb32e5c6bb4efeb9d1889acd0a6944f1f6"
     },
     {
-      "byte_length": 83604,
+      "byte_length": 94985,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17057,10 +17057,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "d59229d8e5bd5f45ad0e859266d7925661bbe9c888d4105ab22799fcb39033fb"
+      "sha256": "b63220651fdab456d60c5e21863228e58449ba9400737d5539a24c0e70965f6d"
     },
     {
-      "byte_length": 88110,
+      "byte_length": 99564,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17098,10 +17098,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "d19d8af88cc6b6ca7e867625afb56f4f7f7041ada9d1f66f78fd63941764a378"
+      "sha256": "77a8926ff24442b98b54aa6928fe5109d9ca26f8009c90275d31b6bfe2c59847"
     },
     {
-      "byte_length": 85546,
+      "byte_length": 96961,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17139,10 +17139,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "039c1cb114ba398e749f53cccdd6c34c02e9cd011a54db63cff88f8d2d616dc8"
+      "sha256": "42c58275aa27ed7444d8f31c1cfe516e424384aab62a1cbec979a5c9cf7a7878"
     },
     {
-      "byte_length": 102937,
+      "byte_length": 114591,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17180,10 +17180,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "cc2b5e7611e84880a8280b0b45598550c5e730825ba8e7085155c7cbf41f2a1a"
+      "sha256": "b44bdbd58f2129c09cab6f45483892f5370bbfe5302cce9fb97025dc7c8f2fa0"
     },
     {
-      "byte_length": 87303,
+      "byte_length": 98753,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17221,10 +17221,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "4b58b3ac5fb25c009b3d81bbb4dd6e88db4c68dfdcfae573ba3aaab52b3a646e"
+      "sha256": "72b8d418f1f7c2078728fd34c963fe2cc72f79d6d6fc9db7582e2a87b786b149"
     },
     {
-      "byte_length": 85802,
+      "byte_length": 97247,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17262,10 +17262,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "563bd0fb1b50e0a98174ee450be14f95e12cc45d0e173440219245dc0ef30095"
+      "sha256": "c33cad1a7ebcd4631335446f974419cd6dd9a6d1414078fac46f44a94779c3cc"
     },
     {
-      "byte_length": 90780,
+      "byte_length": 102245,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17303,10 +17303,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "8728e3f0c58b1e2baec69c1cf96f137d3843fb6b7ab9e1e1b57b4575aaa7ba93"
+      "sha256": "a9fd9f79de79873d0944fe8055a08ee6da8df075dc047fb6a9b1d6314e2fb0ca"
     },
     {
-      "byte_length": 119400,
+      "byte_length": 131202,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17344,10 +17344,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "ae37419a6ef6b5c95acba075a5c1d8a5d5b5a04e50e08a81e64efde11df4ef77"
+      "sha256": "0bdc3d6d05bf41d6bc5a02624a4e82262647e9ee3b87a42e75e227415560aef8"
     },
     {
-      "byte_length": 95296,
+      "byte_length": 106901,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17385,10 +17385,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "a3caa5b8131925b60ac83191d165ed207445c6a867125bbf9005d32ca79120f6"
+      "sha256": "fb7b7579e831346f52c18671236007568634b13ca6e18e4294ef4acba4568c0d"
     },
     {
-      "byte_length": 100495,
+      "byte_length": 112317,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17426,10 +17426,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "68f97267bbedd0c1ba0a04c416ba7ffc1654907670231b2f1544e724b1306e26"
+      "sha256": "332d1583853fd89b484c1210fef9eae3ff054420b98c1b8699e909e6f32708e3"
     },
     {
-      "byte_length": 86165,
+      "byte_length": 97585,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17467,10 +17467,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "2eb99745c410c9ba6c83a77d5375e0e5de2d0ae8f3dc46c5786009f3914c5ba1"
+      "sha256": "c86682fd7d69903ba18d1c4690ca7c40f9ec44374c8ec126c161d4a62b5bf9b4"
     },
     {
-      "byte_length": 91553,
+      "byte_length": 103026,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17508,10 +17508,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "93437396470aff9bceabb926a8a5a5bfd833b4ec4c0a808ab9694cbceab85ddf"
+      "sha256": "1e763cb6cf2dca97609c44be266eb3b1e7b664cf581f2fb6c92837c4003937a8"
     },
     {
-      "byte_length": 112893,
+      "byte_length": 124431,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17549,10 +17549,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "b7d676b28b9853e976dbb44e0d08ab9c8b6404a0fcd9dd5ebccf55d58883dc50"
+      "sha256": "63a2f8ece5e3ad3e1093be38df001759babe72fb79af6c52bef3af1f4634ced3"
     },
     {
-      "byte_length": 84478,
+      "byte_length": 95914,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17590,10 +17590,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "6f6e8482850665378e30b8569434559b435412698d7733e6fb1d76418b72fe4e"
+      "sha256": "d9121eff909c6701d12571fb7659d550ad738903cb41b49be7ed2604404a8ba7"
     },
     {
-      "byte_length": 84478,
+      "byte_length": 95914,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17631,10 +17631,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "6f6e8482850665378e30b8569434559b435412698d7733e6fb1d76418b72fe4e"
+      "sha256": "d9121eff909c6701d12571fb7659d550ad738903cb41b49be7ed2604404a8ba7"
     },
     {
-      "byte_length": 89046,
+      "byte_length": 100518,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17672,10 +17672,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "4d468d34eb0b559e9e894ee81c31e510cec2de25806efe0e3594c7a663c472d1"
+      "sha256": "ecd32ac6f46cc38f0cf6bc9d67466ba072db7157a6ecfe21be95bdad79928ee4"
     },
     {
-      "byte_length": 95296,
+      "byte_length": 106901,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17713,10 +17713,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "a3caa5b8131925b60ac83191d165ed207445c6a867125bbf9005d32ca79120f6"
+      "sha256": "fb7b7579e831346f52c18671236007568634b13ca6e18e4294ef4acba4568c0d"
     },
     {
-      "byte_length": 94319,
+      "byte_length": 105823,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17754,10 +17754,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "6cdb237a7bb3f9e8efe5c9c1a1c0851b05eb224d509a1347db99b1645acbf94b"
+      "sha256": "1b88486265a4fb385271af893fa5f97f2336e5875e0011a0be2a3a29988c44ab"
     },
     {
-      "byte_length": 135817,
+      "byte_length": 147741,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17795,10 +17795,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "dd0fd1228586c748e3a1ed24caf082ed104a9e8aab3b7de22aa9bc1500180fcb"
+      "sha256": "ab3b8f31d607397ee74e5f8b3e038815c0f5cdba0bd5340e0c7d77dd78cbe785"
     },
     {
-      "byte_length": 108649,
+      "byte_length": 120292,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17836,10 +17836,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "29ecc9f06bc29f357cbfb0dfab347eb87a707c5d7b0d789bf17f009bc7de2679"
+      "sha256": "df85aa07db31b9612282518a2f84f76848c785c84a6ee3b4cc05a6f66637ca9a"
     },
     {
-      "byte_length": 129573,
+      "byte_length": 141191,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17877,10 +17877,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "7d33a99de42dcc6af0ab8326a46d39a594505cca10f1954ae3c379203c3c16f3"
+      "sha256": "bd611981a8bf4f586c9e8103522dab2b2991cb72c9e8c4475750a78ee542fab4"
     },
     {
-      "byte_length": 130252,
+      "byte_length": 141929,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17918,10 +17918,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "f5a4b451f23b60f24ccd6cd0ad9d921c584b38b790a2140be09d5dd113ed9c8c"
+      "sha256": "2f8d8300e73d3f607d94b37687f50b754a37fe45b85cee862fb708465305f5a9"
     },
     {
-      "byte_length": 85593,
+      "byte_length": 97062,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -17959,10 +17959,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "b5405db607a2d38b3df507fa9b9d6d4cea0263d3e19c12a38278c22b4bba528c"
+      "sha256": "aba06e73bbade359f7a32f98566b2477b683825521063bbd07bb4588849ff2c1"
     },
     {
-      "byte_length": 89136,
+      "byte_length": 100599,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18000,10 +18000,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "13ee4c00fa0331bef77b50af99016f14e5b953f6f1e59025a660f64732b374d1"
+      "sha256": "91d09a5c7b7bf92eb90a124342b22818861a5a13c3b40378ca4f986afe3b770a"
     },
     {
-      "byte_length": 88738,
+      "byte_length": 100218,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18041,10 +18041,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "369e8582768aec7ccd64e06654041d633c8067d75de572d4c236a6c41aa88667"
+      "sha256": "836b1646e824efc9db81705994ce4662b64028e9304d7923c9b071343c8359ff"
     },
     {
-      "byte_length": 137906,
+      "byte_length": 149748,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18082,10 +18082,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "39207149fe4431ab6d2b1b71bc63c4a5561772f05b58755de85ab42f3bba9bb0"
+      "sha256": "d27b23cef207fe0fc5c4204542a56d05ee29a7d165ef14637e248d69643273e6"
     },
     {
-      "byte_length": 120564,
+      "byte_length": 132381,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18123,10 +18123,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "a1edbc91b65208c3624fbe7f905acde3753315c42ee2e4861ad0d97cc2018209"
+      "sha256": "12ee4f8c61b5394a9448c105f223d1738d559813c872f2612faba5e0d0bd432b"
     },
     {
-      "byte_length": 86341,
+      "byte_length": 97759,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18164,10 +18164,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "c25b9eb925281e5009671087d1749142d0d5cb119768a1f1e3640ab266e7681e"
+      "sha256": "74e3c3ecd41348e6cef006fe6bb9789db9b86553a5c6d3adb19d773105a5371f"
     },
     {
-      "byte_length": 140766,
+      "byte_length": 152458,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18205,10 +18205,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "3c300f7b6526b15e3205ee8882da508d1c51be3979bd0facf57498f90e6e13e0"
+      "sha256": "058c41ed6c92a627a7e8443bf3403bdfe8665a96596f11f5d8b2be50b5beaebe"
     },
     {
-      "byte_length": 84832,
+      "byte_length": 96250,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18246,10 +18246,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "66a63c88d7635ec5fd998912a07adf0207bf12d3a43d9215ac99ef0723a265da"
+      "sha256": "567876b81b465de134748fa62a91f67ee78f8f065853ba1599c78ed04d91cfa5"
     },
     {
-      "byte_length": 128196,
+      "byte_length": 140056,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18287,10 +18287,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "3f97e4d856b1ee0b04d5571f5539662ab5a3b94aff65b3bc82300e0ef26ca2ba"
+      "sha256": "ac1cc9aaa42b985a2979f9b771e712364834dfb62733f24f210e5ee67bea6db6"
     },
     {
-      "byte_length": 86059,
+      "byte_length": 97487,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18328,10 +18328,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "3386949b60904ece3c418eaef6596feb57c67e7a8ccb791e52e4e67e2bf176f6"
+      "sha256": "dff3fe7f9cda0e6349125b74ea72212dbcf530d0ab4f5f213badfff180fdcb72"
     },
     {
-      "byte_length": 84832,
+      "byte_length": 96250,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18369,10 +18369,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "66a63c88d7635ec5fd998912a07adf0207bf12d3a43d9215ac99ef0723a265da"
+      "sha256": "567876b81b465de134748fa62a91f67ee78f8f065853ba1599c78ed04d91cfa5"
     },
     {
-      "byte_length": 120059,
+      "byte_length": 131907,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18410,10 +18410,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "f83e2eb9d5c4f03b8a6015a9b2a10eb7ba3d16fa53ce73486f83c057b9d1be52"
+      "sha256": "82e3f7c314c2940107694af9f129fb803df323c313c9014e4c936b308762437d"
     },
     {
-      "byte_length": 87995,
+      "byte_length": 99471,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18451,10 +18451,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "4359348d16687c7b92e4f604a1d9769ed666c06cfe077621fcbe376a7fd93c8d"
+      "sha256": "83a06c0bbbff76320672c2ad742cf5fd372553671eab0a39bada56cff5ee31b7"
     },
     {
-      "byte_length": 88625,
+      "byte_length": 100089,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18492,10 +18492,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "e6441f95782ae8452843ce9b7b7cb9b40ff03598395397fe05d0b135bd560777"
+      "sha256": "556da2b70878c5a8f5acd12f4933e78651c005f527e232b49be041d01bfa7862"
     },
     {
-      "byte_length": 89735,
+      "byte_length": 101231,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18533,10 +18533,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "52d49069c4b290cb5c68c5a08617872d5d8ccf300dba0e9882807fcd640ae74d"
+      "sha256": "5d767e773164199d0a081251b91d273b35db2488c13bef9723501536d11b0b50"
     },
     {
-      "byte_length": 108390,
+      "byte_length": 120048,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18574,10 +18574,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "669a90f52548109a9f75a0b8e15d14613ea63d99cbc44bb1f7b305e3a8ebe3e8"
+      "sha256": "a30d41e1fcb14b02794b3e4ccb270cf31b73c95a80ce7349617123fee0ace31f"
     },
     {
-      "byte_length": 124984,
+      "byte_length": 136648,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18615,10 +18615,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "99fc7e06100f37d1725c392f9a72bb32e0f47676ae947248bae490d594202e2d"
+      "sha256": "1a2b7a5db4530f07941cf59868d6fa586ac7375edeccc0b647e61f751b7b2b52"
     },
     {
-      "byte_length": 87615,
+      "byte_length": 99048,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18656,10 +18656,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "ccffa21f22fe19c2d8889b144b68bf5d2d1031d2724f9c76a59b81cca86a164e"
+      "sha256": "98ca0ad99f3703b298bd457b09516de8ebf8623e4299fe477ee17938ed5f9bec"
     },
     {
-      "byte_length": 85798,
+      "byte_length": 97225,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18697,10 +18697,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "f0fcbe3a88a0d4ff0be41f0ddbd2bd0c7564c208f7096e7bf2141525553f2250"
+      "sha256": "d4aff0698823c7e9238359dceb1f941780615e02ba256c0cbb50a620fef6cf99"
     },
     {
-      "byte_length": 107441,
+      "byte_length": 119050,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18738,10 +18738,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "fd14b9985d84946576a98dcfbe869e228107ca65428787055415978a6a5e77e3"
+      "sha256": "7ab3c1f3fd81c6a89dadb4fc0d6d2f222abcd933393af34a3bb0e843cf0b4e57"
     },
     {
-      "byte_length": 85469,
+      "byte_length": 96903,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18779,10 +18779,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "a2b20475365085c4f713905c1e98b303f75f713b4e779f01d90c721dd182a8b5"
+      "sha256": "1c990ff3a5c009cec8e5872b4b2411a2fb21d72f3e5982bdc220e98475250918"
     },
     {
-      "byte_length": 87020,
+      "byte_length": 98479,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18820,10 +18820,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "3c520ac9a54cddca92090e30c689dacc88194390cc36483238ad73a7b0e0b260"
+      "sha256": "9ef931d40025b8b815e8e2a8cad36a2e3d069c94d95f747369e5c303b7e95699"
     },
     {
-      "byte_length": 137937,
+      "byte_length": 150024,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18861,10 +18861,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "7394f368de6bf317c4edc38ae8a8bb9bfb90504147e926348132767b8c02a131"
+      "sha256": "74aefd3338126c6aa9f3eb7a6a524712d37681bd1fb8c1298f1ba546eee3ca10"
     },
     {
-      "byte_length": 132144,
+      "byte_length": 144099,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18902,10 +18902,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "7aa239ab41f18c5078330779439567a3d1a8655dd5e7a24e419f9af76d55ba21"
+      "sha256": "70df24ea45b50c62527da7c7aba6f030a9cd9c3efba05aac6b61e46f907b2e00"
     },
     {
-      "byte_length": 123103,
+      "byte_length": 134864,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18943,10 +18943,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "ff2c95da8f8d200ea0513e6b7190ee8587b4be31fc4b5841d32b23df1f600b1e"
+      "sha256": "b44e896491e8f10a481090de975ed50df1c8d736f8faff956bcdc377c0a51c19"
     },
     {
-      "byte_length": 85802,
+      "byte_length": 97247,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -18984,10 +18984,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "563bd0fb1b50e0a98174ee450be14f95e12cc45d0e173440219245dc0ef30095"
+      "sha256": "c33cad1a7ebcd4631335446f974419cd6dd9a6d1414078fac46f44a94779c3cc"
     },
     {
-      "byte_length": 88077,
+      "byte_length": 99529,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -19025,10 +19025,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "684af491ae5e38fd929e2a88d44cf7093aea84f8f98c35704f52fe26a15421fe"
+      "sha256": "1cb2a4ad2910dd9589a59cabd56a936b5d93d50615ea7a598545d7635bba8d62"
     },
     {
-      "byte_length": 108873,
+      "byte_length": 120517,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -19066,10 +19066,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "7c77b9410048d60aa9d9237b02765e2ae9a46256ca0c9817d07b7fd70fdd196b"
+      "sha256": "71afdc60424955c4403c788f579181a7995be4bbdfcd7c7dff66eda38f3f38a6"
     },
     {
-      "byte_length": 102848,
+      "byte_length": 114525,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -19107,10 +19107,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "1206b3acfb1ee4d8e912d35a0b93763d6eb5d03c9545193fb4e422d9c035382a"
+      "sha256": "379736826f16126f186ab207570564fcd3361eb79bb18188007ca18af1aa670c"
     },
     {
-      "byte_length": 89768,
+      "byte_length": 101207,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -19148,10 +19148,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "d1ea92444e62d42dcbdba0a6648b92df45da1f0fcc49852f2dc6c82f347da587"
+      "sha256": "e18a1089c1dd61b3ad42242fefb46f4392ce9d070505e22545b7195207819449"
     },
     {
-      "byte_length": 87497,
+      "byte_length": 99015,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -19189,10 +19189,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "d30c6c95a60d3b724bf07a5559c1c26a89c5d773f158ca3b28f0ae2d2cd435e2"
+      "sha256": "f433dc8d7fe1ddb76a7a8fe43c232fbcd8877ba3727f0b5e40b3fbce6583f991"
     },
     {
-      "byte_length": 83333,
+      "byte_length": 94724,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -19230,10 +19230,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "e9452b5ff09f982afcd6630234d3706ecb78dfb9e1b8e330e564f426bca51385"
+      "sha256": "2c4f394ee96eb69604b6137c81fd19ed07c1f611d881b2bde361859f22bf8134"
     },
     {
-      "byte_length": 83655,
+      "byte_length": 95046,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -19271,7 +19271,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "543033615c3bd83e506e28a2b4fadd55811f876dbf87296185a5ea7fa9ae07e8"
+      "sha256": "da8bef20e1f27374ef010768dcec915edd9319af73da2e83624e05e3b04bfbd9"
     },
     {
       "byte_length": 425,
@@ -19311,7 +19311,7 @@
       "sha256": "79b85a1083cad65101f93d484d4f152f15a30e3dbc30e2989a7e9e10e6fb85b3"
     },
     {
-      "byte_length": 83604,
+      "byte_length": 94985,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -19349,7 +19349,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "d59229d8e5bd5f45ad0e859266d7925661bbe9c888d4105ab22799fcb39033fb"
+      "sha256": "b63220651fdab456d60c5e21863228e58449ba9400737d5539a24c0e70965f6d"
     },
     {
       "byte_length": 239,
@@ -20518,17 +20518,16 @@
       "sha256": "faa2fbc7fe2daeb139ded9a70d94818fa77885c0389e5463944bf8cbee055013"
     },
     {
-      "byte_length": 3087,
-      "disposition": "MAPPED",
+      "byte_length": 3594,
+      "disposition": "REVIEW",
       "ids": [
         "U19",
         "T17"
       ],
-      "mapping_scope": "whole-file source routing only; scientific correctness not certified",
       "numeric_signature": true,
       "path": "core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/components/BallisticAnimatedCounter.kt",
       "read_status": "utf8",
-      "reason": "Whole metric/click strings are displayed characterwise; no numeric parse or transform. Slide/fade interpolation is cosmetic.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "fun BallisticAnimatedCounter("
@@ -20557,8 +20556,8 @@
         "role": "caller"
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "6d01e3189b8b776c97b75263cc348ef1be4c1e3589f6a36ec0aec92a852eb928"
+      "route_hash_matches": false,
+      "sha256": "ac16d183c9ee186d031283b57bac0b7722c91857cbd4fe3d7fc9fbed5e7bbab5"
     },
     {
       "byte_length": 4283,
@@ -20599,7 +20598,7 @@
       "sha256": "ffbc8e9efcf84ce679841e385b57bd806f06e4c99be653982b47d862f98000fe"
     },
     {
-      "byte_length": 6191,
+      "byte_length": 6306,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
@@ -20634,7 +20633,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "460c2bc30d92da5c59d15c3e8739f147242530f2bef07983a11bbe6273532877"
+      "sha256": "2b872119967b544b8347c78acbf4a4b68168f664525f2097f94ba1a34e7cf587"
     },
     {
       "byte_length": 11030,
@@ -20677,7 +20676,7 @@
       "sha256": "fb095648cdd621a32d0d6f90c4b025fadb868198aceb97e5853e289f59bd3cb7"
     },
     {
-      "byte_length": 7317,
+      "byte_length": 8403,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -20717,10 +20716,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "989fa832e9df3375deabcd771b127017c80de19facc91950455ef0b44ea1c7f2"
+      "sha256": "38d7c987104a7c54138029b11ec495203a5b6c031e55789d141b484fd69d9719"
     },
     {
-      "byte_length": 6163,
+      "byte_length": 6278,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
@@ -20756,7 +20755,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "2c4bc3dea6f1ae9fb42a1d6e0fa0fbef139536c562e72ab86882f420333668a2"
+      "sha256": "7136019b893a6dc6a52e853b25ebb44664e1b222b4a7994127222f4932a7fa6b"
     },
     {
       "byte_length": 6848,
@@ -20835,14 +20834,13 @@
       "sha256": "ae5ebae32fc834c5a8707498d0592b95c25750d591d3c2e1ee55c87d087202ba"
     },
     {
-      "byte_length": 4412,
-      "disposition": "EXCLUDED",
-      "exclusion_scope": "executable-formula screening only",
+      "byte_length": 5737,
+      "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/components/BallisticSpecNavigationDrawerItem.kt",
       "read_status": "utf8",
-      "reason": "Drawer selection, icon/label/actions and visual transitions; no route numerical payload calculation.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "fun BallisticSpecDrawerItem(",
@@ -20869,11 +20867,11 @@
         }
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "6e17b417533a1018b936e25c22992a71454c1c0518a438f38a01290903aa02d0"
+      "route_hash_matches": false,
+      "sha256": "67e4d47834633b9da35f09efbd1cef01b2c6f5b0a0cb167853fd11693e2f304c"
     },
     {
-      "byte_length": 7193,
+      "byte_length": 7260,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
@@ -20909,10 +20907,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "4ad422a83e5db9b84f819f6768a6be094701bdc99adf5a0220dca62f24f1b87c"
+      "sha256": "f80f8aaffae840930f66011c8e16409d73c4dc6b0dd8e5c439ede49885dfe8b6"
     },
     {
-      "byte_length": 7299,
+      "byte_length": 7424,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
@@ -20947,10 +20945,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "afcef99a1f6228d8194056936670fe771c830bf8844711415a0a545b2afc5d5e"
+      "sha256": "f136a22d488fa20e10aec56a4a61e35a90b06f593b08de51aa7bfa8b4d1242c3"
     },
     {
-      "byte_length": 6662,
+      "byte_length": 6881,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
@@ -20985,7 +20983,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "f9c024c165d9614588b96e488f36eb6ece620b5cfa0e8b0f930e6df1241509e8"
+      "sha256": "9039fc4642f66b906afff0ff646dbf3a5f5d1eab98d80aeba67d5f8f0b98742b"
     },
     {
       "byte_length": 2954,
@@ -21063,7 +21061,7 @@
       "sha256": "bf68861f51ff9a12e3939cf3836579dcb3059e6410aacf13c59bfc6b3aeb06b7"
     },
     {
-      "byte_length": 5680,
+      "byte_length": 5692,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
@@ -21098,7 +21096,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "a635323ab272195bbb2cc4e507a31ee5df824bbba999d85c6db751a24ef033f3"
+      "sha256": "5b34dbdfe54362ab5fe19120b37a1b717ee645a9528b9488a5435cf13e1f3caf"
     },
     {
       "byte_length": 5475,
@@ -21145,7 +21143,7 @@
       "sha256": "1bf37492baab57dd9991bb233c1012ef9b55ba5413801d74aa874818ac398869"
     },
     {
-      "byte_length": 7035,
+      "byte_length": 7150,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
@@ -21184,17 +21182,16 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "ed8374eeb1394ece6d84b78b00f9d9f427281958083daf83220ebf31ddf33d79"
+      "sha256": "38abf7b2157d982ac292605122d641bd70fa855c74096bdd17c06adb5e703904"
     },
     {
-      "byte_length": 2237,
-      "disposition": "EXCLUDED",
-      "exclusion_scope": "executable-formula screening only",
+      "byte_length": 3189,
+      "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": false,
       "path": "core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/components/BallisticSpecSwitchRow.kt",
       "read_status": "utf8",
-      "reason": "Boolean switch forwarding, row labels, layout and visual states only.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "fun BallisticSpecSwitchRow("
@@ -21220,8 +21217,8 @@
         }
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "8ef2683873e0b81ca346e00839e0f45868faeaa33902722dbdcc60d41b411197"
+      "route_hash_matches": false,
+      "sha256": "81ca9f282f4b2291d6cc4c12f7418db3516388da806c41033543ba204c6c7443"
     },
     {
       "byte_length": 5182,
@@ -21267,7 +21264,7 @@
       "sha256": "c3e42fb0d809a034676f499aaba3bf88eb2965f48ba7a5105a53462b25e8b4e1"
     },
     {
-      "byte_length": 13036,
+      "byte_length": 13203,
       "disposition": "REVIEW",
       "ids": [
         "U20",
@@ -21313,10 +21310,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "e741511baa0ca0839ff17e3b4c50bea677f4eb539ded998c2a52bb0616fb4124"
+      "sha256": "36b72a54671726c790e737e9dc85b69040a932815ed36afa76ef4a9671f9910e"
     },
     {
-      "byte_length": 3287,
+      "byte_length": 3454,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
@@ -21351,10 +21348,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "5db01f11136f39b5a73f9cdbb625e90277867cbb5136b4be5d079a3c4ce4528c"
+      "sha256": "4b9d6d1b14628ceb21ef27f45ce81e66e1e22e62b89e026e894ac2986d5e4393"
     },
     {
-      "byte_length": 4361,
+      "byte_length": 5335,
       "disposition": "REVIEW",
       "ids": [
         "U20",
@@ -21408,7 +21405,7 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "189e68f5e09deeea6571674beca7ded817ae4e50af2c2869047b338d61bf3e55"
+      "sha256": "f84d197a48ba3a161470041f3a36ec694489937295709576bea6fc2be81cd62f"
     },
     {
       "byte_length": 5226,
@@ -21523,6 +21520,26 @@
       "sha256": "eeed4ec1adab75c4f52b1407c06c474197f250bda7f781093f5afe91b4fdec0e"
     },
     {
+      "byte_length": 1625,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/preview/BallisticMultiPreviews.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "01d8af4d540e399f76f9929207da5b66497f5992f5dbee329a74f676555d43b7"
+    },
+    {
+      "byte_length": 502,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/preview/BallisticUnitFieldPresets.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "4e355e2345e8908fde3c5c1efbfe45eecd3e8aa87e1d296d2d933b097bb78996"
+    },
+    {
       "byte_length": 1693,
       "disposition": "EXCLUDED",
       "exclusion_scope": "executable-formula screening only",
@@ -21622,6 +21639,16 @@
       "route_anchors_match": false,
       "route_hash_matches": false,
       "sha256": "725b746b1b7f44afaced173c2b6ccf06fe48c2a7350c31fafc789001df6805fc"
+    },
+    {
+      "byte_length": 1250,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": false,
+      "path": "core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/theme/BallisticPreviewEnvironment.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "f28b643a6a39f7f0ad203ae43458afba975536f5ef0f331a9f8c22c36e0168f7"
     },
     {
       "byte_length": 6585,
@@ -23751,8 +23778,8 @@
       "sha256": "7b8e1e299f792c028d4f1da76fedfc5f054606d377615c776c104ec397af056b"
     },
     {
-      "byte_length": 7929,
-      "disposition": "MAPPED",
+      "byte_length": 7957,
+      "disposition": "REVIEW",
       "ids": [
         "U01",
         "U06",
@@ -23760,11 +23787,10 @@
         "U11",
         "B21"
       ],
-      "mapping_scope": "whole-file source routing only; scientific correctness not certified",
       "numeric_signature": true,
       "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResolveBallisticTrajectoryParamsUseCase.kt",
       "read_status": "utf8",
-      "reason": "Manual override/profile/calibration/settings merge; paired display-unit conversions for zero/custom station values; profile/metadata tagged velocity normalized with 30..1524 fallback; BC/preset/grain parsing, finite-positive zero fallback, base height and separate riser. Central converter delegates distinct from independently implemented merge policy.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "val baseParams = manualParams.copy(",
@@ -23801,8 +23827,8 @@
         "role": "implementation"
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "cb01164334918e01c5b5a432bbc4c0cb2d1b2a90c92a2b4f967d4a7adcd5d37d"
+      "route_hash_matches": false,
+      "sha256": "b89fa5cb79078ec5f468945a1e0ea09780b3960a1fb3f5d7003aa2c2b8b2947a"
     },
     {
       "byte_length": 1512,
@@ -24471,19 +24497,18 @@
       "sha256": "82229ecb020dcde4dae83eefc7d617d37a05b34e66f7d70526f5b069cf3d9565"
     },
     {
-      "byte_length": 12126,
-      "disposition": "MAPPED",
+      "byte_length": 12351,
+      "disposition": "REVIEW",
       "ids": [
         "U04",
         "U06",
         "U22",
         "B13"
       ],
-      "mapping_scope": "whole-file source routing only; scientific correctness not certified",
       "numeric_signature": true,
       "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCase.kt",
       "read_status": "utf8",
-      "reason": "All scalar numeric string parsing/range checks including blank-weight compatibility, tagged m/s/fps and m/yd, zero atmosphere/offset/twist/length/SSF; NaN/infinity fail bounded ranges; MV table validator delegated. Bounds are software policy, not scientific supported ranges.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "internal fun validateMvTempTable(",
@@ -24520,8 +24545,8 @@
         "role": "implementation"
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "728a1a56918a199f17fa7e1f3c1e91e9def86c80e3a152f404dc3beb86456e01"
+      "route_hash_matches": false,
+      "sha256": "53abf2566c0992706f2e914ebda0d6b588a2ed5c390471116d16437aa54ee330"
     },
     {
       "byte_length": 7140,
@@ -24854,8 +24879,8 @@
       "sha256": "f49447ea14d52326fa28e2c446424fc909e095ffcd952e8176151dc8050d53c5"
     },
     {
-      "byte_length": 28876,
-      "disposition": "MAPPED",
+      "byte_length": 29069,
+      "disposition": "REVIEW",
       "ids": [
         "B01",
         "B02",
@@ -24871,11 +24896,10 @@
         "O02",
         "O03"
       ],
-      "mapping_scope": "whole-file source routing only; scientific correctness not certified",
       "numeric_signature": true,
       "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt",
       "read_status": "utf8",
-      "reason": "Entire file reviewed, including constants and dormant local drag tables, clock-wind conversion, delegated drag and atmosphere helpers, public synchronous no-op checker adapter, shared cancellable solve, clamped profile quantities, ambient-derived velocity shift, dry SIMPLE zero handoff, moist live density, slant geometry, finite-progress RK4 loop and terminal interpolation, apex and danger-space outputs, ground-speed energy versus air-relative Mach, wind lag, cant, stability, spin, Coriolis/Eotvos, aerodynamic jump, moving lead, optic-unit click branches, directions and all result fields. Public correction helpers and the guarded drag helper are routed, while private legacy Euler zeroing remains separately dormant. O02/O03 additions explicitly route the new shared cancellation boundaries used by solution and truing dispatch. This approval establishes source routing only; empirical models, unsupported inputs, physical accuracy and current performance remain separately qualified.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "internal fun solveCancellable(",
@@ -24922,8 +24946,8 @@
         "role": "implementation"
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "e9697f8f3e81a2a98a33e707ca8044738481a3f832c905496654c26177fe3b95"
+      "route_hash_matches": false,
+      "sha256": "f92f67c5575e8172dc827da985f10c48b4003c82806f0b45af2a19372fae96ec"
     },
     {
       "byte_length": 2583,
@@ -25153,16 +25177,15 @@
       "sha256": "aa73c03806da1ba07994205c0cad732e14b0a7825aa18605ade847acff90040f"
     },
     {
-      "byte_length": 2810,
-      "disposition": "MAPPED",
+      "byte_length": 2473,
+      "disposition": "REVIEW",
       "ids": [
         "W08"
       ],
-      "mapping_scope": "whole-file source routing only; scientific correctness not certified",
       "numeric_signature": true,
       "path": "core/domain/src/main/java/com/eli/ballisticspec/domain/util/WezVarianceSummary.kt",
       "read_status": "utf8",
-      "reason": "Analytical represented-gain quadratic Gaussian plus85/.075/.075 clutter-mixture variance; finite nonnegative effects/totals/percent and1e-9 denominator floor; ten trace groups first-wins positive driver ties/zeroNONE. Describes ideal continuous preFloat distribution, not calibrated gains or finite-grid RNG law.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "internal fun rangeDisplacementVariance(",
@@ -25194,8 +25217,8 @@
         "role": "implementation"
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "587bd946c532cbb360e946a4e2c10faac25593c9ab5f2132a78a02d4ffb65862"
+      "route_hash_matches": false,
+      "sha256": "c896854a5f33b0c22b009cec83a339f1d341681940749209e4941b93cb210ba1"
     },
     {
       "byte_length": 1010,
@@ -25242,8 +25265,8 @@
       "sha256": "bf5d25deafecb079f9eac3e5591da13bbb6490045c1f672ea2dddb27f3588f07"
     },
     {
-      "byte_length": 5552,
-      "disposition": "MAPPED",
+      "byte_length": 6292,
+      "disposition": "REVIEW",
       "ids": [
         "U07",
         "U19",
@@ -25251,11 +25274,10 @@
         "B18",
         "W13"
       ],
-      "mapping_scope": "whole-file source routing only; scientific correctness not certified",
       "numeric_signature": false,
       "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt",
       "read_status": "utf8",
-      "reason": "Direction sign, physical-unit decoders and fallback branches, formatting/reference selection, and Celsius/FPS node metadata. Exclude TargetDesignationMode and StabilityClassification as noncalculating enum labels.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "enum class TwistDirection(val sign: Int)",
@@ -25297,8 +25319,8 @@
         "role": "caller"
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "0974c7d106c2b4c59cbd600be2a66d06aac483cc4ab769d70c07a2af823c6b1b"
+      "route_hash_matches": false,
+      "sha256": "6253134b6c6cf0bc3acb5981dce7228b7abc28daa22e021df410e8f93c63e2ca"
     },
     {
       "byte_length": 292,
@@ -25376,8 +25398,8 @@
       "sha256": "579406d2ea1e32e5b141cb5c5cdaab35aee2fd841f18e5b1849a72529a1a370f"
     },
     {
-      "byte_length": 7113,
-      "disposition": "MAPPED",
+      "byte_length": 7976,
+      "disposition": "REVIEW",
       "ids": [
         "U05",
         "U08",
@@ -25386,11 +25408,10 @@
         "B11",
         "B21"
       ],
-      "mapping_scope": "whole-file source routing only; scientific correctness not certified",
       "numeric_signature": true,
       "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticTrajectoryModels.kt",
       "read_status": "utf8",
-      "reason": "Presets carry m/s, G1 BC, inches and grains; getters normalize explicitly. Independent constructor Mach default must remain identified, although the live table builder supplies Mach explicitly. Result distance/height ownership is retained. Exclude column visibility and override identities as presentation/control metadata.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "enum class AmmoTrajectoryPreset(",
@@ -25431,8 +25452,8 @@
         "role": "implementation"
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "8b61abb2febeab8777c2fc6e8f7e46204cd1ca25498610c25aa71379a239d7a9"
+      "route_hash_matches": false,
+      "sha256": "7f12600af94b9090f1d28b322df79350290056fb0c1e9e8bb34386d6d5180489"
     },
     {
       "byte_length": 11514,
@@ -25997,8 +26018,8 @@
       "sha256": "95021724b711b52f2f110113a4844a43701cc412dfa89cec129a28f87c1ea340"
     },
     {
-      "byte_length": 11096,
-      "disposition": "MAPPED",
+      "byte_length": 11915,
+      "disposition": "REVIEW",
       "ids": [
         "U05",
         "U09",
@@ -26013,11 +26034,10 @@
         "W14",
         "W15"
       ],
-      "mapping_scope": "whole-file source routing only; scientific correctness not certified",
       "numeric_signature": true,
       "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
       "read_status": "utf8",
-      "reason": "Keep independent rounded conversion getters, zero-context narrowing/default restoration, signed callout formatting, SFP ratio, weather DTO scales and milling/stage physical presets explicit. Exclude illumination choices, names, and purely artistic stroke/radius/font sizes; retain angular reticle coordinates.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "val stationPressureInHg: Float",
@@ -26071,8 +26091,8 @@
         "role": "implementation"
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "a8b1c4f909114e9ef79bb04abc64089b9ac0bdc274215aad76a40df69fe46909"
+      "route_hash_matches": false,
+      "sha256": "1d1cf25ccf3a8463ac9418ca2dac8c6805dfccdf559d15a57cd6b0b051b500b1"
     },
     {
       "byte_length": 3026,
@@ -26159,8 +26179,8 @@
       "sha256": "5ace44d32e53b0de163b5fb5cf43248ded264847aec2d44e5597591c297de305"
     },
     {
-      "byte_length": 6286,
-      "disposition": "MAPPED",
+      "byte_length": 6387,
+      "disposition": "REVIEW",
       "ids": [
         "U01",
         "U02",
@@ -26179,11 +26199,10 @@
         "U21",
         "T07"
       ],
-      "mapping_scope": "whole-file source routing only; scientific correctness not certified",
       "numeric_signature": true,
       "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
       "read_status": "utf8",
-      "reason": "All conversion/format/filter branches and constants read. Only yardsToMeters/metersToYards are actual forwarding aliases. Raw distance parser ignores unit by current tagged-value contract. Float intermediate overflow and general nonfinite converter behavior remain caller-owned; velocity String helpers have explicit finite/exact-Int bounds.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "fun convertYardsToMeters(",
@@ -26265,8 +26284,8 @@
         "role": "implementation"
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "e98d42c1ad84f86f8ae141ea591603e74703dd151631a5f31f4454e225ecae30"
+      "route_hash_matches": false,
+      "sha256": "60e7ff6dcb21dd965e95d60d34e900c5a0a4c65d347aa68549dac2d47ef8d0d0"
     },
     {
       "byte_length": 309,
@@ -26374,8 +26393,8 @@
       "sha256": "99241debfd7c77297bb55f72bccf3d4762aa388596dae87725c0d73fd8439151"
     },
     {
-      "byte_length": 13208,
-      "disposition": "MAPPED",
+      "byte_length": 13736,
+      "disposition": "REVIEW",
       "ids": [
         "W03",
         "W04",
@@ -26386,11 +26405,10 @@
         "W09",
         "U19"
       ],
-      "mapping_scope": "whole-file source routing only; scientific correctness not certified",
       "numeric_signature": true,
       "path": "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt",
       "read_status": "utf8",
-      "reason": "W03 hit evaluation delegates to TargetContour. Physical preset dimensions/divisors and uncertainty fields are included. Wilson display uses Locale.US and is live. Horizontal and vertical cumulative getters are distinct independently implemented Float sums with no production callers found; retain both under W08, never aliases. hitRatioText is dormant locale-dependent formatting. W09 carrier remains despite withdrawn curve. Array equality/hash are result-integration bookkeeping, not probability formulas.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "enum class WezTargetSilhouette(",
@@ -26439,8 +26457,8 @@
         "role": "implementation"
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "e18b1850033e14fa1051349c59bef92444a22872f953851784a6f969676123bf"
+      "route_hash_matches": false,
+      "sha256": "5ad5b8f730aef6e853f2a598da4a66408d1540bcfc5de96f460570cc1866d094"
     },
     {
       "byte_length": 288,
@@ -26735,7 +26753,7 @@
       "sha256": "fee3521f683564aeeb4b642d8b77d3c3f874d4cd41992650c594f5b4680a44ed"
     },
     {
-      "byte_length": 23632,
+      "byte_length": 23857,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
@@ -26773,20 +26791,20 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "7b05ee3a4c15abfda715d5846f0bae7ca329795657088600895ac8674e802099"
+      "sha256": "19271ba5be6f516d7ac4f6b5b4c9d609122f1782c834715a484b64e24ca28075"
     },
     {
-      "byte_length": 19119,
+      "byte_length": 19344,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/BallisticNoveltyDotPreviewDrawers.kt",
       "read_status": "utf8",
       "reason": "Unclassified current source; manual branch review required",
-      "sha256": "46aa2fc224fec838d5c1076d7fbd585deb20338e9deb53439822359896999650"
+      "sha256": "ea4494e6f02df9c4e00a4c8430e321c7d4df00c972362f8047cbddaee61ff40a"
     },
     {
-      "byte_length": 7737,
+      "byte_length": 8153,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
@@ -26821,7 +26839,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "b2108d8af06dda8551b493fb9f66675bd3b3373a083824bd79abcdc8e3ceed36"
+      "sha256": "b85bd4362bea2d4533eae2263e7f4c88ea5ceccd001d68c114b561f0ba5ec319"
     },
     {
       "byte_length": 30065,
@@ -26970,14 +26988,14 @@
       "sha256": "1af4e15d15e478194421e1791b446e7e2af534eadf9e225b9a79d9fbc1107e0e"
     },
     {
-      "byte_length": 12550,
+      "byte_length": 12601,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/grid/BallisticTrajectoryRowItem.kt",
       "read_status": "utf8",
       "reason": "Unclassified current source; manual branch review required",
-      "sha256": "bf53fac64ae85d7f58d5c412338c66ae78a6b71a7d9c14a488c7df10580d0f87"
+      "sha256": "cfe061adcd1e63f5d725e9fb6166bd703031d4527f14d1be54ad006536c15c71"
     },
     {
       "byte_length": 4505,
@@ -27247,7 +27265,7 @@
       "sha256": "c1cfe6f261c8d63bf7e0c801dc0547dadb4dcb53e4d10e1ad4d215fe9198a7a6"
     },
     {
-      "byte_length": 6165,
+      "byte_length": 6446,
       "disposition": "REVIEW",
       "ids": [
         "O05",
@@ -27290,7 +27308,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "c36656d27657b9b502de1b4a083d858762778dfb3510e995d10c40024437f0be"
+      "sha256": "b8794cfaab07074eff4e22c109df22d46afe7d757100e2d90e3fdc6e595a896d"
     },
     {
       "byte_length": 9069,
@@ -27335,16 +27353,15 @@
       "sha256": "8f7075902cf5de878ebd18aecbe30d980f7df914eb206e88f809ff6181311adf"
     },
     {
-      "byte_length": 14182,
-      "disposition": "MAPPED",
+      "byte_length": 13262,
+      "disposition": "REVIEW",
       "ids": [
         "U24"
       ],
-      "mapping_scope": "whole-file source routing only; scientific correctness not certified",
       "numeric_signature": true,
       "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/picker/ParameterExplanation.kt",
       "read_status": "utf8",
-      "reason": "New direct whole-file review of all 192 lines: constructor/default null callback; every gun, caliber, turret, unit-system and ammunition branch and else fallback; reference-scale null/non-null; preset lookup, custom Float and fallback riser branches; both distance objects retaining resource education with absent active-item callbacks. Eight supported caliber callbacks now pass unchanged labels, preset Float diameterInches and Double inches*25.4 to the shared StringResource; unsupported presets, null and wrong types remain absent. All 14 inherited anchors and U24 retained, with explicit new template/conversion anchors. Other English dynamic catalog claims, physical numbers, user-input interpolation and recommendations remain routed educational context with wording/scientific accuracy unverified. This is complete source routing approval, not full semantic/translation/physical PASS.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "data class ParameterExplanation(",
@@ -27385,8 +27402,8 @@
         "role": "implementation"
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "e4b649ca1a4a067e84932f5fea254535199778b41b7d1e38e71653337253c7ec"
+      "route_hash_matches": false,
+      "sha256": "8f31060d06a0be2995b5e7dd7269721909139f67ee7bc41cafa456df793b8353"
     },
     {
       "byte_length": 7560,
@@ -27516,7 +27533,7 @@
       "sha256": "6a47eaf1c49aa84438cadc05a2b54a3d1bc0bed88ab399c99cb1d7afedeaa2a5"
     },
     {
-      "byte_length": 11471,
+      "byte_length": 11745,
       "disposition": "REVIEW",
       "ids": [
         "U19"
@@ -27556,17 +27573,37 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "5487e6529c08c440aa7fe6e7a0693fd85ee7e0e9d5eaba1e1fd501536a13fa75"
+      "sha256": "e0442a6e596a0a4d7336c1e31c824104e89e2369b35959b4524e8ff4e8de1af6"
     },
     {
-      "byte_length": 12471,
+      "byte_length": 1539,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": false,
+      "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/mapper/ShotTimerUiMappers.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "10a856ee018e12b2d3d73f9326906bf105c77c124e4aa3517d27e10710f34d0a"
+    },
+    {
+      "byte_length": 530,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": false,
+      "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/mapper/SniperUiMappers.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "2ea697a89e7953aeb13b94cbbbc904132da1dc2a04759a7674d80731ad3e1779"
+    },
+    {
+      "byte_length": 13484,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "core/ui/src/main/java/com/eli/ballisticspec/core/ui/mapper/UnitAndSettingsMappers.kt",
       "read_status": "utf8",
       "reason": "Unclassified current source; manual branch review required",
-      "sha256": "7a51953a890f9ec5d87f0c867ddd6803b921ce2710b93af039f5b61fee1c5be8"
+      "sha256": "fd1ac5d3a1273d5012db13b9ca07d68bb2142c338202fe38c347bc4031b1ee5f"
     },
     {
       "byte_length": 2369,
@@ -27688,14 +27725,14 @@
       "sha256": "98f7e7fd9b67ef5187da81e58f1b5c7881e11be5aa2cfa724f48791403fa2624"
     },
     {
-      "byte_length": 20911,
+      "byte_length": 21007,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticDopeCardCanvasRenderer.kt",
       "read_status": "utf8",
       "reason": "Unclassified current source; manual branch review required",
-      "sha256": "1019af942b1f36c601b4b78eb356c29353bca881d7f70ee85e1daa5ae217f64d"
+      "sha256": "e1ec75a447ac81ac550608c5d33e97bbaec6d02aee664de123d824d86d02b942"
     },
     {
       "byte_length": 7875,
@@ -28254,8 +28291,8 @@
       "sha256": "3f07b8c7ab3b4e39183e38f6925f3fe32a13d2ca2ddbcc870e8e964ea9a2ca15"
     },
     {
-      "byte_length": 15491,
-      "disposition": "MAPPED",
+      "byte_length": 15512,
+      "disposition": "REVIEW",
       "ids": [
         "U08",
         "U11",
@@ -28264,11 +28301,10 @@
         "U21",
         "O05"
       ],
-      "mapping_scope": "whole-file source routing only; scientific correctness not certified",
       "numeric_signature": true,
       "path": "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticTableSetupCard.kt",
       "read_status": "utf8",
-      "reason": "Entire setup branches reviewed: selected-unit zero values, 1..2000 validation, riser hundredth rounding/0..3 validation, m/s canonical with fps conversion, UI velocity ranges and explicit finite BC .01..1.5 publication. UI validation and domain clamp are separate.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "fun BallisticTableSetupCard(",
@@ -28309,8 +28345,8 @@
         }
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "c19fbfbbce809d82ec36f8c1aab4241ba763275ca60bedeab93ccbed01c03495"
+      "route_hash_matches": false,
+      "sha256": "1175d65b6471de8df748035e7c3217f798ba652d1a19a491336ad93bb211d11e"
     },
     {
       "byte_length": 621,
@@ -28600,17 +28636,17 @@
       "sha256": "3db6f759fb796c0ebc18627d9b74ba4e1e0cd990bdb848299be3ed6f5563d1a5"
     },
     {
-      "byte_length": 11080,
+      "byte_length": 11088,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": false,
       "path": "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddProfileModals.kt",
       "read_status": "utf8",
       "reason": "Unclassified current source; manual branch review required",
-      "sha256": "8015f51385f10d522bf9a6b2c02a086c2dc501b803434193cc743a10a31c8b40"
+      "sha256": "1254d075535862bf8f42b46f4b1c6dbf28e42af806872b26a85f4354398e5618"
     },
     {
-      "byte_length": 20703,
+      "byte_length": 21341,
       "disposition": "REVIEW",
       "ids": [
         "B13",
@@ -28662,7 +28698,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "05e7e867a65a9adb87a0dfe74cc46b3fa1065013c2c083c4b6fe59fb384fdc90"
+      "sha256": "aa903c958b093ee05d4d596bd00f895a7e8b1f6344fafdeed43809ac618d7117"
     },
     {
       "byte_length": 18995,
@@ -29071,7 +29107,7 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "2522c655037ad86ed865a3457bad7c1e91e6e7e416d4ee004d121b419956508f"
+      "sha256": "35dd7bfea3f024f607b10603e8ea5818e9587dc8b2755aeed2070077e2b53a7e"
     },
     {
       "byte_length": 4976,
@@ -29651,8 +29687,8 @@
       "sha256": "9b991372ce5325250a86d5300aa7c255869c222a16859753827b8c80a5d369c2"
     },
     {
-      "byte_length": 14031,
-      "disposition": "MAPPED",
+      "byte_length": 14305,
+      "disposition": "REVIEW",
       "ids": [
         "H01",
         "H02",
@@ -29660,11 +29696,10 @@
         "H04",
         "U19"
       ],
-      "mapping_scope": "whole-file source routing only; scientific correctness not certified",
       "numeric_signature": true,
       "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
       "read_status": "utf8",
-      "reason": "Whole-file Screen review covers Long share category and penalty arithmetic, formatted score/time/ratio/tactical presentation, Loading/Ready branches, initialization, every scoring/time/power-factor/penalty callback, tactical visibility/toggle, reset, navigation and actual share intent construction. Default Koin ownership now uses an injective tagged length-prefixed tuple of original nullable session ID, raw incoming Double bits and exact incoming count; explicit supplied ViewModels retain precedence. The unchanged Ready guard preserves same-tuple edits under Activity retention. Frozen actual-route regressions reproduce eight baseline failures and pass all twelve cases after this bounded correction; unchanged compatibility classes pass. Source routing approval does not certify universal scoring rules, scientific accuracy, process-death policy, OS intent delivery or hardware behavior. Identical null-ID recording tuples and broader APP-11/APP-16 policy remain unresolved.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "fun generateHitFactorShareText(context: Context, score: HitFactorScore, majorLabel: String, minorLabel: String): String {",
@@ -29724,9 +29759,9 @@
         "reviewer_role": "implementation+presentation+integration",
         "role": "implementation"
       },
-      "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "a1b503aa8d1261a610371dd323a190cf8dc0e744f2c032783d2f5b2fa4587734"
+      "route_anchors_match": false,
+      "route_hash_matches": false,
+      "sha256": "3d43bdc475a5f9cfad2e689213e3d0521ea3c5b5b60ebd71c841fd5b5e628bd6"
     },
     {
       "byte_length": 1741,
@@ -29895,18 +29930,17 @@
       "sha256": "6061795fe5d234434e06e143507842ee6f6f80db34464f17f8170367b9afa226"
     },
     {
-      "byte_length": 4374,
-      "disposition": "MAPPED",
+      "byte_length": 4418,
+      "disposition": "REVIEW",
       "ids": [
         "H01",
         "H02",
         "U19"
       ],
-      "mapping_scope": "whole-file source routing only; scientific correctness not certified",
-      "numeric_signature": true,
+      "numeric_signature": false,
       "path": "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/components/HitFactorHeroCard.kt",
       "read_status": "utf8",
-      "reason": "Model-derived HF four decimals, capped point/max badge, seconds and accuracy percentage Locale.US formatting. No repeated category product; Int display caps and uncapped ratio mismatch are declared API representation limits.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "fun HitFactorHeroCard("
@@ -29936,8 +29970,8 @@
         "role": "caller"
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "b03298adda1615227099d6ca8595cb3305ad46ddca338e97bdfc4236454d3ee2"
+      "route_hash_matches": false,
+      "sha256": "60d81ab696902ef755c006a6a5c35b48257ff9f90c6162ecca34d2f9197e1867"
     },
     {
       "byte_length": 2839,
@@ -30154,7 +30188,7 @@
       "sha256": "9f8a7f0acd590c6ffdcffee1478c0a26db80b5fa9c941d16662fd8196882d055"
     },
     {
-      "byte_length": 13080,
+      "byte_length": 13416,
       "disposition": "REVIEW",
       "ids": [
         "U07"
@@ -30196,7 +30230,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "e23a7e1dee0fea99085c433f6b159eea260392cfd0803bcc166078dcf4287eb2"
+      "sha256": "048f8c4dc7e5f31045f721176ce44f3297b8766b978594d9247dc1c486759cb6"
     },
     {
       "byte_length": 6187,
@@ -30442,14 +30476,13 @@
       "sha256": "a5a6bf89c4e067154e6f80d65a40a0b212897a81178088602bf2812009140537"
     },
     {
-      "byte_length": 7976,
-      "disposition": "EXCLUDED",
-      "exclusion_scope": "executable-formula screening only",
+      "byte_length": 8055,
+      "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": false,
       "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/SettingsCanvasCard.kt",
       "read_status": "utf8",
-      "reason": "Canvas style/color choices and interaction toggles only; ARGB color construction and shared preview icons/sliders affect presentation, not measured target/calibration values.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "fun SettingsCanvasCard("
@@ -30475,8 +30508,8 @@
         }
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "34a8c36f1126c9419c97bcb54a5a8b243fd09c75370225b624ef96188a7abaee"
+      "route_hash_matches": false,
+      "sha256": "c9c50d58a2c030975e5348fc5cc0378a7e514a613adfe4873dbe2412e18740eb"
     },
     {
       "byte_length": 2054,
@@ -30598,14 +30631,13 @@
       "sha256": "48befd948ab564a85822af7a069901923055675833b62bd53cdd20df3429db03"
     },
     {
-      "byte_length": 18416,
-      "disposition": "EXCLUDED",
-      "exclusion_scope": "executable-formula screening only",
+      "byte_length": 18438,
+      "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/TopBarCustomizationBottomSheet.kt",
       "read_status": "utf8",
-      "reason": "Top-bar reorder/selection/save restoration only. dp-to-px height/spacing, drag delta division/truncation/clamping/residual, neighbor indices and first-three/overflow badges are explicitly nonphysical UI arithmetic; drag cancellation resets offsets.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "fun TopBarCustomizationBottomSheet(",
@@ -30633,8 +30665,8 @@
         }
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "c2132cb908dca65004d3785ccaef5b4ffaf34e1e353f82ceec4194a619d553da"
+      "route_hash_matches": false,
+      "sha256": "6c9448d5d1dae518df2a6912404e30b7ddf24d903b42b1efdd14b9ba304f5924"
     },
     {
       "byte_length": 719,
@@ -31027,14 +31059,14 @@
       "sha256": "9fa7de37c0475b7ca8ff7bc7962cbd94fdf9b0e736238038f9f0ab302650cdba"
     },
     {
-      "byte_length": 8411,
+      "byte_length": 8633,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerFeedbackAndNotificationHelper.kt",
       "read_status": "utf8",
       "reason": "Unclassified current source; manual branch review required",
-      "sha256": "83c212b7e34ea029f38d109be9749615a40129c65bffb567758ae97a51be02ff"
+      "sha256": "a3ca4330e18192cb9fc062fd85c04a8aef434788cfdfb6e427798739f87ea746"
     },
     {
       "byte_length": 18166,
@@ -31106,14 +31138,14 @@
       "sha256": "b21ff857539ffc65202dd943b6bb60fcffb805865a8833901bd9a0a6a352be3c"
     },
     {
-      "byte_length": 11987,
+      "byte_length": 15471,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerActiveContent.kt",
       "read_status": "utf8",
       "reason": "Unclassified current source; manual branch review required",
-      "sha256": "3196fe93485bb593e572faa22e856c6d3fab41023ca65e0e27a92207b4127b0b"
+      "sha256": "d69baf69e63972c214fd7723d3372ebd0ffca960f30cdc4368cc5de16696901b"
     },
     {
       "byte_length": 3633,
@@ -31126,7 +31158,7 @@
       "sha256": "bafbafe16d99a18cad3dc9ba24b01915aae9f1b394ffef290ae9a1d8b4da8dc4"
     },
     {
-      "byte_length": 16951,
+      "byte_length": 17375,
       "disposition": "REVIEW",
       "ids": [
         "A06",
@@ -31176,7 +31208,17 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "ac25cccc8fa5e55f9044907dd60bf9b0fe273bb0d632e873b09a53a84be81390"
+      "sha256": "f792b9c91551e6e1384620bf4306892aaa4a9ca90134067b5e7205555aafc5ea"
+    },
+    {
+      "byte_length": 14629,
+      "disposition": "REVIEW",
+      "ids": [],
+      "numeric_signature": true,
+      "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerStoppedReview.kt",
+      "read_status": "utf8",
+      "reason": "Unclassified current source; manual branch review required",
+      "sha256": "a6ae6057d7ac45107a34a67fc5eb81ce7ffb2d975bf8dd30e74f4f0b4efae2ea"
     },
     {
       "byte_length": 1728,
@@ -31316,7 +31358,7 @@
       "sha256": "914f949e2107ea327ae1a878ac9ac7afa5a15f1b1a2f97861aef0ae2a9114c41"
     },
     {
-      "byte_length": 2707,
+      "byte_length": 3027,
       "disposition": "REVIEW",
       "ids": [
         "A08",
@@ -31358,10 +31400,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "f93fee5f64b144928b5e3e4e4ca42498e69a5f10fa4768aca75f81c661c3173a"
+      "sha256": "3ccd9ca89b4a35b9abef9331cc9aa9b3557330ba8499e659b8d84083b2d762da"
     },
     {
-      "byte_length": 2192,
+      "byte_length": 2323,
       "disposition": "REVIEW",
       "ids": [
         "A08"
@@ -31401,7 +31443,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "27d77a1bf137fa19e7d5e20bb0c24b8e9e32ebf4908914c1ae739760698863aa"
+      "sha256": "e0e8c26a0af395ee3bbf47cc69ba3d95113bb16554d37db30eb177c5f85f4437"
     },
     {
       "byte_length": 2606,
@@ -31450,7 +31492,7 @@
       "sha256": "2f5a7fbdeece0df91d1bfad8913748c5fe57fd4d0840a85f8ca223e79cd6cae1"
     },
     {
-      "byte_length": 4944,
+      "byte_length": 4999,
       "disposition": "REVIEW",
       "ids": [
         "A08",
@@ -31493,7 +31535,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "0be958e98fe7f8ff770b46ad3f4c3a10e2bcd16b51a23e590a54b36ffb01ca7d"
+      "sha256": "b3f787b7a46ade5dccc937380bfdb696c4dfd5cc9ecbc3bb6b195ac28d9cee8e"
     },
     {
       "byte_length": 13246,
@@ -31595,7 +31637,7 @@
       "sha256": "d746d3020ab55217a92a7fa9828d240db9439c873416fd688153a871281a73cc"
     },
     {
-      "byte_length": 3279,
+      "byte_length": 3573,
       "disposition": "REVIEW",
       "ids": [
         "A07"
@@ -31634,10 +31676,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "b08f3a6319be95773626a155a4292202925bf63ade148069f59934f3630efabc"
+      "sha256": "df37be05fd2d9f122cb2b3800b4743d56d5d2e27d2a08d58fdb79dc21a37db4b"
     },
     {
-      "byte_length": 6711,
+      "byte_length": 6751,
       "disposition": "REVIEW",
       "ids": [
         "A02",
@@ -31682,10 +31724,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "3357b5030e467db6e57297ab696a7f8ea115eb5ef05c251949148e212d8705ff"
+      "sha256": "1ee1f611d4ec7b23048f278a62fe2d4850a9868178699f3eadb9d3ea6ff35f4e"
     },
     {
-      "byte_length": 18116,
+      "byte_length": 29146,
       "disposition": "REVIEW",
       "ids": [
         "A06",
@@ -31731,9 +31773,9 @@
         "reviewer_role": "implementation+presentation",
         "role": "implementation"
       },
-      "route_anchors_match": true,
+      "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "f9a803e46b5d1ff5e2d0e01dbc9c2e7031f31c0cf1fb6a1aec4045cf22af66a2"
+      "sha256": "19f97ebb5ab2612a45738f3e52892698dfde9bbe0939e32eb7d0645b2fbb9034"
     },
     {
       "byte_length": 5424,
@@ -31873,7 +31915,7 @@
       "sha256": "88f2e854c9310656bf9c71a517586cfa8d0e72c2dee04445a0c759bc65c211f5"
     },
     {
-      "byte_length": 5315,
+      "byte_length": 5290,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
@@ -31908,10 +31950,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "1aea6476aeaa23814598f1b609ec1e7190ebadf9db0c51a78b39df55d8890d27"
+      "sha256": "03d94181eebc6d2a0b8f701761325c14ccd2784d270a9b0040c0e6723add6633"
     },
     {
-      "byte_length": 5723,
+      "byte_length": 7255,
       "disposition": "REVIEW",
       "ids": [
         "A06",
@@ -31955,17 +31997,17 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "b4b90f5ea9037930d655f0bd930a298a28b9ce87e1e78dee80a2bb7853eddc24"
+      "sha256": "79fd89ded8c9d842a00d657f1b75a9ef6089f6724cdc15da2ccbc501267f869a"
     },
     {
-      "byte_length": 16394,
+      "byte_length": 18520,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/history/ShotTimerHistoryCards.kt",
       "read_status": "utf8",
       "reason": "Unclassified current source; manual branch review required",
-      "sha256": "220e663b2ec1c0962f3f93eee75aea1fcf42820fc1daa42df6869729f16f7b7c"
+      "sha256": "c399a77cf3cd6cc189ce93a1b98f9817e0a37dbba93a77442fd83b08818c2dc3"
     },
     {
       "byte_length": 9616,
@@ -32297,7 +32339,7 @@
       "sha256": "6fc2477254b8288b3424d087f65ca9859eb33609b7c0762521c25e09c1e6f455"
     },
     {
-      "byte_length": 19468,
+      "byte_length": 18771,
       "disposition": "REVIEW",
       "ids": [
         "O02",
@@ -32378,7 +32420,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "4fc605336bc51c121cd5f8922201a57df46593a05886c28739d0697295eda7e7"
+      "sha256": "b2692246b861c3e9f3de04988b6ab8877dbc3c359904a87f2f5dde4535a005fb"
     },
     {
       "byte_length": 16704,
@@ -32391,7 +32433,7 @@
       "sha256": "ccd4ad1c9bc56a87a95834f812000b2d08f4f88fc3579c7b577b693fb7bf4604"
     },
     {
-      "byte_length": 9148,
+      "byte_length": 9155,
       "disposition": "REVIEW",
       "ids": [
         "O02",
@@ -32504,12 +32546,12 @@
         "reviewer_role": "input-output-contract",
         "role": "caller"
       },
-      "route_anchors_match": true,
+      "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "257e3e693e2fc0b901a971b11dc86981f1ba2c3f7e2b3e320ce709bd7d4286a1"
+      "sha256": "9b35819ed4854bbd06b1ae5b5e056c22d440b5899eb2efc43ffac56d6e3d468d"
     },
     {
-      "byte_length": 18338,
+      "byte_length": 18612,
       "disposition": "REVIEW",
       "ids": [
         "O02",
@@ -32607,7 +32649,7 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "ee22d5d04ca15b898e6d8b26b3f15fd3afea9620254eb480f054ea253f3bb727"
+      "sha256": "7a397d0e2efcfe56c91ae9f113d36f2ab909ca418671d8d764e56ca43282308a"
     },
     {
       "byte_length": 371,
@@ -32761,17 +32803,17 @@
       "sha256": "783c1b3563bb23627f1bef5834772a4863e3b532297b8b00aef3c636a4cfcb35"
     },
     {
-      "byte_length": 11798,
+      "byte_length": 12078,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/AtmosphericAttitudeAndProvenanceSection.kt",
       "read_status": "utf8",
       "reason": "Unclassified current source; manual branch review required",
-      "sha256": "dc7ef775e41608c5f208e867ceda3cc967bd887b6e0d0dd0e38c1d7b24690517"
+      "sha256": "8cc99cc85c3bdc53d581f0c55a6ecd436a03b76efa29204684b45c19c99c71e1"
     },
     {
-      "byte_length": 12478,
+      "byte_length": 12587,
       "disposition": "REVIEW",
       "ids": [
         "B02",
@@ -32829,7 +32871,7 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "1e264c718d80b57232ff86f118d52ac5d4e1c7e1127ee9fa6c2de339b503ae76"
+      "sha256": "1057200132e603f958a2d47cd1faec6e02f6ef1a9e5d8c009d41637c927a63a8"
     },
     {
       "byte_length": 7106,
@@ -32878,7 +32920,7 @@
       "sha256": "b33d29708cca81cd5d9c79d30d7868d9569b2d35a8df85e20d924fe29e49373e"
     },
     {
-      "byte_length": 7141,
+      "byte_length": 7456,
       "disposition": "REVIEW",
       "ids": [
         "U01",
@@ -32922,7 +32964,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "3643634418284cc4904b548c1e9cd115b7a886d0d703c710b063e2ca52f2f4ca"
+      "sha256": "8e989beb47c250db2d94f355a1e779b8cd6702d0f8bbc667778e7a4e8c613feb"
     },
     {
       "byte_length": 6623,
@@ -32973,7 +33015,7 @@
       "sha256": "758715745e71df1e437b99c4cec1b03abf1f8326db4a006f769cbd82d43ba048"
     },
     {
-      "byte_length": 3999,
+      "byte_length": 1397,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
@@ -33006,7 +33048,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "55b180c11367c8b3a5733fc658456b7c722189521460836f952e74ab9b903a1d"
+      "sha256": "22b747d01892ebaae9f119754461bde7d3cc0110e3031fd731fad3f5bc647324"
     },
     {
       "byte_length": 9942,
@@ -33056,7 +33098,7 @@
       "sha256": "82b0508d5b5a28df38eb14f4696cb7c9e9ac1fd17b0583b8e073e2b83cbaae22"
     },
     {
-      "byte_length": 19668,
+      "byte_length": 19729,
       "disposition": "REVIEW",
       "ids": [
         "W15",
@@ -33117,7 +33159,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "815fe332f89d72782c990d710dae33bb232755f691f766af293415a22545f6ed"
+      "sha256": "a9c0f08c69a205bffe1d0af8e77d5c6677070b23179211a9368e01cc9dde392d"
     },
     {
       "byte_length": 8784,
@@ -33163,22 +33205,21 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "50bec360314ef31fc1d236a5a4fd754e9b9844040a26817ce57ee438beec88be"
+      "sha256": "4aa446e418729e8a662f460323abc6758e6d3cf1d5e4cc9574aa36d4ab71e50d"
     },
     {
-      "byte_length": 3067,
-      "disposition": "MAPPED",
+      "byte_length": 3696,
+      "disposition": "REVIEW",
       "ids": [
         "W14",
         "W15",
         "W19",
         "W21"
       ],
-      "mapping_scope": "whole-file source routing only; scientific correctness not certified",
       "numeric_signature": true,
       "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometry.kt",
       "read_status": "utf8",
-      "reason": "Angular physical-px conversion and hold-marker coordinate branches, zoom/origin geometry; independent dormant Float targetSizePx W21 retained with source overflow lead. Compatibility/withdrawn target/range-label arguments preserve W15/W19 historical routing, not live accuracy claims.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "internal data class ReticleCanvasGeometry(",
@@ -33217,12 +33258,12 @@
         "role": "implementation"
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "a50603a9cbaaa794c76ab82671411e16cc9ca4acc0d14899d27911f39710115e"
+      "route_hash_matches": false,
+      "sha256": "2f0ca77244273169224d309fd5678b19e7faf3865b4ad1b092045eba583c29db"
     },
     {
-      "byte_length": 11969,
-      "disposition": "MAPPED",
+      "byte_length": 12171,
+      "disposition": "REVIEW",
       "ids": [
         "W03",
         "W14",
@@ -33231,11 +33272,10 @@
         "U02",
         "U19"
       ],
-      "mapping_scope": "whole-file source routing only; scientific correctness not certified",
       "numeric_signature": true,
       "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt",
       "read_status": "utf8",
-      "reason": "Live MIL/MOA reticle-element/hold/lead world-to-px projection, FFP/SFP zoom and pan origin, plus live main-solution target silhouette using TargetContour and Double physical cm/range projection before artistic dp clamps. Unsupported stage overlays remain withdrawn W15; angular stadia range annotations remain withdrawn W19. Dormant W21 helper is not this live target-size implementation. Decorative stroke/font/radius sizes excluded.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "fun ReticleCanvasView("
@@ -33268,11 +33308,11 @@
         "role": "implementation"
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "83726527b08ea4e9fbe642ab7fb5b8a8c5af784d788ab3bffd41b5369d99687f"
+      "route_hash_matches": false,
+      "sha256": "81062a5d9d5943f9b91766d52e167a1fd46aa24a8318213e33e20e813f219f43"
     },
     {
-      "byte_length": 3346,
+      "byte_length": 3436,
       "disposition": "REVIEW",
       "ids": [
         "W14"
@@ -33309,7 +33349,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "ca5f2deef4458839d6abca1d208e8aa22845b44a6e33a7620c57dc595faa3ab0"
+      "sha256": "8817b93602e717e2878b9ba57929b046c16ede9f86c18e1c8d127e5887b2a1a5"
     },
     {
       "byte_length": 1433,
@@ -33353,7 +33393,7 @@
       "sha256": "6da32683d7e1823fc9fb0f0121b563629e162f28735e6f19f44ed146083c3dd4"
     },
     {
-      "byte_length": 9997,
+      "byte_length": 10282,
       "disposition": "REVIEW",
       "ids": [
         "W14",
@@ -33397,10 +33437,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "b2a9d09fba66a80225f8ffcc01b27572c4fc2ef3fc86d9f9264e0f962465e310"
+      "sha256": "7dcf3015ffc027681c8171aeb22fef12b5730fe1e6cead0591bb577d48a503ae"
     },
     {
-      "byte_length": 13696,
+      "byte_length": 13854,
       "disposition": "REVIEW",
       "ids": [
         "B19",
@@ -33449,10 +33489,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "2e34daefc80455d1b34a9d3a5e23a94ac30c4f2c69127f5848f1ec022f4eef09"
+      "sha256": "08288d5816cf017fe991207f6245a5262e3d36e548d51ec942f64cdf1bd19736"
     },
     {
-      "byte_length": 12698,
+      "byte_length": 14192,
       "disposition": "REVIEW",
       "ids": [
         "B19",
@@ -33507,17 +33547,17 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "d8483d47f555d1286687906345d619bbb48f2062b4d158ed6431a783e899b43b"
+      "sha256": "04374cda93e0d334cdfd8b3273d6efa801d4e47460d2b0512ba483b18cefcae2"
     },
     {
-      "byte_length": 1057,
+      "byte_length": 2080,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": false,
       "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperHudText.kt",
       "read_status": "utf8",
       "reason": "Unclassified current source; manual branch review required",
-      "sha256": "888c7b3cc57d72889a71df2fac4a1e6dfbe004a301f5b300a52f45af14583a28"
+      "sha256": "682c380ff2059cb4fe10734c589077d72c85e0f1d7658286f1dc9414dcecd6c1"
     },
     {
       "byte_length": 1451,
@@ -33593,7 +33633,7 @@
       "sha256": "a01c85912c53365a9d06ab28c9f60dee21de65a876290bdfb756c8fdab2b2e91"
     },
     {
-      "byte_length": 4831,
+      "byte_length": 4887,
       "disposition": "REVIEW",
       "ids": [
         "U01",
@@ -33635,10 +33675,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "442cbed86087f1582363d01ce173bfc91cb69b78a1fead153b3d46b81d4e29b4"
+      "sha256": "8d094c658de955e46594840aef90658e4cbea2ca74c4ed80c7aca6bc579e0a2d"
     },
     {
-      "byte_length": 17474,
+      "byte_length": 17869,
       "disposition": "REVIEW",
       "ids": [
         "W20",
@@ -33680,20 +33720,20 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "014487c5c816b7020a7a2b5638dbaceb9aa43c2a3d7874fc63fd0925df07ddb1"
+      "sha256": "447606ffc596110fda25473751c91ad5b3f9b0c3410e064a3ab30acbbaa6d46d"
     },
     {
-      "byte_length": 17791,
+      "byte_length": 17796,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperStandardDopeCardContent.kt",
       "read_status": "utf8",
       "reason": "Unclassified current source; manual branch review required",
-      "sha256": "4a8de82343f3fc9294df85967e434cad0deb208ff13da28b5b8095e53d06bdea"
+      "sha256": "c4c9fd4d6eaa3a70dfc20f82012fdb27e258b631e9741b0e0eefdcc73e6d60c9"
     },
     {
-      "byte_length": 5239,
+      "byte_length": 5443,
       "disposition": "REVIEW",
       "ids": [
         "W24",
@@ -33738,17 +33778,16 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "d939535b831b12ba3d1d0e363b0bdf102ca593116c1f12bbf1c19739f7cf3452"
+      "sha256": "bd912da30c045d68dd1a3dd72ea504ef9fe7e6d212d134da4e24822bebc7fdc1"
     },
     {
-      "byte_length": 2352,
-      "disposition": "EXCLUDED",
-      "exclusion_scope": "executable-formula screening only",
+      "byte_length": 2636,
+      "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TacticalSplitScreenScaffold.kt",
       "read_status": "utf8",
-      "reason": "Pane-weight clamp and animated layout arrangement only; no physical parameter, projection, solver or numerical value display.",
+      "reason": "Route source hash/anchor mismatch; fresh review required",
       "route": {
         "anchors": [
           "fun TacticalSplitScreenScaffold("
@@ -33774,8 +33813,8 @@
         }
       },
       "route_anchors_match": true,
-      "route_hash_matches": true,
-      "sha256": "222dbbc7911bdf1dc3b59403d0cbde24cba40fa670affd52baa7d82663885ea6"
+      "route_hash_matches": false,
+      "sha256": "2223581ab0d65f018fe6fe17429371ad8abd6f0a6dd3bc8d31cc1b738131191c"
     },
     {
       "byte_length": 9124,
@@ -33836,7 +33875,7 @@
       "sha256": "6ea858a25777ecab3ee471ec536b947ac4fa40b51ff556fb4698cad415f56db7"
     },
     {
-      "byte_length": 13033,
+      "byte_length": 13928,
       "disposition": "REVIEW",
       "ids": [
         "W11",
@@ -33881,10 +33920,10 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "db6dbfbed858edf8de01359cfa28fb2747326a554aab6fe142d1798a79a52c81"
+      "sha256": "02526e94311f91f9c73e855eb5ce87ab45eb180826f8f115336f1b7bd0dc0f0c"
     },
     {
-      "byte_length": 13535,
+      "byte_length": 13551,
       "disposition": "REVIEW",
       "ids": [
         "W01",
@@ -33931,17 +33970,17 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "4a595463ee7d1542a3890ed6e8709840a2fdf45302ecce5cd74f48756f7c6103"
+      "sha256": "d925b2ac04c0ea9d0b6a1146aceea0e2d3c6f1418cb11e12a2c7ac5292600938"
     },
     {
-      "byte_length": 8488,
+      "byte_length": 8725,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TrajectoryTruingResultCard.kt",
       "read_status": "utf8",
       "reason": "Unclassified current source; manual branch review required",
-      "sha256": "bc937c351b8ed3ca33ef2110d9226b4e3dfb506064401af186932404a157fd60"
+      "sha256": "54b543a7fd0a5098ea38fdb15fc1096e2905744008908ecd28a3ceadb73208c9"
     },
     {
       "byte_length": 2712,
@@ -34033,17 +34072,17 @@
       "sha256": "ca9d1eb87bd61233aa7f384769f3d771ac6025b4d2842dff9047b275d574d785"
     },
     {
-      "byte_length": 13477,
+      "byte_length": 13643,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationControlsSection.kt",
       "read_status": "utf8",
       "reason": "Unclassified current source; manual branch review required",
-      "sha256": "93da91c02c64df882e9cb0dbfbca7b6321798781b619d8c9c51d57024cf623c4"
+      "sha256": "f7317e1efdb169bb49282928ee1328ac69ff38d0127a2f39f25e086791f39467"
     },
     {
-      "byte_length": 16014,
+      "byte_length": 16610,
       "disposition": "REVIEW",
       "ids": [
         "W03",
@@ -34102,7 +34141,7 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "d06af5db5e6eb3c0cc0ba40bb4b10c288b99fa2ce773b537b59a23fb7988d802"
+      "sha256": "90d16a76fafabad47975c41fa34f79aa3315bbc096ccb364c836d95c2f7a73bb"
     },
     {
       "byte_length": 10517,
@@ -34115,7 +34154,7 @@
       "sha256": "9669e0a417825e0465f9461bf20d7041c7b152339f92ac9404b3f9ecbf504b2f"
     },
     {
-      "byte_length": 16383,
+      "byte_length": 17101,
       "disposition": "REVIEW",
       "ids": [
         "W13",
@@ -34167,7 +34206,7 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "763d2ca51fd00a81d8c18773c64f5aec6ca7012081bdc0c4c27cfba54ad6ab0c"
+      "sha256": "61c1f4927a1fd12b194418e9c61c229abbe813de9127c2ecbe0c2518918a6090"
     },
     {
       "byte_length": 15369,
@@ -34180,7 +34219,7 @@
       "sha256": "563a401085f664efee8ba03fec05c7d6c315804b221ca2394f5f0d40809202ff"
     },
     {
-      "byte_length": 11039,
+      "byte_length": 11467,
       "disposition": "REVIEW",
       "ids": [
         "W15",
@@ -34234,7 +34273,7 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "5c09c5d158dae97e06f3e957bc4fc1a918805d85d2057403eaae8e05e0f1dbb6"
+      "sha256": "078817b7e31f07c4d8afa1a5bd5ad0cd8b03c52776a0df76eec923585b056b78"
     },
     {
       "byte_length": 3002,
@@ -34395,7 +34434,7 @@
       "sha256": "afd28d780ad05b908e68b0067f7c5128acc337b1cba1133bc86c6dfe51b33959"
     },
     {
-      "byte_length": 16097,
+      "byte_length": 17353,
       "disposition": "REVIEW",
       "ids": [
         "T01",
@@ -34466,7 +34505,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "b96334c69b20c088420662c26d36eaba2a182a1b890a86b0452850621be32591"
+      "sha256": "e293705294f523f437c2ed4f3450dacda9218a8cf6a3bce5888db2cdffd85310"
     },
     {
       "byte_length": 8309,
@@ -35317,7 +35356,7 @@
       "sha256": "b05e939c51806d0650f4ebe5ab65926993cbfd9a07c282714ba2181d77acaace"
     },
     {
-      "byte_length": 19811,
+      "byte_length": 19848,
       "disposition": "REVIEW",
       "ids": [
         "T16",
@@ -35383,7 +35422,7 @@
       },
       "route_anchors_match": false,
       "route_hash_matches": false,
-      "sha256": "412c5cc59e9327226a0ca8ae2ff41d3799cb0281f743594135309793f5012c6f"
+      "sha256": "2066dc5b847b43ecacaff8bb9ae80bce73a5c6fcccd3406a009801e40f79424c"
     },
     {
       "byte_length": 10433,
@@ -35697,14 +35736,14 @@
       "sha256": "9aaebc005307a7558599e917452be993815b79237c58c71d2806f1d3968f99f8"
     },
     {
-      "byte_length": 12415,
+      "byte_length": 12655,
       "disposition": "REVIEW",
       "ids": [],
       "numeric_signature": true,
       "path": "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/canvas/TargetCanvasDrawingLayer.kt",
       "read_status": "utf8",
       "reason": "Unclassified current source; manual branch review required",
-      "sha256": "c759a8c60868eda36bb4b2ebf9a7cc0c3bb343f7df5b290bd5f834fd34675c8f"
+      "sha256": "865cbd7c9eb6b2c49880491330e4bf05e49f9f29502bf8abadf670f7135db981"
     },
     {
       "byte_length": 8088,
@@ -35840,7 +35879,7 @@
       "sha256": "0cfdb57d2d639b07bc288477287ec214dbaf5555efc9834f74e6b59ffe6d575e"
     },
     {
-      "byte_length": 14424,
+      "byte_length": 12987,
       "disposition": "REVIEW",
       "ids": [
         "T01",
@@ -35908,7 +35947,7 @@
       },
       "route_anchors_match": true,
       "route_hash_matches": false,
-      "sha256": "b6e7062efa8e177f9e1ac67d2e38c0920fffd7c15888310f6e01b7e0b035cb3e"
+      "sha256": "80ffec6e472258d1ee56d8344eee717f463d7f10e83cb0f5d9dfdc478f63ddba"
     },
     {
       "byte_length": 604,

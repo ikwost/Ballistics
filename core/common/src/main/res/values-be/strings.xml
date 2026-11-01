@@ -1212,4 +1212,7 @@
     <string name="shot_timer_no_shots_countdown">Падрыхтуйцеся. Выяўленне пачнецца пасля гукавога сігналу.</string>
     <string name="shot_timer_no_shots_recording">Чакаем гукаў стрэлаў…</string>
     <string name="shot_timer_no_shots_stopped">Падчас гэтага практыкавання стрэлаў не выяўлена.</string>
+    <string name="action_discard">Адкінуць</string>
+    <string name="exp_turret_moa_specs_format">Бягучы выбар: %1$s\n• Значэнне пстрычкі: %2$s MOA\n• Зрух пункту трапляння: %3$s in / 100 yd (%4$s cm / 100 m)</string>
+    <string name="exp_turret_mil_specs_format">Бягучы выбар: %1$s\n• Значэнне пстрычкі: %2$s mrad\n• Зрух пункту трапляння: %3$s cm / 100 m (%4$s in / 100 yd)</string>
 </resources>

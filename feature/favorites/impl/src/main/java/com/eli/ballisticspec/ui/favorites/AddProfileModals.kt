@@ -202,7 +202,7 @@ internal fun AddProfileModals(
             title = stringResource(R.string.discard_changes_title),
             icon = BallisticIcons.Warning,
             message = stringResource(R.string.discard_changes_message),
-            confirmText = stringResource(R.string.delete),
+            confirmText = stringResource(R.string.action_discard),
             onConfirm = {
                 onAction(AddEditProfileUiAction.SetDiscardDialogVisible(false))
                 onAction(AddEditProfileUiAction.DiscardDraft)

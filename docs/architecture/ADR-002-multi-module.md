@@ -5,6 +5,7 @@ description: Records the ADR-002 architecture decision and its implementation co
 tags: [architecture, decision]
 sources:
   - resource: ../../settings.gradle.kts
+  - resource: ../../scripts/agent/verify_module_boundaries.ps1
 status: stable
 ---
 
@@ -22,7 +23,7 @@ Keep app-owned assembly, seven core modules and feature API/implementation pairs
 
 ## Consequences and alternatives
 
-The split makes ownership explicit but requires dependency/DI maintenance. Package names are not Gradle boundaries. Some feature implementations depend on core/data; AppModuleKoinTest checks DI creation, not all import/dependency constraints.
+The split makes ownership explicit but requires dependency/DI maintenance. Package names are not Gradle boundaries. At the pre-APP-17 baseline, some feature implementations depended on core/data; AppModuleKoinTest checked DI creation, not all import/dependency constraints. The annotation below supersedes that dependency baseline.
 
 A broader replacement requires a new proposed ADR with migration/compatibility costs
 and acceptance evidence, rather than silently changing an accepted contract.
@@ -47,6 +48,23 @@ without introducing direct cross-feature implementation dependencies.
 
 More modules require explicit dependency and DI maintenance. Package names are not
 module boundaries: some implementations use ui.<feature> rather than .impl packages.
-Current feature implementation dependencies on core/data must not be mistaken for
+Historical feature implementation dependencies on core/data must not be mistaken for
 a fully enforced domain-only dependency graph. AppModuleKoinTest verifies DI creation;
 review Gradle edges/imports separately. See [llms.txt](../../llms.txt).
+
+## Current implementation annotation (2026-10-23)
+
+APP-17 removed production `:core:data` dependencies from all seven
+`:feature:*:impl` modules. Features use `:core:domain` repository interfaces,
+including `BallisticRepository`, `SettingsRepository`, `TargetAnalysisRepository`,
+`ShotTimerRepository`, `MatchRepository`, `WeatherRepository`, `SensorRepository`
+and `ImageAcquisitionRepository`. Other core and feature API dependencies remain.
+Only Ballistics, Target and Favorites retain
+`testImplementation(project(":core:data"))` for real implementation fixtures.
+
+The [module-boundary gate](../../scripts/agent/verify_module_boundaries.ps1)
+checks production imports/references and resolved debug/release classpaths;
+`& ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly` leaves resolved
+graphs NOT_RUN. `AppModuleRuntimeGraphTest` separately checks repository
+lifetimes, ViewModel roots and inactive external services on simple resolution.
+These checks do not establish hardware integration.

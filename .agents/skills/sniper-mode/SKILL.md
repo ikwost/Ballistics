@@ -18,6 +18,8 @@ before changing payloads.
 
 Keep solver units explicit and reticle physical under RTL. Follow current dialog return routes and platform lifecycle.
 
+- Keep the explicit `android.permission.INTERNET` declaration in the app manifest for online weather; the adapter must not depend on a transitive library permission.
+
 ## Verification
 
 Review APP-07; use deterministic seeds for repeatability and benchmark provenance for any accuracy claim.

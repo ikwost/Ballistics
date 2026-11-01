@@ -10,6 +10,7 @@ function Assert-AgentCheck([bool]$Condition,[string]$Name) {
     if (-not $Condition) { $script:failures.Add($Name) }
 }
 try {
+    & (Join-Path $PSScriptRoot 'test_preview_helpers.ps1')
     & (Join-Path $PSScriptRoot 'test_document_targets.ps1')
     Assert-AgentCheck ($LASTEXITCODE -eq 0) 'Independent local-link resolver regressions pass'
     & (Join-Path $PSScriptRoot 'test_document_source_contexts.ps1')

@@ -22,7 +22,7 @@ Use shared Material3 tokens and core/common strings. Keep numerical formatting p
 
 - Search `core/designsystem` and `core/ui` before creating a component; extend an existing one instead of duplicating it in a feature.
 - New code uses `MaterialTheme` and `Spacing` tokens. Color literals are acceptable only in a named feature palette (for example `SniperHudTheme`) or user-selectable marker colors.
-- No user-visible literal in `Text("...")`, `contentDescription`, or `drawText("...")`, including PDF/export output (APP-19). Use `stringResource`/`UiText`.
+- No user-visible literal in `Text("...")`, `contentDescription`, or `drawText("...")`, including PNG and CSV export output (APP-19). Use `stringResource`/`UiText`.
 - New string keys go to `core/common` and every discovered locale; the localization-specialist role owns translations.
 - Text fields keep the String `value`/`onValueChange` API until APP-05 is decided; do not claim cursor/selection preservation. Preserve `BallisticUnitTextField`'s pending draft and `onDraftValidityChange` contract so out-of-range or partial edits block Save without overwriting committed model values.
 
