@@ -14,134 +14,46 @@ status: stable
 
 # Current unit-system contract
 
-The original four-dimension review used 7290a9d on 2026-09-16. The 2026-10-01
-source audit reconciles added preferences; no current runtime verification is implied. Read with
-[Settings](../features/settings-prefs.md) and the
-[requirements register](implementation-status.md).
+Original four-dimension review: Git `7290a9d` (`2026-09-16`); added preferences reconciled in the `2026-10-01` source audit (no runtime verification implied). Read with [Settings](../features/settings-prefs.md) and [requirements register](implementation-status.md).
 
 ## Physical unit preferences
 
-| Dimension | Type | Meaning |
-| :--- | :--- | :--- |
-| Scale | MeasurementUnit | Inches/centimeters for target scale |
-| Distance | DistanceUnit | Yards/meters for displayed distance |
-| Turret | TurretIncrement | Existing MOA/MIL click increments |
-| Velocity | VelocityUnit | Feet per second/meters per second |
+`UnitPreferences` defines 11 physical unit dimensions plus 4 reference/presentation preferences (wind reference, target designation, hold style, hold precision). `APP-04` tracks compatibility and conversion acceptance across consumers (see [remaining queue](../reports/remaining-implementation-execution.md)).
 
-`UnitPreferences` also contains `bulletWeightUnit` (grains/grams),
-`temperatureUnit`, `pressureUnit`, `altitudeUnit`, `windSpeedUnit`, `energyUnit`
-and `bulletDimensionUnit`: eleven physical unit preferences in total. Wind
-reference, target designation, hold style and hold precision are additional
-reference/presentation preferences. Serialized defaults and settings controls
-exist; stored bullet weight remains grains. APP-04 retains compatibility and
-conversion acceptance work rather than proposing an absent fifth dimension.
+| Dimension / Field | Type & Options | Canonical Storage & Consumer Contract |
+| :--- | :--- | :--- |
+| Scale (`scaleUnit`) | `MeasurementUnit` (in / cm) | Original 4-field sync (`UpdateUnitPreferencesUseCase`); target reference scale. |
+| Distance (`distanceUnit`) | `DistanceUnit` (yd / m) | Original 4-field sync; displayed distance (see storage table below for profile vs. session yards). |
+| Turret (`turretIncrement`) | `TurretIncrement` (MOA / MIL) | Original 4-field sync; click increments. |
+| Velocity (`velocityUnit`) | `VelocityUnit` (fps / m/s) | Original 4-field sync; MV-temperature row velocity readouts follow the form's actual velocity tag ([remaining readouts](../reports/remaining-unit-readouts.md), `144` host PASS). |
+| Bullet Weight (`bulletWeightUnit`) | Grains / Grams | Updates settings directly; `bulletGrain`/drafts/profiles/solver remain grains. Wired into [Favorites weight input](../reports/favorites-bullet-weight-units.md) (`139` host PASS; represented unit/generation guards edits; invalid input commits before raw publication; display switches preserve canonical text) and [timer/profile mass readouts](../reports/remaining-unit-readouts.md) (`144` host PASS). |
+| Bullet Dimension (`bulletDimensionUnit`) | Inches / Millimeters | Updates settings directly; stores inches. Wired into [Favorites twist & bullet length](../reports/favorites-bullet-dimension-units.md) (`179` host PASS; exact `25.4` decimal conversion preserves endpoints; represented edits bypass legacy direct-action filters). |
+| Temperature (`temperatureUnit`) | Celsius / Fahrenheit | Updates settings directly; stores Celsius (`MvTempNode` stays Celsius/FPS). Wired into [HUD atmosphere sheet & DA](../reports/atmosphere-unit-preferences.md) (`66` host PASS), [Favorites 4 zero-condition fields](../reports/favorites-environment-unit-preferences.md) (`157` host PASS), and [MV-temp node readouts](../reports/remaining-unit-readouts.md). |
+| Pressure (`pressureUnit`) | hPa / inHg | Updates settings directly; stores hPa. Wired into [HUD atmosphere sheet](../reports/atmosphere-unit-preferences.md) (`66` host PASS) and [Favorites zero-condition fields](../reports/favorites-environment-unit-preferences.md) (`157` host PASS). |
+| Altitude (`altitudeUnit`) | Meters / Feet | Updates settings directly; feet-to-metres DA submission remains canonical ([HUD atmosphere/DA](../reports/atmosphere-unit-preferences.md), `66` host PASS; live preference toggles do not reset drafts or schedule solves). |
+| Wind Speed (`windSpeedUnit`) | m/s / mph / knots / km/h | Updates settings directly; canonical m/s callbacks and stored gust. Wired into [Sniper HUD wind readouts](../reports/wind-speed-preference.md) (`121` host PASS) and [Favorites zero wind](../reports/favorites-environment-unit-preferences.md) (`157` host PASS). |
+| Energy (`energyUnit`) | Joules / Foot-pounds | Updates settings directly; outside trajectory parameters (toggling triggers no recalculation). Wired into [Table, PNG & HUD energy](../reports/energy-unit-preferences.md) (`78` host PASS; independent of distance/table overrides; CSV `ENERGY_J` stays canonical joules; historical table rounding and HUD truncation preserved). |
 
 ## Write ordering and precedence
 
-The original four target/settings global actions use UpdateUnitPreferencesUseCase. The actual order
-is active calibration, active profile if present, then settings. A profile error
-returns before settings and can leave calibration changed. This is sequential
-cross-repository synchronization, not an atomic transaction.
-
-SelectActiveProfileUseCase is a separate synchronization path and currently does not
-handle every write result. Test profile selection alongside global unit toggles.
-Ballistics table overrides are transient/local, not global preference mutations.
-
-First-install defaults are locale-dependent; ResetUserSettingsUseCase explicitly
-applies Imperial. One granular dimension should not implicitly change another.
-Added granular physical-unit actions update settings directly. Presets also write
-these added preferences, but calibration/profile synchronization concerns the
-original four fields. A DataStore-only reactive implementation for those original
-fields remains an explicit migration requirement.
+- **Original 4-Field Sequential Sync (`UpdateUnitPreferencesUseCase`):** Writes active calibration -> active profile (if present) -> settings sequentially (not an atomic transaction; a profile write error returns early and leaves calibration mutated). DataStore-only reactive synchronization remains a proposed migration (`APP-02`).
+- **Profile Selection (`SelectActiveProfileUseCase`):** Separate synchronization path that does not currently check every write result; test alongside global unit toggles.
+- **Added Granular Units, Presets & Reset:** Added physical-unit actions update settings directly (presets also write them, while calibration/profile sync covers only the original 4 fields). Changing one granular dimension must not mutate others. First-install defaults are locale-dependent; `ResetUserSettingsUseCase` explicitly applies Imperial. Ballistic table unit overrides are transient/local.
 
 ## Storage units
 
 | Existing field | Interpretation |
 | :--- | :--- |
-| `ShootingProfile.distanceYards`, `.zeroDistanceYards` | Legacy names: numeric values are in `distanceUnitName` (yards or metres). Use its unit-aware getters at physical consumers. |
-| `TargetAnalysisEntity.distanceYards`, `.zeroDistanceYards` for target-session records | Normalized yards, produced from calibration's declared distance unit. These records are distinct from saved shooting profiles. |
+| `ShootingProfile.distanceYards`, `.zeroDistanceYards` | Legacy names: numeric values use `distanceUnitName` (yards or metres). Use unit-aware getters at physical consumers. |
+| `TargetAnalysisEntity.distanceYards`, `.zeroDistanceYards` (target-session records) | Normalized yards derived from calibration's declared distance unit (distinct from saved shooting profiles). |
 | `TargetCalibration.distanceValue`, `.zeroDistanceValue` | Numeric values in `distanceUnit`; `.distanceYards` and `.zeroDistanceYards` are derived yard getters. |
-| riserHeightInches and other inch-suffixed geometry | Inches |
-| bulletGrain | Grains represented as text |
-| velocityFps | Legacy text; interpret using velocityUnitName |
-| unitSymbol, distanceUnitName, velocityUnitName | Metadata, not proof of SI storage |
+| `riserHeightInches` and other inch-suffixed geometry | Inches. |
+| `bulletGrain` | Grains stored as text. |
+| `velocityFps` | Legacy text; interpret via `velocityUnitName`. |
+| `unitSymbol`, `distanceUnitName`, `velocityUnitName` | Metadata tags, not proof of SI storage. |
 
-Use ShootingProfile.zeroParameters and velocityMps/velocityInFps accessors for normalized consumers.
-Integration normalizes appropriate quantities internally; its public inputs and
-results can still carry named non-SI units. Never reinterpret old database values or
-convert them twice. Universal SI persistence needs a versioned schema/backfill plan.
+Use `ShootingProfile.zeroParameters` and `velocityMps`/`velocityInFps` accessors for normalized consumers. Internal solver normalization does not make public inputs/outputs SI-only. NEVER reinterpret old database values as SI or convert them twice; universal SI persistence requires a versioned schema/backfill plan (`APP-03`).
 
 ## Acceptance checks
 
-Cover initial locale defaults, explicit reset, independent granular changes,
-transient table overrides, saved profile selection, unit/value round trips, and
-each write-failure point. Existing UnitSystemInvariantsIntegrationTest covers the
-current multi-repository design and must evolve with a migration; it does not prove
-cross-store atomicity.
-
-See the [unit decision](ADR-004-unit-system-ssot.md),
-[profiles](../features/favorites-profiles.md), and
-[data lifetime](data-layer.md) for related boundaries. APP-02 through APP-04
-remain centralized in the [requirements register](implementation-status.md).
-
-
-## Favorites weight consumer checkpoint, 2026-10-20
-
-The [first added-unit consumer repair](../reports/favorites-bullet-weight-units.md) wires
-the independent bulletWeightUnit into Favorites input. Presentation follows
-settings; bulletGrain/drafts/profiles/solver values remain grains. A represented
-unit/generation protects edits, invalid input is committed before raw publication,
-and display-only changes preserve exact canonical text. No SI storage or shared
-Settings write policy changed. All139 selected host cases pass. Temperature,
-pressure, altitude, wind, energy, bullet dimensions and other display/export
-consumers remain separately scoped rather than inferred from control existence.
-
-
-## Independent HUD wind checkpoint, 2026-10-20
-
-[Sniper HUD wind readouts](../reports/wind-speed-preference.md) consume windSpeedUnit
-independently of distance, using existing conversion utilities and canonical m/s
-callbacks. Both average/gust labels use stored gust. Fresh121 selected host cases
-pass with HIGH review. Other explicit m/s surfaces and added dimensions remain
-in the [remaining queue](../reports/remaining-implementation-execution.md).
-
-## Independent HUD atmosphere checkpoint, 2026-10-20
-
-[Atmosphere sheet and DA readouts](../reports/atmosphere-unit-preferences.md) consume
-temperatureUnit, pressureUnit and altitudeUnit independently. Existing hPa/Celsius
-controls and feet-to-metres DA submission remain canonical; live preferences do
-not reset drafts or schedule solves. Fresh66 selected host cases, assembly and
-HIGH review pass. Favorites environmental fields and remaining outputs follow.
-
-## Favorites environment input checkpoint, 2026-10-20
-
-[Four zero-condition fields](../reports/favorites-environment-unit-preferences.md) now
-follow independent temperature, pressure and wind preferences while retaining
-canonical Celsius/hPa/m/s strings. Display echoes and preference changes preserve
-stored values; converted invalid edits block Save before raw publication. Fresh157
-selected host cases, assembly and HIGH review pass. Node tables, dimensions and
-remaining display/export consumers follow in separate batches.
-
-## Favorites dimension input checkpoint, 2026-10-21
-
-[Twist and bullet length](../reports/favorites-bullet-dimension-units.md) consume the
-independent bulletDimensionUnit preference while storing inches. Exact decimal
-25.4 conversion preserves supported endpoints; represented edits bypass legacy
-direct-action filters without changing validators. The179 selected host cases,
-assembly and fresh HIGH review pass. Other geometric fields retain their units.
-
-## Remaining readout checkpoint, 2026-10-21
-
-[MV-temperature rows and timer profile mass](../reports/remaining-unit-readouts.md) now
-consume independent display preferences. The form's actual velocity tag chooses
-node velocity readouts; stored Celsius/FPS nodes and grain profile values remain.
-The144 selected host PASS have explicit current-versus-retained qualifications;
-resource gates, assembly and HIGH review pass. Energy and Match wind follow.
-
-## Independent energy checkpoint, 2026-10-21
-
-[Table, PNG and HUD energy](../reports/energy-unit-preferences.md) follow the global
-energyUnit independently of distance and local table overrides. Energy stays
-outside trajectory parameters; changing it triggers no extra calculation. CSV
-ENERGY_J remains canonical joules. Historical table rounding and HUD truncation
-remain; 78 selected host cases, assembly and HIGH review pass. Match wind follows.
+Test initial locale defaults, explicit Imperial reset, independent granular changes, transient table overrides, saved profile selection, unit/value round trips, and each sequential write-failure point (`UnitSystemInvariantsIntegrationTest` covers current multi-repository flows, not cross-store atomicity). See [ADR-004](ADR-004-unit-system-ssot.md), [profiles](../features/favorites-profiles.md), [data lifetime](data-layer.md), and `APP-02`–`APP-04` in [implementation status](implementation-status.md).

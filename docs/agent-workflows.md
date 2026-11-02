@@ -12,29 +12,13 @@ status: stable
 
 ## Authority and current behavior
 
-The [OKF bundle](index.md) holds curated feature and architecture contracts.
-Its [project profile](okf-profile.md) distinguishes portable OKF conformance
-from stricter local publishing rules. Feature skills retain their trigger paths
-and task-specific operating constraints, linking into the bundle.
-
-User instructions and runtime permissions govern every task. [AGENTS.md](../AGENTS.md)
-defines project operations; [llms.txt](../llms.txt) indexes modules. OKF concepts
-describe shipped behavior; skills explain task operations. ADRs record decisions;
-they do not turn proposed functionality into shipped behavior. Read
-[implementation status](architecture/implementation-status.md) before changing a
-contract with a known gap. Retired root snapshots are pointers, not specifications.
+- **Hierarchy:** User instructions and runtime permissions govern all tasks. [AGENTS.md](../AGENTS.md) defines project operations; [llms.txt](../llms.txt) indexes modules.
+- **Contracts vs. Entry Points:** The [OKF bundle](index.md) holds curated feature/architecture contracts describing shipped behavior; its [project profile](okf-profile.md) separates portable OKF conformance from local publishing rules. Skills in `.agents/skills/` are operational triggers linking to `docs/`. ADRs record historical decisions, not shipped guarantees; read [implementation status](architecture/implementation-status.md) before changing contracts with open gaps. Retired root snapshots are pointers only.
 
 ## Portable roles and dependencies
 
-The seven files in `.agents/subagents/` are role instructions, not executable
-provider configurations. Their metadata describes scope; it does not grant tools,
-enforce a sandbox, select a model, or register an agent. The parent supplies the
-role text, bounded assignment, actual permissions, and workspace to the available
-delegation tool. In this Codex environment that is `collaboration.spawn_agent` or
-`collaboration.followup_task`; use the session's actual tool catalog. Do not call
-invented registration functions. Inherit the selected model unless the user asks
-for an available alternative. ARTEMIS's `flash`/`pro` profiles are unrelated to the
-host agent model.
+- **Role Semantics:** The 7 files in `.agents/subagents/` are portable instructions, not executable registrations (metadata never grants tools, sandboxes, models, or agent registrations). The parent passes the role text, bounded assignment, permissions, and workspace to the host's delegation tool (e.g., `collaboration.spawn_agent` / `collaboration.followup_task` in Codex; never call invented registration APIs). Inherit the host model unless requested otherwise (ARTEMIS `flash`/`pro` profiles are unrelated to host models).
+- **Fallback & Supplements:** If delegation is unavailable, adopt the role locally within its scope and report the limitation. Do not retry account usage failures repeatedly; preserve the diff and repair ledger. Global Android skills (e.g., `~/.gemini/config/skills/`) are optional host-catalog supplements, not prerequisites; when absent, use `android docs search`/`fetch` and official Android docs without claiming a missing supplement was read.
 
 | Host | Supported repository workflow | Optional native configuration |
 | :--- | :--- | :--- |
@@ -42,130 +26,40 @@ host agent model.
 | Claude Code | Read CLAUDE and pass the selected role to its available agent tool | `.claude/agents/` Markdown with frontmatter; see [Claude subagents](https://code.claude.com/docs/en/subagents) |
 | Copilot | Read the Copilot adapter and adopt the role or delegate if supported | `.github/agents/` agent files; see [Copilot agents](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli) |
 
-Native configurations are not installed by this repository. If delegation is
-unavailable, apply the role locally within its scope and report that limitation.
-Do not retry account usage failures repeatedly; preserve the diff and repair ledger.
-
-Project skills under `.agents/skills/` retain triggers and operational constraints;
-read their linked [OKF contracts](index.md) for current behavior and evidence.
-Global Android skills are optional supplements discovered through the active host's
-skill catalog.
-Gemini's `~/.gemini/config/skills/` is one optional installation, not a prerequisite.
-When a supplement is absent, use available `android docs search`/`fetch`, then
-official Android documentation. Do not claim a missing supplement was consulted.
-
 ## Ownership, handoffs, and recovery
 
-- **One writer at a time**, including the parent. Read-only reviewers may run in
-  parallel. Capture initial status and diffs; inherited workspaces may be dirty.
-- `doc-maintainer` owns docs, project skills, role definitions, adapters and agent
-  helper scripts. Application Kotlin, XML, Gradle files and schemas remain read-only
-  during documentation work.
-- The UI designer hands new resource keys and arguments to the parent. The parent
-  schedules `localization-specialist` to update centralized resources, then resumes
-  UI integration. Children do not spawn unscheduled writers.
-- A testing specialist owns tests; production fixes require a specific authorized
-  implementation assignment. A documentation repair does not imply that assignment.
-- Limit one repair hypothesis to three attempts. On repeated failure, report the
-  remaining diff and diagnostics. Preserve user edits; never restore whole files
-  or reset the worktree as automatic recovery.
-- Audit mode reports findings and actual gate failures without changing files.
-  Repair mode changes only its authorized scope. Baseline failures and unavailable
-  environments must be reported rather than hidden to obtain a passing status.
-- Do not commit without explicit user agreement. ARTEMIS remains explicitly on demand.
+- **Concurrency:** Run **one writer at a time** (including parent); read-only reviewers may run in parallel. Record initial status/diffs on potentially dirty workspaces. Children never spawn unscheduled writers.
+- **Role Boundaries:**
+  - `doc-maintainer`: Owns root docs, `docs/`, `.agents/skills/`, `.agents/subagents/`, adapters, and `scripts/agent/`. Keep application Kotlin, XML, Gradle files, and schemas read-only during doc tasks.
+  - `android-ui-designer` -> `localization-specialist`: UI designer hands new string keys/args to the parent, which schedules `localization-specialist` to update centralized strings before resuming UI integration.
+  - `test-engineer`: Owns tests; production code edits require an explicit implementation assignment (never implied by a doc repair).
+- **Failure & Mode Discipline:** Stop a repair hypothesis after 3 failed attempts and report remaining diffs/diagnostics. Preserve user edits; NEVER restore whole files or reset the worktree automatically. Audit mode is read-only and reports actual gate failures; repair mode edits only authorized scope and never hides baseline/environment failures. Never run `git commit` or ARTEMIS without explicit user agreement.
 
 ## Commands and prerequisites
 
-Run from the repository root. Within PowerShell 5.1 or PowerShell 7, invoke scripts
-directly with `& ./scripts/agent/<script>.ps1`; do not start nested PowerShell.
-From Bash on Linux/macOS use `pwsh -NoProfile -File ./scripts/agent/<script>.ps1`.
-From a Windows shell without PowerShell semantics, use
-`powershell.exe -NoProfile -ExecutionPolicy Bypass -File <script>`.
+Run from repo root: in PowerShell 5.1/7 use `& ./scripts/agent/<script>.ps1` (no nested PowerShell); in Bash use `pwsh -NoProfile -File ./scripts/agent/<script>.ps1`; in non-PowerShell Windows shells use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File <script>`.
 
-- Documentation: `& ./scripts/agent/verify_docs.ps1`.
-- OKF alone: `& ./scripts/agent/verify_okf.ps1`; supply `-Python` for an
-  explicitly prepared Python 3.13+ interpreter when `.venv-docs` is absent.
-  Install `scripts/okf/requirements.txt` manually; helpers never install it.
-  `python -B scripts/okf/okf.py indexes --bundle docs --check` checks freshness
-  without writing. Generation omits `--check` and needs review.
-- Tooling regressions: `& ./scripts/agent/test_agent_tools.ps1` (no device/Gradle).
-- Production dependency source checks:
-  `& ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly`. This leaves
-  resolved variant graphs NOT_RUN; omit the switch for the Gradle graph audit.
-- Preview discovery heuristic: `& ./scripts/agent/verify_preview_coverage.ps1`.
-  It matches composable and preview names; it does not prove visual coverage.
-  `& ./scripts/agent/render_all_previews.ps1` renders previews and writes the
-  HTML gallery under `build/previews`; `-TargetModule :feature:sniper:impl`
-  selects one module and `-SkipRender` rebuilds only the existing gallery.
-  Both helpers use installed Android CLI/build prerequisites and pass debug
-  references such as `.?:feature:sniper:impl@debug`, and fail on native CLI
-  discovery errors. Missing name matches are advisory and do not make coverage
-  exit nonzero; exit 0 does not certify complete coverage. Inspect actual PNGs
-  and keep runtime checks separate.
-- Unit tests: `& ./scripts/agent/run_test.ps1 -Class <ClassName> -q`.
-- Instrumentation: add `-Kind instrumentation -Module :app` and use the fully
-  qualified test class. A connected authorized test device and Android SDK are needed.
-- Select a named, capitalized test class; wildcard-only/all-class selectors are
-  rejected even when a package or method is supplied. With explicit `-Module`, unit
-  filters may append a class wildcard or `.method`/`.*`; instrumentation uses a
-  fully qualified class and optional `#method`. Discovery requires an exact class.
-- `run_test.ps1 -Plan` prints the selected module/task/arguments without running Gradle.
-- For authorized invocation-only compiler/test harnesses, follow the
-  [conditional harness rules](okf-profile.md#invocation-only-harnesses).
-- Localization: `& ./scripts/agent/verify_strings.ps1`, plus the targeted
-  `AllLanguagesStringParityTest` when application resources are changed. The Kotlin
-  test's placeholder check covers counts only; the script verifies argument types.
-- UI: `& ./scripts/agent/dump_ui.ps1 -Filter 'visible text' -Device <serial>`.
-  Filter is a regular expression over rendered text, content description and exposed
-  resource ID. A resource key is not automatically an accessibility selector.
-  Use `-Format Json` for structured evidence, `-Engine Adb` when enabled-state
-  evidence is absent from Android CLI output. Unknown is not equivalent to enabled.
-- Screenshot/tap: `tap_and_capture.ps1` requires exactly one matched element or
-  explicit coordinates from current inspection. Matched controls require confirmed
-  enabled state; missing state triggers ADB inspection. Existing output files are
-  preserved, and relative output paths use the caller's PowerShell directory.
-- Database: `query_db.ps1` reads a consistent on-device SQLite backup when the
-  device provides `sqlite3`; otherwise supply a consistent `-Snapshot` produced by
-  an approved backup procedure. Copying only a live main DB file is unsupported.
-
-ADB helpers require `adb` on PATH. Multiple devices require `-Device` or
-`ANDROID_SERIAL`; helpers never select a preferred emulator silently. UI and DB
-inspection create only temporary evidence files. These scripts do not install SDKs,
-clear application data, or launch ARTEMIS as a fallback.
-
-ARTEMIS, when explicitly requested, uses the already provisioned interpreter in
-tools/artemis/.venv directly. Missing environments fail with setup guidance. The
-runner does not invoke uv synchronization, install packages or download Python.
+- **Docs & OKF:** `& ./scripts/agent/verify_docs.ps1`; `& ./scripts/agent/verify_okf.ps1` (pass `-Python` for Python 3.13+ when `.venv-docs` is absent; install `scripts/okf/requirements.txt` manually). Check index freshness via `python -B scripts/okf/okf.py indexes --bundle docs --check` (omit `--check` to generate and review).
+- **Tooling & Module Boundaries:** `& ./scripts/agent/test_agent_tools.ps1` (offline/no Gradle); `& ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly` (leaves resolved variant graphs `NOT_RUN`; omit `-SourceOnly` for full Gradle graph audit).
+- **Previews:** `& ./scripts/agent/verify_preview_coverage.ps1` (advisory name-matching heuristic; exit 0 is not visual coverage) and `& ./scripts/agent/render_all_previews.ps1` (writes HTML gallery under `build/previews`; supports `-TargetModule :feature:sniper:impl` and `-SkipRender`). Both require Android CLI + debug build refs (e.g., `.?:feature:sniper:impl@debug`), fail on CLI discovery errors, and require visual PNG inspection plus separate runtime checks.
+- **Tests (`run_test.ps1`):**
+  - Unit: `& ./scripts/agent/run_test.ps1 -Class <ClassName> -q`.
+  - Instrumentation (requires connected authorized device + SDK): add `-Kind instrumentation -Module :app` with a fully qualified class name.
+  - Selectors: Requires a named capitalized test class (wildcard-only/all-class selectors are rejected). With explicit `-Module`, unit filters allow class wildcards or `.method`/`.*` (exact class required for discovery); instrumentation allows optional `#method`. Use `-Plan` to print routing without launching Gradle. See [invocation-only harnesses](okf-profile.md#invocation-only-harnesses) for conditional compiler/test flags.
+- **Localization:** `& ./scripts/agent/verify_strings.ps1` (verifies argument types) plus `AllLanguagesStringParityTest` (verifies counts/keys) when app strings change.
+- **UI, Tap & DB (`adb` on `PATH`; pass `-Device` or `ANDROID_SERIAL` when multiple devices exist—helpers never auto-pick an emulator, install SDKs, clear data, or launch ARTEMIS):**
+  - `dump_ui.ps1 -Filter 'visible text' -Device <serial>`: Regex over rendered text, `contentDescription`, and exposed resource ID (resource keys are not automatic selectors). Use `-Format Json` for bounds/state and `-Engine Adb` when Android CLI omits enabled state (`unknown` is not `enabled`).
+  - `tap_and_capture.ps1`: Requires 1 matched enabled element (missing state triggers ADB check) or explicit inspected coordinates; preserves existing output files and resolves relative paths from caller's cwd.
+  - `query_db.ps1`: Reads a consistent on-device `sqlite3` backup or approved `-Snapshot` (copying a live main DB file is unsupported).
+- **ARTEMIS (on-demand only):** Uses `tools/artemis/.venv` directly and fails with setup instructions if missing (never runs `uv`, installs packages, or downloads Python).
 
 ## Verification and reporting
 
-For source-reconciliation changes, follow the [project documentation tooling
-rules](okf-profile.md#project-documentation-tooling-source-reconciliation).
-For archived artifacts or historical pin resolution, follow [historical artifact
-compatibility](okf-profile.md#historical-artifact-compatibility). These qualifications
-never waive ordinary live checks. Unrelated feature tasks do not need those
-specialized sections.
+- **Specialized Profile Rules:** Follow [source reconciliation](okf-profile.md#project-documentation-tooling-source-reconciliation) for math source-scan work and [historical artifact compatibility](okf-profile.md#historical-artifact-compatibility) for archived pin resolution (neither waives live checks; skip for unrelated tasks).
+- **`verify_docs.ps1` Scope:** Validates local references, UTF-8/BOM hygiene, fence pairing, skill/role/module registries, `R.string.*` / `resource_ref:` keys, quoted `-Class` test files in `docs/architecture/ADR-*`, OKF project conformance, deterministic index freshness, and `AGENTS.md` app/activity/FileProvider/deep-link registry parity against Gradle, manifest, XML, and source resolvers ( across root docs, `docs/`, `.agents/`, and adapters, excluding build outputs and third-party checkouts). Does NOT execute tests, check remote URLs, enforce Kotlin architecture, exercise OS intent delivery, or certify numerical accuracy.
+- **PR Source-Impact Check:** Nonblocking CI warning flags OKF concepts whose cited `sources` changed without a concept edit (prompts human review). Unavailable Git base comparisons return exit `2` (never a false no-impact pass).
 
-Documentation verification checks local references, UTF-8 hygiene, fence pairing,
-registry membership, documented resource references and test files named by
-quoted `-Class` references in `docs/architecture/ADR-*`.
-It also runs the OKF project profile and checks deterministic index freshness.
-The app-registry check compares AGENTS application/activity/provider details,
-FileProvider aliases, and documented deep-link destinations with Gradle,
-manifest, resource XML, and the source resolver. It does not exercise Android
-intent delivery.
-It does not execute those tests, validate remote URLs, enforce Kotlin architecture,
-or certify numerical accuracy. The inventory includes root docs, docs/, .agents/,
-and repository adapters; third-party checkouts and build output are excluded.
-On pull requests, a nonblocking source-impact warning identifies OKF concepts
-whose cited source files changed without an accompanying concept edit; a source
-edit prompts human review but does not by itself prove a concept false. CI
-checkout retains history for the PR-base comparison. An unavailable Git comparison
-returns an explicit failure (exit 2), never a successful no-impact result; the CI
-warning step remains nonblocking.
-
-Each role returns this concise block with actual values; add a ledger/evidence link
-when more detail is needed. A completed audit may contain a failed verification gate.
+Return this block with actual values (a completed audit may report a failing gate):
 
 ```text
 ### [AGENT_HANDSHAKE_RESPONSE]

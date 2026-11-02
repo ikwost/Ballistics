@@ -1,6 +1,6 @@
 # BallisticSpec
 
-> BallisticSpec is an offline-first Android application designed for precision target analysis, shot group dispersion measurement, practical shooting scoring, real-time acoustic shot timing, and tactical 3DOF exterior ballistics simulation with HUD reticle visualization. Built with Jetpack Compose, Material 3, Navigation3, Room, typed JSON DataStore, observable feature state, and domain use cases.
+> BallisticSpec is an offline-first Android application for precision target analysis, shot group dispersion measurement, practical shooting scoring, real-time acoustic shot timing, and tactical 3DOF exterior ballistics simulation with HUD reticle visualization. Built with Jetpack Compose, Material 3, Navigation3, Room, typed JSON DataStore, observable feature state, and domain use cases.
 
 encoding: UTF-8
 ai-crawl: allow
@@ -10,19 +10,12 @@ system-invariants: Immutable observable UI state and explicit domain actions; lo
 
 ## Architecture & Governance
 - [OKF bundle](docs/index.md): Progressive index for curated feature and architecture concepts.
-- [OKF profile](docs/okf-profile.md): Pinned v0.2 specification, project policy and validation commands.
-- [Agent workflows](docs/agent-workflows.md): Runtime mapping, ownership, commands and gate scope.
-- [Implementation status](docs/architecture/implementation-status.md): Current contracts, completed-plan status and scoped evidence limitations.
-- [Project Overview (README.md)](README.md): Primary project overview, feature matrix, tech stack, and build instructions.
-- [ADR Index](docs/architecture/README.md): Master index and lifecycle guidelines for Architecture Decision Records.
-- [Target Analysis & Photo Calibration](docs/features/target-analysis.md): Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics.
-- [Ballistic Table](docs/features/ballistic-table.md): Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
-- [Shot Timer & Acoustic DSP](docs/features/shot-timer.md): Real-time acoustic shot timer, split analytics, and drill history.
-- [Hit Factor Scoring](docs/features/hit-factor.md): Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs.
-- [Match Management](docs/features/match-management.md): Sector/stage creation, listing/deletion, DOPE cards, import/export and incomplete HUD handoff.
-- [Sniper Mode HUD & WEZ](docs/features/sniper-mode.md): Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing.
-- [Favorites & Profiles](docs/features/favorites-profiles.md): Firearm and ammunition profile management and active configuration selection.
-- [Settings & Unit System](docs/features/settings-prefs.md): Global unit preferences, top bar customization, visual canvas styles, and locale settings.
+- [OKF profile](docs/okf-profile.md): Pinned v0.2 specification, project policy, and validation commands.
+- [Agent workflows](docs/agent-workflows.md): Runtime mapping, ownership, commands, and gate scope.
+- [Implementation status](docs/architecture/implementation-status.md): Current contracts, completed-plan status, and scoped evidence limitations.
+- [Project Overview (README.md)](README.md): Overview, feature summary, tech stack, and build instructions.
+- [ADR Index](docs/architecture/README.md): Master index and lifecycle rules for Architecture Decision Records.
+- [Match Management](docs/features/match-management.md): Sector/stage creation, listing/deletion, DOPE cards, import/export, and incomplete HUD handoff.
 - [Unit System Contract](docs/architecture/unit-system.md): Shipped physical unit dimensions, synchronization order, and storage meanings.
 - [UI Navigation & Deep Links](docs/architecture/ui-navigation.md): Navigation3 backstack scenes, NavKey destinations, modal transitions, and deep link contracts.
 - [Design System & UI Components](docs/architecture/design-system.md): Material 3 theme tokens, typography, atomic UI components, and numeric field synchronization.
@@ -40,17 +33,15 @@ system-invariants: Immutable observable UI state and explicit domain actions; lo
   - `:core:ui`: Shared composable widgets, canvas math, loupe magnifier, and dialogs.
   - `:core:navigation`: Centralized Navigation3 contracts, NavKey definitions, and navigator interfaces.
 - **Feature Modules (API and implementation pairs)**:
-  - `:feature:target:api` / `:feature:target:impl`: Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics.
-  - `:feature:ballistics:api` / `:feature:ballistics:impl`: Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
-  - `:feature:favorites:api` / `:feature:favorites:impl`: Firearm and ammunition profile management and active configuration selection.
-  - `:feature:shottimer:api` / `:feature:shottimer:impl`: Real-time acoustic shot timer, split analytics, and drill history.
-  - `:feature:hitfactor:api` / `:feature:hitfactor:impl`: Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs.
-  - `:feature:sniper:api` / `:feature:sniper:impl`: Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing.
-  - `:feature:settings:api` / `:feature:settings:impl`: Global unit preferences, top bar customization, visual canvas styles, and locale settings.
+  - `:feature:target:api` / `:feature:target:impl` ([Target Analysis](docs/features/target-analysis.md)): Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics.
+  - `:feature:ballistics:api` / `:feature:ballistics:impl` ([Ballistic Table](docs/features/ballistic-table.md)): Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
+  - `:feature:favorites:api` / `:feature:favorites:impl` ([Favorites & Profiles](docs/features/favorites-profiles.md)): Firearm and ammunition profile management and active configuration selection.
+  - `:feature:shottimer:api` / `:feature:shottimer:impl` ([Shot Timer](docs/features/shot-timer.md)): Real-time acoustic shot timer, split analytics, and drill history.
+  - `:feature:hitfactor:api` / `:feature:hitfactor:impl` ([Hit Factor](docs/features/hit-factor.md)): Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs.
+  - `:feature:sniper:api` / `:feature:sniper:impl` ([Sniper Mode](docs/features/sniper-mode.md)): Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing.
+  - `:feature:settings:api` / `:feature:settings:impl` ([Settings & Preferences](docs/features/settings-prefs.md)): Global unit preferences, top bar customization, visual canvas styles, and locale settings.
 
-## Machine-Readable Operational Manuals
-- [AGENTS.md Operational Manual](AGENTS.md): Machine-readable harness containing ADB execution recipes, intent registry, subsystem-reference pointer list, best practices, and Global Hard Constraints.
-
-## Project Build Configuration
-- [Settings Gradle Configuration](settings.gradle.kts): Root project module hierarchy definition defining core and feature modules.
-- [Version Catalog (libs.versions.toml)](gradle/libs.versions.toml): Centralized dependency catalog for Jetpack Compose, Navigation3, Room, Koin, ML Kit, and test harnesses.
+## Machine-Readable Operational Manuals & Build Config
+- [AGENTS.md Operational Manual](AGENTS.md): Machine-readable ADB harness, intent registry, subsystem skill pointers, and hard constraints.
+- [Settings Gradle Configuration](settings.gradle.kts): Root project module hierarchy definition.
+- [Version Catalog (libs.versions.toml)](gradle/libs.versions.toml): Centralized dependency catalog for Compose, Navigation3, Room, Koin, ML Kit, and test libraries.

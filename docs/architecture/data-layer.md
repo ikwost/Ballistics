@@ -16,106 +16,20 @@ status: stable
 
 # Data layer and session lifetime
 
-Room `target_analysis_database` stores saved profiles, completed target
-summaries, timer records, and the sector/stage/target-card/entry hierarchy used by
-[Match Management](../features/match-management.md). Typed DataStore with kotlinx.serialization JSON in
-`user_settings.json` stores settings; this is not a protobuf schema. The
-[storage decision](ADR-003-data-layer.md) explains keeping saved records and
-preferences local.
+- **Persistence Tiers ([ADR-003](ADR-003-data-layer.md)):**
+  - **Relational Store:** Room `target_analysis_database` (`TargetDatabase`) persists saved profiles, completed target summaries, timer records, and the sector/stage/target-card/entry hierarchy used by [Match Management](../features/match-management.md).
+  - **Preferences Store:** Typed DataStore with `kotlinx.serialization` JSON in `user_settings.json` (`OfflineFirstUserSettingsRepository`; not Protobuf).
+  - **Stored Units & Inspection:** Entities retain yards, inches, grains, and legacy velocity metadata—never reinterpret old records as SI ([unit contract](unit-system.md), [settings](../features/settings-prefs.md), `APP-02`/`APP-03`). Always inspect device DBs via consistent snapshots (`query_db.ps1`), as copying a live main SQLite file alone omits journal/WAL state.
+- **Active Session Lifetime (`APP-01`):** `DefaultActiveSessionRepository` is a Koin singleton holding process-local calibration in `MutableStateFlow`, while `TargetDomainStateHolder` owns groups/image state in the [Target Analysis](../features/target-analysis.md) ViewModel (only a transient UI subset uses `SavedStateHandle`). ViewModel retention, recreation, and OS process death have distinct recovery outcomes, and saving a target summary does not reset the active session ([requirements register](implementation-status.md)).
+- **Domain Interfaces, Hardware Bindings & Image Acquisition (`APP-17`):**
+  - Repository interfaces live in `core/domain` and implementations in `core/data` (verified by [verify_module_boundaries.ps1](../../scripts/agent/verify_module_boundaries.ps1)). `DataModule` binds named `IoDispatcher` and `DefaultDispatcher` (plus a legacy unqualified IO `CoroutineDispatcher`) and registers lazy singleton Android sensor, Open-Meteo weather, and BLE (`ApplicationScope`) repositories that do not start collection/scanning/network calls on resolution.
+  - `ImageAcquisitionRepository` uses URI strings and nullable `CameraTempImage` (separate file and capture URI strings); `AndroidImageAcquisitionRepository` delegates `TargetImageFileHelper` (preserving stream/descriptor/asset/file fallback order, prefixes, original URI on empty/unreadable input, and nullable camera failure, distinct from `ImageFileRepository` deletion policy). POSIX path handling in AndroidX `FileProvider` prevents real provider mapping in Windows host tests.
+- **Database Schema & Pre-Release Migration Policy (`APP-18`):**
+  - Schema `12` is the first preserved baseline; current schema `13` adds an explicit non-destructive `12 -> 13` migration for normalized profile-name uniqueness ([profile-name uniqueness](../reports/profile-name-uniqueness.md), 7 host suites / `42` PASS, recovering exported schema-12 records and preserving the DB on duplicate/invalid name refusal).
+  - Under the [zero-user pre-release policy](../reports/database-prerelease-policy.md), only disposable development versions `1–11` permit destructive recreation (fixed allowlist; no legacy `3 -> 12` chain; unknown newer versions such as `14 -> 13` are refused). Future schema bumps require explicit migrations and real baseline-to-next recovery tests.
 
-`DefaultActiveSessionRepository` is a Koin singleton with process-local
-calibration in `MutableStateFlow`. The target ViewModel's
-`TargetDomainStateHolder` owns groups/image state. Only a transient UI subset is
-backed by `SavedStateHandle`. Retaining a ViewModel, recreating it, and restarting
-the process have different recovery outcomes. Saving a summary does not reset
-the active session. [Target Analysis](../features/target-analysis.md) uses this
-state; APP-01 in the [requirements register](implementation-status.md) calls
-for a draft ownership/recovery decision before persistence changes.
+## Integration and safety checkpoints (`2026-10-19` – `2026-10-20`)
 
-Repository interfaces live in `core/domain`, implementations in `core/data`.
-`ImageAcquisitionRepository` crosses this boundary using URI strings and a nullable
-`CameraTempImage` with separate file and capture URI strings. Its factory-created
-Android adapter delegates `TargetImageFileHelper`: stream/descriptor/asset/file
-fallback order, requested prefixes, original URI on empty/unreadable input and
-nullable camera failure stay unchanged. This acquisition policy is distinct from
-the existing `ImageFileRepository` result/error and deletion policy. No cleanup
-or exclusive image ownership is added. AndroidX FileProvider's POSIX path handling
-prevents real provider mapping in the Windows host tests; labelled provider-boundary
-fixtures do not certify Android camera integration.
-
-`DataModule` owns the lazy singleton Android device sensor, Open-Meteo weather and
-BLE repositories. Their constructors and BLE named `ApplicationScope` are
-unchanged; assembling or resolving these bindings does not start collection,
-scanning or weather fetches. Feature modules retain only domain-facing bindings.
-The [module gate](../../scripts/agent/verify_module_boundaries.ps1) checks source
-references and actual production variant graphs separately from runtime DI tests.
-
-Schema 12 is the first preserved baseline; current schema 13 registers an explicit
-12-to-13 migration for normalized profile-name keys. Under the explicitly authorized
-zero-user pre-release policy, source versions 1-11 are disposable and may be
-destructively recreated with all tables dropped. The fixed allowlist excludes
-12 and every later version; there is no blanket destructive fallback or legacy
-3-to-12 migration chain. An unknown newer database is refused. Future schema
-bumps require an explicit migration and real baseline-to-next recovery coverage.
-Historical exported schema JSON remains unchanged; keeping it does not promise
-recovery from disposable development databases. The native file policy tests
-exercise recreation/refusal and current-schema reopening. The additional
-[profile-name migration tests](../reports/profile-name-uniqueness.md) recover real exported
-schema-12 records into 13 and preserve the original database on duplicate/invalid
-name refusal. Future version bumps still require their own recovery coverage.
-See the [policy checkpoint](../reports/database-prerelease-policy.md).
-The data module binds IO and Default dispatchers by name and also registers an
-unqualified IO `CoroutineDispatcher`. Existing entity fields retain yards, inches, grains, and legacy velocity
-metadata; do not reinterpret old records as SI. See the
-[unit contract](unit-system.md), [settings](../features/settings-prefs.md), and
-APP-02/APP-03 for cross-store consistency and migration. Inspect databases from
-a consistent snapshot; a live main SQLite file alone may omit journal/WAL state.
-
-
-## Final nondevice integration checkpoint, 2026-10-19
-
-The [qualified partial-save checkpoint](../audits/math/reference/partial-save-green-v1/report.md)
-records accepted sequential partial completion with reported failure and safe
-retry through existing stores. Relevant Settings, Target, Shot Timer and
-Favorites callers handle results, including nested Save/Delete paths. Global
-velocity conversion preflights representability before writes and preserves
-stored velocity tags and existing valid Float formatting. This does not make
-cross-store updates atomic or restore completed earlier writes.
-
-Focused evidence is45 unique passing cases across source versions,52 successful
-executions; protection is248 cases with246 PASS and2 raw FAIL, full_green=false.
-Stable retry identity, owned-success consumption and observed active-identity
-snapshots have bounded desktop coverage. The withdrawn before-Init oracle is
-separate from the OPEN already-started image-delete API limitation. Same-ID
-reselection, wider races, durable recovery and physical deletion are not proven.
-
-## Favorites image retention supersession, 2026-10-20
-
-The [image safety repair](../reports/favorites-image-retention-repair.md) supersedes the
-older OPEN Favorites cleanup-admission finding above. Save and Discard no longer
-submit destructive cleanup for form image URIs; Reset retains them as well.
-Arbitrary URI strings do not establish exclusive temporary-file ownership.
-Seven named host suites pass 121 tests, including six real-file cases and an
-explicit-delete boundary control. This prevents the Favorites admission race;
-it does not revoke already accepted repository deletes. Unused cache files may
-accumulate and Android can still evict cached photos. Durable storage and safe
-garbage collection remain separate work. Original failed results remain historical.
-## File-backed storage reopen checkpoint, 2026-10-20
-
-[Storage verification](../reports/persistence-reopen-verification.md) adds eight real-file
-host persistence cases; four named suites pass 17 unique tests including existing
-protection. Native Room close/reopen preserves complete tagged profile records,
-selection, edits and deletion fallback. Independently closed/recreated typed JSON
-DataStore scopes preserve settings through the actual repository/serializer.
-The public Context constructor is unchanged; an internal DataStore constructor
-provides testability. Android process death, production delegate lifecycle,
-SharedPreferences migration, old Room migrations and photo bytes remain unverified.
-This is bounded host storage evidence, not cross-store atomicity or device closure.
-
-## Profile-name integrity checkpoint, 2026-10-20
-
-[Normalized profile-name uniqueness](../reports/profile-name-uniqueness.md) is implemented
-in schema 13, with an explicit non-destructive 12-to-13 migration. This supersedes
-earlier pending migration/uniqueness statements in this document. Seven host suites
-pass 42 cases. Destructive source versions remain 1-11. Android process death,
-production DataStore delegate lifecycle and broader device testing remain separate.
+- **Sequential Partial-Save & Retry (`2026-10-19`, [partial-save report](../audits/math/reference/partial-save-green-v1/report.md)):** Settings, Target, Shot Timer, and Favorites callers handle sequential partial completion with reported failure and safe retry (`45` unique passing cases / `52` executions; protection suite `246/248` PASS, `2` raw FAIL, `full_green=false`). Global velocity conversion preflights representability before writes while preserving velocity tags and valid Float formatting (does not make cross-store updates atomic or roll back earlier writes; same-ID reselection, wider races, durable recovery, and physical deletion remain open).
+- **Favorites Image Retention (`2026-10-20`, [image-retention repair](../reports/favorites-image-retention-repair.md)):** Supersedes the earlier open cleanup-admission race: Favorites Save, Discard, and Reset retain form image URIs instead of requesting file deletion (URI strings do not prove exclusive ownership; 7 host suites / `121` PASS including 6 real-file cases; unused cache files may accumulate and remain subject to OS cache eviction).
+- **File-Backed Storage Reopen (`2026-10-20`, [persistence reopen verification](../reports/persistence-reopen-verification.md)):** Adds 8 real-file host persistence cases (4 suites / `17` unique PASS): native Room close/reopen preserves tagged profiles, active selection, edits, and deletion fallback; recreated typed JSON DataStore scopes preserve settings via an internal testable constructor (Android process death, production delegate lifecycle, and photo bytes remain separate).

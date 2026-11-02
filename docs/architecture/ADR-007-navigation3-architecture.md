@@ -10,41 +10,8 @@ status: stable
 
 # ADR-007: Jetpack Navigation 3 Type-Safe Scene Architecture and Deep Link Contracts
 
-## Status
-
-Accepted (2026-08-27). Documentation reconciled with implementation on 2026-09-16.
-The prior record is available in Git at 7290a9d. This clarification does not claim
-that proposed migrations were implemented.
-
-## Context and decision
-
-Use serializable Navigation3 keys with app-owned assembly and explicit external-intent resolution.
-
-## Consequences and alternatives
-
-Saved back stacks and feature isolation require route serialization and entry lifecycle checks. Hit Factor currently carries transient values and an optional ID; an ID-only redesign must handle unsaved results (APP-11).
-
-A broader replacement requires a new proposed ADR with migration/compatibility costs
-and acceptance evidence, rather than silently changing an accepted contract.
-
-## Current contract
-
-- [OKF contract](ui-navigation.md)
-- [Open implementation requirements](implementation-status.md)
-
-## Verification
-
-These are targeted existing tests, not evidence that they were run during this edit.
-Their assertions cover particular cases; the documentation gate checks file existence.
-
-`& ./scripts/agent/run_test.ps1 -Class "MainActivityViewModelTest" -q`
-
-## Rationale
-
-Serializable Navigation3 keys and app-owned assembly support saved back stacks and
-feature isolation. Intent resolution provides direct entry points and a fallback
-destination; device delivery and back gestures still require runtime verification.
-
-The existing Hit Factor route carries transient timer values and an optional ID so
-unsaved results can be scored. Replacing it with ID-only loading requires a decision
-about saving, missing records and restore behavior. See the [current contract](ui-navigation.md).
+- **Status:** Accepted (2026-08-27); reconciled with implementation on 2026-09-16 (prior record at Git `7290a9d`; does not claim proposed migrations are implemented).
+- **Decision:** Use serializable Navigation3 keys with app-owned assembly and explicit external-intent resolution.
+- **Tradeoffs & Boundaries:** Serializable keys and app-owned assembly support saved back stacks and feature isolation but require route serialization and entry lifecycle checks; intent resolution provides direct entry points and fallback routing (device delivery and back gestures require runtime verification). The Hit Factor route carries transient timer values and an optional ID so unsaved results can be scored; an ID-only redesign must handle saving, missing records, and restore behavior (`APP-11`). Broader replacement requires a new proposed ADR with migration/compatibility costs and acceptance evidence.
+- **Contracts:** [OKF contract](ui-navigation.md) | [Open implementation requirements](implementation-status.md).
+- **Verification (file-existence gate only; not executed on doc edits):** `& ./scripts/agent/run_test.ps1 -Class "MainActivityViewModelTest" -q`.

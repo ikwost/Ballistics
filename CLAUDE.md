@@ -1,17 +1,9 @@
 # BallisticSpec agent adapter
 
-Read [AGENTS.md](./AGENTS.md), [llms.txt](./llms.txt) and
-[agent workflows](./docs/agent-workflows.md) before working.
-The [OKF bundle](./docs/index.md) holds curated feature and architecture
-contracts; the [project profile](./docs/okf-profile.md) explains validation.
-Feature skills remain operational entry points.
+Read [AGENTS.md](./AGENTS.md), [llms.txt](./llms.txt), [agent workflows](./docs/agent-workflows.md), [OKF bundle](./docs/index.md), and [project profile](./docs/okf-profile.md) before working. Feature skills are operational entry points.
 
-These files provide portable role instructions, not native agent registration.
-Use the host's actual delegation tools and model; when unavailable, adopt the
-selected role locally. Runtime permissions remain authoritative. Use direct script
-invocation inside PowerShell; from Bash use pwsh -NoProfile -File. Application
-source stays read-only during documentation tasks. ARTEMIS and commits require
-explicit user instructions. Preserve user edits and report actual gate results.
+- **Delegation & Permissions:** Role files are portable instructions, not native registrations. Use host delegation tools/models or adopt the role locally. Runtime permissions remain authoritative.
+- **Execution & Safety:** Invoke scripts directly in PowerShell (`pwsh -NoProfile -File` from Bash). Keep application source read-only during doc tasks. Preserve user edits, report actual gate outcomes, and never run ARTEMIS or `git commit` without explicit user instruction.
 
 ## Roles
 
@@ -26,28 +18,11 @@ explicit user instructions. Preserve user edits and report actual gate results.
 # >>> SERENA-HEADROOM-PROTOCOL >>>
 ## Code Navigation & Token Efficiency Protocol (Serena JetBrains + Headroom)
 
-### 1. Two-Phase Symbolic Retrieval (Kotlin / Java / C++ Source Files)
-Never read entire `.kt`, `.java`, or `.cpp` source files blindly into context. Always use Serena's Android Studio (`jet_brains_*`) symbol tools in two phases:
-- **Phase 1 — Signature & Hierarchy Discovery (`include_body=false`):**
-  - Use `jet_brains_get_symbols_overview` to inspect the structure of a file or package.
-  - Use `jet_brains_find_symbol` with `include_body=false`, `depth=1`, and `max_answer_chars=30000` to locate classes, functions, properties, or Compose `@Composable` declarations without loading implementation bodies.
-  - Use `jet_brains_type_hierarchy` to inspect interfaces, sealed classes, ViewModels, or MVI State/Intent hierarchies.
-- **Phase 2 — Surgical Body Read (`include_body=true`):**
-  - Call `jet_brains_find_symbol` with `include_body=true` ONLY on the exact method, function, or small class you are actively modifying.
-
-### 2. Zero-Grep Dependency & Reference Tracing
-- Do NOT use `grep`, `rg`, or shell `find` to trace usages of Kotlin/Java symbols, DI bindings (Koin / Metro / Hilt), or interface implementations.
-- Always use `jet_brains_find_referencing_symbols` to get 100% compiler-accurate references directly from the running Android Studio PSI index.
-
-### 3. Non-Code / Android Config Carve-Out (When to Use Native Read/Grep)
-- Serena's symbolic tools ONLY apply to source code (`.kt`, `.java`, `.kts` class logic, `.cpp`).
-- For non-symbolic files—such as `AndroidManifest.xml`, resource XMLs (`res/layout/`, `res/values/`), `gradle/libs.versions.toml`, `gradle.properties`, `.json`, or `.md` files—use your native `Read` / `Grep` tools directly.
-
-### 4. Headroom Reversible Compression (`CCR`)
-- Tool outputs, large JSON payloads, and verbose `./gradlew` or `adb logcat` outputs are automatically compressed in transit by Headroom.
-- Do NOT re-run a bash command or re-read a file if output appears summarized or truncated by Headroom. Instead, call the `headroom_retrieve` MCP tool using the provided CCR hash/key ONLY if the omitted lines are strictly needed to solve the task.
-
-### 5. Single-Source Memory Discipline
-- Do NOT invoke Serena's memory tools (`write_memory`, `edit_memory`, `delete_memory`).
-- All persistent workflow rules and session learnings are managed through `CLAUDE.local.md`, `AGENTS.md`, `GEMINI.md`, and `headroom learn`.
+1. **Two-Phase Symbolic Retrieval (`.kt`, `.java`, `.cpp`, `.kts`):** Never read entire source files blindly.
+   - **Phase 1 (Signatures, `include_body=false`):** Use `jet_brains_get_symbols_overview` for file/package structure; `jet_brains_find_symbol` (`include_body=false`, `depth=1`, `max_answer_chars=30000`) for classes, functions, properties, or `@Composable` declarations; `jet_brains_type_hierarchy` for interfaces, sealed classes, ViewModels, or MVI State/Intent hierarchies.
+   - **Phase 2 (Bodies, `include_body=true`):** Call `jet_brains_find_symbol` (`include_body=true`) ONLY on the exact symbol being modified.
+2. **Zero-Grep Reference Tracing:** DO NOT use `grep`, `rg`, or shell `find` for Kotlin/Java symbols, DI bindings (Koin / Metro / Hilt), or interface implementations. Always use `jet_brains_find_referencing_symbols` (Android Studio PSI index).
+3. **Non-Code Carve-Out:** Use native `Read` / `Grep` directly for non-symbolic files (`AndroidManifest.xml`, `res/layout/`, `res/values/`, `gradle/libs.versions.toml`, `gradle.properties`, `.json`, `.md`).
+4. **Headroom Reversible Compression (`CCR`):** Verbose `./gradlew`, `adb logcat`, and JSON payloads are compressed in transit. DO NOT re-run commands or re-read files when output is summarized/truncated; call `headroom_retrieve` with the `CCR` hash/key ONLY if omitted lines are strictly needed.
+5. **Single-Source Memory:** DO NOT call `write_memory`, `edit_memory`, or `delete_memory`. Manage persistent rules via `CLAUDE.local.md`, `AGENTS.md`, `GEMINI.md`, and `headroom learn`.
 # <<< SERENA-HEADROOM-PROTOCOL <<<

@@ -1,17 +1,9 @@
 # BallisticSpec agent adapter
 
-Read [AGENTS.md](../AGENTS.md), [llms.txt](../llms.txt) and
-[agent workflows](../docs/agent-workflows.md) before working.
-The [OKF bundle](../docs/index.md) holds curated feature and architecture
-contracts; the [project profile](../docs/okf-profile.md) explains validation.
-Feature skills remain operational entry points.
+Read [AGENTS.md](../AGENTS.md), [llms.txt](../llms.txt), [agent workflows](../docs/agent-workflows.md), [OKF bundle](../docs/index.md), and [project profile](../docs/okf-profile.md) before working. Feature skills are operational entry points.
 
-These files provide portable role instructions, not native agent registration.
-Use the host's actual delegation tools and model; when unavailable, adopt the
-selected role locally. Runtime permissions remain authoritative. Use direct script
-invocation inside PowerShell; from Bash use pwsh -NoProfile -File. Application
-source stays read-only during documentation tasks. ARTEMIS and commits require
-explicit user instructions. Preserve user edits and report actual gate results.
+- **Delegation & Permissions:** Role files are portable instructions, not native registrations. Use host delegation tools/models or adopt the role locally. Runtime permissions remain authoritative.
+- **Execution & Safety:** Invoke scripts directly in PowerShell (`pwsh -NoProfile -File` from Bash). Keep application source read-only during doc tasks. Preserve user edits, report actual gate outcomes, and never run ARTEMIS or `git commit` without explicit user instruction.
 
 ## Roles
 

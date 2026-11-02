@@ -11,61 +11,15 @@ status: stable
 
 # UI navigation
 
-The app owns Navigation3 assembly with `NavDisplay`, an entry provider, and a
-saved back stack. Destination keys are serializable `NavKey` values; feature API
-modules expose contracts for app assembly. The
-[navigation decision](ADR-007-navigation3-architecture.md) records the boundary.
-
-`NavDisplay` declares no entry decorators, and the ViewModel Navigation3
-integration is not a dependency. `koinViewModel()` therefore resolves against the
-Activity `ViewModelStore`: a ViewModel outlives its popped entry and is reused when
-the destination is opened again. `AddProfileScreen` keys its ViewModel by profile
-ID as a workaround. `koin-compose-navigation3` is on the app classpath but unused.
-APP-16 tracks per-entry scoping. The drawer closes through legacy
-`androidx.activity.compose.BackHandler`, while `NavDisplay` supplies predictive pop
-transitions. Drawer navigation pops back to Target Analysis before pushing the
-selected destination.
-
-The seven documented deep links in [AGENTS.md](../../AGENTS.md) are canonical
-launch examples, not an exhaustive URI allowlist. Additional `match`/`matches`
-tokens resolve to [Match Management](../features/match-management.md). The manifest accepts the `app`
-scheme on an exported `BROWSABLE` filter, so any app or web page can launch these
-URIs and other apps may claim the same generic scheme; resolved routes carry no
-payload (APP-20). `AppDestinations.fromIntentOrNull` compares the raw URI against
-24 exact spellings: `app://token` and `app://token/` for `ballistics`, `target`,
-`timer`, `shottimer`, `hitfactor`, `scoring`, `sniper`, `favorites`, `profiles`,
-`settings`, `match` and `matches`. Aliases retain their existing routes;
-`hitfactor`/`scoring` create the default Hit Factor payload and intent extras are
-ignored. Case variants, whitespace, foreign schemes, userinfo, ports, non-root
-paths, backslashes, percent encodings, opaque forms and any query or fragment
-(including an empty suffix) are rejected without normalization. Unmatched or
-null input returns null; `fromIntent` falls back to Target Analysis, while active
-unknown intents emit no navigation event. The registry validator recognizes only
-the restricted raw-string `when (data)` grammar, exact route mappings and final
-null fallback; it does not execute Kotlin. Tests cover resolver and ViewModel
-event behavior, not device delivery or Activity warm-start behavior. Verify current
-predictive-back, modal, dirty-form, and system picker behavior on a device before
-changing gestures or automation.
-
-Match Management's load-stage callback currently adds the Sniper Mode destination
-without consuming `stageEntries`; APP-12 tracks the missing payload handoff.
-
-The [Shot Timer](../features/shot-timer.md) to
-[Hit Factor](../features/hit-factor.md) route carries elapsed time, shot count,
-and an optional session ID. Unsaved results have no ID. An ID-only route would
-need a saving and missing-record policy; APP-11 is in the
-[requirements register](implementation-status.md). Drawer and picker automation
-uses rendered labels/content descriptions, not inferred resource keys.
-
-
-## Final nondevice integration checkpoint, 2026-10-19
-
-The [corrected H04 result supplement](../audits/math/reference/h04-fresh-owner-restore-v1/result-supplement-corrected.md)
-records two named desktop PASS after Parcel/Bundle roundtrip and destruction of
-the old Activity/store, followed by fresh controlled owners. Passive initial
-assertions recover the original B/null-ID payload and default scoring state;
-history subsequently opens original A without discarded edits. The original
-preparation report and raw result typo remain frozen. This extends software
-restoration evidence only: actual OS process death, external delivery, full app
-DI and a general per-entry lifetime policy remain unproven. APP-11/APP-16 remain
-qualified; no nonce/eviction feature was introduced.
+- **Navigation3 Assembly & ViewModel Scoping ([ADR-007](ADR-007-navigation3-architecture.md), `APP-16`):**
+  - `:app` owns `NavDisplay`, `entryProvider`, and the saved back stack using serializable `NavKey` destinations exposed by feature API modules.
+  - `NavDisplay` declares no entry decorators (`koin-compose-navigation3` is on the classpath but unused), so `koinViewModel()` resolves against the Activity `ViewModelStore`—ViewModels outlive popped entries and are reused on re-entry (`AddProfileScreen` passes `koinViewModel(key = ...)` by profile ID as a workaround).
+  - The navigation drawer closes via legacy `androidx.activity.compose.BackHandler` and pops back to Target Analysis before pushing a selected destination, while `NavDisplay` handles predictive pop transitions (verify predictive-back, modal, dirty-form, and picker behavior on a device before changing gestures).
+- **Deep Link Contract & Resolver Grammar (`APP-20`):**
+  - `MainActivity` exports a `BROWSABLE` intent filter for the generic `app` scheme, so routes remain strictly navigation-only and ignore intent extras.
+  - `AppDestinations.fromIntentOrNull` matches raw `dataString` against 24 exact spellings (`app://token` and `app://token/` for `ballistics`, `target`, `timer`, `shottimer`, `hitfactor`, `scoring`, `sniper`, `favorites`, `profiles`, `settings`, `match`, `matches`; the 7 URIs in [AGENTS.md](../../AGENTS.md) are canonical examples, and `match`/`matches` open [Match Management](../features/match-management.md)).
+  - Rejects case variants, whitespace, foreign schemes, userinfo, ports, non-root paths, backslashes, percent encodings, opaque URIs, and queries/fragments without normalization. Unmatched/null input returns `null` (`fromIntent` falls back to Target Analysis; active unknown intents emit no navigation event; `hitfactor`/`scoring` construct default Hit Factor payloads).
+  - `verify_docs.ps1` parses the restricted one-line `when (data)` literal grammar and `else -> null` fallback statically; `MainActivityViewModelTest` tests resolver/event logic only, not OS intent delivery or warm start.
+- **Cross-Feature Route Handoffs (`APP-11`, `APP-12`):**
+  - **Match Management -> Sniper Mode (`APP-12`):** Load-stage callback pushes Sniper Mode but currently ignores `stageEntries` ([requirements register](implementation-status.md)).
+  - **Shot Timer / History -> Hit Factor (`APP-11`):** [Shot Timer](../features/shot-timer.md) to [Hit Factor](../features/hit-factor.md) passes elapsed time, shot count, and an optional session ID (`null` for unsaved runs). The [corrected H04 supplement](../audits/math/reference/h04-fresh-owner-restore-v1/result-supplement-corrected.md) (`2026-10-19`, `2` desktop PASS) verifies Parcel/Bundle roundtrip and fresh-owner restoration of original `B`/null-ID payloads and subsequent history `A` selection without discarded edits (OS process death, external delivery, and general per-entry scoping `APP-11`/`APP-16` remain open). Use rendered accessibility labels/descriptions for UI automation, never resource-key names.

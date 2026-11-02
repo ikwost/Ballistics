@@ -17,27 +17,7 @@ status: stable
 
 # Match Management
 
-Within the Sniper implementation module, Match Management supports sector and
-stage creation, listing and deletion. Creating a stage also creates a default
-DOPE card. Target entries can be created and deleted within cards. These observed
-operations do not imply generic editing or a complete match adjudicator.
-
-Room persists sectors, stages, target cards and target entries. Schema 12 is
-the first preserved baseline and the current database is version 13 (which adds
-normalized profile-name uniqueness while allowing destructive fallback only for
-pre-release versions 1–11; see [data lifetime](../architecture/data-layer.md)).
-Repository/DAO relations and delete behavior govern storage, separately from
-transient [Sniper HUD](sniper-mode.md) state.
-
-Export produces a compressed Base64 sector payload and QR bitmap. Import accepts
-a payload and writes the sector, stages, cards and entries through sequential
-repository calls. This is not a demonstrated atomic import or interoperability
-guarantee; malformed payload and partial-write recovery need acceptance evidence.
-
-The app exposes a drawer destination and additional `app://match`/`app://matches`
-resolver aliases. The seven canonical examples remain explicitly nonexhaustive.
-The load-stage callback currently opens Sniper Mode but ignores supplied
-`stageEntries`, so the target-entry payload is not transferred to the HUD.
-APP-12 in the [requirements register](../architecture/implementation-status.md)
-records this application gap. No runtime or exchange-device test was run during
-this documentation repair.
+- **Sector, stage & DOPE card CRUD:** Hosted inside `:feature:sniper:impl`, Match Management supports creating, listing, and deleting sectors, stages (which auto-create a default DOPE card), and target entries within cards. It does not provide generic editing or full match adjudication.
+- **Persistence & unit preferences:** Room persists sectors, stages, target cards, and target entries across schema baseline `12` and current version `13` (destructive fallback restricted to pre-release versions `1–11`; see [data lifetime](../architecture/data-layer.md)), independent of transient [Sniper HUD](sniper-mode.md) state. Stage/entry wind inputs follow the global wind-speed preference while preserving canonical `m/s` storage (see [Match wind inputs](../reports/match-wind-unit-preferences.md)).
+- **Base64 / QR exchange:** Export generates a compressed Base64 sector payload and QR bitmap; import writes the sector, stages, cards, and entries through sequential non-atomic repository calls (malformed payload and partial-write recovery remain unverified on device).
+- **Navigation & HUD handoff gap (`APP-12`):** Exposed via the app drawer and `app://match` / `app://matches` deep-link aliases. The load-stage callback opens Sniper Mode but currently ignores supplied `stageEntries` (`APP-12` in [implementation status](../architecture/implementation-status.md)).

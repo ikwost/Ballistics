@@ -10,44 +10,8 @@ status: stable
 
 # ADR-001: MVI Architecture, Unidirectional Data Flow (UDF), and Mandatory Domain Layer
 
-## Status
-
-Accepted (2026-08-25). Documentation reconciled with implementation on 2026-09-16.
-The prior record is available in Git at 7290a9d. This clarification does not claim
-that proposed migrations were implemented.
-
-## Context and decision
-
-Use immutable observable state, explicit actions and domain use cases for discrete feature behavior. Allow composed state holders and local continuous gesture state.
-
-## Consequences and alternatives
-
-This makes state transitions traceable while retaining responsive gestures. It adds mapping/coordination code. Existing features differ in StateFlow exposure; do not claim a uniform implementation or complete routing without source evidence.
-
-A broader replacement requires a new proposed ADR with migration/compatibility costs
-and acceptance evidence, rather than silently changing an accepted contract.
-
-## Current contract
-
-- [OKF contract](mvi-architecture.md)
-- [Open implementation requirements](implementation-status.md)
-
-## Verification
-
-These are targeted existing tests, not evidence that they were run during this edit.
-Their assertions cover particular cases; the documentation gate checks file existence.
-
-`& ./scripts/agent/run_test.ps1 -Class "TargetAnalysisViewModelTest" -q`
-
-`& ./scripts/agent/run_test.ps1 -Class "BallisticTableViewModelTest" -q`
-
-## Rationale
-
-Immutable observable state and explicit actions make discrete feature behavior easier
-to trace and test. Domain use cases keep repository coordination and business rules
-out of rendering code. Composed state holders and local continuous gesture state
-avoid forcing unrelated frame-by-frame interactions through the business-action loop.
-
-This trades explicit contracts and mapping code for clearer ownership. It does not
-mean every feature has an identical backing-field implementation or all effects are
-already routed through one function. Read the [current contract](mvi-architecture.md).
+- **Status:** Accepted (2026-08-25); reconciled with implementation on 2026-09-16 (prior record at Git `7290a9d`; does not claim proposed migrations are implemented).
+- **Decision:** Use immutable observable state, explicit actions, and domain use cases for discrete feature behavior while allowing composed state holders and local continuous gesture state.
+- **Tradeoffs & Boundaries:** Traceable state transitions and responsive gestures trade off against mapping/coordination code; domain use cases keep repository coordination and business rules out of rendering, while composed state holders and local gesture state avoid forcing frame-by-frame interactions through the business-action loop. Existing features differ in `StateFlow` exposure (do not claim a uniform backing-field implementation or single-function effect routing without source evidence). Broader replacement requires a new proposed ADR with migration/compatibility costs and acceptance evidence.
+- **Contracts:** [OKF contract](mvi-architecture.md) | [Open implementation requirements](implementation-status.md).
+- **Verification (file-existence gate only; not executed on doc edits):** `& ./scripts/agent/run_test.ps1 -Class "TargetAnalysisViewModelTest" -q`; `& ./scripts/agent/run_test.ps1 -Class "BallisticTableViewModelTest" -q`.

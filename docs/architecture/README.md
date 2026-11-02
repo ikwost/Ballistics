@@ -25,18 +25,5 @@ status: stable
 
 ## Lifecycle and authority
 
-Proposed records name the problem, considered alternatives, decision owner, migration
-costs and acceptance evidence. Accepted records preserve the decision, consequences
-and date; status is not a claim that every desired guarantee is implemented.
-Superseding a decision requires a new ADR and reciprocal supersedes/superseded-by links.
-Do not silently rewrite an accepted decision into a different architecture.
-
-The [OKF architecture concepts](index.md), including
-[data lifetime](data-layer.md), [unit ownership](unit-system.md),
-[navigation](ui-navigation.md), [design system](design-system.md), and
-[MVI boundaries](mvi-architecture.md), describe current behavior from source.
-Skills remain operational entry points. The
-[implementation-status register](implementation-status.md) separates unmet requirements
-from shipped behavior. Test references name relevant checks; file existence and a
-passing documentation gate do not prove that those checks pass or cover every claim.
-The 2026-09-16 reconciliation preserves prior text in Git at 7290a9d.
+- **ADR Lifecycle:** Proposed ADRs define the problem, alternatives, owner, migration cost, and acceptance evidence. Accepted ADRs preserve the decision, consequences, and date (acceptance does not imply every proposed guarantee is shipped; the `2026-09-16` source reconciliation preserves prior records at Git `7290a9d`). Superseding an accepted ADR requires a new ADR with reciprocal `supersedes`/`superseded-by` links—never silently rewrite an accepted architecture.
+- **Contracts & Verification:** Curated [OKF architecture concepts](index.md) ([data-layer](data-layer.md), [unit-system](unit-system.md), [ui-navigation](ui-navigation.md), [design-system](design-system.md), [mvi-architecture](mvi-architecture.md)) document current shipped behavior; [implementation status](implementation-status.md) tracks open `APP-*` gaps; skills are operational entry points. Quoted `-Class` test references verify file existence during doc checks, not test execution or full requirement coverage.

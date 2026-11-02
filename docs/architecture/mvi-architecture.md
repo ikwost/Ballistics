@@ -17,75 +17,18 @@ status: stable
 
 # MVI and module boundaries
 
-Features expose immutable observable state and route discrete actions through
-their own action/use-case boundaries. Actual implementations differ in StateFlow
-exposure and may compose state holders. Continuous Canvas pan/zoom can remain
-local UI state. Domain use cases keep business coordination out of rendering;
-this does not mean every feature has identical backing fields or all effects go
-through a single `onAction` function. The [MVI decision](ADR-001-mvi-architecture.md)
-records the tradeoff between explicit contracts and mapping code.
-
-The layout has app assembly, shared core modules, and feature
-API/implementation pairs. [settings.gradle.kts](../../settings.gradle.kts)
-lists the current modules. Repository interfaces belong to `core/domain`,
-implementations to `core/data`; feature API modules expose contracts. Avoid direct
-feature-implementation dependencies. Kotlin package names do not define Gradle
-boundaries. All seven production feature implementations depend on domain
-interfaces rather than `core:data`. Target and Favorites acquire images through
-`ImageAcquisitionRepository`; its Android adapter delegates the existing helper
-policy. Sensor, weather and BLE interfaces retain lazy singleton data bindings.
-Ballistics, Target and Favorites retain explicit test-only data dependencies for
-real implementation fixtures. The
-[module decision](ADR-002-multi-module.md) records this current limit.
-
-ViewModels expose state in three ways: `combine`/`stateIn` with
-`WhileSubscribed`, `MutableStateFlow` with `asStateFlow`, and one explicit backing
-field. `MainActivityViewModel.deepLinkEvents` uses `SharedFlow<NavKey>` for
-navigation events; app-wide messages use the
-state-based `UiMessageManager`/`AppSnackbarManager`. The executable
-[module boundary gate](../../scripts/agent/verify_module_boundaries.ps1) rejects
-production data imports and fully qualified references, then resolves debug and
-release compile/runtime graphs for all seven features. Its
-[Gradle check](../../scripts/agent/module_boundaries.init.gradle) fails when data
-appears on any production classpath or disappears from the three real-data host
-test fixtures. Source-only mode explicitly leaves graph verification NOT_RUN.
-[Negative fixtures](../../scripts/agent/test_module_boundaries.ps1) check forbidden
-imports and fully qualified references while allowing test-only data imports.
-
-The app assembles feature Koin modules in `AppModule.kt`. The shared result type
-is `core.model.Result<D,E>` with contract-specific errors; `AppResult`/`AppError`
-are not these repository APIs. A DI creation test does not verify all dependency
-edges or imports. `AppModuleRuntimeGraphTest` separately checks actual repository
-factory/singleton lifetimes, named dispatchers, BLE ApplicationScope identity,
-11 ViewModel roots and absence of sensor/BLE/network activation during simple
-repository resolution. Guarded Android services in the latter test are host
-fixtures, not hardware integration. Global unit changes coordinate multiple repositories
-sequentially; see [settings](../features/settings-prefs.md),
-[unit ownership](unit-system.md), and APP-01/APP-02 in the
-[requirements register](implementation-status.md).
-
-
-## Runtime routes and preview content
-
-Feature `*Route` composables bind Koin ViewModels, collect lifecycle-aware state
-and own platform adapters such as clipboard/share actions, permission and image
-launchers. For example, `SniperHudRoute` owns the Activity window's
-`FLAG_KEEP_SCREEN_ON` lifetime and haptic effects. Visual `*Screen`/`*Content`
-composables receive state and actions/callbacks so debug previews can supply
-deterministic fixtures inside `BallisticPreviewEnvironment`. Some content also
-accepts a focused dependency, such as Sniper's trajectory-truing validation use
-case; the seam does not imply identical signatures or preview safety by naming
-alone. See the [preview implementation record](../reports/android-preview-readiness-plan.md).
-
-## Final nondevice integration checkpoint, 2026-10-19
-
-The [cancellation packet](../audits/math/reference/cooperative-cancellation-green-v1/report.md)
-records162 bounded software PASS for captured-context cooperative checks within
-active solver work. Publication guards and cancellation of a Job alone are not
-substituted for actual-work assertions. Synchronous APIs retain no-op checkers.
-The [elapsed countdown](../audits/math/reference/countdown-elapsed-v1/report.md)
-uses a bounded state holder and action-time monotonic deadline, with56 PASS.
-The [partial-save packet](../audits/math/reference/partial-save-green-v1/report.md)
-retains explicit failed-result/retry handling and source-version qualifications;
-its protection suite is not full GREEN. Process-local retry ownership does not
-establish durable recovery, atomicity, global concurrent ownership or complete DI.
+- **Observable State & Action Boundaries ([ADR-001](ADR-001-mvi-architecture.md)):**
+  - Features expose immutable observable state and route discrete actions through feature action/use-case boundaries, while continuous Canvas pan/zoom can remain local UI state.
+  - ViewModels expose state via `combine`/`stateIn` (`WhileSubscribed`), `MutableStateFlow`/`asStateFlow`, or explicit backing fields (`field =`). `MainActivityViewModel.deepLinkEvents` uses `SharedFlow<NavKey>` for navigation events; app-wide transient messages use state-based `UiMessageManager`/`AppSnackbarManager`.
+  - Domain use cases return `core.model.Result<D,E>` with contract-specific errors (`AppResult`/`AppError` are not used in repository APIs). Global unit changes coordinate repositories sequentially ([settings](../features/settings-prefs.md), [unit contract](unit-system.md), `APP-01`/`APP-02` in [implementation status](implementation-status.md)).
+- **22-Module Architecture & Boundary Enforcement ([ADR-002](ADR-002-multi-module.md), [settings.gradle.kts](../../settings.gradle.kts)):**
+  - Separates `:app` Koin assembly (`AppModule.kt`), 7 `:core:*` modules (`:core:domain` holds repository interfaces; `:core:data` holds implementations), and 7 `:feature:*:api` / `:feature:*:impl` pairs (no cross-feature `:impl` dependencies; Kotlin package names do not define Gradle boundaries).
+  - All 7 production `:feature:*:impl` modules exclude `:core:data` (`APP-17`): Target and Favorites acquire images via `ImageAcquisitionRepository` (`AndroidImageAcquisitionRepository` -> `TargetImageFileHelper`), and sensor/weather/BLE use lazy singleton `:core:data` bindings. Only Ballistics, Target, and Favorites retain `testImplementation(project(":core:data"))` for real implementation fixtures.
+  - **Verification Gates:** [verify_module_boundaries.ps1](../../scripts/agent/verify_module_boundaries.ps1) and [module_boundaries.init.gradle](../../scripts/agent/module_boundaries.init.gradle) reject production `:core:data` imports/FQNs ([test_module_boundaries.ps1](../../scripts/agent/test_module_boundaries.ps1)) and verify resolved debug/release classpaths (`-SourceOnly` leaves Gradle graphs `NOT_RUN`). `AppModuleRuntimeGraphTest` verifies repository factory/singleton lifetimes, named dispatchers, BLE `ApplicationScope` identity, 11 ViewModel roots, and inactive sensor/BLE/network bindings on simple resolution (distinct from `AppModuleKoinTest` creation checks and hardware integration).
+- **Runtime `*Route` vs. Preview `*Screen`/`*Content` Split:**
+  - `*Route` composables bind Koin ViewModels, collect lifecycle-aware state, and own platform side effects (clipboard/share, permissions, image launchers, and `SniperHudRoute`'s `FLAG_KEEP_SCREEN_ON` window flag + haptics).
+  - Visual `*Screen`/`*Content` composables accept state and callbacks (plus optional focused dependencies like Sniper's truing validator) so debug previews can render deterministic fixtures inside `BallisticPreviewEnvironment` ([preview implementation record](../reports/android-preview-readiness-plan.md)).
+- **Nondevice Integration Checkpoints (`2026-10-19`):**
+  - **Cooperative Cancellation ([cancellation report](../audits/math/reference/cooperative-cancellation-green-v1/report.md)):** `162` bounded software PASS for captured-context cooperative checks inside active solver loops (synchronous APIs retain no-op checkers; job cancellation alone is not substituted for active-work assertions).
+  - **Monotonic HUD Countdown ([countdown report](../audits/math/reference/countdown-elapsed-v1/report.md)):** `56` PASS using a bounded state holder and action-time monotonic deadline.
+  - **Sequential Partial-Save ([partial-save report](../audits/math/reference/partial-save-green-v1/report.md)):** Explicit failed-result/retry handling (`246/248` protection PASS, `full_green=false`; process-local retry does not establish durable recovery or cross-store atomicity).

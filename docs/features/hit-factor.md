@@ -11,57 +11,8 @@ status: stable
 
 # Hit Factor scoring
 
-Model/domain calculations share scoring with the UI and timer. Raw points are
-floored at zero; nonpositive stage time returns zero. The prior proposed
-0.001-second cutoff is not implemented. UI time formatting is separate from
-domain scoring. Tactical calculations guard zero divisions according to their
-use cases. The [scoring decision](../architecture/ADR-009-hit-factor.md) records
-the calculator boundary.
-
-Score arithmetic uses Long intermediates before flooring the net result; the
-existing public Int totals cap at `Int.MAX_VALUE` when a mathematical total
-exceeds that representation. Hit factor, accuracy and point percentages use
-the uncapped totals. The cap is a software display limit, not a scoring rule.
-
-The calculator supports Major/Minor choices and selected penalties. It does not
-adjudicate a complete match or model every target-specific round constraint.
-Rule-dependent extensions need an explicit governing rule version and stage or
-division scope.
-
-[Shot Timer](shot-timer.md) can send unsaved time/count values with a null ID;
-history may supply a session ID. `HitFactorViewModel.initialize` uses the supplied
-values and does not load by ID. A finite positive incoming time is clamped to
-the UI's 0.01–999.99 second range before two-decimal rounding; invalid or
-nonpositive incoming time uses the existing 5.00-second default without an
-initial timer value. Nonfinite direct time actions do not change score state;
-a nonfinite typed draft can remain visible without changing scored seconds.
-This UI range does not adjudicate official recorded match time. APP-11 in the
-[requirements register](../architecture/implementation-status.md) covers the
-saved-ID/transient-payload decision and near-zero time policy. UI automation
-must use rendered content descriptions, not conceptual resource IDs.
-
-The former full feature plan is preserved in Git at revision `7290a9d` under
-.agents/skills/hit-factor/references/original-feature-plan.md; that working-tree
-file has been removed. Its package names, tests, line anchors, and proposed steps
-are obsolete;
-this concept and current source govern present behavior.
-
-
-## Independent share arithmetic and handoff limits, 2026-10-13
-
-The [completed source registration](../audits/math/report.md#timer-and-scoring-completed-source-review-registration-2026-10-13) concretely corroborates the existing H01/U19 display/clipboard limitation. Actual generateHitFactorShareText independently repeats Int category/penalty products while the repaired model uses Long. A reachable count429496730 at2s yields mathematical A points2147483650 and uncapped HF1073741825.0, but share A*5 wraps-2147483646 by source. Separate Major/Minor categories and penalties have their own pinned thresholds; this is an existing OPEN presentation limit, not a new case or executed failure.
-
-The [full lead/regression specification](../audits/math/reference/timer-scoring-source-record-v1/open-source-leads.json) requires actual share output for threshold-1/threshold in both power factors against independent Long references or an explicitly declared cap, including penalty signs. No share regression/runtime/device test ran. Protected Long arithmetic/saturated counters and bounded time guards remain. First-initialize Ready returns retain prior values under a reused ViewModel; APP-11/16 ID/re-entry ownership, H02 direct-domain nonfinite/near-zero policy and complete match-rule applicability remain separate OPEN. Source routing is not scientific/release approval.
-
-
-## Final nondevice integration checkpoint, 2026-10-19
-
-The [corrected H04 result supplement](../audits/math/reference/h04-fresh-owner-restore-v1/result-supplement-corrected.md)
-records two named desktop PASS after Parcel/Bundle roundtrip and destruction of
-the old Activity/store, followed by fresh controlled owners. Passive initial
-assertions recover the original B/null-ID payload and default scoring state;
-history subsequently opens original A without discarded edits. The original
-preparation report and raw result typo remain frozen. This extends software
-restoration evidence only: actual OS process death, external delivery, full app
-DI and a general per-entry lifetime policy remain unproven. APP-11/APP-16 remain
-qualified; no nonce/eviction feature was introduced.
+- **Scoring math & bounds:** Domain/model scoring is shared across the UI and timer ([ADR-009](../architecture/ADR-009-hit-factor.md)). Raw points floor at `0`, nonpositive stage time returns `0` (the proposed `0.001 s` cutoff is not implemented), UI time formatting is separate from domain scoring, and tactical calculations guard zero divisions per their use cases. Score arithmetic uses `Long` intermediates before flooring; public `Int` totals cap at `Int.MAX_VALUE` as a display limit while hit factor, accuracy, and point percentages use uncapped totals. Supports Major/Minor power factors and selected penalties without adjudicating a complete match or modeling target-specific round constraints; rule-dependent extensions require an explicit governing rule version and stage or division scope.
+- **Timer & history handoff:** [Shot Timer](shot-timer.md) passes unsaved time/shot count with `sessionId = null`; history may pass an ID, but `HitFactorViewModel.initialize` consumes the route payload without loading by ID (`APP-11` / `APP-16` in [implementation status](../architecture/implementation-status.md)). Finite positive incoming time clamps to `0.01–999.99 s` before two-decimal rounding; invalid or nonpositive incoming time defaults to `5.00 s` without an initial timer value. Nonfinite direct time edits leave scored state unchanged while keeping the typed draft visible. UI automation must target rendered content descriptions rather than conceptual resource IDs. The obsolete plan at revision `7290a9d` (.agents/skills/hit-factor/references/original-feature-plan.md) was removed from the working tree.
+- **Share arithmetic & handoff checkpoints (`2026-10-13` & `2026-10-19`):**
+  - **Share text `Int` wrap (`H01`/`U19`, `2026-10-13`):** The [completed source registration](../audits/math/report.md#timer-and-scoring-completed-source-review-registration-2026-10-13) and [open source leads](../audits/math/reference/timer-scoring-source-record-v1/open-source-leads.json) document that `generateHitFactorShareText` repeats `Int` category/penalty products (`429496730` A-hits at `2 s` yields `Long` points `2147483650` and HF `1073741825.0`, while share `A*5` wraps to `-2147483646`); `H02` direct-domain nonfinite/near-zero policy and reuse of an initialized ViewModel remain open.
+  - **Fresh-owner restoration (`H04`, `2026-10-19`):** The [corrected H04 result supplement](../audits/math/reference/h04-fresh-owner-restore-v1/result-supplement-corrected.md) records `2/2` desktop PASS after Parcel/Bundle round-trip and old Activity/store destruction (recovering original B/null-ID payload and default scoring state, then opening history A without discarded edits; OS process death and per-entry nonce/eviction remain unproven).

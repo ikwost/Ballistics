@@ -10,12 +10,7 @@ default_locale: "en"
 ui_toolkit: "Jetpack Compose (Material3 + Navigation3)"
 ```
 
-For project architecture, API boundaries, and documentation links, please consult @llms.txt.
-
-The [OKF documentation bundle](docs/index.md) and
-[project profile](docs/okf-profile.md) hold curated feature and architecture
-contracts. Feature skills below remain at their existing trigger paths as concise
-operational entry points; each links to the corresponding OKF concept.
+Consult @llms.txt for module boundaries, [OKF documentation bundle](docs/index.md) for curated feature/architecture contracts, and [project profile](docs/okf-profile.md) for validation rules.
 
 ---
 
@@ -49,7 +44,6 @@ adb_commands:
 ```yaml
 intents:
   - id: "intent_main_launch"
-    description: "Launches default main entry route (Target Analysis)."
     action: "android.intent.action.MAIN"
     category: "android.intent.category.LAUNCHER"
     component: "com.eli.ballisticspec/.MainActivity"
@@ -57,61 +51,46 @@ intents:
     target_route: "AppDestinations.TargetAnalysis"
 
   - id: "intent_deeplink_ballistics"
-    description: "Deep link directly bypassing GUI to open Ballistic Trajectory Table."
     action: "android.intent.action.VIEW"
     component: "com.eli.ballisticspec/.MainActivity"
     data_uri: "app://ballistics"
-    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://ballistics'"
     target_route: "AppDestinations.BallisticTable"
 
   - id: "intent_deeplink_target"
-    description: "Deep link directly to Target Analysis screen."
     action: "android.intent.action.VIEW"
     component: "com.eli.ballisticspec/.MainActivity"
     data_uri: "app://target"
-    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://target'"
     target_route: "AppDestinations.TargetAnalysis"
 
   - id: "intent_deeplink_shottimer"
-    description: "Deep link directly to Shot Timer screen."
     action: "android.intent.action.VIEW"
     component: "com.eli.ballisticspec/.MainActivity"
     data_uri: "app://timer"
-    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://timer'"
     target_route: "AppDestinations.ShotTimer"
 
   - id: "intent_deeplink_hitfactor"
-    description: "Deep link directly to Hit Factor practical scoring screen."
     action: "android.intent.action.VIEW"
     component: "com.eli.ballisticspec/.MainActivity"
     data_uri: "app://hitfactor"
-    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://hitfactor'"
     target_route: "AppDestinations.HitFactor"
 
   - id: "intent_deeplink_sniper"
-    description: "Deep link directly to Sniper Mode tactical HUD."
     action: "android.intent.action.VIEW"
     component: "com.eli.ballisticspec/.MainActivity"
     data_uri: "app://sniper"
-    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://sniper'"
     target_route: "AppDestinations.SniperMode"
 
   - id: "intent_deeplink_favorites"
-    description: "Deep link directly to Favorites / Profiles screen."
     action: "android.intent.action.VIEW"
     component: "com.eli.ballisticspec/.MainActivity"
     data_uri: "app://favorites"
-    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://favorites'"
     target_route: "AppDestinations.Favorites"
 
   - id: "intent_deeplink_settings"
-    description: "Deep link directly to Settings screen."
     action: "android.intent.action.VIEW"
     component: "com.eli.ballisticspec/.MainActivity"
     data_uri: "app://settings"
-    adb_command: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://settings'"
     target_route: "AppDestinations.Settings"
-
 
 file_provider_spec:
   authority: "com.eli.ballisticspec.fileprovider"
@@ -126,11 +105,23 @@ file_provider_spec:
 
 ---
 
+# >>> SERENA-HEADROOM-PROTOCOL >>>
+## Code Navigation & Token Efficiency Protocol (Serena JetBrains + Headroom)
+
+1. **Two-Phase Symbolic Retrieval (`.kt`, `.java`, `.cpp`, `.kts`):** Never read entire source files blindly.
+   - **Phase 1 (Signatures, `include_body=false`):** Use `jet_brains_get_symbols_overview` for file/package structure; `jet_brains_find_symbol` (`include_body=false`, `depth=1`, `max_answer_chars=30000`) for classes, functions, properties, or `@Composable` declarations; `jet_brains_type_hierarchy` for interfaces, sealed classes, ViewModels, or MVI State/Intent hierarchies.
+   - **Phase 2 (Bodies, `include_body=true`):** Call `jet_brains_find_symbol` (`include_body=true`) ONLY on the exact symbol being modified.
+2. **Zero-Grep Reference Tracing:** DO NOT use `grep`, `rg`, or shell `find` for Kotlin/Java symbols, DI bindings (Koin / Metro / Hilt), or interface implementations. Always use `jet_brains_find_referencing_symbols` (Android Studio PSI index).
+3. **Non-Code Carve-Out:** Use native `Read` / `Grep` directly for non-symbolic files (`AndroidManifest.xml`, `res/layout/`, `res/values/`, `gradle/libs.versions.toml`, `gradle.properties`, `.json`, `.md`).
+4. **Headroom Reversible Compression (`CCR`):** Verbose `./gradlew`, `adb logcat`, and JSON payloads are compressed in transit. DO NOT re-run commands or re-read files when output is summarized/truncated; call `headroom_retrieve` with the `CCR` hash/key ONLY if omitted lines are strictly needed.
+5. **Single-Source Memory:** DO NOT call `write_memory`, `edit_memory`, or `delete_memory`. Manage persistent rules via `CLAUDE.local.md`, `AGENTS.md`, `GEMINI.md`, and `headroom learn`.
+# <<< SERENA-HEADROOM-PROTOCOL <<<
+
+---
+
 ## 3. Subsystem References (Migrated)
 
-Curated subsystem behavior belongs in the OKF [feature](docs/features/index.md)
-and [architecture](docs/architecture/index.md) concepts. Agent MUST still read
-the corresponding SKILL.md for operational constraints when interacting with these features:
+Curated subsystem behavior lives in OKF [feature](docs/features/index.md) and [architecture](docs/architecture/index.md) concepts. Agents MUST read the matching `SKILL.md` operational entry point before modifying a subsystem:
 - Target Analysis: @.agents/skills/target-analysis/SKILL.md
 - Ballistic Table: @.agents/skills/ballistic-table/SKILL.md
 - Shot Timer: @.agents/skills/shot-timer/SKILL.md
@@ -143,83 +134,9 @@ the corresponding SKILL.md for operational constraints when interacting with the
 - Data Layer: @.agents/skills/data-layer/SKILL.md
 - MVI Architecture: @.agents/skills/mvi-architecture/SKILL.md
 
+## 4. Specialized roles
 
-## 4. Operations and delegation
-
-Read [agent workflows](docs/agent-workflows.md) for supported hosts, prerequisites,
-ownership and verification. Use `rg --files` (or `git ls-files` when `rg` is
-unavailable on PATH) for filename discovery and `rg` or
-`Select-String` for non-source text, excluding build outputs. Follow the Serena
-protocol below for source symbols and references. If required symbolic tooling
-is unavailable, report the affected source check as NOT_RUN and continue
-independent work. This does not authorize configuration or hook changes.
-
-- Within PowerShell use `& ./scripts/agent/run_test.ps1 -Class <ClassName> -q`.
-  Never run unfiltered Gradle tests. Instrumentation requires `-Kind instrumentation`.
-- Inspect UI with `& ./scripts/agent/dump_ui.ps1 -Filter '<visible text>' -Device <serial>`.
-  Do not paste raw unfiltered hierarchy dumps or guess tap coordinates.
-- Documentation: `& ./scripts/agent/verify_docs.ps1`; helper regressions:
-  `& ./scripts/agent/test_agent_tools.ps1`.
-- Production dependency source checks: `& ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly`
-  (resolved Gradle graphs remain NOT_RUN).
-- Preview discovery heuristic: `& ./scripts/agent/verify_preview_coverage.ps1`;
-  render/gallery helper: `& ./scripts/agent/render_all_previews.ps1`.
-  Both require the installed Android CLI and build prerequisites. Coverage uses
-  name matching, not a proof of visual outcomes; inspect the rendered PNGs.
-- OKF validation: `& ./scripts/agent/verify_okf.ps1` with a prepared
-  `.venv-docs` or explicit `-Python`; no helper installs dependencies.
-- Use available official Android documentation tools for API questions. Run
-  `android describe` only when an architecture/build-artifact audit needs it.
-- Keep editable numerical formatting compatible with parsing via Locale.US.
-- Application Kotlin, XML, Gradle configuration and schemas are read-only during
-  documentation tasks. Agent helper scripts are within documentation tooling scope.
-- Write text as UTF-8 without BOM; use an explicit encoding with script writes.
-- All user-visible string resources belong in core/common. Discover locale files;
-  do not hardcode a locale count. Run verify_strings.ps1 for structural parity.
-- ARTEMIS is strictly on demand, including its Doctor and UI modes. Do not launch
-  it automatically. Never commit without explicit user agreement.
-
-### Compose UI preview verification
-
-When developing or fixing Compose UI, agents MUST use Android CLI's
-`android preview` to visually verify the affected screens or components before
-reporting completion. Read the available `android-cli` skill first.
-
-- Resolve `android` from PATH. On this Windows host, Android Studio also bundles
-  it at `C:\Program Files\Android\Android Studio\plugins\android\resources\android-cli\bin\android.exe`;
-  invoke that executable directly with PowerShell's `&` when PATH lacks it.
-  Check `preview --help` and subcommand help for the installed version. Normal
-  sandbox and approval requirements still apply.
-- Use `android preview list <target>` to discover previews in the affected
-  module, then `android preview render <target> --fqn=<discovered-name>
-  --output=<evidence-directory>` to render the relevant previews. Use the actual
-  module/build reference and discovered fully qualified names; do not guess them.
-- Visually inspect the generated PNGs. Cover the states and configurations
-  relevant to the change, such as compact/expanded widths, light/dark themes,
-  font scaling, or long localized text. Export `--component-tree` when bounds
-  or semantics help diagnose the issue. A successful command alone does not
-  establish that the UI is correct.
-- In UI implementation tasks, add or adapt focused previews with representative
-  state when relevant coverage is missing. Documentation-only tasks must keep
-  application source read-only. If rendering is unavailable or fails, report
-  preview verification as NOT_RUN or FAIL with the reason; preserve diagnostics
-  and continue independent checks. Do not claim visual verification passed.
-- Preview rendering complements the existing checks. Use device/emulator checks
-  and targeted tests for interactions, navigation, keyboard/insets, permissions,
-  hardware, and runtime behavior that static previews cannot establish.
-- Report the target, preview names, inspected configurations, evidence paths,
-  and actual PASS/FAIL/NOT_RUN outcome in the task's verification summary.
-
-## 5. Specialized roles
-
-Delegate broad independent work when it spans module boundaries, needs specialized
-verification or iterative UI inspection. Use the session's available agent tool,
-load the role below and pass a bounded assignment. If delegation is unavailable,
-apply the role locally and report the limitation. Ordinary small edits stay local.
-Only one writer, including the parent, runs at a time; read-only reviewers may run
-in parallel. Record the baseline diff and preserve user edits. After three failed
-attempts on one hypothesis, stop that hypothesis and report the diff/diagnostics.
-Never restore whole files or reset the worktree as automatic recovery.
+Delegate broad cross-module work, specialized verification, or iterative UI inspection via the host's agent tool with a bounded assignment (or apply locally and report if delegation is unavailable). Keep small edits local. Run only one writer (including parent) at a time; read-only reviewers may run in parallel. Record the baseline diff, preserve user edits, stop after 3 failed attempts on one hypothesis, and NEVER restore whole files or reset the worktree as automatic recovery.
 
 | Role | Specification | Applicable gate |
 | :--- | :--- | :--- |
@@ -231,35 +148,31 @@ Never restore whole files or reset the worktree as automatic recovery.
 | artemis-runner | [.agents/subagents/artemis-runner.md](.agents/subagents/artemis-runner.md) | native exit code plus task-outcome evidence |
 | android-ui-designer | [.agents/subagents/android-ui-designer.md](.agents/subagents/android-ui-designer.md) | applicable screen, resource and docs gates separately |
 
-The shared workflow specifies parent-owned documentation/localization handoffs.
-Return its completion block with actual PASS/FAIL/NOT_RUN outcomes; a completed
-audit may report failing baseline gates. No role metadata grants runtime permissions.
+Parent owns documentation/localization handoffs. Return the completion block with actual `PASS`/`FAIL`/`NOT_RUN` outcomes (audits may report failing baseline gates). Role metadata never grants runtime permissions.
 
-# >>> SERENA-HEADROOM-PROTOCOL >>>
-## Code Navigation & Token Efficiency Protocol (Serena JetBrains + Headroom)
+## 5. Operations and delegation
 
-### 1. Two-Phase Symbolic Retrieval (Kotlin / Java / C++ Source Files)
-Never read entire `.kt`, `.java`, or `.cpp` source files blindly into context. Always use Serena's Android Studio (`jet_brains_*`) symbol tools in two phases:
-- **Phase 1 — Signature & Hierarchy Discovery (`include_body=false`):**
-  - Use `jet_brains_get_symbols_overview` to inspect the structure of a file or package.
-  - Use `jet_brains_find_symbol` with `include_body=false`, `depth=1`, and `max_answer_chars=30000` to locate classes, functions, properties, or Compose `@Composable` declarations without loading implementation bodies.
-  - Use `jet_brains_type_hierarchy` to inspect interfaces, sealed classes, ViewModels, or MVI State/Intent hierarchies.
-- **Phase 2 — Surgical Body Read (`include_body=true`):**
-  - Call `jet_brains_find_symbol` with `include_body=true` ONLY on the exact method, function, or small class you are actively modifying.
+Read [agent workflows](docs/agent-workflows.md) for host prerequisites, ownership, and verification.
+- **Discovery & Symbolic Tooling:** Use `rg --files` (or `git ls-files`) for filenames and `rg` / `Select-String` for non-source text (excluding build outputs). Follow the Serena protocol above for source symbols. If symbolic tooling is unavailable, report affected source checks as `NOT_RUN` and continue independent work without changing config or hooks.
+- **Testing:** Run `& ./scripts/agent/run_test.ps1 -Class <ClassName> -q` (`-Kind instrumentation` for device tests). NEVER run unfiltered Gradle tests.
+- **UI Inspection:** Run `& ./scripts/agent/dump_ui.ps1 -Filter '<visible text>' -Device <serial>`. DO NOT paste raw unfiltered dumps or guess tap coordinates.
+- **Verification Gates:**
+  - Docs & helpers: `& ./scripts/agent/verify_docs.ps1`; `& ./scripts/agent/test_agent_tools.ps1`.
+  - Module boundaries: `& ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly` (resolved Gradle graphs remain `NOT_RUN`).
+  - Previews (requires Android CLI & build prerequisites; inspect PNGs as name-matching is not visual proof): `& ./scripts/agent/verify_preview_coverage.ps1`; `& ./scripts/agent/render_all_previews.ps1`.
+  - OKF validation (requires `.venv-docs` or `-Python`; helpers never install dependencies): `& ./scripts/agent/verify_okf.ps1`.
+- **Invariants & Guardrails:**
+  - Use official Android doc tools for API questions; run `android describe` only for architecture/build-artifact audits.
+  - Keep editable numerical formatting compatible with `Locale.US` parsing.
+  - Keep application Kotlin, XML, Gradle config, and schemas read-only during doc tasks (helper scripts are in doc-tooling scope).
+  - Write files as UTF-8 without BOM with explicit script encoding.
+  - Centralize user-visible strings in `core/common`, discover locale files dynamically (never hardcode locale counts), and run `verify_strings.ps1`.
+  - Never launch ARTEMIS (including Doctor/UI modes) or run `git commit` without explicit user agreement.
 
-### 2. Zero-Grep Dependency & Reference Tracing
-- Do NOT use `grep`, `rg`, or shell `find` to trace usages of Kotlin/Java symbols, DI bindings (Koin / Metro / Hilt), or interface implementations.
-- Always use `jet_brains_find_referencing_symbols` to get 100% compiler-accurate references directly from the running Android Studio PSI index.
+### Compose UI preview verification
+> Scope: Read when developing or fixing Compose UI; skip for non-UI or documentation-only tasks.
 
-### 3. Non-Code / Android Config Carve-Out (When to Use Native Read/Grep)
-- Serena's symbolic tools ONLY apply to source code (`.kt`, `.java`, `.kts` class logic, `.cpp`).
-- For non-symbolic files—such as `AndroidManifest.xml`, resource XMLs (`res/layout/`, `res/values/`), `gradle/libs.versions.toml`, `gradle.properties`, `.json`, or `.md` files—use your native `Read` / `Grep` tools directly.
-
-### 4. Headroom Reversible Compression (`CCR`)
-- Tool outputs, large JSON payloads, and verbose `./gradlew` or `adb logcat` outputs are automatically compressed in transit by Headroom.
-- Do NOT re-run a bash command or re-read a file if output appears summarized or truncated by Headroom. Instead, call the `headroom_retrieve` MCP tool using the provided CCR hash/key ONLY if the omitted lines are strictly needed to solve the task.
-
-### 5. Single-Source Memory Discipline
-- Do NOT invoke Serena's memory tools (`write_memory`, `edit_memory`, `delete_memory`).
-- All persistent workflow rules and session learnings are managed through `CLAUDE.local.md`, `AGENTS.md`, `GEMINI.md`, and `headroom learn`.
-# <<< SERENA-HEADROOM-PROTOCOL <<<
+1. **Resolve CLI:** Read the `android-cli` skill. Resolve `android` from `PATH` or invoke `& 'C:\Program Files\Android\Android Studio\plugins\android\resources\android-cli\bin\android.exe'`. Check `preview --help` for installed flags.
+2. **Discover & Render:** Run `android preview list <target>`, then `android preview render <target> --fqn=<discovered-name> --output=<evidence-directory>` using actual module/build references and discovered FQNs (never guess).
+3. **Inspect & Cover:** Visually inspect rendered PNGs across relevant states (compact/expanded widths, light/dark themes, font scaling, long localized text); pass `--component-tree` to diagnose bounds/semantics. Add or adapt focused previews when coverage is missing (keep app source read-only in doc tasks).
+4. **Report & Complement:** Combine static previews with device/emulator checks and tests for runtime behavior (interactions, navigation, IME/insets, permissions, hardware). Report target, preview FQNs, configurations, evidence paths, and `PASS`/`FAIL`/`NOT_RUN` (with failure diagnostics; never claim visual pass on command exit alone).

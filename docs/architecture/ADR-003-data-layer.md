@@ -10,46 +10,8 @@ status: stable
 
 # ADR-003: Offline-First Data Layer, Persistence Tiers, and Active Session Lifecycle
 
-## Status
-
-Accepted (2026-08-25). Documentation reconciled with implementation on 2026-09-16.
-The prior record is available in Git at 7290a9d. This clarification does not claim
-that proposed migrations were implemented.
-
-## Context and decision
-
-Persist saved records in Room and preferences in typed JSON DataStore. Keep unfinished target state distinct from saved summaries.
-
-## Consequences and alternatives
-
-Current active calibration is process-local and target state is ViewModel-owned. Full process-death recovery is not guaranteed. Changing draft ownership or migration behavior requires separate implementation evidence (APP-01).
-
-A broader replacement requires a new proposed ADR with migration/compatibility costs
-and acceptance evidence, rather than silently changing an accepted contract.
-
-## Current contract
-
-- [OKF contract](data-layer.md)
-- [Open implementation requirements](implementation-status.md)
-
-## Verification
-
-These are targeted existing tests, not evidence that they were run during this edit.
-Their assertions cover particular cases; the documentation gate checks file existence.
-
-`& ./scripts/agent/run_test.ps1 -Class "TargetDomainStateHolderTest" -q`
-
-`& ./scripts/agent/run_test.ps1 -Class "DefaultActiveSessionRepositoryTest" -q`
-
-## Rationale
-
-Room and typed JSON DataStore keep saved records and settings available locally.
-An active range session also needs temporary state that survives ordinary navigation
-without saving an unfinished target summary. The current design splits process-local
-calibration from ViewModel-owned target state; it does not guarantee full process-death
-recovery. See the [current contract](data-layer.md) and APP-01/APP-02 in
-[implementation status](implementation-status.md).
-
-Tradeoff: retaining drafts in memory avoids unintended saves but limits recovery.
-Any draft-persistence redesign must define ownership, restore/reset behavior and
-failure handling. ML Kit's initial component download is a separate offline prerequisite.
+- **Status:** Accepted (2026-08-25); reconciled with implementation on 2026-09-16 (prior record at Git `7290a9d`; does not claim proposed migrations are implemented).
+- **Decision:** Persist saved records in Room and preferences in typed JSON DataStore, keeping unfinished target state distinct from saved summaries.
+- **Tradeoffs & Boundaries:** Room and typed JSON DataStore keep saved records and settings offline while temporary range session state survives ordinary navigation without unintended saves; however, active calibration is process-local and target state is ViewModel-owned, so full process-death recovery is not guaranteed. Any draft-persistence or migration redesign must define ownership, restore/reset behavior, and failure handling (`APP-01`, `APP-02`). ML Kit's initial component download is a separate offline prerequisite. Broader replacement requires a new proposed ADR with migration/compatibility costs and acceptance evidence.
+- **Contracts:** [OKF contract](data-layer.md) | [Open implementation requirements](implementation-status.md).
+- **Verification (file-existence gate only; not executed on doc edits):** `& ./scripts/agent/run_test.ps1 -Class "TargetDomainStateHolderTest" -q`; `& ./scripts/agent/run_test.ps1 -Class "DefaultActiveSessionRepositoryTest" -q`.

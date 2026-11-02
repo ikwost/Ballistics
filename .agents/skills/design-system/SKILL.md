@@ -18,18 +18,16 @@ Read the [OKF contract](../../../docs/architecture/design-system.md) and [agent 
 
 ## Action constraints
 
-Use shared Material3 tokens and core/common strings. Keep numerical formatting parseable with Locale.US and Canvas coordinates physical.
-
-- Search `core/designsystem` and `core/ui` before creating a component; extend an existing one instead of duplicating it in a feature.
-- New code uses `MaterialTheme` and `Spacing` tokens. Color literals are acceptable only in a named feature palette (for example `SniperHudTheme`) or user-selectable marker colors.
-- No user-visible literal in `Text("...")`, `contentDescription`, or `drawText("...")`, including PNG and CSV export output (APP-19). Use `stringResource`/`UiText`.
-- New string keys go to `core/common` and every discovered locale; the localization-specialist role owns translations.
-- Text fields keep the String `value`/`onValueChange` API until APP-05 is decided; do not claim cursor/selection preservation. Preserve `BallisticUnitTextField`'s pending draft and `onDraftValidityChange` contract so out-of-range or partial edits block Save without overwriting committed model values.
+- Use shared `MaterialTheme` and `Spacing` tokens; color literals are permitted only in named feature palettes (e.g., `SniperHudTheme`) or marker colors.
+- Search `core/designsystem` and `core/ui` before creating components; extend existing components instead of duplicating in features.
+- No user-visible literal strings in `Text("...")`, `contentDescription`, or `drawText("...")`, including PNG/CSV exports (APP-19); use `stringResource`/`UiText`.
+- New string keys go to `core/common` and all discovered locales; localization-specialist owns translations.
+- Text fields retain String `value`/`onValueChange` API until APP-05 is decided; do not claim cursor/selection preservation. Preserve `BallisticUnitTextField`'s pending draft and `onDraftValidityChange` contract so invalid edits block Save without overwriting committed values.
+- Keep numerical formatting parseable with `Locale.US` and Canvas coordinates physical.
 
 ## Verification
 
-Review APP-05 and APP-19. Test incomplete decimals, cursor, reset, unit toggle, locale, and downstream validation when changing numeric fields.
-
+Review APP-05 and APP-19; test incomplete decimals, cursor, reset, unit toggle, locale, and downstream validation:
 - `& ./scripts/agent/run_test.ps1 -Class BallisticUnitTextFieldBoundaryTest -q`
 - `& ./scripts/agent/run_test.ps1 -Kind instrumentation -Module :app -Class com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextFieldTest`
 - Strings: `& ./scripts/agent/verify_strings.ps1` and `& ./scripts/agent/run_test.ps1 -Class AllLanguagesStringParityTest -q`
