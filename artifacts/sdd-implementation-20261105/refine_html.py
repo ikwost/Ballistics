@@ -1,0 +1,11 @@
+﻿from pathlib import Path
+p=Path('docs/interactive-guide.html');s=p.read_text(encoding='utf-8')
+s=s.replace('Live OKF Frontmatter & Doc Linter','Illustrative Frontmatter Text Exercise')
+s=s.replace('Test documents against the exact rules enforced by','This simplified text exercise is not the authoritative gate. Run')
+s=s.replace('Experiment with editing YAML metadata, sources, BOM characters, or broken links below to watch the validator react in real-time.','It checks a few text patterns only; YAML validity, file bytes, checkout links and grounding require local validators.')
+s=s.replace('VERIFICATION DIAGNOSTICS (scripts/agent/verify_docs.ps1):','ILLUSTRATIVE TEXT DIAGNOSTICS (not local validator execution):')
+s=s.replace('96% token savings!','Context figures in this guide are illustrative estimates, not measured savings.')
+s=s.replace('Exterior trajectory calculations, G1/G7 drag, ammo presets, table unit overrides.','G1-scaled trajectory table, ammo presets and local unit overrides; see canonical contract.')
+s=s.replace('Verifies touch targets &ge; 48dp and no horizontal text truncation.','Inspect layout and text truncation; preview layout bounds do not prove effective physical touch targets.')
+s=s.replace('DeepLinkRoutingTest','HitFactorRouteReentryTest').replace('ProfileDaoTest','ProfileNameMigrationTest')
+p.write_text(s,encoding='utf-8',newline='')

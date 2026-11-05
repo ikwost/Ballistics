@@ -18,3 +18,5 @@ Read the [shared workflow](../../docs/agent-workflows.md) for host mapping, owne
 - For `docs/` work, follow [OKF profile](../../docs/okf-profile.md), prepare separate `.venv-docs` environment, and preserve distinction between spec conformance and project policy. Feature skills remain active at current paths.
 - Run `& ./scripts/agent/verify_docs.ps1` and, for changed helper behavior, `& ./scripts/agent/test_agent_tools.ps1`; referenced test existence does not imply execution.
 - Report each gate as PASS, FAIL, or NOT_RUN with actual code/reason.
+
+Verification selection and readiness follow the [canonical change policy](../../docs/agent-workflows.md#proportionate-change-verification).

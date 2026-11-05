@@ -20,3 +20,5 @@ Read the [shared workflow](../../docs/agent-workflows.md) for parent-owned hando
 
 - Run `& ./scripts/agent/verify_strings.ps1`. For resource changes also run targeted `AllLanguagesStringParityTest` and applicable Android resource compilation. Kotlin test placeholder check covers counts only; script checks argument types.
 - Report unavailable checks; structural parity does not establish translation quality.
+
+Verification selection and readiness follow the [canonical change policy](../../docs/agent-workflows.md#proportionate-change-verification).

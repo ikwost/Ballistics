@@ -10,3 +10,5 @@ description: Use when changing Hit Factor calculation, Major/Minor scoring, tact
 - **Action Constraints:** Keep scoring in model/domain layers and guard tactical divisions; use rendered accessibility descriptions, not conceptual identifiers.
 - **Verification:** Review `APP-11`; test score time boundaries and both unsaved and history handoffs.
 - **Optional Supplements:** `android-viewmodel-state-manager`, `compose-performance` (local OKF contracts take precedence).
+
+Verification selection and readiness follow the [canonical change policy](../../../docs/agent-workflows.md#proportionate-change-verification).

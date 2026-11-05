@@ -1,0 +1,14 @@
+powershell.exe : Accessibility Gate FAILED: 1 touch target(s) smaller than 48dp found in preview component trees.
+At line:2 char:69
++ ... ted-small'; & 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Accessibility G...omponent trees.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+At C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\scripts\agent\render_all_previews.ps1:196 char:5
++     throw "Accessibility Gate FAILED: $totalViolations touch target(s ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Accessibility G...omponent trees.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Accessibility Gate FAILED: 1 touch target(s) smaller than 48dp found in preview componen 
+   t trees.
+ 

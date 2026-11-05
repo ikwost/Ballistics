@@ -1,0 +1,31 @@
+{
+    "mode":  "CURRENT_RENDER",
+    "sourceScope":  "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec_astra_review_45979fc62c214bd7afdf258dbd1804b9\\partial-multi-output",
+    "currentSourceRendered":  true,
+    "gate":  "PASS",
+    "adapter":  "observed-cli-layout-v1",
+    "physicalAccessibility":  "NOT_RUN",
+    "invocations":  [
+                        {
+                            "target":  ".?:fixture@debug",
+                            "fqn":  "fixture.CoveredPreview",
+                            "output":  "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec_astra_review_45979fc62c214bd7afdf258dbd1804b9\\partial-multi-output\\run-24a883e0111e4ae89b4c333b190e40a2\\render-0"
+                        }
+                    ],
+    "errors":  [
+
+               ],
+    "previews":  [
+                     {
+                         "image":  "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec_astra_review_45979fc62c214bd7afdf258dbd1804b9\\partial-multi-output\\run-24a883e0111e4ae89b4c333b190e40a2\\render-0\\good.png",
+                         "render":  "PASS",
+                         "layout":  "PASS",
+                         "nodes":  1,
+                         "eligible":  1,
+                         "evaluated":  1,
+                         "violations":  0,
+                         "reason":  "Observed layout bounds only; metadata density; 48dp screen",
+                         "physicalAccessibility":  "NOT_RUN"
+                     }
+                 ]
+}

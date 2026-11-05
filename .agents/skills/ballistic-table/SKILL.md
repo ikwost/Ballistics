@@ -10,3 +10,5 @@ description: Use when changing the Ballistic Trajectory Table, exterior trajecto
 - **Action Constraints:** Keep table overrides local; normalize velocity by declared unit; read parameter validation before changing bounds; do not imply a sniper-solver contract.
 - **Verification:** Review `APP-06`; numerical changes require pinned benchmark inputs, units, and tolerances with `ballistics-math-auditor` review.
 - **Optional Supplements:** `compose-performance`, `android-viewmodel-state-manager` (local OKF contracts take precedence).
+
+Verification selection and readiness follow the [canonical change policy](../../../docs/agent-workflows.md#proportionate-change-verification).

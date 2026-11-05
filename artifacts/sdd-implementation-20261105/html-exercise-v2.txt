@@ -1,0 +1,1 @@
+PASS: real inline scripts compile; actual text exercise accepts custom type and does not claim grounding, byte encoding or authoritative gate success. Browser behavior NOT_RUN.

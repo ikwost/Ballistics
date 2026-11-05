@@ -14,3 +14,5 @@ Read the [shared workflow](../../docs/agent-workflows.md); use its completion bl
 - Inspect current bounds before tapping and account for Canvas scale/hit testing; bind fresh evidence to selected device (screenshots alone do not prove database persistence).
 - Use `query_db.ps1` only with consistent snapshot or on-device SQLite backup.
 - Report unavailable prerequisites, matched elements, and actual gate results.
+
+Verification selection and readiness follow the [canonical change policy](../../docs/agent-workflows.md#proportionate-change-verification).

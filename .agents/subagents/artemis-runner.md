@@ -17,3 +17,5 @@ Read the [shared workflow](../../docs/agent-workflows.md); use its completion bl
 
 - Report selected device, profile, native exit code, and actual task outcome. Exit zero proves process completion only; inspect task evidence before declaring goal achieved.
 - Keep timeout, failure, and unknown distinct; summarize traces with evidence paths; never expose credentials or dump complete telemetry.
+
+Verification selection and readiness follow the [canonical change policy](../../docs/agent-workflows.md#proportionate-change-verification).

@@ -1,0 +1,56 @@
+{
+  "modified": [
+    ".agents/skills/ballistic-table/SKILL.md",
+    ".agents/skills/data-layer/SKILL.md",
+    ".agents/skills/design-system/SKILL.md",
+    ".agents/skills/favorites-profiles/SKILL.md",
+    ".agents/skills/hit-factor/SKILL.md",
+    ".agents/skills/mvi-architecture/SKILL.md",
+    ".agents/skills/settings-prefs/SKILL.md",
+    ".agents/skills/shot-timer/SKILL.md",
+    ".agents/skills/sniper-mode/SKILL.md",
+    ".agents/skills/target-analysis/SKILL.md",
+    ".agents/skills/ui-navigation/SKILL.md",
+    ".agents/subagents/android-ui-designer.md",
+    ".agents/subagents/artemis-runner.md",
+    ".agents/subagents/ballistics-math-auditor.md",
+    ".agents/subagents/doc-maintainer.md",
+    ".agents/subagents/localization-specialist.md",
+    ".agents/subagents/qa-inspector.md",
+    ".agents/subagents/test-engineer.md",
+    ".github/workflows/verify_docs.yml",
+    "docs/agent-workflows.md",
+    "docs/decision-tree-flow.html",
+    "docs/doc-skills-matrix.html",
+    "docs/interactive-guide.html",
+    "docs/reports/index.md",
+    "scripts/agent/render_all_previews.ps1",
+    "scripts/agent/test_agent_tools.ps1",
+    "scripts/agent/test_preview_helpers.ps1",
+    "scripts/agent/verify_docs.ps1",
+    "scripts/agent/verify_okf.ps1"
+  ],
+  "new_implementation_files": [
+    ".github/change-record-template.md",
+    ".github/change-selection.json",
+    "docs/reports/sdd-verification-implementation.md",
+    "scripts/agent/html-guide-inventory.json",
+    "scripts/agent/test_html_exercise.cjs",
+    "scripts/agent/verify_html_selectors.ps1",
+    "scripts/okf/check_change_selection.py",
+    "scripts/okf/check_html_guides.py",
+    "scripts/okf/test_change_selection.py",
+    "scripts/okf/test_html_guides.py",
+    "scripts/agent/test_html_selectors.ps1"
+  ],
+  "new_evidence_directory": "artifacts/sdd-implementation-20261105/",
+  "baseline_preserved": [
+    "docs/reports/sdd-verification-change-plan.md",
+    "artifacts/sdd-reaudit-20261105/"
+  ],
+  "application_diff": [],
+  "revision_evidence_directories": [
+    "artifacts/sdd-implementation-20261105/review-r1/",
+    "artifacts/sdd-implementation-20261105/review-r2/"
+  ]
+}

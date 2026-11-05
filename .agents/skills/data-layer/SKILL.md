@@ -42,3 +42,5 @@ Review APP-01 through APP-03 and APP-18; migration/draft changes require compati
 - DAO on device: `& ./scripts/agent/run_test.ps1 -Kind instrumentation -Module :app -Class com.eli.ballisticspec.data.dao.TargetDaoTest`
 
 Optional supplements when installed (local OKF contracts take precedence): room-migrations-and-schemas, android-data-layer.
+
+Verification selection and readiness follow the [canonical change policy](../../../docs/agent-workflows.md#proportionate-change-verification).

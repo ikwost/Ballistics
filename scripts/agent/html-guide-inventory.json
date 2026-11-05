@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "pages": {
+    "docs/interactive-guide.html": {
+      "paths": [
+        "docs/architecture/data-layer.md",
+        "docs/architecture/design-system.md",
+        "docs/architecture/mvi-architecture.md",
+        "docs/architecture/ui-navigation.md",
+        "docs/features/ballistic-table.md",
+        "docs/features/favorites-profiles.md",
+        "docs/features/hit-factor.md",
+        "docs/features/settings-prefs.md",
+        "docs/features/shot-timer.md",
+        "docs/features/sniper-mode.md",
+        "docs/features/target-analysis.md"
+      ],
+      "selectors": [
+        "AllLanguagesStringParityTest",
+        "BallisticTrajectoryMathTest",
+        "HitFactorRouteReentryTest",
+        "HitFactorUseCasesTest",
+        "ProfileNameMigrationTest",
+        "ShotDetectorTest",
+        "SniperBallisticsSolverTest",
+        "TargetAnalysisViewModelTest",
+        "TargetDatabaseMigrationTest",
+        "TargetImageCoordinateUtilTest",
+        "UnitConverterUtilTest"
+      ]
+    },
+    "docs/decision-tree-flow.html": {
+      "paths": [
+        "docs/agent-workflows.md",
+        "docs/architecture/ADR-001-mvi-architecture.md",
+        "docs/architecture/ADR-002-multi-module.md",
+        "docs/architecture/ADR-003-data-layer.md",
+        "docs/architecture/ADR-004-unit-system-ssot.md",
+        "docs/architecture/ADR-005-target-canvas-coordinates.md",
+        "docs/architecture/ADR-006-ballistics-engine.md",
+        "docs/architecture/ADR-007-navigation3-architecture.md",
+        "docs/architecture/ADR-008-shot-timer-dsp.md",
+        "docs/architecture/ADR-009-hit-factor.md",
+        "docs/architecture/ADR-010-sniper-mode.md",
+        "docs/architecture/data-layer.md",
+        "docs/architecture/design-system.md",
+        "docs/architecture/implementation-status.md",
+        "docs/architecture/mvi-architecture.md",
+        "docs/architecture/ui-navigation.md",
+        "docs/architecture/unit-system.md",
+        "docs/audits/math/reference/gaussian-sources-metadata-v1/report.md",
+        "docs/audits/math/reference/source-context-resolution-v1/report.md",
+        "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/regression-report.md",
+        "docs/audits/math/reference/wind-raw-diff-archival-v1/report.md",
+        "docs/features/ballistic-table.md",
+        "docs/features/favorites-profiles.md",
+        "docs/features/hit-factor.md",
+        "docs/features/match-management.md",
+        "docs/features/settings-prefs.md",
+        "docs/features/shot-timer.md",
+        "docs/features/sniper-mode.md",
+        "docs/features/target-analysis.md",
+        "docs/okf-profile.md"
+      ],
+      "selectors": [
+        "BallisticTrajectoryMathTest",
+        "HitFactorUseCasesTest",
+        "ShotDetectorTest",
+        "SniperBallisticsSolverTest",
+        "TargetDatabaseMigrationTest"
+      ]
+    },
+    "docs/doc-skills-matrix.html": {
+      "paths": [
+        ".agents/skills/ballistic-table/SKILL.md",
+        ".agents/skills/data-layer/SKILL.md",
+        ".agents/skills/design-system/SKILL.md",
+        ".agents/skills/favorites-profiles/SKILL.md",
+        ".agents/skills/hit-factor/SKILL.md",
+        ".agents/skills/mvi-architecture/SKILL.md",
+        ".agents/skills/settings-prefs/SKILL.md",
+        ".agents/skills/shot-timer/SKILL.md",
+        ".agents/skills/sniper-mode/SKILL.md",
+        ".agents/skills/target-analysis/SKILL.md",
+        ".agents/skills/ui-navigation/SKILL.md",
+        ".agents/subagents/android-ui-designer.md",
+        ".agents/subagents/ballistics-math-auditor.md",
+        ".agents/subagents/localization-specialist.md",
+        ".agents/subagents/qa-inspector.md",
+        ".agents/subagents/test-engineer.md",
+        "app/src/test/java/com/eli/ballisticspec/di/AppModuleKoinTest.kt",
+        "app/src/test/java/com/eli/ballisticspec/di/AppModuleRuntimeGraphTest.kt",
+        "docs/architecture/data-layer.md",
+        "docs/architecture/design-system.md",
+        "docs/architecture/mvi-architecture.md",
+        "docs/architecture/ui-navigation.md",
+        "docs/features/ballistic-table.md",
+        "docs/features/favorites-profiles.md",
+        "docs/features/hit-factor.md",
+        "docs/features/settings-prefs.md",
+        "docs/features/shot-timer.md",
+        "docs/features/sniper-mode.md",
+        "docs/features/target-analysis.md",
+        "scripts/agent/verify_module_boundaries.ps1",
+        "scripts/agent/verify_preview_coverage.ps1",
+        "scripts/agent/verify_strings.ps1"
+      ],
+      "selectors": [
+        "AppModuleKoinTest",
+        "AppModuleRuntimeGraphTest",
+        "BallisticTableViewModelTest",
+        "BallisticTrajectoryMathTest",
+        "FavoritesViewModelTest",
+        "HitFactorViewModelTest",
+        "ShotTimerViewModelTest",
+        "SniperViewModelTest",
+        "TargetAnalysisViewModelTest"
+      ]
+    }
+  }
+}

@@ -10,3 +10,5 @@ description: Use when changing Settings, global physical unit preferences, appea
 - **Action Constraints:** Keep granular dimensions independent and table overrides transient; read unit ordering before changing global writes or reset (original four fields synchronize repositories sequentially; added granular units update settings directly).
 - **Verification:** Review `APP-02`–`APP-04`; test partial write failures, profile selection, first install vs. reset, and value/unit pairing.
 - **Optional Supplements:** `android-localization`, `android-data-layer` (local OKF contracts take precedence).
+
+Verification selection and readiness follow the [canonical change policy](../../../docs/agent-workflows.md#proportionate-change-verification).

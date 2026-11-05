@@ -1,0 +1,25 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const html = fs.readFileSync('docs/interactive-guide.html', 'utf8');
+// Compile each real inline script, then execute only the real text exercise.
+for (const match of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)) new vm.Script(match[1]);
+const start = html.indexOf('    function runLiveLinter()');
+const end = html.indexOf('    // --- Modal Logic ---', start);
+assert(start >= 0 && end > start);
+const input = {value: ''}; const output = {innerHTML: ''};
+const context = vm.createContext({document: {getElementById: id => id === 'linterInput' ? input : output}});
+vm.runInContext(html.slice(start, end), context);
+input.value = '---\ntype: Requirements Register\ntitle: Example\ndescription: Example description.\ntags: [example]\nsources:\n  - resource: nonexistent.kt\nstatus: stable\n---\n';
+vm.runInContext('runLiveLinter()', context);
+assert(!output.innerHTML.includes('Missing nonempty type'));
+assert(output.innerHTML.includes('authoritative validation NOT_RUN'));
+assert(output.innerHTML.includes('checkout grounding is not checked'));
+assert(!output.innerHTML.includes('Gate Passed'));
+assert(!output.innerHTML.includes('Strict UTF-8 without BOM confirmed'));
+input.value = 'not frontmatter'; vm.runInContext('runLiveLinter()', context);
+assert(output.innerHTML.includes('Missing or malformed YAML frontmatter'));
+assert(!output.innerHTML.includes('authoritative validation NOT_RUN.'));
+input.value = '\uFEFF---\ntype: Custom\n---'; vm.runInContext('runLiveLinter()', context);
+assert(output.innerHTML.includes('BOM'));
+console.log('PASS: real inline scripts compile; actual text exercise accepts custom type and does not claim grounding, byte encoding or authoritative gate success. Browser behavior NOT_RUN.');

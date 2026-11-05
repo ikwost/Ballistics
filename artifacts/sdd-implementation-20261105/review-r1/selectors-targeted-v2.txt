@@ -1,0 +1,1 @@
+PASS: alternate-root inventory invokes its own runner in its own cwd; native exit 42 retained; caller cwd restored

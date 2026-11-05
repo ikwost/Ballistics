@@ -10,3 +10,5 @@ description: Use when changing acoustic shot detection, recording lifecycle, spl
 - **Action Constraints:** Preserve recording/service cleanup, monotonic timing, audio-format fallback, and timer-to-scoring payload handoff.
 - **Verification:** Review `APP-10`/`APP-11`; test permission combinations, recording lifecycle, and unavailable audio formats; report device evidence separately.
 - **Optional Supplements:** `android-architecture`, `compose-performance`, `android-viewmodel-state-manager` (local OKF contracts take precedence).
+
+Verification selection and readiness follow the [canonical change policy](../../../docs/agent-workflows.md#proportionate-change-verification).

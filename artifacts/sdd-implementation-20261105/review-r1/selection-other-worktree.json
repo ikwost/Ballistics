@@ -1,0 +1,10 @@
+{
+  "scope": "UNKNOWN",
+  "gate": "FAIL",
+  "paths": [],
+  "errors": [
+    "WORKTREE mode requires the current HEAD candidate; use Git-candidate mode for another revision"
+  ],
+  "independentReview": "NOT_PROVEN",
+  "remoteRequiredStatuses": "NOT_RUN"
+}

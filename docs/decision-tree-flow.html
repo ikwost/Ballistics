@@ -517,6 +517,7 @@
   </style>
 </head>
 <body>
+<aside style="padding:16px;border:2px solid #888">Optional human view. Examples and traces are simulated; token figures are illustrative estimates. Canonical contracts govern. The pasted-text exercise cannot validate YAML, original UTF-8 bytes, checkout paths, or complete gates. Run <code>scripts/agent/verify_docs.ps1</code>; review <a href="agent-workflows.md">agent workflows</a>.</aside>
 
   <div id="toast" class="toast">
     <span style="color:var(--cyan)">✔</span>
@@ -663,7 +664,7 @@
         <label style="display:block;font-size:0.78rem;color:var(--text-dim);text-transform:uppercase;font-weight:700;margin-bottom:6px;">Select Development Task:</label>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
           <button class="btn btn-outline active" id="sddBtn1" onclick="runSddSlicingSimulation('sniper')">Sniper Reticle Zoom (UI/Canvas)</button>
-          <button class="btn btn-outline" id="sddBtn2" onclick="runSddSlicingSimulation('table')">G7 Drag Trajectory Formula (Exterior Math)</button>
+          <button class="btn btn-outline" id="sddBtn2" onclick="runSddSlicingSimulation('table')">G1-Scaled Table Trajectory (Exterior Math)</button>
           <button class="btn btn-outline" id="sddBtn3" onclick="runSddSlicingSimulation('timer')">Shot Timer AudioRecord Buffer (Audio DSP)</button>
           <button class="btn btn-outline" id="sddBtn4" onclick="runSddSlicingSimulation('room')">Room Database AutoMigration (Persistence)</button>
           <button class="btn btn-outline" id="sddBtn5" onclick="runSddSlicingSimulation('hitfactor')">Hit Factor Match Divisions (Scoring)</button>
@@ -696,7 +697,7 @@
         <div class="sdd-bundle-card" style="border-color:var(--cyan);">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <strong style="color:var(--cyan);font-size:1rem;">Exact Context Slice Injected</strong>
-            <span class="badge badge-emerald" id="sddSliceBadge">~450 Tokens Injected</span>
+            <span class="badge badge-emerald" id="sddSliceBadge">~450 Illustrative tokens</span>
           </div>
           <p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:14px;">
             Only the matching feature contract, relevant ADR rationale, and cited source links enter context:
@@ -713,7 +714,7 @@
           <div style="margin-top:14px;background:var(--bg-card);padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);font-size:0.82rem;line-height:1.5;">
             <strong style="color:var(--cyan);">Why this slice is sufficient:</strong>
             <p id="sddSliceRationale" style="color:var(--text-muted);margin-top:4px;">
-              The feature contract defines shipped behavioral invariants; the cited ADR provides the mathematical formulation; the open APP-xx item flags pending work. All other 47 docs are safely omitted.
+              The feature contract records shipped behavior; ADRs retain decisions and open APP items identify gaps. This illustrated selection is not an exhaustive impact review; inspect affected consumers before excluding other contracts.
             </p>
           </div>
         </div>
@@ -890,13 +891,13 @@ status: stable
           stage: "STAGE 4",
           title: "Architecture ADR Slicing",
           rule: "IF task changes Canvas coordinate space or solver interaction, load ADR-010-sniper-mode.md.",
-          action: "Injected ADR-010. Extracted verified test class reference: SniperHudSolverEngineTest.",
+          action: "Injected ADR-010. Extracted verified test class reference: SniperBallisticsSolverTest.",
           sddSlice: "docs/architecture/ADR-010-sniper-mode.md (~60 lines)",
           gate: "ADR referenced test existence check",
           codeHeader: "ADR Slice",
           code: `# ADR-010: Sniper Mode Architecture
 - Decision: Use Jetpack Compose Canvas with Euclidean zoom scaling.
-- Verified Test: -Class "SniperHudSolverEngineTest"`
+- Verified Test: -Class "SniperBallisticsSolverTest"`
         },
         {
           stage: "STAGE 5",
@@ -941,7 +942,7 @@ fun SniperReticleCanvas(state: ReticleState, modifier: Modifier = Modifier) {
           stage: "STAGE 8",
           title: "Automated Verification Gates (Android CLI & Tests)",
           rule: "UI Canvas edits require headless Compose preview rendering via Android CLI + hermetic test runner.",
-          action: "Executed render_all_previews.ps1 (Android CLI) + run_test.ps1 -Class SniperHudSolverEngineTest.",
+          action: "Executed render_all_previews.ps1 (Android CLI) + run_test.ps1 -Class SniperBallisticsSolverTest.",
           sddSlice: "Gate command executions and PNG evidence",
           gate: "Exit Code 0 + Visual preview PNG inspection",
           codeHeader: "Gate Execution",
@@ -949,7 +950,7 @@ fun SniperReticleCanvas(state: ReticleState, modifier: Modifier = Modifier) {
 Rendered: 4 preview PNGs in build/previews/sniper/
 Visual check: Compact (360dp), Dark Theme, RTL alignment verified PASS.
 
-PS> & ./scripts/agent/run_test.ps1 -Class SniperHudSolverEngineTest -q
+PS> & ./scripts/agent/run_test.ps1 -Class SniperBallisticsSolverTest -q
 PASS: 18 tests completed. Exit Code: 0.`
         },
         {
@@ -1004,11 +1005,11 @@ Gates:
           stage: "STAGE 4",
           title: "Architecture ADR Slicing",
           rule: "Acoustic DSP logic governed by ADR-008-shot-timer-dsp.md.",
-          action: "Injected ADR-008. Extracted verified test class: AcousticShotDetectorEngineTest.",
+          action: "Injected ADR-008. Extracted verified test class: ShotDetectorTest.",
           sddSlice: "docs/architecture/ADR-008-shot-timer-dsp.md",
           gate: "Test class existence check",
           codeHeader: "ADR-008",
-          code: `- Decision: Dual-pass peak energy detection\n- Verified Test: AcousticShotDetectorEngineTest`
+          code: `- Decision: Dual-pass peak energy detection\n- Verified Test: ShotDetectorTest`
         },
         {
           stage: "STAGE 5",
@@ -1028,7 +1029,7 @@ Gates:
           sddSlice: ".agents/subagents/test-engineer.md",
           gate: "Single writer lock",
           codeHeader: "Role Assignment",
-          code: `role: test-engineer\ntarget: AcousticShotDetectorEngineTest`
+          code: `role: test-engineer\ntarget: ShotDetectorTest`
         },
         {
           stage: "STAGE 7",
@@ -1044,11 +1045,11 @@ Gates:
           stage: "STAGE 8",
           title: "Automated Verification Gates",
           rule: "Run hermetic unit test with synthetic WAV frames.",
-          action: "Executed run_test.ps1 -Class AcousticShotDetectorEngineTest -q.",
+          action: "Executed run_test.ps1 -Class ShotDetectorTest -q.",
           sddSlice: "Test execution logs",
           gate: "Exit Code 0",
           codeHeader: "Test Log",
-          code: `PASS: AcousticShotDetectorEngineTest (12 test cases, 0 drops). Exit Code 0.`
+          code: `PASS: ShotDetectorTest (12 test cases, 0 drops). Exit Code 0.`
         },
         {
           stage: "STAGE 9",
@@ -1091,7 +1092,7 @@ Gates:
       { path: "docs/architecture/implementation-status.md", category: "all", size: "8.2 KB", tokens: 1650 },
       { path: "docs/okf-profile.md", category: "core", size: "4.4 KB", tokens: 880 },
       { path: "docs/agent-workflows.md", category: "core", size: "5.0 KB", tokens: 1000 },
-      { path: "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/report.md", category: "audit", size: "12 KB", tokens: 2400 },
+      { path: "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/regression-report.md", category: "audit", size: "12 KB", tokens: 2400 },
       { path: "docs/audits/math/reference/source-context-resolution-v1/report.md", category: "audit", size: "10 KB", tokens: 2000 },
       { path: "docs/audits/math/reference/gaussian-sources-metadata-v1/report.md", category: "audit", size: "14 KB", tokens: 2800 },
       { path: "docs/audits/math/reference/wind-raw-diff-archival-v1/report.md", category: "audit", size: "15 KB", tokens: 3000 }
@@ -1102,102 +1103,36 @@ Gates:
         filename: "docs/features/sniper-mode.md + ADR-010",
         tokens: 420,
         reduction: "98.2%",
-        code: `---
-type: Feature
-title: Sniper Mode HUD
-sources:
-  - resource: ../../feature/sniper/impl/src/main/java/.../SniperViewModel.kt
-status: stable
----
-
-## Reticle Canvas Specification:
-- Reticle touch events must separate pinch-zoom from elevation adjustment.
-- Canvas coordinate space transforms must remain physical and invariant under RTL.
-
-## From ADR-010 (Sniper Architecture):
-- Verified Test: -Class "SniperHudSolverEngineTest"`,
-        rationale: "The agent slices ONLY the 2 relevant files (features/sniper-mode.md and ADR-010). All other 46 documents (room, audio DSP, ballistics table, historical audit archives) are safely excluded, saving 125,000+ tokens."
+        code: `Illustrative navigation sketch; not a contract excerpt.\nRead docs/features/sniper-mode.md and its cited sources/current implementation status.\nExample routing only (not test execution):\n& ./scripts/agent/run_test.ps1 -Class SniperBallisticsSolverTest -Plan`,
+        rationale: "Illustrative starting context. Review the full base-to-candidate change, shared consumers and acceptance before selecting or excluding further evidence; token figures are unmeasured estimates."
       },
       table: {
         filename: "docs/features/ballistic-table.md + ADR-006",
         tokens: 380,
         reduction: "98.5%",
-        code: `---
-type: Feature
-title: Ballistic Trajectory Table
-sources:
-  - resource: ../../core/domain/.../CalculateTrajectoryUseCase.kt
-status: stable
----
-
-## Drag Model Specification:
-- G1 and G7 standard drag tables
-- Velocity normalized by declared unit (m/s vs fps)
-- Local table overrides remain transient
-
-## From ADR-006 (Ballistics Engine):
-- Verified Test: -Class "ExteriorBallisticsEngineBenchmarkTest"`,
-        rationale: "Slices trajectory math and G1/G7 drag equations from ADR-006. Completely filters out UI layout files, audio DSP docs, and navigation specifications."
+        code: `Illustrative navigation sketch; not a contract excerpt.\nRead docs/features/ballistic-table.md and its cited sources/current implementation status.\nExample routing only (not test execution):\n& ./scripts/agent/run_test.ps1 -Class BallisticTrajectoryMathTest -Plan`,
+        rationale: "Illustrative starting context. Review the full base-to-candidate change, shared consumers and acceptance before selecting or excluding further evidence; token figures are unmeasured estimates."
       },
       timer: {
         filename: "docs/features/shot-timer.md + ADR-008",
         tokens: 350,
         reduction: "98.7%",
-        code: `---
-type: Feature
-title: Acoustic Shot Timer
-sources:
-  - resource: ../../feature/shottimer/impl/.../AudioRecordProvider.kt
-status: stable
----
-
-## Acoustic Buffer Invariant:
-- Minimum buffer: max(AudioRecord.getMinBufferSize(...) * 2, 4096)
-- Monotonic clock: System.nanoTime() required
-
-## From ADR-008 (Shot Timer DSP):
-- Verified Test: -Class "AcousticShotDetectorEngineTest"`,
-        rationale: "Extracts AudioRecord lifecycle and buffer sizing multipliers. Excludes Room database schemas, reticle UI, and physics solver ADRs."
+        code: `Illustrative navigation sketch; not a contract excerpt.\nRead docs/features/shot-timer.md and its cited sources/current implementation status.\nExample routing only (not test execution):\n& ./scripts/agent/run_test.ps1 -Class ShotDetectorTest -Plan`,
+        rationale: "Illustrative starting context. Review the full base-to-candidate change, shared consumers and acceptance before selecting or excluding further evidence; token figures are unmeasured estimates."
       },
       room: {
         filename: "docs/architecture/data-layer.md + ADR-003",
         tokens: 410,
         reduction: "98.4%",
-        code: `---
-type: Architecture
-title: Data Layer Persistence
-sources:
-  - resource: ../../core/data/.../AppDatabase.kt
-status: stable
----
-
-## Room AutoMigration Policy:
-- Export schema to schemas/com.eli.ballisticspec.data.AppDatabase/
-- Every entity modification requires MigrationTestHelper test
-
-## From ADR-003 (Data Layer SSOT):
-- Verified Test: -Class "AppDatabaseMigrationTest"`,
-        rationale: "Slices Room SSOT persistence contract and migration rules. Excludes Compose canvas tokens and audio DSP specifications."
+        code: `Illustrative navigation sketch; not a contract excerpt.\nRead docs/architecture/data-layer.md and its cited sources/current implementation status.\nExample routing only (not test execution):\n& ./scripts/agent/run_test.ps1 -Class TargetDatabaseMigrationTest -Plan`,
+        rationale: "Illustrative starting context. Review the full base-to-candidate change, shared consumers and acceptance before selecting or excluding further evidence; token figures are unmeasured estimates."
       },
       hitfactor: {
         filename: "docs/features/hit-factor.md + ADR-009",
         tokens: 320,
         reduction: "98.8%",
-        code: `---
-type: Feature
-title: Hit Factor Scoring
-sources:
-  - resource: ../../feature/hitfactor/impl/.../HitFactorScoringEngine.kt
-status: stable
----
-
-## Scoring Rules:
-- Major vs Minor point division
-- Guard tactical division against divide-by-zero
-
-## From ADR-009 (Scoring Architecture):
-- Verified Test: -Class "HitFactorScoringEngineTest"`,
-        rationale: "Injects IPSC/USPSA scoring rules and zero-division guard. Excludes unrelated physical exterior ballistics solvers."
+        code: `Illustrative navigation sketch; not a contract excerpt.\nRead docs/features/hit-factor.md and its cited sources/current implementation status.\nExample routing only (not test execution):\n& ./scripts/agent/run_test.ps1 -Class HitFactorUseCasesTest -Plan`,
+        rationale: "Illustrative starting context. Review the full base-to-candidate change, shared consumers and acceptance before selecting or excluding further evidence; token figures are unmeasured estimates."
       }
     };
 
@@ -1295,8 +1230,8 @@ status: stable
 
       // Update Right Slice Box
       document.getElementById("sddSliceFilename").innerText = sliceData.filename;
-      document.getElementById("sddSliceBadge").innerText = `~${sliceData.tokens} Tokens Injected`;
-      document.getElementById("sddPercentReduction").innerText = `${sliceData.reduction} Filtered`;
+      document.getElementById("sddSliceBadge").innerText = `~${sliceData.tokens} Illustrative tokens`;
+      document.getElementById("sddPercentReduction").innerText = `${sliceData.reduction} illustrative selection`;
       document.getElementById("sddSliceCode").innerText = sliceData.code;
       document.getElementById("sddSliceRationale").innerText = sliceData.rationale;
 

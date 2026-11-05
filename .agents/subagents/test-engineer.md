@@ -18,3 +18,5 @@ Read the [shared workflow](../../docs/agent-workflows.md). Inherit host model; m
 - Use `-Kind instrumentation -Module :app` and fully qualified class for device tests.
 - Use `-Plan` to inspect routing without executing Gradle.
 - Never run unfiltered Gradle tests; report actual execution and unavailable environments separately.
+
+Verification selection and readiness follow the [canonical change policy](../../docs/agent-workflows.md#proportionate-change-verification).

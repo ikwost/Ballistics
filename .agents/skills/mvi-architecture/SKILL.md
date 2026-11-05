@@ -44,3 +44,5 @@ Review APP-01/APP-02 and APP-17 in register; inspect dependency edges separately
 - `& ./scripts/agent/run_test.ps1 -Class BallisticTableViewModelTest -q` (substitute changed feature ViewModel test).
 
 Optional supplements when installed (local OKF contracts take precedence): android-viewmodel-state-manager, android-architecture, testing-standards.
+
+Verification selection and readiness follow the [canonical change policy](../../../docs/agent-workflows.md#proportionate-change-verification).

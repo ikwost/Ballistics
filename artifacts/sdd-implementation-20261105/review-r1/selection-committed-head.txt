@@ -1,0 +1,2 @@
+Selection FAIL: 0 paths; UNKNOWN; independent review NOT_PROVEN
+fatal: path '.github/change-selection.json' exists on disk, but not in '39698b267b8af0ef6f4735924ffe23f129a71e4e'

@@ -11,6 +11,14 @@ function Assert-AgentCheck([bool]$Condition,[string]$Name) {
 }
 try {
     & (Join-Path $PSScriptRoot 'test_preview_helpers.ps1')
+    Assert-AgentCheck ($LASTEXITCODE -eq 0) 'Observed preview evidence regressions pass'
+    & (Join-Path $PSScriptRoot 'test_html_selectors.ps1')
+    Assert-AgentCheck ($LASTEXITCODE -eq 0) 'Alternate checkout selector runner/cwd regression passes'
+    $node=Get-Command node -ErrorAction SilentlyContinue
+    if (-not $node) { throw 'Node required for hermetic actual-HTML exercise regression; no dependencies are installed' }
+    Push-Location $root
+    try { & $node.Source (Join-Path $PSScriptRoot 'test_html_exercise.cjs') } finally { Pop-Location }
+    Assert-AgentCheck ($LASTEXITCODE -eq 0) 'Actual illustrative HTML exercise regressions pass'
     & (Join-Path $PSScriptRoot 'test_document_targets.ps1')
     Assert-AgentCheck ($LASTEXITCODE -eq 0) 'Independent local-link resolver regressions pass'
     & (Join-Path $PSScriptRoot 'test_document_source_contexts.ps1')

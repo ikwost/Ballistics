@@ -1,0 +1,88 @@
+# Hermetic regressions for observed layout adapter; synthetic metadata is not live schema proof.
+$ErrorActionPreference='Stop'
+$render=Join-Path $PSScriptRoot 'render_all_previews.ps1'
+$coverage=Join-Path $PSScriptRoot 'verify_preview_coverage.ps1'
+$scratch=Join-Path ([IO.Path]::GetTempPath()) ('ballisticspec_preview_tests_'+[guid]::NewGuid().ToString('N'))
+$null=New-Item -ItemType Directory -Path $scratch
+$utf8=[Text.UTF8Encoding]::new($false)
+$global:PreviewCase='good';$global:PreviewCalls=[Collections.Generic.List[object]]::new()
+$checks=0
+function Assert-Preview($ok,$name){$script:checks++;if(-not $ok){throw "FAIL: $name"}}
+function Write-Fixture($dir,$case){
+    $null=New-Item -ItemType Directory -Path $dir -Force
+    $png=Join-Path $dir ('caf'+[char]0xE9+'.png')
+    # Real 48x48 RGBA PNG (transparent fixture), not just a PNG-signature mock.
+    [IO.File]::WriteAllBytes($png,[Convert]::FromBase64String('iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAH0lEQVR4nO3BAQEAAACCIP+vbkhAAQAAAAAAAAAAnRgkMAABbT6bwQAAAABJRU5ErkJggg=='))
+    if($case -eq 'missing'){return}
+    $node=@{name='Button';bounds=@{left=0;top=0;right=48;bottom=48;width=48;height=48};semantics=@{actions='OnClick';role='Button'}}
+    $t=@{previewId='CoveredPreview';methodFQN='fixture.CoveredPreview';densityDpi=160;width=48;height=48;components=@($node)}
+    switch($case){
+        'small' {$node.bounds.right=47;$node.bounds.width=47}
+        'nested-small' {$node.bounds.right=47;$node.bounds.width=47;$t.components=@(@{name='Wrap';bounds=@{left=0;top=0;right=48;bottom=48;width=48;height=48};children=@($node)})}
+        'nested' {$t.components=@(@{name='Wrap';bounds=@{left=0;top=0;right=48;bottom=48;width=48;height=48};children=@($node)})}
+        'density' {$t.Remove('densityDpi')}
+        'bounds' {$node.Remove('bounds')}
+        'invalid-bounds' {$node.bounds.width='48'}
+        'static' {$node.Remove('semantics')}
+        'unsupported' {$t=@{components=@(@{differentChildren=@($node)})}}
+        'traversal' {$node.descendants=@($node.Clone())}
+        'children' {$node.children=@{child=$node.Clone()}}
+        'foreign' {$t.methodFQN='foreign.OtherPreview'}
+        'empty' {$t=@{}}
+    }
+    $json=if($case -eq 'malformed'){'{broken'}else{$t | ConvertTo-Json -Depth 16}
+    [IO.File]::WriteAllText([IO.Path]::ChangeExtension($png,'.json'),$json,$utf8)
+}
+function android {
+    $a=@($args);$global:PreviewCalls.Add($a);$global:LASTEXITCODE=0
+    if($global:PreviewCase -eq ('fail-'+$a[1])){$global:LASTEXITCODE=7;return}
+    if($a[1] -eq 'list'){if($global:PreviewCase -ne 'no-list'){'fixture.CoveredPreview'};return}
+    if($a[1] -eq 'render' -and $global:PreviewCase -ne 'no-image'){
+        $dir=($a | Where-Object {$_ -like '--output=*'}).Substring(9)
+        Write-Fixture $dir $global:PreviewCase
+    }
+}
+try{
+    foreach($case in @('good','nested','static','small','nested-small','missing','malformed','empty','unsupported','traversal','density','bounds','invalid-bounds','children','foreign','no-image','no-list','fail-list','fail-render')){
+        $global:PreviewCase=$case
+        $out=Join-Path $scratch $case
+        # Old/foreign artifacts cannot rescue a fresh empty render.
+        Write-Fixture (Join-Path $out 'stale') 'good'
+        & $render -TargetModule ':feature:shottimer:impl' -OutputDir $out 6>$null
+        $code=$LASTEXITCODE
+        $report=Get-ChildItem $out -Recurse -Filter report.json | Get-Content -Raw | ConvertFrom-Json
+        $good=$case -in @('good','nested','static')
+        Assert-Preview (($code -eq 0) -eq $good) "$case native gate"
+        Assert-Preview (($report.gate -eq 'PASS') -eq $good) "$case report gate"
+        Assert-Preview ($report.physicalAccessibility -eq 'NOT_RUN') "$case physical claim"
+        if($good){Assert-Preview ($report.previews.Count -eq 1) 'Fresh run excludes old PNG';Assert-Preview ($report.previews[0].nodes -gt 0) 'Validated traversal'}
+        if($case -eq 'static'){Assert-Preview ($report.previews[0].layout -eq 'NOT_APPLICABLE' -and $report.previews[0].eligible -eq 0) 'Static applicability distinct from unknown'}
+        if($case -in @('small','nested-small')){Assert-Preview ($report.previews[0].layout -eq 'FAIL' -and $report.previews[0].violations -eq 1) 'Measured violation'}
+        if($case -eq 'missing'){Assert-Preview ($report.previews[0].render -eq 'PASS' -and $report.previews[0].layout -eq 'NOT_RUN') 'Rendering survives missing layout evidence'}
+        if($case -in @('fail-list','fail-render')){Assert-Preview (($report.errors -join ' ') -match 'exit 7') 'Original native failure remains in report'}
+    }
+    $global:PreviewCase='good';$global:PreviewCalls.Clear()
+    $archive=Join-Path $scratch 'archive';Write-Fixture $archive 'static'
+    & $render -SkipRender -OutputDir $archive 6>$null
+    $r=Get-ChildItem $archive -Recurse -Filter report.json | Get-Content -Raw | ConvertFrom-Json
+    Assert-Preview ($LASTEXITCODE -eq 0 -and $r.mode -eq 'ARCHIVE_ONLY' -and -not $r.currentSourceRendered -and $global:PreviewCalls.Count -eq 0) 'Archive cannot claim fresh rendering'
+    $html=Get-ChildItem $archive -Recurse -Filter index.html | Get-Content -Raw -Encoding UTF8
+    Assert-Preview ([Net.WebUtility]::HtmlDecode($html).Contains(('caf'+[char]0xE9+'.png'))) 'Unicode report'
+    & $render -SkipRender -OutputDir (Join-Path $scratch 'empty-archive') 6>$null
+    Assert-Preview ($LASTEXITCODE -eq 1) 'Empty archive cannot pass'
+    & $render -OutputDir (Join-Path $scratch 'absent') -AndroidCli (Join-Path $scratch 'missing-cli') 6>$null
+    Assert-Preview ($LASTEXITCODE -eq 1) 'Absent CLI gate fails'
+    $global:PreviewCalls.Clear()
+    & $render -TargetModule '.?:feature:shottimer:impl@debug' -OutputDir (Join-Path $scratch 'normalized') 6>$null
+    Assert-Preview ($global:PreviewCalls[0][2] -ceq '.?:feature:shottimer:impl@debug') 'Normalized build reference'
+    & $coverage 6>$null
+    Assert-Preview ($LASTEXITCODE -eq 0) 'Coverage mock remains supported'
+    Write-Host "PASS: $checks preview assertions; hermetic observed-schema fixtures"
+}finally{
+    Remove-Item Function:android
+    Remove-Variable PreviewCase,PreviewCalls -Scope Global
+    $resolved=[IO.Path]::GetFullPath($scratch)
+    $temp=[IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\','/')+[IO.Path]::DirectorySeparatorChar
+    if(-not $resolved.StartsWith($temp,[StringComparison]::OrdinalIgnoreCase) -or [IO.Path]::GetFileName($resolved) -notmatch '^ballisticspec_preview_tests_[a-f0-9]{32}$'){throw 'Unsafe fixture cleanup'}
+    Remove-Item -LiteralPath $resolved -Recurse -Force
+}

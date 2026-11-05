@@ -1,0 +1,53 @@
+android.exe : Build log: C:\Users\ikwos\AppData\Local\Temp\build-log-15899039944905473420.log
+At line:2 char:1
++ & 'C:\Program Files\Android\Android Studio\plugins\android\resources\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Build log: C:\U...44905473420.log:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticAnimatedCounterKt.BallisticAnimatedCounter_Nominal_Preview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecAutoResizeTextKt.BallisticSpecAutoResizeTextDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecAutoResizeTextKt.BallisticSpecAutoResizeTextLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecBottomSheetKt.BallisticSpecBottomSheetDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecBottomSheetKt.BallisticSpecBottomSheetLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButtonKt.BallisticSpecButtonDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButtonKt.BallisticSpecButtonLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCardKt.BallisticSpecCard_Content_Preview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCardKt.BallisticSpecStatCardDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCardKt.BallisticSpecStatCardLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecChipKt.BallisticSpecChipDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecChipKt.BallisticSpecChipLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecDialogKt.BallisticSpecDialogDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecDialogKt.BallisticSpecDialogLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecEmptyStateKt.BallisticSpecEmptyStateDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecEmptyStateKt.BallisticSpecEmptyStateLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecNavigationDrawerItemKt.BallisticSpecDrawerExpandableItem_Expanded_Preview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecNavigationDrawerItemKt.BallisticSpecDrawerItem_Active_Preview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecNoticeBannerKt.BallisticSpecNoticeBannerDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecNoticeBannerKt.BallisticSpecNoticeBannerLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSectionKt.BallisticSpecSectionDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSectionKt.BallisticSpecSectionLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSegmentedControlKt.BallisticSpecSegmentedControlDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSegmentedControlKt.BallisticSpecSegmentedControlLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSegmentedControlRowKt.BallisticSpecSegmentedControlRowDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSegmentedControlRowKt.BallisticSpecSegmentedControlRowLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSelectionRowKt.BallisticSpecSelectionRowDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSelectionRowKt.BallisticSpecSelectionRowLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSliderKt.BallisticSpecSliderDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSliderKt.BallisticSpecSliderLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSnackbarKt.BallisticSpecSnackbarDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSnackbarKt.BallisticSpecSnackbarErrorPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSnackbarKt.BallisticSpecSnackbarLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSwitchRowKt.BallisticSpecSwitchRow_Toggle_Preview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTagKt.BallisticSpecTagDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTagKt.BallisticSpecTagLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextFieldKt.BallisticSpecTextFieldDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextFieldKt.BallisticSpecTextFieldLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTopAppBarKt.BallisticSpecTopAppBarDarkPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTopAppBarKt.BallisticSpecTopAppBarLightPreview
+com.eli.ballisticspec.core.designsystem.ui.components.BallisticUnitTextFieldKt.BallisticUnitTextField_DraftRejection_Preview
+com.eli.ballisticspec.core.designsystem.ui.components.Phase4SegmentedControlPreviewsKt.SegmentsArabicFirstPreview
+com.eli.ballisticspec.core.designsystem.ui.components.Phase4SegmentedControlPreviewsKt.SegmentsArabicLastPreview
+com.eli.ballisticspec.core.designsystem.ui.components.SegmentedControlReadinessPreviewsKt.SegmentsArabicPreview
+com.eli.ballisticspec.core.designsystem.ui.components.SegmentedControlReadinessPreviewsKt.SegmentsGermanPreview
+com.eli.ballisticspec.core.designsystem.ui.components.SegmentedControlReadinessPreviewsKt.SegmentsLargeFontPreview

@@ -1,0 +1,18 @@
+{
+  "source": "docs/interactive-guide.html",
+  "sha256": "3dbf2da8c21904dc9849ef6feb2fdf79a8b2e9d8f27b4f97869bfd4abee0d3aa",
+  "results": [
+    {
+      "case": "nonexistent-resource",
+      "fullGateClaim": true,
+      "invalidType": false,
+      "groundedClaim": true
+    },
+    {
+      "case": "valid-project-type",
+      "fullGateClaim": false,
+      "invalidType": true,
+      "groundedClaim": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+python.exe : ........................................
+At line:2 char:388
++ ... _guides.py; & ./.venv-docs/Scripts/python.exe -B -m unittest discover ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (........................................:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 40 tests in 2.344s
+
+OK

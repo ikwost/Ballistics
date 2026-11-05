@@ -1025,6 +1025,7 @@
   </style>
 </head>
 <body>
+<aside style="padding:16px;border:2px solid #888">Optional human view. Examples and traces are simulated; token figures are illustrative estimates. Canonical contracts govern. The pasted-text exercise cannot validate YAML, original UTF-8 bytes, checkout paths, or complete gates. Run <code>scripts/agent/verify_docs.ps1</code>; review <a href="agent-workflows.md">agent workflows</a>.</aside>
 
   <!-- Toast -->
   <div id="toast" class="toast">
@@ -1131,7 +1132,7 @@
           <div class="arch-node" onclick="showNodeDetail('skill-ballistics')">
             <div class="arch-node-name">ballistic-table</div>
             <div class="arch-node-path">.agents/skills/ballistic-table</div>
-            <div class="arch-node-desc">Exterior trajectory calculations, G1/G7 drag, ammo presets, table unit overrides.</div>
+            <div class="arch-node-desc">G1-scaled trajectory table, ammo presets and local unit overrides; see canonical contract.</div>
           </div>
           <div class="arch-node" onclick="showNodeDetail('skill-timer')">
             <div class="arch-node-name">shot-timer</div>
@@ -1413,7 +1414,7 @@
             <li><strong>Layered Rules First:</strong> <code>AGENTS.md</code> & <code>llms.txt</code> lock constraints, zero-grep protocols, and module boundaries before code is touched.</li>
             <li><strong>Targeted Skill Triggers:</strong> Only 1 matching skill file (~30 lines) loads, immediately pointing to the exact OKF contract.</li>
             <li><strong>Contract Grounding Before Code:</strong> Reads the curated OKF document in <code>docs/</code> first, locking in shipped behavior and open <code>APP-*</code> gaps.</li>
-            <li><strong>Two-Phase PSI Retrieval:</strong> Uses JetBrains PSI index: signatures first (Phase 1), exact function body second (Phase 2). 96% token savings!</li>
+            <li><strong>Two-Phase PSI Retrieval:</strong> Uses JetBrains PSI index: signatures first (Phase 1), exact function body second (Phase 2). Context figures in this guide are illustrative estimates, not measured savings.</li>
             <li><strong>Strict Concurrency Lock:</strong> Enforces exactly 1 writer at a time, bounded by subagent role instructions and verified by automated PowerShell gates.</li>
           </ul>
         </div>
@@ -1575,7 +1576,7 @@
               <code>render_all_previews.ps1</code> leverages the Android CLI to render all <code>@Preview</code> composables across <strong>4 mandatory permutations</strong>:
             </p>
             <ul style="color:var(--text-muted);font-size:0.86rem;padding-left:18px;margin-top:8px;display:flex;flex-direction:column;gap:6px;">
-              <li><strong style="color:var(--cyan)">Compact Mobile (360dp width):</strong> Verifies touch targets &ge; 48dp and no horizontal text truncation.</li>
+              <li><strong style="color:var(--cyan)">Compact Mobile (360dp width):</strong> Inspect layout and text truncation; preview layout bounds do not prove effective physical touch targets.</li>
               <li><strong style="color:var(--cyan)">Expanded Tablet (840dp width):</strong> Verifies adaptive pane layout transitions.</li>
               <li><strong style="color:var(--cyan)">Dark Theme & Contrast:</strong> Verifies tactical HUD visibility under OLED dark theme tokens.</li>
               <li><strong style="color:var(--cyan)">Right-to-Left (RTL Layouts):</strong> Verifies physical reticle canvas coordinates don't invert under Arabic/Hebrew.</li>
@@ -1712,7 +1713,7 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
                 <td><code style="color:var(--cyan)">ADR-001</code></td>
                 <td>MVI Architecture & State Management</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>TargetViewModelTest</code></td>
+                <td><code>TargetAnalysisViewModelTest</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-002</code></td>
@@ -1724,49 +1725,49 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
                 <td><code style="color:var(--cyan)">ADR-003</code></td>
                 <td>Offline-First Room Data Layer & SSOT</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>ProfileDaoTest</code></td>
+                <td><code>ProfileNameMigrationTest</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-004</code></td>
                 <td>Unit System SSOT & US-Locale Formatting</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>UnitConversionEngineTest</code></td>
+                <td><code>UnitConverterUtilTest</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-005</code></td>
                 <td>Target Analysis Canvas Coordinate Transformations</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>TargetCoordinateTransformTest</code></td>
+                <td><code>TargetImageCoordinateUtilTest</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-006</code></td>
                 <td>Exterior Ballistics Engine & Drag Formulations</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>ExteriorBallisticsEngineBenchmarkTest</code></td>
+                <td><code>BallisticTrajectoryMathTest</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-007</code></td>
                 <td>Jetpack Navigation 3 & Scene Transitions</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>NavigationDestinationRouteTest</code></td>
+                <td><code>HitFactorRouteReentryTest</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-008</code></td>
                 <td>Shot Timer DSP & Acoustic Threshold Detection</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>AcousticShotDetectorEngineTest</code></td>
+                <td><code>ShotDetectorTest</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-009</code></td>
                 <td>Hit Factor USPSA/IPSC Scoring Rules</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>HitFactorScoringEngineTest</code></td>
+                <td><code>HitFactorUseCasesTest</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-010</code></td>
                 <td>Sniper Mode HUD & Real-time WEZ Solver</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>SniperHudSolverEngineTest</code></td>
+                <td><code>SniperBallisticsSolverTest</code></td>
               </tr>
             </tbody>
           </table>
@@ -1866,10 +1867,10 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
     <!-- ========================================== -->
     <div id="tab-linter" class="tab-pane">
       <div class="section-header">
-        <h2 class="section-title"><span>🔬</span> Live OKF Frontmatter & Doc Linter</h2>
+        <h2 class="section-title"><span>🔬</span> Illustrative Frontmatter Text Exercise</h2>
         <p class="section-desc">
-          Test documents against the exact rules enforced by <code style="color:var(--cyan)">verify_docs.ps1</code> and <code style="color:var(--cyan)">verify_okf.ps1</code>.
-          Experiment with editing YAML metadata, sources, BOM characters, or broken links below to watch the validator react in real-time.
+          This simplified text exercise is not the authoritative gate. Run <code style="color:var(--cyan)">verify_docs.ps1</code> and <code style="color:var(--cyan)">verify_okf.ps1</code>.
+          It checks a few text patterns only; YAML validity, file bytes, checkout links and grounding require local validators.
         </p>
       </div>
 
@@ -1886,7 +1887,7 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
           <textarea id="linterInput" class="linter-editor" spellcheck="false" oninput="runLiveLinter()"></textarea>
         </div>
         <div>
-          <label style="display:block;font-size:0.85rem;color:var(--text-dim);margin-bottom:6px;font-weight:700;">VERIFICATION DIAGNOSTICS (scripts/agent/verify_docs.ps1):</label>
+          <label style="display:block;font-size:0.85rem;color:var(--text-dim);margin-bottom:6px;font-weight:700;">ILLUSTRATIVE TEXT DIAGNOSTICS (not local validator execution):</label>
           <div id="linterOutput" class="linter-output">
             <!-- Output dynamically generated -->
           </div>
@@ -1942,7 +1943,7 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
             </tr>
             <tr>
               <td><strong>Hermetic Test Runner</strong></td>
-              <td><span class="cmd-badge" onclick="copyCmd('& ./scripts/agent/run_test.ps1 -Class TargetViewModelTest -q')">& ./scripts/agent/run_test.ps1 -Class &lt;Class&gt; -q 📋</span></td>
+              <td><span class="cmd-badge" onclick="copyCmd('& ./scripts/agent/run_test.ps1 -Class TargetAnalysisViewModelTest -q')">& ./scripts/agent/run_test.ps1 -Class &lt;Class&gt; -q 📋</span></td>
               <td>Runs hermetic class-filtered unit tests. Supports -Plan dry-run to verify task selection without launching Gradle.</td>
               <td><span class="badge badge-emerald">Exit 0</span></td>
             </tr>
@@ -2011,8 +2012,8 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         modules: [":feature:ballistics:api", ":feature:ballistics:impl", ":core:domain"],
         package: "com.eli.ballisticspec.ui.ballistics",
         contract: "docs/features/ballistic-table.md",
-        constraints: "Keep table overrides local; normalize velocity by declared unit; read parameter validation before changing bounds; do not leak solver contracts.",
-        gates: ["run_test.ps1 -Class ExteriorBallisticsEngineBenchmarkTest", "verify_preview_coverage.ps1"]
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements.",
+        gates: ["run_test.ps1 -Class BallisticTrajectoryMathTest", "verify_preview_coverage.ps1"]
       },
       {
         id: "shot-timer",
@@ -2022,8 +2023,8 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         modules: [":feature:shottimer:api", ":feature:shottimer:impl"],
         package: "com.eli.ballisticspec.shottimer",
         contract: "docs/features/shot-timer.md",
-        constraints: "Preserve recording/service cleanup, monotonic timing (System.nanoTime), audio-format fallback (PCM 16-bit 44.1/48kHz), and payload handoff.",
-        gates: ["run_test.ps1 -Class AcousticShotDetectorEngineTest", "verify_docs.ps1"]
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements.",
+        gates: ["run_test.ps1 -Class ShotDetectorTest", "verify_docs.ps1"]
       },
       {
         id: "sniper-mode",
@@ -2033,8 +2034,8 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         modules: [":feature:sniper:api", ":feature:sniper:impl", ":core:domain"],
         package: "com.eli.ballisticspec.feature.sniper",
         contract: "docs/features/sniper-mode.md",
-        constraints: "Keep solver units explicit; reticle physical under RTL; follow dialog return routes; keep explicit android.permission.INTERNET for weather.",
-        gates: ["run_test.ps1 -Class SniperHudSolverEngineTest", "render_all_previews.ps1 -TargetModule :feature:sniper:impl"]
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements.",
+        gates: ["run_test.ps1 -Class SniperBallisticsSolverTest", "render_all_previews.ps1 -TargetModule :feature:sniper:impl"]
       },
       {
         id: "target-analysis",
@@ -2044,8 +2045,8 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         modules: [":feature:target:api", ":feature:target:impl"],
         package: "com.eli.ballisticspec.ui.target",
         contract: "docs/features/target-analysis.md",
-        constraints: "Preserve image/display coordinate conversions and dirty state; inspect fresh UI bounds before interacting with impacts.",
-        gates: ["run_test.ps1 -Class TargetCoordinateTransformTest", "dump_ui.ps1"]
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements.",
+        gates: ["run_test.ps1 -Class TargetImageCoordinateUtilTest", "dump_ui.ps1"]
       },
       {
         id: "hit-factor",
@@ -2055,8 +2056,8 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         modules: [":feature:hitfactor:api", ":feature:hitfactor:impl", ":core:model", ":core:domain"],
         package: "com.eli.ballisticspec.feature.hitfactor",
         contract: "docs/features/hit-factor.md",
-        constraints: "Keep scoring in model/domain layers and guard tactical divisions; use rendered accessibility descriptions, not raw keys.",
-        gates: ["run_test.ps1 -Class HitFactorScoringEngineTest", "verify_strings.ps1"]
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements.",
+        gates: ["run_test.ps1 -Class HitFactorUseCasesTest", "verify_strings.ps1"]
       },
       {
         id: "favorites-profiles",
@@ -2066,8 +2067,8 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         modules: [":feature:favorites:api", ":feature:favorites:impl"],
         package: "com.eli.ballisticspec.ui.favorites",
         contract: "docs/features/favorites-profiles.md",
-        constraints: "Route saves and selection through current domain use cases; preserve dirty-form confirmation and Locale.US numeric parsing.",
-        gates: ["run_test.ps1 -Class ProfileDaoTest", "query_db.ps1"]
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements.",
+        gates: ["run_test.ps1 -Class ProfileNameMigrationTest", "query_db.ps1"]
       },
       {
         id: "settings-prefs",
@@ -2077,8 +2078,8 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         modules: [":feature:settings:api", ":feature:settings:impl"],
         package: "com.eli.ballisticspec.ui.settings",
         contract: "docs/features/settings-prefs.md",
-        constraints: "Keep granular dimensions independent and table overrides transient; sequential synchronization across the 4 primary unit fields.",
-        gates: ["run_test.ps1 -Class UnitConversionEngineTest", "verify_docs.ps1"]
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements.",
+        gates: ["run_test.ps1 -Class UnitConverterUtilTest", "verify_docs.ps1"]
       },
       {
         id: "mvi-architecture",
@@ -2088,8 +2089,8 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         modules: [":feature:*:impl", ":core:domain", ":core:model", ":core:ui", ":app"],
         package: "com.eli.ballisticspec",
         contract: "docs/architecture/mvi-architecture.md",
-        constraints: "Kotlin 2.4 explicit backing fields (field =); 2-tier combine/stateIn; consumable one-off UI messages; Koin DI modules.",
-        gates: ["run_test.ps1 -Class TargetViewModelTest", "verify_module_boundaries.ps1"]
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements.",
+        gates: ["run_test.ps1 -Class TargetAnalysisViewModelTest", "verify_module_boundaries.ps1"]
       },
       {
         id: "data-layer",
@@ -2099,8 +2100,8 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         modules: [":core:data", ":core:domain", ":core:model"],
         package: "com.eli.ballisticspec.data",
         contract: "docs/architecture/data-layer.md",
-        constraints: "Room DB is Single Source of Truth (SSOT); Typed JSON DataStore; explicit AutoMigration / manual migration test validation.",
-        gates: ["run_test.ps1 -Class DatabaseMigrationTest", "query_db.ps1"]
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements.",
+        gates: ["run_test.ps1 -Class TargetDatabaseMigrationTest", "query_db.ps1"]
       },
       {
         id: "design-system",
@@ -2110,7 +2111,7 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         modules: [":core:designsystem", ":core:ui", ":core:common"],
         package: "com.eli.ballisticspec.core.designsystem",
         contract: "docs/architecture/design-system.md",
-        constraints: "Centralize user-visible strings in core/common; ensure 48dp touch targets and high-contrast night theme tokens.",
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements.",
         gates: ["verify_strings.ps1", "render_all_previews.ps1"]
       },
       {
@@ -2121,8 +2122,8 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         modules: [":app", ":core:navigation", ":core:designsystem", ":feature:*:api"],
         package: "com.eli.ballisticspec.ui.navigation",
         contract: "docs/architecture/ui-navigation.md",
-        constraints: "Keep deep link URIs (app://*) mapped to type-safe NavKey destinations; preserve Predictive Back handlers.",
-        gates: ["verify_docs.ps1 (App Registry check)", "run_test.ps1 -Class NavigationDestinationRouteTest"]
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements.",
+        gates: ["verify_docs.ps1 (App Registry check)", "run_test.ps1 -Class HitFactorRouteReentryTest"]
       }
     ];
 
@@ -2249,7 +2250,7 @@ intents:
         badge: "Feature Skill",
         icon: "🎯",
         desc: "Operational entry point for Sniper HUD, reticle presentation, real-time ballistics solver, environmental inputs, WEZ, truing, and match stages.",
-        meta: "<strong>Modules:</strong> :feature:sniper:api, :feature:sniper:impl, :core:domain<br><strong>Contracts:</strong> docs/features/sniper-mode.md, docs/features/match-management.md<br><strong>Gates:</strong> run_test.ps1 -Class SniperHudSolverEngineTest, render_all_previews.ps1",
+        meta: "<strong>Modules:</strong> :feature:sniper:api, :feature:sniper:impl, :core:domain<br><strong>Contracts:</strong> docs/features/sniper-mode.md, docs/features/match-management.md<br><strong>Gates:</strong> run_test.ps1 -Class SniperBallisticsSolverTest, render_all_previews.ps1",
         codeTitle: ".agents/skills/sniper-mode/SKILL.md",
         code: `---
 name: sniper-mode
@@ -2284,7 +2285,7 @@ Application Kotlin, XML, Gradle files, and schemas remain read-only during docum
         code: `---
 type: Feature
 title: Ballistic Trajectory Table
-description: Trajectory calculations, G1/G7 drag curves, and local unit overrides.
+description: Trajectory calculations, G1-scaled trajectory table, and local unit overrides.
 tags: [ballistics, trajectory, exterior-ballistics]
 sources:
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateTrajectoryUseCase.kt
@@ -2543,7 +2544,7 @@ NEVER run unfiltered Gradle test tasks.`
           rationale: "Assigns 'test-engineer' to write hermetic synthetic audio unit tests.",
           failure: "Agent tests on live microphone instead of hermetic synthetic frames.",
           snippetType: "Role Spec",
-          snippet: `role_id: test-engineer\nGate: run_test.ps1 -Class AcousticShotDetectorEngineTest -q`
+          snippet: `role_id: test-engineer\nGate: run_test.ps1 -Class ShotDetectorTest -q`
         },
         {
           index: 7,
@@ -2736,10 +2737,10 @@ NEVER run unfiltered Gradle test tasks.`
           timing: "Role Assumption",
           tokenCost: 220,
           naiveCost: 1200,
-          rationale: "Requires test-engineer to run hermetic DatabaseMigrationTest.",
+          rationale: "Requires test-engineer to run hermetic TargetDatabaseMigrationTest.",
           failure: "Unverified migration causes runtime SQLiteException on app upgrade.",
           snippetType: "Role Spec",
-          snippet: `role_id: test-engineer\nGate: run_test.ps1 -Class DatabaseMigrationTest -q`
+          snippet: `role_id: test-engineer\nGate: run_test.ps1 -Class TargetDatabaseMigrationTest -q`
         },
         {
           index: 7,
@@ -2949,12 +2950,12 @@ NEVER run unfiltered Gradle test tasks.`
           title: "Run Verification Harnesses",
           desc: "Agent executes hermetic unit tests and Compose preview rendering without guessing UI state.",
           actions: [
-            "& ./scripts/agent/run_test.ps1 -Class SniperHudSolverEngineTest -q -> PASS",
+            "& ./scripts/agent/run_test.ps1 -Class SniperBallisticsSolverTest -q -> PASS",
             "& ./scripts/agent/render_all_previews.ps1 -TargetModule :feature:sniper:impl -> PASS",
             "Inspects rendered PNG evidence under build/previews/sniper/"
           ],
           codeTitle: "verification-results.log",
-          code: `PS> & ./scripts/agent/run_test.ps1 -Class SniperHudSolverEngineTest -q
+          code: `PS> & ./scripts/agent/run_test.ps1 -Class SniperBallisticsSolverTest -q
 PASS: 18 tests completed in 2.4s. Exit Code: 0.
 
 PS> & ./scripts/agent/render_all_previews.ps1 -TargetModule :feature:sniper:impl
@@ -3007,7 +3008,7 @@ Task completed with full evidence and zero regressions.`
           desc: "DSP audio algorithms require mathematical verification and hermetic unit tests.",
           actions: ["Audits DSP filter coefficient equations", "Prepares synthetic WAV test inputs"],
           codeTitle: "role-assignment.json",
-          code: `{ "role": "test-engineer", "target": "AcousticShotDetectorEngineTest" }`
+          code: `{ "role": "test-engineer", "target": "ShotDetectorTest" }`
         },
         {
           phase: "Phase 4: PSI Navigation & Code Modification",
@@ -3023,9 +3024,9 @@ Task completed with full evidence and zero regressions.`
           badge: "Gate Execution",
           title: "Run Hermetic DSP Tests",
           desc: "Executes unit tests against synthetic audio frames.",
-          actions: ["& ./scripts/agent/run_test.ps1 -Class AcousticShotDetectorEngineTest -q -> PASS"],
+          actions: ["& ./scripts/agent/run_test.ps1 -Class ShotDetectorTest -q -> PASS"],
           codeTitle: "test-run.log",
-          code: `PASS: AcousticShotDetectorEngineTest (12 test cases, 0 buffer drops)`
+          code: `PASS: ShotDetectorTest (12 test cases, 0 buffer drops)`
         },
         {
           phase: "Phase 6: PR Impact & Final Gate",
@@ -3119,7 +3120,7 @@ Task completed with full evidence and zero regressions.`
           desc: "Database migrations require automated schema comparison tests.",
           actions: ["Single writer on :core:data", "Generates MigrationTestHelper fixture"],
           codeTitle: "role.json",
-          code: `{ "role": "test-engineer", "testClass": "AppDatabaseMigrationTest" }`
+          code: `{ "role": "test-engineer", "testClass": "TargetDatabaseMigrationTest" }`
         },
         {
           phase: "Phase 4: Entity & Migration Implementation",
@@ -3135,9 +3136,9 @@ Task completed with full evidence and zero regressions.`
           badge: "Gate Execution",
           title: "Execute Migration Tests & DB Query Check",
           desc: "Validates migration without data loss.",
-          actions: ["& ./scripts/agent/run_test.ps1 -Class AppDatabaseMigrationTest -q -> PASS", "& ./scripts/agent/query_db.ps1 -Query 'PRAGMA table_info(target_sessions);' -> PASS"],
+          actions: ["& ./scripts/agent/run_test.ps1 -Class TargetDatabaseMigrationTest -q -> PASS", "& ./scripts/agent/query_db.ps1 -Query 'PRAGMA table_info(target_sessions);' -> PASS"],
           codeTitle: "migration-test.log",
-          code: `PASS: AppDatabaseMigrationTest (migrated v3 to v4, validated 5 tables)`
+          code: `PASS: TargetDatabaseMigrationTest (migrated v3 to v4, validated 5 tables)`
         },
         {
           phase: "Phase 6: PR Impact & Final Gate",
@@ -3350,7 +3351,7 @@ status: stable
 
 Referenced string: R.string.shottimer_armed_status
 Referenced helper: scripts/agent/verify_docs.ps1
-Referenced test class in ADR: -Class "AcousticShotDetectorEngineTest"
+Referenced test class in ADR: -Class "ShotDetectorTest"
 `,
       "missing-source": `---
 type: Feature
@@ -3408,7 +3409,7 @@ status: stable
       if (content.charCodeAt(0) === 0xFEFF) {
         problems.push("Byte Order Mark (BOM) detected! BallisticSpec requires strict UTF-8 without BOM.");
       } else {
-        successes.push("Text Hygiene: Strict UTF-8 without BOM confirmed.");
+        successes.push("Text Hygiene: No U+FEFF at start of pasted text; original file encoding is not inspected.");
       }
 
       // 2. Frontmatter check
@@ -3420,10 +3421,10 @@ status: stable
         const fm = fmMatch[1];
 
         // type
-        if (!fm.match(/^type:\s*(Feature|Architecture|Reference|Playbook|Audit|Report)\b/m)) {
-          problems.push("Missing or invalid 'type'. Allowed OKF types: Feature, Architecture, Reference, Playbook, Audit, Report.");
+        if (!fm.match(/^type:[ \t]*[^\s]+/m)) {
+          problems.push("Missing nonempty type (portable OKF allows custom types).");
         } else {
-          successes.push("OKF Portable Spec: 'type' is valid.");
+          successes.push("Nonempty type text present; this is not a YAML parser.");
         }
 
         // title
@@ -3444,14 +3445,14 @@ status: stable
         if (!fm.match(/^tags:\s*\[.+\]/m)) {
           problems.push("Project Profile Policy: Missing required tags array (e.g., tags: [tag1, tag2]).");
         } else {
-          successes.push("Project Profile: 'tags' array verified.");
+          successes.push("Project Profile: 'tags' text pattern matched.");
         }
 
         // sources
         if (!fm.match(/sources:\s*\r?\n\s+-\s+resource:\s*\S+/m)) {
           problems.push("Project Profile Policy: Missing non-empty 'sources:' list citing valid repo code/resource files.");
         } else {
-          successes.push("Project Profile: Grounded 'sources:' entry confirmed.");
+          successes.push("Project Profile: A sources entry is present; checkout grounding is not checked.");
         }
 
         // status
@@ -3464,12 +3465,12 @@ status: stable
 
       // Render output
       if (problems.length > 0) {
-        output.innerHTML += `<div class="lint-item lint-error"><span>❌</span> <div><strong>${problems.length} Validation Gate Errors Found:</strong></div></div>`;
+        output.innerHTML += `<div class="lint-item lint-error"><span>❌</span> <div><strong>${problems.length} Illustrative text issues found:</strong></div></div>`;
         problems.forEach(p => {
           output.innerHTML += `<div class="lint-item lint-error"><span>•</span> <div>${p}</div></div>`;
         });
       } else {
-        output.innerHTML += `<div class="lint-item lint-pass"><span>✔</span> <div><strong>OKF & Documentation Gate Passed cleanly!</strong> 0 errors.</div></div>`;
+        output.innerHTML += `<div class="lint-item lint-pass"><span>✔</span> <div><strong>Illustrative text checks found no issues; authoritative validation NOT_RUN.</strong> 0 errors.</div></div>`;
       }
 
       successes.forEach(s => {
@@ -3579,7 +3580,7 @@ status: stable
         modules: ":feature:sniper:api, :feature:sniper:impl, :core:domain",
         contract: "docs/features/sniper-mode.md",
         trigger: "Use when changing the Sniper Mode HUD, solver interfaces, reticle presentation...",
-        constraints: "Reticle canvas math must remain physical under RTL; explicit solver units."
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements."
       },
       {
         skill: "ballistic-table",
@@ -3588,7 +3589,7 @@ status: stable
         modules: ":feature:ballistics:api, :feature:ballistics:impl, :core:domain",
         contract: "docs/features/ballistic-table.md",
         trigger: "Use when changing exterior trajectory calculations, ammo presets, table overrides...",
-        constraints: "Normalize velocity by declared unit; do not imply sniper-solver contract."
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements."
       },
       {
         skill: "shot-timer",
@@ -3597,7 +3598,7 @@ status: stable
         modules: ":feature:shottimer:api, :feature:shottimer:impl",
         contract: "docs/features/shot-timer.md",
         trigger: "Use when changing acoustic shot detection, recording lifecycle, split timing...",
-        constraints: "Preserve AudioRecord cleanup, monotonic timing (System.nanoTime), PCM 16-bit 44.1/48kHz."
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements."
       },
       {
         skill: "hit-factor",
@@ -3606,7 +3607,7 @@ status: stable
         modules: ":feature:hitfactor:api, :feature:hitfactor:impl, :core:model",
         contract: "docs/features/hit-factor.md",
         trigger: "Use when changing Hit Factor calculation, Major/Minor scoring, tactical insights...",
-        constraints: "Keep scoring in model/domain layers; guard tactical divisions against zero."
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements."
       },
       {
         skill: "target-analysis",
@@ -3615,7 +3616,7 @@ status: stable
         modules: ":feature:target:api, :feature:target:impl",
         contract: "docs/features/target-analysis.md",
         trigger: "Use when changing target-photo workflows, calibration, impact marking, perspective crop...",
-        constraints: "Preserve image-to-screen coordinate transforms and dirty state."
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements."
       },
       {
         skill: "favorites-profiles",
@@ -3624,7 +3625,7 @@ status: stable
         modules: ":feature:favorites:api, :feature:favorites:impl",
         contract: "docs/features/favorites-profiles.md",
         trigger: "Use when changing saved firearm/ammunition profiles, Favorites forms, active selection...",
-        constraints: "Route saves through domain use cases; preserve dirty-form confirmation and Locale.US parsing."
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements."
       },
       {
         skill: "data-layer",
@@ -3633,7 +3634,7 @@ status: stable
         modules: ":core:data, :core:domain, :core:model",
         contract: "docs/architecture/data-layer.md",
         trigger: "Use when changing persistence, Room entities, DAOs, migrations, DataStore...",
-        constraints: "Room DB is Single Source of Truth; Typed JSON DataStore; explicit migration tests."
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements."
       },
       {
         skill: "ui-navigation",
@@ -3642,7 +3643,7 @@ status: stable
         modules: ":app, :core:navigation, :feature:*:api",
         contract: "docs/architecture/ui-navigation.md",
         trigger: "Use when changing the app drawer, deep links, Navigation3 NavKey destinations...",
-        constraints: "Keep deep link URIs mapped to type-safe NavKey destinations; handle Predictive Back."
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements."
       },
       {
         skill: "design-system",
@@ -3651,7 +3652,7 @@ status: stable
         modules: ":core:designsystem, :core:ui, :core:common",
         contract: "docs/architecture/design-system.md",
         trigger: "Use when changing Material3 theme, tokens, shared components, or strings...",
-        constraints: "Centralize user-visible strings in core/common; ensure 48dp touch targets."
+        constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements."
       }
     ];
 

@@ -1,0 +1,50 @@
+{
+  "cli_version": "1.1.16717390",
+  "discovery": {
+    "command": "android preview list '.?:core:designsystem@debug'",
+    "native_exit": 0,
+    "artifact": "cli-list.txt"
+  },
+  "render": {
+    "command": "android preview render '.?:core:designsystem@debug' --fqn=com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButtonKt.BallisticSpecButtonDarkPreview --component-tree --output=artifacts/sdd-implementation-20261105/live-preview",
+    "native_exit": 0,
+    "artifact": "cli-render.txt",
+    "image": "live-preview/com/eli/ballisticspec/core/designsystem/ui/components/BallisticSpecButtonKt/BallisticSpecButtonDarkPreview_0.png",
+    "tree": "live-preview/com/eli/ballisticspec/core/designsystem/ui/components/BallisticSpecButtonKt/BallisticSpecButtonDarkPreview_0.json"
+  },
+  "configuration": {
+    "previewId": "BallisticSpecButtonDarkPreview",
+    "methodFQN": "com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButtonKt.BallisticSpecButtonDarkPreview",
+    "width": 584,
+    "height": 210,
+    "densityDpi": 420,
+    "fontScale": 1.0,
+    "uiMode": 0,
+    "deviceId": "medium_phone"
+  },
+  "png_ihdr_dimensions": [
+    584,
+    210
+  ],
+  "layout_screen": {
+    "command": "render_all_previews.ps1 -SkipRender -OutputDir artifacts/sdd-implementation-20261105/live-preview",
+    "native_exit": 1,
+    "report": "live-preview/run-99d6ad282bb84b62afc4a791e35986ad/report.json",
+    "result": {
+      "image": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\artifacts\\sdd-implementation-20261105\\live-preview\\com\\eli\\ballisticspec\\core\\designsystem\\ui\\components\\BallisticSpecButtonKt\\BallisticSpecButtonDarkPreview_0.png",
+      "render": "ARCHIVE_PRESENT",
+      "layout": "FAIL",
+      "nodes": 23,
+      "eligible": 2,
+      "evaluated": 2,
+      "violations": 2,
+      "reason": "Observed layout bounds only; metadata density; 48dp screen",
+      "physicalAccessibility": "NOT_RUN"
+    }
+  },
+  "visual_inspection": {
+    "status": "PASS",
+    "scope": "One produced image inspected: Save Profile and Cancel visible, no obvious cropping. No claim of correct theme, all variants, effective touch regions or runtime behavior."
+  },
+  "schema_limit": "One observed CLI layout shape, not a complete published schema guarantee. Pixel interpretation is inferred from PNG/root dimensions; DPI is from metadata. Physical accessibility NOT_RUN."
+}

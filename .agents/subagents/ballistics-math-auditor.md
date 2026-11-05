@@ -14,3 +14,5 @@ Read the [shared workflow](../../docs/agent-workflows.md) and use its completion
 - Do not infer RK4, Double precision, humidity effects, or accuracy from old requirements.
 - Before numerical changes, record reproducible reference dataset, source/version, inputs, units, expected outputs, supported range, absolute tolerance near zero, and relative tolerance elsewhere. The former universal +/-0.05% threshold has no pinned repository fixture and is not a verified accuracy guarantee.
 - Execute specified benchmark through run_test.ps1. If evidence is unavailable, report numerical accuracy as NOT_RUN and leave implementation unchanged; nominal invariants are not benchmarks.
+
+Verification selection and readiness follow the [canonical change policy](../../docs/agent-workflows.md#proportionate-change-verification).

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "comparison_base": "39698b267b8af0ef6f4735924ffe23f129a71e4e",
+  "review": "Pending independent implementation review; this author selection is not approval.",
+  "groups": [
+    {
+      "paths": [
+        "docs/*",
+        ".agents/*",
+        "scripts/*",
+        ".github/*",
+        "artifacts/sdd-reaudit-20261105/*",
+        "artifacts/sdd-implementation-20261105/*"
+      ],
+      "reason": "Authorized verification tooling and policy pilot; application inputs are read-only. Review canonical claims, helper failures, HTML parity, and full changed-path disposition. Preserve historical audit bytes.",
+      "checks": [
+        "manual-review",
+        "contract-review",
+        "docs",
+        "helpers",
+        "okf-tests",
+        "html-inventory",
+        "selector-plans"
+      ],
+      "deadline": "merge"
+    }
+  ]
+}

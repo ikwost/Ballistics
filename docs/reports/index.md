@@ -8,6 +8,10 @@
 
 * [Pre-release database reset and preservation policy](database-prerelease-policy.md) - Defines disposable development database versions and the first preserved schema baseline with real-file verification.
 
+## Implementation Plan
+
+* [SDD verification re-audit and change plan](sdd-verification-change-plan.md) - Records the documentation re-audit and proposes evidence-safe, scoped review and verification gates.
+
 ## Implementation Report
 
 * [Independent HUD atmosphere unit preferences](atmosphere-unit-preferences.md) - Records independent atmosphere readouts and canonical draft and control preservation.
@@ -22,6 +26,7 @@
 * [Phase 4 application and presentation repair](phase4-application-repair.md) - Records explicit weather permission, localized turret copy and bounded UI repair verification.
 * [Completed implementation and validation record](remaining-implementation-execution.md) - Records completed implementation, qualified validation and retained evidence provenance.
 * [MV temperature and saved profile mass readouts](remaining-unit-readouts.md) - Records independent display units with unchanged canonical data and qualified host evidence.
+* [SDD verification tooling implementation](sdd-verification-implementation.md) - Records the bounded documentation and tooling pilot, evidence limits, and pending independent review.
 * [Shot detector delivered PCM continuity repair](shot-detector-continuity-repair.md) - Defines explicit stream continuity and records bounded gate, timestamp, regression and performance evidence.
 * [Shot timer capture error repair](shot-timer-capture-error-repair.md) - Records owned microphone failure cleanup, localized feedback, software evidence and remaining device coverage.
 * [Shot Timer microphone permission recovery](shot-timer-permission-plan.md) - Records the completed permission-flow repair and its scoped host verification evidence.

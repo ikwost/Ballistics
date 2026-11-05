@@ -1,0 +1,30 @@
+Usage: android preview render [-h] [--component-tree] [--daemon] [--format=PARAM]
+                              [--fqn=PARAM] [--no-image] [--output=PARAM]
+                              [<reference>] [-- <build_args>]
+Builds a target and renders its Jetpack Compose @Preview functions to PNG images
+and optional component tree JSON files
+
+Options:
+      --component-tree  Save the component tree (bounds, component names, source
+                        locations, semantics, parameters, and modifiers) to a
+                        companion JSON file
+      --daemon          Run the preview renderer as a persistent background
+                        daemon (shuts down after 10 minutes of inactivity)
+  -f, --format=PARAM    Output format ('text' or 'json'; default: 'text')
+      --fqn=PARAM       Fully qualified name of a preview to render. Can be
+                        specified multiple times
+  -h, --help            Shows the help message for the specified command
+      --no-image        Skip rendering the preview image (requires
+                        --component-tree)
+  -o, --output=PARAM    Directory or file path to write rendered preview outputs
+                        (defaults to a temporary directory)
+
+android options:
+      --sdk=PARAM       Path to the Android SDK
+  -v, --verbose         Enable verbose output for troubleshooting
+  -V, --version         Print version information and exit
+
+Positional Parameters:
+  <reference>      Build reference ([system://][path]?[target])
+  -- <build_args>  Arguments passed verbatim to the build system. Use -- to
+                   separate from other arguments

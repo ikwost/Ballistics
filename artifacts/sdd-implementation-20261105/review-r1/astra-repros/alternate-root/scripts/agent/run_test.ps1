@@ -1,0 +1,1 @@
+param([string]$Class,[switch]$Plan); exit 42

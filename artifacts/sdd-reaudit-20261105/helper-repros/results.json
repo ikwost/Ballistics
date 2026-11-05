@@ -1,0 +1,67 @@
+{
+    "Scope":  "Offline synthetic fixtures; no live Android CLI or visual proof",
+    "Command":  "powershell.exe -NoProfile -File scripts/agent/render_all_previews.ps1 -SkipRender -OutputDir \u003ccase\u003e",
+    "CurrentHead":  "39698b267b8af0ef6f4735924ffe23f129a71e4e",
+    "Cases":  [
+                  {
+                      "Case":  "empty",
+                      "NativeExit":  0,
+                      "PassBadge":  false,
+                      "AuditedTrees":  0
+                  },
+                  {
+                      "Case":  "missing-json",
+                      "NativeExit":  0,
+                      "PassBadge":  true,
+                      "AuditedTrees":  0
+                  },
+                  {
+                      "Case":  "malformed-json",
+                      "NativeExit":  0,
+                      "PassBadge":  true,
+                      "AuditedTrees":  0
+                  },
+                  {
+                      "Case":  "wrong-schema",
+                      "NativeExit":  0,
+                      "PassBadge":  true,
+                      "AuditedTrees":  1
+                  },
+                  {
+                      "Case":  "missing-bounds",
+                      "NativeExit":  0,
+                      "PassBadge":  true,
+                      "AuditedTrees":  1
+                  },
+                  {
+                      "Case":  "small-button",
+                      "NativeExit":  1,
+                      "PassBadge":  false,
+                      "AuditedTrees":  1
+                  },
+                  {
+                      "Case":  "nested-small",
+                      "NativeExit":  1,
+                      "PassBadge":  false,
+                      "AuditedTrees":  1
+                  }
+              ],
+    "SourcePins":  [
+                       {
+                           "Path":  "scripts/agent/render_all_previews.ps1",
+                           "SHA256":  "A7C0550BF0D98D84914FDD671F6C4479D7942470AE90D5058262BA978CF78E95"
+                       },
+                       {
+                           "Path":  "scripts/agent/test_preview_helpers.ps1",
+                           "SHA256":  "26AD2CC30E65DD609714DF8359E11D59356D72341105C3B9FE4EF131EEB90671"
+                       },
+                       {
+                           "Path":  ".agents/skills/design-system/SKILL.md",
+                           "SHA256":  "9654CBA569DD0BB6F41EC582C0058EC0F40FEBAD93B07F497CC419EBA642042C"
+                       },
+                       {
+                           "Path":  ".agents/subagents/android-ui-designer.md",
+                           "SHA256":  "3F6ACE0071FC06DA4E68E12F1EDDCB7AD4C4E17B3F0FD7842A8861B6A379E797"
+                       }
+                   ]
+}

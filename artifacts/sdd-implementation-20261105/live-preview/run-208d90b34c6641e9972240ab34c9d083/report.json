@@ -1,0 +1,27 @@
+{
+    "mode":  "ARCHIVE_ONLY",
+    "sourceScope":  "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\artifacts\\sdd-implementation-20261105\\live-preview",
+    "currentSourceRendered":  false,
+    "gate":  "FAIL",
+    "adapter":  "observed-cli-layout-v1",
+    "physicalAccessibility":  "NOT_RUN",
+    "invocations":  [
+
+                    ],
+    "errors":  [
+
+               ],
+    "previews":  [
+                     {
+                         "image":  "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\artifacts\\sdd-implementation-20261105\\live-preview\\com\\eli\\ballisticspec\\core\\designsystem\\ui\\components\\BallisticSpecButtonKt\\BallisticSpecButtonDarkPreview_0.png",
+                         "render":  "ARCHIVE_PRESENT",
+                         "layout":  "FAIL",
+                         "nodes":  23,
+                         "eligible":  2,
+                         "evaluated":  2,
+                         "violations":  2,
+                         "reason":  "Observed layout bounds only; metadata density; 48dp screen",
+                         "physicalAccessibility":  "NOT_RUN"
+                     }
+                 ]
+}

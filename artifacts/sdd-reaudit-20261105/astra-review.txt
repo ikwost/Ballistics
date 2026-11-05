@@ -1,0 +1,28 @@
+Independent plan review, 2026-11-05
+Reviewer: fresh gpt-6-astra, reasoning effort max, fork_turns none.
+Reviewed version: plan-v1.snapshot
+SHA256: 2C26AF62EFC302263E5157F2BBDA5C771DEF855E046894C1418E8D6890045D57
+Mode: read-only; no execution gates run by reviewer.
+Verdict: revise before publication.
+
+Findings (reviewer findings condensed by parent; line numbers refer to v1):
+1. P1, plan21/238: cited untracked evidence is excluded from publication scope.
+   Include the small evidence/repro package and validate clean-checkout references
+   before eventual publication; no staging/commit required during planning.
+2. P2, plan160/170/185: distinguish initially reviewed release requirements from
+   later exceptions to unmet merge requirements. Declare applicability/deadlines
+   before execution and report outstanding release evidence at merge readiness.
+3. P2, plan172/175/211: record staged tree, comparison base, branch head and tested
+   integration candidate identities; target movement/rebase invalidates relevant
+   claims. Existing Git identities suffice; no new hashing framework.
+4. P2, plan91-106: distinguish missing/unsupported evidence from a validated static
+   preview with zero eligible controls; report eligible counts/applicability reasons.
+5. Optional, plan208: add CI selector cases for irrelevant concept edits, uncited
+   paths and app inputs consumed by documentation validators.
+6. Optional, plan106: use valid synthetic regression fixtures conforming to a
+   separately verified live schema; avoid making helper tests depend on live CLI.
+
+Residual unverified facts: live CLI schema/units/effective bounds, physical touch
+regions, browser visuals, remote enforcement, clean-checkout publication.
+Parent disposition: all six corrections incorporated in plan revision 2. This
+summary is a review record, not evidence that proposed fixes have been implemented.

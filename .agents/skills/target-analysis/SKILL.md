@@ -10,3 +10,5 @@ description: Use when changing target-photo workflows, calibration, impact marki
 - **Action Constraints:** Preserve image/display coordinate conversions and current mode/dirty state; inspect fresh UI bounds before interacting with impacts or system picker.
 - **Verification:** Review `APP-01`/`APP-08`; run targeted state, coordinate, and crop tests for changed behavior; device crop inspection requires fresh evidence.
 - **Optional Supplements:** `compose-canvas-gestures`, `camerax`, `compose-performance` (local OKF contracts take precedence).
+
+Verification selection and readiness follow the [canonical change policy](../../../docs/agent-workflows.md#proportionate-change-verification).

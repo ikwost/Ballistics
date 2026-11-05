@@ -737,6 +737,7 @@
   </style>
 </head>
 <body>
+<aside style="padding:16px;border:2px solid #888">Optional human view. Examples and traces are simulated; token figures are illustrative estimates. Canonical contracts govern. The pasted-text exercise cannot validate YAML, original UTF-8 bytes, checkout paths, or complete gates. Run <code>scripts/agent/verify_docs.ps1</code>; review <a href="agent-workflows.md">agent workflows</a>.</aside>
 
   <!-- Navigation Bar -->
   <header>
@@ -915,12 +916,7 @@
           name: 'MVI Architecture',
           file: 'docs/architecture/mvi-architecture.md',
           desc: 'Unidirectional data flow, UiState/UiAction contracts, explicit backing fields, 450-line limit.',
-          constraints: [
-            'ViewModels strictly under 450 lines (delegate to ActionHandlers/Mappers)',
-            'Production feature impls NEVER import core:data (domain interface only)',
-            'StateFlow: combine(...).stateIn(viewModelScope, WhileSubscribed(5_000), initial)',
-            'Continuous gesture state kept local in Compose; discrete actions through onAction(UiAction)'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly',
           upstreams: [],
           downstreams: ['doc-sniper', 'doc-ballistics', 'doc-target', 'doc-timer', 'doc-hitfactor', 'doc-favorites', 'doc-settings'],
@@ -935,12 +931,7 @@
           name: 'UI Navigation 3',
           file: 'docs/architecture/ui-navigation.md',
           desc: 'Jetpack Navigation 3, single Activity host, AppDestinations registry, deep-links, predictive back.',
-          constraints: [
-            'All routes defined as serializable NavKey destinations in core:navigation',
-            'ViewModels Activity-scoped today; coordinate route payloads carefully',
-            'Deep links registered in AGENTS.md intent registry (app://* scheme)',
-            'Predictive back handling adheres to NavigationEvent on SDK 36+'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/dump_ui.ps1 -Filter "Target Analysis"',
           upstreams: [],
           downstreams: ['doc-sniper', 'doc-target', 'doc-ballistics', 'doc-timer', 'doc-hitfactor', 'doc-favorites', 'doc-settings'],
@@ -955,12 +946,7 @@
           name: 'Design System & Tokens',
           file: 'docs/architecture/design-system.md',
           desc: 'Material 3 theme, dark mode, typography, BallisticUnitTextField, Canvas gesture coordination.',
-          constraints: [
-            'All editable numeric inputs MUST parse with Locale.US format',
-            'Minimum touch targets 48dp on all interactive elements',
-            'Canvas gestures require zoom/pan coordinate transformation matrix',
-            'Zero hardcoded colors; resolve exclusively from MaterialTheme.colorScheme'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/verify_preview_coverage.ps1',
           upstreams: [],
           downstreams: ['doc-target', 'doc-ballistics', 'doc-sniper', 'doc-timer', 'doc-hitfactor', 'doc-favorites', 'doc-settings'],
@@ -975,12 +961,7 @@
           name: 'Data Layer & Persistence',
           file: 'docs/architecture/data-layer.md',
           desc: 'Room SSOT, SQLite migrations, Typed JSON DataStore, repository pattern, active session lifetime.',
-          constraints: [
-            'Room schemas exported and version-controlled with auto/manual migrations',
-            'Repositories expose Flow<T> or Result<D, E> to domain layer',
-            'Active shooting session kept in-memory with periodic outbox persistence',
-            'Direct access to AppDatabase restricted to core:data module'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/query_db.ps1 -Query "SELECT COUNT(*) FROM profiles"',
           upstreams: [],
           downstreams: ['doc-favorites', 'doc-sniper', 'doc-timer', 'doc-hitfactor', 'doc-ballistics', 'doc-target', 'doc-settings'],
@@ -997,12 +978,7 @@
           name: 'Target Analysis',
           file: 'docs/features/target-analysis.md',
           desc: 'Target camera capture, calibration ruler, homography perspective crop, bullet dispersion.',
-          constraints: [
-            'Touch handles on calibration coins require Euclidean hit-testing (24dp radius)',
-            'Homography perspective transformation calculated on background IO dispatcher',
-            'Exported group statistics: MOA, MIL, Mean Radius, Extreme Spread, CEP',
-            'Target images stored in cache/ via com.eli.ballisticspec.fileprovider'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class TargetAnalysisViewModelTest -q',
           upstreams: ['doc-mvi', 'doc-design', 'doc-data', 'doc-nav'],
           downstreams: ['doc-camera'],
@@ -1016,13 +992,8 @@
           badge: 'Feature Doc',
           name: 'Ballistic Table',
           file: 'docs/features/ballistic-table.md',
-          desc: 'Point-mass 3DOF trajectory solver, G1/G7 drag curves, atmospheric density altitude, drop/drift.',
-          constraints: [
-            'Numerical Runge-Kutta 4th order solver step size delta <= 0.001s',
-            'Long solvers must check currentCoroutineContext().ensureActive()',
-            'Compact reference ViewModel: BallisticTableViewModel.kt',
-            'Table unit overrides remain scoped to local screen session'
-          ],
+          desc: 'G1-scaled trajectory table; see canonical contract for solver and unit boundaries.',
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class BallisticTableViewModelTest -q',
           upstreams: ['doc-mvi', 'doc-design', 'doc-data'],
           downstreams: ['doc-sniper'],
@@ -1037,12 +1008,7 @@
           name: 'Shot Timer',
           file: 'docs/features/shot-timer.md',
           desc: 'Acoustic shot detection, AudioRecord PCM buffers, dynamic peak thresholding, split times, drills.',
-          constraints: [
-            'AudioRecord buffer size minimum 2x AudioRecord.getMinBufferSize()',
-            'Sample rate fixed at 44.1 kHz, 16-bit PCM mono',
-            'Echo lockout window (default 65ms) prevents double-counting chamber reflections',
-            'Clean lifecycle release on onPause/onStop to prevent microphone leaks'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class ShotTimerViewModelTest -q',
           upstreams: ['doc-mvi', 'doc-design', 'doc-data'],
           downstreams: ['doc-hitfactor'],
@@ -1057,12 +1023,7 @@
           name: 'Hit Factor Calculator',
           file: 'docs/features/hit-factor.md',
           desc: 'USPSA/IPSC match scoring, Major/Minor power factor matrices, stage points, HF calculation.',
-          constraints: [
-            'Hit Factor = Total Stage Points / Stage Time (clamped to 0.0 on negative)',
-            'Disqualification or zero-time stages must return Result.Error',
-            'History transfer from Shot Timer preserves raw split timestamps',
-            'Numeric inputs adhere strictly to US locale decimal parsing'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class HitFactorViewModelTest -q',
           upstreams: ['doc-mvi', 'doc-design', 'doc-data'],
           downstreams: [],
@@ -1077,12 +1038,7 @@
           name: 'Sniper Mode HUD',
           file: 'docs/features/sniper-mode.md',
           desc: 'Real-time Mil/MOA turret solution, WEZ simulation, muzzle velocity truing, sector/stage cards.',
-          constraints: [
-            'Delegate actions to SniperEnvironmentActionHandler & SniperStageTruingActionHandler',
-            'Maintain ViewModel line count under 450 lines',
-            'Atmospheric updates (Temp, Pressure, Humidity, Wind) trigger re-solve within 16ms',
-            'Monte Carlo WEZ iterations check coroutine cancellation actively'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class SniperViewModelTest -q',
           upstreams: ['doc-ballistics', 'doc-mvi', 'doc-design', 'doc-data'],
           downstreams: [],
@@ -1097,12 +1053,7 @@
           name: 'Favorites & Profiles',
           file: 'docs/features/favorites-profiles.md',
           desc: 'Firearm & cartridge database, bullet specs, drag coefficients, active profile synchronization.',
-          constraints: [
-            'AddEditProfileViewModel delegates form logic to AddEditProfileFormMapper & PresetHandlers',
-            'Selected active profile ID persisted in DataStore, reactive via Flow',
-            'Cartridge presets seeded from immutable assets/profiles.json',
-            'Delete firearm cascades to associated load profiles with warning'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class FavoritesViewModelTest -q',
           upstreams: ['doc-mvi', 'doc-data', 'doc-design'],
           downstreams: ['doc-sniper', 'doc-ballistics'],
@@ -1115,14 +1066,9 @@
           type: 'type-feature',
           badge: 'Feature Doc',
           name: 'Settings & Units',
-          file: 'docs/features/settings-preferences.md',
+          file: 'docs/features/settings-prefs.md',
           desc: 'Global Imperial/Metric preference, display theme, per-app language, audio buzzer volume.',
-          constraints: [
-            'UnitSystem preferences stored in typed DataStore (IMPERIAL / METRIC)',
-            'Centralized user-visible strings in core/common strings.xml',
-            'All language strings validated with verify_strings.ps1',
-            'Zero hardcoded strings in Composable layouts'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/verify_strings.ps1',
           upstreams: ['doc-mvi', 'doc-data', 'doc-design'],
           downstreams: ['doc-sniper', 'doc-ballistics', 'doc-target'],
@@ -1135,14 +1081,9 @@
           type: 'type-feature',
           badge: 'Feature Doc',
           name: 'Target Camera Flow',
-          file: 'docs/features/target-camera.md',
-          desc: 'CameraX preview lifecycle, ImageCapture resolution tuning, FileProvider caching, permissions.',
-          constraints: [
-            'Camera permission android.permission.CAMERA required via ActivityResultContract',
-            'Output files created in cache/ directory via cache_images FileProvider authority',
-            'Orientation sensor listener corrects EXIF orientation on captured bitmaps',
-            'Preview surface unbinds in onStop to prevent background battery drain'
-          ],
+          file: 'docs/features/target-analysis.md',
+          desc: 'Target-photo acquisition, FileProvider caching and permissions; consult the linked Target Analysis contract.',
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: 'adb shell pm grant com.eli.ballisticspec android.permission.CAMERA',
           upstreams: ['doc-target', 'doc-mvi'],
           downstreams: [],
@@ -1159,12 +1100,7 @@
           name: 'mvi-architecture',
           file: '.agents/skills/mvi-architecture/SKILL.md',
           desc: 'Playbook for ViewModel MVI, UiState/UiAction contracts, StateFlow streams, and Koin modules.',
-          constraints: [
-            'Rule 1: Keep ViewModels strictly < 450 lines',
-            'Rule 2: Never import com.eli.ballisticspec.data into feature impl',
-            'Rule 3: Derived state via combine(...).stateIn(WhileSubscribed(5_000))',
-            'Rule 4: Register via viewModelOf(::X) in owning Koin module'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class AppModuleKoinTest -q',
           upstreams: ['doc-mvi'],
           downstreams: ['doc-sniper', 'doc-ballistics', 'doc-target', 'doc-timer', 'doc-hitfactor', 'doc-favorites', 'doc-settings'],
@@ -1179,11 +1115,7 @@
           name: 'ui-navigation',
           file: '.agents/skills/ui-navigation/SKILL.md',
           desc: 'Playbook for Navigation 3 NavKey destinations, Activity-scoped ViewModel lifetime, and deep links.',
-          constraints: [
-            'Register all deeplink URIs in AGENTS.md intent registry',
-            'Verify back stack transitions with Predictive Back gestures',
-            'Feature modules expose only public NavKey in :api module'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: 'adb shell am start -d "app://sniper"',
           upstreams: ['doc-nav'],
           downstreams: ['doc-sniper', 'doc-target', 'doc-ballistics'],
@@ -1198,11 +1130,7 @@
           name: 'design-system',
           file: '.agents/skills/design-system/SKILL.md',
           desc: 'Playbook for Material3 tokens, custom Compose Canvas gestures, and BallisticUnitTextField.',
-          constraints: [
-            'Numeric formatting must survive US locale parse round-trip',
-            'Component previews must cover Compact, Expanded, and Dark Theme',
-            'Canvas touch targets >= 48dp with pinch-to-zoom matrix'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/verify_preview_coverage.ps1',
           upstreams: ['doc-design'],
           downstreams: ['doc-target', 'doc-sniper', 'doc-ballistics'],
@@ -1217,11 +1145,7 @@
           name: 'data-layer',
           file: '.agents/skills/data-layer/SKILL.md',
           desc: 'Playbook for Room database entities, DAOs, schema versioning, and DataStore preferences.',
-          constraints: [
-            'No destructive schema changes without AutoMigration or manual migration script',
-            'Repositories return domain models, never raw Room entities',
-            'Dispatchers.IO injected for all database coroutines'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/query_db.ps1 -Query "PRAGMA table_info(firearms);"',
           upstreams: ['doc-data'],
           downstreams: ['doc-favorites', 'doc-sniper'],
@@ -1236,11 +1160,7 @@
           name: 'sniper-mode',
           file: '.agents/skills/sniper-mode/SKILL.md',
           desc: 'Playbook for Sniper Mode HUD, WEZ calculations, truing algorithms, and stage workflows.',
-          constraints: [
-            'ViewModel line count strictly capped; extract action handlers for stage/truing',
-            'Atmospheric density calculations adhere to ICAO standard atmosphere model',
-            'Continuous dial rotations dispatch discrete turrets clicks'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class SniperViewModelTest -q',
           upstreams: ['doc-sniper', 'doc-ballistics'],
           downstreams: [],
@@ -1254,13 +1174,9 @@
           badge: 'Skill',
           name: 'ballistic-table',
           file: '.agents/skills/ballistic-table/SKILL.md',
-          desc: 'Playbook for trajectory solver, drag functions (G1, G7), atmospheric calculations, ammo presets.',
-          constraints: [
-            'Solver benchmarks must achieve < 0.05% error against standard test vectors',
-            'Floating point operations must remain hermetic and deterministic',
-            'Cooperatively check ensureActive() inside high-iteration loops'
-          ],
-          cli: '& ./scripts/agent/run_test.ps1 -Class BallisticsSolverTest -q',
+          desc: 'Playbook for the G1-scaled trajectory table, ammo presets and local unit overrides; see canonical contract.',
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
+          cli: '& ./scripts/agent/run_test.ps1 -Class BallisticTrajectoryMathTest -q',
           upstreams: ['doc-ballistics'],
           downstreams: ['skill-sniper'],
           skills: [],
@@ -1274,11 +1190,7 @@
           name: 'target-analysis',
           file: '.agents/skills/target-analysis/SKILL.md',
           desc: 'Playbook for target photo homography, calibration coin recognition, bullet hole clusters.',
-          constraints: [
-            'Pinch/pan gestures must not trigger accidental impact placement',
-            'Extreme spread and CEP calculations adhere to Ballistics Math benchmarks',
-            'Bitmaps downsampled to 2048px maximum during analysis to avoid OOM'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class TargetAnalysisViewModelTest -q',
           upstreams: ['doc-target'],
           downstreams: [],
@@ -1293,11 +1205,7 @@
           name: 'shot-timer',
           file: '.agents/skills/shot-timer/SKILL.md',
           desc: 'Playbook for AudioRecord audio processing, dynamic peak thresholds, and split timing.',
-          constraints: [
-            'Continuous audio reading run on dedicated high-priority coroutine dispatcher',
-            'Threshold adjustments adapt automatically to background ambient noise floor',
-            'Buzzer countdown timer executes with high-precision scheduling'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class ShotTimerViewModelTest -q',
           upstreams: ['doc-shot-timer'],
           downstreams: [],
@@ -1312,10 +1220,7 @@
           name: 'hit-factor',
           file: '.agents/skills/hit-factor/SKILL.md',
           desc: 'Playbook for IPSC/USPSA match scoring, Major/Minor calculations, and stage history.',
-          constraints: [
-            'Scoring matrices must match current rulebook standards exactly',
-            'All point calculations must be verified with property-based unit tests'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class HitFactorViewModelTest -q',
           upstreams: ['doc-hitfactor'],
           downstreams: [],
@@ -1330,10 +1235,7 @@
           name: 'favorites-profiles',
           file: '.agents/skills/favorites-profiles/SKILL.md',
           desc: 'Playbook for profile database, preset seeding, and active firearm selection.',
-          constraints: [
-            'Profile forms must delegate validation and mapping to AddEditProfileFormMapper',
-            'Database CRUD operations tested against in-memory Room SQLite database'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class FavoritesViewModelTest -q',
           upstreams: ['doc-favorites'],
           downstreams: [],
@@ -1348,10 +1250,7 @@
           name: 'settings-prefs',
           file: '.agents/skills/settings-prefs/SKILL.md',
           desc: 'Playbook for global unit system sync, appearance preferences, and locale verification.',
-          constraints: [
-            'Dynamic locale switching requires proper string resource discovery',
-            'Run verify_strings.ps1 after adding or modifying any UI text'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/verify_strings.ps1',
           upstreams: ['doc-settings'],
           downstreams: [],
@@ -1368,11 +1267,7 @@
           name: 'android-ui-designer',
           file: '.agents/subagents/android-ui-designer.md',
           desc: 'Specialist for Jetpack Compose UI previews, M3 tokens, touch targets, and accessibility.',
-          constraints: [
-            'Requires project_skills: design-system & mvi-architecture',
-            'Inspects rendered PNG previews across screen sizes and light/dark modes',
-            'Ensures semantic contentDescription on all visual icons'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/render_all_previews.ps1',
           upstreams: ['doc-design', 'skill-design', 'skill-mvi'],
           downstreams: [],
@@ -1387,11 +1282,7 @@
           name: 'test-engineer',
           file: '.agents/subagents/test-engineer.md',
           desc: 'Specialist for unit tests, repository fakes, StateFlow turbine testing, and test runners.',
-          constraints: [
-            'Runs tests hermetically via run_test.ps1 with -Class <Name> -q',
-            'Never runs unfiltered Gradle tests',
-            'Uses in-memory fake repositories rather than MockK/Mockito'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class BallisticTableViewModelTest -q',
           upstreams: ['doc-mvi', 'doc-data'],
           downstreams: [],
@@ -1406,11 +1297,7 @@
           name: 'qa-inspector',
           file: '.agents/subagents/qa-inspector.md',
           desc: 'Specialist for live device ADB interaction, UI hierarchy dumps, and tap-and-capture.',
-          constraints: [
-            'Uses dump_ui.ps1 with specific -Filter string; never raw un-filtered dumps',
-            'Validates deep links via adb shell am start',
-            'Captures screenshots for visual validation'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/dump_ui.ps1 -Filter "Target"',
           upstreams: ['doc-nav'],
           downstreams: [],
@@ -1425,12 +1312,8 @@
           name: 'ballistics-math-auditor',
           file: '.agents/subagents/ballistics-math-auditor.md',
           desc: 'Specialist for exterior trajectory calculations, numerical benchmarks, and floating-point errors.',
-          constraints: [
-            'Audits Runge-Kutta numerical integration steps',
-            'Validates drag curve table interpolation (G1, G7, G8)',
-            'Checks muzzle velocity truing mathematics against radar data'
-          ],
-          cli: '& ./scripts/agent/run_test.ps1 -Class BallisticsSolverTest -q',
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
+          cli: '& ./scripts/agent/run_test.ps1 -Class BallisticTrajectoryMathTest -q',
           upstreams: ['doc-ballistics', 'skill-ballistics'],
           downstreams: [],
           skills: [],
@@ -1444,11 +1327,7 @@
           name: 'localization-specialist',
           file: '.agents/subagents/localization-specialist.md',
           desc: 'Specialist for multi-language parity, strings.xml synchronization, and text overflows.',
-          constraints: [
-            'All UI strings centralized in core/common',
-            'Never hardcode locale count in scripts; discover dynamically',
-            'Run verify_strings.ps1 to guarantee key parity across all locales'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/verify_strings.ps1',
           upstreams: ['doc-settings', 'skill-settings'],
           downstreams: [],
@@ -1463,11 +1342,7 @@
           name: 'verify_module_boundaries',
           file: 'scripts/agent/verify_module_boundaries.ps1',
           desc: 'Enforces Clean Architecture: rejects production data imports in feature modules.',
-          constraints: [
-            'Flag -SourceOnly skips slow Gradle configuration',
-            'Forbids com.eli.ballisticspec.data.* in feature impls',
-            'Verifies test-only edges remain isolated'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly',
           upstreams: ['doc-mvi', 'doc-data'],
           downstreams: [],
@@ -1480,12 +1355,9 @@
           type: 'type-gate',
           badge: 'Test Gate',
           name: 'AppModuleKoinTest',
-          file: 'app/src/test/java/com/eli/ballisticspec/AppModuleKoinTest.kt',
+          file: 'app/src/test/java/com/eli/ballisticspec/di/AppModuleKoinTest.kt',
           desc: 'Verifies ViewModel and UseCase DI declarations in Koin modules without building graph.',
-          constraints: [
-            'Fast check for missing factoryOf or viewModelOf bindings',
-            'Runs in under 2 seconds'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class AppModuleKoinTest -q',
           upstreams: ['doc-mvi', 'skill-mvi'],
           downstreams: [],
@@ -1498,12 +1370,9 @@
           type: 'type-gate',
           badge: 'Test Gate',
           name: 'AppModuleRuntimeGraphTest',
-          file: 'app/src/test/java/com/eli/ballisticspec/AppModuleRuntimeGraphTest.kt',
+          file: 'app/src/test/java/com/eli/ballisticspec/di/AppModuleRuntimeGraphTest.kt',
           desc: 'Verifies complete dependency injection runtime graph roots and singleton lifetimes.',
-          constraints: [
-            'Instantiates full production graph with fake network/hardware',
-            'Validates zero circular dependencies in Koin'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class AppModuleRuntimeGraphTest -q',
           upstreams: ['doc-mvi'],
           downstreams: [],
@@ -1518,10 +1387,7 @@
           name: 'verify_preview_coverage',
           file: 'scripts/agent/verify_preview_coverage.ps1',
           desc: 'Audits Compose preview coverage across phone, tablet, dark mode, and font scaling.',
-          constraints: [
-            'Requires Android CLI preview tool',
-            'Renders visual PNG evidence for UI review'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/verify_preview_coverage.ps1',
           upstreams: ['doc-design', 'skill-design'],
           downstreams: [],
@@ -1536,10 +1402,7 @@
           name: 'verify_strings',
           file: 'scripts/agent/verify_strings.ps1',
           desc: 'Scans all values-*/strings.xml to detect missing keys or unescaped characters.',
-          constraints: [
-            'Dynamic directory traversal across all locale folders',
-            'Zero tolerance for untranslated UI strings'
-          ],
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/verify_strings.ps1',
           upstreams: ['doc-settings', 'skill-settings'],
           downstreams: [],

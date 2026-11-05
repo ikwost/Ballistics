@@ -1,0 +1,35 @@
+{
+    "mode":  "CURRENT_RENDER",
+    "sourceScope":  "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec_astra_recheck_ca233644d18b4f018acc1ac5d2847e4c\\static-text",
+    "currentSourceRendered":  true,
+    "gate":  "PASS",
+    "adapter":  "observed-cli-layout-v1",
+    "physicalAccessibility":  "NOT_RUN",
+    "invocations":  [
+                        {
+                            "target":  ".?:fixture@debug",
+                            "fqn":  "fixture.CoveredPreview",
+                            "output":  "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec_astra_recheck_ca233644d18b4f018acc1ac5d2847e4c\\static-text\\run-5246cf1b25b147f6a82c27ac3ea90e31\\render-0"
+                        }
+                    ],
+    "errors":  [
+
+               ],
+    "previews":  [
+                     {
+                         "image":  "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec_astra_recheck_ca233644d18b4f018acc1ac5d2847e4c\\static-text\\run-5246cf1b25b147f6a82c27ac3ea90e31\\render-0\\good.png",
+                         "tree":  "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec_astra_recheck_ca233644d18b4f018acc1ac5d2847e4c\\static-text\\run-5246cf1b25b147f6a82c27ac3ea90e31\\render-0\\good.json",
+                         "expectedFQN":  "fixture.CoveredPreview",
+                         "observedFQN":  "fixture.CoveredPreview",
+                         "previewId":  "CoveredPreview",
+                         "render":  "PASS",
+                         "layout":  "NOT_APPLICABLE",
+                         "nodes":  1,
+                         "eligible":  0,
+                         "evaluated":  0,
+                         "violations":  0,
+                         "reason":  "Validated observed tree shape; zero eligible role/action controls",
+                         "physicalAccessibility":  "NOT_RUN"
+                     }
+                 ]
+}

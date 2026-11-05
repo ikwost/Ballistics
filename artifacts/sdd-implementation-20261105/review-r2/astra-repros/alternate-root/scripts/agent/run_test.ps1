@@ -1,0 +1,1 @@
+param([string]$Class,[switch]$Plan); if((Get-Location).Path -ne [IO.Path]::GetFullPath((Join-Path $PSScriptRoot "../.."))){exit 44}; exit 42

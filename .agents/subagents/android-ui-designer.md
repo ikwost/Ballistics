@@ -18,6 +18,8 @@ Read the [shared workflow](../../docs/agent-workflows.md); inherit host model (p
 - Use suitable icons and concise accessible labels; verify requested window sizes/devices.
 - Previews & Visual Evidence (requires Android CLI; report `NOT_RUN` if CLI unavailable):
   - Execute: `& ./scripts/agent/render_all_previews.ps1 -TargetModule <assigned_module>` (e.g., `:core:designsystem`, `:core:ui`, `:feature:sniper:impl`).
-  - Audit: Ensure 48dp minimum touch targets pass without violations (`A11y Violations: 0`).
-  - Visual Inspection: Inspect rendered PNGs under `build/previews/` for modified composables across 4 critical permutations: Compact (360dp), Expanded (840dp+ / Landscape HUD), Dark Theme, and Font Scaling (1.5x-2.0x) / RTL. Source inspection or script exit 0 alone is not visual proof.
+  - Audit: Use the fresh run report for layout PASS/FAIL/NOT_RUN and static NOT_APPLICABLE; this 48dp layout diagnostic does not certify physical touch regions or general accessibility. See the [canonical preview limits](../../docs/agent-workflows.md#preview-evidence-limits).
+  - Visual Inspection: Inspect rendered PNGs under the reported fresh `build/previews/run-<guid>/` leaf for modified composables across 4 critical permutations: Compact (360dp), Expanded (840dp+ / Landscape HUD), Dark Theme, and Font Scaling (1.5x-2.0x) / RTL. Source inspection or script exit 0 alone is not visual proof.
 - Run relevant unit/instrumentation screen tests, verify_strings.ps1 for resource changes, and verify_docs.ps1 for doc changes; passing docs check cannot replace screen tests or visual evidence.
+
+Verification selection and readiness follow the [canonical change policy](../../docs/agent-workflows.md#proportionate-change-verification).

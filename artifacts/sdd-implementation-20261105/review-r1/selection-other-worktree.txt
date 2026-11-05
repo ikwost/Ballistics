@@ -1,0 +1,2 @@
+Selection FAIL: 0 paths; UNKNOWN; independent review NOT_PROVEN
+WORKTREE mode requires the current HEAD candidate; use Git-candidate mode for another revision

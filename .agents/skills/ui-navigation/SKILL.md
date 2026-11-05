@@ -38,3 +38,5 @@ Review APP-11, APP-12, APP-16, and APP-20; run targeted route tests and obtain f
 - `& ./scripts/agent/verify_docs.ps1`
 
 Optional supplements when installed (local OKF contracts take precedence): navigation-3, navigation-event, android-intent-security.
+
+Verification selection and readiness follow the [canonical change policy](../../../docs/agent-workflows.md#proportionate-change-verification).

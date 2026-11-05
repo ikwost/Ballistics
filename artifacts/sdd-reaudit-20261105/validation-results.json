@@ -1,0 +1,10 @@
+{
+  "scope": "Documentation re-audit and plan publication in the current workspace",
+  "baselineHead": "39698b267b8af0ef6f4735924ffe23f129a71e4e",
+  "baselineDocumentationGate": { "outcome": "PASS", "nativeExit": 0 },
+  "baselineHelperGate": { "outcome": "PASS", "nativeExit": 0 },
+  "finalDocumentationGate": { "outcome": "PASS", "nativeExit": 0, "includes": "OKF project validation and deterministic index checking", "validatedConcepts": 147 },
+  "protectedLinterReplay": { "outcome": "PASS", "nativeExit": 0, "sourceMatchesRecordedAudit": true, "scope": "Replay guard and stdout-only artifact behavior; the underlying HTML validation defects remain reproduced and unfixed" },
+  "cleanCheckoutPublication": { "outcome": "NOT_RUN", "reason": "No publication or commit authorized" },
+  "liveCliVisualDeviceApplicationChecks": { "outcome": "NOT_RUN", "reason": "Outside the audit/planning execution scope" }
+}
