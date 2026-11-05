@@ -31,5 +31,6 @@ Review APP-05 and APP-19; test incomplete decimals, cursor, reset, unit toggle, 
 - `& ./scripts/agent/run_test.ps1 -Class BallisticUnitTextFieldBoundaryTest -q`
 - `& ./scripts/agent/run_test.ps1 -Kind instrumentation -Module :app -Class com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextFieldTest`
 - Strings: `& ./scripts/agent/verify_strings.ps1` and `& ./scripts/agent/run_test.ps1 -Class AllLanguagesStringParityTest -q`
+- Previews & A11y: `& ./scripts/agent/render_all_previews.ps1 -TargetModule :core:designsystem` (or `:core:ui`; requires Android CLI; validates rendering and 48dp touch targets, report `NOT_RUN` if CLI unavailable). Visually inspect modified components across core permutations (Light/Dark, Compact/Expanded, Font Scale/RTL).
 
 Optional supplements when installed (local OKF contracts take precedence): material-3, compose-performance, android-accessibility, android-localization.

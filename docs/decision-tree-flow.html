@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BallisticSpec - End-to-End Agent Decision Tree & SDD Slicing Guide</title>
+  <style>
+    :root {
+      --bg-base: #0a0e17;
+      --bg-surface: #111827;
+      --bg-card: #162032;
+      --bg-card-hover: #1c2b45;
+      --bg-accent: rgba(0, 229, 255, 0.08);
+      --border-subtle: #1e293b;
+      --border-bright: #334155;
+      --border-accent: #00e5ff;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --cyan: #00e5ff;
+      --cyan-dim: #00b4d8;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.12);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.12);
+      --font-mono: "JetBrains Mono", "Fira Code", Menlo, Monaco, Consolas, monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 0 20px rgba(0, 229, 255, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Grid overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    header {
+      padding: 40px 0 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(16, 24, 39, 0.8) 0%, rgba(10, 14, 23, 0) 100%);
+    }
+
+    .top-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-accent);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      transition: all 0.2s;
+    }
+    .back-link:hover {
+      background: var(--cyan);
+      color: #000;
+    }
+
+    .badge-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-cyan { background: var(--bg-accent); color: var(--cyan); border: 1px solid rgba(0, 229, 255, 0.3); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid rgba(168, 85, 247, 0.3); }
+    .badge-rose { background: var(--rose-bg); color: var(--rose); border: 1px solid rgba(244, 63, 94, 0.3); }
+
+    .hero-title {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 40%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 1000px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    /* Main View Navigation Tabs */
+    .view-tabs {
+      display: flex;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+      margin-bottom: 32px;
+    }
+
+    .view-tab-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .view-tab-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-bright);
+    }
+    .view-tab-btn.active {
+      color: var(--cyan);
+      background: var(--bg-card);
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.2);
+    }
+
+    .view-pane {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    .view-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Styling */
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      max-width: 960px;
+    }
+
+    /* ============================================== */
+    /* DECISION TREE INTERACTIVE CANVAS               */
+    /* ============================================== */
+    .tree-stage-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .scenario-picker-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      min-width: 320px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .tree-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 28px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 1100px) {
+      .tree-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Vertical Tree Flow Nodes */
+    .tree-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+
+    .tree-node-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .tree-node-card:hover {
+      background: var(--bg-card);
+      border-color: var(--border-bright);
+      transform: translateX(4px);
+    }
+
+    .tree-node-card.selected {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.08);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.22);
+    }
+
+    .tree-node-card.active-path {
+      border-left: 5px solid var(--emerald);
+    }
+
+    .node-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .node-stage-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .node-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .node-decision-rule {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .node-branches-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .branch-pill {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--bg-card);
+      color: var(--text-dim);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .branch-pill.active {
+      color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.4);
+      background: var(--emerald-bg);
+      font-weight: 700;
+    }
+
+    /* Decision Dossier Panel (Right Sidebar) */
+    .dossier-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.15);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      height: fit-content;
+      position: sticky;
+      top: 24px;
+    }
+
+    .dossier-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .dossier-subtitle {
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--cyan-dim);
+      margin-bottom: 16px;
+    }
+
+    .dossier-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .dossier-block-lbl {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    /* ============================================== */
+    /* SDD SLICING SIMULATOR SPECIFIC STYLES          */
+    /* ============================================== */
+    .sdd-slicing-grid {
+      display: grid;
+      grid-template-columns: 1fr 100px 1.2fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 960px) {
+      .sdd-slicing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sdd-bundle-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .sdd-file-item {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s;
+    }
+
+    .sdd-file-item.selected-slice {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #a7f3d0;
+      font-weight: 700;
+    }
+
+    .sdd-file-item.excluded-slice {
+      opacity: 0.35;
+      text-decoration: line-through;
+    }
+
+    .slice-arrow-col {
+      text-align: center;
+      color: var(--cyan);
+      font-size: 28px;
+    }
+
+    /* Code Box */
+    .code-box {
+      background: #070a10;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .code-box-header {
+      background: #0f1523;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-dim);
+      font-size: 0.75rem;
+    }
+
+    .code-box pre {
+      padding: 14px;
+      overflow-x: auto;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      border: none;
+    }
+    .btn-primary { background: var(--cyan); color: #000; font-weight: 700; }
+    .btn-primary:hover { box-shadow: 0 0 15px rgba(0, 229, 255, 0.4); }
+    .btn-outline { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-bright); }
+    .btn-outline:hover { background: var(--bg-card-hover); border-color: var(--cyan); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 4px 20px rgba(0, 229, 255, 0.3);
+      color: var(--text-main);
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 2000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px 0;
+      margin-top: 60px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast">
+    <span style="color:var(--cyan)">✔</span>
+    <span id="toast-msg">Copied</span>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="top-links">
+        <div style="display:flex;gap:12px;align-items:center;">
+          <a href="interactive-guide.html" class="back-link">
+            <span>← Back to Architecture Guide</span>
+          </a>
+          <a href="doc-skills-matrix.html" class="back-link" style="border-color:rgba(168,85,247,0.4);color:var(--purple);">
+            <span>🕸 Dependency Matrix ↗</span>
+          </a>
+        </div>
+        <div class="badge-bar">
+          <span class="badge badge-cyan">Full Lifecycle Flow</span>
+          <span class="badge badge-emerald">Decision Tree Engine</span>
+          <span class="badge badge-amber">SDD Slicing Protocol</span>
+          <span class="badge badge-purple">Zero-Grep PSI</span>
+        </div>
+      </div>
+
+      <h1 class="hero-title">BallisticSpec Agent Decision Tree</h1>
+      <p class="hero-subtitle">
+        An interactive visual roadmap detailing every branch and rule from the moment a user prompt enters until final PR source-impact review. Specifically explores <strong>how decisions are made about what slice of the Software Design Document (SDD/OKF bundle)</strong> enters the agent's context.
+      </p>
+
+      <!-- View Navigation -->
+      <div class="view-tabs">
+        <button class="view-tab-btn active" data-view="view-tree">
+          <span>🌳</span> Interactive Decision Tree
+        </button>
+        <button class="view-tab-btn" data-view="view-sdd">
+          <span>📐</span> SDD & Contract Slicing Simulator
+        </button>
+        <button class="view-tab-btn" data-view="view-matrix">
+          <span>📋</span> Decision Criteria Reference Matrix
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ============================================== -->
+    <!-- VIEW 1: INTERACTIVE DECISION TREE              -->
+    <!-- ============================================== -->
+    <div id="view-tree" class="view-pane active">
+      
+      <!-- Stage Banner & Scenario Selector -->
+      <div class="tree-stage-banner">
+        <div>
+          <label style="display:block;font-size:0.75rem;color:var(--text-dim);text-transform:uppercase;font-weight:700;margin-bottom:4px;">
+            Simulate End-to-End Decision Path:
+          </label>
+          <select id="treeScenarioSelect" class="scenario-picker-select" onchange="loadTreeScenario(this.value)">
+            <option value="sniper">1. "Add Mil-Dot pinch-zoom gesture to Sniper Canvas Reticle" (UI / Canvas)</option>
+            <option value="timer">2. "Fix AudioRecord buffer underrun in Shot Timer DSP" (Audio DSP / Math)</option>
+            <option value="room">3. "Room DB schema migration for Saved Target impact calibration" (Data Persistence)</option>
+            <option value="i18n">4. "Add Spanish translation for Hit Factor stage scoring" (Localization)</option>
+            <option value="docs">5. "Update Ballistic Table ADR documentation link" (Docs / Scripts)</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-outline" id="treePrevBtn" onclick="stepTreeNode(-1)">◀ Prev Decision</button>
+          <button class="btn btn-primary" id="treeNextBtn" onclick="stepTreeNode(1)">Next Decision ▶</button>
+          <button class="btn btn-outline" onclick="resetTree()">↺ Reset Flow</button>
+        </div>
+      </div>
+
+      <!-- Tree Nodes + Dossier Sidebar -->
+      <div class="tree-layout">
+        
+        <!-- Left: Interactive Decision Flow Hierarchy -->
+        <div class="tree-container" id="treeNodesContainer">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Right: Real-time Decision Dossier -->
+        <div class="dossier-panel">
+          <div class="dossier-title" id="dossierTitle">
+            <span>🎯</span> Decision Node Dossier
+          </div>
+          <div class="dossier-subtitle" id="dossierSubtitle">STAGE 0 / 8 IN THE FLOW</div>
+
+          <div class="dossier-block">
+            <div class="dossier-block-lbl" style="color:var(--cyan);">Exact Decision Rule</div>
+            <p id="dossierRuleText" style="font-size:0.88rem;color:var(--text-muted);line-height:1.5;">
+              Select any decision node on the left to inspect its branching criteria.
+            </p>
+          </div>
+
+          <div class="dossier-block">
+            <div class="dossier-block-lbl" style="color:var(--emerald);">Selected Branch / Action Taken</div>
+            <p id="dossierActionText" style="font-size:0.88rem;color:var(--text-main);line-height:1.5;font-weight:600;">
+              Pending node selection.
+            </p>
+          </div>
+
+          <div class="dossier-block">
+            <div class="dossier-block-lbl" style="color:var(--amber);">SDD / Contract Slice Inserted</div>
+            <p id="dossierSddText" style="font-size:0.85rem;color:var(--text-dim);font-family:var(--font-mono);line-height:1.4;">
+              None
+            </p>
+          </div>
+
+          <div class="dossier-block">
+            <div class="dossier-block-lbl" style="color:var(--rose);">Failure Safeguard & Verification Gate</div>
+            <p id="dossierGateText" style="font-size:0.86rem;color:var(--text-muted);line-height:1.4;">
+              None
+            </p>
+          </div>
+
+          <div class="code-box">
+            <div class="code-box-header">
+              <span id="dossierCodeHeader">Decision Artifact</span>
+              <span>Execution Output</span>
+            </div>
+            <pre><code id="dossierCodeSnippet">// Trace data will appear here</code></pre>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- VIEW 2: SDD & CONTRACT SLICING SIMULATOR       -->
+    <!-- ============================================== -->
+    <div id="view-sdd" class="view-pane">
+      <div class="section-header">
+        <h2 class="section-title"><span>📐</span> How Does the Agent Slices the SDD?</h2>
+        <p class="section-desc">
+          The BallisticSpec Software Design Document (SDD) consists of 48+ Markdown concepts, 10 ADRs, and scientific audits in <code style="color:var(--cyan)">docs/</code>.
+          Dumping the whole bundle consumes <strong>130,000+ tokens</strong>. This simulator illustrates the <strong>5-Stage SDD Slicing Funnel</strong> that extracts only the exact ~250 lines needed.
+        </p>
+      </div>
+
+      <!-- Slicing Simulator Controls -->
+      <div style="background:var(--bg-surface);border:1px solid var(--border-bright);border-radius:var(--radius-lg);padding:22px;margin-bottom:28px;">
+        <label style="display:block;font-size:0.78rem;color:var(--text-dim);text-transform:uppercase;font-weight:700;margin-bottom:6px;">Select Development Task:</label>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="btn btn-outline active" id="sddBtn1" onclick="runSddSlicingSimulation('sniper')">Sniper Reticle Zoom (UI/Canvas)</button>
+          <button class="btn btn-outline" id="sddBtn2" onclick="runSddSlicingSimulation('table')">G7 Drag Trajectory Formula (Exterior Math)</button>
+          <button class="btn btn-outline" id="sddBtn3" onclick="runSddSlicingSimulation('timer')">Shot Timer AudioRecord Buffer (Audio DSP)</button>
+          <button class="btn btn-outline" id="sddBtn4" onclick="runSddSlicingSimulation('room')">Room Database AutoMigration (Persistence)</button>
+          <button class="btn btn-outline" id="sddBtn5" onclick="runSddSlicingSimulation('hitfactor')">Hit Factor Match Divisions (Scoring)</button>
+        </div>
+      </div>
+
+      <!-- 3 Columns: Total Bundle -> Filter -> Injected Slice -->
+      <div class="sdd-slicing-grid">
+        
+        <!-- Col 1: Total SDD Bundle -->
+        <div class="sdd-bundle-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <strong style="color:var(--text-main);font-size:1rem;">Complete OKF SDD Bundle</strong>
+            <span class="badge badge-amber" id="sddTotalBadge">48 Docs (~130k Tokens)</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:14px;">The agent inspects the repository directory without reading all files into memory:</p>
+          <div id="sddFileList" style="max-height:480px;overflow-y:auto;padding-right:4px;">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Col 2: Funnel Slicing Arrows -->
+        <div class="slice-arrow-col">
+          <div style="font-size:0.75rem;color:var(--cyan);text-transform:uppercase;font-weight:700;margin-bottom:8px;">Slicing Engine</div>
+          ➔<br>➔<br>➔
+          <div style="font-size:0.75rem;color:var(--emerald);font-weight:700;margin-top:8px;" id="sddPercentReduction">98% Filtered</div>
+        </div>
+
+        <!-- Col 3: Exact Injected Context Slice -->
+        <div class="sdd-bundle-card" style="border-color:var(--cyan);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <strong style="color:var(--cyan);font-size:1rem;">Exact Context Slice Injected</strong>
+            <span class="badge badge-emerald" id="sddSliceBadge">~450 Tokens Injected</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:14px;">
+            Only the matching feature contract, relevant ADR rationale, and cited source links enter context:
+          </p>
+
+          <div class="code-box">
+            <div class="code-box-header">
+              <span id="sddSliceFilename">docs/features/sniper-mode.md</span>
+              <span style="color:var(--emerald);">Active Slice</span>
+            </div>
+            <pre><code id="sddSliceCode">// Exact slice preview</code></pre>
+          </div>
+
+          <div style="margin-top:14px;background:var(--bg-card);padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);font-size:0.82rem;line-height:1.5;">
+            <strong style="color:var(--cyan);">Why this slice is sufficient:</strong>
+            <p id="sddSliceRationale" style="color:var(--text-muted);margin-top:4px;">
+              The feature contract defines shipped behavioral invariants; the cited ADR provides the mathematical formulation; the open APP-xx item flags pending work. All other 47 docs are safely omitted.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- VIEW 3: DECISION CRITERIA REFERENCE MATRIX     -->
+    <!-- ============================================== -->
+    <div id="view-matrix" class="view-pane">
+      <div class="section-header">
+        <h2 class="section-title"><span>📋</span> Decision Criteria Reference Matrix</h2>
+        <p class="section-desc">
+          Complete lookup table detailing every decision point across the agent lifecycle, including input artifacts, decision criteria, and output actions.
+        </p>
+      </div>
+
+      <div style="overflow-x:auto;border:1px solid var(--border-subtle);border-radius:var(--radius-md);margin-bottom:40px;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.88rem;text-align:left;">
+          <thead>
+            <tr style="background:#0f172a;color:var(--text-muted);border-bottom:1px solid var(--border-bright);">
+              <th style="padding:12px 16px;">Step #</th>
+              <th style="padding:12px 16px;">Decision Point</th>
+              <th style="padding:12px 16px;">Input Evaluated</th>
+              <th style="padding:12px 16px;">Decision Criteria & Rule</th>
+              <th style="padding:12px 16px;">Output / Action Taken</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border-subtle);background:var(--bg-surface);">
+              <td style="padding:14px 16px;font-family:var(--font-mono);color:var(--cyan);">01</td>
+              <td style="padding:14px 16px;font-weight:700;">Intent & Domain Classification</td>
+              <td style="padding:14px 16px;font-family:var(--font-mono);font-size:0.8rem;">&lt;USER_REQUEST&gt;</td>
+              <td style="padding:14px 16px;color:var(--text-muted);">Matches verbs and domain keywords against <code>AGENTS.md</code> Subsystem Registry.</td>
+              <td style="padding:14px 16px;">Resolves target domain (e.g. Sniper, Audio, Data, UI).</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border-subtle);background:var(--bg-card);">
+              <td style="padding:14px 16px;font-family:var(--font-mono);color:var(--cyan);">02</td>
+              <td style="padding:14px 16px;font-weight:700;">Operational Skill Selection</td>
+              <td style="padding:14px 16px;font-family:var(--font-mono);font-size:0.8rem;">.agents/skills/*/SKILL.md</td>
+              <td style="padding:14px 16px;color:var(--text-muted);">Evaluates positive/negative triggers in YAML frontmatter <code>description:</code>.</td>
+              <td style="padding:14px 16px;">Loads 1 matching skill file (~25 lines); locks module boundaries.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border-subtle);background:var(--bg-surface);">
+              <td style="padding:14px 16px;font-family:var(--font-mono);color:var(--cyan);">03</td>
+              <td style="padding:14px 16px;font-weight:700;">SDD Concept Slicing</td>
+              <td style="padding:14px 16px;font-family:var(--font-mono);font-size:0.8rem;">docs/features/*.md</td>
+              <td style="padding:14px 16px;color:var(--text-muted);">Follows the contract link in <code>SKILL.md</code>. Only the cited feature specification enters context.</td>
+              <td style="padding:14px 16px;">Injects shipped behavior guarantees and cited <code>sources:</code>.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border-subtle);background:var(--bg-card);">
+              <td style="padding:14px 16px;font-family:var(--font-mono);color:var(--cyan);">04</td>
+              <td style="padding:14px 16px;font-weight:700;">Architecture ADR Slicing</td>
+              <td style="padding:14px 16px;font-family:var(--font-mono);font-size:0.8rem;">docs/architecture/ADR-*.md</td>
+              <td style="padding:14px 16px;color:var(--text-muted);">IF task touches state, database, DSP, or navigation, select matching ADR (e.g. ADR-001, ADR-008).</td>
+              <td style="padding:14px 16px;">Injects design pattern rationale and verified test class name.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border-subtle);background:var(--bg-surface);">
+              <td style="padding:14px 16px;font-family:var(--font-mono);color:var(--cyan);">05</td>
+              <td style="padding:14px 16px;font-weight:700;">Open Gap Register Check</td>
+              <td style="padding:14px 16px;font-family:var(--font-mono);font-size:0.8rem;">implementation-status.md</td>
+              <td style="padding:14px 16px;color:var(--text-muted);">Checks for open <code>APP-xx</code> items mapped to the feature.</td>
+              <td style="padding:14px 16px;">Alerts agent to known incomplete requirements before coding.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border-subtle);background:var(--bg-card);">
+              <td style="padding:14px 16px;font-family:var(--font-mono);color:var(--cyan);">06</td>
+              <td style="padding:14px 16px;font-weight:700;">Subagent Role Delegation</td>
+              <td style="padding:14px 16px;font-family:var(--font-mono);font-size:0.8rem;">.agents/subagents/*.md</td>
+              <td style="padding:14px 16px;color:var(--text-muted);">Single writer lock. Assigns specialized persona (UI, Math, Test, Docs, QA, I18N).</td>
+              <td style="padding:14px 16px;">Bounds permitted edit scope; locks out unauthorized files.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border-subtle);background:var(--bg-surface);">
+              <td style="padding:14px 16px;font-family:var(--font-mono);color:var(--cyan);">07</td>
+              <td style="padding:14px 16px;font-weight:700;">Zero-Grep PSI Code Retrieval</td>
+              <td style="padding:14px 16px;font-family:var(--font-mono);font-size:0.8rem;">JetBrains PSI Index</td>
+              <td style="padding:14px 16px;color:var(--text-muted);">Phase 1: overview signatures. Phase 2: exact function body ONLY. Grep is forbidden.</td>
+              <td style="padding:14px 16px;">Loads 30–50 lines into context instead of 1,500-line files.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border-subtle);background:var(--bg-card);">
+              <td style="padding:14px 16px;font-family:var(--font-mono);color:var(--cyan);">08</td>
+              <td style="padding:14px 16px;font-weight:700;">Automated Verification Gate Selection</td>
+              <td style="padding:14px 16px;font-family:var(--font-mono);font-size:0.8rem;">scripts/agent/*.ps1</td>
+              <td style="padding:14px 16px;color:var(--text-muted);">UI &rarr; Android CLI render; Code &rarr; run_test; Strings &rarr; verify_strings; Docs &rarr; verify_docs.</td>
+              <td style="padding:14px 16px;">Executes exact verification gate; requires PASS exit code.</td>
+            </tr>
+            <tr style="background:var(--bg-surface);">
+              <td style="padding:14px 16px;font-family:var(--font-mono);color:var(--cyan);">09</td>
+              <td style="padding:14px 16px;font-weight:700;">PR Source-Impact Audit</td>
+              <td style="padding:14px 16px;font-family:var(--font-mono);font-size:0.8rem;">git diff & doc sources:</td>
+              <td style="padding:14px 16px;color:var(--text-muted);">Ensures every edited code file cited in a doc's <code>sources:</code> has matching doc edits.</td>
+              <td style="padding:14px 16px;">Passes final completion block with verified evidence.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>BallisticSpec End-to-End Decision Tree & SDD Slicing Guide</p>
+      <p style="margin-top:4px;font-size:0.78rem;">Open Knowledge Format v0.2 • Jetpack Compose • Clean Architecture</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript Application -->
+  <script>
+    // --- View Tab Switching ---
+    document.querySelectorAll(".view-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".view-tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".view-pane").forEach(p => p.classList.remove("active"));
+        
+        btn.classList.add("active");
+        const targetView = btn.getAttribute("data-view");
+        document.getElementById(targetView).classList.add("active");
+      });
+    });
+
+    // --- Decision Tree Scenarios ---
+    const TREE_SCENARIOS = {
+      sniper: [
+        {
+          stage: "STAGE 1",
+          title: "User Prompt Ingestion & Intent Parsing",
+          rule: "Parse verbs ('add', 'zoom'), nouns ('reticle', 'Mil-Dot', 'canvas'), and subsystem target.",
+          action: "Identified target subsystem: 'Sniper Mode HUD' & Canvas UI.",
+          sddSlice: "None yet (Pre-Skill identification)",
+          gate: "Input syntax and baseline Git diff check",
+          codeHeader: "Intent Parser",
+          code: `[User Request] "Add Mil-Dot pinch-zoom gesture to Sniper Canvas Reticle"
+[Keywords] reticle, zoom, canvas, sniper
+[Subsystem Classification] Sniper Mode HUD`
+        },
+        {
+          stage: "STAGE 2",
+          title: "Operational Skill Selection",
+          rule: "Evaluate AGENTS.md Section 3 table and .agents/skills/sniper-mode/SKILL.md frontmatter description.",
+          action: "Selected skill: 'sniper-mode'. Bounded modules: :feature:sniper:api, :feature:sniper:impl, :core:domain.",
+          sddSlice: ".agents/skills/sniper-mode/SKILL.md (~25 lines)",
+          gate: "verify_docs.ps1 (Manifest parity check)",
+          codeHeader: "Skill Match",
+          code: `---
+name: sniper-mode
+description: Use when changing the Sniper Mode HUD, solver interfaces, reticle presentation...
+---
+Modules: :feature:sniper:api, :feature:sniper:impl
+Contract Link: docs/features/sniper-mode.md`
+        },
+        {
+          stage: "STAGE 3",
+          title: "SDD Contract Slicing (Feature Specification)",
+          rule: "Follow the contract link in SKILL.md. Exclude all other 47 feature docs in docs/.",
+          action: "Loaded ONLY docs/features/sniper-mode.md. Injected shipped HUD specifications and action constraints.",
+          sddSlice: "docs/features/sniper-mode.md (~80 lines)",
+          gate: "OKF Project Profile validation (title, description, tags, sources)",
+          codeHeader: "Feature Contract Slice",
+          code: `---
+type: Feature
+title: Sniper Mode HUD
+sources:
+  - resource: ../../feature/sniper/impl/.../SniperViewModel.kt
+status: stable
+---
+## Reticle Canvas Specification:
+- Reticle touch events must separate pinch-zoom from elevation adjustment.
+- Canvas coordinate space transforms must remain physical and invariant under RTL.`
+        },
+        {
+          stage: "STAGE 4",
+          title: "Architecture ADR Slicing",
+          rule: "IF task changes Canvas coordinate space or solver interaction, load ADR-010-sniper-mode.md.",
+          action: "Injected ADR-010. Extracted verified test class reference: SniperHudSolverEngineTest.",
+          sddSlice: "docs/architecture/ADR-010-sniper-mode.md (~60 lines)",
+          gate: "ADR referenced test existence check",
+          codeHeader: "ADR Slice",
+          code: `# ADR-010: Sniper Mode Architecture
+- Decision: Use Jetpack Compose Canvas with Euclidean zoom scaling.
+- Verified Test: -Class "SniperHudSolverEngineTest"`
+        },
+        {
+          stage: "STAGE 5",
+          title: "Open Gap Register Extraction",
+          rule: "Query docs/architecture/implementation-status.md for open APP-* items related to Sniper HUD.",
+          action: "Extracted APP-10 ('Sniper Reticle Gesture Invariance'). Alerts agent to existing gesture constraints.",
+          sddSlice: "implementation-status.md #APP-10 (~15 lines)",
+          gate: "Central Register consistency check",
+          codeHeader: "Gap Register Slice",
+          code: `| ID | Component | Status | Notes |
+| APP-10 | Sniper HUD Gestures | Open | Reticle zoom must clamp between 1.0x and 16.0x |`
+        },
+        {
+          stage: "STAGE 6",
+          title: "Subagent Role Assignment & Single-Writer Lock",
+          rule: "Canvas UI work requires 'android-ui-designer' role. App code locked to single writer.",
+          action: "Assigned android-ui-designer. Scope restricted strictly to :feature:sniper:impl.",
+          sddSlice: ".agents/subagents/android-ui-designer.md (~20 lines)",
+          gate: "Single-writer concurrency lock enforced",
+          codeHeader: "Role Spec",
+          code: `role_id: android-ui-designer
+risk: medium
+project_skills: design-system, ui-navigation, mvi-architecture
+Scope: Compose UI, Canvas rendering, and Previews.`
+        },
+        {
+          stage: "STAGE 7",
+          title: "Two-Phase Serena PSI Code Retrieval",
+          rule: "SERENA-HEADROOM-PROTOCOL: Zero grep. Phase 1 (signatures) -> Phase 2 (exact body).",
+          action: "Loaded ONLY SniperReticleCanvas composable body (40 lines) without reading whole 1,400-line file.",
+          sddSlice: "PSI Symbol Body only (0 SDD docs, 40 lines code)",
+          gate: "Zero-grep protocol check (No shell rg/find used)",
+          codeHeader: "PSI Symbol Retrieval",
+          code: `>> CALL: jet_brains_find_symbol(name="SniperReticleCanvas", include_body=true)
+<< RESULT:
+@Composable
+fun SniperReticleCanvas(state: ReticleState, modifier: Modifier = Modifier) {
+    // 35 lines of touch gesture modifier
+}`
+        },
+        {
+          stage: "STAGE 8",
+          title: "Automated Verification Gates (Android CLI & Tests)",
+          rule: "UI Canvas edits require headless Compose preview rendering via Android CLI + hermetic test runner.",
+          action: "Executed render_all_previews.ps1 (Android CLI) + run_test.ps1 -Class SniperHudSolverEngineTest.",
+          sddSlice: "Gate command executions and PNG evidence",
+          gate: "Exit Code 0 + Visual preview PNG inspection",
+          codeHeader: "Gate Execution",
+          code: `PS> & ./scripts/agent/render_all_previews.ps1 -TargetModule :feature:sniper:impl
+Rendered: 4 preview PNGs in build/previews/sniper/
+Visual check: Compact (360dp), Dark Theme, RTL alignment verified PASS.
+
+PS> & ./scripts/agent/run_test.ps1 -Class SniperHudSolverEngineTest -q
+PASS: 18 tests completed. Exit Code: 0.`
+        },
+        {
+          stage: "STAGE 9",
+          title: "Final Review & PR Source-Impact Guardrail",
+          rule: "Run verify_docs.ps1. Verify cited sources in docs/features/sniper-mode.md match modified code.",
+          action: "All 8 verify_docs checks passed. Source-impact check validated. Truthful completion block emitted.",
+          sddSlice: "Diff ledger & PR source-impact hash comparison",
+          gate: "& ./scripts/agent/verify_docs.ps1 (0 errors)",
+          codeHeader: "Completion Block",
+          code: `=== COMPLETION BLOCK ===
+Status: PASS
+Gates:
+- verify_docs.ps1: PASS (0 errors)
+- run_test.ps1: PASS (18 tests)
+- render_all_previews.ps1: PASS (4 PNGs inspected)
+- verify_module_boundaries.ps1: PASS`
+        }
+      ],
+      timer: [
+        {
+          stage: "STAGE 1",
+          title: "User Prompt Ingestion & Intent Parsing",
+          rule: "Parse verbs ('fix'), nouns ('AudioRecord', 'buffer underrun', 'shot timer').",
+          action: "Identified domain: Acoustic DSP & Hardware AudioRecord Lifecycle.",
+          sddSlice: "None",
+          gate: "Intent validation",
+          codeHeader: "Intent Parser",
+          code: `[User Request] "Fix AudioRecord buffer underrun in Shot Timer DSP"\n[Domain] Shot Timer Audio DSP`
+        },
+        {
+          stage: "STAGE 2",
+          title: "Operational Skill Selection",
+          rule: "Matches .agents/skills/shot-timer/SKILL.md frontmatter description.",
+          action: "Selected skill: 'shot-timer'. Loaded constraints: monotonic time, PCM 16-bit 44.1/48kHz.",
+          sddSlice: ".agents/skills/shot-timer/SKILL.md",
+          gate: "Manifest consistency",
+          codeHeader: "Skill Spec",
+          code: `name: shot-timer\nConstraints: Preserve recording/service cleanup, monotonic timing (System.nanoTime), audio-format fallback.`
+        },
+        {
+          stage: "STAGE 3",
+          title: "SDD Contract Slicing (Feature Specification)",
+          rule: "Load docs/features/shot-timer.md. Exclude all other features.",
+          action: "Injected shot-timer.md. Extracted buffer sizing formula and audio recording lifecycle contract.",
+          sddSlice: "docs/features/shot-timer.md",
+          gate: "OKF Project Profile validation",
+          codeHeader: "Feature Contract",
+          code: `## Acoustic AudioRecord Contract:\n- Sizing: bufferSize = max(getMinBufferSize(...) * 2, 4096)\n- Lifecycle: must release() on Dispatchers.IO`
+        },
+        {
+          stage: "STAGE 4",
+          title: "Architecture ADR Slicing",
+          rule: "Acoustic DSP logic governed by ADR-008-shot-timer-dsp.md.",
+          action: "Injected ADR-008. Extracted verified test class: AcousticShotDetectorEngineTest.",
+          sddSlice: "docs/architecture/ADR-008-shot-timer-dsp.md",
+          gate: "Test class existence check",
+          codeHeader: "ADR-008",
+          code: `- Decision: Dual-pass peak energy detection\n- Verified Test: AcousticShotDetectorEngineTest`
+        },
+        {
+          stage: "STAGE 5",
+          title: "Open Gap Register Extraction",
+          rule: "Query implementation-status.md for Shot Timer gaps.",
+          action: "No open blocker on buffer sizing. Proceeding to role assignment.",
+          sddSlice: "implementation-status.md (0 items found)",
+          gate: "Gap audit",
+          codeHeader: "Gap Status",
+          code: `No open APP-* blockers for buffer fallback.`
+        },
+        {
+          stage: "STAGE 6",
+          title: "Subagent Role Assignment",
+          rule: "Audio DSP testing requires 'test-engineer' persona.",
+          action: "Assigned test-engineer. Bounded to :feature:shottimer:impl.",
+          sddSlice: ".agents/subagents/test-engineer.md",
+          gate: "Single writer lock",
+          codeHeader: "Role Assignment",
+          code: `role: test-engineer\ntarget: AcousticShotDetectorEngineTest`
+        },
+        {
+          stage: "STAGE 7",
+          title: "Two-Phase Serena PSI Code Retrieval",
+          rule: "Zero-grep. Locate AudioRecordProvider.kt via JetBrains PSI symbol search.",
+          action: "Retrieved createAudioRecord() function body (25 lines).",
+          sddSlice: "AudioRecordProvider.kt:createAudioRecord",
+          gate: "PSI symbol check",
+          codeHeader: "PSI Body",
+          code: `fun createAudioRecord(sampleRate: Int): AudioRecord = ...`
+        },
+        {
+          stage: "STAGE 8",
+          title: "Automated Verification Gates",
+          rule: "Run hermetic unit test with synthetic WAV frames.",
+          action: "Executed run_test.ps1 -Class AcousticShotDetectorEngineTest -q.",
+          sddSlice: "Test execution logs",
+          gate: "Exit Code 0",
+          codeHeader: "Test Log",
+          code: `PASS: AcousticShotDetectorEngineTest (12 test cases, 0 drops). Exit Code 0.`
+        },
+        {
+          stage: "STAGE 9",
+          title: "Final Review & PR Source-Impact Guardrail",
+          rule: "verify_docs.ps1 to verify cited sources and references.",
+          action: "Passed cleanly with 0 errors.",
+          sddSlice: "PR source impact",
+          gate: "verify_docs.ps1 PASS",
+          codeHeader: "Gate Result",
+          code: `verify_docs.ps1: PASS (0 errors)`
+        }
+      ]
+    };
+
+    // SDD Bundle Files Database for Slicing Simulator
+    const ALL_SDD_DOCS = [
+      { path: "docs/features/ballistic-table.md", category: "table", size: "4.2 KB", tokens: 850 },
+      { path: "docs/features/sniper-mode.md", category: "sniper", size: "5.1 KB", tokens: 1100 },
+      { path: "docs/features/shot-timer.md", category: "timer", size: "4.8 KB", tokens: 950 },
+      { path: "docs/features/target-analysis.md", category: "target", size: "5.6 KB", tokens: 1200 },
+      { path: "docs/features/hit-factor.md", category: "hitfactor", size: "3.9 KB", tokens: 780 },
+      { path: "docs/features/favorites-profiles.md", category: "favorites", size: "4.1 KB", tokens: 820 },
+      { path: "docs/features/settings-prefs.md", category: "settings", size: "3.8 KB", tokens: 750 },
+      { path: "docs/features/match-management.md", category: "sniper", size: "4.5 KB", tokens: 900 },
+      { path: "docs/architecture/ADR-001-mvi-architecture.md", category: "core", size: "3.2 KB", tokens: 650 },
+      { path: "docs/architecture/ADR-002-multi-module.md", category: "core", size: "3.5 KB", tokens: 700 },
+      { path: "docs/architecture/ADR-003-data-layer.md", category: "room", size: "4.0 KB", tokens: 800 },
+      { path: "docs/architecture/ADR-004-unit-system-ssot.md", category: "settings", size: "3.6 KB", tokens: 720 },
+      { path: "docs/architecture/ADR-005-target-canvas-coordinates.md", category: "target", size: "4.2 KB", tokens: 840 },
+      { path: "docs/architecture/ADR-006-ballistics-engine.md", category: "table", size: "5.0 KB", tokens: 1050 },
+      { path: "docs/architecture/ADR-007-navigation3-architecture.md", category: "ui", size: "3.8 KB", tokens: 760 },
+      { path: "docs/architecture/ADR-008-shot-timer-dsp.md", category: "timer", size: "4.4 KB", tokens: 880 },
+      { path: "docs/architecture/ADR-009-hit-factor.md", category: "hitfactor", size: "3.9 KB", tokens: 790 },
+      { path: "docs/architecture/ADR-010-sniper-mode.md", category: "sniper", size: "4.6 KB", tokens: 920 },
+      { path: "docs/architecture/data-layer.md", category: "room", size: "5.2 KB", tokens: 1040 },
+      { path: "docs/architecture/design-system.md", category: "ui", size: "4.5 KB", tokens: 900 },
+      { path: "docs/architecture/mvi-architecture.md", category: "core", size: "4.8 KB", tokens: 960 },
+      { path: "docs/architecture/ui-navigation.md", category: "ui", size: "4.1 KB", tokens: 820 },
+      { path: "docs/architecture/unit-system.md", category: "settings", size: "3.9 KB", tokens: 780 },
+      { path: "docs/architecture/implementation-status.md", category: "all", size: "8.2 KB", tokens: 1650 },
+      { path: "docs/okf-profile.md", category: "core", size: "4.4 KB", tokens: 880 },
+      { path: "docs/agent-workflows.md", category: "core", size: "5.0 KB", tokens: 1000 },
+      { path: "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/report.md", category: "audit", size: "12 KB", tokens: 2400 },
+      { path: "docs/audits/math/reference/source-context-resolution-v1/report.md", category: "audit", size: "10 KB", tokens: 2000 },
+      { path: "docs/audits/math/reference/gaussian-sources-metadata-v1/report.md", category: "audit", size: "14 KB", tokens: 2800 },
+      { path: "docs/audits/math/reference/wind-raw-diff-archival-v1/report.md", category: "audit", size: "15 KB", tokens: 3000 }
+    ];
+
+    const SDD_SLICES_DATA = {
+      sniper: {
+        filename: "docs/features/sniper-mode.md + ADR-010",
+        tokens: 420,
+        reduction: "98.2%",
+        code: `---
+type: Feature
+title: Sniper Mode HUD
+sources:
+  - resource: ../../feature/sniper/impl/src/main/java/.../SniperViewModel.kt
+status: stable
+---
+
+## Reticle Canvas Specification:
+- Reticle touch events must separate pinch-zoom from elevation adjustment.
+- Canvas coordinate space transforms must remain physical and invariant under RTL.
+
+## From ADR-010 (Sniper Architecture):
+- Verified Test: -Class "SniperHudSolverEngineTest"`,
+        rationale: "The agent slices ONLY the 2 relevant files (features/sniper-mode.md and ADR-010). All other 46 documents (room, audio DSP, ballistics table, historical audit archives) are safely excluded, saving 125,000+ tokens."
+      },
+      table: {
+        filename: "docs/features/ballistic-table.md + ADR-006",
+        tokens: 380,
+        reduction: "98.5%",
+        code: `---
+type: Feature
+title: Ballistic Trajectory Table
+sources:
+  - resource: ../../core/domain/.../CalculateTrajectoryUseCase.kt
+status: stable
+---
+
+## Drag Model Specification:
+- G1 and G7 standard drag tables
+- Velocity normalized by declared unit (m/s vs fps)
+- Local table overrides remain transient
+
+## From ADR-006 (Ballistics Engine):
+- Verified Test: -Class "ExteriorBallisticsEngineBenchmarkTest"`,
+        rationale: "Slices trajectory math and G1/G7 drag equations from ADR-006. Completely filters out UI layout files, audio DSP docs, and navigation specifications."
+      },
+      timer: {
+        filename: "docs/features/shot-timer.md + ADR-008",
+        tokens: 350,
+        reduction: "98.7%",
+        code: `---
+type: Feature
+title: Acoustic Shot Timer
+sources:
+  - resource: ../../feature/shottimer/impl/.../AudioRecordProvider.kt
+status: stable
+---
+
+## Acoustic Buffer Invariant:
+- Minimum buffer: max(AudioRecord.getMinBufferSize(...) * 2, 4096)
+- Monotonic clock: System.nanoTime() required
+
+## From ADR-008 (Shot Timer DSP):
+- Verified Test: -Class "AcousticShotDetectorEngineTest"`,
+        rationale: "Extracts AudioRecord lifecycle and buffer sizing multipliers. Excludes Room database schemas, reticle UI, and physics solver ADRs."
+      },
+      room: {
+        filename: "docs/architecture/data-layer.md + ADR-003",
+        tokens: 410,
+        reduction: "98.4%",
+        code: `---
+type: Architecture
+title: Data Layer Persistence
+sources:
+  - resource: ../../core/data/.../AppDatabase.kt
+status: stable
+---
+
+## Room AutoMigration Policy:
+- Export schema to schemas/com.eli.ballisticspec.data.AppDatabase/
+- Every entity modification requires MigrationTestHelper test
+
+## From ADR-003 (Data Layer SSOT):
+- Verified Test: -Class "AppDatabaseMigrationTest"`,
+        rationale: "Slices Room SSOT persistence contract and migration rules. Excludes Compose canvas tokens and audio DSP specifications."
+      },
+      hitfactor: {
+        filename: "docs/features/hit-factor.md + ADR-009",
+        tokens: 320,
+        reduction: "98.8%",
+        code: `---
+type: Feature
+title: Hit Factor Scoring
+sources:
+  - resource: ../../feature/hitfactor/impl/.../HitFactorScoringEngine.kt
+status: stable
+---
+
+## Scoring Rules:
+- Major vs Minor point division
+- Guard tactical division against divide-by-zero
+
+## From ADR-009 (Scoring Architecture):
+- Verified Test: -Class "HitFactorScoringEngineTest"`,
+        rationale: "Injects IPSC/USPSA scoring rules and zero-division guard. Excludes unrelated physical exterior ballistics solvers."
+      }
+    };
+
+    let activeScenario = "sniper";
+    let activeNodeIndex = 0;
+
+    // --- Render Tree Nodes ---
+    function renderTreeNodes() {
+      const scenarioData = TREE_SCENARIOS[activeScenario] || TREE_SCENARIOS.sniper;
+      const container = document.getElementById("treeNodesContainer");
+      container.innerHTML = "";
+
+      scenarioData.forEach((node, idx) => {
+        const card = document.createElement("div");
+        const isSelected = idx === activeNodeIndex;
+        const isActivePath = idx <= activeNodeIndex;
+
+        card.className = `tree-node-card ${isSelected ? 'selected' : ''} ${isActivePath ? 'active-path' : ''}`;
+        card.onclick = () => selectTreeNode(idx);
+
+        card.innerHTML = `
+          <div class="node-header-row">
+            <span class="node-stage-tag">${node.stage} IN FLOW</span>
+            <span class="badge ${isSelected ? 'badge-cyan' : 'badge-emerald'}">${isSelected ? 'Current Decision' : 'Evaluated'}</span>
+          </div>
+          <div class="node-title">
+            <span>${getNodeIcon(idx)}</span>
+            <span>${node.title}</span>
+          </div>
+          <p class="node-decision-rule">${node.rule}</p>
+          <div class="node-branches-box">
+            <span class="branch-pill active">✔ Decision: ${node.action.substring(0, 52)}...</span>
+            <span class="branch-pill">📄 Slice: ${node.sddSlice.substring(0, 32)}</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      updateDossier();
+    }
+
+    function getNodeIcon(idx) {
+      const icons = ["🎯", "⚡", "📑", "🏛", "⚠️", "👥", "🔬", "🛡", "✅"];
+      return icons[idx % icons.length];
+    }
+
+    function updateDossier() {
+      const scenarioData = TREE_SCENARIOS[activeScenario] || TREE_SCENARIOS.sniper;
+      const node = scenarioData[activeNodeIndex];
+
+      document.getElementById("dossierTitle").innerHTML = `<span>${getNodeIcon(activeNodeIndex)}</span> ${node.title}`;
+      document.getElementById("dossierSubtitle").innerText = `${node.stage} • DECISION DOSSIER`;
+      document.getElementById("dossierRuleText").innerText = node.rule;
+      document.getElementById("dossierActionText").innerText = node.action;
+      document.getElementById("dossierSddText").innerText = node.sddSlice;
+      document.getElementById("dossierGateText").innerText = node.gate;
+      document.getElementById("dossierCodeHeader").innerText = node.codeHeader;
+      document.getElementById("dossierCodeSnippet").innerText = node.code;
+
+      document.getElementById("treePrevBtn").disabled = activeNodeIndex === 0;
+      document.getElementById("treeNextBtn").disabled = activeNodeIndex === scenarioData.length - 1;
+    }
+
+    function stepTreeNode(delta) {
+      const scenarioData = TREE_SCENARIOS[activeScenario] || TREE_SCENARIOS.sniper;
+      activeNodeIndex = Math.max(0, Math.min(scenarioData.length - 1, activeNodeIndex + delta));
+      renderTreeNodes();
+    }
+
+    function selectTreeNode(idx) {
+      activeNodeIndex = idx;
+      renderTreeNodes();
+    }
+
+    function loadTreeScenario(scenarioKey) {
+      activeScenario = scenarioKey;
+      activeNodeIndex = 0;
+      renderTreeNodes();
+    }
+
+    function resetTree() {
+      activeNodeIndex = 0;
+      renderTreeNodes();
+    }
+
+    // --- SDD Slicing Simulator Logic ---
+    function runSddSlicingSimulation(taskKey) {
+      const sliceData = SDD_SLICES_DATA[taskKey];
+      if (!sliceData) return;
+
+      // Update Active Button
+      document.querySelectorAll("[id^='sddBtn']").forEach(b => b.classList.remove("active"));
+      const btnMap = { sniper: "sddBtn1", table: "sddBtn2", timer: "sddBtn3", room: "sddBtn4", hitfactor: "sddBtn5" };
+      document.getElementById(btnMap[taskKey])?.classList.add("active");
+
+      // Update Right Slice Box
+      document.getElementById("sddSliceFilename").innerText = sliceData.filename;
+      document.getElementById("sddSliceBadge").innerText = `~${sliceData.tokens} Tokens Injected`;
+      document.getElementById("sddPercentReduction").innerText = `${sliceData.reduction} Filtered`;
+      document.getElementById("sddSliceCode").innerText = sliceData.code;
+      document.getElementById("sddSliceRationale").innerText = sliceData.rationale;
+
+      // Update Left File List highlighting
+      const listContainer = document.getElementById("sddFileList");
+      listContainer.innerHTML = "";
+
+      ALL_SDD_DOCS.forEach(doc => {
+        const item = document.createElement("div");
+        const isSelected = doc.category === taskKey || (taskKey === "sniper" && doc.path.includes("sniper")) || (taskKey === "room" && doc.category === "room");
+        
+        item.className = `sdd-file-item ${isSelected ? 'selected-slice' : 'excluded-slice'}`;
+        item.innerHTML = `
+          <span>${doc.path}</span>
+          <span>${isSelected ? '● INCLUDED' : '○ EXCLUDED'} (${doc.tokens} tok)</span>
+        `;
+        listContainer.appendChild(item);
+      });
+    }
+
+    // --- Initialization ---
+    window.addEventListener("DOMContentLoaded", () => {
+      renderTreeNodes();
+      runSddSlicingSimulation("sniper");
+    });
+  </script>
+</body>
+</html>

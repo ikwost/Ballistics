@@ -12,17 +12,27 @@ param(
 $ErrorActionPreference = "Continue"
 if (-not (Test-Path $OutputDir)) { New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null }
 
-$modules = if ($TargetModule) { @($TargetModule) } else {
+$modules = if ($TargetModule) {
+    $modTrimmed = $TargetModule.Trim()
+    if (-not $modTrimmed.StartsWith(":") -and -not $modTrimmed.StartsWith(".?:")) {
+        $modTrimmed = ":$modTrimmed"
+    }
+    @($modTrimmed)
+} else {
     @(":core:designsystem", ":core:ui", ":feature:ballistics:impl", ":feature:favorites:impl",
       ":feature:hitfactor:impl", ":feature:settings:impl", ":feature:shottimer:impl",
       ":feature:sniper:impl", ":feature:target:impl", ":app")
 }
 
 $androidCmd = if (Get-Command android -ErrorAction SilentlyContinue) { "android" } else {
-    "C:\Program Files\Android\Android Studio\plugins\android\resources\android-cli\bin\android.exe"
+    $fallback = "C:\Program Files\Android\Android Studio\plugins\android\resources\android-cli\bin\android.exe"
+    if (Test-Path -LiteralPath $fallback) { $fallback } else { $null }
 }
 
 if (-not $SkipRender) {
+    if (-not $androidCmd) {
+        throw "Android CLI executable not found on PATH or at standard Android Studio location. Ensure Android CLI is installed or pass -SkipRender."
+    }
     Write-Host "=== Rendering Previews via Android CLI ===" -ForegroundColor Cyan
     foreach ($mod in $modules) {
         Write-Host "Discovering previews for $mod..." -ForegroundColor Yellow
@@ -51,32 +61,28 @@ if (-not $SkipRender) {
 
 Write-Host "=== Executing Deep Component-Tree Accessibility Audit ===" -ForegroundColor Cyan
 
-Add-Type -AssemblyName System.Web.Extensions -ErrorAction SilentlyContinue
-$jsonSerializer = New-Object System.Web.Script.Serialization.JavaScriptSerializer
-$jsonSerializer.RecursionLimit = 500
-$jsonSerializer.MaxJsonLength = 2147483647
-
 function Test-ComponentTreeA11y {
-    param($node, [double]$minPx, [ref]$failures)
+    param($node, [double]$minPx, [System.Collections.Generic.List[object]]$failures)
     
-    $semantics = $node["semantics"]
+    if (-not $node) { return }
+    $semantics = $node.semantics
     if ($semantics) {
-        $actions = $semantics["actions"]
-        $role = $semantics["role"]
+        $actions = if ($semantics.actions) { [string]$semantics.actions } else { "" }
+        $role = if ($semantics.role) { [string]$semantics.role } else { "" }
         $isClick = $false
         if ($actions -and ($actions -match "OnClick")) { $isClick = $true }
         if ($role -and ($role -match "Button|RadioButton|Switch|Checkbox")) { $isClick = $true }
         if ($isClick) {
-            $bounds = $node["bounds"]
-            if ($bounds) {
-                $w = [double]$bounds["width"]
-                $h = [double]$bounds["height"]
+            $bounds = $node.bounds
+            if ($bounds -and $bounds.width -ne $null -and $bounds.height -ne $null) {
+                $w = [double]$bounds.width
+                $h = [double]$bounds.height
                 if ($w -lt $minPx -or $h -lt $minPx) {
-                    $src = $node["sourceLocation"]
-                    $failures.Value.Add([PSCustomObject]@{
-                        Name = $node["name"]
-                        File = if ($src) { $src["fileName"] } else { "" }
-                        Line = if ($src) { $src["lineNumber"] } else { 0 }
+                    $src = $node.sourceLocation
+                    $failures.Add([PSCustomObject]@{
+                        Name = [string]$node.name
+                        File = if ($src -and $src.fileName) { [string]$src.fileName } else { "" }
+                        Line = if ($src -and $src.lineNumber) { [int]$src.lineNumber } else { 0 }
                         WidthPx = $w
                         HeightPx = $h
                         RequiredMinPx = $minPx
@@ -86,7 +92,7 @@ function Test-ComponentTreeA11y {
         }
     }
     
-    $children = $node["children"]
+    $children = $node.children
     if ($children) {
         foreach ($child in $children) {
             Test-ComponentTreeA11y -node $child -minPx $minPx -failures $failures
@@ -109,14 +115,14 @@ foreach ($png in $pngFiles) {
     if (Test-Path $jsonPath) {
         try {
             $rawJson = Get-Content $jsonPath -Raw -Encoding UTF8
-            $json = $jsonSerializer.DeserializeObject($rawJson)
-            $densityDpi = if ($json["densityDpi"]) { [double]$json["densityDpi"] } else { 420.0 }
+            $json = $rawJson | ConvertFrom-Json
+            $densityDpi = if ($json.densityDpi) { [double]$json.densityDpi } else { 420.0 }
             $minPx = [Math]::Round(48.0 * ($densityDpi / 160.0))
             
-            $components = $json["components"]
+            $components = $json.components
             if ($components) {
                 foreach ($comp in $components) {
-                    Test-ComponentTreeA11y -node $comp -minPx $minPx -failures ([ref]$a11yFailures)
+                    Test-ComponentTreeA11y -node $comp -minPx $minPx -failures $a11yFailures
                 }
             }
             $totalAudited++
@@ -185,3 +191,7 @@ $html = @"
 $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 [System.IO.File]::WriteAllText((Join-Path (Resolve-Path $OutputDir).Path 'index.html'), $html, $utf8NoBom)
 Write-Host "Living Styleguide generated at: $OutputDir\index.html" -ForegroundColor Green
+Write-Host "Audit Summary: $totalAudited trees audited, $totalViolations a11y violation(s) found." -ForegroundColor $(if ($totalViolations -gt 0) { "Red" } else { "Cyan" })
+if ($totalViolations -gt 0) {
+    throw "Accessibility Gate FAILED: $totalViolations touch target(s) smaller than 48dp found in preview component trees."
+}

@@ -1,0 +1,3734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BallisticSpec - Docs, Skills & Agent Architecture Interactive Guide</title>
+  <style>
+    :root {
+      --bg-base: #0a0e17;
+      --bg-surface: #111827;
+      --bg-card: #162032;
+      --bg-card-hover: #1c2b45;
+      --bg-accent: rgba(0, 229, 255, 0.08);
+      --border-subtle: #1e293b;
+      --border-bright: #334155;
+      --border-accent: #00e5ff;
+      --border-accent-glow: rgba(0, 229, 255, 0.4);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --cyan: #00e5ff;
+      --cyan-dim: #00b4d8;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.12);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.12);
+      --font-mono: "JetBrains Mono", "Fira Code", Menlo, Monaco, Consolas, "Courier New", monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 0 20px rgba(0, 229, 255, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Reticle grid background pattern */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header & Hero */
+    header {
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(16, 24, 39, 0.8) 0%, rgba(10, 14, 23, 0) 100%);
+    }
+
+    .badge-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .badge-cyan { background: var(--bg-accent); color: var(--cyan); border: 1px solid rgba(0, 229, 255, 0.3); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid rgba(168, 85, 247, 0.3); }
+
+    .hero-title {
+      font-size: 2.75rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 30%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 960px;
+      margin-bottom: 24px;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 32px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab-btn:hover {
+      color: var(--text-main);
+      background: var(--bg-surface);
+      border-color: var(--border-subtle);
+    }
+
+    .nav-tab-btn.active {
+      color: var(--cyan);
+      background: var(--bg-card);
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.2);
+    }
+
+    /* Tab Panes */
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headers */
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 900px;
+    }
+
+    /* Architecture Visualizer Grid */
+    .arch-flow-container {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 1100px) {
+      .arch-flow-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .arch-column {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    .arch-column:hover {
+      border-color: var(--border-bright);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .arch-column-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+    }
+
+    .arch-column-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .arch-node {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .arch-node:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .arch-node.selected {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.08);
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.25);
+    }
+
+    .arch-node-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .arch-node-path {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--cyan-dim);
+      margin-bottom: 4px;
+      word-break: break-all;
+    }
+
+    .arch-node-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Inspector Drawer / Detail Box */
+    .inspector-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.15);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 40px;
+    }
+
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    .inspector-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .inspector-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Code Blocks */
+    .code-box {
+      background: #070a10;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .code-box-header {
+      background: #0f1523;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-dim);
+      font-size: 0.75rem;
+    }
+
+    .code-box pre {
+      padding: 16px;
+      overflow-x: auto;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    .code-keyword { color: #f43f5e; font-weight: 600; }
+    .code-property { color: var(--cyan); }
+    .code-string { color: #10b981; }
+    .code-comment { color: var(--text-dim); font-style: italic; }
+
+    /* Interactive Matrix Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 24px;
+      background: var(--bg-surface);
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .search-input {
+      background: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      flex: 1;
+      min-width: 240px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 8px rgba(0, 229, 255, 0.2);
+    }
+
+    .chip-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chip-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-bright);
+    }
+
+    .chip-btn.active {
+      background: var(--cyan);
+      color: #000;
+      border-color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-top {
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .meta-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg-card);
+      color: var(--text-dim);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .card-action-btn {
+      background: transparent;
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .card-action-btn:hover {
+      background: var(--cyan);
+      color: #000;
+    }
+
+    /* Simulator Interactive Box */
+    .simulator-container {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 40px;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .scenario-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      min-width: 320px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .sim-btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 8px 18px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: #000;
+      font-weight: 700;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-bright);
+    }
+    .btn-outline:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--cyan);
+    }
+
+    /* Stepper UI */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 900px) {
+      .stepper {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .step-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .step-item.active {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.1);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+    }
+
+    .step-item.completed {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+
+    .step-item.active .step-num { color: var(--cyan); }
+    .step-item.completed .step-num { color: var(--emerald); }
+
+    .step-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .step-details-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      min-height: 220px;
+    }
+
+    .step-details-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 800px) {
+      .step-details-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============================================== */
+    /* CONTEXT ASSEMBLY SPECIFIC STYLES              */
+    /* ============================================== */
+    .context-assembly-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 1024px) {
+      .context-assembly-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .context-stack-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .context-layer-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .context-layer-card:hover {
+      background: var(--bg-card);
+      border-color: var(--border-bright);
+      transform: translateX(4px);
+    }
+
+    .context-layer-card.active {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.08);
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.2);
+    }
+
+    .context-layer-card.in-context {
+      border-left: 4px solid var(--emerald);
+    }
+
+    .context-layer-card.pending {
+      opacity: 0.55;
+    }
+
+    .layer-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .layer-index {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .layer-timing {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .layer-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .layer-source {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .token-meter-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .token-meter-box {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .meter-stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .meter-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      margin-bottom: 2px;
+    }
+
+    .meter-lbl {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .context-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 860px) {
+      .context-compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compare-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .compare-card.bad {
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      background: rgba(244, 63, 94, 0.03);
+    }
+
+    .compare-card.good {
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.03);
+    }
+
+    /* Interactive Linter / Validator Sandbox */
+    .linter-sandbox {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 900px) {
+      .linter-sandbox {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .linter-editor {
+      width: 100%;
+      height: 260px;
+      background: #070a10;
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 16px;
+      resize: vertical;
+      outline: none;
+      line-height: 1.5;
+    }
+
+    .linter-editor:focus {
+      border-color: var(--cyan);
+    }
+
+    .linter-output {
+      background: #070a10;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      overflow-y: auto;
+      height: 260px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .lint-item {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.4;
+    }
+
+    .lint-error { background: var(--rose-bg); border-left: 3px solid var(--rose); color: #fecdd3; }
+    .lint-pass { background: var(--emerald-bg); border-left: 3px solid var(--emerald); color: #a7f3d0; }
+    .lint-info { background: var(--bg-accent); border-left: 3px solid var(--cyan); color: #cffafe; }
+
+    /* CLI Reference Table */
+    .table-responsive {
+      overflow-x: auto;
+      margin-bottom: 30px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: #0f172a;
+      padding: 12px 16px;
+      color: var(--text-muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-bright);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--bg-card);
+    }
+
+    .cmd-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      background: #070a10;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      color: var(--cyan);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+    }
+
+    .cmd-badge:hover {
+      border-color: var(--cyan);
+      background: #111827;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-surface);
+      border: 1px solid var(--cyan);
+      box-shadow: var(--shadow-glow);
+      border-radius: var(--radius-lg);
+      max-width: 800px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+      border-color: var(--cyan);
+      background: var(--bg-card-hover);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 4px 20px rgba(0, 229, 255, 0.3);
+      color: var(--text-main);
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 2000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 40px 0;
+      margin-top: 60px;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">
+    <span style="color:var(--cyan)">✔</span>
+    <span id="toast-msg">Copied command to clipboard</span>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="badge-bar">
+        <span class="badge badge-cyan">BallisticSpec v1.0.0</span>
+        <span class="badge badge-emerald">Open Knowledge Format v0.2</span>
+        <span class="badge badge-amber">11 Project Skills</span>
+        <span class="badge badge-purple">7 Subagent Roles</span>
+        <span class="badge badge-cyan">Zero-Grep PSI Protocol</span>
+      </div>
+      <h1 class="hero-title">BallisticSpec Agent & Docs Architecture</h1>
+      <p class="hero-subtitle">
+        An interactive operational manual detailing how curated contracts (<code style="color:var(--cyan)">docs/</code>), operational skills (<code style="color:var(--cyan)">.agents/skills/</code>), portable subagent personas (<code style="color:var(--cyan)">.agents/subagents/</code>), and automated PowerShell/Python verification harnesses are engineered for high-concurrency agentic development.
+      </p>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" id="navTabs">
+        <a href="decision-tree-flow.html" class="nav-tab-btn" style="text-decoration:none;background:rgba(0,229,255,0.12);border-color:var(--cyan);color:var(--cyan);">
+          <span>🌳</span> Decision Tree Flow ↗
+        </a>
+        <a href="doc-skills-matrix.html" class="nav-tab-btn" style="text-decoration:none;background:rgba(168,85,247,0.15);border-color:var(--purple);color:var(--purple);">
+          <span>🕸</span> Dependency Matrix ↗
+        </a>
+        <button class="nav-tab-btn active" data-tab="tab-architecture">
+          <span>🏛</span> Architecture & Flow
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-context">
+          <span>📦</span> Context Assembly Order
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-skills">
+          <span>⚡</span> 11 Project Skills
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-roles">
+          <span>👥</span> 7 Subagent Roles
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-okf">
+          <span>📚</span> OKF Knowledge Bundle
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-simulator">
+          <span>🎮</span> Workflow Simulator
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-linter">
+          <span>🔬</span> Live Linter Sandbox
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-gates">
+          <span>🛡</span> Verification Gates
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: ARCHITECTURE & SYSTEM FLOW          -->
+    <!-- ========================================== -->
+    <div id="tab-architecture" class="tab-pane active">
+      <div class="section-header">
+        <h2 class="section-title"><span>🏛</span> 5-Layer System Topology</h2>
+        <p class="section-desc">
+          Click any component below to inspect its operational contract, role constraints, and validation hooks.
+          The core rule is strict <strong>Separation of Contract vs. Operational Entry Point</strong>.
+        </p>
+      </div>
+
+      <!-- 5 Columns Topology Diagram -->
+      <div class="arch-flow-container">
+        
+        <!-- Col 1: Orchestration & Instructions -->
+        <div class="arch-column">
+          <div class="arch-column-header">
+            <span class="arch-column-title" style="color:var(--cyan)">1. Instruction Layer</span>
+            <span class="badge badge-cyan">Host Adapters</span>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('agents-md')">
+            <div class="arch-node-name">AGENTS.md</div>
+            <div class="arch-node-path">/AGENTS.md</div>
+            <div class="arch-node-desc">Machine-readable operational manual, intent registry, adb command harness, and Serena PSI protocol.</div>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('llms-txt')">
+            <div class="arch-node-name">llms.txt</div>
+            <div class="arch-node-path">/llms.txt</div>
+            <div class="arch-node-desc">Clean Architecture module index (:core:*, :feature:*, :app) and API boundaries.</div>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('claude-md')">
+            <div class="arch-node-name">CLAUDE.md / Copilot</div>
+            <div class="arch-node-path">/.github/copilot-instructions.md</div>
+            <div class="arch-node-desc">Portable adapters synchronizing identical subagent registries across LLM hosts.</div>
+          </div>
+        </div>
+
+        <!-- Col 2: Operational Skills -->
+        <div class="arch-column">
+          <div class="arch-column-header">
+            <span class="arch-column-title" style="color:var(--amber)">2. Operational Skills</span>
+            <span class="badge badge-amber">11 Installed</span>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('skill-ballistics')">
+            <div class="arch-node-name">ballistic-table</div>
+            <div class="arch-node-path">.agents/skills/ballistic-table</div>
+            <div class="arch-node-desc">Exterior trajectory calculations, G1/G7 drag, ammo presets, table unit overrides.</div>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('skill-timer')">
+            <div class="arch-node-name">shot-timer</div>
+            <div class="arch-node-path">.agents/skills/shot-timer</div>
+            <div class="arch-node-desc">Acoustic shot detection, AudioRecord lifecycle, split timing, monotonic clock.</div>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('skill-sniper')">
+            <div class="arch-node-name">sniper-mode</div>
+            <div class="arch-node-path">.agents/skills/sniper-mode</div>
+            <div class="arch-node-desc">HUD solver, Canvas reticle rendering, WEZ, truing, match DOPE card management.</div>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('skill-target')">
+            <div class="arch-node-name">target-analysis</div>
+            <div class="arch-node-path">.agents/skills/target-analysis</div>
+            <div class="arch-node-desc">Target calibration, perspective matrix transformation, bullet impact grouping.</div>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('skill-mvi')">
+            <div class="arch-node-name">mvi-architecture</div>
+            <div class="arch-node-path">.agents/skills/mvi-architecture</div>
+            <div class="arch-node-desc">ViewModel MVI/UDF backing fields, 2-tier StateFlows, Koin DI scoping.</div>
+          </div>
+        </div>
+
+        <!-- Col 3: Subagent Roles -->
+        <div class="arch-column">
+          <div class="arch-column-header">
+            <span class="arch-column-title" style="color:var(--purple)">3. Subagent Personas</span>
+            <span class="badge badge-purple">7 Portable Roles</span>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('role-doc')">
+            <div class="arch-node-name">doc-maintainer</div>
+            <div class="arch-node-path">.agents/subagents/doc-maintainer.md</div>
+            <div class="arch-node-desc">Owns docs/, skills, and scripts/agent/. App code kept strictly read-only.</div>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('role-ui')">
+            <div class="arch-node-name">android-ui-designer</div>
+            <div class="arch-node-path">.agents/subagents/android-ui-designer.md</div>
+            <div class="arch-node-desc">Designs Compose M3 UI; hands off string keys to localization-specialist.</div>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('role-math')">
+            <div class="arch-node-name">ballistics-math-auditor</div>
+            <div class="arch-node-path">.agents/subagents/ballistics-math-auditor.md</div>
+            <div class="arch-node-desc">Validates numerical integrity against JBM & physics benchmarks.</div>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('role-qa')">
+            <div class="arch-node-name">qa-inspector</div>
+            <div class="arch-node-path">.agents/subagents/qa-inspector.md</div>
+            <div class="arch-node-desc">ADB hierarchy exploration, non-blind taps, and non-destructive DB backups.</div>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('role-test')">
+            <div class="arch-node-name">test-engineer</div>
+            <div class="arch-node-path">.agents/subagents/test-engineer.md</div>
+            <div class="arch-node-desc">Executes hermetic class-filtered unit and instrumentation tests.</div>
+          </div>
+        </div>
+
+        <!-- Col 4: OKF Knowledge Bundle -->
+        <div class="arch-column">
+          <div class="arch-column-header">
+            <span class="arch-column-title" style="color:var(--emerald)">4. OKF Contract Bundle</span>
+            <span class="badge badge-emerald">docs/ (SSOT)</span>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('okf-features')">
+            <div class="arch-node-name">docs/features/</div>
+            <div class="arch-node-path">docs/features/*.md</div>
+            <div class="arch-node-desc">Curated specifications of shipped behavior with direct sources: citations.</div>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('okf-adrs')">
+            <div class="arch-node-name">docs/architecture/</div>
+            <div class="arch-node-path">ADR-001 to ADR-010</div>
+            <div class="arch-node-desc">Architecture Decision Records citing actual test classes and patterns.</div>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('okf-audits')">
+            <div class="arch-node-name">docs/audits/</div>
+            <div class="arch-node-path">docs/audits/math/</div>
+            <div class="arch-node-desc">Scientific audit packets, byte-exact snapshots, and source scans.</div>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('okf-profile')">
+            <div class="arch-node-name">okf-profile.md</div>
+            <div class="arch-node-path">docs/okf-profile.md</div>
+            <div class="arch-node-desc">Defines portable OKF spec conformance vs. local project validation policy.</div>
+          </div>
+        </div>
+
+        <!-- Col 5: Verification Fortress -->
+        <div class="arch-column">
+          <div class="arch-column-header">
+            <span class="arch-column-title" style="color:#f43f5e">5. Verification Gates</span>
+            <span class="badge" style="background:var(--rose-bg);color:#f43f5e;border:1px solid #f43f5e">Automated</span>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('gate-verify-docs')">
+            <div class="arch-node-name">verify_docs.ps1</div>
+            <div class="arch-node-path">scripts/agent/verify_docs.ps1</div>
+            <div class="arch-node-desc">8-layer validation: BOM, local links, R.string references, ADR tests, registries.</div>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('gate-verify-okf')">
+            <div class="arch-node-name">verify_okf.ps1</div>
+            <div class="arch-node-path">scripts/agent/verify_okf.ps1</div>
+            <div class="arch-node-desc">Python-driven schema verification and deterministic index checking.</div>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('gate-run-test')">
+            <div class="arch-node-name">run_test.ps1</div>
+            <div class="arch-node-path">scripts/agent/run_test.ps1</div>
+            <div class="arch-node-desc">Filtered hermetic Gradle test runner with dry-run -Plan switch.</div>
+          </div>
+          <div class="arch-node" onclick="showNodeDetail('gate-preview')">
+            <div class="arch-node-name">render_all_previews.ps1</div>
+            <div class="arch-node-path">scripts/agent/render_all_previews.ps1</div>
+            <div class="arch-node-desc">Android CLI headless Compose preview rendering to an HTML gallery.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Inspector Panel (Dynamic Details) -->
+      <div id="inspector-panel" class="inspector-panel">
+        <div class="inspector-header">
+          <div class="inspector-title" id="inspector-title">
+            <span id="inspector-icon">🎯</span>
+            <span id="inspector-name">Select any element above to inspect</span>
+          </div>
+          <span class="badge badge-cyan" id="inspector-badge">Ready</span>
+        </div>
+        <div class="inspector-grid">
+          <div>
+            <h4 style="color:var(--text-main);margin-bottom:8px;">Core Responsibility & Constraints</h4>
+            <p id="inspector-desc" style="color:var(--text-muted);margin-bottom:16px;">
+              BallisticSpec separates static architectural contracts from operational triggers and specialized agent roles. Click any node in the topology above to reveal its module boundaries, frontmatter requirements, and validation gates.
+            </p>
+            <div id="inspector-meta" style="font-size:0.85rem;color:var(--text-dim);line-height:1.8;">
+              <!-- Meta properties -->
+            </div>
+          </div>
+          <div>
+            <div class="code-box">
+              <div class="code-box-header">
+                <span id="inspector-code-filename">manifest.yaml</span>
+                <span>Specification Example</span>
+              </div>
+              <pre><code id="inspector-code-content">// Select an element to view code specification</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: CONTEXT ASSEMBLY ORDER (NEW!)       -->
+    <!-- ========================================== -->
+    <div id="tab-context" class="tab-pane">
+      <div class="section-header">
+        <h2 class="section-title"><span>📦</span> How Agent Context is Built: Step-by-Step Injection Order</h2>
+        <p class="section-desc">
+          An AI agent does <strong>NOT</strong> dump the entire repo into its prompt. BallisticSpec uses a strict, deterministic 
+          <strong>8-Layer Context Pipeline</strong>. In what exact order do rules, skills, contracts, subagents, and PSI code enter the agent's context window? Use the interactive stepper below to inspect every layer.
+        </p>
+      </div>
+
+      <!-- Live Token Meter Banner -->
+      <div class="token-meter-box">
+        <div class="meter-stat-card">
+          <div class="meter-val" id="tokenCurrentVal" style="color:var(--cyan);">0</div>
+          <div class="meter-lbl">Current Injected Tokens</div>
+        </div>
+        <div class="meter-stat-card">
+          <div class="meter-val" id="tokenNaiveVal" style="color:var(--rose);">124,800</div>
+          <div class="meter-lbl">Naïve Grep/Read Tokens</div>
+        </div>
+        <div class="meter-stat-card">
+          <div class="meter-val" id="tokenSavedPercent" style="color:var(--emerald);">0%</div>
+          <div class="meter-lbl">Context Window Reduction</div>
+        </div>
+        <div class="meter-stat-card">
+          <div class="meter-val" id="tokenLayerCount" style="color:var(--amber);">0 / 8</div>
+          <div class="meter-lbl">Pipeline Layers Active</div>
+        </div>
+      </div>
+
+      <!-- Context Simulator Controls -->
+      <div class="sim-controls">
+        <div>
+          <label style="display:block;font-size:0.8rem;color:var(--text-dim);margin-bottom:6px;text-transform:uppercase;font-weight:700;">Task Scenario for Context Assembly:</label>
+          <select id="contextScenarioSelect" class="scenario-select" onchange="changeContextScenario(this.value)">
+            <option value="sniper">Scenario A: "Add Mil-Dot pinch-zoom gesture to Sniper Canvas Reticle"</option>
+            <option value="timer">Scenario B: "Fix AudioRecord buffer underrun in Shot Timer DSP"</option>
+            <option value="i18n">Scenario C: "Add Spanish locale translation for Hit Factor scoring"</option>
+            <option value="db">Scenario D: "Room Database schema migration for Saved Target impacts"</option>
+          </select>
+        </div>
+        <div class="sim-btn-group">
+          <button class="btn btn-outline" id="ctxPrevBtn" onclick="stepContext(-1)" disabled>◀ Prev Layer</button>
+          <button class="btn btn-primary" id="ctxNextBtn" onclick="stepContext(1)">Next Layer ▶</button>
+          <button class="btn btn-outline" id="ctxPlayBtn" onclick="autoPlayContext()">▶ Auto Play</button>
+          <button class="btn btn-outline" onclick="resetContext()">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- Main Context Builder Interface -->
+      <div class="context-assembly-grid">
+        
+        <!-- Left: Vertical Visual Context Stack -->
+        <div class="context-stack-column" id="contextLayersStack">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Right: Layer Deep-Dive & Exact Content Inspector -->
+        <div>
+          <div class="step-details-card" style="margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;border-bottom:1px solid var(--border-subtle);padding-bottom:12px;">
+              <div>
+                <span class="badge badge-cyan" id="ctxLayerOrderBadge">Layer 0 of 7</span>
+                <h3 style="font-size:1.3rem;color:var(--text-main);margin-top:6px;" id="ctxLayerTitle">Select a layer to inspect</h3>
+                <div style="font-family:var(--font-mono);font-size:0.8rem;color:var(--cyan-dim);margin-top:2px;" id="ctxLayerPath">Path: /AGENTS.md</div>
+              </div>
+              <div style="text-align:right;">
+                <span class="badge badge-emerald" id="ctxTimingBadge">Turn Pre-Execution</span>
+                <div style="font-size:0.75rem;color:var(--text-dim);margin-top:4px;" id="ctxTokenBadge">+0 tokens</div>
+              </div>
+            </div>
+
+            <!-- Deep Dive Rationale Grid -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;">
+              <div style="background:var(--bg-surface);padding:14px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);">
+                <div style="font-size:0.75rem;color:var(--cyan);text-transform:uppercase;font-weight:700;margin-bottom:4px;">Why In This Exact Order?</div>
+                <p id="ctxRationaleText" style="font-size:0.88rem;color:var(--text-muted);line-height:1.5;">
+                  Operational rules and intent mappings must establish invariants before the agent interprets any task.
+                </p>
+              </div>
+              <div style="background:var(--bg-surface);padding:14px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);">
+                <div style="font-size:0.75rem;color:var(--rose);text-transform:uppercase;font-weight:700;margin-bottom:4px;">Failure Mode If Loaded Out Of Order</div>
+                <p id="ctxFailureText" style="font-size:0.88rem;color:var(--text-muted);line-height:1.5;">
+                  Reading code before the contract leads to hallucinating specifications or violating RTL/US-locale constraints.
+                </p>
+              </div>
+            </div>
+
+            <!-- Context Raw Snippet Box -->
+            <div class="code-box">
+              <div class="code-box-header">
+                <span id="ctxSnippetFilename">Prompt Injection Snippet</span>
+                <span id="ctxSnippetType">Raw Markdown / Code</span>
+              </div>
+              <pre><code id="ctxSnippetCode">// Content injected at this step will appear here</code></pre>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Comparison: Naïve vs BallisticSpec Context Building -->
+      <div class="section-header" style="margin-top:40px;">
+        <h3 class="section-title"><span>⚖</span> Context Economics: Naïve Dump vs. BallisticSpec Assembly</h3>
+        <p class="section-desc">Why random whole-file reads and raw greps destroy agent performance, and how disciplined context layering achieves deterministic results.</p>
+      </div>
+
+      <div class="context-compare-grid">
+        <div class="compare-card bad">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <span style="font-size:1.5rem;">❌</span>
+            <h4 style="color:#f43f5e;font-size:1.15rem;">Naïve Agent Workflow (Blind Dump)</h4>
+          </div>
+          <ul style="color:var(--text-muted);font-size:0.88rem;display:flex;flex-direction:column;gap:10px;padding-left:18px;">
+            <li><strong>Raw Grep Sprawl:</strong> Agent runs <code>grep -rn "reticle"</code>, pulling 45,000 lines of unrelated test dumps and generated build files into context.</li>
+            <li><strong>Full File Reads:</strong> Reads entire 1,400-line Kotlin files just to inspect a 20-line composable, consuming 25,000 tokens per file read.</li>
+            <li><strong>Contract Blindness:</strong> Edits code without checking <code>docs/features/</code>, silently breaking RTL math, US-locale numeric formatting, or monotonic timers.</li>
+            <li><strong>Context Window Blowout:</strong> Reaches 120,000+ tokens within 3 turns, triggering model hallucinations, lost instructions, and forgotten rules.</li>
+            <li><strong>Concurrency Collisions:</strong> Spawns multiple uncoordinated writers, modifying production files during documentation tasks.</li>
+          </ul>
+        </div>
+
+        <div class="compare-card good">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <span style="font-size:1.5rem;">✔</span>
+            <h4 style="color:var(--emerald);font-size:1.15rem;">BallisticSpec Deterministic Assembly</h4>
+          </div>
+          <ul style="color:var(--text-muted);font-size:0.88rem;display:flex;flex-direction:column;gap:10px;padding-left:18px;">
+            <li><strong>Layered Rules First:</strong> <code>AGENTS.md</code> & <code>llms.txt</code> lock constraints, zero-grep protocols, and module boundaries before code is touched.</li>
+            <li><strong>Targeted Skill Triggers:</strong> Only 1 matching skill file (~30 lines) loads, immediately pointing to the exact OKF contract.</li>
+            <li><strong>Contract Grounding Before Code:</strong> Reads the curated OKF document in <code>docs/</code> first, locking in shipped behavior and open <code>APP-*</code> gaps.</li>
+            <li><strong>Two-Phase PSI Retrieval:</strong> Uses JetBrains PSI index: signatures first (Phase 1), exact function body second (Phase 2). 96% token savings!</li>
+            <li><strong>Strict Concurrency Lock:</strong> Enforces exactly 1 writer at a time, bounded by subagent role instructions and verified by automated PowerShell gates.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- STAGE-BY-STAGE SKILL DECISION ENGINE           -->
+      <!-- ============================================== -->
+      <div class="section-header" style="margin-top:48px;">
+        <h3 class="section-title"><span>🎯</span> In What Part & How is the Relevant Skill Picked?</h3>
+        <p class="section-desc">
+          Skill selection happens at <strong>Layer 4</strong> (immediately after User Request ingestion, before any contract or code is read). The decision is governed by a deterministic 3-stage routing funnel: Semantic Intent Parsing &rarr; <code>AGENTS.md</code> Subsystem Mapping &rarr; <code>SKILL.md</code> YAML Frontmatter Trigger Evaluation.
+        </p>
+      </div>
+
+      <!-- 3 Stage Funnel Cards -->
+      <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:18px;margin-bottom:24px;">
+        <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:18px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <span class="badge badge-cyan">Stage 1</span>
+            <strong style="color:var(--text-main);">Semantic Intent Parsing</strong>
+          </div>
+          <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.5;">
+            The agent parses the incoming <code>&lt;USER_REQUEST&gt;</code> for action verbs (<em>"calculate", "render", "store", "detect"</em>), target domain nouns (<em>"reticle", "drag table", "pulse"</em>), and module paths (<em>":feature:sniper"</em>).
+          </p>
+        </div>
+        <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:18px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <span class="badge badge-amber">Stage 2</span>
+            <strong style="color:var(--text-main);">AGENTS.md Subsystem Table</strong>
+          </div>
+          <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.5;">
+            The agent checks <code>AGENTS.md</code> Section 3. Every app subsystem maps directly to an operational skill entry point (e.g., <em>Sniper Mode &rarr; .agents/skills/sniper-mode/SKILL.md</em>).
+          </p>
+        </div>
+        <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:18px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <span class="badge badge-emerald">Stage 3</span>
+            <strong style="color:var(--text-main);">YAML Frontmatter Filter</strong>
+          </div>
+          <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.5;">
+            The agent reads candidate <code>description:</code>. It evaluates both <strong>positive triggers</strong> (when to use) and <strong>negative triggers</strong> (e.g., <em>"do not imply a sniper-solver contract"</em>).
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Decision Sandbox -->
+      <div style="background:var(--bg-surface);border:1px solid var(--border-bright);border-radius:var(--radius-lg);padding:24px;margin-bottom:36px;">
+        <h4 style="font-size:1.1rem;color:var(--text-main);margin-bottom:8px;">Try the Interactive Skill Decision Router:</h4>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:16px;">
+          Select a prompt or type below to see how the 3-stage decision engine extracts keywords, matches <code>AGENTS.md</code> subsystems, and picks the exact skill:
+        </p>
+        
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+          <button class="btn btn-outline" style="font-size:12px;padding:6px 12px;" onclick="testDecisionPrompt('Add wind deflection calculation for G7 drag projectiles')">"Wind deflection for G7"</button>
+          <button class="btn btn-outline" style="font-size:12px;padding:6px 12px;" onclick="testDecisionPrompt('Add acoustic sensitivity slider to Shot Timer')">"Shot Timer sensitivity"</button>
+          <button class="btn btn-outline" style="font-size:12px;padding:6px 12px;" onclick="testDecisionPrompt('Store newly created firearm profile into database')">"Store firearm profile"</button>
+          <button class="btn btn-outline" style="font-size:12px;padding:6px 12px;" onclick="testDecisionPrompt('Fix deep link backstack for app://sniper')">"Deep link for app://sniper"</button>
+          <button class="btn btn-outline" style="font-size:12px;padding:6px 12px;" onclick="testDecisionPrompt('Change reticle crosshair color in Sniper HUD')">"Reticle crosshair color"</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:20px;">
+          <div>
+            <input type="text" id="decisionInput" class="search-input" style="width:100%;margin-bottom:12px;" placeholder="Type custom user request here..." oninput="evaluateDecision(this.value)">
+            <div id="decisionTrace" style="background:#070a10;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:14px;font-family:var(--font-mono);font-size:0.82rem;line-height:1.6;color:#cbd5e1;min-height:140px;">
+              <!-- Dynamic decision trace -->
+            </div>
+          </div>
+          <div>
+            <div id="decisionCard" style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:18px;">
+              <!-- Dynamic skill card output -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- ANDROID CLI & TOOL TRIUMVIRATE                 -->
+      <!-- ============================================== -->
+      <div class="section-header" style="margin-top:48px;">
+        <h3 class="section-title"><span>🤖</span> What About the Android CLI? (android.exe)</h3>
+        <p class="section-desc">
+          BallisticSpec divides operational tools into a strict <strong>3-Tool Triumvirate</strong>. The <strong>Android CLI</strong> (<code>android.exe</code>) handles headless Compose preview rendering, component tree semantic inspection, and API documentation — completely independent of ADB and Gradle.
+        </p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:20px;margin-bottom:30px;">
+        
+        <!-- Android CLI Card -->
+        <div style="background:var(--bg-surface);border:1px solid var(--cyan);border-radius:var(--radius-lg);padding:22px;box-shadow:0 0 15px rgba(0, 229, 255, 0.1);">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <strong style="color:var(--cyan);font-size:1.1rem;">Android CLI (android.exe)</strong>
+            <span class="badge badge-cyan">Static & Previews</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-dim);margin-bottom:12px;">
+            & '.../android-cli/bin/android.exe'
+          </div>
+          <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.5;margin-bottom:14px;">
+            Executes <strong>headless Compose rendering</strong> without launching an emulator or physical device. Inspects <code>@Preview</code> component trees and searches official Android docs.
+          </p>
+          <div style="font-size:0.8rem;color:var(--text-main);background:var(--bg-card);padding:10px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);font-family:var(--font-mono);">
+            android preview list &lt;target&gt;<br>
+            android preview render &lt;target&gt; --output=build/previews<br>
+            android preview render --component-tree<br>
+            android docs search &lt;query&gt;
+          </div>
+        </div>
+
+        <!-- ADB Card -->
+        <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:22px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <strong style="color:var(--amber);font-size:1.1rem;">ADB (adb.exe)</strong>
+            <span class="badge badge-amber">Runtime Interaction</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-dim);margin-bottom:12px;">
+            adb shell am / input / pm
+          </div>
+          <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.5;margin-bottom:14px;">
+            Controls <strong>live running Android devices</strong>. Dispatches deep links, dumps accessibility hierarchies, takes screenshots, and queries SQLite backup files.
+          </p>
+          <div style="font-size:0.8rem;color:var(--text-main);background:var(--bg-card);padding:10px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);font-family:var(--font-mono);">
+            & ./scripts/agent/dump_ui.ps1<br>
+            & ./scripts/agent/tap_and_capture.ps1<br>
+            & ./scripts/agent/query_db.ps1<br>
+            adb shell am start -d "app://sniper"
+          </div>
+        </div>
+
+        <!-- Gradle Card -->
+        <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:22px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <strong style="color:var(--emerald);font-size:1.1rem;">Gradle Wrapper (gradlew)</strong>
+            <span class="badge badge-emerald">Build & Tests</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-dim);margin-bottom:12px;">
+            ./gradlew via run_test.ps1
+          </div>
+          <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.5;margin-bottom:14px;">
+            Compiles Kotlin multi-module bytecode, executes <strong>hermetic class-filtered unit tests</strong>, verifies Room schema exports, and builds debug APKs.
+          </p>
+          <div style="font-size:0.8rem;color:var(--text-main);background:var(--bg-card);padding:10px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);font-family:var(--font-mono);">
+            & ./scripts/agent/run_test.ps1 -Class &lt;Name&gt; -q<br>
+            & ./scripts/agent/run_test.ps1 -Plan<br>
+            ./gradlew :feature:sniper:impl:compileDebugKotlin
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Android CLI Lifecycle Deep Dive -->
+      <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:24px;margin-bottom:36px;">
+        <h4 style="font-size:1.15rem;color:var(--text-main);margin-bottom:12px;">Why Android CLI Previews are Critical in the Verification Pipeline</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div>
+            <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin-bottom:12px;">
+              Unit tests prove math and state logic, but they cannot prove visual correctness. Traditional emulator tests are slow and brittle.
+            </p>
+            <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;">
+              <code>render_all_previews.ps1</code> leverages the Android CLI to render all <code>@Preview</code> composables across <strong>4 mandatory permutations</strong>:
+            </p>
+            <ul style="color:var(--text-muted);font-size:0.86rem;padding-left:18px;margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+              <li><strong style="color:var(--cyan)">Compact Mobile (360dp width):</strong> Verifies touch targets &ge; 48dp and no horizontal text truncation.</li>
+              <li><strong style="color:var(--cyan)">Expanded Tablet (840dp width):</strong> Verifies adaptive pane layout transitions.</li>
+              <li><strong style="color:var(--cyan)">Dark Theme & Contrast:</strong> Verifies tactical HUD visibility under OLED dark theme tokens.</li>
+              <li><strong style="color:var(--cyan)">Right-to-Left (RTL Layouts):</strong> Verifies physical reticle canvas coordinates don't invert under Arabic/Hebrew.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="code-box">
+              <div class="code-box-header">
+                <span>Android CLI Preview Verification Flow</span>
+                <span>scripts/agent/render_all_previews.ps1</span>
+              </div>
+              <pre><code># 1. Resolve Android CLI from PATH or Android Studio
+$cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
+
+# 2. Discover previews declared in module
+& $cli preview list :feature:sniper:impl
+
+# 3. Headless render to HTML gallery + PNG evidence
+& $cli preview render :feature:sniper:impl `
+    --fqn="com.eli.ballisticspec.feature.sniper.ui.SniperHudPreview" `
+    --output="build/previews/sniper" `
+    --component-tree
+
+# 4. Result: build/previews/gallery.html with exact PNG snapshots</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: 11 PROJECT SKILLS                   -->
+    <!-- ========================================== -->
+    <div id="tab-skills" class="tab-pane">
+      <div class="section-header">
+        <h2 class="section-title"><span>⚡</span> The 11 Operational Project Skills</h2>
+        <p class="section-desc">
+          Located in <code style="color:var(--cyan)">.agents/skills/&lt;name&gt;/SKILL.md</code>.
+          Each skill is a lightweight operational entry point that triggers on positive/negative intents, enforces Clean Architecture module boundaries, and links to curated OKF contracts.
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="skillSearch" class="search-input" placeholder="Search skills by name, module, package, or keywords (e.g., audio, solver, navigation)...">
+        <button class="chip-btn active" data-filter="all">All Skills (11)</button>
+        <button class="chip-btn" data-filter="feature">Features (6)</button>
+        <button class="chip-btn" data-filter="core">Architecture & Core (3)</button>
+        <button class="chip-btn" data-filter="ui">UI & Navigation (2)</button>
+      </div>
+
+      <div class="cards-grid" id="skillsGrid">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: 7 SUBAGENT ROLES                    -->
+    <!-- ========================================== -->
+    <div id="tab-roles" class="tab-pane">
+      <div class="section-header">
+        <h2 class="section-title"><span>👥</span> The 7 Portable Subagent Personas</h2>
+        <p class="section-desc">
+          Located in <code style="color:var(--cyan)">.agents/subagents/&lt;role&gt;.md</code>.
+          Roles define bounded assignments, risk profiles, allowed file edit paths, and verification gates.
+          The strict concurrency rule: <strong>One writer at a time; read-only reviewers in parallel.</strong>
+        </p>
+      </div>
+
+      <div class="cards-grid" id="rolesGrid">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: OKF KNOWLEDGE BUNDLE                -->
+    <!-- ========================================== -->
+    <div id="tab-okf" class="tab-pane">
+      <div class="section-header">
+        <h2 class="section-title"><span>📚</span> Open Knowledge Format (OKF v0.2) Bundle</h2>
+        <p class="section-desc">
+          The <code style="color:var(--cyan)">docs/</code> directory is an OKF v0.2 knowledge bundle representing the Single Source of Truth (SSOT) for shipped product contracts, Architecture Decision Records (ADRs), and scientific audit packages.
+        </p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px;">
+        <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:24px;">
+          <h3 style="color:var(--cyan);font-size:1.25rem;margin-bottom:12px;">🌟 Portable Spec vs. Project Profile</h3>
+          <p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:14px;">
+            BallisticSpec separates structural OKF conformance from strict local publishing policies:
+          </p>
+          <ul style="color:var(--text-muted);font-size:0.9rem;padding-left:20px;display:flex;flex-direction:column;gap:8px;">
+            <li><strong style="color:var(--text-main)">Portable Spec (Pinned v0.2):</strong> Requires only <code style="color:var(--cyan)">type</code> on concepts. Root index carries <code style="color:var(--cyan)">okf_version: '0.2'</code>. Missing indexes or optional fields do not fail structural conformance.</li>
+            <li><strong style="color:var(--text-main)">Project Profile (Local Gate):</strong> Requires <code style="color:var(--cyan)">title</code>, one-sentence <code style="color:var(--cyan)">description</code>, <code style="color:var(--cyan)">tags</code>, <code style="color:var(--cyan)">status: stable|draft|deprecated</code>, and verifiable <code style="color:var(--cyan)">sources:</code> pointing to actual code.</li>
+            <li><strong style="color:var(--text-main)">Deterministic Indexes:</strong> Nested <code style="color:var(--cyan)">index.md</code> files are generated deterministically by <code style="color:var(--cyan)">scripts/okf/okf.py indexes --bundle docs --check</code>.</li>
+          </ul>
+        </div>
+
+        <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:24px;">
+          <h3 style="color:var(--emerald);font-size:1.25rem;margin-bottom:12px;">🔗 PR Source-Impact Guardrail</h3>
+          <p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:14px;">
+            Every OKF concept must cite its code implementation files via <code style="color:var(--emerald)">sources:</code>.
+          </p>
+          <div class="code-box">
+            <div class="code-box-header">
+              <span>docs/features/sniper-mode.md</span>
+              <span>Grounding Example</span>
+            </div>
+            <pre><code><span class="code-property">sources:</span>
+  - <span class="code-property">resource:</span> <span class="code-string">../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt</span>
+  - <span class="code-property">resource:</span> <span class="code-string">../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SolveSniperSolutionUseCase.kt</span></code></pre>
+          </div>
+          <p style="color:var(--text-dim);font-size:0.85rem;margin-top:10px;">
+            ⚡ If a developer or agent edits a Kotlin source without updating the corresponding concept document, CI flags the concept for immediate human review.
+          </p>
+        </div>
+      </div>
+
+      <!-- ADR Table & Concepts -->
+      <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:24px;margin-bottom:32px;">
+        <h3 style="font-size:1.2rem;color:var(--text-main);margin-bottom:16px;">Core ADR Directory (Architecture Decision Records)</h3>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>ADR Identifier</th>
+                <th>Title & Focus</th>
+                <th>Status</th>
+                <th>Associated Test Class Verified by Gate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code style="color:var(--cyan)">ADR-001</code></td>
+                <td>MVI Architecture & State Management</td>
+                <td><span class="badge badge-emerald">Stable</span></td>
+                <td><code>TargetViewModelTest</code></td>
+              </tr>
+              <tr>
+                <td><code style="color:var(--cyan)">ADR-002</code></td>
+                <td>Multi-Module Clean Architecture</td>
+                <td><span class="badge badge-emerald">Stable</span></td>
+                <td><code>ModuleBoundaryArchitectureTest</code></td>
+              </tr>
+              <tr>
+                <td><code style="color:var(--cyan)">ADR-003</code></td>
+                <td>Offline-First Room Data Layer & SSOT</td>
+                <td><span class="badge badge-emerald">Stable</span></td>
+                <td><code>ProfileDaoTest</code></td>
+              </tr>
+              <tr>
+                <td><code style="color:var(--cyan)">ADR-004</code></td>
+                <td>Unit System SSOT & US-Locale Formatting</td>
+                <td><span class="badge badge-emerald">Stable</span></td>
+                <td><code>UnitConversionEngineTest</code></td>
+              </tr>
+              <tr>
+                <td><code style="color:var(--cyan)">ADR-005</code></td>
+                <td>Target Analysis Canvas Coordinate Transformations</td>
+                <td><span class="badge badge-emerald">Stable</span></td>
+                <td><code>TargetCoordinateTransformTest</code></td>
+              </tr>
+              <tr>
+                <td><code style="color:var(--cyan)">ADR-006</code></td>
+                <td>Exterior Ballistics Engine & Drag Formulations</td>
+                <td><span class="badge badge-emerald">Stable</span></td>
+                <td><code>ExteriorBallisticsEngineBenchmarkTest</code></td>
+              </tr>
+              <tr>
+                <td><code style="color:var(--cyan)">ADR-007</code></td>
+                <td>Jetpack Navigation 3 & Scene Transitions</td>
+                <td><span class="badge badge-emerald">Stable</span></td>
+                <td><code>NavigationDestinationRouteTest</code></td>
+              </tr>
+              <tr>
+                <td><code style="color:var(--cyan)">ADR-008</code></td>
+                <td>Shot Timer DSP & Acoustic Threshold Detection</td>
+                <td><span class="badge badge-emerald">Stable</span></td>
+                <td><code>AcousticShotDetectorEngineTest</code></td>
+              </tr>
+              <tr>
+                <td><code style="color:var(--cyan)">ADR-009</code></td>
+                <td>Hit Factor USPSA/IPSC Scoring Rules</td>
+                <td><span class="badge badge-emerald">Stable</span></td>
+                <td><code>HitFactorScoringEngineTest</code></td>
+              </tr>
+              <tr>
+                <td><code style="color:var(--cyan)">ADR-010</code></td>
+                <td>Sniper Mode HUD & Real-time WEZ Solver</td>
+                <td><span class="badge badge-emerald">Stable</span></td>
+                <td><code>SniperHudSolverEngineTest</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 6: WORKFLOW SIMULATOR                  -->
+    <!-- ========================================== -->
+    <div id="tab-simulator" class="tab-pane">
+      <div class="section-header">
+        <h2 class="section-title"><span>🎮</span> Interactive Agent Workflow Simulator</h2>
+        <p class="section-desc">
+          Test realistic development scenarios. Experience how an incoming user request triggers operational skills, invokes specialized subagents, verifies OKF contracts, navigates PSI symbols without grep, and runs verification gates.
+        </p>
+      </div>
+
+      <div class="simulator-container">
+        <div class="sim-controls">
+          <div>
+            <label style="display:block;font-size:0.8rem;color:var(--text-dim);margin-bottom:6px;text-transform:uppercase;font-weight:700;">Choose Development Scenario:</label>
+            <select id="scenarioSelect" class="scenario-select" onchange="loadScenario(this.value)">
+              <option value="sniper-reticle">1. Add Mil-Dot Zoom & Canvas Reticle to Sniper HUD</option>
+              <option value="timer-audio">2. Fix AudioRecord Buffer Underrun in Shot Timer DSP</option>
+              <option value="spanish-i18n">3. Localize Hit Factor Scoring into Spanish (es-ES)</option>
+              <option value="room-migration">4. Add Room AutoMigration for Saved Target Impact Calibration</option>
+            </select>
+          </div>
+          <div class="sim-btn-group">
+            <button class="btn btn-outline" id="simPrevBtn" onclick="stepScenario(-1)" disabled>◀ Previous Step</button>
+            <button class="btn btn-primary" id="simNextBtn" onclick="stepScenario(1)">Next Step ▶</button>
+            <button class="btn btn-outline" id="simResetBtn" onclick="resetScenario()">↺ Reset</button>
+          </div>
+        </div>
+
+        <!-- 6 Step Progress Bar -->
+        <div class="stepper" id="scenarioStepper">
+          <div class="step-item active" data-step="0">
+            <div class="step-num">PHASE 1</div>
+            <div class="step-label">Intent & Trigger</div>
+          </div>
+          <div class="step-item" data-step="1">
+            <div class="step-num">PHASE 2</div>
+            <div class="step-label">Skill & Contract</div>
+          </div>
+          <div class="step-item" data-step="2">
+            <div class="step-num">PHASE 3</div>
+            <div class="step-label">Role Delegation</div>
+          </div>
+          <div class="step-item" data-step="3">
+            <div class="step-num">PHASE 4</div>
+            <div class="step-label">PSI Navigation</div>
+          </div>
+          <div class="step-item" data-step="4">
+            <div class="step-num">PHASE 5</div>
+            <div class="step-label">Verification Gates</div>
+          </div>
+          <div class="step-item" data-step="5">
+            <div class="step-num">PHASE 6</div>
+            <div class="step-label">PR Impact Check</div>
+          </div>
+        </div>
+
+        <!-- Details Box -->
+        <div class="step-details-card">
+          <div class="step-details-grid">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                <span class="badge badge-cyan" id="simPhaseBadge">Phase 1: Intent</span>
+                <h3 style="font-size:1.25rem;color:var(--text-main);" id="simPhaseTitle">User Intent Analysis</h3>
+              </div>
+              <p id="simPhaseDesc" style="color:var(--text-muted);font-size:0.95rem;line-height:1.6;margin-bottom:16px;">
+                The user asks to improve the sniper mode HUD reticle rendering. The parent agent scans intent without modifying files.
+              </p>
+              <div id="simActionList" style="font-size:0.88rem;color:var(--cyan-dim);">
+                <!-- Dynamic actions -->
+              </div>
+            </div>
+            <div>
+              <div class="code-box">
+                <div class="code-box-header">
+                  <span id="simCodeTitle">execution-terminal.ps1</span>
+                  <span>Agent Action</span>
+                </div>
+                <pre><code id="simCodeBody">// Simulated execution trace will appear here</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 7: LIVE LINTER SANDBOX                 -->
+    <!-- ========================================== -->
+    <div id="tab-linter" class="tab-pane">
+      <div class="section-header">
+        <h2 class="section-title"><span>🔬</span> Live OKF Frontmatter & Doc Linter</h2>
+        <p class="section-desc">
+          Test documents against the exact rules enforced by <code style="color:var(--cyan)">verify_docs.ps1</code> and <code style="color:var(--cyan)">verify_okf.ps1</code>.
+          Experiment with editing YAML metadata, sources, BOM characters, or broken links below to watch the validator react in real-time.
+        </p>
+      </div>
+
+      <div style="margin-bottom:14px;display:flex;gap:10px;">
+        <button class="btn btn-outline" onclick="loadSampleDoc('valid')">Load Valid Concept</button>
+        <button class="btn btn-outline" onclick="loadSampleDoc('missing-source')">Trigger Missing Source</button>
+        <button class="btn btn-outline" onclick="loadSampleDoc('bad-status')">Trigger Bad Status</button>
+        <button class="btn btn-outline" onclick="loadSampleDoc('bom-error')">Trigger BOM Violation</button>
+      </div>
+
+      <div class="linter-sandbox">
+        <div>
+          <label style="display:block;font-size:0.85rem;color:var(--text-dim);margin-bottom:6px;font-weight:700;">EDIT DOCUMENT SOURCE:</label>
+          <textarea id="linterInput" class="linter-editor" spellcheck="false" oninput="runLiveLinter()"></textarea>
+        </div>
+        <div>
+          <label style="display:block;font-size:0.85rem;color:var(--text-dim);margin-bottom:6px;font-weight:700;">VERIFICATION DIAGNOSTICS (scripts/agent/verify_docs.ps1):</label>
+          <div id="linterOutput" class="linter-output">
+            <!-- Output dynamically generated -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 8: VERIFICATION GATES CHEAT SHEET      -->
+    <!-- ========================================== -->
+    <div id="tab-gates" class="tab-pane">
+      <div class="section-header">
+        <h2 class="section-title"><span>🛡</span> Automated Verification Gate Catalog</h2>
+        <p class="section-desc">
+          All changes must pass these automated gates before completion. Click any command to copy it directly to your clipboard.
+        </p>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Gate Name</th>
+              <th>Executable PowerShell Command</th>
+              <th>Validation Scope & Rules</th>
+              <th>Pass Requirement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Documentation Gate</strong></td>
+              <td><span class="cmd-badge" onclick="copyCmd('& ./scripts/agent/verify_docs.ps1')">& ./scripts/agent/verify_docs.ps1 📋</span></td>
+              <td>UTF-8 no BOM, Markdown link targets, R.string parity, ADR test references, skill/role registry sync, app metadata sync.</td>
+              <td><span class="badge badge-emerald">0 Errors</span></td>
+            </tr>
+            <tr>
+              <td><strong>OKF Bundle Spec Gate</strong></td>
+              <td><span class="cmd-badge" onclick="copyCmd('& ./scripts/agent/verify_okf.ps1')">& ./scripts/agent/verify_okf.ps1 📋</span></td>
+              <td>OKF v0.2 portable spec conformance + BallisticSpec project profile rules (title, description, tags, sources, status).</td>
+              <td><span class="badge badge-emerald">Exit 0</span></td>
+            </tr>
+            <tr>
+              <td><strong>Agent Tooling Tests</strong></td>
+              <td><span class="cmd-badge" onclick="copyCmd('& ./scripts/agent/test_agent_tools.ps1')">& ./scripts/agent/test_agent_tools.ps1 📋</span></td>
+              <td>900+ lines of hermetic regressions testing the PowerShell helper scripts and link resolvers themselves.</td>
+              <td><span class="badge badge-emerald">All PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>Module Boundary Gate</strong></td>
+              <td><span class="cmd-badge" onclick="copyCmd('& ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly')">& ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly 📋</span></td>
+              <td>Enforces strict Clean Architecture: core modules never depend on feature modules; feature modules communicate only via :api.</td>
+              <td><span class="badge badge-emerald">0 Violations</span></td>
+            </tr>
+            <tr>
+              <td><strong>Hermetic Test Runner</strong></td>
+              <td><span class="cmd-badge" onclick="copyCmd('& ./scripts/agent/run_test.ps1 -Class TargetViewModelTest -q')">& ./scripts/agent/run_test.ps1 -Class &lt;Class&gt; -q 📋</span></td>
+              <td>Runs hermetic class-filtered unit tests. Supports -Plan dry-run to verify task selection without launching Gradle.</td>
+              <td><span class="badge badge-emerald">Exit 0</span></td>
+            </tr>
+            <tr>
+              <td><strong>Compose Preview Coverage</strong></td>
+              <td><span class="cmd-badge" onclick="copyCmd('& ./scripts/agent/verify_preview_coverage.ps1')">& ./scripts/agent/verify_preview_coverage.ps1 📋</span></td>
+              <td>Advisory name-matching heuristic verifying that all @Composable screens declare preview coverage.</td>
+              <td><span class="badge badge-cyan">Audited</span></td>
+            </tr>
+            <tr>
+              <td><strong>Compose Preview Renderer</strong></td>
+              <td><span class="cmd-badge" onclick="copyCmd('& ./scripts/agent/render_all_previews.ps1 -TargetModule :feature:sniper:impl')">& ./scripts/agent/render_all_previews.ps1 📋</span></td>
+              <td>Headless Android CLI rendering producing visual PNG snapshots in build/previews for multi-screen inspection.</td>
+              <td><span class="badge badge-emerald">Visual PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>Localization Parity</strong></td>
+              <td><span class="cmd-badge" onclick="copyCmd('& ./scripts/agent/verify_strings.ps1')">& ./scripts/agent/verify_strings.ps1 📋</span></td>
+              <td>Validates type-safe %1$s / %1$d format args across all values-*/strings.xml languages against core/common.</td>
+              <td><span class="badge badge-emerald">0 Discrepancies</span></td>
+            </tr>
+            <tr>
+              <td><strong>UI Hierarchy Dump</strong></td>
+              <td><span class="cmd-badge" onclick="copyCmd('& ./scripts/agent/dump_ui.ps1 -Filter \'Calculate\'')">& ./scripts/agent/dump_ui.ps1 -Filter '&lt;Regex&gt;' 📋</span></td>
+              <td>Dumps on-device UI hierarchy via adb or CLI to obtain exact bounds and accessibility state without guessing.</td>
+              <td><span class="badge badge-cyan">Matched Node</span></td>
+            </tr>
+            <tr>
+              <td><strong>Deterministic UI Tap</strong></td>
+              <td><span class="cmd-badge" onclick="copyCmd('& ./scripts/agent/tap_and_capture.ps1 -Filter \'FIRE\' -Output click.png')">& ./scripts/agent/tap_and_capture.ps1 -Filter '...' 📋</span></td>
+              <td>Requires exactly 1 matched enabled element, dispatches hardware tap, and captures screenshot evidence.</td>
+              <td><span class="badge badge-emerald">Fresh Evidence</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Node Detail Modal -->
+  <div id="detailModal" class="modal-backdrop" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>BallisticSpec Open Knowledge Format (OKF v0.2) Interactive Architectural Guide</p>
+      <p style="margin-top:6px;font-size:0.8rem;">Clean Architecture • Jetpack Compose Navigation 3 • 11 Operational Skills • 7 Subagent Roles</p>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript Application -->
+  <script>
+    // --- Data Store ---
+    const SKILLS_DATA = [
+      {
+        id: "ballistic-table",
+        name: "ballistic-table",
+        category: "feature",
+        description: "Use when changing the Ballistic Trajectory Table, exterior trajectory calculations, ammo presets, or local table unit overrides.",
+        modules: [":feature:ballistics:api", ":feature:ballistics:impl", ":core:domain"],
+        package: "com.eli.ballisticspec.ui.ballistics",
+        contract: "docs/features/ballistic-table.md",
+        constraints: "Keep table overrides local; normalize velocity by declared unit; read parameter validation before changing bounds; do not leak solver contracts.",
+        gates: ["run_test.ps1 -Class ExteriorBallisticsEngineBenchmarkTest", "verify_preview_coverage.ps1"]
+      },
+      {
+        id: "shot-timer",
+        name: "shot-timer",
+        category: "feature",
+        description: "Use when changing acoustic shot detection, recording lifecycle, split timing, drills, or timer history.",
+        modules: [":feature:shottimer:api", ":feature:shottimer:impl"],
+        package: "com.eli.ballisticspec.shottimer",
+        contract: "docs/features/shot-timer.md",
+        constraints: "Preserve recording/service cleanup, monotonic timing (System.nanoTime), audio-format fallback (PCM 16-bit 44.1/48kHz), and payload handoff.",
+        gates: ["run_test.ps1 -Class AcousticShotDetectorEngineTest", "verify_docs.ps1"]
+      },
+      {
+        id: "sniper-mode",
+        name: "sniper-mode",
+        category: "feature",
+        description: "Use when changing the Sniper Mode HUD, solver interfaces, reticle presentation, environmental inputs, WEZ, truing, or match workflows.",
+        modules: [":feature:sniper:api", ":feature:sniper:impl", ":core:domain"],
+        package: "com.eli.ballisticspec.feature.sniper",
+        contract: "docs/features/sniper-mode.md",
+        constraints: "Keep solver units explicit; reticle physical under RTL; follow dialog return routes; keep explicit android.permission.INTERNET for weather.",
+        gates: ["run_test.ps1 -Class SniperHudSolverEngineTest", "render_all_previews.ps1 -TargetModule :feature:sniper:impl"]
+      },
+      {
+        id: "target-analysis",
+        name: "target-analysis",
+        category: "feature",
+        description: "Use when changing target-photo workflows, calibration, impact marking, perspective crop, or dispersion statistics.",
+        modules: [":feature:target:api", ":feature:target:impl"],
+        package: "com.eli.ballisticspec.ui.target",
+        contract: "docs/features/target-analysis.md",
+        constraints: "Preserve image/display coordinate conversions and dirty state; inspect fresh UI bounds before interacting with impacts.",
+        gates: ["run_test.ps1 -Class TargetCoordinateTransformTest", "dump_ui.ps1"]
+      },
+      {
+        id: "hit-factor",
+        name: "hit-factor",
+        category: "feature",
+        description: "Use when changing Hit Factor calculation, Major/Minor scoring, tactical insights, or transfer from timer/history.",
+        modules: [":feature:hitfactor:api", ":feature:hitfactor:impl", ":core:model", ":core:domain"],
+        package: "com.eli.ballisticspec.feature.hitfactor",
+        contract: "docs/features/hit-factor.md",
+        constraints: "Keep scoring in model/domain layers and guard tactical divisions; use rendered accessibility descriptions, not raw keys.",
+        gates: ["run_test.ps1 -Class HitFactorScoringEngineTest", "verify_strings.ps1"]
+      },
+      {
+        id: "favorites-profiles",
+        name: "favorites-profiles",
+        category: "feature",
+        description: "Use when changing saved firearm/ammunition profiles, Favorites forms, active-profile selection, or saved-session integration.",
+        modules: [":feature:favorites:api", ":feature:favorites:impl"],
+        package: "com.eli.ballisticspec.ui.favorites",
+        contract: "docs/features/favorites-profiles.md",
+        constraints: "Route saves and selection through current domain use cases; preserve dirty-form confirmation and Locale.US numeric parsing.",
+        gates: ["run_test.ps1 -Class ProfileDaoTest", "query_db.ps1"]
+      },
+      {
+        id: "settings-prefs",
+        name: "settings-prefs",
+        category: "feature",
+        description: "Use when changing Settings, global physical unit preferences, appearance, language, or unit synchronization.",
+        modules: [":feature:settings:api", ":feature:settings:impl"],
+        package: "com.eli.ballisticspec.ui.settings",
+        contract: "docs/features/settings-prefs.md",
+        constraints: "Keep granular dimensions independent and table overrides transient; sequential synchronization across the 4 primary unit fields.",
+        gates: ["run_test.ps1 -Class UnitConversionEngineTest", "verify_docs.ps1"]
+      },
+      {
+        id: "mvi-architecture",
+        name: "mvi-architecture",
+        category: "core",
+        description: "Use when creating or changing a ViewModel, UiState/UiAction contract, StateFlow exposure, one-off UI messages, or Koin modules.",
+        modules: [":feature:*:impl", ":core:domain", ":core:model", ":core:ui", ":app"],
+        package: "com.eli.ballisticspec",
+        contract: "docs/architecture/mvi-architecture.md",
+        constraints: "Kotlin 2.4 explicit backing fields (field =); 2-tier combine/stateIn; consumable one-off UI messages; Koin DI modules.",
+        gates: ["run_test.ps1 -Class TargetViewModelTest", "verify_module_boundaries.ps1"]
+      },
+      {
+        id: "data-layer",
+        name: "data-layer",
+        category: "core",
+        description: "Use when changing persistence, Room entities, DAOs, database version or migrations, DataStore preferences, or repositories.",
+        modules: [":core:data", ":core:domain", ":core:model"],
+        package: "com.eli.ballisticspec.data",
+        contract: "docs/architecture/data-layer.md",
+        constraints: "Room DB is Single Source of Truth (SSOT); Typed JSON DataStore; explicit AutoMigration / manual migration test validation.",
+        gates: ["run_test.ps1 -Class DatabaseMigrationTest", "query_db.ps1"]
+      },
+      {
+        id: "design-system",
+        name: "design-system",
+        category: "ui",
+        description: "Use when changing Material3 theme, colors, typography, spacing tokens, shared components, BallisticUnitTextField, or strings.",
+        modules: [":core:designsystem", ":core:ui", ":core:common"],
+        package: "com.eli.ballisticspec.core.designsystem",
+        contract: "docs/architecture/design-system.md",
+        constraints: "Centralize user-visible strings in core/common; ensure 48dp touch targets and high-contrast night theme tokens.",
+        gates: ["verify_strings.ps1", "render_all_previews.ps1"]
+      },
+      {
+        id: "ui-navigation",
+        name: "ui-navigation",
+        category: "ui",
+        description: "Use when changing the app drawer, deep links, Navigation3 NavKey destinations, NavDisplay transitions, or back stack.",
+        modules: [":app", ":core:navigation", ":core:designsystem", ":feature:*:api"],
+        package: "com.eli.ballisticspec.ui.navigation",
+        contract: "docs/architecture/ui-navigation.md",
+        constraints: "Keep deep link URIs (app://*) mapped to type-safe NavKey destinations; preserve Predictive Back handlers.",
+        gates: ["verify_docs.ps1 (App Registry check)", "run_test.ps1 -Class NavigationDestinationRouteTest"]
+      }
+    ];
+
+    const ROLES_DATA = [
+      {
+        id: "doc-maintainer",
+        name: "doc-maintainer",
+        risk: "Low",
+        skills: "data-layer, mvi-architecture, ui-navigation",
+        scope: "Owns docs/, .agents/skills/, .agents/subagents/, host adapters (AGENTS.md, CLAUDE.md), llms.txt, and scripts/agent/. Application Kotlin, XML, Gradle files, and schemas remain read-only.",
+        gates: "verify_docs.ps1; test_agent_tools.ps1 for helper edits.",
+        concurrency: "Strictly 1 writer at a time. Read-only audit mode permitted anytime."
+      },
+      {
+        id: "android-ui-designer",
+        name: "android-ui-designer",
+        risk: "Medium",
+        skills: "design-system, ui-navigation, mvi-architecture",
+        scope: "Compose UI, Design System tokens, Preview composables, accessibility semantics. Hands off newly minted string keys to localization-specialist before integration.",
+        gates: "verify_preview_coverage.ps1, render_all_previews.ps1, verify_strings.ps1.",
+        concurrency: "Parent schedules localization-specialist before UI designer completes integration."
+      },
+      {
+        id: "ballistics-math-auditor",
+        name: "ballistics-math-auditor",
+        risk: "High",
+        skills: "ballistic-table, sniper-mode, hit-factor",
+        scope: "Numerical solvers (RK4 / Euler), G1/G7 drag functions, Coriolis/Eötvös, acoustic peak detection algorithms, physics consistency.",
+        gates: "math_case_matrix.py, numerical benchmarks against JBM reference tables.",
+        concurrency: "Read-only verification or targeted math module repair."
+      },
+      {
+        id: "test-engineer",
+        name: "test-engineer",
+        risk: "Medium",
+        skills: "all feature skills",
+        scope: "Owns unit tests and instrumentation tests. Production code changes require an explicit assignment; never implied by a test fix.",
+        gates: "run_test.ps1 with exact capitalized class name.",
+        concurrency: "Hermetic execution; no unfiltered Gradle tests permitted."
+      },
+      {
+        id: "qa-inspector",
+        name: "qa-inspector",
+        risk: "Low",
+        skills: "ui-navigation, target-analysis, shot-timer",
+        scope: "Interacts with real or emulated devices via adb. Dumps UI hierarchy, performs targeted taps on enabled nodes, inspects sqlite3 backup files.",
+        gates: "dump_ui.ps1, tap_and_capture.ps1, query_db.ps1 with fresh screenshot/DB evidence.",
+        concurrency: "Read-only inspection or non-destructive device verification."
+      },
+      {
+        id: "localization-specialist",
+        name: "localization-specialist",
+        risk: "Low",
+        skills: "design-system",
+        scope: "Maintains centralized strings in core/common/src/main/res/values-*/strings.xml. Ensures type-safe argument specifiers and full language parity.",
+        gates: "verify_strings.ps1, AllLanguagesStringParityTest.",
+        concurrency: "Scheduled by parent upon UI string handoff."
+      },
+      {
+        id: "artemis-runner",
+        name: "artemis-runner",
+        risk: "Medium",
+        skills: "feature skills",
+        scope: "Automated test generator. Runs only in specialized virtualenv tools/artemis/.venv with explicit user consent.",
+        gates: "Native exit code + generated test assertion checks.",
+        concurrency: "Never invoked automatically without user prompt."
+      }
+    ];
+
+    // Node Details Database for Architecture Visualizer
+    const NODE_DETAILS = {
+      "agents-md": {
+        title: "AGENTS.md: Machine-Readable Operational Manual",
+        badge: "Root Manual",
+        icon: "📋",
+        desc: "Defines application metadata (package, launcher activity, fileprovider authority), adb harness commands, deep-link intent registry, and the Serena-Headroom two-phase code navigation protocol.",
+        meta: "<strong>Verified by:</strong> verify_docs.ps1 (validates deep links against AppScreenNavigation.kt, file_paths.xml, AndroidManifest.xml)<br><strong>Protocol:</strong> Two-phase symbolic retrieval (jet_brains_get_symbols_overview -> jet_brains_find_symbol). Zero grep for Kotlin symbols.",
+        codeTitle: "AGENTS.md Excerpt",
+        code: `schema_version: "1.0.0"
+app_name: "BallisticSpec"
+package_name: "com.eli.ballisticspec"
+intents:
+  - id: "intent_deeplink_sniper"
+    action: "android.intent.action.VIEW"
+    data_uri: "app://sniper"
+    target_route: "AppDestinations.SniperMode"`
+      },
+      "llms-txt": {
+        title: "llms.txt: Multi-Module Clean Architecture Index",
+        badge: "Module Map",
+        icon: "🗺",
+        desc: "Exhaustive index of every Gradle module in BallisticSpec. Parity is strictly checked against settings.gradle.kts to guarantee zero undocumented module sprawl.",
+        meta: "<strong>Verified by:</strong> verify_docs.ps1 (Compares settings.gradle.kts include() entries with llms.txt regex)<br><strong>Layers:</strong> :app -> :feature:*:impl -> :feature:*:api -> :core:*",
+        codeTitle: "llms.txt Structure",
+        code: `## Modules
+- :app
+- :core:common
+- :core:data
+- :core:designsystem
+- :core:domain
+- :core:model
+- :core:navigation
+- :core:ui
+- :feature:ballistics:api
+- :feature:ballistics:impl
+- :feature:sniper:api
+- :feature:sniper:impl`
+      },
+      "claude-md": {
+        title: "Portable Host Adapters (CLAUDE.md / copilot-instructions.md)",
+        badge: "Cross-LLM Portability",
+        icon: "🔄",
+        desc: "Ensures any coding assistant (Antigravity, Claude Code, GitHub Copilot, Codex) operates with identical subagent roles, risk thresholds, and verification gates.",
+        meta: "<strong>Rule:</strong> verify_docs.ps1 parses all adapter files and asserts that all 7 subagents are enumerated without drift.",
+        codeTitle: "CLAUDE.md Role Parity Table",
+        code: `| Role | Specification | Applicable Gate |
+| :--- | :--- | :--- |
+| doc-maintainer | .agents/subagents/doc-maintainer.md | verify_docs.ps1 |
+| test-engineer | .agents/subagents/test-engineer.md | run_test.ps1 |
+| qa-inspector | .agents/subagents/qa-inspector.md | dump_ui.ps1 |`
+      },
+      "skill-sniper": {
+        title: "Skill: sniper-mode",
+        badge: "Feature Skill",
+        icon: "🎯",
+        desc: "Operational entry point for Sniper HUD, reticle presentation, real-time ballistics solver, environmental inputs, WEZ, truing, and match stages.",
+        meta: "<strong>Modules:</strong> :feature:sniper:api, :feature:sniper:impl, :core:domain<br><strong>Contracts:</strong> docs/features/sniper-mode.md, docs/features/match-management.md<br><strong>Gates:</strong> run_test.ps1 -Class SniperHudSolverEngineTest, render_all_previews.ps1",
+        codeTitle: ".agents/skills/sniper-mode/SKILL.md",
+        code: `---
+name: sniper-mode
+description: Use when changing the Sniper Mode HUD, solver interfaces, reticle presentation, environmental inputs, WEZ, truing, or sector/stage match workflows.
+---
+# sniper-mode
+- **Modules & Package:** :feature:sniper:api, :feature:sniper:impl, :core:domain
+- **Contracts:** Read OKF contract docs/features/sniper-mode.md`
+      },
+      "role-doc": {
+        title: "Subagent: doc-maintainer",
+        badge: "Documentation Guardian",
+        icon: "📝",
+        desc: "Specialized agent dedicated to maintaining docs/, .agents/skills/, .agents/subagents/, schemas, and scripts/agent/ helper tools.",
+        meta: "<strong>Risk:</strong> Low<br><strong>Scope:</strong> Read-only on production Kotlin, XML, and Gradle files.<br><strong>Gate:</strong> verify_docs.ps1, test_agent_tools.ps1<br><strong>Discipline:</strong> 3 attempts max on a repair hypothesis. Never restore whole files or wipe worktree.",
+        codeTitle: ".agents/subagents/doc-maintainer.md",
+        code: `role_id: doc-maintainer
+risk: low
+project_skills: data-layer, mvi-architecture, ui-navigation
+
+Read the shared workflow docs/agent-workflows.md.
+Inherit host model; this role does not register tools or grant permissions.
+Application Kotlin, XML, Gradle files, and schemas remain read-only during documentation work.`
+      },
+      "okf-features": {
+        title: "docs/features/: Curated Feature Contracts",
+        badge: "SSOT Contracts",
+        icon: "📑",
+        desc: "Markdown concepts describing shipped functionality, physical formulas, constraints, and open gap items (APP-* register).",
+        meta: "<strong>Frontmatter:</strong> type: Feature, title, description, tags, sources, status: stable|draft|deprecated<br><strong>Impact check:</strong> Git source-impact flags when cited code changes without concept edits.",
+        codeTitle: "docs/features/ballistic-table.md",
+        code: `---
+type: Feature
+title: Ballistic Trajectory Table
+description: Trajectory calculations, G1/G7 drag curves, and local unit overrides.
+tags: [ballistics, trajectory, exterior-ballistics]
+sources:
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateTrajectoryUseCase.kt
+status: stable
+---`
+      },
+      "gate-verify-docs": {
+        title: "scripts/agent/verify_docs.ps1",
+        badge: "Master Linter",
+        icon: "🛡",
+        desc: "The primary 8-point automated gate validating all documents, local reference targets, Android string resources, ADR test existence, skill/role registries, and app metadata parity.",
+        meta: "<strong>Execution:</strong> & ./scripts/agent/verify_docs.ps1<br><strong>Key Checks:</strong><br>1. UTF-8 no BOM & no control chars/mojibake<br>2. Local Markdown links & anchor exact casing<br>3. R.string.* keys against strings.xml<br>4. -Class &lt;Name&gt; test references in ADRs against actual test files<br>5. documentation.psd1 manifest parity with .agents/skills & subagents<br>6. Deep links parity with AppScreenNavigation.kt",
+        codeTitle: "verify_docs.ps1 Check Excerpt",
+        code: `$resourceMap = Get-ResourceMap 'core/common/src/main/res/values/strings.xml'
+foreach ($doc in $documents) {
+    # Check R.string.* references
+    foreach ($m in [regex]::Matches($body, 'R\.string\.([a-z0-9_]+)')) {
+        if (-not $resourceMap.ContainsKey($m.Groups[1].Value)) {
+            $errors.Add("$relative : missing resource $($m.Groups[1].Value)")
+        }
+    }
+}`
+      }
+    };
+
+    // ==============================================
+    // CONTEXT PIPELINE SPECIFICATION DATA
+    // ==============================================
+    const CONTEXT_PIPELINES = {
+      sniper: [
+        {
+          index: 0,
+          title: "Host System & Native Tools",
+          source: "Antigravity Agent Runtime Harness",
+          timing: "Session Boot",
+          tokenCost: 650,
+          naiveCost: 650,
+          rationale: "Initializes tool primitives: run_command, read_file, invoke_subagent, and MCP bridge (Serena, Headroom). The agent knows what tools exist.",
+          failure: "Without tool declarations, the agent cannot execute commands, inspect files, or call JetBrains PSI services.",
+          snippetType: "System Tool Manifest",
+          snippet: `<system_tools>
+- run_command(CommandLine, toolSummary, WaitMsBeforeAsync)
+- read_file(Path, StartLine, EndLine)
+- invoke_subagent(TypeName, Role, Prompt)
+- call_mcp_tool(ServerName="serena", ToolName="jet_brains_find_symbol")
+</system_tools>`
+        },
+        {
+          index: 1,
+          title: "User Rules & Operational Manual",
+          source: "C:/Users/.../AGENTS.md & GEMINI.md",
+          timing: "Pre-Prompt (Injected via <user_rules>)",
+          tokenCost: 1100,
+          naiveCost: 1100,
+          rationale: "Injected unconditionally before the user's prompt. Dictates app metadata, ADB harness, intent registry, single-writer rule, and SERENA-HEADROOM-PROTOCOL.",
+          failure: "Without AGENTS.md, the agent will run blind grep/find across the workspace, attempt forbidden git commits, or invent invalid adb commands.",
+          snippetType: "Markdown Rule Excerpt",
+          snippet: `<RULE[.../AGENTS.md]>
+# SERENA-HEADROOM-PROTOCOL:
+1. Two-Phase Symbolic Retrieval (.kt, .java): Never read entire source files blindly.
+   Phase 1: jet_brains_get_symbols_overview (signatures only)
+   Phase 2: jet_brains_find_symbol (body ONLY on target symbol)
+2. Zero-Grep Reference Tracing: DO NOT use grep, rg, or shell find for Kotlin symbols.
+3. Concurrency: Run ONE writer at a time. Never reset whole worktree.
+</RULE>`
+        },
+        {
+          index: 2,
+          title: "Module Architecture Map",
+          source: "llms.txt",
+          timing: "Pre-Prompt (Clean Architecture SSOT)",
+          tokenCost: 280,
+          naiveCost: 280,
+          rationale: "Indexes all valid module boundaries (:app, :core:*, :feature:*:api, :feature:*:impl). Checked for parity against settings.gradle.kts.",
+          failure: "Without llms.txt, the agent creates circular Gradle dependencies or breaches Clean Architecture by importing :feature:*:impl into :core:*.",
+          snippetType: "llms.txt Excerpt",
+          snippet: `## Module Boundaries
+- :app (assembly & navigation root)
+- :core:common, :core:data, :core:designsystem, :core:domain, :core:model, :core:ui
+- :feature:sniper:api (route definitions)
+- :feature:sniper:impl (HUD, canvas, solver implementation)`
+        },
+        {
+          index: 3,
+          title: "User Request Ingestion",
+          source: "<USER_REQUEST>",
+          timing: "Turn Ingestion",
+          tokenCost: 85,
+          naiveCost: 85,
+          rationale: "The exact user prompt enters context. The agent parses keywords to determine subsystem intent.",
+          failure: "N/A - This is the trigger for the task.",
+          snippetType: "User Prompt",
+          snippet: `<USER_REQUEST>
+Add Mil-Dot pinch-to-zoom gesture and canvas reticle scaling to Sniper Mode HUD
+</USER_REQUEST>`
+        },
+        {
+          index: 4,
+          title: "Operational Skill Trigger",
+          source: ".agents/skills/sniper-mode/SKILL.md",
+          timing: "Intent Matching (Lightweight Filter)",
+          tokenCost: 220,
+          naiveCost: 25000,
+          rationale: "SKILL.md is an ultra-light entry point (~25 lines). It triggers on 'Sniper Mode HUD' and injects module boundaries, action constraints, and the link to the OKF contract.",
+          failure: "Naïve agents read 10+ feature files. BallisticSpec loads ONLY this 25-line skill file, keeping context lean.",
+          snippetType: "YAML Frontmatter & Skill Contract",
+          snippet: `---
+name: sniper-mode
+description: Use when changing the Sniper Mode HUD, solver interfaces, reticle presentation...
+---
+# sniper-mode
+- **Modules & Package:** :feature:sniper:api, :feature:sniper:impl, :core:domain
+- **Contracts:** Read OKF contract docs/features/sniper-mode.md
+- **Action Constraints:** Keep solver units explicit and reticle physical under RTL; follow current dialog return routes.`
+        },
+        {
+          index: 5,
+          title: "Curated OKF Contract Grounding",
+          source: "docs/features/sniper-mode.md & ADR-010",
+          timing: "Contract Verification (Before Code)",
+          tokenCost: 650,
+          naiveCost: 35000,
+          rationale: "Follows the link from SKILL.md. Grounded in docs/ (SSOT). Verifies shipped behavior, open gaps (APP-10), and cited sources before touching any Kotlin code.",
+          failure: "If code is read before the contract, the agent hallucinates requirements, invents unsupported reticle math, or misses RTL layout constraints.",
+          snippetType: "OKF Concept Document",
+          snippet: `---
+type: Feature
+title: Sniper Mode HUD
+sources:
+  - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt
+status: stable
+---
+## Reticle Canvas Specification:
+- Reticle touch events must separate pinch-zoom from elevation adjustment.
+- Canvas coordinate space transforms must remain physical and invariant under RTL.`
+        },
+        {
+          index: 6,
+          title: "Subagent Role Delegation Spec",
+          source: ".agents/subagents/android-ui-designer.md",
+          timing: "Role Assumption & Concurrency Lock",
+          tokenCost: 240,
+          naiveCost: 1500,
+          rationale: "Assigns 'android-ui-designer' persona. Sets bounded workspace scope (:feature:sniper:impl), single-writer lock, and string handoff protocol.",
+          failure: "Without role bounding, an agent may unsafely edit core database schemas or modify unrelated test files simultaneously.",
+          snippetType: "Role Definition",
+          snippet: `role_id: android-ui-designer
+risk: medium
+project_skills: design-system, ui-navigation, mvi-architecture
+
+Scope: Compose UI, Canvas rendering, and Previews.
+Handoff: Newly minted user-visible strings must be handed off to localization-specialist.`
+        },
+        {
+          index: 7,
+          title: "Two-Phase PSI Symbolic Code",
+          source: "JetBrains PSI: SniperCanvasReticle.kt",
+          timing: "Targeted Code Edit (Zero-Grep Protocol)",
+          tokenCost: 480,
+          naiveCost: 62000,
+          rationale: "Serena Phase 1 (overview) -> Phase 2 (exact function body). Loads only the 40 lines of SniperReticleCanvas without dumping the 1,500-line file!",
+          failure: "Naïve agents dump whole source files, consuming 60,000+ tokens and blowing context. Serena injects only the exact function modified.",
+          snippetType: "PSI Symbol Retrieval Result",
+          snippet: `>> CALL: jet_brains_find_symbol(name="SniperReticleCanvas", include_body=true)
+<< RESULT:
+@Composable
+fun SniperReticleCanvas(
+    state: ReticleState,
+    modifier: Modifier = Modifier
+) {
+    // Exact 35 lines of canvas gesture and drawing logic
+}`
+        }
+      ],
+      timer: [
+        {
+          index: 0,
+          title: "Host System & Native Tools",
+          source: "Antigravity Agent Runtime Harness",
+          timing: "Session Boot",
+          tokenCost: 650,
+          naiveCost: 650,
+          rationale: "Initializes shell, file reading, and task management primitives.",
+          failure: "No command execution or file access possible.",
+          snippetType: "Manifest",
+          snippet: `run_command, read_file, write_file, invoke_subagent, serena PSI bridge.`
+        },
+        {
+          index: 1,
+          title: "User Rules & Operational Manual",
+          source: "AGENTS.md (SERENA-HEADROOM-PROTOCOL)",
+          timing: "Pre-Prompt",
+          tokenCost: 1100,
+          naiveCost: 1100,
+          rationale: "Injected via <user_rules>. Forbids grep for Kotlin symbols; mandates class-filtered test runner run_test.ps1.",
+          failure: "Agent executes unfiltered Gradle tests, taking 15 minutes and locking the daemon.",
+          snippetType: "AGENTS.md Excerpt",
+          snippet: `run_test: "& .\\scripts\\agent\\run_test.ps1 -Class '%s' -q"
+NEVER run unfiltered Gradle test tasks.`
+        },
+        {
+          index: 2,
+          title: "Module Architecture Map",
+          source: "llms.txt",
+          timing: "Pre-Prompt",
+          tokenCost: 280,
+          naiveCost: 280,
+          rationale: "Scopes shot timer to :feature:shottimer:api and :feature:shottimer:impl.",
+          failure: "Agent puts audio DSP code in the wrong module.",
+          snippetType: "llms.txt",
+          snippet: `- :feature:shottimer:api\n- :feature:shottimer:impl (Acoustic detection, AudioRecord lifecycle)`
+        },
+        {
+          index: 3,
+          title: "User Request Ingestion",
+          source: "<USER_REQUEST>",
+          timing: "Turn Ingestion",
+          tokenCost: 60,
+          naiveCost: 60,
+          rationale: "User prompt requests fixing audio buffer underruns in shot timer.",
+          failure: "N/A",
+          snippetType: "User Prompt",
+          snippet: `<USER_REQUEST>Fix AudioRecord buffer underrun in Shot Timer DSP</USER_REQUEST>`
+        },
+        {
+          index: 4,
+          title: "Operational Skill Trigger",
+          source: ".agents/skills/shot-timer/SKILL.md",
+          timing: "Intent Matching",
+          tokenCost: 210,
+          naiveCost: 22000,
+          rationale: "Matches 'shot-timer' skill. Injects invariant constraints: monotonic timing (System.nanoTime) and PCM 16-bit 44.1/48kHz fallback.",
+          failure: "Naïve agents use System.currentTimeMillis() or hardcode buffer size, breaking on older hardware.",
+          snippetType: "SKILL.md",
+          snippet: `name: shot-timer\nConstraints: Preserve recording/service cleanup, monotonic timing, audio-format fallback.`
+        },
+        {
+          index: 5,
+          title: "Curated OKF Contract Grounding",
+          source: "docs/features/shot-timer.md & ADR-008",
+          timing: "Contract Verification",
+          tokenCost: 620,
+          naiveCost: 32000,
+          rationale: "Reads ADR-008-shot-timer-dsp.md. Understands the threshold multiplier formula before inspecting code.",
+          failure: "Agent rewrites detection math with arbitrary numbers, failing benchmark regressions.",
+          snippetType: "ADR-008 Excerpt",
+          snippet: `Minimum buffer multiplier = max(AudioRecord.getMinBufferSize(...) * 2, 4096)`
+        },
+        {
+          index: 6,
+          title: "Subagent Role Delegation Spec",
+          source: ".agents/subagents/test-engineer.md",
+          timing: "Role Assumption",
+          tokenCost: 230,
+          naiveCost: 1200,
+          rationale: "Assigns 'test-engineer' to write hermetic synthetic audio unit tests.",
+          failure: "Agent tests on live microphone instead of hermetic synthetic frames.",
+          snippetType: "Role Spec",
+          snippet: `role_id: test-engineer\nGate: run_test.ps1 -Class AcousticShotDetectorEngineTest -q`
+        },
+        {
+          index: 7,
+          title: "Two-Phase PSI Symbolic Code",
+          source: "JetBrains PSI: AudioRecordProvider.kt",
+          timing: "Targeted Code Edit",
+          tokenCost: 390,
+          naiveCost: 45000,
+          rationale: "Loads only startRecording() and createAudioRecord() functions via PSI.",
+          failure: "Dumping entire 900-line AudioRecordProvider wastes 40,000 tokens.",
+          snippetType: "Symbol Code",
+          snippet: `fun createAudioRecord(sampleRate: Int): AudioRecord = ...`
+        }
+      ],
+      i18n: [
+        {
+          index: 0,
+          title: "Host System & Native Tools",
+          source: "Antigravity Agent Runtime Harness",
+          timing: "Session Boot",
+          tokenCost: 650,
+          naiveCost: 650,
+          rationale: "Base tools loaded.",
+          failure: "N/A",
+          snippetType: "System Tools",
+          snippet: `run_command, read_file, edit_file`
+        },
+        {
+          index: 1,
+          title: "User Rules & Operational Manual",
+          source: "AGENTS.md",
+          timing: "Pre-Prompt",
+          tokenCost: 1100,
+          naiveCost: 1100,
+          rationale: "AGENTS.md mandates: Centralize user-visible strings in core/common; discover locale files dynamically; run verify_strings.ps1.",
+          failure: "Agent hardcodes strings in feature layouts or creates split string files.",
+          snippetType: "AGENTS.md",
+          snippet: `Centralize user-visible strings in core/common, discover locale files dynamically, and run verify_strings.ps1.`
+        },
+        {
+          index: 2,
+          title: "Module Architecture Map",
+          source: "llms.txt",
+          timing: "Pre-Prompt",
+          tokenCost: 280,
+          naiveCost: 280,
+          rationale: "Points string resources strictly to :core:common.",
+          failure: "Feature modules duplicate strings.",
+          snippetType: "llms.txt",
+          snippet: `:core:common -> res/values-*/strings.xml`
+        },
+        {
+          index: 3,
+          title: "User Request Ingestion",
+          source: "<USER_REQUEST>",
+          timing: "Turn Ingestion",
+          tokenCost: 50,
+          naiveCost: 50,
+          rationale: "User requests Spanish translation for Hit Factor scoring.",
+          failure: "N/A",
+          snippetType: "User Prompt",
+          snippet: `<USER_REQUEST>Add Spanish locale translation for Hit Factor scoring</USER_REQUEST>`
+        },
+        {
+          index: 4,
+          title: "Operational Skill Trigger",
+          source: ".agents/skills/design-system/SKILL.md",
+          timing: "Intent Matching",
+          tokenCost: 200,
+          naiveCost: 18000,
+          rationale: "Matches design-system string guidelines and locale parity constraints.",
+          failure: "Agent invents custom translation structure.",
+          snippetType: "SKILL.md",
+          snippet: `Modules: :core:common (strings)\nAction Constraints: Centralize user-visible strings in core/common.`
+        },
+        {
+          index: 5,
+          title: "Curated OKF Contract Grounding",
+          source: "docs/architecture/design-system.md#strings",
+          timing: "Contract Verification",
+          tokenCost: 540,
+          naiveCost: 24000,
+          rationale: "Verifies type-safe format args (%1$s, %1$d) policy.",
+          failure: "Missing format specifiers crashes Android formatting at runtime.",
+          snippetType: "Contract Spec",
+          snippet: `All locale variants must preserve exact format argument types and counts.`
+        },
+        {
+          index: 6,
+          title: "Subagent Role Delegation Spec",
+          source: ".agents/subagents/localization-specialist.md",
+          timing: "Role Assumption",
+          tokenCost: 210,
+          naiveCost: 1100,
+          rationale: "Assigns localization-specialist; enforces UTF-8 without BOM.",
+          failure: "PowerShell or editor adds UTF-8 BOM, breaking Linux CI.",
+          snippetType: "Role Spec",
+          snippet: `role_id: localization-specialist\nGates: verify_strings.ps1 and AllLanguagesStringParityTest.`
+        },
+        {
+          index: 7,
+          title: "Targeted String Edit",
+          source: "core/common/src/main/res/values-es/strings.xml",
+          timing: "Targeted File Edit",
+          tokenCost: 320,
+          naiveCost: 12000,
+          rationale: "Appends only the translated keys matching values/strings.xml.",
+          failure: "Overwriting whole file destroys existing translations.",
+          snippetType: "XML Snippet",
+          snippet: `<string name="hitfactor_score">Puntuación: %1$d | Factor: %2$.4f</string>`
+        }
+      ],
+      db: [
+        {
+          index: 0,
+          title: "Host System & Native Tools",
+          source: "Antigravity Agent Runtime Harness",
+          timing: "Session Boot",
+          tokenCost: 650,
+          naiveCost: 650,
+          rationale: "Base tool initialization.",
+          failure: "N/A",
+          snippetType: "Manifest",
+          snippet: `run_command, read_file, edit_file`
+        },
+        {
+          index: 1,
+          title: "User Rules & Operational Manual",
+          source: "AGENTS.md",
+          timing: "Pre-Prompt",
+          tokenCost: 1100,
+          naiveCost: 1100,
+          rationale: "AGENTS.md establishes accidental data loss prevention: Never wipe live database or execute DROP TABLE.",
+          failure: "Agent deletes database during testing, destroying user data.",
+          snippetType: "AGENTS.md",
+          snippet: `Mandatory safety gate: never execute destructive SQL or clear storage without user consent.`
+        },
+        {
+          index: 2,
+          title: "Module Architecture Map",
+          source: "llms.txt",
+          timing: "Pre-Prompt",
+          tokenCost: 280,
+          naiveCost: 280,
+          rationale: "Data persistence lives in :core:data.",
+          failure: "Agent writes Room queries inside UI feature modules.",
+          snippetType: "llms.txt",
+          snippet: `:core:data (Room DB, DAOs, Migrations) -> :core:model (Entities)`
+        },
+        {
+          index: 3,
+          title: "User Request Ingestion",
+          source: "<USER_REQUEST>",
+          timing: "Turn Ingestion",
+          tokenCost: 55,
+          naiveCost: 55,
+          rationale: "User requests Room migration for Target impact calibration.",
+          failure: "N/A",
+          snippetType: "User Prompt",
+          snippet: `<USER_REQUEST>Add Room migration for Target impact calibration persistence</USER_REQUEST>`
+        },
+        {
+          index: 4,
+          title: "Operational Skill Trigger",
+          source: ".agents/skills/data-layer/SKILL.md",
+          timing: "Intent Matching",
+          tokenCost: 220,
+          naiveCost: 19000,
+          rationale: "Matches data-layer skill. Injects SSOT rule: Room is single source of truth; schema export required.",
+          failure: "Agent forgets to export schema or misses AutoMigration annotation.",
+          snippetType: "SKILL.md",
+          snippet: `name: data-layer\nConstraints: Room DB is Single Source of Truth; export schema to schemas/`
+        },
+        {
+          index: 5,
+          title: "Curated OKF Contract Grounding",
+          source: "docs/architecture/data-layer.md & ADR-003",
+          timing: "Contract Verification",
+          tokenCost: 610,
+          naiveCost: 28000,
+          rationale: "Reads ADR-003-data-layer.md for offline-first migration protocol.",
+          failure: "Agent writes destructive migration instead of non-destructive default values.",
+          snippetType: "ADR-003 Excerpt",
+          snippet: `Database versioning policy: every entity change requires schema export + MigrationTestHelper test.`
+        },
+        {
+          index: 6,
+          title: "Subagent Role Delegation Spec",
+          source: ".agents/subagents/test-engineer.md",
+          timing: "Role Assumption",
+          tokenCost: 220,
+          naiveCost: 1200,
+          rationale: "Requires test-engineer to run hermetic DatabaseMigrationTest.",
+          failure: "Unverified migration causes runtime SQLiteException on app upgrade.",
+          snippetType: "Role Spec",
+          snippet: `role_id: test-engineer\nGate: run_test.ps1 -Class DatabaseMigrationTest -q`
+        },
+        {
+          index: 7,
+          title: "Two-Phase PSI Symbolic Code",
+          source: "JetBrains PSI: AppDatabase.kt",
+          timing: "Targeted Code Edit",
+          tokenCost: 380,
+          naiveCost: 38000,
+          rationale: "Loads only @Database declaration to increment version and add AutoMigration.",
+          failure: "Reading all entity files consumes 35,000+ unnecessary tokens.",
+          snippetType: "Symbol Code",
+          snippet: `@Database(version = 4, autoMigrations = [AutoMigration(from = 3, to = 4)])`
+        }
+      ]
+    };
+
+    let activeContextScenario = "sniper";
+    let activeContextStep = 0;
+    let autoPlayInterval = null;
+
+    function renderContextStack() {
+      const pipeline = CONTEXT_PIPELINES[activeContextScenario];
+      const container = document.getElementById("contextLayersStack");
+      container.innerHTML = "";
+
+      pipeline.forEach((layer, idx) => {
+        const card = document.createElement("div");
+        const isActive = idx === activeContextStep;
+        const isInContext = idx <= activeContextStep;
+        
+        card.className = `context-layer-card ${isActive ? 'active' : ''} ${isInContext ? 'in-context' : 'pending'}`;
+        card.onclick = () => setContextStep(idx);
+
+        card.innerHTML = `
+          <div class="layer-badge-row">
+            <span class="layer-index">LAYER ${layer.index}</span>
+            <span class="layer-timing">${layer.timing}</span>
+          </div>
+          <div class="layer-title">${layer.title}</div>
+          <div class="layer-source">${layer.source}</div>
+          <div style="font-size:0.75rem;color:var(--text-dim);margin-top:2px;">
+            ${isInContext ? '<span style="color:var(--emerald);">● In Context</span>' : '<span style="color:var(--text-dim);">○ Queued</span>'}
+            • +${layer.tokenCost} tokens
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      updateContextDetails();
+    }
+
+    function updateContextDetails() {
+      const pipeline = CONTEXT_PIPELINES[activeContextScenario];
+      const layer = pipeline[activeContextStep];
+
+      // Update Header & Details
+      document.getElementById("ctxLayerOrderBadge").innerText = `Layer ${layer.index} of ${pipeline.length - 1} in Sequence`;
+      document.getElementById("ctxLayerTitle").innerText = layer.title;
+      document.getElementById("ctxLayerPath").innerText = `Source: ${layer.source}`;
+      document.getElementById("ctxTimingBadge").innerText = layer.timing;
+      document.getElementById("ctxTokenBadge").innerText = `+${layer.tokenCost} tokens added`;
+
+      document.getElementById("ctxRationaleText").innerText = layer.rationale;
+      document.getElementById("ctxFailureText").innerText = layer.failure;
+      document.getElementById("ctxSnippetFilename").innerText = layer.source;
+      document.getElementById("ctxSnippetType").innerText = layer.snippetType;
+      document.getElementById("ctxSnippetCode").innerText = layer.snippet;
+
+      // Calculate Tokens
+      let currentTokens = 0;
+      let naiveTokens = 0;
+      for (let i = 0; i <= activeContextStep; i++) {
+        currentTokens += pipeline[i].tokenCost;
+        naiveTokens += pipeline[i].naiveCost;
+      }
+
+      const totalNaive = pipeline.reduce((acc, l) => acc + l.naiveCost, 0);
+      const savedPercent = Math.max(0, Math.round(((totalNaive - currentTokens) / totalNaive) * 100));
+
+      document.getElementById("tokenCurrentVal").innerText = currentTokens.toLocaleString();
+      document.getElementById("tokenNaiveVal").innerText = totalNaive.toLocaleString();
+      document.getElementById("tokenSavedPercent").innerText = `${savedPercent}%`;
+      document.getElementById("tokenLayerCount").innerText = `${activeContextStep + 1} / ${pipeline.length}`;
+
+      // Buttons
+      document.getElementById("ctxPrevBtn").disabled = activeContextStep === 0;
+      document.getElementById("ctxNextBtn").disabled = activeContextStep === pipeline.length - 1;
+    }
+
+    function stepContext(delta) {
+      const pipeline = CONTEXT_PIPELINES[activeContextScenario];
+      activeContextStep = Math.max(0, Math.min(pipeline.length - 1, activeContextStep + delta));
+      renderContextStack();
+    }
+
+    function setContextStep(idx) {
+      activeContextStep = idx;
+      renderContextStack();
+    }
+
+    function changeContextScenario(scenarioId) {
+      activeContextScenario = scenarioId;
+      activeContextStep = 0;
+      if (autoPlayInterval) clearInterval(autoPlayInterval);
+      renderContextStack();
+    }
+
+    function resetContext() {
+      activeContextStep = 0;
+      if (autoPlayInterval) clearInterval(autoPlayInterval);
+      renderContextStack();
+    }
+
+    function autoPlayContext() {
+      const pipeline = CONTEXT_PIPELINES[activeContextScenario];
+      if (autoPlayInterval) {
+        clearInterval(autoPlayInterval);
+        autoPlayInterval = null;
+        document.getElementById("ctxPlayBtn").innerText = "▶ Auto Play";
+        return;
+      }
+
+      document.getElementById("ctxPlayBtn").innerText = "⏸ Pause";
+      autoPlayInterval = setInterval(() => {
+        if (activeContextStep < pipeline.length - 1) {
+          stepContext(1);
+        } else {
+          clearInterval(autoPlayInterval);
+          autoPlayInterval = null;
+          document.getElementById("ctxPlayBtn").innerText = "▶ Auto Play";
+        }
+      }, 1600);
+    }
+
+    // --- Scenario Simulator Data ---
+    const SCENARIOS = {
+      "sniper-reticle": [
+        {
+          phase: "Phase 1: Intent & Trigger",
+          badge: "Intent Analysis",
+          title: "User requests: 'Add Mil-Dot pinch-to-zoom to Sniper HUD Canvas'",
+          desc: "Parent agent parses intent. Keywords ('Sniper HUD', 'reticle', 'zoom') match the positive trigger conditions for skill 'sniper-mode'.",
+          actions: [
+            "Matches intent to .agents/skills/sniper-mode/SKILL.md",
+            "Identifies affected modules: :feature:sniper:impl, :core:designsystem",
+            "Preserves user worktree; checks git diff baseline"
+          ],
+          codeTitle: "trigger-matching.log",
+          code: `[Agent] User Request: "Add Mil-Dot pinch-to-zoom to Sniper HUD Canvas"
+[Skill Match] Positive hit: sniper-mode
+[Trigger Condition] "Use when changing the Sniper Mode HUD, solver interfaces, reticle presentation..."`
+        },
+        {
+          phase: "Phase 2: Skill & Contract Lookup",
+          badge: "Contract Lookup",
+          title: "Read OKF Contract & Action Constraints",
+          desc: "Agent reads docs/features/sniper-mode.md and ADR-010 before opening code. Identifies critical constraint: Reticle canvas math must remain physical under RTL layouts.",
+          actions: [
+            "Reads docs/features/sniper-mode.md",
+            "Reads ADR-010-sniper-mode.md for canvas drawing design",
+            "Notes action constraint: explicit solver units, monotonic scaling"
+          ],
+          codeTitle: "docs/features/sniper-mode.md",
+          code: `## Action Constraints:
+- Keep solver units explicit and reticle physical under RTL.
+- Follow current dialog return routes.
+- Reticle touch events must differentiate pinch zoom from elevation dial drag.`
+        },
+        {
+          phase: "Phase 3: Role Delegation",
+          badge: "Role Delegation",
+          title: "Spawn 'android-ui-designer' with Bounded Scope",
+          desc: "Parent delegates to 'android-ui-designer' persona. Concurrency constraint enforced: Exactly 1 writer at a time.",
+          actions: [
+            "Role assigned: android-ui-designer (.agents/subagents/android-ui-designer.md)",
+            "Scope bounded to :feature:sniper:impl Canvas drawing code",
+            "Hands off any new localized string keys to parent"
+          ],
+          codeTitle: "subagent-invocation.json",
+          code: `{
+  "role": "android-ui-designer",
+  "scope": ":feature:sniper:impl",
+  "concurrency": "single_writer",
+  "permissions": ["edit_feature_sniper_impl"],
+  "rules": "Preserve RTL physical reticle alignment; add Compose @Preview"
+}`
+        },
+        {
+          phase: "Phase 4: PSI Code Navigation (Zero-Grep)",
+          badge: "Serena Protocol",
+          title: "Two-Phase Symbolic Retrieval",
+          desc: "Agent follows SERENA-HEADROOM-PROTOCOL. Never greps whole codebase. Uses JetBrains PSI index to locate symbols and modify exact bodies.",
+          actions: [
+            "Phase 1: jet_brains_get_symbols_overview on SniperCanvasReticle.kt",
+            "Phase 2: jet_brains_find_symbol on ReticleGestureModifier (include_body=true)",
+            "Implements pinch-to-zoom gesture with Compose PointerInputScope"
+          ],
+          codeTitle: "psi-symbol-navigation.log",
+          code: `>> CALL: jet_brains_get_symbols_overview(file="SniperCanvasReticle.kt")
+<< RESULT: Declared: fun SniperReticleCanvas(...), class ReticleState
+>> CALL: jet_brains_find_symbol(name="SniperReticleCanvas", include_body=true)
+[Edit Applied] Added PointerInputScope.detectTransformGestures with zoom clamp`
+        },
+        {
+          phase: "Phase 5: Verification Gates",
+          badge: "Gate Execution",
+          title: "Run Verification Harnesses",
+          desc: "Agent executes hermetic unit tests and Compose preview rendering without guessing UI state.",
+          actions: [
+            "& ./scripts/agent/run_test.ps1 -Class SniperHudSolverEngineTest -q -> PASS",
+            "& ./scripts/agent/render_all_previews.ps1 -TargetModule :feature:sniper:impl -> PASS",
+            "Inspects rendered PNG evidence under build/previews/sniper/"
+          ],
+          codeTitle: "verification-results.log",
+          code: `PS> & ./scripts/agent/run_test.ps1 -Class SniperHudSolverEngineTest -q
+PASS: 18 tests completed in 2.4s. Exit Code: 0.
+
+PS> & ./scripts/agent/render_all_previews.ps1 -TargetModule :feature:sniper:impl
+Rendered: 4 preview PNGs in build/previews/sniper/
+Visual check: Compact (360dp), Dark Theme, RTL alignment verified.`
+        },
+        {
+          phase: "Phase 6: PR Impact & Final Gate",
+          badge: "PR Safety",
+          title: "Run verify_docs.ps1 & Source-Impact Check",
+          desc: "Validates that docs citations still match code hashes and all Markdown links are intact.",
+          actions: [
+            "& ./scripts/agent/verify_docs.ps1 -> 0 errors",
+            "Source-impact check passes: cited sources updated in tandem with code",
+            "Returns clean completion block with PASS/FAIL/NOT_RUN status"
+          ],
+          codeTitle: "final-gate-output.txt",
+          code: `PS> & ./scripts/agent/verify_docs.ps1
+Docs: 48; references: 312; explicit resources: 184; test files: 10; modules: 12
+PASS: verify_docs gate passed cleanly with 0 errors.
+
+Task completed with full evidence and zero regressions.`
+        }
+      ],
+      "timer-audio": [
+        {
+          phase: "Phase 1: Intent & Trigger",
+          badge: "Intent Analysis",
+          title: "User requests: 'Fix audio buffer underrun in Shot Timer'",
+          desc: "Matches positive trigger conditions for skill 'shot-timer'.",
+          actions: ["Activates .agents/skills/shot-timer/SKILL.md", "Bounds scope to :feature:shottimer:impl"],
+          codeTitle: "trigger.log",
+          code: `[Agent] User Request: "Fix audio buffer underrun in Shot Timer"
+[Matched Skill] shot-timer (.agents/skills/shot-timer/SKILL.md)`
+        },
+        {
+          phase: "Phase 2: Skill & Contract Lookup",
+          badge: "Contract Lookup",
+          title: "Read docs/features/shot-timer.md",
+          desc: "Identifies required monotonic timing (System.nanoTime) and fallback sample rates (PCM 16-bit 44.1kHz vs 48kHz).",
+          actions: ["Reads docs/features/shot-timer.md", "Reads ADR-008-shot-timer-dsp.md"],
+          codeTitle: "contract.md",
+          code: `- Preserve recording/service cleanup
+- Fallback buffer size must calculate minBufferSize * 2 for low-end hardware`
+        },
+        {
+          phase: "Phase 3: Role Delegation",
+          badge: "Role Delegation",
+          title: "Assign 'test-engineer' & 'ballistics-math-auditor'",
+          desc: "DSP audio algorithms require mathematical verification and hermetic unit tests.",
+          actions: ["Audits DSP filter coefficient equations", "Prepares synthetic WAV test inputs"],
+          codeTitle: "role-assignment.json",
+          code: `{ "role": "test-engineer", "target": "AcousticShotDetectorEngineTest" }`
+        },
+        {
+          phase: "Phase 4: PSI Navigation & Code Modification",
+          badge: "Serena Protocol",
+          title: "Modify AudioRecord Lifecycle off Main Thread",
+          desc: "Locates AudioRecordProvider via JetBrains PSI symbol search.",
+          actions: ["Replaces buffer allocation with fallback query", "Wraps in CoroutineScope(Dispatchers.IO)"],
+          codeTitle: "diff.kt",
+          code: `val bufferSize = maxOf(AudioRecord.getMinBufferSize(sampleRate, channelConfig, audioFormat) * 2, 4096)`
+        },
+        {
+          phase: "Phase 5: Verification Gates",
+          badge: "Gate Execution",
+          title: "Run Hermetic DSP Tests",
+          desc: "Executes unit tests against synthetic audio frames.",
+          actions: ["& ./scripts/agent/run_test.ps1 -Class AcousticShotDetectorEngineTest -q -> PASS"],
+          codeTitle: "test-run.log",
+          code: `PASS: AcousticShotDetectorEngineTest (12 test cases, 0 buffer drops)`
+        },
+        {
+          phase: "Phase 6: PR Impact & Final Gate",
+          badge: "PR Safety",
+          title: "Run verify_docs.ps1",
+          desc: "Documentation gate passes with 0 errors.",
+          actions: ["& ./scripts/agent/verify_docs.ps1 -> PASS"],
+          codeTitle: "verify.log",
+          code: `Docs: 48; references: 312; explicit resources: 184. PASS.`
+        }
+      ],
+      "spanish-i18n": [
+        {
+          phase: "Phase 1: Intent & Trigger",
+          badge: "Intent Analysis",
+          title: "User requests: 'Add Spanish translations for Hit Factor stage scoring'",
+          desc: "Matches 'localization-specialist' role and 'hit-factor' / 'design-system' skill.",
+          actions: ["Matches design-system string guidelines", "Bounds to core/common/src/main/res/values-es/"],
+          codeTitle: "trigger.log",
+          code: `[Agent] Translation request detected for locale: es (Spanish)`
+        },
+        {
+          phase: "Phase 2: Skill & Contract Lookup",
+          badge: "Contract Lookup",
+          title: "Review Centralized String Architecture",
+          desc: "All strings live strictly in core/common/src/main/res/values/strings.xml. Features never define private strings.",
+          actions: ["Reads docs/architecture/design-system.md#strings", "Checks format args"],
+          codeTitle: "strings.xml",
+          code: `<string name="hitfactor_score_format">Puntaje: %1$d | Factor: %2$.4f</string>`
+        },
+        {
+          phase: "Phase 3: Role Delegation",
+          badge: "Role Delegation",
+          title: "Delegate to 'localization-specialist'",
+          desc: "Only localization-specialist writes to values-*/strings.xml.",
+          actions: ["Assigns localization-specialist persona", "Enforces UTF-8 without BOM"],
+          codeTitle: "subagent.md",
+          code: `Role: localization-specialist\nGate: verify_strings.ps1 + AllLanguagesStringParityTest`
+        },
+        {
+          phase: "Phase 4: String Translation & Parity Sync",
+          badge: "File Edit",
+          title: "Update values-es/strings.xml",
+          desc: "Matches exact string keys and argument specifiers.",
+          actions: ["Preserves %1$d, %2$.4f format specifiers", "Writes clean UTF-8 without BOM"],
+          codeTitle: "values-es/strings.xml",
+          code: `+ <string name="hitfactor_stage_title">Resumen de Etapa</string>\n+ <string name="hitfactor_score_format">Puntuación: %1$d | Factor: %2$.4f</string>`
+        },
+        {
+          phase: "Phase 5: Verification Gates",
+          badge: "Gate Execution",
+          title: "Run verify_strings.ps1 & Parity Test",
+          desc: "Verifies zero missing keys and 100% argument format type parity.",
+          actions: ["& ./scripts/agent/verify_strings.ps1 -> PASS", "& ./scripts/agent/run_test.ps1 -Class AllLanguagesStringParityTest -q -> PASS"],
+          codeTitle: "verify_strings.log",
+          code: `Checked 8 locale files. 184 keys inspected. Format argument types match 100%. Exit Code: 0.`
+        },
+        {
+          phase: "Phase 6: PR Impact & Final Gate",
+          badge: "PR Safety",
+          title: "Run verify_docs.ps1",
+          desc: "Docs resource reference check validates that all R.string keys in docs exist.",
+          actions: ["& ./scripts/agent/verify_docs.ps1 -> PASS"],
+          codeTitle: "verify_docs.log",
+          code: `explicit resources: 184 checked against strings.xml -> 0 missing. PASS.`
+        }
+      ],
+      "room-migration": [
+        {
+          phase: "Phase 1: Intent & Trigger",
+          badge: "Intent Analysis",
+          title: "User requests: 'Add Room database migration for Target impact calibration'",
+          desc: "Matches positive trigger for 'data-layer' skill.",
+          actions: ["Activates .agents/skills/data-layer/SKILL.md", "Bounds scope to :core:data, :core:model"],
+          codeTitle: "trigger.log",
+          code: `[Skill Match] data-layer\n[Constraint] Room DB is Single Source of Truth; explicit schema export.`
+        },
+        {
+          phase: "Phase 2: Skill & Contract Lookup",
+          badge: "Contract Lookup",
+          title: "Read docs/architecture/data-layer.md & ADR-003",
+          desc: "Reviews offline-first policy, Room AutoMigration rules, and schema export requirements.",
+          actions: ["Reads ADR-003-data-layer.md", "Notes schema version increment"],
+          codeTitle: "data-layer.md",
+          code: `- Increment Database version\n- Export schema to schemas/com.eli.ballisticspec.data.AppDatabase/\n- Write MigrationTestHelper test`
+        },
+        {
+          phase: "Phase 3: Role Delegation",
+          badge: "Role Delegation",
+          title: "Assign 'test-engineer' for Schema Test Validation",
+          desc: "Database migrations require automated schema comparison tests.",
+          actions: ["Single writer on :core:data", "Generates MigrationTestHelper fixture"],
+          codeTitle: "role.json",
+          code: `{ "role": "test-engineer", "testClass": "AppDatabaseMigrationTest" }`
+        },
+        {
+          phase: "Phase 4: Entity & Migration Implementation",
+          badge: "File Edit",
+          title: "Update Entity & Define Migration(X, Y)",
+          desc: "Applies non-destructive column additions with default values.",
+          actions: ["Updates TargetSessionEntity.kt", "Increments AppDatabase version to 4"],
+          codeTitle: "Migration.kt",
+          code: `@Database(version = 4, autoMigrations = [AutoMigration(from = 3, to = 4)])`
+        },
+        {
+          phase: "Phase 5: Verification Gates",
+          badge: "Gate Execution",
+          title: "Execute Migration Tests & DB Query Check",
+          desc: "Validates migration without data loss.",
+          actions: ["& ./scripts/agent/run_test.ps1 -Class AppDatabaseMigrationTest -q -> PASS", "& ./scripts/agent/query_db.ps1 -Query 'PRAGMA table_info(target_sessions);' -> PASS"],
+          codeTitle: "migration-test.log",
+          code: `PASS: AppDatabaseMigrationTest (migrated v3 to v4, validated 5 tables)`
+        },
+        {
+          phase: "Phase 6: PR Impact & Final Gate",
+          badge: "PR Safety",
+          title: "Run verify_docs.ps1 & Module Boundary Check",
+          desc: "Ensures no illegal reverse dependencies between data layer and feature modules.",
+          actions: ["& ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly -> PASS", "& ./scripts/agent/verify_docs.ps1 -> PASS"],
+          codeTitle: "final-gates.log",
+          code: `PASS: verify_module_boundaries (Clean architecture satisfied)\nPASS: verify_docs (0 errors)`
+        }
+      ]
+    };
+
+    let currentScenarioId = "sniper-reticle";
+    let currentScenarioStep = 0;
+
+    // --- Tab Switching ---
+    document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        
+        btn.classList.add("active");
+        const targetId = btn.getAttribute("data-tab");
+        document.getElementById(targetId).classList.add("active");
+
+        if (targetId === "tab-context") {
+          renderContextStack();
+        }
+      });
+    });
+
+    // --- Render Skills ---
+    function renderSkills(filter = "all", query = "") {
+      const grid = document.getElementById("skillsGrid");
+      grid.innerHTML = "";
+      
+      const filtered = SKILLS_DATA.filter(skill => {
+        const matchesCategory = filter === "all" || skill.category === filter;
+        const q = query.toLowerCase().trim();
+        const matchesQuery = !q || 
+          skill.name.toLowerCase().includes(q) ||
+          skill.description.toLowerCase().includes(q) ||
+          skill.modules.some(m => m.toLowerCase().includes(q)) ||
+          skill.package.toLowerCase().includes(q);
+        return matchesCategory && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-dim);">No skills matched your search criteria.</div>`;
+        return;
+      }
+
+      filtered.forEach(skill => {
+        const card = document.createElement("div");
+        card.className = "card";
+        
+        const catBadge = skill.category === "feature" ? "badge-cyan" : (skill.category === "core" ? "badge-amber" : "badge-purple");
+
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="card-header">
+              <span class="card-title">${skill.name}</span>
+              <span class="badge ${catBadge}">${skill.category}</span>
+            </div>
+            <p class="card-desc">${skill.description}</p>
+            <div class="meta-tags">
+              ${skill.modules.map(m => `<span class="meta-tag">${m}</span>`).join("")}
+            </div>
+          </div>
+          <div>
+            <div style="font-size:0.8rem;color:var(--text-dim);margin-bottom:10px;">
+              <strong>Contract:</strong> <span style="color:var(--cyan);font-family:var(--font-mono);">${skill.contract}</span>
+            </div>
+            <div class="card-footer">
+              <span style="font-size:0.75rem;color:var(--text-dim);">${skill.gates.length} Gates Attached</span>
+              <button class="card-action-btn" onclick="openSkillModal('${skill.id}')">Inspect Skill Dossier ↗</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // --- Render Roles ---
+    function renderRoles() {
+      const grid = document.getElementById("rolesGrid");
+      grid.innerHTML = "";
+      
+      ROLES_DATA.forEach(role => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const riskBadge = role.risk === "High" ? "badge" : (role.risk === "Medium" ? "badge-amber" : "badge-emerald");
+        const riskStyle = role.risk === "High" ? "background:var(--rose-bg);color:#f43f5e;border:1px solid #f43f5e;" : "";
+
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="card-header">
+              <span class="card-title">${role.name}</span>
+              <span class="badge ${riskBadge}" style="${riskStyle}">${role.risk} Risk</span>
+            </div>
+            <p class="card-desc">${role.scope}</p>
+            <div style="font-size:0.8rem;color:var(--text-dim);margin-bottom:8px;">
+              <strong>Project Skills:</strong> <span style="color:var(--cyan);font-family:var(--font-mono);">${role.skills}</span>
+            </div>
+            <div style="font-size:0.8rem;color:var(--text-dim);margin-bottom:8px;">
+              <strong>Concurrency:</strong> ${role.concurrency}
+            </div>
+          </div>
+          <div class="card-footer">
+            <span style="font-size:0.75rem;color:var(--text-dim);font-family:var(--font-mono);">${role.gates.split(';')[0]}</span>
+            <button class="card-action-btn" onclick="openRoleModal('${role.id}')">View Role Spec</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // --- Filter & Search Listeners ---
+    document.querySelectorAll(".chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderSkills(btn.getAttribute("data-filter"), document.getElementById("skillSearch").value);
+      });
+    });
+
+    document.getElementById("skillSearch").addEventListener("input", (e) => {
+      const activeFilter = document.querySelector(".chip-btn.active")?.getAttribute("data-filter") || "all";
+      renderSkills(activeFilter, e.target.value);
+    });
+
+    // --- Architecture Visualizer Inspector ---
+    function showNodeDetail(nodeKey) {
+      document.querySelectorAll(".arch-node").forEach(n => n.classList.remove("selected"));
+      const eventTarget = window.event?.currentTarget;
+      if (eventTarget) eventTarget.classList.add("selected");
+
+      const data = NODE_DETAILS[nodeKey];
+      if (!data) return;
+
+      document.getElementById("inspector-title").innerHTML = `<span>${data.icon}</span> <span>${data.title}</span>`;
+      document.getElementById("inspector-badge").innerText = data.badge;
+      document.getElementById("inspector-desc").innerText = data.desc;
+      document.getElementById("inspector-meta").innerHTML = data.meta;
+      document.getElementById("inspector-code-filename").innerText = data.codeTitle;
+      document.getElementById("inspector-code-content").innerText = data.code;
+
+      document.getElementById("inspector-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    // --- Simulator Logic ---
+    function loadScenario(scenarioId) {
+      currentScenarioId = scenarioId;
+      currentScenarioStep = 0;
+      updateScenarioUI();
+    }
+
+    function stepScenario(delta) {
+      const scenarioSteps = SCENARIOS[currentScenarioId];
+      currentScenarioStep = Math.max(0, Math.min(scenarioSteps.length - 1, currentScenarioStep + delta));
+      updateScenarioUI();
+    }
+
+    function resetScenario() {
+      currentScenarioStep = 0;
+      updateScenarioUI();
+    }
+
+    function updateScenarioUI() {
+      const scenarioSteps = SCENARIOS[currentScenarioId];
+      const stepData = scenarioSteps[currentScenarioStep];
+
+      // Stepper UI
+      document.querySelectorAll(".step-item").forEach((el, idx) => {
+        el.classList.remove("active", "completed");
+        if (idx === currentScenarioStep) el.classList.add("active");
+        else if (idx < currentScenarioStep) el.classList.add("completed");
+      });
+
+      // Buttons
+      document.getElementById("simPrevBtn").disabled = currentScenarioStep === 0;
+      document.getElementById("simNextBtn").disabled = currentScenarioStep === scenarioSteps.length - 1;
+
+      // Text & Details
+      document.getElementById("simPhaseBadge").innerText = stepData.badge;
+      document.getElementById("simPhaseTitle").innerText = stepData.title;
+      document.getElementById("simPhaseDesc").innerText = stepData.desc;
+      document.getElementById("simCodeTitle").innerText = stepData.codeTitle;
+      document.getElementById("simCodeBody").innerText = stepData.code;
+
+      const actionList = document.getElementById("simActionList");
+      actionList.innerHTML = stepData.actions.map(act => `<div style="margin-bottom:4px;">▶ ${act}</div>`).join("");
+    }
+
+    // --- Live Linter Sandbox Logic ---
+    const SAMPLE_DOCS = {
+      valid: `---
+type: Feature
+title: Acoustic Shot Detection
+description: AudioRecord lifecycle and high-sensitivity acoustic pulse detection.
+tags: [shot-timer, audio, dsp]
+sources:
+  - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/AudioRecordProvider.kt
+status: stable
+---
+
+# Acoustic Shot Detection
+
+Referenced string: R.string.shottimer_armed_status
+Referenced helper: scripts/agent/verify_docs.ps1
+Referenced test class in ADR: -Class "AcousticShotDetectorEngineTest"
+`,
+      "missing-source": `---
+type: Feature
+title: Unanchored Trajectory Concept
+description: Missing real source resource grounding.
+tags: [broken]
+sources: []
+status: stable
+---
+
+# Unanchored Concept
+This concept document fails project profile validation because sources: is empty.
+`,
+      "bad-status": `---
+type: Feature
+title: Unknown Status Test
+description: Invalid status field test.
+tags: [test]
+sources:
+  - resource: ../../app/build.gradle.kts
+status: under-review
+---
+
+# Status Error
+Project profile restricts status strictly to stable | draft | deprecated.
+`,
+      "bom-error": `\uFEFF---
+type: Feature
+title: BOM Violation Document
+description: Contains byte-order-mark which breaks cross-platform scripts.
+tags: [bom]
+sources:
+  - resource: ../../app/build.gradle.kts
+status: stable
+---
+
+# UTF-8 BOM
+`
+    };
+
+    function loadSampleDoc(type) {
+      document.getElementById("linterInput").value = SAMPLE_DOCS[type];
+      runLiveLinter();
+    }
+
+    function runLiveLinter() {
+      const content = document.getElementById("linterInput").value;
+      const output = document.getElementById("linterOutput");
+      output.innerHTML = "";
+
+      const problems = [];
+      const successes = [];
+
+      // 1. BOM check
+      if (content.charCodeAt(0) === 0xFEFF) {
+        problems.push("Byte Order Mark (BOM) detected! BallisticSpec requires strict UTF-8 without BOM.");
+      } else {
+        successes.push("Text Hygiene: Strict UTF-8 without BOM confirmed.");
+      }
+
+      // 2. Frontmatter check
+      const fmMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+      if (!fmMatch) {
+        problems.push("Missing or malformed YAML frontmatter (enclosed within --- delimiters).");
+      } else {
+        successes.push("Frontmatter delimiters matched.");
+        const fm = fmMatch[1];
+
+        // type
+        if (!fm.match(/^type:\s*(Feature|Architecture|Reference|Playbook|Audit|Report)\b/m)) {
+          problems.push("Missing or invalid 'type'. Allowed OKF types: Feature, Architecture, Reference, Playbook, Audit, Report.");
+        } else {
+          successes.push("OKF Portable Spec: 'type' is valid.");
+        }
+
+        // title
+        if (!fm.match(/^title:\s*\S+/m)) {
+          problems.push("Project Profile Policy: Missing required 'title' field.");
+        } else {
+          successes.push("Project Profile: 'title' present.");
+        }
+
+        // description
+        if (!fm.match(/^description:\s*\S+/m)) {
+          problems.push("Project Profile Policy: Missing required one-sentence 'description'.");
+        } else {
+          successes.push("Project Profile: 'description' present.");
+        }
+
+        // tags
+        if (!fm.match(/^tags:\s*\[.+\]/m)) {
+          problems.push("Project Profile Policy: Missing required tags array (e.g., tags: [tag1, tag2]).");
+        } else {
+          successes.push("Project Profile: 'tags' array verified.");
+        }
+
+        // sources
+        if (!fm.match(/sources:\s*\r?\n\s+-\s+resource:\s*\S+/m)) {
+          problems.push("Project Profile Policy: Missing non-empty 'sources:' list citing valid repo code/resource files.");
+        } else {
+          successes.push("Project Profile: Grounded 'sources:' entry confirmed.");
+        }
+
+        // status
+        if (!fm.match(/^status:\s*(stable|draft|deprecated)\b/m)) {
+          problems.push("Project Profile Policy: 'status' must be exactly one of: stable | draft | deprecated.");
+        } else {
+          successes.push("Project Profile: 'status' matches approved enum.");
+        }
+      }
+
+      // Render output
+      if (problems.length > 0) {
+        output.innerHTML += `<div class="lint-item lint-error"><span>❌</span> <div><strong>${problems.length} Validation Gate Errors Found:</strong></div></div>`;
+        problems.forEach(p => {
+          output.innerHTML += `<div class="lint-item lint-error"><span>•</span> <div>${p}</div></div>`;
+        });
+      } else {
+        output.innerHTML += `<div class="lint-item lint-pass"><span>✔</span> <div><strong>OKF & Documentation Gate Passed cleanly!</strong> 0 errors.</div></div>`;
+      }
+
+      successes.forEach(s => {
+        output.innerHTML += `<div class="lint-item lint-info"><span>ℹ</span> <div>${s}</div></div>`;
+      });
+    }
+
+    // --- Modal Logic ---
+    function openSkillModal(skillId) {
+      const skill = SKILLS_DATA.find(s => s.id === skillId);
+      if (!skill) return;
+
+      const body = document.getElementById("modalBody");
+      body.innerHTML = `
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <h2 style="font-size:1.6rem;color:var(--text-main);">${skill.name}</h2>
+          <span class="badge badge-cyan">${skill.category}</span>
+        </div>
+        <p style="color:var(--text-muted);font-size:1rem;margin-bottom:20px;">${skill.description}</p>
+        
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+          <div style="background:var(--bg-card);padding:14px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);">
+            <div style="font-size:0.75rem;color:var(--text-dim);text-transform:uppercase;font-weight:700;">Owned Gradle Modules</div>
+            <div style="font-family:var(--font-mono);font-size:0.85rem;color:var(--cyan);margin-top:6px;">
+              ${skill.modules.map(m => `<div>${m}</div>`).join("")}
+            </div>
+          </div>
+          <div style="background:var(--bg-card);padding:14px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);">
+            <div style="font-size:0.75rem;color:var(--text-dim);text-transform:uppercase;font-weight:700;">Curated OKF Contract</div>
+            <div style="font-family:var(--font-mono);font-size:0.85rem;color:var(--emerald);margin-top:6px;">
+              ${skill.contract}
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-card);padding:14px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);margin-bottom:20px;">
+          <div style="font-size:0.75rem;color:var(--text-dim);text-transform:uppercase;font-weight:700;">Operational Action Constraints</div>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-top:6px;line-height:1.5;">${skill.constraints}</p>
+        </div>
+
+        <div class="code-box">
+          <div class="code-box-header">
+            <span>Mandatory Verification Gates</span>
+            <span>PowerShell Execution</span>
+          </div>
+          <pre><code>${skill.gates.map(g => `& ./scripts/agent/${g}`).join("\n")}</code></pre>
+        </div>
+      `;
+
+      document.getElementById("detailModal").classList.add("active");
+    }
+
+    function openRoleModal(roleId) {
+      const role = ROLES_DATA.find(r => r.id === roleId);
+      if (!role) return;
+
+      const body = document.getElementById("modalBody");
+      body.innerHTML = `
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <h2 style="font-size:1.6rem;color:var(--text-main);">${role.name}</h2>
+          <span class="badge badge-purple">${role.risk} Risk Profile</span>
+        </div>
+        <p style="color:var(--text-muted);font-size:1rem;margin-bottom:20px;">${role.scope}</p>
+
+        <div style="background:var(--bg-card);padding:14px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);margin-bottom:16px;">
+          <div style="font-size:0.75rem;color:var(--text-dim);text-transform:uppercase;font-weight:700;">Authorized Project Skills</div>
+          <div style="font-family:var(--font-mono);font-size:0.9rem;color:var(--cyan);margin-top:6px;">${role.skills}</div>
+        </div>
+
+        <div style="background:var(--bg-card);padding:14px;border-radius:var(--radius-md);border:1px solid var(--border-subtle);margin-bottom:16px;">
+          <div style="font-size:0.75rem;color:var(--text-dim);text-transform:uppercase;font-weight:700;">Concurrency & Writer Discipline</div>
+          <div style="font-size:0.9rem;color:var(--text-muted);margin-top:6px;">${role.concurrency}</div>
+        </div>
+
+        <div class="code-box">
+          <div class="code-box-header">
+            <span>Mandatory Completion Gate</span>
+            <span>PowerShell Command</span>
+          </div>
+          <pre><code>& ./scripts/agent/${role.gates}</code></pre>
+        </div>
+      `;
+
+      document.getElementById("detailModal").classList.add("active");
+    }
+
+    function closeModal(e) {
+      document.getElementById("detailModal").classList.remove("active");
+    }
+
+    // --- Copy to Clipboard Toast ---
+    function copyCmd(cmd) {
+      navigator.clipboard.writeText(cmd).then(() => {
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-msg").innerText = `Copied "${cmd}" to clipboard`;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2800);
+      });
+    }
+
+    // --- Skill Decision Engine Logic ---
+    const DECISION_RULES = [
+      {
+        skill: "sniper-mode",
+        keywords: ["reticle", "sniper", "hud", "wez", "truing", "mil-dot", "elevation dial", "windage dial", "crosshair"],
+        subsystem: "Sniper Mode HUD & Solver",
+        modules: ":feature:sniper:api, :feature:sniper:impl, :core:domain",
+        contract: "docs/features/sniper-mode.md",
+        trigger: "Use when changing the Sniper Mode HUD, solver interfaces, reticle presentation...",
+        constraints: "Reticle canvas math must remain physical under RTL; explicit solver units."
+      },
+      {
+        skill: "ballistic-table",
+        keywords: ["trajectory", "drag", "g1", "g7", "bullet drop", "table override", "velocity", "deflection", "wind"],
+        subsystem: "Ballistic Trajectory Table",
+        modules: ":feature:ballistics:api, :feature:ballistics:impl, :core:domain",
+        contract: "docs/features/ballistic-table.md",
+        trigger: "Use when changing exterior trajectory calculations, ammo presets, table overrides...",
+        constraints: "Normalize velocity by declared unit; do not imply sniper-solver contract."
+      },
+      {
+        skill: "shot-timer",
+        keywords: ["timer", "shot", "pulse", "acoustic", "audio", "mic", "split", "drill", "buffer underrun", "sensitivity"],
+        subsystem: "Shot Timer Acoustic DSP",
+        modules: ":feature:shottimer:api, :feature:shottimer:impl",
+        contract: "docs/features/shot-timer.md",
+        trigger: "Use when changing acoustic shot detection, recording lifecycle, split timing...",
+        constraints: "Preserve AudioRecord cleanup, monotonic timing (System.nanoTime), PCM 16-bit 44.1/48kHz."
+      },
+      {
+        skill: "hit-factor",
+        keywords: ["hit factor", "scoring", "ipsc", "uspsa", "major", "minor", "tactical division"],
+        subsystem: "Hit Factor Scoring",
+        modules: ":feature:hitfactor:api, :feature:hitfactor:impl, :core:model",
+        contract: "docs/features/hit-factor.md",
+        trigger: "Use when changing Hit Factor calculation, Major/Minor scoring, tactical insights...",
+        constraints: "Keep scoring in model/domain layers; guard tactical divisions against zero."
+      },
+      {
+        skill: "target-analysis",
+        keywords: ["target", "calibration", "impact", "crop", "dispersion", "moa", "group size"],
+        subsystem: "Target Photo Analysis",
+        modules: ":feature:target:api, :feature:target:impl",
+        contract: "docs/features/target-analysis.md",
+        trigger: "Use when changing target-photo workflows, calibration, impact marking, perspective crop...",
+        constraints: "Preserve image-to-screen coordinate transforms and dirty state."
+      },
+      {
+        skill: "favorites-profiles",
+        keywords: ["profile", "firearm", "ammo preset", "favorites", "saved firearm"],
+        subsystem: "Favorites & Firearm Profiles",
+        modules: ":feature:favorites:api, :feature:favorites:impl",
+        contract: "docs/features/favorites-profiles.md",
+        trigger: "Use when changing saved firearm/ammunition profiles, Favorites forms, active selection...",
+        constraints: "Route saves through domain use cases; preserve dirty-form confirmation and Locale.US parsing."
+      },
+      {
+        skill: "data-layer",
+        keywords: ["database", "room", "dao", "entity", "migration", "datastore", "repository", "schema", "store"],
+        subsystem: "Data Layer Persistence",
+        modules: ":core:data, :core:domain, :core:model",
+        contract: "docs/architecture/data-layer.md",
+        trigger: "Use when changing persistence, Room entities, DAOs, migrations, DataStore...",
+        constraints: "Room DB is Single Source of Truth; Typed JSON DataStore; explicit migration tests."
+      },
+      {
+        skill: "ui-navigation",
+        keywords: ["navigation", "drawer", "deep link", "navkey", "route", "backstack", "app://"],
+        subsystem: "UI Navigation 3",
+        modules: ":app, :core:navigation, :feature:*:api",
+        contract: "docs/architecture/ui-navigation.md",
+        trigger: "Use when changing the app drawer, deep links, Navigation3 NavKey destinations...",
+        constraints: "Keep deep link URIs mapped to type-safe NavKey destinations; handle Predictive Back."
+      },
+      {
+        skill: "design-system",
+        keywords: ["theme", "color", "token", "string", "translation", "locale", "typography", "button"],
+        subsystem: "Design System & Common Strings",
+        modules: ":core:designsystem, :core:ui, :core:common",
+        contract: "docs/architecture/design-system.md",
+        trigger: "Use when changing Material3 theme, tokens, shared components, or strings...",
+        constraints: "Centralize user-visible strings in core/common; ensure 48dp touch targets."
+      }
+    ];
+
+    function testDecisionPrompt(text) {
+      document.getElementById("decisionInput").value = text;
+      evaluateDecision(text);
+    }
+
+    function evaluateDecision(query) {
+      const q = (query || "").toLowerCase();
+      let matched = null;
+      let matchedKeywords = [];
+
+      for (const rule of DECISION_RULES) {
+        const found = rule.keywords.filter(k => q.includes(k));
+        if (found.length > 0) {
+          if (!matched || found.length > matchedKeywords.length) {
+            matched = rule;
+            matchedKeywords = found;
+          }
+        }
+      }
+
+      if (!matched) {
+        matched = DECISION_RULES[0];
+        matchedKeywords = ["default fallback"];
+      }
+
+      const trace = document.getElementById("decisionTrace");
+      if (trace) {
+        trace.innerHTML = `
+<span style="color:var(--text-dim);">[Stage 1: Intent Extraction]</span>
+&gt; Input: "${query || '...'}"
+&gt; Matched Keywords: <span style="color:var(--cyan);font-weight:bold;">${matchedKeywords.join(", ")}</span>
+
+<span style="color:var(--text-dim);">[Stage 2: AGENTS.md Subsystem Resolution]</span>
+&gt; Subsystem Mapped: <span style="color:var(--amber);font-weight:bold;">${matched.subsystem}</span>
+&gt; Skill Entry Point: <span style="color:var(--cyan);">.agents/skills/${matched.skill}/SKILL.md</span>
+
+<span style="color:var(--text-dim);">[Stage 3: Frontmatter Filter Evaluation]</span>
+&gt; Description Rule: <span style="color:var(--emerald);">PASS (Trigger condition verified)</span>
+&gt; Primary Module Owner: <span style="color:var(--text-main);">${matched.modules.split(',')[0]}</span>
+        `;
+      }
+
+      const card = document.getElementById("decisionCard");
+      if (card) {
+        card.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <h4 style="font-size:1.15rem;color:var(--cyan);">${matched.skill}</h4>
+            <span class="badge badge-emerald">Selected Skill</span>
+          </div>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">${matched.trigger}</p>
+          <div style="font-size:0.8rem;color:var(--text-dim);margin-bottom:6px;">
+            <strong>Owned Modules:</strong> <span style="color:var(--text-main);font-family:var(--font-mono);">${matched.modules}</span>
+          </div>
+          <div style="font-size:0.8rem;color:var(--text-dim);margin-bottom:6px;">
+            <strong>Linked Contract:</strong> <span style="color:var(--cyan);font-family:var(--font-mono);">${matched.contract}</span>
+          </div>
+          <div style="font-size:0.8rem;color:var(--text-dim);margin-top:10px;background:#0b0f19;padding:10px;border-radius:4px;border:1px solid var(--border-subtle);">
+            <strong style="color:var(--amber);">Active Action Constraint:</strong><br>
+            ${matched.constraints}
+          </div>
+        `;
+      }
+    }
+
+    // --- Initialization ---
+    window.addEventListener("DOMContentLoaded", () => {
+      renderSkills();
+      renderRoles();
+      showNodeDetail("agents-md");
+      loadScenario("sniper-reticle");
+      loadSampleDoc("valid");
+      renderContextStack();
+      evaluateDecision("Add wind deflection calculation for G7 drag projectiles");
+    });
+  </script>
+</body>
+</html>
