@@ -9,10 +9,11 @@
         ".agents/*",
         "scripts/*",
         ".github/*",
+        ".gitattributes",
         "artifacts/sdd-reaudit-20261105/*",
         "artifacts/sdd-implementation-20261105/*"
       ],
-      "reason": "Authorized verification tooling and policy pilot; application inputs are read-only. Review canonical claims, helper failures, HTML parity, and full changed-path disposition. Preserve historical audit bytes.",
+      "reason": "Authorized verification tooling and policy pilot; application inputs are read-only. Review canonical claims, helper failures, HTML parity, and full changed-path disposition. Preserve historical audit bytes with scoped Git attributes.",
       "checks": [
         "manual-review",
         "contract-review",

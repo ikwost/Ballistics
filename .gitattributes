@@ -4,3 +4,5 @@
 docs/audits/math/reference/** -text
 docs/audits/math/reference/**/*.zip filter=lfs diff=lfs merge=lfs -text
 docs/audits/math/reference/**/*.jar filter=lfs diff=lfs merge=lfs -text
+artifacts/sdd-reaudit-20261105/** -text
+artifacts/sdd-implementation-20261105/** -text
