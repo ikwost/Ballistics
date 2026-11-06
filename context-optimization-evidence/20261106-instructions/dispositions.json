@@ -1,0 +1,140 @@
+{
+  "timing": "Created after initial candidate review flagged missing disposition artifact; not a pre-edit artifact. Baseline bytes and independent pre-edit semantic oracle retained. This procedural miss holds full slice-complete claim; no retroactive preflight claim.",
+  "rows": [
+    {
+      "old_source": "CLAUDE.md/.github/copilot-instructions.md",
+      "old_anchor": "opening paragraph",
+      "requirement": "five-document bootstrap",
+      "new_source": "AGENTS.md unless workflow named",
+      "new_anchor": "Task routing",
+      "trigger": "task dependent; mixed union",
+      "consumers": [
+        "Codex",
+        "Claude",
+        "Gemini",
+        "Copilot"
+      ],
+      "check": "T01-T12 including missing/nested/resume"
+    },
+    {
+      "old_source": "CLAUDE.md/.github/copilot-instructions.md",
+      "old_anchor": "Delegation & Permissions",
+      "requirement": "portable roles and runtime authority",
+      "new_source": "AGENTS.md unless workflow named",
+      "new_anchor": "Task routing + Specialized roles",
+      "trigger": "all work; delegation details when needed",
+      "consumers": [
+        "Codex",
+        "Claude",
+        "Gemini",
+        "Copilot"
+      ],
+      "check": "role registry/docs gate and static review"
+    },
+    {
+      "old_source": "CLAUDE.md/.github/copilot-instructions.md",
+      "old_anchor": "Execution & Safety",
+      "requirement": "PowerShell invocation, source ownership, preservation and outcomes",
+      "new_source": "AGENTS.md unless workflow named",
+      "new_anchor": "bootstrap + Operations and delegation + workflow Commands and prerequisites",
+      "trigger": "script execution/documentation",
+      "consumers": [
+        "Codex",
+        "Claude",
+        "Gemini",
+        "Copilot"
+      ],
+      "check": "T04/T10; unchanged direct PowerShell invocation in workflow"
+    },
+    {
+      "old_source": "CLAUDE.md/GEMINI.md",
+      "old_anchor": "SERENA-HEADROOM-PROTOCOL",
+      "requirement": "duplicate symbolic/PSI/noncode/memory rules",
+      "new_source": "AGENTS.md unless workflow named",
+      "new_anchor": "SERENA-HEADROOM-PROTOCOL",
+      "trigger": "source investigation/noncode reads",
+      "consumers": [
+        "Codex",
+        "Claude",
+        "Gemini",
+        "Copilot"
+      ],
+      "check": "T02/T11 and unavailable tools"
+    },
+    {
+      "old_source": "AGENTS.md",
+      "old_anchor": "SERENA Phase 2",
+      "requirement": "modification-only body restriction intentionally replaced",
+      "new_source": "AGENTS.md unless workflow named",
+      "new_anchor": "Bounded symbolic retrieval",
+      "trigger": "known behavior/audit/debugging/modification symbol",
+      "consumers": [
+        "Codex",
+        "Claude",
+        "Gemini",
+        "Copilot"
+      ],
+      "check": "T02/T11 direct body; unknown symbol signatures first"
+    },
+    {
+      "old_source": "AGENTS.md",
+      "old_anchor": "Headroom Reversible Compression",
+      "requirement": "blanket no-reread intentionally replaced",
+      "new_source": "AGENTS.md unless workflow named",
+      "new_anchor": "Output recovery",
+      "trigger": "needed omitted output",
+      "consumers": [
+        "Codex",
+        "Claude",
+        "Gemini",
+        "Copilot"
+      ],
+      "check": "valid key once, bounded chain, one safe narrowed query, source identity, NOT_RUN"
+    },
+    {
+      "old_source": "AGENTS.md",
+      "old_anchor": "Operations opening sentence",
+      "requirement": "unconditional workflow read intentionally scoped",
+      "new_source": "AGENTS.md unless workflow named",
+      "new_anchor": "Task routing + Operations opening",
+      "trigger": "relevant prerequisites/delegation/verification",
+      "consumers": [
+        "Codex",
+        "Claude",
+        "Gemini",
+        "Copilot"
+      ],
+      "check": "T12 avoids unrelated workflow; T10 union"
+    },
+    {
+      "old_source": "GEMINI.md",
+      "old_anchor": "entire former adapter",
+      "requirement": "standalone protocol now routes canonical policy",
+      "new_source": "AGENTS.md unless workflow named",
+      "new_anchor": "adapter opening + AGENTS bootstrap",
+      "trigger": "all Gemini tasks",
+      "consumers": [
+        "Codex",
+        "Claude",
+        "Gemini",
+        "Copilot"
+      ],
+      "check": "intentional policy addition; increased selected text reported"
+    },
+    {
+      "old_source": "AGENTS.md",
+      "old_anchor": "all remaining sections",
+      "requirement": "registries, skills, roles, gates, guardrails and preview procedures retained",
+      "new_source": "AGENTS.md unless workflow named",
+      "new_anchor": "same named sections",
+      "trigger": "existing applicable triggers",
+      "consumers": [
+        "Codex",
+        "Claude",
+        "Gemini",
+        "Copilot"
+      ],
+      "check": "docs gate + independent review"
+    }
+  ]
+}

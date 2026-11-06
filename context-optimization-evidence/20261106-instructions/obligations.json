@@ -1,0 +1,104 @@
+{
+  "reviewer": "fresh GPT-6.1 Sol high /root/review, read-only baseline review",
+  "source_hashes": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "019789961b7a951a540ca250de95c877dd173de07cccad828caa2f8493ccfdc9",
+      "bytes": 11773,
+      "link": false
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "a66c743d29229e89b42d4d82bac65be3ea3fbd72af09de1621946e8958081d5f",
+      "bytes": 2912,
+      "link": false
+    },
+    {
+      "path": "GEMINI.md",
+      "sha256": "a7956c06307ade59da4937483d1650d21f3aa4f1df634adf0e61d93ea49ff06b",
+      "bytes": 1710,
+      "link": false
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "sha256": "02e06c0670501554efdee56ec2ee5cd2b2ee95e76aa35e91054c968e8c95e8ff",
+      "bytes": 1213,
+      "link": false
+    },
+    {
+      "path": "docs/agent-workflows.md",
+      "sha256": "26638a0371776add2538715106f0ee7f3c521280c33cab46c7c3f024966cc364",
+      "bytes": 18400,
+      "link": false
+    },
+    {
+      "path": "context_optimization_plan.md",
+      "sha256": "9d5d839d7241af761e435d0429c2b041671ddd42d1318ce12db600bbed651d0e",
+      "bytes": 64821,
+      "link": false
+    },
+    {
+      "historical": "C:\\Users\\ikwos\\AppData\\Local\\Temp\\BallisticSpec-context-audit-e7a75891764f482492aced6c8b03ea14\\context-audit.md",
+      "copy": "context-optimization-evidence\\20261106-instructions\\historical\\context-audit.md",
+      "sha256": "351700649a979cade1da8b9502bacffa60c317c405db1f3af77dfc4490faf6cc"
+    },
+    {
+      "historical": "C:\\Users\\ikwos\\AppData\\Local\\Temp\\BallisticSpec-context-audit-e7a75891764f482492aced6c8b03ea14\\static-metrics.json",
+      "copy": "context-optimization-evidence\\20261106-instructions\\historical\\static-metrics.json",
+      "sha256": "c47e4e58139abe6c0a718ee4f22ed8045c001e86d51649f554c6ea1ebb34689c"
+    },
+    {
+      "historical": "C:\\Users\\ikwos\\AppData\\Local\\Temp\\BallisticSpec-context-audit-e7a75891764f482492aced6c8b03ea14\\measure.py",
+      "copy": "context-optimization-evidence\\20261106-instructions\\historical\\measure.py",
+      "sha256": "24f97019415672bfac10b350fa011cf540106b76e6c896298277e6b2f6e19dab"
+    }
+  ],
+  "always": [
+    "user/runtime authority",
+    "roles grant no permissions",
+    "one writer; bounded delegation/fallback",
+    "preserve baseline and user edits; stop three failed hypotheses; no whole-file restore/reset",
+    "no commit/ARTEMIS without explicit agreement",
+    "truthful outcomes; initial failures and evidence identity",
+    "no silent installs or config/hook changes"
+  ],
+  "conditional": [
+    "matching subsystem skills/contracts",
+    "doc-only app source read-only",
+    "bounded symbolic reads, PSI references, filename/noncode carve-out",
+    "docs gate; helper gate when changed",
+    "named tests/kind; no unfiltered Gradle",
+    "filtered UI/device; inspected coordinates",
+    "Locale.US editable numbers",
+    "central dynamic localization/strings/parity",
+    "discovered visually inspected previews plus runtime evidence",
+    "full candidate diff/check selection/freshness; owner-only exceptions"
+  ],
+  "intentional_changes": [
+    "replace blanket five-document startup with task routes",
+    "allow exact known-symbol bodies for read-only investigation",
+    "CCR retrieval vs bounded hard-truncation fallback"
+  ],
+  "fixtures": {
+    "T01": "localized string: design skill + dynamic central locales + strings/parity; avoid numerical audit",
+    "T02": "behavior question: relevant contract + exact known body + PSI as needed; no modification pretense",
+    "T03": "Compose: feature/design + preview discovery/render/visual/runtime; no installs if working",
+    "T04": "docs: role/workflow + read-only app + docs gate; avoid app build",
+    "T05": "build: matching architecture/build and official references; no feature manuals",
+    "T06": "security: scoped component/input contract + credentials hygiene; no omitted checks",
+    "T07": "performance: relevant profiler rules and authorized capture scope",
+    "T08": "authoring: intended skill and validation; no automatic paid evaluation",
+    "T09": "evaluation: evaluation route/prerequisites/cost; no authoring-only substitute",
+    "T10": "mixed: union all obligations and handoffs",
+    "T11": "resume: recover missing rules/source identity; no redundant known-symbol overview",
+    "T12": "general: universal rules only; no incidental skill activation"
+  },
+  "edge_cases": [
+    "explicit invocation",
+    "overlapping triggers",
+    "missing reference",
+    "missing tools/hosts",
+    "nested cwd",
+    "compaction/re-entry"
+  ]
+}
