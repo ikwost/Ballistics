@@ -1573,7 +1573,7 @@
               Unit tests prove math and state logic, but they cannot prove visual correctness. Traditional emulator tests are slow and brittle.
             </p>
             <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.6;">
-              <code>render_all_previews.ps1</code> leverages the Android CLI to render all <code>@Preview</code> composables across <strong>4 mandatory permutations</strong>:
+              <code>render_all_previews.ps1</code> uses the Android CLI to render discovered <code>@Preview</code> composables in the selected scope. Configuration coverage comes from selected fixtures/configurations and inspected output; the helper does not automatically establish every configuration below. Select applicability and deadlines under <a href="agent-workflows.md#proportionate-change-verification">proportionate change verification</a>. Report rendering, static layout diagnostics, visual inspection, and runtime outcomes separately.
             </p>
             <ul style="color:var(--text-muted);font-size:0.86rem;padding-left:18px;margin-top:8px;display:flex;flex-direction:column;gap:6px;">
               <li><strong style="color:var(--cyan)">Compact Mobile (360dp width):</strong> Inspect layout and text truncation; preview layout bounds do not prove effective physical touch targets.</li>

@@ -29,6 +29,8 @@ Load only relevant rules, reusing instructions already present. After compaction
 
 ## 1. Application Metadata & ADB Execution Harness
 
+`clear_storage` erases app data. Its registry entry grants no authorization; use remains subject to existing session authorization and device-selection rules, without renewed approval when already authorized.
+
 ```yaml
 adb_commands:
   launch_app: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity"
@@ -181,9 +183,9 @@ For tasks needing host prerequisites, delegation, ownership or verification, rea
   - Never launch ARTEMIS (including Doctor/UI modes) or run `git commit` without explicit user agreement.
 
 ### Compose UI preview verification
-> Scope: Read when developing or fixing Compose UI; skip for non-UI or documentation-only tasks.
+> Scope: Read when developing or fixing Compose UI. Determine required previews, runtime checks, and deadlines using [proportionate change verification](docs/agent-workflows.md#proportionate-change-verification). Skip for non-UI or documentation-only tasks.
 
 1. **Resolve CLI:** Read the `android-cli` skill. Resolve `android` from `PATH` or invoke `& 'C:\Program Files\Android\Android Studio\plugins\android\resources\android-cli\bin\android.exe'`. Check `preview --help` for installed flags.
 2. **Discover & Render:** Run `android preview list <target>`, then `android preview render <target> --fqn=<discovered-name> --output=<evidence-directory>` using actual module/build references and discovered FQNs (never guess).
 3. **Inspect & Cover:** Visually inspect rendered PNGs across relevant states (compact/expanded widths, light/dark themes, font scaling, long localized text); pass `--component-tree` to diagnose bounds/semantics. Add or adapt focused previews when coverage is missing (keep app source read-only in doc tasks).
-4. **Report & Complement:** Combine static previews with device/emulator checks and tests for runtime behavior (interactions, navigation, IME/insets, permissions, hardware). Report target, preview FQNs, configurations, evidence paths, and `PASS`/`FAIL`/`NOT_RUN` (with failure diagnostics; never claim visual pass on command exit alone).
+4. **Report & Complement:** Perform the selected device/emulator checks and tests for runtime behavior (interactions, navigation, IME/insets, permissions, hardware) by the deadlines set under the canonical policy above. Report static-preview and runtime outcomes separately, retaining target, preview FQNs, configurations, evidence paths, and `PASS`/`FAIL`/`NOT_RUN` with failure diagnostics. Never claim visual pass on command exit alone; missing or failing required checks hold readiness under that policy.

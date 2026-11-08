@@ -941,7 +941,7 @@ fun SniperReticleCanvas(state: ReticleState, modifier: Modifier = Modifier) {
         {
           stage: "STAGE 8",
           title: "Automated Verification Gates (Android CLI & Tests)",
-          rule: "UI Canvas edits require headless Compose preview rendering via Android CLI + hermetic test runner.",
+          rule: "This illustrated visual Canvas change requires relevant discovered, rendered and inspected previews plus behavioral tests. Select runtime checks and deadlines under docs/agent-workflows.md#proportionate-change-verification.",
           action: "Executed render_all_previews.ps1 (Android CLI) + run_test.ps1 -Class SniperBallisticsSolverTest.",
           sddSlice: "Gate command executions and PNG evidence",
           gate: "Exit Code 0 + Visual preview PNG inspection",
