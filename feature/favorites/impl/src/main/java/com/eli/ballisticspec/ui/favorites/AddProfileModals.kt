@@ -1,5 +1,7 @@
 package com.eli.ballisticspec.ui.favorites
 
+import com.eli.ballisticspec.core.ui.components.photo.BallisticPhotoPickerBottomSheet
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -141,59 +143,13 @@ internal fun AddProfileModals(
     }
 
     if (uiState.showImagePickerSheet) {
-        BallisticSpecBottomSheet(
+        BallisticPhotoPickerBottomSheet(
             onDismissRequest = { onAction(AddEditProfileUiAction.SetImagePickerSheetVisible(false)) },
-            title = stringResource(R.string.add_picture)
-        ) {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    BallisticSpecButton(
-                        onClick = {
-                            onAction(AddEditProfileUiAction.SetImagePickerSheetVisible(false))
-                            onTakeCameraPhoto()
-                        },
-                        text = stringResource(R.string.take_photo_camera),
-                        icon = BallisticIcons.PhotoCamera,
-                        variant = BallisticSpecButtonVariant.PRIMARY,
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(56.dp)
-                    )
-
-                    BallisticSpecButton(
-                        onClick = {
-                            onAction(AddEditProfileUiAction.SetImagePickerSheetVisible(false))
-                            onPickGalleryPhoto()
-                        },
-                        text = stringResource(R.string.pick_photo_gallery),
-                        icon = BallisticIcons.PhotoLibrary,
-                        variant = BallisticSpecButtonVariant.SECONDARY,
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(56.dp)
-                    )
-                }
-
-                if (uiState.selectedImageUri != null) {
-                    BallisticSpecButton(
-                        onClick = {
-                            onAction(AddEditProfileUiAction.SetImagePickerSheetVisible(false))
-                            onAction(AddEditProfileUiAction.RemoveImage)
-                        },
-                        text = stringResource(R.string.remove_target_photo),
-                        icon = BallisticIcons.RemoveCircle,
-                        variant = BallisticSpecButtonVariant.OUTLINED,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            }
-        }
+            onTakeCameraPhoto = onTakeCameraPhoto,
+            onPickGalleryPhoto = onPickGalleryPhoto,
+            onRemovePhoto = { onAction(AddEditProfileUiAction.RemoveImage) },
+            hasExistingPhoto = uiState.selectedImageUri != null
+        )
     }
 
     if (uiState.showDiscardDialog) {

@@ -5,6 +5,9 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,10 +23,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
@@ -34,6 +40,18 @@ enum class BallisticSpecNoticeBannerVariant {
     WARNING,
     ERROR
 }
+
+/** Presentation roles only; callers retain diagnostic meaning and localized copy. */
+data class BallisticSpecNoticeBannerAppearance(
+    val containerColor: Color,
+    val borderColor: Color,
+    val iconColor: Color,
+    val titleColor: Color,
+    val subtitleColor: Color,
+    val iconContainerColor: Color? = null,
+    val shape: Shape? = null,
+    val borderWidth: Dp = 1.dp
+)
 
 /**
  * Universal Contextual Notice and Instruction Banner with spring-animated icons
@@ -51,18 +69,6 @@ fun BallisticSpecNoticeBanner(
     onButtonClick: (() -> Unit)? = null,
     onClick: (() -> Unit)? = null
 ) {
-    val iconScale = remember { Animatable(0.4f) }
-    LaunchedEffect(title, icon) {
-        iconScale.snapTo(0.4f)
-        iconScale.animateTo(
-            targetValue = 1.0f,
-            animationSpec = spring(
-                dampingRatio = Spring.DampingRatioMediumBouncy,
-                stiffness = Spring.StiffnessMediumLow
-            )
-        )
-    }
-
     val containerColor = when (variant) {
         BallisticSpecNoticeBannerVariant.PRIMARY -> MaterialTheme.colorScheme.primaryContainer
         BallisticSpecNoticeBannerVariant.SURFACE -> MaterialTheme.colorScheme.surfaceContainerHigh
@@ -84,11 +90,55 @@ fun BallisticSpecNoticeBanner(
         BallisticSpecNoticeBannerVariant.ERROR -> MaterialTheme.colorScheme.onErrorContainer
     }
 
+    BallisticSpecNoticeBanner(
+        title = title,
+        appearance = BallisticSpecNoticeBannerAppearance(
+            containerColor = containerColor,
+            borderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+            iconColor = iconColor,
+            titleColor = contentColor,
+            subtitleColor = contentColor.copy(alpha = 0.85f)
+        ),
+        modifier = modifier,
+        subtitle = subtitle,
+        icon = icon,
+        buttonText = buttonText,
+        buttonIcon = buttonIcon,
+        onButtonClick = onButtonClick,
+        onClick = onClick
+    )
+}
+
+/** Explicit appearance is required so legacy positional and trailing-lambda calls stay unambiguous. */
+@Composable
+fun BallisticSpecNoticeBanner(
+    title: String,
+    appearance: BallisticSpecNoticeBannerAppearance,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    icon: ImageVector = BallisticIcons.CheckCircle,
+    buttonText: String? = null,
+    buttonIcon: ImageVector? = BallisticIcons.ArrowForward,
+    onButtonClick: (() -> Unit)? = null,
+    onClick: (() -> Unit)? = null
+) {
+    val iconScale = remember { Animatable(0.4f) }
+    LaunchedEffect(title, icon) {
+        iconScale.snapTo(0.4f)
+        iconScale.animateTo(
+            targetValue = 1.0f,
+            animationSpec = spring(
+                dampingRatio = Spring.DampingRatioMediumBouncy,
+                stiffness = Spring.StiffnessMediumLow
+            )
+        )
+    }
+
     Surface(
-        shape = MaterialTheme.shapes.medium,
-        color = containerColor,
-        contentColor = contentColor,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
+        shape = appearance.shape ?: MaterialTheme.shapes.medium,
+        color = appearance.containerColor,
+        contentColor = appearance.titleColor,
+        border = BorderStroke(appearance.borderWidth, appearance.borderColor),
         tonalElevation = 2.dp,
         modifier = modifier
             .fillMaxWidth()
@@ -96,22 +146,16 @@ fun BallisticSpecNoticeBanner(
                 if (onClick != null) Modifier.clickable { onClick() } else Modifier
             )
     ) {
-        Row(
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+                .padding(horizontal = 14.dp, vertical = 10.dp)
         ) {
-            Row(
-                modifier = Modifier.weight(1f),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
+            val bannerIcon: @Composable () -> Unit = {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = iconColor,
+                    tint = appearance.iconColor,
                     modifier = Modifier
                         .size(24.dp)
                         .graphicsLayer {
@@ -119,6 +163,19 @@ fun BallisticSpecNoticeBanner(
                             scaleY = iconScale.value
                         }
                 )
+            }
+
+            val iconContent: @Composable () -> Unit = {
+                if (appearance.iconContainerColor != null) {
+                    Surface(color = appearance.iconContainerColor, shape = CircleShape) {
+                        Box(Modifier.padding(8.dp), contentAlignment = Alignment.Center) { bannerIcon() }
+                    }
+                } else {
+                    bannerIcon()
+                }
+            }
+
+            val textContent: @Composable () -> Unit = {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
@@ -126,26 +183,74 @@ fun BallisticSpecNoticeBanner(
                         text = title,
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
-                        color = contentColor
+                        color = appearance.titleColor
                     )
                     if (!subtitle.isNullOrBlank()) {
                         Text(
                             text = subtitle,
                             style = MaterialTheme.typography.labelSmall,
-                            color = contentColor.copy(alpha = 0.85f)
+                            color = appearance.subtitleColor
                         )
                     }
                 }
             }
 
-            if (buttonText != null && onButtonClick != null) {
-                BallisticSpecButton(
-                    onClick = onButtonClick,
-                    text = buttonText,
-                    icon = buttonIcon,
-                    variant = BallisticSpecButtonVariant.PRIMARY,
-                    modifier = Modifier.padding(start = 8.dp)
-                )
+            val hasButton = buttonText != null && onButtonClick != null
+
+            if (hasButton && maxWidth < 480.dp) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        iconContent()
+                        Box(modifier = Modifier.weight(1f)) {
+                            textContent()
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End
+                    ) {
+                        BallisticSpecButton(
+                            onClick = onButtonClick,
+                            text = buttonText,
+                            icon = buttonIcon,
+                            variant = BallisticSpecButtonVariant.PRIMARY
+                        )
+                    }
+                }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(
+                        modifier = Modifier.weight(1f),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        iconContent()
+                        Box(modifier = Modifier.weight(1f)) {
+                            textContent()
+                        }
+                    }
+
+                    if (hasButton) {
+                        BallisticSpecButton(
+                            onClick = onButtonClick,
+                            text = buttonText,
+                            icon = buttonIcon,
+                            variant = BallisticSpecButtonVariant.PRIMARY,
+                            modifier = Modifier.padding(start = 8.dp)
+                        )
+                    }
+                }
             }
         }
     }

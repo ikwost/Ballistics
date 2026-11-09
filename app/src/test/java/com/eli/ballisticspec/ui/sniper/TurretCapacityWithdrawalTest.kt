@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
@@ -52,7 +54,18 @@ class TurretCapacityWithdrawalTest {
                 onSurface = Color.White, onSurfaceVariant = Color.White,
                 outline = Color.White, outlineVariant = Color.White,
                 surfaceContainer = Color.Black, surfaceContainerHigh = Color.Black)) {
-                Box(Modifier.width(480.dp)) { SniperLargeTurretDialView(solution, true) }
+                Box(Modifier.width(480.dp)) {
+                    val dialed = remember { mutableStateOf(0f to 0f) }
+                    SniperLargeTurretDialView(
+                        solution,
+                        true,
+                        dialedElevationMil = dialed.value.first,
+                        dialedWindageMil = dialed.value.second,
+                        onUpdateDialedTurret = { elevation, windage ->
+                            dialed.value = elevation to windage
+                        }
+                    )
+                }
             }
         }
         rule.waitForIdle()

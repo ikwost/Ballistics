@@ -1,0 +1,14 @@
+Read-only independent baseline review by /root/scope_review; no application edits.
+Source characterization PASS. Application readiness NOT_ESTABLISHED.
+
+Already present: full Material3 Typography, withTabularDigits, explicit collection stability entries, non-scrolling shared sheet, configurable dialog shell, composed bounceClick. Preserve these implementations; do not recreate them from historical claims.
+
+Confirmed gaps: AutoResizeText only resets for text/initialFontSize and decrements 1sp for single-line overflow; complete style/constraints/font invalidation and grow-back missing. AnimatedCounter exposes animated digit Text nodes without complete-value semantics. Banner requires a compatible overload with distinct required appearance argument.
+
+Counter consumers: BallisticSpecStatCard, GroupDispersionMetricsGrid, TurretDialTile. TargetPhysicalDirectionRtlTest requires hasText("7") in unmerged tree. Sniper TurretKnobCard uses direct complete Text and must stay unchanged. Proposed complete Text semantics requires actual C03 tests during animation; no verified implementation exists yet.
+
+Sheet insets: current sheet delegates ModalBottomSheet defaults; this alone does not establish a double-inset defect. Inspect caller ownership and actual IME behavior before editing. Never add shared scrolling.
+
+C08 MANDATORY OPEN: BallisticPhotoAttachmentHeader uses bare AsyncImage without loading/error/ready presentation and has 36dp selected-image actions. Required future delta: explicit distinguishable loading/error/ready, injected preview painter, non-overlapping 48dp action layouts, prior-image retention on denied/cancelled acquisition, remove hidden when absent, close-before-action ordering. Feature acquisition and URI ownership remain unchanged.
+
+Phase1 source assumptions characterized, but strong-skipping configuration verification, all acceptance mappings, preview configuration coverage/inspection, contrast and runtime modal/IME/activation checks remain open. No phase transition endorsed before baseline gate passes.

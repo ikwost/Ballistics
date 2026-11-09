@@ -1,0 +1,11 @@
+Baseline failure review; independent reviewer /root/scope_review. No application source edits.
+
+TurretCapacityWithdrawalTest: native exit1, 6 tests/1 failure. countsAnglesGustAndToggleResetRemainAvailable cannot display Reset Turrets. Exact render fixture calls SniperLargeTurretDialView(solution,true), leaving dialed values0 and update callback null. Current production API is controlled, and both actual consumers pass uiState dialed elevation/windage plus UpdateDialedTurret callback. Proposed prerequisite repair: remember and bind two fixture-owned floats, forward callback values back to controlled props; preserve all assertions, physical masks, initial0 state and product source. SniperTurretLocalizationTest has same stale fixture if selected as supplement. Review approved proposal, not actual implementation.
+
+TargetPhysicalDirectionRtlTest: native exit1, 12 tests/10 failures. All10 fail at CREATE_NEW on existing archived t17-native-green PNGs before physical mask/density assertions. Existing helper supports LOCALIZED_EXPORT_EVIDENCE and EXPORT_RUN. Rerun in fresh task-owned evidence directory; do not delete/overwrite historical PNGs. No source edit required.
+
+TargetLoupeEdgeRenderingTest: native exit1,19 tests/19 failures. CREATE_NEW collides with archived t03-native-green PNGs. Its capture helper currently hardcodes docs/audits/math/reference and lacks environment override. Proposed prerequisite repair: add same optional fresh output-root/run override as RTL helper, preserving archive fallback, CREATE_NEW and every existing rendering/coordinate assertion. No product edit required. Do not expect an environment-only rerun to repair this test yet.
+
+TargetLocalizedBadgeRenderingTest: native exit1,5 tests/1 failure. check() dereferences LOCALIZED_EXPORT_EVIDENCE and EXPORT_RUN; unset variables cause NPE at138. Rerun with fresh output/run directory; preserve existing assertions and initial failure. No product edit required.
+
+Required baseline gate remains FAIL. Phase1/2/3 are NOT_STARTED; remaining suites execute independently for characterization. No test assertion may be removed or weakened. Actual narrow fixture diff requires independent review and affected reruns before any dependent implementation.

@@ -1,5 +1,7 @@
 package com.eli.ballisticspec.feature.sniper.ui.components
 
+import com.eli.ballisticspec.core.ui.components.turret.BallisticTurretKnobCard
+
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -261,139 +263,15 @@ private fun TurretKnobCard(
     onToggleDialed: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val borderColor = if (isDialed) {
-        MaterialTheme.colorScheme.primary
-    } else {
-        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
-    }
-    val bgColor = if (isDialed) {
-        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.18f)
-    } else {
-        MaterialTheme.colorScheme.surfaceContainerHigh
-    }
-
-    Surface(
-        modifier = modifier,
-        shape = MaterialTheme.shapes.medium,
-        color = bgColor,
-        border = BorderStroke(1.dp, borderColor)
-    ) {
-        Column(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-
-            Spacer(modifier = Modifier.height(6.dp))
-
-            // Responsive Tactical Knob Ring
-            BoxWithConstraints(
-                modifier = Modifier.fillMaxWidth(),
-                contentAlignment = Alignment.Center
-            ) {
-                val knobDiameter = (maxWidth * 0.65f).coerceIn(70.dp, 88.dp)
-                val outlineColor = MaterialTheme.colorScheme.outlineVariant
-
-                Box(
-                    modifier = Modifier.size(knobDiameter),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Canvas(modifier = Modifier.size(knobDiameter)) {
-                        val center = Offset(size.width / 2f, size.height / 2f)
-                        val radius = size.minDimension / 2f - 3.dp.toPx()
-
-                        // Outer dial body
-                        drawCircle(
-                            color = outlineColor.copy(alpha = 0.35f),
-                            radius = radius,
-                            center = center,
-                            style = Stroke(width = 2.5.dp.toPx())
-                        )
-
-                        // 12 Knurled Gripping Grooves
-                        for (i in 0 until 12) {
-                            val angle = (i * 30.0 - 90.0) * (PI / 180.0)
-                            val outerX = center.x + radius * cos(angle).toFloat()
-                            val outerY = center.y + radius * sin(angle).toFloat()
-                            val innerX = center.x + (radius - 4.dp.toPx()) * cos(angle).toFloat()
-                            val innerY = center.y + (radius - 4.dp.toPx()) * sin(angle).toFloat()
-
-                            drawLine(
-                                color = outlineColor.copy(alpha = 0.7f),
-                                start = Offset(innerX, innerY),
-                                end = Offset(outerX, outerY),
-                                strokeWidth = 1.5.dp.toPx(),
-                                cap = StrokeCap.Round
-                            )
-                        }
-
-                    }
-
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(
-                            text = direction,
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Black,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Text(
-                            text = "$clicks",
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Black,
-                            fontFamily = FontFamily.Monospace,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = stringResource(R.string.sniper_turret_clicks_short),
-                            fontSize = 9.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(6.dp))
-
-            // Angle representation with tabular digits
-            Text(
-                text = "${"%.1f".format(Locale.US, angularValue)} $angularUnit",
-                style = MaterialTheme.typography.titleSmall.withTabularDigits(),
-                fontWeight = FontWeight.ExtraBold,
-                fontFamily = FontFamily.Monospace,
-                color = MaterialTheme.colorScheme.primary
-            )
-
-            if (revLabel.isNotEmpty()) {
-                Text(
-                    text = revLabel,
-                    style = MaterialTheme.typography.labelSmall.withTabularDigits(),
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            Text(
-                text = subLabel,
-                style = MaterialTheme.typography.labelSmall.withTabularDigits(),
-                color = MaterialTheme.colorScheme.outline
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // "Dialed" Toggle Button
-            BallisticSpecButton(
-                text = stringResource(if (isDialed) R.string.sniper_turret_dialed else R.string.sniper_turret_tap_dialed),
-                onClick = onToggleDialed,
-                variant = if (isDialed) BallisticSpecButtonVariant.PRIMARY else BallisticSpecButtonVariant.TONAL,
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                shape = CircleShape
-            )
-        }
-    }
+    BallisticTurretKnobCard(
+        title = title,
+        direction = direction,
+        clicks = clicks,
+        angularValueText = "${"%.1f".format(Locale.US, angularValue)} $angularUnit",
+        revLabel = revLabel,
+        subLabel = subLabel,
+        isDialed = isDialed,
+        onToggleDialed = onToggleDialed,
+        modifier = modifier
+    )
 }

@@ -167,7 +167,7 @@ fun HitCounterRow(
                 },
                 enabled = count > 0,
                 modifier = Modifier
-                    .size(44.dp)
+                    .size(48.dp)
                     .minimumInteractiveComponentSize(),
                 colors = IconButtonDefaults.filledTonalIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -176,7 +176,7 @@ fun HitCounterRow(
                 Icon(
                     imageVector = BallisticIcons.Remove,
                     contentDescription = decCd,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(24.dp)
                 )
             }
 
@@ -196,7 +196,7 @@ fun HitCounterRow(
                     onIncrement()
                 },
                 modifier = Modifier
-                    .size(44.dp)
+                    .size(48.dp)
                     .minimumInteractiveComponentSize(),
                 colors = IconButtonDefaults.filledTonalIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -205,7 +205,7 @@ fun HitCounterRow(
                 Icon(
                     imageVector = BallisticIcons.Add,
                     contentDescription = incCd,
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(24.dp)
                 )
             }
         }

@@ -1,0 +1,24 @@
+// Invocation-only diagnostics: report current release code generation; never change feature flags.
+gradle.beforeProject { project ->
+    project.pluginManager.withPlugin('org.jetbrains.kotlin.plugin.compose') {
+        def compose = project.extensions.getByName('composeCompiler')
+        def destination = project.rootProject.layout.projectDirectory.dir(
+            'context-optimization-evidence/design-modernization-20261108/compiler-release/run1/' +
+                project.path.replace(':', '_')
+        )
+        compose.reportsDestination.set(destination)
+        compose.metricsDestination.set(destination)
+        project.tasks.matching { it.name == 'compileReleaseKotlin' }.configureEach { task ->
+            task.doFirst {
+                println('MODERNIZATION_COMPOSE_FLAGS ' + project.path + ' ' +
+                    compose.featureFlags.getOrElse(Collections.emptySet()))
+                if (task.hasProperty('compilerOptions')) {
+                    def skippingArgs = task.compilerOptions.freeCompilerArgs.get().findAll {
+                        it.toLowerCase(Locale.ROOT).contains('strongskipping')
+                    }
+                    println('MODERNIZATION_COMPOSE_SKIPPING_ARGS ' + project.path + ' ' + skippingArgs)
+                }
+            }
+        }
+    }
+}

@@ -4,13 +4,18 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -53,6 +58,49 @@ fun BallisticSpecBottomSheet(
     contentColor: Color = MaterialTheme.colorScheme.onSurface,
     showDragHandle: Boolean = true,
     maxHeightRatio: Float? = null,
+    windowInsets: WindowInsets = BottomSheetDefaults.windowInsets,
+    content: @Composable () -> Unit
+) {
+    ModalBottomSheet(
+        onDismissRequest = onDismissRequest,
+        sheetState = sheetState,
+        shape = shape,
+        containerColor = containerColor,
+        contentColor = contentColor,
+        dragHandle = if (showDragHandle) null else { {} },
+        contentWindowInsets = { windowInsets },
+        modifier = modifier
+    ) {
+        BallisticSpecBottomSheetContent(
+            title = title,
+            navigationIcon = navigationIcon,
+            trailingAction = trailingAction,
+            onDismissRequest = onDismissRequest,
+            shape = shape,
+            containerColor = containerColor,
+            contentColor = contentColor,
+            showDragHandle = false,
+            maxHeightRatio = maxHeightRatio,
+            content = content
+        )
+    }
+}
+
+/**
+ * Shared visual shell for bottom sheets; callers retain scrolling and inset ownership.
+ */
+@Composable
+fun BallisticSpecBottomSheetContent(
+    modifier: Modifier = Modifier,
+    title: String? = null,
+    navigationIcon: (@Composable () -> Unit)? = null,
+    trailingAction: (@Composable () -> Unit)? = null,
+    onDismissRequest: () -> Unit = {},
+    shape: Shape = BottomSheetShape,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
+    contentColor: Color = MaterialTheme.colorScheme.onSurface,
+    showDragHandle: Boolean = false,
+    maxHeightRatio: Float? = null,
     content: @Composable () -> Unit
 ) {
     val configuration = LocalConfiguration.current
@@ -63,14 +111,11 @@ fun BallisticSpecBottomSheet(
         Modifier
     }
 
-    ModalBottomSheet(
-        onDismissRequest = onDismissRequest,
-        sheetState = sheetState,
+    Surface(
         shape = shape,
-        containerColor = containerColor,
+        color = containerColor,
         contentColor = contentColor,
-        dragHandle = if (showDragHandle) null else { {} },
-        modifier = modifier
+        modifier = modifier.fillMaxWidth()
     ) {
         Column(
             modifier = Modifier
@@ -84,7 +129,23 @@ fun BallisticSpecBottomSheet(
                 )
                 .padding(horizontal = 20.dp)
                 .padding(top = 8.dp, bottom = 28.dp)
+                .imePadding()
         ) {
+            if (showDragHandle) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 8.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Surface(
+                        modifier = Modifier.size(width = 32.dp, height = 4.dp),
+                        shape = MaterialTheme.shapes.extraLarge,
+                        color = MaterialTheme.colorScheme.outlineVariant
+                    ) {}
+                }
+            }
+
             if (title != null || navigationIcon != null || trailingAction != null) {
                 Row(
                     modifier = Modifier
@@ -130,15 +191,15 @@ fun BallisticSpecBottomSheet(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Preview(name = "Light Mode", showBackground = true)
 @Composable
 private fun BallisticSpecBottomSheetLightPreview() {
     BallisticSpecTheme(darkTheme = false) {
         Surface {
-            BallisticSpecBottomSheet(
-                onDismissRequest = {},
-                title = "Select Distance"
+            BallisticSpecBottomSheetContent(
+                title = "Select Distance",
+                showDragHandle = true,
+                onDismissRequest = {}
             ) {
                 Text("Content inside bottom sheet")
             }
@@ -146,15 +207,15 @@ private fun BallisticSpecBottomSheetLightPreview() {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Preview(name = "Dark Mode", showBackground = true)
 @Composable
 private fun BallisticSpecBottomSheetDarkPreview() {
     BallisticSpecTheme(darkTheme = true) {
         Surface {
-            BallisticSpecBottomSheet(
-                onDismissRequest = {},
-                title = "Select Distance"
+            BallisticSpecBottomSheetContent(
+                title = "Select Distance",
+                showDragHandle = true,
+                onDismissRequest = {}
             ) {
                 Text("Content inside bottom sheet")
             }

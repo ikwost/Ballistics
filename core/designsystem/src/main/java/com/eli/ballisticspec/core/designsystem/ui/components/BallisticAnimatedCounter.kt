@@ -15,6 +15,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
@@ -39,7 +43,12 @@ fun BallisticAnimatedCounter(
 ) {
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(
-            modifier = modifier,
+            modifier = modifier.semantics(mergeDescendants = true) {
+                if (value.length > 1) {
+                    text = AnnotatedString(value)
+                }
+                contentDescription = value
+            },
             verticalAlignment = Alignment.CenterVertically
         ) {
             val effectiveStyle = style.withTabularDigits()

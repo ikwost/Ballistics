@@ -128,10 +128,11 @@ fun BallisticDotColorGradientSlider(
             modifier = Modifier.fillMaxWidth(),
             contentAlignment = Alignment.Center
         ) {
-            // 12dp Compact Gradient Line Track
+            // 12dp Compact Gradient Line Track (inset by 13dp thumb radius to track thumb center travel)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .padding(horizontal = 13.dp)
                     .height(12.dp)
                     .clip(RoundedCornerShape(6.dp))
                     .background(Brush.horizontalGradient(displayGradientColors))

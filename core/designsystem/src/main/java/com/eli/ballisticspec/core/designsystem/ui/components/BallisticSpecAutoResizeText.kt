@@ -1,15 +1,12 @@
 package com.eli.ballisticspec.core.designsystem.ui.components
 
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -25,8 +22,9 @@ import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 
 /**
  * Modern App Standard text composable that auto-scales font size down to [minFontSize]
- * to fit single-line constrained spaces, falling back to [overflow] (Ellipsis) if text exceeds space.
- * Built without SubcomposeLayout to ensure safe measurement inside FlowRows and Intrinsic layouts.
+ * to fit constrained spaces, falling back to [overflow] if text exceeds space.
+ * Built with native Compose TextAutoSize (StepBased) to ensure safe measurement inside
+ * Intrinsic layouts, FlowRows, and Row/Column containers with full grow-back support.
  */
 @Composable
 fun BallisticSpecAutoResizeText(
@@ -48,43 +46,41 @@ fun BallisticSpecAutoResizeText(
     style: TextStyle = LocalTextStyle.current
 ) {
     val initialFontSize = if (fontSize != TextUnit.Unspecified) fontSize else if (style.fontSize != TextUnit.Unspecified) style.fontSize else 16.sp
-    var currentFontSize by remember(text, initialFontSize) { mutableStateOf(initialFontSize) }
-    var readyToDraw by remember(text, initialFontSize) { mutableStateOf(false) }
+    val effectiveMinFontSize = if (minFontSize != TextUnit.Unspecified) minFontSize else 10.sp
+    val resolvedColor = if (color != Color.Unspecified) color else if (style.color != Color.Unspecified) style.color else LocalContentColor.current
 
-    Text(
+    val mergedStyle = style.merge(
+        TextStyle(
+            color = resolvedColor,
+            fontSize = initialFontSize,
+            fontWeight = fontWeight ?: style.fontWeight,
+            textAlign = textAlign ?: style.textAlign,
+            lineHeight = if (lineHeight != TextUnit.Unspecified) lineHeight else style.lineHeight,
+            fontFamily = fontFamily ?: style.fontFamily,
+            textDecoration = textDecoration ?: style.textDecoration,
+            fontStyle = fontStyle ?: style.fontStyle,
+            letterSpacing = if (letterSpacing != TextUnit.Unspecified) letterSpacing else style.letterSpacing
+        )
+    )
+
+    val autoSize = if (initialFontSize.isSp && effectiveMinFontSize.isSp && initialFontSize.value > effectiveMinFontSize.value) {
+        TextAutoSize.StepBased(
+            minFontSize = effectiveMinFontSize,
+            maxFontSize = initialFontSize,
+            stepSize = 1.sp
+        )
+    } else {
+        null
+    }
+
+    BasicText(
         text = text,
-        modifier = modifier.drawWithContent {
-            if (readyToDraw) drawContent()
-        },
-        color = color,
-        fontSize = currentFontSize,
-        fontStyle = fontStyle,
-        fontWeight = fontWeight,
-        fontFamily = fontFamily,
-        letterSpacing = letterSpacing,
-        textDecoration = textDecoration,
-        textAlign = textAlign,
-        lineHeight = lineHeight,
+        modifier = modifier,
+        style = mergedStyle,
         overflow = overflow,
         softWrap = softWrap,
         maxLines = maxLines,
-        style = style,
-        onTextLayout = { result ->
-            if (result.hasVisualOverflow && maxLines == 1) {
-                if (currentFontSize.isSp && minFontSize.isSp && currentFontSize.value > minFontSize.value) {
-                    val nextSize = (currentFontSize.value - 1f).coerceAtLeast(minFontSize.value).sp
-                    if (nextSize != currentFontSize) {
-                        currentFontSize = nextSize
-                    } else {
-                        readyToDraw = true
-                    }
-                } else {
-                    readyToDraw = true
-                }
-            } else {
-                readyToDraw = true
-            }
-        }
+        autoSize = autoSize
     )
 }
 

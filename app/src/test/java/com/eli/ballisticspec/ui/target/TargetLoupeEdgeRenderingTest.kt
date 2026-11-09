@@ -108,7 +108,9 @@ class TargetLoupeEdgeRenderingTest {
         println("T03_VIEWPORT density=$density capture=${image.width}x${image.height} bitmap=${width}x${height} touch=$touch zoom=$zoom")
         val root=generateSequence(File(System.getProperty("user.dir")).absoluteFile){it.parentFile}
             .first{File(it,"docs/audits/math/reference").isDirectory}
-        val path=File(root,"docs/audits/math/reference/t03-native-green-${testName.methodName}.png").toPath()
+        val directory=System.getenv("LOCALIZED_EXPORT_EVIDENCE")?.let { File(it, System.getenv("EXPORT_RUN")).apply { mkdirs() } }
+            ?: File(root,"docs/audits/math/reference")
+        val path=File(directory,"t03-native-green-${testName.methodName}.png").toPath()
         Files.newOutputStream(path,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE).use {
             assertTrue(image.asAndroidBitmap().compress(Bitmap.CompressFormat.PNG,100,it))
         }

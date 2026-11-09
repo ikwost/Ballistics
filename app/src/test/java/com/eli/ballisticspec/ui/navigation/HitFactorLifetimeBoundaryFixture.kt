@@ -18,6 +18,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.savedstate.compose.LocalSavedStateRegistryOwner
 import com.eli.ballisticspec.core.model.*
 import com.eli.ballisticspec.core.ui.AppSnackbarManager
+import com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository
 import com.eli.ballisticspec.domain.repository.ShotTimerRepository
 import com.eli.ballisticspec.domain.usecase.*
 import com.eli.ballisticspec.feature.hitfactor.ui.*
@@ -138,6 +139,7 @@ internal class HitFactorLifetimeBoundaryFixture(private val rule: ComposeTestRul
         )
         val koin = startKoin {
             modules(module {
+                single<ImageAcquisitionRepository> { mockk() }
                 single { CalculateHitFactorUseCase() }
                 single { CalculateTacticalBreakEvenUseCase() }
                 single { HitFactorUseCases(get(), get()) }
