@@ -11,6 +11,10 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -121,10 +125,10 @@ fun SniperLargeTurretDialView(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Header
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
                     text = stringResource(R.string.sniper_turret_cockpit_title),
@@ -148,10 +152,8 @@ fun SniperLargeTurretDialView(
             Spacer(modifier = Modifier.height(12.dp))
 
             // Dual Turret Dials: Elevation (Primary) and Windage (Secondary)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
+            TurretColumns(
+                elevation = { slotModifier ->
                 // Elevation Turret Knob
                 TurretKnobCard(
                     title = stringResource(R.string.turret_elevation_title),
@@ -174,9 +176,10 @@ fun SniperLargeTurretDialView(
                         )
                         view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
                     },
-                    modifier = Modifier.weight(1f)
+                    modifier = slotModifier
                 )
-
+                },
+                windage = { slotModifier ->
                 // Windage Turret Knob
                 TurretKnobCard(
                     title = stringResource(R.string.turret_windage_title),
@@ -184,7 +187,12 @@ fun SniperLargeTurretDialView(
                     clicks = abs(windClicks),
                     angularValue = abs(windAngle),
                     angularUnit = angularUnitLabel,
-                    revLabel = sniperHudText(R.string.sniper_turret_gust_clicks_format, windDir, abs(windGustClicks)),
+                    revLabel = sniperHudText(R.string.sniper_turret_gust_clicks_format,
+                        when {
+                            windGustClicks > 0 -> sniperWindDirection(HorizontalDirection.RIGHT)
+                            windGustClicks < 0 -> sniperWindDirection(HorizontalDirection.LEFT)
+                            else -> ""
+                        }, abs(windGustClicks)),
                     subLabel = sniperHudText(R.string.sniper_turret_hold_format, "%.1f".format(Locale.US, abs(windGustAngle)), angularUnitLabel),
                     isDialed = isWindageDialed,
                     onToggleDialed = {
@@ -195,9 +203,10 @@ fun SniperLargeTurretDialView(
                         )
                         view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
                     },
-                    modifier = Modifier.weight(1f)
+                    modifier = slotModifier
                 )
-            }
+                }
+            )
 
             Spacer(modifier = Modifier.height(12.dp))
             HorizontalDivider(
@@ -251,6 +260,24 @@ fun SniperLargeTurretDialView(
 }
 
 @Composable
+private fun TurretColumns(
+    elevation: @Composable (Modifier) -> Unit,
+    windage: @Composable (Modifier) -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Box(modifier = Modifier.weight(1f)) {
+            elevation(Modifier.fillMaxWidth())
+        }
+        Box(modifier = Modifier.weight(1f)) {
+            windage(Modifier.fillMaxWidth())
+        }
+    }
+}
+
+@Composable
 private fun TurretKnobCard(
     title: String,
     direction: String,
@@ -263,6 +290,22 @@ private fun TurretKnobCard(
     onToggleDialed: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    if (androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.5f) {
+        FilledTonalButton(onClick = onToggleDialed, modifier = modifier,
+            shape = MaterialTheme.shapes.medium,
+            contentPadding = PaddingValues(16.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(title, style = MaterialTheme.typography.labelLarge)
+                Text(sniperHudText(R.string.sniper_dial_clicks_format, direction, clicks),
+                    style = MaterialTheme.typography.titleLarge)
+                Text("${"%.1f".format(Locale.US, angularValue)} $angularUnit")
+                if (revLabel.isNotEmpty()) Text(revLabel)
+                Text(subLabel)
+                Text(stringResource(if (isDialed) R.string.sniper_turret_dialed else R.string.sniper_turret_tap_dialed))
+            }
+        }
+        return
+    }
     BallisticTurretKnobCard(
         title = title,
         direction = direction,

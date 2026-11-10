@@ -102,12 +102,14 @@ fun WindRoseDial(
                 .padding(horizontal = 12.dp, vertical = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Row(
+            Column(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                androidx.compose.foundation.layout.FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
                     Text(
                         text = stringResource(R.string.sniper_wind_title),
                         style = MaterialTheme.typography.labelMedium,
@@ -158,11 +160,8 @@ fun WindRoseDial(
 
             Spacer(modifier = Modifier.height(4.dp))
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
+            WindDialLayout(
+                dial = {
                 Box(
                     modifier = Modifier
                         .size(160.dp)
@@ -302,8 +301,10 @@ fun WindRoseDial(
                     }
                 }
 
+                },
+                controls = { slotModifier ->
                 Column(
-                    modifier = Modifier.weight(1f),
+                    modifier = slotModifier,
                     verticalArrangement = Arrangement.Center
                 ) {
                     Text(
@@ -347,6 +348,27 @@ fun WindRoseDial(
                         )
                     }
                 }
+                }
+            )
+        }
+    }
+}
+
+@Composable
+private fun WindDialLayout(dial: @Composable () -> Unit, controls: @Composable (Modifier) -> Unit) {
+    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth < 360.dp * fontScale) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                dial()
+                controls(Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                dial()
+                controls(Modifier.weight(1f))
             }
         }
     }

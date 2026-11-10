@@ -80,6 +80,59 @@ class SniperAsyncPublicationTest {
 
     @After fun teardown() { Dispatchers.resetMain() }
 
+    @Test fun `pending solve immediately withdraws old values and cannot simulate`() = runTest(dispatcher) {
+        runCurrent(); advanceTimeBy(30); runCurrent()
+        assertSame(primary, viewModel.uiState.value.solution)
+        val release = CompletableDeferred<Unit>()
+        coEvery { calculate.invoke(any(), any(), any(), any(), any()) } coAnswers {
+            release.await()
+            primary
+        }
+        try {
+            viewModel.onAction(SniperUiAction.UpdateDistance(800f))
+            assertEquals(null, viewModel.uiState.value.solution)
+            assertTrue(viewModel.uiState.value.isCalculatingSolution)
+            viewModel.onAction(SniperUiAction.TriggerShotSimulation)
+            assertEquals(false, viewModel.uiState.value.isSimulatingShotTof)
+            advanceTimeBy(30); runCurrent()
+            assertEquals(null, viewModel.uiState.value.solution)
+            release.complete(Unit); runCurrent()
+            assertSame(primary, viewModel.uiState.value.solution)
+            assertEquals(false, viewModel.uiState.value.isCalculatingSolution)
+        } finally { release.complete(Unit); runCurrent() }
+    }
+
+    @Test fun `simulation is single flight and old completion cannot end a later flight`() = runTest(dispatcher) {
+        runCurrent(); advanceTimeBy(30); runCurrent()
+        every { primary.flightTimeSeconds } returns 1f
+        viewModel.onAction(SniperUiAction.TriggerShotSimulation)
+        assertTrue(viewModel.uiState.value.isSimulatingShotTof)
+        runCurrent(); advanceTimeBy(250); runCurrent()
+        viewModel.onAction(SniperUiAction.TriggerShotSimulation)
+        advanceTimeBy(750); runCurrent()
+        assertEquals(false, viewModel.uiState.value.isSimulatingShotTof)
+        viewModel.onAction(SniperUiAction.TriggerShotSimulation)
+        runCurrent(); advanceTimeBy(250); runCurrent()
+        assertTrue(viewModel.uiState.value.isSimulatingShotTof)
+        viewModel.onAction(SniperUiAction.UpdateDistance(800f))
+        assertEquals(false, viewModel.uiState.value.isSimulatingShotTof)
+        advanceTimeBy(30); runCurrent()
+        viewModel.onAction(SniperUiAction.TriggerShotSimulation)
+        runCurrent(); advanceTimeBy(720); runCurrent()
+        assertTrue(viewModel.uiState.value.isSimulatingShotTof)
+        advanceTimeBy(280); runCurrent()
+        assertEquals(false, viewModel.uiState.value.isSimulatingShotTof)
+    }
+
+    @Test fun `invalid flight times cannot start simulation`() = runTest(dispatcher) {
+        runCurrent(); advanceTimeBy(30); runCurrent()
+        listOf(0f, -1f, Float.NaN, Float.POSITIVE_INFINITY).forEach { time ->
+            every { primary.flightTimeSeconds } returns time
+            viewModel.onAction(SniperUiAction.TriggerShotSimulation)
+            assertEquals(false, viewModel.uiState.value.isSimulatingShotTof)
+        }
+    }
+
     @Test fun `invalid actual WEZ request retains trajectory and valid request recovers`() = runTest(dispatcher) {
         runCurrent(); advanceTimeBy(30); runCurrent()
         val actual = com.eli.ballisticspec.domain.util.SniperBallisticsSolver.solve(
@@ -594,5 +647,34 @@ class SniperAsyncPublicationTest {
         }
         assertSame(newAnswer, viewModel.uiState.value.solution)
         assertSame(newAnswer, viewModel.uiState.value.rangeCardTargets.single().solution)
+    }
+
+    @Test fun `motion recalculation preserves stale solution and does not flag isCalculatingSolution`() = runTest(dispatcher) {
+        runCurrent()
+        advanceTimeBy(30)
+        runCurrent()
+        assertSame(primary, viewModel.uiState.value.solution)
+        assertEquals(false, viewModel.uiState.value.isCalculatingSolution)
+
+        val release = CompletableDeferred<Unit>()
+        coEvery { calculate.invoke(any(), any(), any(), any(), any()) } coAnswers {
+            release.await()
+            primary
+        }
+
+        try {
+            viewModel.recalculateSolution(isMotionUpdate = true)
+            // Motion update should keep isCalculatingSolution = false to prevent blue flashing UI
+            assertEquals(false, viewModel.uiState.value.isCalculatingSolution)
+            // It should hold staleSolution so reticle and HUD DOPE card do not collapse
+            assertSame(primary, viewModel.uiState.value.staleSolution)
+            assertSame(primary, viewModel.uiState.value.displaySolution)
+        } finally {
+            release.complete(Unit)
+            runCurrent()
+        }
+        assertEquals(false, viewModel.uiState.value.isCalculatingSolution)
+        assertSame(primary, viewModel.uiState.value.solution)
+        assertEquals(null, viewModel.uiState.value.staleSolution)
     }
 }

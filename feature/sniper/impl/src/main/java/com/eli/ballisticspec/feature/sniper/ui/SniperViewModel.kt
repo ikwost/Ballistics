@@ -57,6 +57,8 @@ class SniperViewModel(
     ) { _uiState.value.activeProfile }
 
     private var calculationJob: Job? = null
+    private val motionCalculationChannel = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
+    internal var shotSimulationJob: Job? = null
     @Volatile internal var calculationGeneration = 0L
     internal var wezJob: Job? = null
     @Volatile internal var wezGeneration = 0L
@@ -179,9 +181,9 @@ class SniperViewModel(
                             )
                         }
                         if (_uiState.value.isWindDirectionLocked || _uiState.value.windReferenceMode == WindReferenceMode.COMPASS_NORTH) {
-                            updateRelativeWindAndAerodynamicJump()
+                            updateRelativeWindAndAerodynamicJump(isMotionUpdate = true)
                         } else {
-                            recalculateSolution()
+                            recalculateSolution(isMotionUpdate = true)
                         }
                     }
                 } else {
@@ -297,79 +299,118 @@ class SniperViewModel(
         }
     }
 
-    internal fun recalculateSolution() {
-        val generation = ++calculationGeneration
+    internal fun recalculateSolution(isMotionUpdate: Boolean = false) {
         val baselineWind = globalWindBracket
-        calculationJob?.cancel()
         ++wezGeneration
         wezJob?.cancel()
-        _uiState.update { current ->
-            if (current.wezSimulationResult != null) {
-                current.copy(wezSimulationResult = null)
-            } else {
-                current
+        shotSimulationJob?.cancel()
+
+        if (isMotionUpdate) {
+            val fallbackSolution = _uiState.value.solution ?: _uiState.value.staleSolution
+            _uiState.update { current ->
+                current.copy(
+                    solution = null,
+                    staleSolution = current.solution ?: current.staleSolution ?: fallbackSolution,
+                    isCalculatingSolution = false,
+                    isSimulatingShotTof = false,
+                    aerodynamicJumpMil = current.aerodynamicJumpMil,
+                    wezSimulationResult = null,
+                    rangeCardTargets = current.rangeCardTargets
+                )
+            }
+            if (calculationJob?.isActive == true) {
+                motionCalculationChannel.trySend(Unit)
+                return
+            }
+        } else {
+            calculationJob?.cancel()
+            while (motionCalculationChannel.tryReceive().isSuccess) { /* drain */ }
+            _uiState.update { current ->
+                current.copy(
+                    solution = null,
+                    staleSolution = null,
+                    isCalculatingSolution = true,
+                    isSimulatingShotTof = false,
+                    aerodynamicJumpMil = 0f,
+                    wezSimulationResult = null,
+                    rangeCardTargets = current.rangeCardTargets.map { it.copy(solution = null) }
+                )
             }
         }
+
         calculationJob = viewModelScope.launch(defaultDispatcher) {
-            delay(30)
-            val state = _uiState.value
-            val profile = state.activeProfile
-            try {
-                val solution = calculateSniperSolutionUseCase(
-                    profile = profile,
-                    zeroConditions = state.zeroConditions,
-                    currentAtmosphere = state.atmosphere,
-                    targetInput = state.targetInput,
-                    windBracket = state.windBracket
-                )
-                currentCoroutineContext().ensureActive()
-
-                // An unsupported card does not invalidate the primary target's solution.
-                val updatedRangeCards = state.rangeCardTargets.map { target ->
-                    currentCoroutineContext().ensureActive()
-                    val cardSolution = try {
-                        calculateSniperSolutionUseCase(
-                            profile = profile,
-                            zeroConditions = state.zeroConditions,
-                            currentAtmosphere = state.atmosphere,
-                            targetInput = state.targetInput.copy(
-                                distanceMeters = target.distanceMeters,
-                                lookAngleDegrees = target.lookAngleDegrees,
-                                azimuthHeadingDegrees = target.azimuthDegrees
-                            ),
-                            windBracket = windForCard(state, target, baselineWind)
-                        )
-                    } catch (cancelled: CancellationException) {
-                        throw cancelled
-                    } catch (_: Exception) {
-                        null
-                    }
-                    target.copy(solution = cardSolution)
-                }
-
-                _uiState.update { current ->
-                    if (generation == calculationGeneration && hasSameCalculationInputs(current, state)) {
-                        current.copy(solution = solution, aerodynamicJumpMil = solution.aerodynamicJumpMil, rangeCardTargets = updatedRangeCards)
-                    } else {
-                        current
-                    }
-                }
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (_: Exception) {
-                _uiState.update { current ->
-                    if (generation == calculationGeneration && hasSameCalculationInputs(current, state)) {
-                        current.copy(
-                            solution = null,
-                            aerodynamicJumpMil = 0f,
-                            wezSimulationResult = null,
-                            rangeCardTargets = current.rangeCardTargets.map { it.copy(solution = null) }
-                        )
-                    } else {
-                        current
-                    }
-                }
+            if (!isMotionUpdate) {
+                delay(30)
             }
+            do {
+                val generation = ++calculationGeneration
+                val state = _uiState.value
+                val profile = state.activeProfile
+                try {
+                    val solution = calculateSniperSolutionUseCase(
+                        profile = profile,
+                        zeroConditions = state.zeroConditions,
+                        currentAtmosphere = state.atmosphere,
+                        targetInput = state.targetInput,
+                        windBracket = state.windBracket
+                    )
+                    currentCoroutineContext().ensureActive()
+
+                    // An unsupported card does not invalidate the primary target's solution.
+                    val updatedRangeCards = state.rangeCardTargets.map { target ->
+                        currentCoroutineContext().ensureActive()
+                        val cardSolution = try {
+                            calculateSniperSolutionUseCase(
+                                profile = profile,
+                                zeroConditions = state.zeroConditions,
+                                currentAtmosphere = state.atmosphere,
+                                targetInput = state.targetInput.copy(
+                                    distanceMeters = target.distanceMeters,
+                                    lookAngleDegrees = target.lookAngleDegrees,
+                                    azimuthHeadingDegrees = target.azimuthDegrees
+                                ),
+                                windBracket = windForCard(state, target, baselineWind)
+                            )
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            null
+                        }
+                        target.copy(solution = cardSolution)
+                    }
+
+                    _uiState.update { current ->
+                        if (generation == calculationGeneration && hasSameCalculationInputs(current, state)) {
+                            current.copy(
+                                solution = solution,
+                                staleSolution = null,
+                                isCalculatingSolution = false,
+                                aerodynamicJumpMil = solution.aerodynamicJumpMil,
+                                rangeCardTargets = updatedRangeCards
+                            )
+                        } else {
+                            current
+                        }
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    _uiState.update { current ->
+                        if (generation == calculationGeneration && hasSameCalculationInputs(current, state)) {
+                            current.copy(
+                                solution = null,
+                                staleSolution = if (isMotionUpdate) current.staleSolution else null,
+                                isCalculatingSolution = false,
+                                aerodynamicJumpMil = 0f,
+                                wezSimulationResult = null,
+                                rangeCardTargets = current.rangeCardTargets.map { it.copy(solution = null) }
+                            )
+                        } else {
+                            current
+                        }
+                    }
+                }
+            } while (isMotionUpdate && motionCalculationChannel.tryReceive().isSuccess)
         }
     }
 }

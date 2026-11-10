@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -29,6 +31,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +53,23 @@ import com.eli.ballisticspec.domain.util.UnitConverterUtil
 import kotlin.math.roundToInt
 import java.util.Locale
 
+/** Screen-owned draft survives layout reflow; modal dismissal still discards unfinished edits. */
+@Stable
+class RangeCardDraft {
+    var visible by mutableStateOf(false)
+    var name by mutableStateOf("")
+    var distance by mutableStateOf("500")
+    var angle by mutableStateOf("0")
+}
+
+@Composable
+fun rememberRangeCardDraft(): RangeCardDraft = rememberSaveable(saver = listSaver(
+    save = { listOf(it.visible.toString(), it.name, it.distance, it.angle) },
+    restore = { values -> RangeCardDraft().apply {
+        visible = values[0].toBoolean(); name = values[1]; distance = values[2]; angle = values[3]
+    } }
+)) { RangeCardDraft() }
+
 /**
  * Multi-Target Engagement Matrix / DOPE Range Card.
  * Displays up to 10 sequential targets with immediate 1-tap elevation/wind dialing solutions.
@@ -63,17 +85,18 @@ fun MultiTargetRangeCardView(
     onSelectTarget: (String) -> Unit,
     onDeleteTarget: (String) -> Unit,
     onAddTarget: (name: String, distanceMeters: Float, lookAngleDeg: Float) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    draft: RangeCardDraft = rememberRangeCardDraft()
 ) {
-    var showAddDialog by remember { mutableStateOf(false) }
+    var showAddDialog by draft::visible
 
     Column(modifier = modifier.fillMaxWidth()) {
-        Row(
+        FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 4.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
                 text = stringResource(R.string.range_matrix_title_format, targets.size),
@@ -84,7 +107,12 @@ fun MultiTargetRangeCardView(
 
             BallisticSpecButton(
                 text = stringResource(R.string.range_add_target),
-                onClick = { showAddDialog = true },
+                onClick = {
+                    draft.name = "T${targets.size + 1}"
+                    draft.distance = "500"
+                    draft.angle = "0"
+                    showAddDialog = true
+                },
                 icon = Icons.Default.Add,
                 variant = BallisticSpecButtonVariant.TONAL,
                 enabled = targets.size < 10,
@@ -149,17 +177,16 @@ fun MultiTargetRangeCardView(
                         "---"
                     }
 
-                    val ActiveBlue = androidx.compose.ui.graphics.Color(0xFF1976D2)
                     BallisticSpecCard(
                         modifier = Modifier.fillMaxWidth(),
                         onClick = { onSelectTarget(target.id) },
                         containerColor = if (isActive) {
-                            ActiveBlue
+                            MaterialTheme.colorScheme.primaryContainer
                         } else {
                             MaterialTheme.colorScheme.surfaceContainer
                         },
                         border = if (isActive) {
-                            BorderStroke(2.dp, androidx.compose.ui.graphics.Color(0xFF90CAF9))
+                            BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
                         } else {
                             BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
                         }
@@ -175,21 +202,21 @@ fun MultiTargetRangeCardView(
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
+                                FlowRow(
+                                    verticalArrangement = Arrangement.spacedBy(4.dp),
                                     modifier = Modifier.weight(1f, fill = false)
                                 ) {
                                     Text(
                                         text = target.name,
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Black,
-                                        color = if (isActive) androidx.compose.ui.graphics.Color.White else MaterialTheme.colorScheme.onSurface
+                                        color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Surface(
                                         shape = CircleShape,
                                         color = if (isActive) {
-                                            androidx.compose.ui.graphics.Color.White.copy(alpha = 0.25f)
+                                            MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.15f)
                                         } else {
                                             MaterialTheme.colorScheme.surfaceContainerHigh
                                         }
@@ -198,7 +225,7 @@ fun MultiTargetRangeCardView(
                                             text = distLabel,
                                             style = MaterialTheme.typography.labelSmall.withTabularDigits(),
                                             fontWeight = FontWeight.Bold,
-                                            color = if (isActive) androidx.compose.ui.graphics.Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                                         )
                                     }
@@ -207,7 +234,7 @@ fun MultiTargetRangeCardView(
                                         Text(
                                             text = "(${target.lookAngleDegrees.toInt()}°)",
                                             style = MaterialTheme.typography.labelSmall.withTabularDigits(),
-                                            color = if (isActive) androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f) else MaterialTheme.colorScheme.outline
+                                            color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f) else MaterialTheme.colorScheme.outline
                                         )
                                     }
                                 }
@@ -218,7 +245,7 @@ fun MultiTargetRangeCardView(
                                     Icon(
                                         imageVector = Icons.Default.Delete,
                                         contentDescription = stringResource(R.string.range_delete_target_cd),
-                                        tint = if (isActive) androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f) else MaterialTheme.colorScheme.outline
+                                        tint = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f) else MaterialTheme.colorScheme.outline
                                     )
                                 }
                             }
@@ -235,32 +262,28 @@ fun MultiTargetRangeCardView(
                                     modifier = Modifier.weight(1f),
                                     shape = MaterialTheme.shapes.small,
                                     color = if (isActive) {
-                                        androidx.compose.ui.graphics.Color.White.copy(alpha = 0.2f)
+                                        MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.12f)
                                     } else {
                                         MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
                                     },
-                                    border = if (isActive) {
-                                        BorderStroke(1.dp, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.4f))
-                                    } else {
-                                        BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
-                                    }
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
                                 ) {
                                     Column(
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
-                                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                        verticalArrangement = Arrangement.spacedBy(1.dp)
                                     ) {
                                         Text(
                                             text = stringResource(R.string.range_elevation),
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
-                                            color = if (isActive) androidx.compose.ui.graphics.Color.White else MaterialTheme.colorScheme.primary
+                                            color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary
                                         )
                                         Text(
                                             text = elevText,
                                             style = MaterialTheme.typography.labelSmall.withTabularDigits(),
                                             fontFamily = FontFamily.Monospace,
                                             fontWeight = FontWeight.Bold,
-                                            color = if (isActive) androidx.compose.ui.graphics.Color.White else MaterialTheme.colorScheme.onSurface
+                                            color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
                                         )
                                     }
                                 }
@@ -270,32 +293,28 @@ fun MultiTargetRangeCardView(
                                     modifier = Modifier.weight(1f),
                                     shape = MaterialTheme.shapes.small,
                                     color = if (isActive) {
-                                        androidx.compose.ui.graphics.Color.White.copy(alpha = 0.2f)
+                                        MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.12f)
                                     } else {
                                         MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.35f)
                                     },
-                                    border = if (isActive) {
-                                        BorderStroke(1.dp, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.4f))
-                                    } else {
-                                        BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.3f))
-                                    }
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.35f))
                                 ) {
                                     Column(
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
-                                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                        verticalArrangement = Arrangement.spacedBy(1.dp)
                                     ) {
                                         Text(
                                             text = stringResource(R.string.range_wind),
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
-                                            color = if (isActive) androidx.compose.ui.graphics.Color.White else MaterialTheme.colorScheme.tertiary
+                                            color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.tertiary
                                         )
                                         Text(
                                             text = windText,
                                             style = MaterialTheme.typography.labelSmall.withTabularDigits(),
                                             fontFamily = FontFamily.Monospace,
                                             fontWeight = FontWeight.Bold,
-                                            color = if (isActive) androidx.compose.ui.graphics.Color.White else MaterialTheme.colorScheme.onSurface
+                                            color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
                                         )
                                     }
                                 }
@@ -308,9 +327,9 @@ fun MultiTargetRangeCardView(
     }
 
     if (showAddDialog) {
-        var nameInput by remember { mutableStateOf("T${targets.size + 1}") }
-        var distInput by remember { mutableStateOf("500") }
-        var angleInput by remember { mutableStateOf("0") }
+        var nameInput by draft::name
+        var distInput by draft::distance
+        var angleInput by draft::angle
 
         BallisticSpecDialog(
             onDismissRequest = { showAddDialog = false },

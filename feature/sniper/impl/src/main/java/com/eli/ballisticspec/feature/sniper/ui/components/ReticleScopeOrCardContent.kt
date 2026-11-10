@@ -93,7 +93,8 @@ fun ReticleScopeOrCardContent(
                         ) {
                             ReticleCanvasView(
                                 reticle = uiState.selectedReticle,
-                                solution = uiState.solution,
+                                solution = uiState.displaySolution,
+                                staleSolution = uiState.staleSolution,
                                 illuminationMode = uiState.reticleIlluminationMode,
                                 showImpactMarker = uiState.showImpactMarker,
                                 showTargetSilhouette = uiState.showTargetSilhouette,
@@ -166,7 +167,7 @@ fun ReticleScopeOrCardContent(
         }
         ReticleDisplayMode.LARGE_DIAL_VIEW -> {
             SniperLargeTurretDialView(
-                solution = uiState.solution,
+                solution = uiState.displaySolution,
                 isMetric = isMetric,
                 dialedElevationMil = uiState.dialedElevationMil,
                 dialedWindageMil = uiState.dialedWindageMil,

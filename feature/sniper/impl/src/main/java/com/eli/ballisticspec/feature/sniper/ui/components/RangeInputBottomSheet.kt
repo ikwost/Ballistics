@@ -7,8 +7,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Backspace
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -19,6 +26,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,7 +58,7 @@ fun RangeInputBottomSheet(
     modifier: Modifier = Modifier
 ) {
     val unit = if (isMetric) "m" else "yd"
-    var textValue by remember {
+    var textValue by rememberSaveable(isMetric) {
         mutableStateOf(
             if (isMetric) initialDistance.roundToInt().toString()
             else UnitConverterUtil.convertMetersToYards(initialDistance).roundToInt().toString()
@@ -63,7 +73,7 @@ fun RangeInputBottomSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp)
+                .verticalScroll(rememberScrollState())
                 .padding(bottom = 32.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -99,9 +109,11 @@ fun RangeInputBottomSheet(
             Spacer(modifier = Modifier.height(10.dp))
 
             // Quick Steppers: [ -50, -10, -1, +1, +10, +50 ]
-            Row(
+            androidx.compose.foundation.layout.FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                maxItemsInEachRow = 3
             ) {
                 listOf(-50, -10, -1, 1, 10, 50).forEach { delta ->
                     val sign = if (delta > 0) "+$delta" else "$delta"
@@ -111,7 +123,7 @@ fun RangeInputBottomSheet(
                             val updated = (cur + delta).coerceIn(10, 3000)
                             textValue = updated.toString()
                         },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.widthIn(min = 64.dp).heightIn(min = 48.dp).weight(1f),
                         contentPadding = PaddingValues(horizontal = 2.dp, vertical = 4.dp),
                         colors = ButtonDefaults.filledTonalButtonColors(
                             containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
@@ -161,7 +173,7 @@ fun RangeInputBottomSheet(
                                 },
                                 modifier = Modifier
                                     .weight(1f)
-                                    .height(48.dp),
+                                    .heightIn(min = 48.dp),
                                 shape = MaterialTheme.shapes.small,
                                 colors = ButtonDefaults.filledTonalButtonColors(
                                     containerColor = if (key == "CLR" || key == "\u232B") {
@@ -171,12 +183,20 @@ fun RangeInputBottomSheet(
                                     }
                                 )
                             ) {
-                                Text(
-                                    text = key,
-                                    fontSize = 18.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
+                                if (key == "\u232B") {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Filled.Backspace,
+                                        contentDescription = stringResource(R.string.range_key_backspace_cd),
+                                        tint = MaterialTheme.colorScheme.onSurface
+                                    )
+                                } else {
+                                    Text(
+                                        text = if (key == "CLR") stringResource(R.string.range_key_clear) else key,
+                                        fontSize = 18.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
                             }
                         }
                     }
@@ -188,6 +208,7 @@ fun RangeInputBottomSheet(
             // Confirm Button
             BallisticSpecButton(
                 text = stringResource(R.string.range_apply_distance),
+                enabled = textValue.toFloatOrNull()?.let { it.isFinite() && it in 10f..3000f } == true,
                 onClick = {
                     val num = textValue.toFloatOrNull()
                     if (num != null && num in 10f..3000f) {

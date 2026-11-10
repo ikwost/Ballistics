@@ -13,6 +13,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +35,7 @@ import com.eli.ballisticspec.core.model.SniperFiringSolution
 import com.eli.ballisticspec.core.model.StageTarget
 import com.eli.ballisticspec.core.model.TargetContour
 import com.eli.ballisticspec.core.model.TargetDimensions
+import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.hypot
 
@@ -62,10 +65,15 @@ fun ReticleCanvasView(
     dialedElevationMil: Float = 0.0f,
     dialedWindageMil: Float = 0.0f,
     stageTargets: List<StageTarget> = emptyList(),
-    activeStageTargetId: String? = null
+    activeStageTargetId: String? = null,
+    staleSolution: SniperFiringSolution? = null
 ) {
-    var zoomScale by remember { mutableFloatStateOf(1.0f) }
-    var panOffset by remember { mutableStateOf(Offset.Zero) }
+    val offsetSaver = Saver<Offset, List<Float>>(
+        save = { listOf(it.x, it.y) },
+        restore = { Offset(it[0], it[1]) }
+    )
+    var zoomScale by rememberSaveable { mutableFloatStateOf(1.0f) }
+    var panOffset by rememberSaveable(stateSaver = offsetSaver) { mutableStateOf(Offset.Zero) }
 
     val effectiveReticleColor = when (illuminationMode) {
         ReticleIlluminationMode.OFF -> reticleColor
@@ -77,6 +85,15 @@ fun ReticleCanvasView(
     val holdoverColor = MaterialTheme.colorScheme.primary
     val leadColor = MaterialTheme.colorScheme.secondary
     val density = LocalDensity.current
+
+    val dialText = remember(dialedElevationMil, dialedWindageMil) {
+        String.format(
+            Locale.US,
+            "DIAL: ▲%.1f ◄%.1f",
+            dialedElevationMil,
+            dialedWindageMil
+        )
+    }
 
     val textPaint = remember(effectiveReticleColor, density) {
         Paint().apply {
@@ -98,7 +115,14 @@ fun ReticleCanvasView(
                 },
                 onTransform = { zoomChange, panChange ->
                     zoomScale = (zoomScale * zoomChange).coerceIn(0.5f, 5.0f)
-                    panOffset += panChange
+                    val newPan = panOffset + panChange
+                    val dist = kotlin.math.hypot(newPan.x, newPan.y)
+                    val maxPan = with(density) { 90.dp.toPx() }
+                    panOffset = if (dist > maxPan && dist > 0f) {
+                        Offset(newPan.x / dist * maxPan, newPan.y / dist * maxPan)
+                    } else {
+                        newPan
+                    }
                 }
             ),
         shape = CircleShape,
@@ -167,12 +191,6 @@ fun ReticleCanvasView(
                 // Turret Dial Interlock Readout at Center
 
                 if (abs(dialedElevationMil) > 0.05f || abs(dialedWindageMil) > 0.05f) {
-                    val dialText = String.format(
-                        java.util.Locale.US,
-                        "DIAL: ▲%.1f ◄%.1f",
-                        dialedElevationMil,
-                        dialedWindageMil
-                    )
                     drawContext.canvas.nativeCanvas.drawText(
                         dialText,
                         center.x + 8.dp.toPx(),
@@ -185,8 +203,9 @@ fun ReticleCanvasView(
                 // computed solution; they cannot supply a physical reticle hold.
 
                 // Render Dynamic Point-of-Aim (POA) Holdover Dot & Scaled Target Silhouette
-                if (solution != null) {
-                    val hold = geometry.hold(solution, dialedElevationMil, dialedWindageMil)
+                val activeSolution = solution ?: staleSolution
+                if (activeSolution != null) {
+                    val hold = geometry.hold(activeSolution, dialedElevationMil, dialedWindageMil)
                     val holdX = hold.x
                     val holdY = hold.y
 
@@ -238,7 +257,7 @@ fun ReticleCanvasView(
                     }
 
                     // 3. Render Moving Target Lead Indicator along horizontal stadia
-                    val lead = geometry.lead(solution.movingTargetLeadMil)
+                    val lead = geometry.lead(activeSolution.movingTargetLeadMil)
                     if (lead != null) {
                         val leadX = lead.x
                         if (abs(leadX - size.width / 2f) < ocularRadius - 10.dp.toPx()) {

@@ -28,6 +28,23 @@ internal fun SniperViewModel.handleEnvironmentAction(action: SniperUiAction): Bo
             updateRelativeWindAndAerodynamicJump()
             return true
         }
+        is SniperUiAction.AdjustWindSpeedStep -> {
+            val currentAvg = _uiState.value.windBracket.speedAverageMps
+            if (!currentAvg.isFinite() || !action.deltaMps.isFinite()) return true
+            val newAvg = (currentAvg + action.deltaMps).coerceIn(0.0f, 35.0f)
+            val newGust = (newAvg * 1.4f).coerceIn(0.0f, 50.0f)
+            return handleEnvironmentAction(SniperUiAction.UpdateWindSpeed(averageMps = newAvg, gustMps = newGust))
+        }
+        is SniperUiAction.InvertWindDirection -> {
+            val currentClock = _uiState.value.windBracket.directionClockHour
+            val invertedClock = if (currentClock != null) {
+                var h = currentClock + 6.0f
+                while (h > 12.0f) h -= 12.0f
+                if (h <= 0.0f) h = 12.0f
+                h
+            } else 6.0f
+            return handleEnvironmentAction(SniperUiAction.UpdateWindDirection(invertedClock))
+        }
         is SniperUiAction.UpdateWindSpeed -> {
             val activeId = _uiState.value.activeTargetId
             if (activeId != null) {
@@ -210,7 +227,7 @@ internal fun SniperViewModel.handleEnvironmentAction(action: SniperUiAction): Bo
     }
 }
 
-internal fun SniperViewModel.updateRelativeWindAndAerodynamicJump() {
+internal fun SniperViewModel.updateRelativeWindAndAerodynamicJump(isMotionUpdate: Boolean = false) {
     val state = _uiState.value
     val effectiveClock = windClockForHeading(state, state.targetInput.azimuthHeadingDegrees)
 
@@ -219,7 +236,7 @@ internal fun SniperViewModel.updateRelativeWindAndAerodynamicJump() {
             windBracket = current.windBracket.copy(directionClockHour = effectiveClock)
         )
     }
-    recalculateSolution()
+    recalculateSolution(isMotionUpdate)
 }
 
 internal fun SniperViewModel.windClockForHeading(state: SniperUiState, azimuthDegrees: Float): Float {

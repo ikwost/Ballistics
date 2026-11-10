@@ -1,5 +1,8 @@
 package com.eli.ballisticspec.feature.sniper.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,20 +11,29 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
+import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
+import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
 import com.eli.ballisticspec.core.model.WindReferenceMode
 import com.eli.ballisticspec.feature.sniper.ui.ReticleDisplayMode
 import com.eli.ballisticspec.feature.sniper.ui.SniperUiAction
 import com.eli.ballisticspec.feature.sniper.ui.SniperUiState
+import java.util.Locale
+import kotlin.math.abs
 
 /**
  * Landscape Chassis Mount Dual-Pane Layout.
@@ -39,8 +51,15 @@ fun SniperHudLandscapeLayout(
     onAction: (SniperUiAction) -> Unit,
     onOpenRangeInputSheet: () -> Unit,
     onOpenReticlePicker: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenWindSetupSheet: () -> Unit = {},
+    rangeCardDraft: RangeCardDraft = rememberRangeCardDraft()
 ) {
+    if (uiState.isViewerExpanded) {
+        SniperHudPortraitLayout(uiState, isMetric, targetDistM, targetDistDisplay, targetDistYards,
+            unitSymbol, onAction, onOpenRangeInputSheet, onOpenReticlePicker, modifier, onOpenWindSetupSheet, rangeCardDraft)
+        return
+    }
     Row(
         modifier = modifier
             .fillMaxSize()
@@ -54,24 +73,40 @@ fun SniperHudLandscapeLayout(
                 .padding(end = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            SniperElevationWindCard(
-                solution = uiState.solution,
+            CompactPrsStageStrip(
+                stageTargets = uiState.stageTargets,
+                activeStageTargetId = uiState.activeStageTargetId,
+                stageTimerSecondsRemaining = uiState.stageTimerSecondsRemaining,
+                isStageTimerRunning = uiState.isStageTimerRunning,
+                onSelectStageTarget = { onAction(SniperUiAction.SelectStageTarget(it)) },
+                onToggleStageTimer = { onAction(SniperUiAction.ToggleStageTimer) },
+                onResetStageTimer = { onAction(SniperUiAction.ResetStageTimer) }
+            )
+
+            TacticalHeroDopeCard(
+                solution = uiState.displaySolution,
                 energyUnit = uiState.energyUnit,
                 isMetric = isMetric,
-                onTriggerFire = { onAction(SniperUiAction.TriggerShotSimulation) },
-                isSimulatingShot = uiState.isSimulatingShotTof,
                 modifier = Modifier.padding(vertical = 4.dp)
             )
 
-            EngagementRangeCard(
+            TacticalDualInputDeck(
+                uiState = uiState,
+                isMetric = isMetric,
                 targetDistM = targetDistM,
                 targetDistDisplay = targetDistDisplay,
                 targetDistYards = targetDistYards,
                 unitSymbol = unitSymbol,
-                isMetric = isMetric,
-                onUpdateDistance = { onAction(SniperUiAction.UpdateDistance(it)) },
-                onAdjustDistanceStep = { onAction(SniperUiAction.AdjustDistanceStep(it)) },
-                onOpenDirectInput = onOpenRangeInputSheet,
+                onAction = onAction,
+                onOpenRangeInputSheet = onOpenRangeInputSheet,
+                onOpenWindSetupSheet = onOpenWindSetupSheet,
+                modifier = Modifier.padding(vertical = 4.dp)
+            )
+
+            TacticalFireEngagementBar(
+                flightTimeSeconds = uiState.displaySolution?.flightTimeSeconds,
+                isSimulatingShot = uiState.isSimulatingShotTof,
+                onTriggerFire = { onAction(SniperUiAction.TriggerShotSimulation) },
                 modifier = Modifier.padding(vertical = 4.dp)
             )
 
@@ -106,7 +141,7 @@ fun SniperHudLandscapeLayout(
                 .padding(start = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            uiState.solution?.let { sol ->
+            uiState.displaySolution?.let { sol ->
                 TransonicWarningBanner(
                     transonicState = sol.transonicState,
                     mach = sol.remainingVelocityMach,
@@ -114,33 +149,26 @@ fun SniperHudLandscapeLayout(
                 )
             }
 
-            ModeSegmentedSelector(
-                currentMode = uiState.displayMode,
-                onSelectMode = { onAction(SniperUiAction.SetDisplayMode(it)) }
-            )
-
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
                     .padding(bottom = 4.dp)
             ) {
-                ReticleScopeOrCardContent(
+                TacticalOpticContainer(
                     uiState = uiState,
                     isMetric = isMetric,
                     onAction = onAction,
                     onOpenReticlePicker = onOpenReticlePicker,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
+                    rangeCardDraft = rangeCardDraft
                 )
             }
         }
     }
 }
 
-/**
- * Portrait Layout for single-hand or phone viewports.
- * Uses a 3-Zone non-scrolling middle viewport with a content-wrapped bottom thumb deck.
- */
+/** Single-pane cockpit with bounded optic content and a reflowing input deck. */
 @Composable
 fun SniperHudPortraitLayout(
     uiState: SniperUiState,
@@ -152,162 +180,112 @@ fun SniperHudPortraitLayout(
     onAction: (SniperUiAction) -> Unit,
     onOpenRangeInputSheet: () -> Unit,
     onOpenReticlePicker: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenWindSetupSheet: () -> Unit = {},
+    rangeCardDraft: RangeCardDraft = rememberRangeCardDraft(),
+    isConstrained: Boolean = false
 ) {
-    var activeInputTab by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(SniperInputTab.RANGE) }
-
     TacticalSplitScreenScaffold(
         isViewerExpanded = uiState.isViewerExpanded,
-        viewerContent = {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 14.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                // Transonic Warning Banner (Mach 0.9 - 1.2 Destabilization corridor)
-                uiState.solution?.let { sol ->
-                    TransonicWarningBanner(
-                        transonicState = sol.transonicState,
-                        mach = sol.remainingVelocityMach,
-                        modifier = Modifier.padding(vertical = 2.dp)
-                    )
-                }
-
-                // Top Controls: Mode Segmented Selector + Shot Simulation + Fullscreen Viewer Toggle
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween
+        isConstrained = isConstrained,
+        stickyDopeContent = {
+            uiState.displaySolution?.let { sol ->
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 2.dp),
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)),
+                    shadowElevation = 4.dp
                 ) {
-                    Box(modifier = Modifier.weight(1f)) {
-                        ModeSegmentedSelector(
-                            currentMode = uiState.displayMode,
-                            onSelectMode = { onAction(SniperUiAction.SetDisplayMode(it)) }
-                        )
-                    }
-                    androidx.compose.material3.IconButton(
-                        onClick = { onAction(SniperUiAction.TriggerShotSimulation) },
-                        modifier = Modifier.padding(start = 2.dp)
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 4.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        androidx.compose.material3.Icon(
-                            imageVector = com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons.Target,
-                            contentDescription = stringResource(R.string.sniper_simulate_shot_cd),
-                            tint = if (uiState.isSimulatingShotTof) {
-                                androidx.compose.material3.MaterialTheme.colorScheme.tertiary
-                            } else {
-                                androidx.compose.material3.MaterialTheme.colorScheme.primary
-                            }
-                        )
-                    }
-                    androidx.compose.material3.IconButton(
-                        onClick = { onAction(SniperUiAction.ToggleViewerExpanded) }
-                    ) {
-                        androidx.compose.material3.Icon(
-                            imageVector = if (uiState.isViewerExpanded) com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons.AspectRatio else com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons.ZoomOutMap,
-                            contentDescription = stringResource(
-                                if (uiState.isViewerExpanded) R.string.sniper_collapse_viewer_cd else R.string.sniper_expand_viewer_cd
-                            ),
-                            tint = androidx.compose.material3.MaterialTheme.colorScheme.primary
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(2.dp))
-
-                // Active Tactical Cockpit Dashboard (Dynamic weight(1f) — zero scrolling or clipping)
-                when (uiState.displayMode) {
-                    ReticleDisplayMode.RETICLE_VIEW -> {
-                        // High-Visibility Hero DOPE Readout (Elevation + Wind + Clicks + TOF/Vel)
-                        SniperElevationWindCard(
-                            solution = uiState.solution,
-                            energyUnit = uiState.energyUnit,
-                            isMetric = isMetric,
-                            isCompact = true,
-                            onTriggerFire = { onAction(SniperUiAction.TriggerShotSimulation) },
-                            isSimulatingShot = uiState.isSimulatingShotTof,
-                            modifier = Modifier.padding(bottom = 6.dp)
-                        )
-
-                        // Optical Scope Reticle View dynamically sized to remaining viewport height
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(1f)
-                                .padding(bottom = 4.dp)
-                        ) {
-                            ReticleScopeOrCardContent(
-                                uiState = uiState,
-                                isMetric = isMetric,
-                                onAction = onAction,
-                                onOpenReticlePicker = onOpenReticlePicker,
-                                modifier = Modifier.fillMaxSize()
+                        // Elevation Hold & Dial
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "▲ ${"%.1f".format(Locale.US, abs(sol.activeElevationAngle))} ${sol.angularUnit.name}",
+                                style = MaterialTheme.typography.labelMedium.withTabularDigits(),
+                                fontWeight = FontWeight.Black,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Spacer(Modifier.width(4.dp))
+                            Text(
+                                text = "(${abs(sol.dialClicksElevation)} clk)",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                    }
-                    ReticleDisplayMode.LARGE_DIAL_VIEW -> {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(1f)
-                                .padding(bottom = 4.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            SniperLargeTurretDialView(
-                                solution = uiState.solution,
-                                isMetric = isMetric,
-                                dialedElevationMil = uiState.dialedElevationMil,
-                                dialedWindageMil = uiState.dialedWindageMil,
-                                onUpdateDialedTurret = { elev, wind ->
-                                    onAction(SniperUiAction.UpdateDialedTurret(elev, wind))
-                                },
-                                modifier = Modifier.fillMaxWidth()
+
+                        // Wind Hold & Dial
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            val windDir = if (sol.activeWindageAvgAngle >= 0f) "◄" else "►"
+                            Text(
+                                text = "$windDir ${"%.1f".format(Locale.US, abs(sol.activeWindageAvgAngle))} ${sol.angularUnit.name}",
+                                style = MaterialTheme.typography.labelMedium.withTabularDigits(),
+                                fontWeight = FontWeight.Black,
+                                color = MaterialTheme.colorScheme.secondary
+                            )
+                            Spacer(Modifier.width(4.dp))
+                            Text(
+                                text = "(${abs(sol.dialClicksWindageAvg)} clk)",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                    }
-                    ReticleDisplayMode.RANGE_CARD_VIEW -> {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(1f)
-                                .padding(bottom = 4.dp)
-                        ) {
-                            MultiTargetRangeCardView(
-                                targets = uiState.rangeCardTargets,
-                                activeTargetId = uiState.activeTargetId,
-                                isMetric = isMetric,
-                                onSelectTarget = { targetId: String -> onAction(SniperUiAction.SelectRangeCardTarget(targetId)) },
-                                onDeleteTarget = { targetId: String -> onAction(SniperUiAction.DeleteRangeCardTarget(targetId)) },
-                                onAddTarget = { name: String, dist: Float, angle: Float ->
-                                    onAction(SniperUiAction.AddRangeCardTarget(name, dist, angle))
-                                },
-                                modifier = Modifier.fillMaxSize()
-                            )
-                        }
+
+                        // TOF
+                        Text(
+                            text = "${"%.2f".format(Locale.US, sol.flightTimeSeconds)}s",
+                            style = MaterialTheme.typography.labelSmall.withTabularDigits(),
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
                     }
                 }
             }
         },
+        viewerContent = {
+            Column(Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
+                if (!uiState.isViewerExpanded) {
+                    uiState.displaySolution?.let { sol ->
+                        TransonicWarningBanner(sol.transonicState, sol.remainingVelocityMach)
+                    }
+                    TacticalHeroDopeCard(uiState.displaySolution, isMetric,
+                        Modifier.padding(vertical = 4.dp), uiState.energyUnit)
+                }
+                val viewportModifier = Modifier.fillMaxWidth().weight(1f)
+                TacticalOpticContainer(uiState, isMetric, onAction, onOpenReticlePicker, viewportModifier, rangeCardDraft)
+                if (uiState.isViewerExpanded) {
+                    ExpandedGlassHudOverlay(
+                        targetDistDisplay = targetDistDisplay,
+                        unitSymbol = unitSymbol,
+                        windSpeedAverageMps = uiState.windBracket.speedAverageMps,
+                        windSpeedUnit = uiState.windSpeedUnit,
+                        onAdjustDistanceStep = { onAction(SniperUiAction.AdjustDistanceStep(it)) },
+                        onAdjustWindSpeedStep = { onAction(SniperUiAction.AdjustWindSpeedStep(it)) },
+                        onCollapse = { onAction(SniperUiAction.SetViewerExpanded(false)) },
+                        modifier = Modifier.fillMaxWidth(),
+                        isMetric = isMetric,
+                        onTriggerFire = { onAction(SniperUiAction.TriggerShotSimulation) },
+                        isSimulatingShot = uiState.isSimulatingShotTof,
+                        flightTimeSeconds = uiState.displaySolution?.flightTimeSeconds
+                    )
+                }
+            }
+        },
         controllerDeckContent = {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 14.dp)
-            ) {
-                // Bottom Input Deck (Docked Tactile Controls)
-                SniperInputDeck(
-                    activeTab = activeInputTab,
-                    onTabSelected = { activeInputTab = it },
-                    uiState = uiState,
-                    isMetric = isMetric,
-                    targetDistM = targetDistM,
-                    targetDistDisplay = targetDistDisplay,
-                    targetDistYards = targetDistYards,
-                    unitSymbol = unitSymbol,
-                    onAction = onAction,
-                    onOpenRangeInputSheet = onOpenRangeInputSheet,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
+            Column(Modifier.fillMaxWidth().padding(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                TacticalDualInputDeck(uiState, isMetric, targetDistM, targetDistDisplay, targetDistYards,
+                    unitSymbol, onAction, onOpenRangeInputSheet, onOpenWindSetupSheet)
+                TacticalFireEngagementBar(uiState.displaySolution?.flightTimeSeconds, uiState.isSimulatingShotTof,
+                    { onAction(SniperUiAction.TriggerShotSimulation) })
             }
         },
         modifier = modifier

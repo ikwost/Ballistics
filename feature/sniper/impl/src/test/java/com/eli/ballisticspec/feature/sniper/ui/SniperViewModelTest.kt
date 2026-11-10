@@ -701,4 +701,34 @@ class SniperViewModelTest {
         assertEquals(300f, state.rangeCardTargets[0].distanceMeters, 0.01f)
         assertEquals("te1", state.activeTargetId)
     }
+
+    @Test
+    fun `AdjustWindSpeedStep adjusts average wind speed and gust proportionally`() = runTest(testDispatcher) {
+        advanceUntilIdle()
+
+        val initialAvg = viewModel.uiState.value.windBracket.speedAverageMps
+        viewModel.onAction(SniperUiAction.AdjustWindSpeedStep(2.0f))
+        advanceUntilIdle()
+
+        val updatedState = viewModel.uiState.value
+        assertEquals(initialAvg + 2.0f, updatedState.windBracket.speedAverageMps, 0.01f)
+        assertEquals((initialAvg + 2.0f) * 1.4f, updatedState.windBracket.speedGustMps, 0.01f)
+    }
+
+    @Test
+    fun `InvertWindDirection flips clock hour by 180 degrees`() = runTest(testDispatcher) {
+        advanceUntilIdle()
+
+        viewModel.onAction(SniperUiAction.UpdateWindDirection(3.0f))
+        advanceUntilIdle()
+        assertEquals(3.0f, viewModel.uiState.value.windBracket.directionClockHour)
+
+        viewModel.onAction(SniperUiAction.InvertWindDirection)
+        advanceUntilIdle()
+        assertEquals(9.0f, viewModel.uiState.value.windBracket.directionClockHour)
+
+        viewModel.onAction(SniperUiAction.InvertWindDirection)
+        advanceUntilIdle()
+        assertEquals(3.0f, viewModel.uiState.value.windBracket.directionClockHour)
+    }
 }

@@ -353,7 +353,7 @@ fun BallisticTurretKnobCard(
         border = BorderStroke(1.dp, borderColor)
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
@@ -363,16 +363,16 @@ fun BallisticTurretKnobCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(4.dp))
 
             // Responsive Tactical Knob Ring
-            BoxWithConstraints(
+            val knobDiameter = 72.dp
+            val outlineColor = MaterialTheme.colorScheme.outlineVariant
+
+            Box(
                 modifier = Modifier.fillMaxWidth(),
                 contentAlignment = Alignment.Center
             ) {
-                val knobDiameter = (maxWidth * 0.65f).coerceIn(70.dp, 88.dp)
-                val outlineColor = MaterialTheme.colorScheme.outlineVariant
-
                 Box(
                     modifier = Modifier.size(knobDiameter),
                     contentAlignment = Alignment.Center

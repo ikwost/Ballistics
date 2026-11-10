@@ -8,6 +8,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,56 +20,44 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 /**
- * Adaptive tactical split-screen scaffold providing single-handed thumb zone ergonomics.
- *
- * Allocates all available dynamic viewport space ([Modifier.weight]) to the top [viewerContent]
- * so the reticle and turret views are never clipped or forced to scroll, while docking the bottom
- * [controllerDeckContent] at its natural wrapped height and uncomposing it when expanded.
+ * Keeps a bounded viewer independent of deck scrolling. In constrained windows the entire
+ * cockpit scrolls around a bounded viewer, so neither weighted region can consume zero height.
  */
 @Composable
 fun TacticalSplitScreenScaffold(
     isViewerExpanded: Boolean,
     viewerContent: @Composable () -> Unit,
     controllerDeckContent: @Composable () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isConstrained: Boolean = false,
+    stickyDopeContent: (@Composable () -> Unit)? = null
 ) {
-    Column(modifier = modifier.fillMaxSize()) {
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-        ) {
-            viewerContent()
-        }
-
-        AnimatedVisibility(
-            visible = !isViewerExpanded,
-            enter = fadeIn(
-                animationSpec = spring(stiffness = Spring.StiffnessMediumLow)
-            ) + expandVertically(
-                expandFrom = Alignment.Bottom,
-                animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioNoBouncy,
-                    stiffness = Spring.StiffnessMediumLow
-                )
-            ),
-            exit = fadeOut(
-                animationSpec = spring(stiffness = Spring.StiffnessMediumLow)
-            ) + shrinkVertically(
-                shrinkTowards = Alignment.Bottom,
-                animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioNoBouncy,
-                    stiffness = Spring.StiffnessMediumLow
-                )
-            )
-        ) {
-            Box(
+    val scrollState = androidx.compose.foundation.rememberScrollState()
+    if (isConstrained && !isViewerExpanded) {
+        val showSticky = scrollState.value > 100 && stickyDopeContent != null
+        Box(modifier = modifier.fillMaxSize()) {
+            Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .wrapContentHeight()
+                    .fillMaxSize()
+                    .verticalScroll(scrollState),
+                verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)
             ) {
-                controllerDeckContent()
+                Box(Modifier.fillMaxWidth().height(460.dp)) { viewerContent() }
+                if (!isViewerExpanded) controllerDeckContent()
             }
+            androidx.compose.animation.AnimatedVisibility(
+                visible = showSticky,
+                enter = androidx.compose.animation.fadeIn() + androidx.compose.animation.slideInVertically(),
+                exit = androidx.compose.animation.fadeOut() + androidx.compose.animation.slideOutVertically(),
+                modifier = Modifier.align(Alignment.TopCenter)
+            ) {
+                stickyDopeContent?.invoke()
+            }
+        }
+    } else {
+        Column(modifier = modifier.fillMaxSize()) {
+            Box(Modifier.weight(1f).fillMaxWidth()) { viewerContent() }
+            if (!isViewerExpanded) controllerDeckContent()
         }
     }
 }

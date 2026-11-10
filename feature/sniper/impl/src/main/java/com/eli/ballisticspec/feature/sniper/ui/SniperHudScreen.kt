@@ -8,6 +8,8 @@ import android.view.WindowManager
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
@@ -20,6 +22,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -28,9 +31,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.ballisticspec.core.model.ReticleIlluminationMode
 import com.eli.ballisticspec.core.model.TurretIncrement
+import com.eli.ballisticspec.core.model.WindReferenceMode
 import com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingUseCase
 import com.eli.ballisticspec.domain.util.UnitConverterUtil
 import com.eli.ballisticspec.feature.sniper.ui.components.AtmosphericSensorSheet
+import com.eli.ballisticspec.feature.sniper.ui.components.CompactPrsStageStrip
 import com.eli.ballisticspec.feature.sniper.ui.components.DensityAltitudeDialog
 import com.eli.ballisticspec.feature.sniper.ui.components.MirageWindGuideDialog
 import com.eli.ballisticspec.feature.sniper.ui.components.MovingTargetSpeedDialogContent
@@ -40,11 +45,11 @@ import com.eli.ballisticspec.feature.sniper.ui.components.SniperHudLandscapeLayo
 import com.eli.ballisticspec.feature.sniper.ui.components.SniperHudPortraitLayout
 import com.eli.ballisticspec.feature.sniper.ui.components.SniperHudTopAppBar
 import com.eli.ballisticspec.feature.sniper.ui.components.SniperNightVisionColorScheme
-import com.eli.ballisticspec.feature.sniper.ui.components.StickyTacticalHudHeader
 import com.eli.ballisticspec.feature.sniper.ui.components.TacticalToolsBottomSheet
 import com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingDialog
 import com.eli.ballisticspec.feature.sniper.ui.components.TrajectoryTruingDialog
 import com.eli.ballisticspec.feature.sniper.ui.components.WezSimulationSheet
+import com.eli.ballisticspec.feature.sniper.ui.components.WindSetupBottomSheet
 import org.koin.androidx.compose.koinViewModel
 import kotlin.math.roundToInt
 
@@ -102,11 +107,13 @@ fun SniperHudScreen(
     validateTrajectoryTruingUseCase: ValidateTrajectoryTruingUseCase? = null,
     modifier: Modifier = Modifier
 ) {
-    var showAtmosphericSheet by remember { mutableStateOf(false) }
-    var showWezSheet by remember { mutableStateOf(false) }
-    var showTacticalToolsSheet by remember { mutableStateOf(false) }
-    var showReticleDialog by remember { mutableStateOf(false) }
-    var showRangeInputSheet by remember { mutableStateOf(false) }
+    var showAtmosphericSheet by rememberSaveable { mutableStateOf(false) }
+    var showWezSheet by rememberSaveable { mutableStateOf(false) }
+    var showTacticalToolsSheet by rememberSaveable { mutableStateOf(false) }
+    var showReticleDialog by rememberSaveable { mutableStateOf(false) }
+    var showRangeInputSheet by rememberSaveable { mutableStateOf(false) }
+    var showWindSetupSheet by rememberSaveable { mutableStateOf(false) }
+    val rangeCardDraft = com.eli.ballisticspec.feature.sniper.ui.components.rememberRangeCardDraft()
 
     val isMetric = uiState.isMetric
     val targetDistM = uiState.targetInput.distanceMeters
@@ -121,6 +128,32 @@ fun SniperHudScreen(
         } else 0
     } else targetDistYards
     val unitSymbol = if (isMetric) "m" else "yd"
+
+    val view = LocalView.current
+    DisposableEffect(uiState.isNightVisionMode) {
+        if (!view.isInEditMode) {
+            var context = view.context
+            while (context is android.content.ContextWrapper) {
+                if (context is Activity) break
+                context = context.baseContext
+            }
+            val window = (context as? Activity)?.window
+            if (window != null) {
+                val insetsController = androidx.core.view.WindowCompat.getInsetsController(window, view)
+                val prevLightStatus = insetsController.isAppearanceLightStatusBars
+                if (uiState.isNightVisionMode) {
+                    insetsController.isAppearanceLightStatusBars = true
+                }
+                onDispose {
+                    insetsController.isAppearanceLightStatusBars = prevLightStatus
+                }
+            } else {
+                onDispose {}
+            }
+        } else {
+            onDispose {}
+        }
+    }
 
     MaterialTheme(
         colorScheme = if (uiState.isNightVisionMode) SniperNightVisionColorScheme else MaterialTheme.colorScheme
@@ -140,18 +173,28 @@ fun SniperHudScreen(
                 )
             }
         ) { innerPadding ->
-            val configuration = androidx.compose.ui.platform.LocalConfiguration.current
-            val isLandscape = configuration.screenWidthDp > 600 ||
-                configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
-
-            Box(
+            androidx.compose.foundation.layout.BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
+                val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+                val isLandscape = maxWidth > maxHeight && maxWidth >= 560.dp && fontScale < 1.5f
+                val isConstrained = !isLandscape && (maxHeight < 840.dp || maxWidth < 420.dp)
                 Column(modifier = Modifier.fillMaxSize()) {
-                    // Sticky Tactical HUD Header: PRS Stage Timer & Stage Target Switcher
-                    StickyTacticalHudHeader(
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(4.dp)
+                    ) {
+                        if (uiState.isCalculatingSolution && uiState.staleSolution == null && uiState.solution == null) {
+                            androidx.compose.material3.LinearProgressIndicator(
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                    }
+                    // Compact PRS Stage Strip: uncomposes when stageTargets.isEmpty() or in landscape to maximize vertical reticle space
+                    if (!uiState.isViewerExpanded && !isLandscape) CompactPrsStageStrip(
                         stageTargets = uiState.stageTargets,
                         activeStageTargetId = uiState.activeStageTargetId,
                         stageTimerSecondsRemaining = uiState.stageTimerSecondsRemaining,
@@ -171,7 +214,9 @@ fun SniperHudScreen(
                             unitSymbol = unitSymbol,
                             onAction = onAction,
                             onOpenRangeInputSheet = { showRangeInputSheet = true },
-                            onOpenReticlePicker = { showReticleDialog = true }
+                            onOpenReticlePicker = { showReticleDialog = true },
+                            onOpenWindSetupSheet = { showWindSetupSheet = true },
+                            rangeCardDraft = rangeCardDraft
                         )
                     } else {
                         SniperHudPortraitLayout(
@@ -183,7 +228,10 @@ fun SniperHudScreen(
                             unitSymbol = unitSymbol,
                             onAction = onAction,
                             onOpenRangeInputSheet = { showRangeInputSheet = true },
-                            onOpenReticlePicker = { showReticleDialog = true }
+                            onOpenReticlePicker = { showReticleDialog = true },
+                            onOpenWindSetupSheet = { showWindSetupSheet = true },
+                            rangeCardDraft = rangeCardDraft,
+                            isConstrained = isConstrained
                         )
                     }
                 }
@@ -362,11 +410,37 @@ fun SniperHudScreen(
                 TrajectoryTruingDialog(
                     profile = uiState.activeProfile,
                     currentDistanceMeters = uiState.targetInput.distanceMeters,
-                    turretIncrement = uiState.solution?.turretIncrement ?: TurretIncrement.MIL_TENTH,
+                    turretIncrement = (uiState.displaySolution ?: uiState.solution)?.turretIncrement ?: TurretIncrement.MIL_TENTH,
                     validateTruingUseCase = validateTrajectoryTruingUseCase,
                     onDismissRequest = { onAction(SniperUiAction.SetTruingDialogVisible(false)) },
                     onApplyTruedVelocity = { fps, save -> onAction(SniperUiAction.ApplyTruedVelocity(fps, save)) },
                     onApplyTruedBc = { bc, save -> onAction(SniperUiAction.ApplyTruedBc(bc, save)) }
+                )
+            }
+
+            // Tactical Wind Setup Bottom Sheet
+            if (showWindSetupSheet) {
+                WindSetupBottomSheet(
+                    windBracket = uiState.windBracket,
+                    windSpeedUnit = uiState.windSpeedUnit,
+                    windReferenceMode = uiState.windReferenceMode,
+                    isWindDirectionLocked = uiState.isWindDirectionLocked,
+                    aerodynamicJumpMil = uiState.aerodynamicJumpMil,
+                    onWindDirectionChanged = { onAction(SniperUiAction.UpdateWindDirection(it)) },
+                    onWindSpeedChanged = { avg, gust ->
+                        onAction(SniperUiAction.UpdateWindSpeed(averageMps = avg, gustMps = gust))
+                    },
+                    onToggleReferenceMode = {
+                        val next = if (uiState.windReferenceMode == WindReferenceMode.DIRECTION_OF_FIRE) {
+                            WindReferenceMode.COMPASS_NORTH
+                        } else {
+                            WindReferenceMode.DIRECTION_OF_FIRE
+                        }
+                        onAction(SniperUiAction.SetWindReferenceMode(next))
+                    },
+                    onToggleWindLock = { onAction(SniperUiAction.SetWindDirectionLocked(it)) },
+                    onOpenMirageGuide = { onAction(SniperUiAction.SetMirageDialogVisible(true)) },
+                    onDismiss = { showWindSetupSheet = false }
                 )
             }
         }

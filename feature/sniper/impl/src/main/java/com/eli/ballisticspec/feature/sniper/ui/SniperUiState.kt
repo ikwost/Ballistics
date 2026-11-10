@@ -40,6 +40,8 @@ data class SniperUiState(
     val atmosphere: AtmosphericConditions = AtmosphericConditions.standardSeaLevel(),
     val zeroConditions: ZeroConditions = ZeroConditions(),
     val solution: SniperFiringSolution? = null,
+    val staleSolution: SniperFiringSolution? = null,
+    val isCalculatingSolution: Boolean = false,
     val reticleDefinitions: List<ReticleDefinition> = emptyList(),
     val selectedReticle: ReticleDefinition? = null,
     val displayMode: ReticleDisplayMode = ReticleDisplayMode.RETICLE_VIEW,
@@ -104,11 +106,16 @@ data class SniperUiState(
     val showDensityAltitudeDialog: Boolean = false,
     val densityAltitudeRejection: DensityAltitudeRejection? = null,
     val showMovingTargetDialog: Boolean = false
-)
+) {
+    val displaySolution: SniperFiringSolution?
+        get() = solution ?: staleSolution
+}
 
 sealed interface SniperUiAction {
     data class UpdateDistance(val distanceMeters: Float) : SniperUiAction
     data class AdjustDistanceStep(val deltaMeters: Float) : SniperUiAction
+    data class AdjustWindSpeedStep(val deltaMps: Float) : SniperUiAction
+    object InvertWindDirection : SniperUiAction
     data class UpdateLookAngle(val degrees: Float) : SniperUiAction
     data class UpdateCantAngle(val degrees: Float) : SniperUiAction
     data class UpdateAzimuthHeading(val degrees: Float) : SniperUiAction
