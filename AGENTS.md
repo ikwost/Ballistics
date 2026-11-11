@@ -107,6 +107,12 @@ intents:
     data_uri: "app://settings"
     target_route: "AppDestinations.Settings"
 
+  - id: "intent_deeplink_match"
+    action: "android.intent.action.VIEW"
+    component: "com.eli.ballisticspec/.MainActivity"
+    data_uri: "app://match"
+    target_route: "AppDestinations.MatchManagement"
+
 file_provider_spec:
   authority: "com.eli.ballisticspec.fileprovider"
   paths:

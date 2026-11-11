@@ -170,6 +170,8 @@ object SniperBallisticsSolver {
         checkActive = {}
     )
 
+    private val localRk4Buffer = ThreadLocal.withInitial { Rk4TrajectoryBuffer() }
+
     internal fun solveCancellable(
         dragModel: DragModel,
         ballisticCoefficient: Float,
@@ -191,12 +193,15 @@ object SniperBallisticsSolver {
         checkActive: () -> Unit
     ): SniperFiringSolution {
         checkActive()
+        require(targetInput.distanceMeters.isFinite() && targetInput.distanceMeters > 0f) {
+            "Target distance must be finite and positive"
+        }
         val bc = ballisticCoefficient.coerceIn(0.01f, 1.50f)
         val sightHeightMeters = totalSightHeightInches.coerceIn(0.1f, 10.0f) * INCH_TO_METER
         val bulletMassKg = bulletWeightGrains.coerceIn(10f, 1000f) * GRAIN_TO_KG
 
         // 1. Powder Temperature Velocity Shift
-        val deltaTempF = (currentAtmosphere.temperatureCelsius - zeroConditions.temperatureCelsius) * 1.8f
+        val deltaTempF = (currentAtmosphere.temperatureCelsius - zeroConditions.zeroPowderTempCelsius) * 1.8f
         val velocityShiftFps = deltaTempF * powderTempSensitivityFpsPerF
         val velocityShiftMps = UnitConverterUtil.fpsToMps(velocityShiftFps)
         val liveV0Mps = (calibratedMuzzleVelocityMps + velocityShiftMps).coerceIn(100f, 2000f)
@@ -215,7 +220,8 @@ object SniperBallisticsSolver {
             sightHeightMeters = sightHeightMeters,
             level = com.eli.ballisticspec.core.model.ZeroingLevel.SIMPLE,
             zeroTemperatureCelsius = zeroConditions.temperatureCelsius,
-            zeroStationPressureHpa = zeroConditions.stationPressureHpa
+            zeroStationPressureHpa = zeroConditions.stationPressureHpa,
+            zeroPowderTempCelsius = zeroConditions.zeroPowderTempCelsius
         )
         val boreVector = VectorBallisticsEngine.solveBoreVectorAtDryZeroAtmosphereCancellable(
             zeroParams = zeroParams,
@@ -232,12 +238,9 @@ object SniperBallisticsSolver {
         val sinLook = sin(lookAngleRad)
 
         // 5. Numerical Trajectory Integration (Live Conditions via RK4)
-        require(targetInput.distanceMeters.isFinite() && targetInput.distanceMeters > 0f) {
-            "Target distance must be finite and positive"
-        }
         val targetDistM = targetInput.distanceMeters.coerceAtLeast(1.0f)
         val dt = 0.0005 // 0.5 ms step size
-        val buf = Rk4TrajectoryBuffer()
+        val buf = localRk4Buffer.get()
         buf.reset(
             0.0,
             -sightHeightMeters.toDouble(),

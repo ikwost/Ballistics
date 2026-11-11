@@ -28,10 +28,18 @@ class HitFactorViewModel(
         initialShotsCount: Int = 0,
         sessionId: String? = null
     ) {
-        if (_uiState.value is HitFactorUiState.Ready) return
-
         val timerTime = initialTimeSeconds.takeIf { it.isFinite() && it > 0.0 }
         val normalizedTime = timerTime?.let { roundToTwoDecimals(it.coerceIn(0.01, 999.99)) } ?: 5.00
+        val expectedInitialTimerSeconds = timerTime?.let { normalizedTime }
+        val currentState = _uiState.value
+        if (currentState is HitFactorUiState.Ready &&
+            currentState.initialTimerSeconds == expectedInitialTimerSeconds &&
+            currentState.initialShotsCount == initialShotsCount &&
+            currentState.sessionId == sessionId
+        ) {
+            return
+        }
+
         val initialScore = useCases.calculateHitFactor(
             powerFactor = ScoringPowerFactor.MINOR,
             aHits = initialShotsCount,
@@ -48,7 +56,7 @@ class HitFactorViewModel(
             score = initialScore,
             rawTimeString = String.format(Locale.US, "%.2f", normalizedTime),
             initialShotsCount = initialShotsCount,
-            initialTimerSeconds = timerTime?.let { normalizedTime },
+            initialTimerSeconds = expectedInitialTimerSeconds,
             sessionId = sessionId,
             tacticalAnalysis = tactical,
             isTacticalExpanded = false
@@ -65,26 +73,28 @@ class HitFactorViewModel(
             is HitFactorUiAction.SetStageTime -> {
                 if (!action.timeSeconds.isFinite()) return
                 val clamped = roundToTwoDecimals(action.timeSeconds.coerceIn(0.01, 999.99))
+                val recalculated = recalculateScore(currentState.score.copy(stageTimeSeconds = clamped))
                 _uiState.update {
                     currentState.copy(
-                        score = recalculateScore(currentState.score.copy(stageTimeSeconds = clamped)),
+                        score = recalculated,
                         rawTimeString = String.format(Locale.US, "%.2f", clamped),
-                        tacticalAnalysis = useCases.calculateTacticalBreakEven(currentState.score.copy(stageTimeSeconds = clamped))
+                        tacticalAnalysis = useCases.calculateTacticalBreakEven(recalculated)
                     )
                 }
             }
             is HitFactorUiAction.SetRawTimeString -> {
                 val parsed = action.rawString.replace(',', '.').toDoubleOrNull()
                 val updatedTime = if (parsed != null && parsed.isFinite() && parsed >= 0.0) {
-                    roundToTwoDecimals(parsed.coerceIn(0.0, 999.99))
+                    if (parsed > 0.0) roundToTwoDecimals(parsed.coerceIn(0.01, 999.99)) else 0.0
                 } else {
                     currentState.score.stageTimeSeconds
                 }
+                val recalculated = recalculateScore(currentState.score.copy(stageTimeSeconds = updatedTime))
                 _uiState.update {
                     currentState.copy(
-                        score = recalculateScore(currentState.score.copy(stageTimeSeconds = updatedTime)),
+                        score = recalculated,
                         rawTimeString = action.rawString,
-                        tacticalAnalysis = useCases.calculateTacticalBreakEven(currentState.score.copy(stageTimeSeconds = updatedTime))
+                        tacticalAnalysis = useCases.calculateTacticalBreakEven(recalculated)
                     )
                 }
             }

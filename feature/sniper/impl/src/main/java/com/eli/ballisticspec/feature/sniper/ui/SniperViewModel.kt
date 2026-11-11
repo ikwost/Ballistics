@@ -16,6 +16,7 @@ import com.eli.ballisticspec.domain.usecase.SimulateWezHitProbabilityUseCase
 import com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingUseCase
 import com.eli.ballisticspec.domain.repository.UserSettingsRepository
 import com.eli.ballisticspec.domain.util.SniperBallisticsSolver
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -26,6 +27,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -51,6 +53,8 @@ class SniperViewModel(
 
     internal val _uiState = MutableStateFlow(SniperUiState())
     val uiState: StateFlow<SniperUiState> = _uiState.asStateFlow()
+    internal val _stopwatchElapsedSeconds = MutableStateFlow(0f)
+    val stopwatchElapsedSeconds: StateFlow<Float> = _stopwatchElapsedSeconds.asStateFlow()
     internal val densityAltitudeCoordinator = DensityAltitudeCoordinator(_uiState)
     internal val truingProfileSave = TruingProfileSaveCoordinator(
         viewModelScope, targetRepository, appSnackbarManager
@@ -76,7 +80,7 @@ class SniperViewModel(
 
     init {
         // Load vector reticles
-        val reticles = getReticleDefinitionsUseCase()
+        val reticles = getReticleDefinitionsUseCase().toImmutableList()
         _uiState.update {
             it.copy(
                 reticleDefinitions = reticles,
@@ -87,7 +91,7 @@ class SniperViewModel(
         // Observe independent display preferences without changing canonical inputs
         if (userSettingsRepository != null) {
             viewModelScope.launch {
-                userSettingsRepository.userSettings.collect { settings ->
+                userSettingsRepository.userSettings.distinctUntilChanged().collect { settings ->
                     _uiState.update {
                         it.copy(
                             isMetric = settings.unitPreferences.isMetricDistance,
@@ -104,7 +108,7 @@ class SniperViewModel(
 
         // Observe active rifle/ammo profile
         viewModelScope.launch {
-            observeActiveProfileUseCase().collect { profile ->
+            observeActiveProfileUseCase().distinctUntilChanged().collect { profile ->
                 truingProfileSave.invalidate()
                 updateStopwatchInputs { current ->
                     val zeroDistMeters = if (profile != null) {
@@ -114,7 +118,8 @@ class SniperViewModel(
                     val zeroConditions = ZeroConditions(
                         zeroDistanceMeters = zeroDistMeters,
                         temperatureCelsius = profile?.zeroTemperatureCelsius ?: 15.0f,
-                        stationPressureHpa = profile?.zeroPressureHpa ?: 1013.25f
+                        stationPressureHpa = profile?.zeroPressureHpa ?: 1013.25f,
+                        zeroPowderTempCelsius = profile?.zeroPowderTempCelsius ?: (profile?.zeroTemperatureCelsius ?: 15.0f)
                     )
 
                     val activeReticle = reticles.find { it.id == profile?.defaultReticleId }
@@ -207,8 +212,58 @@ class SniperViewModel(
         if (blePeripheralRepository != null) {
             viewModelScope.launch {
                 blePeripheralRepository.liveData.collect { bleData ->
-                    val rangeMeters = bleData?.targetRangeMeters ?: return@collect
-                    if (!validRange(rangeMeters)) return@collect
+                    if (bleData == null) return@collect
+                    val press = bleData.stationPressureHpa
+                    val temp = bleData.temperatureCelsius
+                    val hum = bleData.humidityPercent
+                    val wind = bleData.windSpeedMps
+                    val hasPress = press != null && press.isFinite() && press > 0f
+                    val hasTemp = temp != null && temp.isFinite()
+                    val hasHum = hum != null && hum.isFinite() && hum in 0f..100f
+                    val hasWind = wind != null && wind.isFinite() && wind >= 0f
+                    val hasEnvOrWind = hasPress || hasTemp || hasHum || hasWind
+                    if (hasEnvOrWind) {
+                        _uiState.update { current ->
+                            val newPress = if (press != null && hasPress) press else current.atmosphere.stationPressureHpa
+                            val newTemp = if (temp != null && hasTemp) temp else current.atmosphere.temperatureCelsius
+                            val newHum = if (hum != null && hasHum) hum else current.atmosphere.relativeHumidityPercent
+                            val updatedAtmo = if (hasPress || hasTemp || hasHum) {
+                                SniperBallisticsSolver.computeAtmosphere(
+                                    stationPressureHpa = newPress,
+                                    temperatureCelsius = newTemp,
+                                    relativeHumidityPercent = newHum
+                                )
+                            } else current.atmosphere
+                            val updatedWind = if (wind != null && hasWind) {
+                                val avg = wind.coerceIn(0f, 35f)
+                                current.windBracket.copy(
+                                    speedAverageMps = avg,
+                                    speedGustMps = maxOf(current.windBracket.speedGustMps, (avg * 1.4f).coerceIn(0f, 50f))
+                                )
+                            } else current.windBracket
+                            if (hasWind && current.activeTargetId == null) {
+                                globalWindBracket = updatedWind
+                            }
+                            current.copy(
+                                atmosphere = updatedAtmo,
+                                pressureProvenance = if (hasPress) DataProvenance.BLE_PERIPHERAL else current.pressureProvenance,
+                                temperatureProvenance = if (hasTemp) DataProvenance.BLE_PERIPHERAL else current.temperatureProvenance,
+                                humidityProvenance = if (hasHum) DataProvenance.BLE_PERIPHERAL else current.humidityProvenance,
+                                windBracket = updatedWind,
+                                windProvenance = if (hasWind) DataProvenance.BLE_PERIPHERAL else current.windProvenance
+                            )
+                        }
+                    }
+
+                    val rangeMeters = bleData.targetRangeMeters
+                    if (rangeMeters == null) {
+                        if (hasEnvOrWind) recalculateSolution()
+                        return@collect
+                    }
+                    if (!validRange(rangeMeters)) {
+                        if (hasEnvOrWind) recalculateSolution()
+                        return@collect
+                    }
                     val state = _uiState.value
                     val targets = state.rangeCardTargets
                     if (targets.isNotEmpty()) {
@@ -219,7 +274,7 @@ class SniperViewModel(
                         // 1. Populate distanceMeters of the active row
                         val updatedTargets = targets.mapIndexed { idx, t ->
                             if (idx == validIdx) t.copy(distanceMeters = rangeMeters) else t
-                        }
+                        }.toImmutableList()
 
                         // 2. Auto-advance active selection to next target:
                         // activeIndex = min(activeIndex + 1, totalTargets - 1)
@@ -260,7 +315,7 @@ class SniperViewModel(
                     updateStopwatchInputs { state ->
                         val updated = state.rangeCardTargets.map {
                             if (it.id == activeId) it.copy(distanceMeters = action.distanceMeters) else it
-                        }
+                        }.toImmutableList()
                         state.copy(
                             rangeCardTargets = updated,
                             targetInput = state.targetInput.copy(distanceMeters = action.distanceMeters)
@@ -278,7 +333,7 @@ class SniperViewModel(
                     _uiState.update { state ->
                         val updated = state.rangeCardTargets.map {
                             if (it.id == activeId) it.copy(lookAngleDegrees = action.degrees) else it
-                        }
+                        }.toImmutableList()
                         state.copy(
                             rangeCardTargets = updated,
                             targetInput = state.targetInput.copy(lookAngleDegrees = action.degrees)
@@ -333,7 +388,7 @@ class SniperViewModel(
                     isSimulatingShotTof = false,
                     aerodynamicJumpMil = 0f,
                     wezSimulationResult = null,
-                    rangeCardTargets = current.rangeCardTargets.map { it.copy(solution = null) }
+                    rangeCardTargets = current.rangeCardTargets.map { it.copy(solution = null) }.toImmutableList()
                 )
             }
         }
@@ -377,7 +432,7 @@ class SniperViewModel(
                             null
                         }
                         target.copy(solution = cardSolution)
-                    }
+                    }.toImmutableList()
 
                     _uiState.update { current ->
                         if (generation == calculationGeneration && hasSameCalculationInputs(current, state)) {
@@ -403,7 +458,7 @@ class SniperViewModel(
                                 isCalculatingSolution = false,
                                 aerodynamicJumpMil = 0f,
                                 wezSimulationResult = null,
-                                rangeCardTargets = current.rangeCardTargets.map { it.copy(solution = null) }
+                                rangeCardTargets = current.rangeCardTargets.map { it.copy(solution = null) }.toImmutableList()
                             )
                         } else {
                             current

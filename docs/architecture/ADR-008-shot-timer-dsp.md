@@ -5,6 +5,8 @@ description: Records the ADR-008 architecture decision and its implementation co
 tags: [architecture, decision]
 sources:
   - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerScreen.kt
+  - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/AudioCaptureManager.kt
+  - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt
 status: stable
 ---
 

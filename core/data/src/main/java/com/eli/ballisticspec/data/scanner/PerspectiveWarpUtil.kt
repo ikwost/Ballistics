@@ -33,19 +33,28 @@ internal data class PerspectiveWarpPlan(
 object PerspectiveWarpUtil {
 
     private fun requireOrderedConvexQuad(quad: PerspectiveQuad) {
-        val points = listOf(quad.topLeft, quad.topRight, quad.bottomRight, quad.bottomLeft)
-        require(points.all { it.x.isFinite() && it.y.isFinite() }) { "Crop corners must be finite" }
-        val crosses = points.indices.map { index ->
-            val p0 = points[index]
-            val p1 = points[(index + 1) % points.size]
-            val p2 = points[(index + 2) % points.size]
-            val x1 = p1.x.toDouble() - p0.x.toDouble()
-            val y1 = p1.y.toDouble() - p0.y.toDouble()
-            val x2 = p2.x.toDouble() - p1.x.toDouble()
-            val y2 = p2.y.toDouble() - p1.y.toDouble()
-            x1 * y2 - y1 * x2
-        }
-        require(crosses.all { it > 0.0 } || crosses.all { it < 0.0 }) {
+        val tl = quad.topLeft
+        val tr = quad.topRight
+        val br = quad.bottomRight
+        val bl = quad.bottomLeft
+        require(
+            tl.x.isFinite() && tl.y.isFinite() &&
+                tr.x.isFinite() && tr.y.isFinite() &&
+                br.x.isFinite() && br.y.isFinite() &&
+                bl.x.isFinite() && bl.y.isFinite()
+        ) { "Crop corners must be finite" }
+
+        val tlX = tl.x.toDouble(); val tlY = tl.y.toDouble()
+        val trX = tr.x.toDouble(); val trY = tr.y.toDouble()
+        val brX = br.x.toDouble(); val brY = br.y.toDouble()
+        val blX = bl.x.toDouble(); val blY = bl.y.toDouble()
+
+        val c0 = (trX - tlX) * (brY - trY) - (trY - tlY) * (brX - trX)
+        val c1 = (brX - trX) * (blY - brY) - (brY - trY) * (blX - brX)
+        val c2 = (blX - brX) * (tlY - blY) - (blY - brY) * (tlX - blX)
+        val c3 = (tlX - blX) * (trY - tlY) - (tlY - blY) * (trX - tlX)
+
+        require((c0 > 0.0 && c1 > 0.0 && c2 > 0.0 && c3 > 0.0) || (c0 < 0.0 && c1 < 0.0 && c2 < 0.0 && c3 < 0.0)) {
             "Crop corners must form an ordered, strictly convex quadrilateral"
         }
     }

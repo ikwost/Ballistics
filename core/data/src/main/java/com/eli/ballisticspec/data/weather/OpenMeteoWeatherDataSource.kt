@@ -20,13 +20,18 @@ import java.net.UnknownHostException
  * WeatherRepository implementation using the free, keyless Open-Meteo REST API.
  */
 class OpenMeteoWeatherDataSource(
-    private val json: Json = Json { ignoreUnknownKeys = true }
+    private val json: Json = Json { ignoreUnknownKeys = true },
+    private val defaultLatitude: Double = 31.7683,
+    private val defaultLongitude: Double = 35.2137
 ) : WeatherRepository {
 
     override suspend fun fetchCurrentAtmosphericData(
         latitude: Double,
         longitude: Double
     ): Result<AtmosphericConditions, DataError.Network> = withContext(Dispatchers.IO) {
+        if (!latitude.isFinite() || !longitude.isFinite() || latitude !in -90.0..90.0 || longitude !in -180.0..180.0) {
+            return@withContext Result.Error(DataError.Network.UNKNOWN)
+        }
         val urlString = "https://api.open-meteo.com/v1/forecast?" +
                 "latitude=$latitude&longitude=$longitude" +
                 "&current=temperature_2m,relative_humidity_2m,surface_pressure,wind_speed_10m,wind_direction_10m"

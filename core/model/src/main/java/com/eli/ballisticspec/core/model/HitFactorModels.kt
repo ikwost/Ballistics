@@ -23,19 +23,35 @@ data class HitFactorScore(
     val procedurals: Int = 0,
     val stageTimeSeconds: Double = 0.0
 ) {
+    val aPointsLong: Long
+        get() = aHits.toLong().coerceAtLeast(0L) * 5L
+
+    val cPointsLong: Long
+        get() = cHits.toLong().coerceAtLeast(0L) * (if (powerFactor == ScoringPowerFactor.MAJOR) 4L else 3L)
+
+    val dPointsLong: Long
+        get() = dHits.toLong().coerceAtLeast(0L) * (if (powerFactor == ScoringPowerFactor.MAJOR) 2L else 1L)
+
+    val missPenaltiesLong: Long
+        get() = misses.toLong().coerceAtLeast(0L) * 10L
+
+    val noShootPenaltiesLong: Long
+        get() = noShoots.toLong().coerceAtLeast(0L) * 10L
+
+    val proceduralPenaltiesLong: Long
+        get() = procedurals.toLong().coerceAtLeast(0L) * 10L
+
     private val totalHitsLong: Long
-        get() = aHits.toLong() + cHits + dHits
+        get() = aHits.toLong().coerceAtLeast(0L) + cHits.toLong().coerceAtLeast(0L) + dHits.toLong().coerceAtLeast(0L)
 
     private val totalShotsLong: Long
-        get() = totalHitsLong + misses
+        get() = totalHitsLong + misses.toLong().coerceAtLeast(0L)
 
     private val grossPointsLong: Long
-        get() = aHits.toLong() * 5L +
-            cHits.toLong() * (if (powerFactor == ScoringPowerFactor.MAJOR) 4L else 3L) +
-            dHits.toLong() * (if (powerFactor == ScoringPowerFactor.MAJOR) 2L else 1L)
+        get() = aPointsLong + cPointsLong + dPointsLong
 
     private val totalPenaltiesLong: Long
-        get() = (misses.toLong() + noShoots + procedurals) * 10L
+        get() = missPenaltiesLong + noShootPenaltiesLong + proceduralPenaltiesLong
 
     private val rawPointsLong: Long
         get() = maxOf(0L, grossPointsLong - totalPenaltiesLong)
@@ -62,7 +78,7 @@ data class HitFactorScore(
         get() = maxPossiblePointsLong.toScoreInt()
 
     val hitFactor: Double
-        get() = if (stageTimeSeconds > 0.0) rawPointsLong / stageTimeSeconds else 0.0
+        get() = if (stageTimeSeconds.isFinite() && stageTimeSeconds >= 0.01) rawPointsLong / stageTimeSeconds else 0.0
 
     val accuracyPercentage: Double
         get() = if (totalShotsLong > 0L) (totalHitsLong.toDouble() / totalShotsLong) * 100.0 else 0.0

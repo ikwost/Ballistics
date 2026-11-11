@@ -1,5 +1,6 @@
 package com.eli.ballisticspec.feature.sniper.ui
 
+import androidx.compose.runtime.Immutable
 import com.eli.ballisticspec.core.model.EnergyUnit
 import com.eli.ballisticspec.core.model.TemperatureUnit
 import com.eli.ballisticspec.core.model.PressureUnit
@@ -14,6 +15,9 @@ import com.eli.ballisticspec.core.model.SniperTargetInput
 import com.eli.ballisticspec.core.model.WindBracket
 import com.eli.ballisticspec.core.model.WindSpeedUnit
 import com.eli.ballisticspec.core.model.ZeroConditions
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 
 enum class ReticleDisplayMode {
     RETICLE_VIEW,
@@ -26,13 +30,18 @@ enum class DataProvenance {
     INTERNET_WEATHER,
     DEVICE_BLE,
     PHONE_SENSOR,
-    CALCULATED_TOOL
+    CALCULATED_TOOL;
+
+    companion object {
+        val BLE_PERIPHERAL: DataProvenance get() = DEVICE_BLE
+    }
 }
 
 typealias WindReferenceMode = com.eli.ballisticspec.core.model.WindReferenceMode
 
 enum class DensityAltitudeRejection { InvalidInput, InvalidHumidity, UnsupportedCombination }
 
+@Immutable
 data class SniperUiState(
     val activeProfile: ShootingProfile? = null,
     val targetInput: SniperTargetInput = SniperTargetInput(),
@@ -42,7 +51,7 @@ data class SniperUiState(
     val solution: SniperFiringSolution? = null,
     val staleSolution: SniperFiringSolution? = null,
     val isCalculatingSolution: Boolean = false,
-    val reticleDefinitions: List<ReticleDefinition> = emptyList(),
+    val reticleDefinitions: List<ReticleDefinition> = persistentListOf(),
     val selectedReticle: ReticleDefinition? = null,
     val displayMode: ReticleDisplayMode = ReticleDisplayMode.RETICLE_VIEW,
     val isSensorLocked: Boolean = false,
@@ -52,7 +61,7 @@ data class SniperUiState(
     val weatherErrorMessage: UiText? = null,
 
     // Phase 2: Multi-Target Cards & SFP Magnification
-    val rangeCardTargets: List<RangeCardTarget> = emptyList(),
+    val rangeCardTargets: List<RangeCardTarget> = persistentListOf(),
     val activeTargetId: String? = null,
     val scopeMagnification: Float = 10.0f,
 
@@ -72,7 +81,7 @@ data class SniperUiState(
     val isStageTimerRunning: Boolean = false,
 
     // Phase 5: PRS Stage Targets, Truing, Milling & Telemetry
-    val stageTargets: List<com.eli.ballisticspec.core.model.StageTarget> = listOf(
+    val stageTargets: List<com.eli.ballisticspec.core.model.StageTarget> = persistentListOf(
         com.eli.ballisticspec.core.model.StageTarget(id = "T1", name = "T1: 350m", distanceMeters = 350f),
         com.eli.ballisticspec.core.model.StageTarget(id = "T2", name = "T2: 500m", distanceMeters = 500f),
         com.eli.ballisticspec.core.model.StageTarget(id = "T3", name = "T3: 650m", distanceMeters = 650f)
@@ -109,6 +118,15 @@ data class SniperUiState(
 ) {
     val displaySolution: SniperFiringSolution?
         get() = solution ?: staleSolution
+
+    val immutableReticleDefinitions: ImmutableList<ReticleDefinition>
+        get() = reticleDefinitions as? ImmutableList<ReticleDefinition> ?: reticleDefinitions.toImmutableList()
+
+    val immutableRangeCardTargets: ImmutableList<RangeCardTarget>
+        get() = rangeCardTargets as? ImmutableList<RangeCardTarget> ?: rangeCardTargets.toImmutableList()
+
+    val immutableStageTargets: ImmutableList<com.eli.ballisticspec.core.model.StageTarget>
+        get() = stageTargets as? ImmutableList<com.eli.ballisticspec.core.model.StageTarget> ?: stageTargets.toImmutableList()
 }
 
 sealed interface SniperUiAction {

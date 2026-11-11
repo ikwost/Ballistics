@@ -59,4 +59,27 @@ data class TargetAnalysisEntity(
     val ssfElevation: Float = 1.0f,
     val ssfWindage: Float = 1.0f,
     @ColumnInfo(defaultValue = "NULL") val normalizedProfileTitle: String? = null
-)
+) {
+    fun resolvedDistanceUnit(): com.eli.ballisticspec.core.model.DistanceUnit =
+        if (isSession) com.eli.ballisticspec.core.model.DistanceUnit.YARDS
+        else com.eli.ballisticspec.core.model.DistanceUnit.fromValue(distanceUnitName)
+
+    fun resolvedVelocityUnit(): com.eli.ballisticspec.core.model.VelocityUnit =
+        com.eli.ballisticspec.core.model.VelocityUnit.fromValue(velocityUnitName)
+
+    fun distanceIn(targetUnit: com.eli.ballisticspec.core.model.DistanceUnit): Float =
+        convertDistanceValue(distanceYards, resolvedDistanceUnit(), targetUnit)
+
+    fun zeroDistanceIn(targetUnit: com.eli.ballisticspec.core.model.DistanceUnit): Float =
+        convertDistanceValue(zeroDistanceYards, resolvedDistanceUnit(), targetUnit)
+
+    private fun convertDistanceValue(
+        value: Float,
+        from: com.eli.ballisticspec.core.model.DistanceUnit,
+        to: com.eli.ballisticspec.core.model.DistanceUnit
+    ): Float = when {
+        from == to -> value
+        from == com.eli.ballisticspec.core.model.DistanceUnit.YARDS -> value * 0.9144f
+        else -> value / 0.9144f
+    }
+}

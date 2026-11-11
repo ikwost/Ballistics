@@ -12,12 +12,12 @@ status: stable
 # UI navigation
 
 - **Navigation3 Assembly & ViewModel Scoping ([ADR-007](ADR-007-navigation3-architecture.md), `APP-16`):**
-  - `:app` owns `NavDisplay`, `entryProvider`, and the saved back stack using serializable `NavKey` destinations exposed by feature API modules.
-  - `NavDisplay` declares no entry decorators (`koin-compose-navigation3` is on the classpath but unused), so `koinViewModel()` resolves against the Activity `ViewModelStore`—ViewModels outlive popped entries and are reused on re-entry (`AddProfileScreen` passes `koinViewModel(key = ...)` by profile ID as a workaround).
+  - `:app` owns `NavDisplay`, `entryProvider`, and the saved back stack using serializable `NavKey` destinations implementing `AppDestination` (`AppNavigator.goTo(destination: AppDestination)`).
+  - `NavDisplay` configures `rememberSaveableStateHolderNavEntryDecorator()` and `rememberViewModelStoreNavEntryDecorator()`, and resolves `BallisticTableViewModel` lazily inside `entry<AppDestinations.BallisticTable>` (`AddProfileScreen` continues to key `koinViewModel(key = ...)` by profile ID).
   - The navigation drawer closes via legacy `androidx.activity.compose.BackHandler` and pops back to Target Analysis before pushing a selected destination, while `NavDisplay` handles predictive pop transitions (verify predictive-back, modal, dirty-form, and picker behavior on a device before changing gestures).
 - **Deep Link Contract & Resolver Grammar (`APP-20`):**
   - `MainActivity` exports a `BROWSABLE` intent filter for the generic `app` scheme, so routes remain strictly navigation-only and ignore intent extras.
-  - `AppDestinations.fromIntentOrNull` matches raw `dataString` against 24 exact spellings (`app://token` and `app://token/` for `ballistics`, `target`, `timer`, `shottimer`, `hitfactor`, `scoring`, `sniper`, `favorites`, `profiles`, `settings`, `match`, `matches`; the 7 URIs in [AGENTS.md](../../AGENTS.md) are canonical examples, and `match`/`matches` open [Match Management](../features/match-management.md)).
+  - `AppDestinations.fromIntentOrNull` matches raw `dataString` against 24 exact spellings (`app://token` and `app://token/` for `ballistics`, `target`, `timer`, `shottimer`, `hitfactor`, `scoring`, `sniper`, `favorites`, `profiles`, `settings`, `match`, `matches`; the 8 URIs in [AGENTS.md](../../AGENTS.md) are canonical examples, including `app://match` for [Match Management](../features/match-management.md)).
   - Rejects case variants, whitespace, foreign schemes, userinfo, ports, non-root paths, backslashes, percent encodings, opaque URIs, and queries/fragments without normalization. Unmatched/null input returns `null` (`fromIntent` falls back to Target Analysis; active unknown intents emit no navigation event; `hitfactor`/`scoring` construct default Hit Factor payloads).
   - `verify_docs.ps1` parses the restricted one-line `when (data)` literal grammar and `else -> null` fallback statically; `MainActivityViewModelTest` tests resolver/event logic only, not OS intent delivery or warm start.
 - **Cross-Feature Route Handoffs (`APP-11`, `APP-12`):**

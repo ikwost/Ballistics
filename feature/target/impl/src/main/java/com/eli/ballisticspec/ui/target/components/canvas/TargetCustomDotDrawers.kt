@@ -17,8 +17,8 @@ import com.eli.ballisticspec.core.model.CalibrationDotStyle
 import com.eli.ballisticspec.core.model.MoaDotStyle
 import com.eli.ballisticspec.core.model.ShotDotStyle
 
-private val PILL_BG_COLOR = Color(0xDD12131A)
-private val BADGE_BG_COLOR = Color(0xEE12131A)
+private val PILL_BG_COLOR = com.eli.ballisticspec.core.designsystem.ui.theme.CanvasPillBackground
+private val BADGE_BG_COLOR = com.eli.ballisticspec.core.designsystem.ui.theme.CanvasBadgeBackground
 
 fun DrawScope.drawCalibrationDotPoint(
     pos: Offset,
@@ -354,7 +354,7 @@ fun DrawScope.drawAimDotPoint(
             drawCircle(color = color, radius = rOuter, center = pos, style = Stroke(width = swColor))
 
             drawCircle(color = shadowColor, radius = rShadow, center = pos)
-            drawCircle(color = Color(0xFFFF1744), radius = rRed, center = pos)
+            drawCircle(color = com.eli.ballisticspec.core.designsystem.ui.theme.CanvasReflexDotRed, radius = rRed, center = pos)
             drawCircle(color = Color.White, radius = rWhite, center = pos)
         }
         AimDotStyle.HOLO_RING_CROSS -> {
@@ -429,8 +429,8 @@ fun DrawScope.drawShotDotPoint(
     val swColor = (1.5f * s + swActive).coerceAtLeast(0.8f)
     val swShadow = swColor + 1.2f * s
 
-    val labelTextStyle = TextStyle(color = Color.White, fontSize = (11f * s).sp, fontWeight = FontWeight.Bold)
-    val badgeTextStyle = TextStyle(color = Color.White, fontSize = (10f * s).sp, fontWeight = FontWeight.Bold)
+    val labelTextStyle = com.eli.ballisticspec.core.designsystem.ui.theme.CanvasImpactLabelBaseStyle.copy(fontSize = (11f * s).sp)
+    val badgeTextStyle = com.eli.ballisticspec.core.designsystem.ui.theme.CanvasImpactLabelBaseStyle.copy(fontSize = (10f * s).sp)
 
     val pillClearance = r + 8f * s
     val pillPadH = 6f * s
@@ -481,7 +481,7 @@ fun DrawScope.drawShotDotPoint(
         }
         ShotDotStyle.SOLID_BULLET_HOLE -> {
             drawCircle(color = shadowColor, radius = r + 1.5f * s, center = pos)
-            drawCircle(color = Color(0xFF1B1E28), radius = r, center = pos)
+            drawCircle(color = com.eli.ballisticspec.core.designsystem.ui.theme.CanvasBulletHoleFill, radius = r, center = pos)
             drawCircle(color = groupColor, radius = r, center = pos, style = Stroke(width = swColor))
 
             drawImpactNumberPill(Offset(pos.x + r + 8f * s, pos.y - r - 8f * s))

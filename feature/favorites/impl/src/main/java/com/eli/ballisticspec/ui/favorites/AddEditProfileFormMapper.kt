@@ -258,11 +258,11 @@ internal fun buildBaselineAndInitialStates(
         isVelocityMps = baseline.isVelocityMps
     )
 
-    val editingTwist = editingProfile?.barrelTwistInches?.toString()
-        ?: savedDraft?.barrelTwistInches
+    val editingTwist = savedDraft?.barrelTwistInches
+        ?: editingProfile?.barrelTwistInches?.toString()
         ?: initial.selectedCaliber.defaultTwistInches.toString()
-    val editingLength = editingProfile?.bulletLengthInches?.toString()
-        ?: savedDraft?.bulletLengthInches
+    val editingLength = savedDraft?.bulletLengthInches
+        ?: editingProfile?.bulletLengthInches?.toString()
         ?: initial.selectedCaliber.defaultBulletLengthInches.toString()
     val (sg, classification) = calculateStability(
         bulletGrain = initial.bulletGrain,

@@ -26,6 +26,7 @@ import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -99,21 +100,22 @@ class ShotTimerViewModel(
     private val draftOwnership = useCases.observeLatestDraft.ownership
 
     private val profilesFlow = combine(
-        useCases.observeActiveProfile(),
-        useCases.getShootingProfiles()
+        useCases.observeActiveProfile().distinctUntilChanged(),
+        useCases.getShootingProfiles().map { it.toImmutableList() }.distinctUntilChanged()
     ) { active, available ->
         ShotTimerProfileState(
             activeProfile = active,
-            availableProfiles = available.toImmutableList()
+            availableProfiles = available
         )
-    }
+    }.distinctUntilChanged()
 
     /**
      * Pure 2-Tier reactive stream isolating shot split calculations from 25Hz live timer ticks.
      */
     private val splitsMetricsFlow = serviceCoordinator.splitsFlow
+        .distinctUntilChanged()
         .map { splits ->
-            splits to useCases.calculateShotSplits.calculate(splits)
+            splits.toImmutableList() to useCases.calculateShotSplits.calculate(splits)
         }
 
     fun bindController(controller: ShotTimerController) {
@@ -126,12 +128,23 @@ class ShotTimerViewModel(
 
     val liveRmsFlow: StateFlow<Float> = serviceCoordinator.liveRmsFlow
 
+    val elapsedMillisFlow: StateFlow<Long> = serviceCoordinator.serviceState
+        .map { service ->
+            when (val state = service.timerState) {
+                is TimerState.Recording -> state.elapsedMillis
+                is TimerState.Stopped -> state.totalTimeMillis
+                else -> 0L
+            }
+        }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0L)
+
     private val settingsProfilesFlow = combine(
         profilesFlow,
-        useCases.observeUserSettings()
+        useCases.observeUserSettings().distinctUntilChanged()
     ) { profiles, settings ->
         profiles to settings
-    }
+    }.distinctUntilChanged()
 
     val uiState: StateFlow<ShotTimerUiState> = combine(
         serviceCoordinator.serviceState,
@@ -164,7 +177,7 @@ class ShotTimerViewModel(
             drillPreset = config.drillPreset,
             highVisHud = settings.highVisRangeHudEnabled,
             bulletWeightUnit = settings.bulletWeightUnit,
-            splits = splits.toImmutableList(),
+            splits = splits,
             metrics = metrics
         )
     }.stateIn(

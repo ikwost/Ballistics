@@ -41,7 +41,7 @@ dependencies {
     // Domain Models & Architecture
     api(project(":core:common"))
     api(project(":core:model"))
-    api(project(":core:domain"))
+    implementation(project(":core:domain"))
     // Atomic UI Layer
     api(project(":core:designsystem"))
     api(libs.coil.compose)

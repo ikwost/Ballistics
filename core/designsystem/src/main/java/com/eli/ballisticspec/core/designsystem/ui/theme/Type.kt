@@ -123,3 +123,33 @@ fun TextStyle.withTabularDigits(): TextStyle {
         fontFeatureSettings = "tnum"
     )
 }
+
+
+val CompactMetricLabelStyle = TextStyle(
+    fontFamily = FontFamily.Default,
+    fontWeight = FontWeight.Medium,
+    fontSize = 10.sp,
+    lineHeight = 14.sp,
+    letterSpacing = 0.5.sp
+)
+
+val MicroBadgeLabelStyle = TextStyle(
+    fontFamily = FontFamily.Default,
+    fontWeight = FontWeight.Black,
+    fontSize = 9.sp,
+    lineHeight = 12.sp,
+    letterSpacing = 0.5.sp
+)
+
+val CompactBannerBodyStyle = TextStyle(
+    fontFamily = FontFamily.Default,
+    fontWeight = FontWeight.Medium,
+    fontSize = 11.5.sp,
+    lineHeight = 16.sp,
+    letterSpacing = 0.4.sp
+)
+
+val CanvasImpactLabelBaseStyle = TextStyle(
+    color = androidx.compose.ui.graphics.Color.White,
+    fontWeight = FontWeight.Bold
+)

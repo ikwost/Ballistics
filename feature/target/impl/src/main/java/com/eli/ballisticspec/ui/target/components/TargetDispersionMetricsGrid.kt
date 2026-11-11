@@ -41,7 +41,7 @@ internal fun GroupDispersionMetricsGrid(
         Column {
             Text(
                 text = stringResource(R.string.label_group_size),
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                style = com.eli.ballisticspec.core.designsystem.ui.theme.CompactMetricLabelStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             val spreadText = if (result.shotCount == 1) {
@@ -64,7 +64,7 @@ internal fun GroupDispersionMetricsGrid(
             Column {
                 Text(
                     text = stringResource(R.string.label_mean_radius),
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                    style = com.eli.ballisticspec.core.designsystem.ui.theme.CompactMetricLabelStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 val mrText = if (unit == MeasurementUnit.INCHES) {
@@ -86,19 +86,19 @@ internal fun GroupDispersionMetricsGrid(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = stringResource(R.string.label_angular_moa),
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                    style = com.eli.ballisticspec.core.designsystem.ui.theme.CompactMetricLabelStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 if (result.extremeSpreadMOA in 0.01f..1.0f && result.shotCount >= 3) {
                     Spacer(modifier = Modifier.width(4.dp))
                     Surface(
                         shape = RoundedCornerShape(4.dp),
-                        color = Color(0xFFFFF8E1),
-                        contentColor = Color(0xFFFF8F00)
+                        color = com.eli.ballisticspec.core.designsystem.ui.theme.SubMoaBadgeContainer,
+                        contentColor = com.eli.ballisticspec.core.designsystem.ui.theme.OnSubMoaBadgeContainer
                     ) {
                         Text(
                             text = stringResource(R.string.badge_sub_moa),
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                            style = com.eli.ballisticspec.core.designsystem.ui.theme.MicroBadgeLabelStyle,
                             fontWeight = FontWeight.Black,
                             modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
                         )

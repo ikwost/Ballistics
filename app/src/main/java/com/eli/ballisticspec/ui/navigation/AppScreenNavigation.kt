@@ -1,5 +1,13 @@
 package com.eli.ballisticspec.ui.navigation
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.navigation3.runtime.NavEntryDecorator
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import com.eli.ballisticspec.core.navigation.AppDestination
+
 import android.content.Intent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -50,29 +58,29 @@ import com.eli.ballisticspec.ui.target.TargetAnalysisRoute as TargetAnalysisScre
  */
 object AppDestinations {
     @Serializable
-    data object TargetAnalysis : NavKey
+    data object TargetAnalysis : NavKey, AppDestination
     @Serializable
-    data object BallisticTable : NavKey
+    data object BallisticTable : NavKey, AppDestination
     @Serializable
-    data object Favorites : NavKey
+    data object Favorites : NavKey, AppDestination
     @Serializable
-    data class AddProfile(val profileId: String? = null) : NavKey
+    data class AddProfile(val profileId: String? = null) : NavKey, AppDestination
     @Serializable
-    data object Settings : NavKey
+    data object Settings : NavKey, AppDestination
     @Serializable
-    data object ShotTimer : NavKey
+    data object ShotTimer : NavKey, AppDestination
     @Serializable
-    data object ShotTimerHistory : NavKey
+    data object ShotTimerHistory : NavKey, AppDestination
     @Serializable
     data class HitFactor(
         val initialTimeSeconds: Double = 0.0,
         val initialShotsCount: Int = 0,
         val sessionId: String? = null
-    ) : NavKey
+    ) : NavKey, AppDestination
     @Serializable
-    data object SniperMode : NavKey
+    data object SniperMode : NavKey, AppDestination
     @Serializable
-    data object MatchManagement : NavKey
+    data object MatchManagement : NavKey, AppDestination
 
     fun fromIntent(intent: Intent?): NavKey {
         return fromIntentOrNull(intent) ?: TargetAnalysis
@@ -94,6 +102,19 @@ object AppDestinations {
     }
 }
 
+@Composable
+fun <T : Any> rememberViewModelStoreNavEntryDecorator(
+    viewModelStoreOwner: ViewModelStoreOwner = checkNotNull(LocalViewModelStoreOwner.current) {
+        "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
+    }
+): NavEntryDecorator<T> = remember(viewModelStoreOwner) {
+    NavEntryDecorator { entry ->
+        CompositionLocalProvider(LocalViewModelStoreOwner provides viewModelStoreOwner) {
+            entry.Content()
+        }
+    }
+}
+
 /**
  * Top-Level App Screen Orchestrator leveraging Jetpack Navigation 3
  * with full backstack state management, system back gesture support, and Gmail-style side menu drawer.
@@ -104,7 +125,7 @@ fun AppScreenNavigation(
     startDestination: NavKey = AppDestinations.TargetAnalysis,
     deepLinkEvents: Flow<NavKey>? = null,
     targetViewModel: TargetAnalysisViewModel = koinViewModel(),
-    tableViewModel: BallisticTableViewModel = koinViewModel(),
+    tableViewModel: BallisticTableViewModel? = null,
     appSnackbarManager: AppSnackbarManager = koinInject()
 ) {
     val backStack = rememberNavBackStack(startDestination)
@@ -199,6 +220,10 @@ fun AppScreenNavigation(
                     onBack = {
                         backStack.removeLastOrNull()
                     },
+                    entryDecorators = listOf(
+                        rememberSaveableStateHolderNavEntryDecorator(),
+                        rememberViewModelStoreNavEntryDecorator()
+                    ),
                     transitionSpec = { BallisticMotion.slideForward() },
                     popTransitionSpec = { BallisticMotion.slideBack() },
                     predictivePopTransitionSpec = { BallisticMotion.slideBack() },
@@ -224,6 +249,7 @@ fun AppScreenNavigation(
                             )
                         }
                         entry<AppDestinations.BallisticTable> {
+                            val resolvedTableViewModel = tableViewModel ?: koinViewModel()
                             BallisticTableRoute(
                                 onNavigateBack = {
                                     backStack.removeLastOrNull()
@@ -231,7 +257,7 @@ fun AppScreenNavigation(
                                 onNavigateToSniperMode = {
                                     backStack.add(AppDestinations.SniperMode)
                                 },
-                                viewModel = tableViewModel
+                                viewModel = resolvedTableViewModel
                             )
                         }
                         entry<AppDestinations.Favorites> {

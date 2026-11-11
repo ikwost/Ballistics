@@ -48,7 +48,7 @@ fun BallisticArcBanner(
         return
     }
 
-    val amberAccent = Color(0xFFFFB74D)
+    val amberAccent = com.eli.ballisticspec.core.designsystem.ui.theme.BallisticArcBannerAccent
 
     val unitSymbol = if (distanceUnit == DistanceUnit.YARDS) "yd" else "m"
     val targetDistText = "${distanceValue.toInt()} $unitSymbol"
@@ -62,7 +62,7 @@ fun BallisticArcBanner(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        color = Color(0xFF291E0E),
+        color = com.eli.ballisticspec.core.designsystem.ui.theme.BallisticArcBannerContainer,
         border = BorderStroke(1.dp, amberAccent.copy(alpha = 0.5f))
     ) {
         Row(
@@ -96,9 +96,9 @@ fun BallisticArcBanner(
                         zeroDistText,
                         offsetText
                     ),
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+                    style = com.eli.ballisticspec.core.designsystem.ui.theme.CompactBannerBodyStyle,
                     fontWeight = FontWeight.Medium,
-                    color = Color(0xFFFFE082)
+                    color = com.eli.ballisticspec.core.designsystem.ui.theme.OnBallisticArcBannerContainer
                 )
             }
         }

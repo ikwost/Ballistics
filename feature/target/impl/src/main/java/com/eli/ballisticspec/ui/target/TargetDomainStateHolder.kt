@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 
 private data class TargetUnitPreferencesSnapshot(
@@ -72,6 +73,12 @@ internal class TargetDomainStateHolder(
     @Volatile
     private var lastUnitSettings: TargetUnitPreferencesSnapshot? = null
 
+    @Volatile
+    var sessionEpoch: Long = 0L
+        private set
+
+    fun nextSessionEpoch(): Long = ++sessionEpoch
+
     val domainState: StateFlow<TargetDomainState>
         field = MutableStateFlow(TargetDomainState(targetImageUri = initialTargetImageUri))
 
@@ -86,31 +93,37 @@ internal class TargetDomainStateHolder(
         }
         .distinctUntilChanged()
 
+    private val syncedActiveProfileFlow: Flow<ShootingProfile?> = activeProfileFlow.onEach { activeProfile ->
+        if (activeProfile != null) {
+            if (activeProfile != lastAppliedProfile) {
+                domainState.update { current ->
+                    current.copy(calibration = activeProfile.applyToCalibration(current.calibration))
+                }
+                lastAppliedProfile = activeProfile
+            }
+        } else {
+            lastAppliedProfile = null
+        }
+    }
+
     val domainCalculationsFlow: Flow<TargetDomainCalculationResult> = combine(
         domainState,
-        activeProfileFlow,
+        syncedActiveProfileFlow,
         unitSettingsFlow
     ) { domain, activeProfile, unitSettings ->
         lastUnitSettings = unitSettings
         val baseCalibration = if (activeProfile != null) {
             if (activeProfile != lastAppliedProfile) {
-                // Adopt the selected profile into the state that subsequent impact and
-                // calibration edits read. Applying it only to this calculation would
-                // lose the profile on the next domainState emission.
-                domainState.update { current ->
-                    current.copy(calibration = activeProfile.applyToCalibration(current.calibration))
-                }
-                lastAppliedProfile = activeProfile
-                domainState.value.calibration
+                activeProfile.applyToCalibration(domain.calibration)
             } else {
                 domain.calibration.withDisplayUnits(
                     unitSettings.scaleUnit,
                     unitSettings.distanceUnit,
-                    unitSettings.velocityUnit
+                    unitSettings.velocityUnit,
+                    unitSettings.turretIncrement
                 )
             }
         } else {
-            lastAppliedProfile = null
             domain.calibration.withDisplayUnits(
                 unitSettings.scaleUnit,
                 unitSettings.distanceUnit,
@@ -141,7 +154,7 @@ internal class TargetDomainStateHolder(
     .flowOn(defaultDispatcher)
 
     fun setImageAspectRatio(aspectRatio: Float) {
-        if (aspectRatio > 0.01f && !aspectRatio.isNaN() && !aspectRatio.isInfinite()) {
+        if (aspectRatio >= 0.005f && !aspectRatio.isNaN() && !aspectRatio.isInfinite()) {
             domainState.update { current ->
                 if (current.aspectRatio != aspectRatio) {
                     current.copy(aspectRatio = aspectRatio)
@@ -156,6 +169,7 @@ internal class TargetDomainStateHolder(
     }
 
     fun setTargetImageUri(uriString: String?) {
+        ++sessionEpoch
         domainState.update { current ->
             val isNewImage = current.targetImageUri != uriString
             if (isNewImage) {
@@ -173,7 +187,14 @@ internal class TargetDomainStateHolder(
         }
     }
 
+    fun setTargetImageUriIfCurrent(expectedEpoch: Long, uriString: String?): Boolean {
+        if (sessionEpoch != expectedEpoch) return false
+        setTargetImageUri(uriString)
+        return true
+    }
+
     fun clearTargetImageUri() {
+        ++sessionEpoch
         domainState.update { current ->
             createResetDomainState(current.calibration).copy(
                 targetImageUri = null,
@@ -194,7 +215,7 @@ internal class TargetDomainStateHolder(
                 canvasHeight = canvasHeight
             )
             updatedCalibration = rotatedResult.calibration
-            val safeAspect = if (current.aspectRatio > 0.01f) current.aspectRatio else 1.0f
+            val safeAspect = if (current.aspectRatio >= 0.005f) current.aspectRatio else 1.0f
             current.copy(
                 imageRotationDegrees = rotatedResult.newRotationDegrees,
                 aspectRatio = 1.0f / safeAspect,

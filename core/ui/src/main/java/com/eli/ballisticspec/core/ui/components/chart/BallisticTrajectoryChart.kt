@@ -169,7 +169,13 @@ fun BallisticTrajectoryChart(
                 fontWeight = FontWeight.Medium
             )
             val losText = stringResource(R.string.line_of_sight_label)
-            val labelLayoutCache = remember(result, textStyle, textMeasurer, losText, androidx.compose.ui.text.intl.LocaleList.current, java.util.Locale.getDefault(java.util.Locale.Category.FORMAT)) { mutableMapOf<String, androidx.compose.ui.text.TextLayoutResult>() }
+            val labelLayoutCache = remember(result, textStyle, textMeasurer, losText, androidx.compose.ui.text.intl.LocaleList.current, java.util.Locale.getDefault(java.util.Locale.Category.FORMAT)) {
+                object : LinkedHashMap<String, androidx.compose.ui.text.TextLayoutResult>(16, 0.75f, true) {
+                    override fun removeEldestEntry(
+                        eldest: MutableMap.MutableEntry<String, androidx.compose.ui.text.TextLayoutResult>?
+                    ): Boolean = size > 64
+                }
+            }
 
             Canvas(
                 modifier = Modifier

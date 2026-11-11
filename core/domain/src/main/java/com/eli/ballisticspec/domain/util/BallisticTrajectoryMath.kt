@@ -98,7 +98,7 @@ object BallisticTrajectoryMath {
         val discretePoints = mutableListOf<TrajectoryPoint>()
         var targetDistIdx = 0
 
-        var maxDevMeters = -999f
+        var maxDevMeters = -sightHeightMeters
         var apexDistMeters = 0f
         var nearZeroMeters: Float? = null
 
@@ -119,8 +119,8 @@ object BallisticTrajectoryMath {
         )
         nextDenseDist += denseStepM
 
+        var v = hypot(vx.toDouble(), vy.toDouble()).toFloat()
         while ((x <= maxDistM + denseStepM + 1.0f) && (t < 12.0f)) {
-            val v = hypot(vx.toDouble(), vy.toDouble()).toFloat()
             val mach = v / 340.29f
             val cd = VectorBallisticsEngine.getDragCoefficient(mach, DragModel.G1)
             val dragAcc = (Math.PI * STANDARD_AIR_DENSITY_KG_M3 * cd.toDouble() *
@@ -143,6 +143,7 @@ object BallisticTrajectoryMath {
             t = stepCount * dt
 
             val currV = hypot(vx.toDouble(), vy.toDouble()).toFloat()
+            v = currV
 
             // Track Apex (Max Ordinate)
             if (y > maxDevMeters) {

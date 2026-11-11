@@ -72,3 +72,15 @@ val md_theme_light_surfaceContainerHighest = Color(0xFFDFE4DC)
 
 val md_theme_light_outline = Color(0xFF717971)
 val md_theme_light_outlineVariant = Color(0xFFC1C9BE)
+
+
+// Semantic Tactical Banner, Badge & Canvas Tokens
+val SubMoaBadgeContainer = Color(0xFFFFF8E1)
+val OnSubMoaBadgeContainer = Color(0xFFFF8F00)
+val BallisticArcBannerContainer = Color(0xFF291E0E)
+val BallisticArcBannerAccent = Color(0xFFFFB74D)
+val OnBallisticArcBannerContainer = Color(0xFFFFE082)
+val CanvasPillBackground = Color(0xDD12131A)
+val CanvasBadgeBackground = Color(0xEE12131A)
+val CanvasBulletHoleFill = Color(0xFF1B1E28)
+val CanvasReflexDotRed = Color(0xFFFF1744)

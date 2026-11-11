@@ -71,7 +71,8 @@ data class ZeroParameters(
     fun toZeroConditions(): ZeroConditions = ZeroConditions(
         zeroDistanceMeters = zeroDistanceMeters,
         temperatureCelsius = zeroTemperatureCelsius,
-        stationPressureHpa = zeroStationPressureHpa
+        stationPressureHpa = zeroStationPressureHpa,
+        zeroPowderTempCelsius = zeroPowderTempCelsius
     )
 }
 
@@ -83,7 +84,8 @@ data class ZeroParameters(
 data class ZeroConditions(
     val zeroDistanceMeters: Float = 91.44f, // 100 yards default
     val temperatureCelsius: Float = 15.0f,
-    val stationPressureHpa: Float = 1013.25f
+    val stationPressureHpa: Float = 1013.25f,
+    val zeroPowderTempCelsius: Float = temperatureCelsius
 ) {
     fun toZeroParameters(
         sightHeightMeters: Float = 0.0381f,
@@ -93,7 +95,8 @@ data class ZeroConditions(
         sightHeightMeters = sightHeightMeters,
         level = level,
         zeroTemperatureCelsius = temperatureCelsius,
-        zeroStationPressureHpa = stationPressureHpa
+        zeroStationPressureHpa = stationPressureHpa,
+        zeroPowderTempCelsius = zeroPowderTempCelsius
     )
 }
 

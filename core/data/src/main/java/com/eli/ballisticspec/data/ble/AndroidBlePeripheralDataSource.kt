@@ -52,6 +52,7 @@ class AndroidBlePeripheralDataSource(
         val TEMPERATURE_CHARACTERISTIC: UUID = UUID.fromString("00002a6e-0000-1000-8000-00805f9b34fb")
         val HUMIDITY_CHARACTERISTIC: UUID = UUID.fromString("00002a6f-0000-1000-8000-00805f9b34fb")
         val WIND_SPEED_CHARACTERISTIC: UUID = UUID.fromString("00002a70-0000-1000-8000-00805f9b34fb")
+        val TARGET_RANGE_CHARACTERISTIC: UUID = UUID.fromString("00002a6c-0000-1000-8000-00805f9b34fb")
     }
 
     @SuppressLint("MissingPermission")
@@ -162,12 +163,17 @@ class AndroidBlePeripheralDataSource(
     @SuppressLint("MissingPermission")
     private fun readEnvironmentalCharacteristics(gatt: BluetoothGatt) {
         val service = gatt.getService(ENVIRONMENTAL_SENSING_SERVICE) ?: return
-        val pressureChar = service.getCharacteristic(PRESSURE_CHARACTERISTIC)
-        if (pressureChar != null) {
-            try {
-                gatt.readCharacteristic(pressureChar)
-            } catch (_: SecurityException) { }
-        }
+        val characteristicUuids = listOf(
+            PRESSURE_CHARACTERISTIC,
+            TEMPERATURE_CHARACTERISTIC,
+            HUMIDITY_CHARACTERISTIC,
+            WIND_SPEED_CHARACTERISTIC,
+            TARGET_RANGE_CHARACTERISTIC
+        )
+        val characteristic = characteristicUuids.firstNotNullOfOrNull { service.getCharacteristic(it) } ?: return
+        try {
+            gatt.readCharacteristic(characteristic)
+        } catch (_: SecurityException) { }
     }
 
     private fun parseCharacteristic(characteristic: BluetoothGattCharacteristic, deviceName: String) {
@@ -210,6 +216,16 @@ class AndroidBlePeripheralDataSource(
                     val windMps = raw / 100f
                     _liveData.value = current.copy(windSpeedMps = windMps)
                 }
+            }
+            TARGET_RANGE_CHARACTERISTIC -> {
+                // Range in 0.1 m
+                val raw = when {
+                    data.size >= 4 -> ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).int.toLong() and 0xffffffffL
+                    data.size >= 2 -> (ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).short.toInt() and 0xffff).toLong()
+                    else -> return
+                }
+                val rangeMeters = (raw / 10.0).toFloat()
+                _liveData.value = current.copy(targetRangeMeters = rangeMeters)
             }
         }
     }

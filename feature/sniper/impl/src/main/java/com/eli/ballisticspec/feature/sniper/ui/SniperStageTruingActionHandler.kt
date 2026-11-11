@@ -4,6 +4,7 @@ import androidx.lifecycle.viewModelScope
 import com.eli.ballisticspec.core.model.RangeCardTarget
 import com.eli.ballisticspec.core.model.VelocityUnit
 import com.eli.ballisticspec.core.model.velocityUnit
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -66,7 +67,7 @@ internal fun SniperViewModel.handleStageTruingAction(action: SniperUiAction): Bo
                 distanceMeters = action.distanceMeters,
                 lookAngleDegrees = action.lookAngleDegrees
             )
-            _uiState.update { it.copy(rangeCardTargets = it.rangeCardTargets + newTarget) }
+            _uiState.update { it.copy(rangeCardTargets = (it.rangeCardTargets + newTarget).toImmutableList()) }
             recalculateSolution()
             return true
         }
@@ -100,7 +101,7 @@ internal fun SniperViewModel.handleStageTruingAction(action: SniperUiAction): Bo
         }
         is SniperUiAction.DeleteRangeCardTarget -> {
             _uiState.update {
-                val updated = it.rangeCardTargets.filterNot { t -> t.id == action.targetId }
+                val updated = it.rangeCardTargets.filterNot { t -> t.id == action.targetId }.toImmutableList()
                 val deletedActive = it.activeTargetId == action.targetId
                 it.copy(
                     rangeCardTargets = updated,
@@ -123,7 +124,7 @@ internal fun SniperViewModel.handleStageTruingAction(action: SniperUiAction): Bo
                     azimuthDegrees = entry.azimuthDegrees,
                     windSpeedMps = entry.windSpeedMps
                 )
-            }
+            }.toImmutableList()
             updateStopwatchInputs { current ->
                 val first = rangeTargets.firstOrNull()
                 current.copy(
@@ -150,7 +151,7 @@ internal fun SniperViewModel.handleStageTruingAction(action: SniperUiAction): Bo
                 updateStopwatchInputs { state ->
                     val updated = state.rangeCardTargets.map {
                         if (it.id == activeId) it.copy(distanceMeters = newDist) else it
-                    }
+                    }.toImmutableList()
                     state.copy(
                         rangeCardTargets = updated,
                         targetInput = state.targetInput.copy(distanceMeters = newDist)
@@ -216,7 +217,7 @@ internal fun SniperViewModel.handleStageTruingAction(action: SniperUiAction): Bo
         }
         is SniperUiAction.AddStageTarget -> {
             if (!validTarget(action.target.distanceMeters, action.target.lookAngleDegrees, action.target.azimuthHeadingDegrees)) return true
-            _uiState.update { it.copy(stageTargets = it.stageTargets + action.target) }
+            _uiState.update { it.copy(stageTargets = (it.stageTargets + action.target).toImmutableList()) }
             return true
         }
         is SniperUiAction.ApplyTruedVelocity -> {
@@ -276,10 +277,12 @@ internal fun SniperViewModel.handleStageTruingAction(action: SniperUiAction): Bo
                     val elapsed = elapsedStopwatchMillis(now)
                     stopwatchPausedMillis = elapsed
                     stopwatchElapsedMillis = elapsed
+                    val repSec = representedStopwatchSeconds(elapsed)
+                    _stopwatchElapsedSeconds.value = repSec
                     _uiState.update { current ->
                         current.copy(
                             isStopwatchRunning = false,
-                            stopwatchElapsedSeconds = representedStopwatchSeconds(elapsed),
+                            stopwatchElapsedSeconds = repSec,
                             estimatedTargetSpeedMps = movingTargetSpeed(current, elapsed)
                         )
                     }
@@ -295,13 +298,19 @@ internal fun SniperViewModel.handleStageTruingAction(action: SniperUiAction): Bo
                                 if (generation == stopwatchGeneration && _uiState.value.isStopwatchRunning) {
                                     val elapsed = elapsedStopwatchMillis(tickTime)
                                     stopwatchElapsedMillis = elapsed
-                                    _uiState.update { current ->
-                                        if (generation == stopwatchGeneration && current.isStopwatchRunning) {
-                                            current.copy(
-                                                stopwatchElapsedSeconds = representedStopwatchSeconds(elapsed),
-                                                estimatedTargetSpeedMps = movingTargetSpeed(current, elapsed)
-                                            )
-                                        } else current
+                                    val repSec = representedStopwatchSeconds(elapsed)
+                                    _stopwatchElapsedSeconds.value = repSec
+                                    if (representedStopwatchSeconds(elapsed) != _uiState.value.stopwatchElapsedSeconds ||
+                                        movingTargetSpeed(_uiState.value, elapsed) != _uiState.value.estimatedTargetSpeedMps
+                                    ) {
+                                        _uiState.update { current ->
+                                            if (generation == stopwatchGeneration && current.isStopwatchRunning) {
+                                                current.copy(
+                                                    stopwatchElapsedSeconds = repSec,
+                                                    estimatedTargetSpeedMps = movingTargetSpeed(current, elapsed)
+                                                )
+                                            } else current
+                                        }
                                     }
                                 }
                             }
@@ -317,6 +326,7 @@ internal fun SniperViewModel.handleStageTruingAction(action: SniperUiAction): Bo
                 stopwatchJob?.cancel()
                 stopwatchPausedMillis = 0L
                 stopwatchElapsedMillis = 0L
+                _stopwatchElapsedSeconds.value = 0f
                 _uiState.update {
                     it.copy(isStopwatchRunning = false, stopwatchElapsedSeconds = 0f, estimatedTargetSpeedMps = 0f)
                 }

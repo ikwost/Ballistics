@@ -58,8 +58,15 @@ abstract class TargetDatabase : RoomDatabase() {
                     }
                 }
                 db.execSQL("ALTER TABLE target_analyses ADD COLUMN normalizedProfileTitle TEXT DEFAULT NULL")
-                rows.forEach { (id, key) ->
-                    db.execSQL("UPDATE target_analyses SET normalizedProfileTitle = ? WHERE id = ?", arrayOf(key, id))
+                if (rows.isNotEmpty()) {
+                    db.compileStatement("UPDATE target_analyses SET normalizedProfileTitle = ? WHERE id = ?").use { stmt ->
+                        rows.forEach { (id, key) ->
+                            stmt.clearBindings()
+                            stmt.bindString(1, key)
+                            stmt.bindString(2, id)
+                            stmt.executeUpdateDelete()
+                        }
+                    }
                 }
                 db.execSQL("CREATE UNIQUE INDEX index_target_analyses_normalizedProfileTitle ON target_analyses(normalizedProfileTitle)")
             }

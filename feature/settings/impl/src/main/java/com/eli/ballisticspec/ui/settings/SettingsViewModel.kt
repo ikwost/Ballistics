@@ -25,12 +25,12 @@ class SettingsViewModel(
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
-    var dialogState: SettingsDialogState by savedStateHandle.serializedState(DIALOG_STATE_KEY) {
+    internal var dialogState: SettingsDialogState by savedStateHandle.serializedState(DIALOG_STATE_KEY) {
         SettingsDialogState.None
     }
         private set
 
-    val messageManager = UiMessageManager()
+    internal val messageManager = UiMessageManager()
 
     private val dialogStateFlow = MutableStateFlow(dialogState)
 
