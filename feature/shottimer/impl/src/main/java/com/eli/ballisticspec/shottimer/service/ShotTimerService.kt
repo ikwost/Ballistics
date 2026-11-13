@@ -9,7 +9,6 @@ import android.os.SystemClock
 import com.eli.ballisticspec.core.model.DrillPreset
 import com.eli.ballisticspec.core.model.RangeEnvironment
 import com.eli.ballisticspec.core.model.ShotRecord
-import com.eli.ballisticspec.core.model.ShotTimerSession
 import com.eli.ballisticspec.core.model.TimerOperatingMode
 import com.eli.ballisticspec.core.model.TimerState
 import com.eli.ballisticspec.domain.repository.ShotTimerRepository

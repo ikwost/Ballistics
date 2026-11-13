@@ -57,68 +57,6 @@ object SniperBallisticsSolver {
     }
 
     /**
-     * Standard G1 Drag Table: (Mach, Cd)
-     */
-    private val G1_DRAG_TABLE = floatArrayOf(
-        0.00f, 0.2629f,
-        0.20f, 0.2541f,
-        0.40f, 0.2452f,
-        0.60f, 0.2365f,
-        0.70f, 0.2323f,
-        0.80f, 0.2330f,
-        0.85f, 0.2384f,
-        0.90f, 0.2520f,
-        0.95f, 0.2861f,
-        1.00f, 0.3548f,
-        1.05f, 0.4124f,
-        1.10f, 0.4287f,
-        1.15f, 0.4296f,
-        1.20f, 0.4243f,
-        1.30f, 0.4100f,
-        1.40f, 0.3951f,
-        1.50f, 0.3809f,
-        1.60f, 0.3676f,
-        1.80f, 0.3439f,
-        2.00f, 0.3239f,
-        2.50f, 0.2858f,
-        3.00f, 0.2586f,
-        3.50f, 0.2381f,
-        4.00f, 0.2217f,
-        4.50f, 0.2081f
-    )
-
-    /**
-     * Standard G7 Drag Table: (Mach, Cd)
-     */
-    private val G7_DRAG_TABLE = floatArrayOf(
-        0.00f, 0.1198f,
-        0.20f, 0.1171f,
-        0.40f, 0.1147f,
-        0.60f, 0.1126f,
-        0.70f, 0.1118f,
-        0.80f, 0.1130f,
-        0.85f, 0.1165f,
-        0.90f, 0.1251f,
-        0.95f, 0.1558f,
-        1.00f, 0.2478f,
-        1.05f, 0.3188f,
-        1.10f, 0.3468f,
-        1.15f, 0.3541f,
-        1.20f, 0.3533f,
-        1.30f, 0.3444f,
-        1.40f, 0.3323f,
-        1.50f, 0.3201f,
-        1.60f, 0.3087f,
-        1.80f, 0.2889f,
-        2.00f, 0.2721f,
-        2.50f, 0.2393f,
-        3.00f, 0.2155f,
-        3.50f, 0.1970f,
-        4.00f, 0.1818f,
-        4.50f, 0.1687f
-    )
-
-    /**
      * Look up drag coefficient Cd for given Mach number and drag model.
      */
     fun getDragCoefficient(mach: Float, model: DragModel): Float {
@@ -234,8 +172,6 @@ object SniperBallisticsSolver {
 
         // 4. Slant Range Geometry
         val lookAngleRad = Math.toRadians(targetInput.lookAngleDegrees.toDouble()).toFloat()
-        val cosLook = cos(lookAngleRad)
-        val sinLook = sin(lookAngleRad)
 
         // 5. Numerical Trajectory Integration (Live Conditions via RK4)
         val targetDistM = targetInput.distanceMeters.coerceAtLeast(1.0f)
@@ -334,7 +270,7 @@ object SniperBallisticsSolver {
         val apexDistanceMeters = apexX.toFloat()
         val apexDistanceYards = apexDistanceMeters * 1.09361f
 
-        val angleFallRad = kotlin.math.abs(atan2(exactVy.toDouble(), exactVx.toDouble())).toFloat()
+        val angleFallRad = abs(atan2(exactVy.toDouble(), exactVx.toDouble())).toFloat()
         val angleFallDegrees = Math.toDegrees(angleFallRad.toDouble()).toFloat()
         val dangerSpaceMeters = if (angleFallRad > 0.001f) (0.50f / tan(angleFallRad)) else 500f
         val dangerSpaceYards = dangerSpaceMeters * 1.09361f

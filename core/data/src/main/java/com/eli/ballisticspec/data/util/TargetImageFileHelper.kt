@@ -128,18 +128,6 @@ class TargetImageFileHelper (
             null
         }
     }
-
-    companion object {
-        context(ctx: Context)
-        suspend fun copyUriToCacheFile(
-            sourceUri: Uri,
-            prefix: String = "target_photo_"
-        ): Uri = TargetImageFileHelper(ctx, kotlinx.coroutines.Dispatchers.IO).copyUriToCacheFile(sourceUri, prefix)
-
-        context(ctx: Context)
-        fun createCameraTempUri(): Pair<File, Uri>? =
-            TargetImageFileHelper(ctx, kotlinx.coroutines.Dispatchers.IO).createCameraTempUri()
-    }
 }
 
 

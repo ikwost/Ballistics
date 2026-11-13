@@ -27,7 +27,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
 import com.eli.ballisticspec.core.model.AnalysisMode
 import com.eli.ballisticspec.core.model.BulletImpact
-import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.ShotGroup
 import com.eli.ballisticspec.core.model.ShotGroupResult
 import com.eli.ballisticspec.core.model.TargetCalibration
@@ -158,8 +157,6 @@ fun TargetCanvasOverlay(
         currentOnBottomProximityChanged(shouldHideBottomOverlays)
     }
 
-    val currentCalibration by rememberUpdatedState(state.calibration)
-
     val bitmapState = predecodedBitmapState ?: rememberTargetBitmapState(
         targetImageUri = state.targetImageUri,
         imageRotationDegrees = state.imageRotationDegrees,
@@ -180,27 +177,6 @@ fun TargetCanvasOverlay(
                 currentOnImageLoadError(bitmapState.message)
             }
             else -> {}
-        }
-    }
-
-    val bulletRadiusPixels = remember(currentCalibration) {
-        val cal = currentCalibration
-        val calP1 = cal.referenceP1
-        val calP2 = cal.referenceP2
-        if (calP1 != null && calP2 != null && cal.referenceLength > 0f) {
-            val distPixels = hypot((calP2.x - calP1.x).toDouble(), (calP2.y - calP1.y).toDouble()).toFloat()
-            if (distPixels > 0.001f && !distPixels.isNaN() && !distPixels.isInfinite()) {
-                val pixelsPerInch = if (cal.unit == MeasurementUnit.CENTIMETERS) {
-                    (distPixels / cal.referenceLength) * 2.54f
-                } else {
-                    distPixels / cal.referenceLength
-                }
-                (cal.caliber.diameterInches * pixelsPerInch / 2f).coerceIn(4f, 60f)
-            } else {
-                14f
-            }
-        } else {
-            14f
         }
     }
 

@@ -2,7 +2,6 @@ package com.eli.ballisticspec.feature.sniper.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.eli.ballisticspec.core.model.RangeCardTarget
 import com.eli.ballisticspec.core.model.ZeroConditions
 import com.eli.ballisticspec.core.model.zeroParameters
 import com.eli.ballisticspec.core.ui.AppSnackbarManager

@@ -3,11 +3,9 @@ package com.eli.ballisticspec.feature.sniper.ui.match
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.ballisticspec.core.model.Sector
-import com.eli.ballisticspec.core.model.SectorWithStages
 import com.eli.ballisticspec.core.model.Stage
 import com.eli.ballisticspec.core.model.StageWithCards
 import com.eli.ballisticspec.core.model.TargetCard
-import com.eli.ballisticspec.core.model.TargetCardWithEntries
 import com.eli.ballisticspec.core.model.TargetEntry
 import com.eli.ballisticspec.core.ui.qr.QrCodeGenerator
 import com.eli.ballisticspec.domain.match.MatchExchangeManager

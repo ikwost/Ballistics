@@ -15,6 +15,7 @@ okf_version: '0.2'
 ## Directories
 
 * [Architecture](architecture/index.md) - Browse architecture concepts.
+* [Audit](audit/index.md) - Browse audit concepts.
 * [Audits](audits/index.md) - Browse audits concepts.
 * [Features](features/index.md) - Browse features concepts.
 * [Reports](reports/index.md) - Browse reports concepts.

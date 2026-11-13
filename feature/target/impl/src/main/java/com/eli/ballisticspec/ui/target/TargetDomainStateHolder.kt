@@ -77,8 +77,6 @@ internal class TargetDomainStateHolder(
     var sessionEpoch: Long = 0L
         private set
 
-    fun nextSessionEpoch(): Long = ++sessionEpoch
-
     val domainState: StateFlow<TargetDomainState>
         field = MutableStateFlow(TargetDomainState(targetImageUri = initialTargetImageUri))
 
@@ -187,12 +185,6 @@ internal class TargetDomainStateHolder(
         }
     }
 
-    fun setTargetImageUriIfCurrent(expectedEpoch: Long, uriString: String?): Boolean {
-        if (sessionEpoch != expectedEpoch) return false
-        setTargetImageUri(uriString)
-        return true
-    }
-
     fun clearTargetImageUri() {
         ++sessionEpoch
         domainState.update { current ->
@@ -269,19 +261,6 @@ internal class TargetDomainStateHolder(
         domainState.update { current ->
             val updated = setTargetAimPointUseCase(current.groups, activeIdx, point)
             current.copy(groups = updated)
-        }
-    }
-
-    fun clearAimPoint(activeIdx: Int) {
-        setAimPoint(activeIdx, null)
-    }
-
-    fun updateActiveGroup(activeIdx: Int, updater: (ShotGroup) -> ShotGroup) {
-        domainState.update { current ->
-            val updatedGroups = current.groups.mapIndexed { idx, group ->
-                if (idx == activeIdx) updater(group) else group
-            }
-            current.copy(groups = updatedGroups.toImmutableList())
         }
     }
 

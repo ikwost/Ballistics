@@ -10,7 +10,6 @@ import kotlin.math.cos
 import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
-import kotlin.math.tan
 
 /**
  * 3D vector representing Cartesian coordinates or velocities.

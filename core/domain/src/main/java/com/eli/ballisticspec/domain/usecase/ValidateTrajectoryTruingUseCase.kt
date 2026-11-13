@@ -8,7 +8,6 @@ import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.SniperTargetInput
 import com.eli.ballisticspec.core.model.TurretIncrement
 import com.eli.ballisticspec.core.model.WindBracket
-import com.eli.ballisticspec.core.model.ZeroConditions
 import com.eli.ballisticspec.core.model.dragModel
 import com.eli.ballisticspec.core.model.twistDirection
 import com.eli.ballisticspec.core.model.TwistDirection

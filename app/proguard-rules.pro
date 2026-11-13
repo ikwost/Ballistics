@@ -43,8 +43,8 @@
 -dontwarn androidx.compose.animation.tooling.**
 
 # Open-Meteo JSON response DTOs
--keep class com.eli.ballisticspec.data.remote.OpenMeteoWeatherResponse** { *; }
--keep class com.eli.ballisticspec.data.remote.OpenMeteoCurrentData** { *; }
+-keep class com.eli.ballisticspec.data.weather.OpenMeteoWeatherResponse** { *; }
+-keep class com.eli.ballisticspec.data.weather.OpenMeteoCurrentData** { *; }
 
 # Suppress warnings for internal reflection usages
 -dontwarn kotlin.reflect.jvm.internal.**
