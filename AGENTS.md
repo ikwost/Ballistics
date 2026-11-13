@@ -29,11 +29,12 @@ Load only relevant rules, reusing instructions already present. After compaction
 
 ## 1. Application Metadata & ADB Execution Harness
 
-`clear_storage` erases app data. Its registry entry grants no authorization; use remains subject to existing session authorization and device-selection rules, without renewed approval when already authorized.
+`clear_storage` erases app data. Its registry entry grants no authorization; only run it after explicit user approval for `clear_storage` on the target device in the current session (general ADB or test approval does not cover data wipes). Pass `-Device '<serial>'` (or set `ANDROID_SERIAL`) to helper scripts when multiple devices are connected.
 
 ```yaml
 adb_commands:
   launch_app: "adb shell am start -S -n com.eli.ballisticspec/.MainActivity"
+  launch_deeplink: "adb shell am start -W -a android.intent.action.VIEW -d '%s' com.eli.ballisticspec/.MainActivity"
   stop_app: "adb shell am force-stop com.eli.ballisticspec"
   clear_storage: "adb shell pm clear com.eli.ballisticspec"
   grant_camera_permission: "adb shell pm grant com.eli.ballisticspec android.permission.CAMERA"
@@ -44,11 +45,12 @@ adb_commands:
   tap_and_capture: "& .\\scripts\\agent\\tap_and_capture.ps1 -Filter '%s' -Output '%s'"
   tap_and_capture_xy: "& .\\scripts\\agent\\tap_and_capture.ps1 -X %d -Y %d -Output '%s'"
   capture_screenshot: "& .\\scripts\\agent\\tap_and_capture.ps1 -Output '%s'"
-  input_text: "adb shell input text '%s'"
+  input_text: "adb shell input text '%s'" # encode spaces as %s
   tap_coordinates: "adb shell input tap %d %d"
   drag_coordinates: "adb shell input draganddrop %d %d %d %d %d"
   query_db: "& .\\scripts\\agent\\query_db.ps1 -Query '%s'"
-  run_test: "& .\\scripts\\agent\\run_test.ps1 -Class '%s'"
+  run_test: "& .\\scripts\\agent\\run_test.ps1 -Class '%s' -q"
+  run_instrumentation_test: "& .\\scripts\\agent\\run_test.ps1 -Kind instrumentation -Module :app -Class '%s' -q"
   verify_docs: "& .\\scripts\\agent\\verify_docs.ps1"
 ```
 
@@ -124,6 +126,9 @@ file_provider_spec:
       purpose: "App external-files provider root; not a temp_images subdirectory"
 ```
 
+- **URI aliases & trailing slashes:** `AppDestinations.fromIntentOrNull` (`app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt`) accepts optional trailing slashes (`app://<host>/`) and secondary host aliases: `app://shottimer` (`ShotTimer`), `app://scoring` (`HitFactor`), `app://profiles` (`Favorites`), and `app://matches` (`MatchManagement`).
+- **Cold vs. warm fallback:** Cold-start `resolveDeepLink` falls back to `AppDestinations.TargetAnalysis` on unknown URIs, whereas warm `onNewIntent` (`singleTop`) ignores unknown URIs (`fromIntentOrNull` returns `null`). Verify `app://target` via warm intent from a non-`TargetAnalysis` route or alongside a non-default route on cold start.
+
 ---
 
 # >>> SERENA-HEADROOM-PROTOCOL >>>
@@ -138,7 +143,7 @@ file_provider_spec:
 
 ---
 
-## 3. Subsystem References (Migrated)
+## 3. Subsystem References
 
 Curated subsystem behavior lives in OKF [feature](docs/features/index.md) and [architecture](docs/architecture/index.md) concepts. Agents MUST read the matching `SKILL.md` operational entry point before modifying a subsystem:
 - Target Analysis: @.agents/skills/target-analysis/SKILL.md
@@ -155,7 +160,7 @@ Curated subsystem behavior lives in OKF [feature](docs/features/index.md) and [a
 
 ## 4. Specialized roles
 
-Delegate broad cross-module work, specialized verification, or iterative UI inspection via the host's agent tool with a bounded assignment (or apply locally and report if delegation is unavailable). Keep small edits local. Run only one writer (including parent) at a time; read-only reviewers may run in parallel. Record the baseline diff, preserve user edits, stop after 3 failed attempts on one hypothesis, and NEVER restore whole files or reset the worktree as automatic recovery.
+Delegate broad cross-module work, specialized verification, or iterative UI inspection via the host's agent tool with a bounded assignment (or apply locally and report if delegation is unavailable). Keep small edits local; read-only reviewers may run in parallel. Single-writer concurrency, baseline diffs, edit preservation, retry limits, and worktree recovery follow the canonical preamble and [agent workflow sections](docs/agent-workflows.md).
 
 | Role | Specification | Applicable gate |
 | :--- | :--- | :--- |
@@ -172,8 +177,8 @@ Parent owns documentation/localization handoffs. Return the completion block wit
 ## 5. Operations and delegation
 
 For tasks needing host prerequisites, delegation, ownership or verification, read the applicable [agent workflow sections](docs/agent-workflows.md).
-- **Discovery & Symbolic Tooling:** Use `rg --files` (or `git ls-files`) for filenames and `rg` / `Select-String` for non-source text (excluding build outputs). Follow the Serena protocol above for source symbols. If symbolic tooling is unavailable, report affected source checks as `NOT_RUN` and continue independent work without changing config or hooks.
-- **Testing:** Run `& ./scripts/agent/run_test.ps1 -Class <ClassName> -q` (`-Kind instrumentation` for device tests). NEVER run unfiltered Gradle tests.
+- **Discovery & Symbolic Tooling:** Use `git ls-files` for filenames and `Select-String` for non-source text as built-ins (or `rg --files` / `rg` when installed, excluding build outputs). Follow the Serena protocol above for source symbols. If symbolic tooling is unavailable, report affected source checks as `NOT_RUN` and continue independent work without changing config or hooks.
+- **Testing:** Run `& ./scripts/agent/run_test.ps1 -Class <ClassName> -q` (for device tests: `-Kind instrumentation -Module :app -Class <fqcn> -q`). NEVER run unfiltered Gradle tests.
 - **UI Inspection:** Run `& ./scripts/agent/dump_ui.ps1 -Filter '<visible text>' -Device <serial>`. DO NOT paste raw unfiltered dumps or guess tap coordinates.
 - **Verification Gates:**
   - Docs & helpers: `& ./scripts/agent/verify_docs.ps1`; `& ./scripts/agent/test_agent_tools.ps1`.
@@ -183,10 +188,9 @@ For tasks needing host prerequisites, delegation, ownership or verification, rea
 - **Invariants & Guardrails:**
   - Use official Android doc tools for API questions; run `android describe` only for architecture/build-artifact audits.
   - Keep editable numerical formatting compatible with `Locale.US` parsing.
-  - Keep application Kotlin, XML, Gradle config, and schemas read-only during doc tasks (helper scripts are in doc-tooling scope).
+  - Policy guardrails (edit preservation, recovery, ARTEMIS, `git commit`) follow the canonical preamble; doc-task read-only boundaries (app Kotlin/XML/Gradle/schemas read-only; `scripts/agent/` in doc-tooling scope) follow [agent workflow sections](docs/agent-workflows.md).
   - Write files as UTF-8 without BOM with explicit script encoding.
   - Centralize user-visible strings in `core/common`, discover locale files dynamically (never hardcode locale counts), and run `verify_strings.ps1`.
-  - Never launch ARTEMIS (including Doctor/UI modes) or run `git commit` without explicit user agreement.
 
 ### Compose UI preview verification
 > Scope: Read when developing or fixing Compose UI. Determine required previews, runtime checks, and deadlines using [proportionate change verification](docs/agent-workflows.md#proportionate-change-verification). Skip for non-UI or documentation-only tasks.
