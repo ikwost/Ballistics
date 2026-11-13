@@ -2,7 +2,10 @@ package com.eli.ballisticspec.feature.sniper.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,20 +36,46 @@ import com.eli.ballisticspec.core.model.HorizontalDirection
 import com.eli.ballisticspec.core.model.SniperFiringSolution
 import com.eli.ballisticspec.core.model.TransonicState
 import com.eli.ballisticspec.core.model.VerticalDirection
+import com.eli.ballisticspec.core.model.isMoaFamily
 import java.util.Locale
 import kotlin.math.abs
 
 /** Readable signed holds. Hold direction and turret dialing intentionally use separate conventions. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TacticalHeroDopeCard(
     solution: SniperFiringSolution?,
     isMetric: Boolean,
     modifier: Modifier = Modifier,
-    energyUnit: EnergyUnit = EnergyUnit.FOOT_POUNDS
+    energyUnit: EnergyUnit = EnergyUnit.FOOT_POUNDS,
+    dialedElevationMil: Float = 0f,
+    dialedWindageMil: Float = 0f
 ) {
     val unit = solution?.angularUnit?.name ?: "MIL"
-    val elevation = solution?.activeElevationAngle ?: 0f
-    val wind = solution?.activeWindageAvgAngle ?: 0f
+    val isSolved = solution != null
+    val isMoa = solution?.angularUnit?.isMoaFamily == true
+    val isElevDialed = abs(dialedElevationMil) > 0.05f
+    val isWindDialed = abs(dialedWindageMil) > 0.05f
+    val rawElevation = solution?.activeElevationAngle ?: 0f
+    val rawWind = solution?.activeWindageAvgAngle ?: 0f
+    val elevation = when {
+        solution == null -> 0f
+        !isElevDialed -> rawElevation
+        abs(solution.elevationMil - dialedElevationMil) <= 0.05f -> 0f
+        else -> {
+            val deltaMil = solution.elevationMil - dialedElevationMil
+            if (isMoa) deltaMil * 3.43775f else deltaMil
+        }
+    }
+    val wind = when {
+        solution == null -> 0f
+        !isWindDialed -> rawWind
+        abs(solution.windageMilAvg - dialedWindageMil) <= 0.05f -> 0f
+        else -> {
+            val deltaMil = solution.windageMilAvg - dialedWindageMil
+            if (isMoa) deltaMil * 3.43775f else deltaMil
+        }
+    }
     val elevationDirection = when {
         solution == null -> ""
         elevation > 0f -> stringResource(R.string.sniper_direction_up_short)
@@ -59,7 +88,6 @@ fun TacticalHeroDopeCard(
         wind < 0f -> stringResource(R.string.sniper_direction_right_short)
         else -> ""
     }
-    val isSolved = solution != null
     val valueAlpha = if (isSolved) 1f else 0.45f
 
     Surface(
@@ -69,24 +97,41 @@ fun TacticalHeroDopeCard(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f))
     ) {
         Column(Modifier.padding(horizontal = 10.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            // Primary DOPE Row: Side-by-side Elevation and Wind Bracket
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                // Elevation Column
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.turret_elevation_title),
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+            val elevationContent: @Composable (Modifier) -> Unit = { slotModifier ->
+                Column(modifier = slotModifier) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.turret_elevation_title),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        if (isSolved && isElevDialed) {
+                            Surface(
+                                shape = CircleShape,
+                                color = MaterialTheme.colorScheme.primaryContainer
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.sniper_turret_dialed),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                                )
+                            }
+                        }
+                    }
                     val elevHoldText = if (isSolved) {
-                        sniperHudText(R.string.sniper_turret_hold_format, elevationDirection,
-                            "${"%.1f".format(Locale.US, abs(elevation))} $unit")
+                        sniperHudText(
+                            R.string.sniper_turret_hold_format,
+                            elevationDirection,
+                            "${"%.1f".format(Locale.US, abs(elevation))} $unit"
+                        )
                     } else {
-                        "Hold: --.- $unit"
+                        sniperHudText(R.string.sniper_turret_hold_placeholder, unit)
                     }
                     Text(
                         text = elevHoldText,
@@ -95,10 +140,13 @@ fun TacticalHeroDopeCard(
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = valueAlpha)
                     )
                     val elevDialText = if (isSolved) {
-                        sniperHudText(R.string.sniper_dial_clicks_format,
-                            sniperElevationDirection(solution.dialDirectionElevation), abs(solution.dialClicksElevation))
+                        sniperHudText(
+                            R.string.sniper_dial_clicks_format,
+                            sniperElevationDirection(solution.dialDirectionElevation),
+                            abs(solution.dialClicksElevation)
+                        )
                     } else {
-                        "DIAL: -- clk"
+                        stringResource(R.string.sniper_dial_clicks_placeholder)
                     }
                     Text(
                         text = elevDialText,
@@ -106,20 +154,43 @@ fun TacticalHeroDopeCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = valueAlpha)
                     )
                 }
+            }
 
-                // Wind Bracket Column
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.sniper_wind_bracket_title),
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.secondary
-                    )
+            val windContent: @Composable (Modifier) -> Unit = { slotModifier ->
+                Column(modifier = slotModifier) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.sniper_wind_bracket_title),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.secondary
+                        )
+                        if (isSolved && isWindDialed) {
+                            Surface(
+                                shape = CircleShape,
+                                color = MaterialTheme.colorScheme.secondaryContainer
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.sniper_turret_dialed),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                                )
+                            }
+                        }
+                    }
                     val windHoldText = if (isSolved) {
-                        sniperHudText(R.string.sniper_turret_hold_format, windDirection,
-                            "${"%.1f".format(Locale.US, abs(wind))} $unit")
+                        sniperHudText(
+                            R.string.sniper_turret_hold_format,
+                            windDirection,
+                            "${"%.1f".format(Locale.US, abs(wind))} $unit"
+                        )
                     } else {
-                        "Hold: --.- $unit"
+                        sniperHudText(R.string.sniper_turret_hold_placeholder, unit)
                     }
                     Text(
                         text = windHoldText,
@@ -128,10 +199,13 @@ fun TacticalHeroDopeCard(
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = valueAlpha)
                     )
                     val windDialText = if (isSolved) {
-                        sniperHudText(R.string.sniper_dial_clicks_format,
-                            sniperWindDirection(solution.dialDirectionWindage), abs(solution.dialClicksWindageAvg))
+                        sniperHudText(
+                            R.string.sniper_dial_clicks_format,
+                            sniperWindDirection(solution.dialDirectionWindage),
+                            abs(solution.dialClicksWindageAvg)
+                        )
                     } else {
-                        "DIAL: -- clk"
+                        stringResource(R.string.sniper_dial_clicks_placeholder)
                     }
                     Text(
                         text = windDialText,
@@ -140,15 +214,44 @@ fun TacticalHeroDopeCard(
                     )
                     if (isSolved && abs(solution.dialClicksWindageGust) > 0) {
                         Text(
-                            text = sniperHudText(R.string.sniper_gust_clicks_format,
+                            text = sniperHudText(
+                                R.string.sniper_gust_clicks_format,
                                 when {
                                     solution.dialClicksWindageGust > 0 -> sniperWindDirection(HorizontalDirection.RIGHT)
                                     solution.dialClicksWindageGust < 0 -> sniperWindDirection(HorizontalDirection.LEFT)
                                     else -> ""
-                                }, abs(solution.dialClicksWindageGust)),
+                                },
+                                abs(solution.dialClicksWindageGust)
+                            ),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.tertiary
                         )
+                    }
+                }
+            }
+
+            // Primary DOPE Section: Side-by-side when spacious, stacked cleanly at narrow / large-font scales
+            val fontScale = LocalDensity.current.fontScale
+            BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                if (maxWidth < 300.dp || fontScale >= 1.5f) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        elevationContent(Modifier.fillMaxWidth())
+                        HorizontalDivider(
+                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f),
+                            thickness = 0.5.dp
+                        )
+                        windContent(Modifier.fillMaxWidth())
+                    }
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        elevationContent(Modifier.weight(1f))
+                        windContent(Modifier.weight(1f))
                     }
                 }
             }
@@ -159,28 +262,34 @@ fun TacticalHeroDopeCard(
             )
 
             // Secondary Metrics Row: TOF | Velocity | Energy | Drop | Mach
-            androidx.compose.foundation.layout.FlowRow(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 val tofText = if (isSolved) {
                     sniperHudText(R.string.sniper_flight_time_format, "${"%.2f".format(Locale.US, solution.flightTimeSeconds)}s")
-                } else "TOF: -.--s"
+                } else {
+                    sniperHudText(R.string.sniper_flight_time_format, "-.--s")
+                }
                 Text(tofText, style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = valueAlpha))
 
                 val velText = if (isSolved) {
                     val vel = if (isMetric) "${solution.remainingVelocityMps.toInt()} m/s" else "${solution.remainingVelocityFps.toInt()} fps"
                     sniperHudText(R.string.sniper_velocity_format, vel)
-                } else "VEL: ---"
+                } else {
+                    sniperHudText(R.string.sniper_velocity_format, "---")
+                }
                 Text(velText, style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = valueAlpha))
 
                 val energyText = if (isSolved) {
                     val energy = if (energyUnit == EnergyUnit.JOULES) solution.kineticEnergyJoules else solution.kineticEnergyFtLbs
                     sniperHudText(R.string.sniper_energy_format, "${energy.toInt()} ${energyUnit.symbol}")
-                } else "ENG: ---"
+                } else {
+                    sniperHudText(R.string.sniper_energy_format, "---")
+                }
                 Text(energyText, style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = valueAlpha))
 
@@ -189,7 +298,9 @@ fun TacticalHeroDopeCard(
                     val imperialDrop = "${solution.linearDropInches.toInt()} in"
                     sniperHudText(R.string.sniper_drop_format,
                         if (isMetric) metricDrop else imperialDrop, if (isMetric) imperialDrop else metricDrop)
-                } else "Drop: ---"
+                } else {
+                    sniperHudText(R.string.sniper_drop_format, "---", "---")
+                }
                 Text(dropText, style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = valueAlpha))
 

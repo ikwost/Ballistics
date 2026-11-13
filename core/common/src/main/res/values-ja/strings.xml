@@ -1214,4 +1214,18 @@
     <string name="action_discard">破棄</string>
     <string name="exp_turret_moa_specs_format">現在の選択: %1$s\n• 1クリックの調整量: %2$s MOA\n• 着弾点の移動量: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">現在の選択: %1$s\n• 1クリックの調整量: %2$s mrad\n• 着弾点の移動量: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">ホールド: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">ダイヤル: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">ダイヤル: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">レティクル表示をリセット</string>
+    <string name="sniper_reticle_zoom_in_action">レティクルを拡大</string>
+    <string name="sniper_reticle_zoom_out_action">レティクルを縮小</string>
+    <string name="sniper_wind_rotate_cw_action">風向きを時計回りに回転</string>
+    <string name="sniper_wind_rotate_ccw_action">風向きを反時計回りに回転</string>
+    <string name="sniper_wind_flip_180_cd">風向きを180°反転</string>
+    <string name="sniper_calculating_solution">弾道ソリューションを更新中…</string>
+    <string name="sniper_empty_solution_hint">プロファイルを選択するか有効な距離を入力して計算してください。</string>
+    <string name="action_retry">再試行</string>
+    <string name="action_dismiss">閉じる</string>
 </resources>

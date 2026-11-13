@@ -1198,4 +1198,18 @@
     <string name="action_discard">മാറ്റങ്ങൾ ഉപേക്ഷിക്കുക</string>
     <string name="exp_turret_moa_specs_format">നിലവിലെ തിരഞ്ഞെടുപ്പ്: %1$s\n• ഓരോ ക്ലിക്കിന്റെയും മൂല്യം: %2$s MOA\n• പതിക്കുന്ന ബിന്ദുവിന്റെ സ്ഥാനമാറ്റം: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">നിലവിലെ തിരഞ്ഞെടുപ്പ്: %1$s\n• ഓരോ ക്ലിക്കിന്റെയും മൂല്യം: %2$s mrad\n• പതിക്കുന്ന ബിന്ദുവിന്റെ സ്ഥാനമാറ്റം: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">ഹോൾഡ്: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">ഡയൽ: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">ഡയൽ: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">റെറ്റിക്കിൾ കാഴ്ച പുനഃസജ്ജമാക്കുക</string>
+    <string name="sniper_reticle_zoom_in_action">റെറ്റിക്കിൾ സൂം ഇൻ</string>
+    <string name="sniper_reticle_zoom_out_action">റെറ്റിക്കിൾ സൂം ഔട്ട്</string>
+    <string name="sniper_wind_rotate_cw_action">കാറ്റ് ഘടികാരദിശയിൽ തിരിക്കുക</string>
+    <string name="sniper_wind_rotate_ccw_action">കാറ്റ് എതിർഘടികാരദിശയിൽ തിരിക്കുക</string>
+    <string name="sniper_wind_flip_180_cd">കാറ്റ് 180° മറിക്കുക</string>
+    <string name="sniper_calculating_solution">ഫയറിംഗ് പരിഹാരം അപ്ഡേറ്റ് ചെയ്യുന്നു…</string>
+    <string name="sniper_empty_solution_hint">ഡാറ്റ കണക്കാക്കാൻ പ്രൊഫൈൽ തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ സാധുവായ ദൂരം നൽകുക.</string>
+    <string name="action_retry">വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="action_dismiss">അടയ്ക്കുക</string>
 </resources>

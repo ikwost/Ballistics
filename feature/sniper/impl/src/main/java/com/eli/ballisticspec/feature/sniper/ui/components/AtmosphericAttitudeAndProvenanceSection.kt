@@ -25,6 +25,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecCard
 import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
 import com.eli.ballisticspec.core.model.SniperTargetInput
 import com.eli.ballisticspec.feature.sniper.ui.DataProvenance
+import java.util.Locale
 import kotlin.math.abs
 
 @Composable
@@ -80,7 +81,7 @@ internal fun AtmosphericAttitudeAndOpticCards(
                     Text(text = stringResource(R.string.sniper_rifle_cant_label), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
                     val isCantSevere = abs(targetInput.cantAngleDegrees) > 2.0f
                     Text(
-                        text = "${"%.1f".format(targetInput.cantAngleDegrees)}°",
+                        text = "${"%.1f".format(Locale.US, targetInput.cantAngleDegrees)}°",
                         style = MaterialTheme.typography.labelLarge.withTabularDigits(),
                         fontWeight = FontWeight.Bold,
                         color = if (isCantSevere) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
@@ -223,7 +224,7 @@ fun DataProvenanceBadge(
         DataProvenance.INTERNET_WEATHER ->
             ProvenanceBadgeStyle("OPEN-METEO", "🌐", MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
         DataProvenance.DEVICE_BLE ->
-            ProvenanceBadgeStyle("BLE", "📡", Color(0xFF00E5FF).copy(alpha = 0.2f), Color(0xFF00E5FF))
+            ProvenanceBadgeStyle("BLE", "📡", MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer)
         DataProvenance.PHONE_SENSOR ->
             ProvenanceBadgeStyle(stringResource(R.string.sniper_source_sensor), "📱", MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
         DataProvenance.CALCULATED_TOOL ->

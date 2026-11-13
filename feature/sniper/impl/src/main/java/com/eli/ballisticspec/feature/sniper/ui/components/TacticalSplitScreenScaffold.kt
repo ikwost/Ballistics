@@ -8,6 +8,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.unit.dp
@@ -30,11 +31,12 @@ fun TacticalSplitScreenScaffold(
     controllerDeckContent: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     isConstrained: Boolean = false,
-    stickyDopeContent: (@Composable () -> Unit)? = null
+    stickyDopeContent: (@Composable () -> Unit)? = null,
+    forceScrollViewer: Boolean = false
 ) {
     val scrollState = androidx.compose.foundation.rememberScrollState()
-    if (isConstrained && !isViewerExpanded) {
-        val showSticky = scrollState.value > 100 && stickyDopeContent != null
+    if ((isConstrained && !isViewerExpanded) || (isViewerExpanded && forceScrollViewer)) {
+        val showSticky = !isViewerExpanded && scrollState.value > 100 && stickyDopeContent != null
         Box(modifier = modifier.fillMaxSize()) {
             Column(
                 modifier = Modifier
@@ -42,7 +44,7 @@ fun TacticalSplitScreenScaffold(
                     .verticalScroll(scrollState),
                 verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)
             ) {
-                Box(Modifier.fillMaxWidth().height(460.dp)) { viewerContent() }
+                Box(Modifier.fillMaxWidth()) { viewerContent() }
                 if (!isViewerExpanded) controllerDeckContent()
             }
             androidx.compose.animation.AnimatedVisibility(

@@ -1214,4 +1214,18 @@
     <string name="action_discard">تجاهل</string>
     <string name="exp_turret_moa_specs_format">الخيار الحالي: \u2066%1$s\u2069\n• قيمة النقرة: \u2066%2$s MOA\u2069\n• إزاحة نقطة الإصابة: \u2066%3$s in / 100 yd (%4$s cm / 100 m)\u2069</string>
     <string name="exp_turret_mil_specs_format">الخيار الحالي: \u2066%1$s\u2069\n• قيمة النقرة: \u2066%2$s mrad\u2069\n• إزاحة نقطة الإصابة: \u2066%3$s cm / 100 m (%4$s in / 100 yd)\u2069</string>
+    <string name="sniper_turret_hold_placeholder">تصويب معاوض: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">ضبط البرج: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">قفزة ديناميكية: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">برج: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">إعادة تعيين عرض الشبكة</string>
+    <string name="sniper_reticle_zoom_in_action">تكبير الشبكة</string>
+    <string name="sniper_reticle_zoom_out_action">تصغير الشبكة</string>
+    <string name="sniper_wind_rotate_cw_action">تدوير الرياح مع عقارب الساعة</string>
+    <string name="sniper_wind_rotate_ccw_action">تدوير الرياح عكس عقارب الساعة</string>
+    <string name="sniper_wind_flip_180_cd">عكس اتجاه الرياح 180°</string>
+    <string name="sniper_calculating_solution">جاري تحديث حل الإطلاق…</string>
+    <string name="sniper_empty_solution_hint">اختر ملف تعريف أو أدخل مسافة صالحة لحساب بيانات الإطلاق.</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_dismiss">تجاهل</string>
 </resources>

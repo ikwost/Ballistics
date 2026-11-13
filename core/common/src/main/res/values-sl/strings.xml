@@ -1198,4 +1198,18 @@
     <string name="action_discard">Zavrzi</string>
     <string name="exp_turret_moa_specs_format">Trenutna izbira: %1$s\n• Vrednost klika: %2$s MOA\n• Premik točke zadetka: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">Trenutna izbira: %1$s\n• Vrednost klika: %2$s mrad\n• Premik točke zadetka: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">Prehod: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">KOREKCIJA: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">KOREKCIJA: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">Ponastavi pogled križa</string>
+    <string name="sniper_reticle_zoom_in_action">Povečaj križ</string>
+    <string name="sniper_reticle_zoom_out_action">Pomanjšaj križ</string>
+    <string name="sniper_wind_rotate_cw_action">Obrni veter v smeri urinega kazalca</string>
+    <string name="sniper_wind_rotate_ccw_action">Obrni veter v nasprotni smeri</string>
+    <string name="sniper_wind_flip_180_cd">Obrni veter za 180°</string>
+    <string name="sniper_calculating_solution">Posodabljanje balistične rešitve…</string>
+    <string name="sniper_empty_solution_hint">Izberite profil ali vnesite veljavno razdaljo za izračun.</string>
+    <string name="action_retry">Poskusi znova</string>
+    <string name="action_dismiss">Zapri</string>
 </resources>

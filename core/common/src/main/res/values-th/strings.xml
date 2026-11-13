@@ -1206,4 +1206,18 @@
     <string name="action_discard">ละทิ้ง</string>
     <string name="exp_turret_moa_specs_format">ตัวเลือกปัจจุบัน: %1$s\n• ค่าต่อคลิก: %2$s MOA\n• การเลื่อนจุดกระสุนตก: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">ตัวเลือกปัจจุบัน: %1$s\n• ค่าต่อคลิก: %2$s mrad\n• การเลื่อนจุดกระสุนตก: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">เผื่อเล็ง: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">ปรับคลิก: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">คลิก: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">รีเซ็ตมุมมองเส้นเล็ง</string>
+    <string name="sniper_reticle_zoom_in_action">ซูมเข้าเส้นเล็ง</string>
+    <string name="sniper_reticle_zoom_out_action">ซูมออกเส้นเล็ง</string>
+    <string name="sniper_wind_rotate_cw_action">หมุนทิศลมตามเข็มนาฬิกา</string>
+    <string name="sniper_wind_rotate_ccw_action">หมุนทิศลมทวนเข็มนาฬิกา</string>
+    <string name="sniper_wind_flip_180_cd">กลับทิศลม 180°</string>
+    <string name="sniper_calculating_solution">กำลังอัปเดตผลคำนวณวิถี…</string>
+    <string name="sniper_empty_solution_hint">เลือกโปรไฟล์หรือกรอกระยะทางที่ถูกต้องเพื่อคำนวณ</string>
+    <string name="action_retry">ลองอีกครั้ง</string>
+    <string name="action_dismiss">ปิด</string>
 </resources>

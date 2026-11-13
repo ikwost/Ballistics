@@ -1,6 +1,7 @@
 package com.eli.ballisticspec.feature.sniper.ui
 
 import com.eli.ballisticspec.core.model.AtmosphericConditions
+import com.eli.ballisticspec.core.model.DataError
 import com.eli.ballisticspec.core.model.DistanceUnit
 import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.core.model.ShootingProfile
@@ -730,5 +731,44 @@ class SniperViewModelTest {
         viewModel.onAction(SniperUiAction.InvertWindDirection)
         advanceUntilIdle()
         assertEquals(3.0f, viewModel.uiState.value.windBracket.directionClockHour)
+    }
+
+    @Test
+    fun `FetchOnlineWeather error populates banner and DismissWeatherError or retry clears it`() = runTest(testDispatcher) {
+        val deterministicWeatherUseCase = FetchOnlineAtmosphericDataUseCase(weatherRepository, testDispatcher)
+        val localVm = SniperViewModel(
+            observeActiveProfileUseCase = observeActiveProfileUseCase,
+            calculateSniperSolutionUseCase = calculateSniperSolutionUseCase,
+            getReticleDefinitionsUseCase = getReticleDefinitionsUseCase,
+            deviceSensorRepository = deviceSensorRepository,
+            fetchOnlineAtmosphericDataUseCase = deterministicWeatherUseCase,
+            defaultDispatcher = testDispatcher,
+            stageCountdownClock = object : StageCountdownClock {
+                override fun elapsedRealtimeMillis() = testDispatcher.scheduler.currentTime
+            }
+        )
+        advanceUntilIdle()
+
+        coEvery { weatherRepository.fetchCurrentAtmosphericData(any(), any()) } returns Result.Error(DataError.Network.NO_INTERNET)
+        localVm.onAction(SniperUiAction.FetchOnlineWeather)
+        advanceUntilIdle()
+        assertNotNull(localVm.uiState.value.weatherErrorMessage)
+
+        localVm.onAction(SniperUiAction.DismissWeatherError)
+        advanceUntilIdle()
+        assertEquals(null, localVm.uiState.value.weatherErrorMessage)
+
+        coEvery { weatherRepository.fetchCurrentAtmosphericData(any(), any()) } returns Result.Error(DataError.Network.TIMEOUT)
+        localVm.onAction(SniperUiAction.FetchOnlineWeather)
+        advanceUntilIdle()
+        assertNotNull(localVm.uiState.value.weatherErrorMessage)
+
+        val fetchedAtmo = AtmosphericConditions.standardSeaLevel().copy(temperatureCelsius = 27.5f)
+        coEvery { weatherRepository.fetchCurrentAtmosphericData(any(), any()) } returns Result.Success(fetchedAtmo)
+        localVm.onAction(SniperUiAction.FetchOnlineWeather)
+        advanceUntilIdle()
+        assertEquals(null, localVm.uiState.value.weatherErrorMessage)
+        assertEquals(27.5f, localVm.uiState.value.atmosphere.temperatureCelsius, 0.01f)
+        assertEquals(DataProvenance.INTERNET_WEATHER, localVm.uiState.value.temperatureProvenance)
     }
 }

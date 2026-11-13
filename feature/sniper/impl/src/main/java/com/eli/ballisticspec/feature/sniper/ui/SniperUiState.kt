@@ -81,12 +81,8 @@ data class SniperUiState(
     val isStageTimerRunning: Boolean = false,
 
     // Phase 5: PRS Stage Targets, Truing, Milling & Telemetry
-    val stageTargets: List<com.eli.ballisticspec.core.model.StageTarget> = persistentListOf(
-        com.eli.ballisticspec.core.model.StageTarget(id = "T1", name = "T1: 350m", distanceMeters = 350f),
-        com.eli.ballisticspec.core.model.StageTarget(id = "T2", name = "T2: 500m", distanceMeters = 500f),
-        com.eli.ballisticspec.core.model.StageTarget(id = "T3", name = "T3: 650m", distanceMeters = 650f)
-    ),
-    val activeStageTargetId: String? = "T2",
+    val stageTargets: List<com.eli.ballisticspec.core.model.StageTarget> = persistentListOf(),
+    val activeStageTargetId: String? = null,
     val showMillingDialog: Boolean = false,
     val showTruingDialog: Boolean = false,
     val showMirageDialog: Boolean = false,

@@ -1198,4 +1198,18 @@
     <string name="action_discard">ਬਦਲਾਅ ਛੱਡੋ</string>
     <string name="exp_turret_moa_specs_format">ਮੌਜੂਦਾ ਚੋਣ: %1$s\n• ਪ੍ਰਤੀ ਕਲਿੱਕ ਮੁੱਲ: %2$s MOA\n• ਲੱਗਣ ਵਾਲੇ ਬਿੰਦੂ ਦਾ ਖਿਸਕਾਅ: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">ਮੌਜੂਦਾ ਚੋਣ: %1$s\n• ਪ੍ਰਤੀ ਕਲਿੱਕ ਮੁੱਲ: %2$s mrad\n• ਲੱਗਣ ਵਾਲੇ ਬਿੰਦੂ ਦਾ ਖਿਸਕਾਅ: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">ਹੋਲਡ: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">ਡਾਇਲ: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">ਡਾਇਲ: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">ਰੇਟੀਕਲ ਦ੍ਰਿਸ਼ ਰੀਸੈਟ ਕਰੋ</string>
+    <string name="sniper_reticle_zoom_in_action">ਰੇਟੀਕਲ ਜ਼ੂਮ ਇਨ ਕਰੋ</string>
+    <string name="sniper_reticle_zoom_out_action">ਰੇਟੀਕਲ ਜ਼ੂਮ ਆਉਟ ਕਰੋ</string>
+    <string name="sniper_wind_rotate_cw_action">ਹਵਾ ਨੂੰ ਘੜੀ ਦੀ ਦਿਸ਼ਾ ਵਿੱਚ ਘੁਮਾਓ</string>
+    <string name="sniper_wind_rotate_ccw_action">ਹਵਾ ਨੂੰ ਘੜੀ ਦੀ ਉਲਟ ਦਿਸ਼ਾ ਵਿੱਚ ਘੁਮਾਓ</string>
+    <string name="sniper_wind_flip_180_cd">ਹਵਾ 180° ਪਲਟੋ</string>
+    <string name="sniper_calculating_solution">ਫਾਇਰਿੰਗ ਹੱਲ ਅੱਪਡੇਟ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="sniper_empty_solution_hint">ਗਣਨਾ ਲਈ ਪ੍ਰੋਫਾਈਲ ਚੁਣੋ ਜਾਂ ਸਹੀ ਦੂਰੀ ਦਰਜ ਕਰੋ।</string>
+    <string name="action_retry">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="action_dismiss">ਬੰਦ ਕਰੋ</string>
 </resources>

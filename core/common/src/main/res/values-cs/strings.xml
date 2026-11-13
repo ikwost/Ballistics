@@ -1215,4 +1215,18 @@
     <string name="action_discard">Zahodit</string>
     <string name="exp_turret_moa_specs_format">Aktuální výběr: %1$s\n• Hodnota kliknutí: %2$s MOA\n• Posun zásahu: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">Aktuální výběr: %1$s\n• Hodnota kliknutí: %2$s mrad\n• Posun zásahu: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">Přenos: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">KOREKCE: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">KOREKCE: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">Obnovit zobrazení osnovy</string>
+    <string name="sniper_reticle_zoom_in_action">Přiblížit osnovu</string>
+    <string name="sniper_reticle_zoom_out_action">Oddálit osnovu</string>
+    <string name="sniper_wind_rotate_cw_action">Otočit vítr po směru hodin</string>
+    <string name="sniper_wind_rotate_ccw_action">Otočit vítr proti směru hodin</string>
+    <string name="sniper_wind_flip_180_cd">Obrátit vítr o 180°</string>
+    <string name="sniper_calculating_solution">Aktualizace balistického řešení…</string>
+    <string name="sniper_empty_solution_hint">Vyberte profil nebo zadejte platnou vzdálenost pro výpočet dat.</string>
+    <string name="action_retry">Zkusit znovu</string>
+    <string name="action_dismiss">Zavřít</string>
 </resources>

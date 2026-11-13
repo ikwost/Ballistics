@@ -1198,4 +1198,18 @@
     <string name="action_discard">Отхвърляне</string>
     <string name="exp_turret_moa_specs_format">Текущ избор: %1$s\n• Стойност на клика: %2$s MOA\n• Отместване на попадението: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">Текущ избор: %1$s\n• Стойност на клика: %2$s mrad\n• Отместване на попадението: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">Изнасяне: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">КОРЕКЦИЯ: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">КОРЕКЦИЯ: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">Нулиране изгледа на скалата</string>
+    <string name="sniper_reticle_zoom_in_action">Увеличаване на скалата</string>
+    <string name="sniper_reticle_zoom_out_action">Намаляване на скалата</string>
+    <string name="sniper_wind_rotate_cw_action">Завъртане на вятъра по часовника</string>
+    <string name="sniper_wind_rotate_ccw_action">Завъртане на вятъра обратно на часовника</string>
+    <string name="sniper_wind_flip_180_cd">Обръщане на вятъра на 180°</string>
+    <string name="sniper_calculating_solution">Обновяване на балистичното решение…</string>
+    <string name="sniper_empty_solution_hint">Изберете профил или въведете валидна дистанция за изчисляване.</string>
+    <string name="action_retry">Опитай отново</string>
+    <string name="action_dismiss">Затвори</string>
 </resources>

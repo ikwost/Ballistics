@@ -14,7 +14,7 @@ import com.eli.ballisticspec.core.model.*
 import com.eli.ballisticspec.domain.util.SniperBallisticsSolver
 import com.eli.ballisticspec.feature.sniper.ui.SniperUiState
 import com.eli.ballisticspec.feature.sniper.ui.components.ReticleCanvasView
-import com.eli.ballisticspec.feature.sniper.ui.components.ReticleScopeOrCardContent
+import com.eli.ballisticspec.feature.sniper.ui.components.TacticalOpticContainer
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -64,7 +64,7 @@ class ReticleCanvasViewTest {
     @Test fun moaSolutionFlagDoesNotDrawFabricatedRanges() = flagDoesNotChangeActualCanvas(AngularCorrectionUnit.MOA, true)
     @Test fun unsupportedSubtensionControlIsAbsent() {
         rule.setContent { MaterialTheme {
-            ReticleScopeOrCardContent(SniperUiState(selectedReticle = reticle(AngularCorrectionUnit.MIL)),
+            TacticalOpticContainer(SniperUiState(selectedReticle = reticle(AngularCorrectionUnit.MIL)),
                 true, {}, {}, Modifier.size(400.dp))
         } }
         rule.onNodeWithText("Subtension").assertDoesNotExist()

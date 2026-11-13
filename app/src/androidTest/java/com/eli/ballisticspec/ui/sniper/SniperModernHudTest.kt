@@ -127,7 +127,7 @@ class SniperModernHudTest {
             }
         }
         rule.onNodeWithContentDescription(text(R.string.sniper_expand_viewer_cd)).performScrollTo().performClick()
-        rule.onNodeWithContentDescription(text(R.string.sniper_collapse_viewer_cd)).assertIsDisplayed().performClick()
+        rule.onNodeWithContentDescription(text(R.string.sniper_collapse_viewer_cd)).performScrollTo().assertIsDisplayed().performClick()
         rule.onNodeWithText(text(R.string.sniper_target_range_tab)).performScrollTo().assertIsDisplayed()
     }
 

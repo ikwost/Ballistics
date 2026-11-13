@@ -1198,4 +1198,18 @@
     <string name="action_discard">Atmest</string>
     <string name="exp_turret_moa_specs_format">Pašreizējā izvēle: %1$s\n• Klikšķa vērtība: %2$s MOA\n• Trāpījuma punkta nobīde: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">Pašreizējā izvēle: %1$s\n• Klikšķa vērtība: %2$s mrad\n• Trāpījuma punkta nobīde: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">Noturēšana: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">REGULĒT: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">REGULĒT: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">Atiestatīt tīkliņa skatu</string>
+    <string name="sniper_reticle_zoom_in_action">Tuvināt tīkliņu</string>
+    <string name="sniper_reticle_zoom_out_action">Tālināt tīkliņu</string>
+    <string name="sniper_wind_rotate_cw_action">Pagriezt vēju pulksteņrādītāja virzienā</string>
+    <string name="sniper_wind_rotate_ccw_action">Pagriezt vēju pretēji pulksteņrādītāja virzienam</string>
+    <string name="sniper_wind_flip_180_cd">Apvērst vēju par 180°</string>
+    <string name="sniper_calculating_solution">Atjaunina šāviena risinājumu…</string>
+    <string name="sniper_empty_solution_hint">Izvēlieties profilu vai ievadiet derīgu attālumu aprēķinam.</string>
+    <string name="action_retry">Mēģināt vēlreiz</string>
+    <string name="action_dismiss">Aizvērt</string>
 </resources>

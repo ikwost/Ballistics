@@ -1206,4 +1206,18 @@
     <string name="action_discard">बदलाव छोड़ें</string>
     <string name="exp_turret_moa_specs_format">वर्तमान चयन: %1$s\n• प्रति क्लिक मान: %2$s MOA\n• प्रभाव बिंदु का विस्थापन: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">वर्तमान चयन: %1$s\n• प्रति क्लिक मान: %2$s mrad\n• प्रभाव बिंदु का विस्थापन: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">होल्ड: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">डायल: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">डायल: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">रेटिकल दृश्य रीसेट करें</string>
+    <string name="sniper_reticle_zoom_in_action">रेटिकल ज़ूम इन करें</string>
+    <string name="sniper_reticle_zoom_out_action">रेटिकल ज़ूम आउट करें</string>
+    <string name="sniper_wind_rotate_cw_action">हवा को दक्षिणावर्त घुमाएँ</string>
+    <string name="sniper_wind_rotate_ccw_action">हवा को वामावर्त घुमाएँ</string>
+    <string name="sniper_wind_flip_180_cd">हवा 180° पलटें</string>
+    <string name="sniper_calculating_solution">फायरिंग समाधान अपडेट हो रहा है…</string>
+    <string name="sniper_empty_solution_hint">फायरिंग डेटा गणना के लिए प्रोफ़ाइल चुनें या मान्य दूरी दर्ज करें।</string>
+    <string name="action_retry">पुनः प्रयास करें</string>
+    <string name="action_dismiss">बंद करें</string>
 </resources>

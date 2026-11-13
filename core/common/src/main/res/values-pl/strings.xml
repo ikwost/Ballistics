@@ -1214,4 +1214,18 @@
     <string name="action_discard">Odrzuć</string>
     <string name="exp_turret_moa_specs_format">Bieżący wybór: %1$s\n• Wartość kliku: %2$s MOA\n• Przesunięcie punktu trafienia: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">Bieżący wybór: %1$s\n• Wartość kliku: %2$s mrad\n• Przesunięcie punktu trafienia: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">Poprawka: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">KOREKTA: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">KOREKTA: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">Resetuj widok siatki</string>
+    <string name="sniper_reticle_zoom_in_action">Przybliż siatkę</string>
+    <string name="sniper_reticle_zoom_out_action">Oddal siatkę</string>
+    <string name="sniper_wind_rotate_cw_action">Obróć wiatr zgodnie z zegarem</string>
+    <string name="sniper_wind_rotate_ccw_action">Obróć wiatr przeciwnie do zegara</string>
+    <string name="sniper_wind_flip_180_cd">Odwróć wiatr o 180°</string>
+    <string name="sniper_calculating_solution">Aktualizacja rozwiązania balistycznego…</string>
+    <string name="sniper_empty_solution_hint">Wybierz profil lub wpisz poprawny dystans, aby obliczyć dane.</string>
+    <string name="action_retry">Ponów</string>
+    <string name="action_dismiss">Zamknij</string>
 </resources>

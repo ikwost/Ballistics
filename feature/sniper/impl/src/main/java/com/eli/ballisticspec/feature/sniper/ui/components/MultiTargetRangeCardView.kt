@@ -2,10 +2,12 @@ package com.eli.ballisticspec.feature.sniper.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -37,9 +39,11 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButton
@@ -86,7 +90,8 @@ fun MultiTargetRangeCardView(
     onDeleteTarget: (String) -> Unit,
     onAddTarget: (name: String, distanceMeters: Float, lookAngleDeg: Float) -> Unit,
     modifier: Modifier = Modifier,
-    draft: RangeCardDraft = rememberRangeCardDraft()
+    draft: RangeCardDraft = rememberRangeCardDraft(),
+    isScrollable: Boolean = true
 ) {
     var showAddDialog by draft::visible
 
@@ -116,6 +121,7 @@ fun MultiTargetRangeCardView(
                 icon = Icons.Default.Add,
                 variant = BallisticSpecButtonVariant.TONAL,
                 enabled = targets.size < 10,
+                modifier = Modifier.heightIn(min = 48.dp),
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
             )
         }
@@ -154,25 +160,30 @@ fun MultiTargetRangeCardView(
                 }
             }
         } else {
-            Column(
-                modifier = Modifier
+            val listModifier = if (isScrollable) {
+                Modifier
                     .fillMaxWidth()
                     .weight(1f, fill = false)
-                    .verticalScroll(rememberScrollState()),
+                    .verticalScroll(rememberScrollState())
+            } else {
+                Modifier.fillMaxWidth()
+            }
+            Column(
+                modifier = listModifier,
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 targets.forEach { target ->
                     val isActive = target.id == activeTargetId
-                    val distLabel = rangeLabel(target.distanceMeters, isMetric)
+                    val distLabel = formatRangeLabel(target.distanceMeters, isMetric)
 
                     val sol = target.solution
                     val elevText = if (sol != null) {
-                        "${"%.1f".format(sol.elevationMil)} MIL (${sol.dialClicksElevation} clk)"
+                        "${"%.1f".format(Locale.US, sol.activeElevationAngle)} ${sol.angularUnit.name} (${sol.dialClicksElevation} clk)"
                     } else {
                         "---"
                     }
                     val windText = if (sol != null) {
-                        "${"%.1f".format(sol.windageMilAvg)} MIL"
+                        "${"%.1f".format(Locale.US, sol.activeWindageAvgAngle)} ${sol.angularUnit.name}"
                     } else {
                         "---"
                     }
@@ -210,6 +221,8 @@ fun MultiTargetRangeCardView(
                                         text = target.name,
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Black,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
                                         color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
@@ -240,7 +253,8 @@ fun MultiTargetRangeCardView(
                                 }
 
                                 IconButton(
-                                    onClick = { onDeleteTarget(target.id) }
+                                    onClick = { onDeleteTarget(target.id) },
+                                    modifier = Modifier.size(48.dp)
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Delete,
@@ -252,70 +266,76 @@ fun MultiTargetRangeCardView(
 
                             Spacer(modifier = Modifier.height(8.dp))
 
-                            // Row 2: 2-Pill DOPE Callouts (Elevation & Windage)
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                // Elevation Pill
-                                Surface(
-                                    modifier = Modifier.weight(1f),
-                                    shape = MaterialTheme.shapes.small,
-                                    color = if (isActive) {
-                                        MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.12f)
-                                    } else {
-                                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
-                                    },
-                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
+                            // Row 2: 2-Pill DOPE Callouts (Elevation & Windage), stacking cleanly under font scaling
+                            val fontScale = LocalDensity.current.fontScale
+                            BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                                val maxItems = if (maxWidth < 260.dp || fontScale >= 1.5f) 1 else 2
+                                FlowRow(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    maxItemsInEachRow = maxItems
                                 ) {
-                                    Column(
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                        verticalArrangement = Arrangement.spacedBy(1.dp)
+                                    // Elevation Pill
+                                    Surface(
+                                        modifier = Modifier.weight(1f),
+                                        shape = MaterialTheme.shapes.small,
+                                        color = if (isActive) {
+                                            MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.12f)
+                                        } else {
+                                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f)
+                                        },
+                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
                                     ) {
-                                        Text(
-                                            text = stringResource(R.string.range_elevation),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            fontWeight = FontWeight.Bold,
-                                            color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary
-                                        )
-                                        Text(
-                                            text = elevText,
-                                            style = MaterialTheme.typography.labelSmall.withTabularDigits(),
-                                            fontFamily = FontFamily.Monospace,
-                                            fontWeight = FontWeight.Bold,
-                                            color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
-                                        )
+                                        Column(
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                            verticalArrangement = Arrangement.spacedBy(1.dp)
+                                        ) {
+                                            Text(
+                                                text = stringResource(R.string.range_elevation),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = FontWeight.Bold,
+                                                color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary
+                                            )
+                                            Text(
+                                                text = elevText,
+                                                style = MaterialTheme.typography.labelSmall.withTabularDigits(),
+                                                fontFamily = FontFamily.Monospace,
+                                                fontWeight = FontWeight.Bold,
+                                                color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
+                                            )
+                                        }
                                     }
-                                }
 
-                                // Windage Pill
-                                Surface(
-                                    modifier = Modifier.weight(1f),
-                                    shape = MaterialTheme.shapes.small,
-                                    color = if (isActive) {
-                                        MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.12f)
-                                    } else {
-                                        MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.35f)
-                                    },
-                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.35f))
-                                ) {
-                                    Column(
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                        verticalArrangement = Arrangement.spacedBy(1.dp)
+                                    // Windage Pill
+                                    Surface(
+                                        modifier = Modifier.weight(1f),
+                                        shape = MaterialTheme.shapes.small,
+                                        color = if (isActive) {
+                                            MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.12f)
+                                        } else {
+                                            MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.35f)
+                                        },
+                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.35f))
                                     ) {
-                                        Text(
-                                            text = stringResource(R.string.range_wind),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            fontWeight = FontWeight.Bold,
-                                            color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.tertiary
-                                        )
-                                        Text(
-                                            text = windText,
-                                            style = MaterialTheme.typography.labelSmall.withTabularDigits(),
-                                            fontFamily = FontFamily.Monospace,
-                                            fontWeight = FontWeight.Bold,
-                                            color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
-                                        )
+                                        Column(
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                            verticalArrangement = Arrangement.spacedBy(1.dp)
+                                        ) {
+                                            Text(
+                                                text = stringResource(R.string.range_wind),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = FontWeight.Bold,
+                                                color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.tertiary
+                                            )
+                                            Text(
+                                                text = windText,
+                                                style = MaterialTheme.typography.labelSmall.withTabularDigits(),
+                                                fontFamily = FontFamily.Monospace,
+                                                fontWeight = FontWeight.Bold,
+                                                color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -382,7 +402,7 @@ fun MultiTargetRangeCardView(
 }
 
 
-private fun rangeLabel(distanceMeters: Float, isMetric: Boolean): String {
+internal fun formatRangeLabel(distanceMeters: Float, isMetric: Boolean): String {
     val suffix = if (isMetric) "m" else "yd"
     if (!distanceMeters.isFinite() || distanceMeters <= 0f) return "\u2014$suffix"
     val converted = if (isMetric) distanceMeters else UnitConverterUtil.convertMetersToYards(distanceMeters)

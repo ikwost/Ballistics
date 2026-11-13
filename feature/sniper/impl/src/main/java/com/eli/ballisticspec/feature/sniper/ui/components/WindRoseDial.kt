@@ -13,9 +13,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
@@ -25,6 +27,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -120,6 +126,7 @@ fun WindRoseDial(
                     androidx.compose.material3.FilterChip(
                         selected = windReferenceMode == WindReferenceMode.COMPASS_NORTH,
                         onClick = onToggleReferenceMode,
+                        modifier = Modifier.heightIn(min = 48.dp),
                         label = {
                             Text(
                                 text = if (windReferenceMode == WindReferenceMode.COMPASS_NORTH) stringResource(R.string.sniper_wind_compass) else stringResource(R.string.sniper_wind_bore),
@@ -131,6 +138,7 @@ fun WindRoseDial(
                     androidx.compose.material3.FilterChip(
                         selected = isWindDirectionLocked,
                         onClick = { onToggleWindLock(!isWindDirectionLocked) },
+                        modifier = Modifier.heightIn(min = 48.dp),
                         label = {
                             Text(
                                 text = if (isWindDirectionLocked) stringResource(R.string.sniper_wind_locked) else stringResource(R.string.sniper_wind_free),
@@ -149,7 +157,10 @@ fun WindRoseDial(
                     )
                     if (kotlin.math.abs(aerodynamicJumpMil) > 0.005f) {
                         Text(
-                            text = String.format(Locale.US, "AJ: %+.2f MIL", aerodynamicJumpMil),
+                            text = stringResource(
+                                R.string.sniper_aerodynamic_jump_format,
+                                String.format(Locale.US, "%+.2f", aerodynamicJumpMil)
+                            ),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.secondary
@@ -160,12 +171,30 @@ fun WindRoseDial(
 
             Spacer(modifier = Modifier.height(4.dp))
 
+            val rotateCwLabel = stringResource(R.string.sniper_wind_rotate_cw_action)
+            val rotateCcwLabel = stringResource(R.string.sniper_wind_rotate_ccw_action)
+
             WindDialLayout(
                 dial = {
                 Box(
                     modifier = Modifier
                         .size(160.dp)
                         .testTag("wind_rose_dial")
+                        .semantics {
+                            contentDescription = "$directionLabel ($windSpeedLabel)"
+                            customActions = listOf(
+                                CustomAccessibilityAction(rotateCwLabel) {
+                                    val nextHour = WindClockMath.normalizeClockHour((currentClock ?: 12f) + 1f) ?: 12f
+                                    onWindDirectionChanged(nextHour)
+                                    true
+                                },
+                                CustomAccessibilityAction(rotateCcwLabel) {
+                                    val prevHour = WindClockMath.normalizeClockHour((currentClock ?: 12f) - 1f) ?: 12f
+                                    onWindDirectionChanged(prevHour)
+                                    true
+                                }
+                            )
+                        }
                         .pointerInput(Unit) {
                             awaitPointerEventScope {
                                 while (true) {
@@ -341,7 +370,7 @@ fun WindRoseDial(
                         Slider(
                             value = avgSpeedMps,
                             onValueChange = {
-                                onWindSpeedChanged(it, it * 1.5f)
+                                onWindSpeedChanged(it, it * 1.4f)
                             },
                             valueRange = 0f..20f,
                             modifier = Modifier.fillMaxWidth()

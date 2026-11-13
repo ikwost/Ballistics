@@ -38,7 +38,7 @@ class WindSpeedPreferencePresentationTest {
     private fun assertReadouts(unit: WindSpeedUnit) {
         val (average, gust) = values.getValue(unit)
         rule.onNodeWithText("$average / $gust ${unit.symbol}").assertExists()
-        rule.onNodeWithText("$average ${unit.symbol} (Gust: $gust)").assertExists()
+        rule.onAllNodesWithText("$average ${unit.symbol} (Gust: $gust)").assertCountEquals(2)
     }
 
     private fun hud(metric: Boolean, portrait: Boolean = true) {
@@ -52,7 +52,7 @@ class WindSpeedPreferencePresentationTest {
         val bounds = rule.onRoot().fetchSemanticsNode().boundsInRoot
         assertTrue(density.isFinite() && density > 0f)
         assertEquals("actual HUD branch", portrait, bounds.width / density <= 600f)
-        if (portrait) rule.onNodeWithText("WIND ENV").performClick()
+        rule.onAllNodesWithText("10.1 mph (Gust: 14.1)")[0].performClick()
         for (unit in WindSpeedUnit.entries) {
             rule.runOnIdle { state.value = state.value.copy(windSpeedUnit = unit) }
             assertReadouts(unit)
@@ -80,7 +80,7 @@ class WindSpeedPreferencePresentationTest {
             rule.runOnIdle { unit.value = selected }
             rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress))
                 .performSemanticsAction(SemanticsActions.SetProgress) { it(4f) }
-            rule.runOnIdle { assertEquals(4f to 6f, emitted.last()) }
+            rule.runOnIdle { assertEquals(4f to 5.6f, emitted.last()) }
         }
         rule.runOnIdle { assertEquals(4, emitted.size) }
     }

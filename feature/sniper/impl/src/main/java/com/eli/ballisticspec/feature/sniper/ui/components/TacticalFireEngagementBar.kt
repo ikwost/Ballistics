@@ -40,10 +40,11 @@ fun TacticalFireEngagementBar(
     flightTimeSeconds: Float?,
     isSimulatingShot: Boolean,
     onTriggerFire: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isSimulationAvailable: Boolean = flightTimeSeconds != null && flightTimeSeconds.isFinite() && flightTimeSeconds > 0f
 ) {
     val view = LocalView.current
-    val available = flightTimeSeconds != null && flightTimeSeconds.isFinite() && flightTimeSeconds > 0f
+    val available = isSimulationAvailable && flightTimeSeconds != null && flightTimeSeconds.isFinite() && flightTimeSeconds > 0f
     val tofFormatted = flightTimeSeconds?.let { "${"%.2f".format(Locale.US, it)}s" }
 
     val containerColor = if (isSimulatingShot) {
@@ -86,12 +87,13 @@ fun TacticalFireEngagementBar(
             val baseLabel = stringResource(R.string.sniper_simulate_shot_cd)
             val tofLabel = if (available) stringResource(R.string.sniper_flight_time_format, tofFormatted.orEmpty())
                 else stringResource(R.string.sniper_solution_unavailable)
+            val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
             Text(
                 text = "$baseLabel ($tofLabel)",
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Black,
                 fontFamily = FontFamily.Monospace,
-                letterSpacing = 1.2.sp
+                letterSpacing = if (fontScale >= 1.5f) 0.2.sp else 1.2.sp
             )
         }
     }

@@ -1206,4 +1206,18 @@
     <string name="action_discard">বাদ দিন</string>
     <string name="exp_turret_moa_specs_format">বর্তমান নির্বাচন: %1$s\n• প্রতি ক্লিকের মান: %2$s MOA\n• আঘাতের স্থানচ্যুতি: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">বর্তমান নির্বাচন: %1$s\n• প্রতি ক্লিকের মান: %2$s mrad\n• আঘাতের স্থানচ্যুতি: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">হোল্ড: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">ডায়াল: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">ডায়াল: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">রেটিকল দৃশ্য রিসেট করুন</string>
+    <string name="sniper_reticle_zoom_in_action">রেটিকল জুম ইন করুন</string>
+    <string name="sniper_reticle_zoom_out_action">রেটিকল জুম আউট করুন</string>
+    <string name="sniper_wind_rotate_cw_action">বাতাস ঘড়ির কাঁটার দিকে ঘোরান</string>
+    <string name="sniper_wind_rotate_ccw_action">বাতাস ঘড়ির কাঁটার বিপরীতে ঘোরান</string>
+    <string name="sniper_wind_flip_180_cd">বাতাস ১৮০° উল্টান</string>
+    <string name="sniper_calculating_solution">ফায়ারিং সলিউশন আপডেট হচ্ছে…</string>
+    <string name="sniper_empty_solution_hint">ফায়ারিং ডেটা গণনার জন্য একটি প্রোফাইল নির্বাচন করুন বা বৈধ দূরত্ব লিখুন।</string>
+    <string name="action_retry">আবার চেষ্টা করুন</string>
+    <string name="action_dismiss">বাতিল করুন</string>
 </resources>

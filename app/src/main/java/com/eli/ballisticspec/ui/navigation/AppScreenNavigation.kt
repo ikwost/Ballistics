@@ -11,6 +11,7 @@ import com.eli.ballisticspec.core.navigation.AppDestination
 import android.content.Intent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -18,10 +19,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -30,6 +35,8 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSnackbarHost
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticMotion
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticNightVisionColorScheme
+import com.eli.ballisticspec.core.model.TargetEntry
 import com.eli.ballisticspec.core.ui.AppSnackbarManager
 import com.eli.ballisticspec.core.ui.ObserveUserMessages
 import com.eli.ballisticspec.feature.hitfactor.ui.HitFactorScreen
@@ -168,7 +175,17 @@ fun AppScreenNavigation(
         appSnackbarManager = appSnackbarManager
     )
 
-    AppNavigationDrawer(
+    var isSniperNightVisionActive by remember { mutableStateOf(false) }
+    var pendingMatchStageTargets by remember { mutableStateOf<List<TargetEntry>?>(null) }
+    var pendingMatchStageRequestId by remember { mutableLongStateOf(0L) }
+    val appColorScheme = if (currentRoute == AppDestinations.SniperMode && isSniperNightVisionActive) {
+        BallisticNightVisionColorScheme
+    } else {
+        MaterialTheme.colorScheme
+    }
+
+    MaterialTheme(colorScheme = appColorScheme) {
+        AppNavigationDrawer(
         drawerState = drawerState,
         currentRoute = currentRoute,
         activeProfile = activeProfile,
@@ -178,9 +195,7 @@ fun AppScreenNavigation(
         onToggleGroupRow = { targetViewModel.onAction(TargetAnalysisUiAction.ToggleGroupRow) },
         onToggleTargetGrid = { targetViewModel.onAction(TargetAnalysisUiAction.ToggleTargetGrid) },
         onNavigateToRoute = { destinationRoute ->
-            if (currentRoute != destinationRoute) {
-                navigateTopLevel(backStack, destinationRoute as NavKey)
-            }
+            navigateDrawerRoute(backStack, currentRoute, destinationRoute as NavKey)
         },
         onTakeCameraPhoto = {
             if (currentRoute != AppDestinations.TargetAnalysis) {
@@ -272,7 +287,7 @@ fun AppScreenNavigation(
                                     backStack.add(AppDestinations.AddProfile(profileId = profile.id))
                                 },
                                 onProfileApplied = {
-                                    while (backStack.lastOrNull() != AppDestinations.TargetAnalysis && backStack.size > 1) {
+                                    if (backStack.size > 1) {
                                         backStack.removeLastOrNull()
                                     }
                                 }
@@ -366,6 +381,15 @@ fun AppScreenNavigation(
                                 },
                                 onOpenDrawer = {
                                     scope.launch { drawerState.open() }
+                                },
+                                isDrawerOpen = drawerState.isOpen || drawerState.targetValue == DrawerValue.Open,
+                                onNightVisionChanged = { isSniperNightVisionActive = it },
+                                pendingStageTargets = pendingMatchStageTargets,
+                                pendingStageRequestId = pendingMatchStageRequestId,
+                                onPendingStageTargetsConsumed = { consumedId ->
+                                    if (pendingMatchStageRequestId == consumedId) {
+                                        pendingMatchStageTargets = null
+                                    }
                                 }
                             )
                         }
@@ -376,7 +400,9 @@ fun AppScreenNavigation(
                                     backStack.removeLastOrNull()
                                 },
                                 onLoadStageIntoSniperHud = { stageEntries ->
-                                    backStack.add(AppDestinations.SniperMode)
+                                    pendingMatchStageTargets = stageEntries
+                                    pendingMatchStageRequestId += 1L
+                                    navigateMatchToSniperHud(backStack)
                                 }
                             )
                         }
@@ -386,10 +412,44 @@ fun AppScreenNavigation(
             }
         BallisticSnackbarHost(
             hostState = globalSnackbarHostState,
-            modifier = Modifier.align(Alignment.BottomCenter)
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .then(
+                    if (currentRoute == AppDestinations.SniperMode) {
+                        Modifier.padding(bottom = 80.dp)
+                    } else {
+                        Modifier
+                    }
+                )
         )
     }
 }
+    }
+}
+
+internal fun navigateDrawerRoute(
+    backStack: MutableList<NavKey>,
+    currentRoute: NavKey,
+    destinationRoute: NavKey
+) {
+    if (currentRoute != destinationRoute) {
+        if (destinationRoute == AppDestinations.Favorites && currentRoute != AppDestinations.TargetAnalysis) {
+            backStack.add(AppDestinations.Favorites)
+        } else {
+            navigateTopLevel(backStack, destinationRoute)
+        }
+    }
+}
+
+internal fun navigateMatchToSniperHud(backStack: MutableList<NavKey>) {
+    val sniperIdx = backStack.indexOf(AppDestinations.SniperMode)
+    if (sniperIdx != -1) {
+        while (backStack.size > sniperIdx + 1) {
+            backStack.removeLastOrNull()
+        }
+    } else {
+        backStack.add(AppDestinations.SniperMode)
+    }
 }
 
 private fun navigateTopLevel(backStack: MutableList<NavKey>, destinationRoute: NavKey) {

@@ -1215,4 +1215,18 @@
     <string name="action_discard">İmtina et</string>
     <string name="exp_turret_moa_specs_format">Cari seçim: %1$s\n• Klik dəyəri: %2$s MOA\n• Dəymə nöqtəsinin yerdəyişməsi: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">Cari seçim: %1$s\n• Klik dəyəri: %2$s mrad\n• Dəymə nöqtəsinin yerdəyişməsi: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">Tutma: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">TƏNZİM: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">TƏNZİM: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">Şəbəkə görünüşünü sıfırla</string>
+    <string name="sniper_reticle_zoom_in_action">Şəbəkəni yaxınlaşdır</string>
+    <string name="sniper_reticle_zoom_out_action">Şəbəkəni uzaqlaşdır</string>
+    <string name="sniper_wind_rotate_cw_action">Küləyi saat əqrəbi istiqamətində fırlat</string>
+    <string name="sniper_wind_rotate_ccw_action">Küləyi saat əqrəbinin əksinə fırlat</string>
+    <string name="sniper_wind_flip_180_cd">Küləyi 180° çevir</string>
+    <string name="sniper_calculating_solution">Atış həlli yenilənir…</string>
+    <string name="sniper_empty_solution_hint">Atış məlumatını hesablamaq üçün profil seçin və ya düzgün məsafə daxil edin.</string>
+    <string name="action_retry">Yenidən cəhd et</string>
+    <string name="action_dismiss">Bağla</string>
 </resources>

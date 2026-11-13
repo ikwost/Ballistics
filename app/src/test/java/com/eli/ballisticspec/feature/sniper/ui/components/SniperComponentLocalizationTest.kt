@@ -67,7 +67,7 @@ class SniperComponentLocalizationTest {
 
         rule.setContent {
             MaterialTheme {
-                ReticleScopeOrCardContent(
+                TacticalOpticContainer(
                     uiState = uiState.value,
                     isMetric = true,
                     onAction = { action ->
@@ -141,7 +141,7 @@ class SniperComponentLocalizationTest {
 
         rule.setContent {
             MaterialTheme {
-                ReticleScopeOrCardContent(
+                TacticalOpticContainer(
                     uiState = uiState.value,
                     isMetric = true,
                     onAction = { action ->

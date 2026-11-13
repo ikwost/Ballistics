@@ -1214,4 +1214,18 @@
     <string name="action_discard">Verwerfen</string>
     <string name="exp_turret_moa_specs_format">Aktuelle Auswahl: %1$s\n• Klickwert: %2$s MOA\n• Treffpunktverlagerung: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">Aktuelle Auswahl: %1$s\n• Klickwert: %2$s mrad\n• Treffpunktverlagerung: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">Vorhalten: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">Einstellen: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">Einstellen: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">Absehen-Ansicht zurücksetzen</string>
+    <string name="sniper_reticle_zoom_in_action">Absehen vergrößern</string>
+    <string name="sniper_reticle_zoom_out_action">Absehen verkleinern</string>
+    <string name="sniper_wind_rotate_cw_action">Wind im Uhrzeigersinn drehen</string>
+    <string name="sniper_wind_rotate_ccw_action">Wind gegen Uhrzeigersinn drehen</string>
+    <string name="sniper_wind_flip_180_cd">Wind um 180° umkehren</string>
+    <string name="sniper_calculating_solution">Feuerlösung wird aktualisiert…</string>
+    <string name="sniper_empty_solution_hint">Wählen Sie ein Profil oder geben Sie eine gültige Distanz ein.</string>
+    <string name="action_retry">Erneut versuchen</string>
+    <string name="action_dismiss">Schließen</string>
 </resources>

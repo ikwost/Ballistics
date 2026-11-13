@@ -1215,4 +1215,18 @@
     <string name="action_discard">ביטול שינויים</string>
     <string name="exp_turret_moa_specs_format">הבחירה הנוכחית: \u2066%1$s\u2069\n• ערך קליק: \u2066%2$s MOA\u2069\n• הסטת נקודת הפגיעה: \u2066%3$s in / 100 yd (%4$s cm / 100 m)\u2069</string>
     <string name="exp_turret_mil_specs_format">הבחירה הנוכחית: \u2066%1$s\u2069\n• ערך קליק: \u2066%2$s mrad\u2069\n• הסטת נקודת הפגיעה: \u2066%3$s cm / 100 m (%4$s in / 100 yd)\u2069</string>
+    <string name="sniper_turret_hold_placeholder">החזקה: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">חיוג: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">חיוג: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">אפס תצוגת צלב</string>
+    <string name="sniper_reticle_zoom_in_action">הגדל תצוגת צלב</string>
+    <string name="sniper_reticle_zoom_out_action">הקטן תצוגת צלב</string>
+    <string name="sniper_wind_rotate_cw_action">סובב רוח עם כיוון השעון</string>
+    <string name="sniper_wind_rotate_ccw_action">סובב רוח נגד כיוון השעון</string>
+    <string name="sniper_wind_flip_180_cd">הפוך כיוון רוח ב-180°</string>
+    <string name="sniper_calculating_solution">מעדכן פתרון ירי…</string>
+    <string name="sniper_empty_solution_hint">בחר פרופיל או הזן טווח תקין לחישוב נתוני ירי.</string>
+    <string name="action_retry">נסה שוב</string>
+    <string name="action_dismiss">סגור</string>
 </resources>

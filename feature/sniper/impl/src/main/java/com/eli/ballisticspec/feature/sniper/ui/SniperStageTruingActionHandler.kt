@@ -204,6 +204,7 @@ internal fun SniperViewModel.handleStageTruingAction(action: SniperUiAction): Bo
                 updateStopwatchInputs {
                     it.copy(
                         activeStageTargetId = target.id,
+                        activeTargetId = null,
                         targetInput = it.targetInput.copy(
                             distanceMeters = target.distanceMeters,
                             lookAngleDegrees = target.lookAngleDegrees,
@@ -249,19 +250,22 @@ internal fun SniperViewModel.handleStageTruingAction(action: SniperUiAction): Bo
         }
         is SniperUiAction.TriggerShotSimulation -> {
             val snapshot = _uiState.value
-            val sol = snapshot.solution ?: return true
+            val sol = snapshot.displaySolution ?: return true
             val flightTimeSec = sol.flightTimeSeconds
             if (snapshot.isCalculatingSolution || snapshot.isSimulatingShotTof ||
                 !flightTimeSec.isFinite() || flightTimeSec <= 0f
             ) return true
             // Claim synchronously: a second action must not queue another flight before launch runs.
             if (!_uiState.compareAndSet(snapshot, snapshot.copy(isSimulatingShotTof = true))) return true
-            val generation = calculationGeneration
+            val simGeneration = shotSimulationGeneration.incrementAndGet()
             shotSimulationJob = viewModelScope.launch {
                 val flightMs = (flightTimeSec.toDouble() * 1000).toLong().coerceAtLeast(100L)
                 delay(flightMs)
                 _uiState.update {
-                    if (generation == calculationGeneration && it.solution === sol) {
+                    if (simGeneration == shotSimulationGeneration.get() &&
+                        !it.isCalculatingSolution &&
+                        it.displaySolution != null
+                    ) {
                         it.copy(isSimulatingShotTof = false)
                     } else it
                 }

@@ -216,10 +216,10 @@ fun SniperLargeTurretDialView(
             Spacer(modifier = Modifier.height(10.dp))
 
             // Status Bar & Quick Reset
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val allDialed = isElevationDialed && isWindageDialed
@@ -264,15 +264,28 @@ private fun TurretColumns(
     elevation: @Composable (Modifier) -> Unit,
     windage: @Composable (Modifier) -> Unit
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Box(modifier = Modifier.weight(1f)) {
-            elevation(Modifier.fillMaxWidth())
-        }
-        Box(modifier = Modifier.weight(1f)) {
-            windage(Modifier.fillMaxWidth())
+    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        if (maxWidth < 280.dp || fontScale >= 1.5f) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                elevation(Modifier.fillMaxWidth())
+                windage(Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Box(modifier = Modifier.weight(1f)) {
+                    elevation(Modifier.fillMaxWidth())
+                }
+                Box(modifier = Modifier.weight(1f)) {
+                    windage(Modifier.fillMaxWidth())
+                }
+            }
         }
     }
 }

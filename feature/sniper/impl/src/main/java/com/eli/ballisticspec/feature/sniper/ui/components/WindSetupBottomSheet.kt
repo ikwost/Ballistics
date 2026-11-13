@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -100,21 +101,25 @@ fun WindSetupBottomSheet(
                 FilterChip(
                     selected = windBracket.directionClockHour == 12f,
                     onClick = { onWindDirectionChanged(12f) },
+                    modifier = Modifier.heightIn(min = 48.dp),
                     label = { Text(stringResource(R.string.sniper_wind_headwind), style = MaterialTheme.typography.labelSmall) }
                 )
                 FilterChip(
                     selected = windBracket.directionClockHour == 3f,
                     onClick = { onWindDirectionChanged(3f) },
+                    modifier = Modifier.heightIn(min = 48.dp),
                     label = { Text(stringResource(R.string.sniper_wind_crosswind_right_to_left), style = MaterialTheme.typography.labelSmall) }
                 )
                 FilterChip(
                     selected = windBracket.directionClockHour == 6f,
                     onClick = { onWindDirectionChanged(6f) },
+                    modifier = Modifier.heightIn(min = 48.dp),
                     label = { Text(stringResource(R.string.sniper_wind_tailwind), style = MaterialTheme.typography.labelSmall) }
                 )
                 FilterChip(
                     selected = windBracket.directionClockHour == 9f,
                     onClick = { onWindDirectionChanged(9f) },
+                    modifier = Modifier.heightIn(min = 48.dp),
                     label = { Text(stringResource(R.string.sniper_wind_crosswind_left_to_right), style = MaterialTheme.typography.labelSmall) }
                 )
             }

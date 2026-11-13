@@ -1220,4 +1220,18 @@
     <string name="action_discard">Descartar</string>
     <string name="exp_turret_moa_specs_format">Selección actual: %1$s\n• Valor del clic: %2$s MOA\n• Desplazamiento del impacto: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">Selección actual: %1$s\n• Valor del clic: %2$s mrad\n• Desplazamiento del impacto: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">Corrección: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">DIAL: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">DIAL: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">Restablecer vista de retícula</string>
+    <string name="sniper_reticle_zoom_in_action">Acercar retícula</string>
+    <string name="sniper_reticle_zoom_out_action">Alejar retícula</string>
+    <string name="sniper_wind_rotate_cw_action">Girar viento en sentido horario</string>
+    <string name="sniper_wind_rotate_ccw_action">Girar viento en sentido antihorario</string>
+    <string name="sniper_wind_flip_180_cd">Invertir viento 180°</string>
+    <string name="sniper_calculating_solution">Actualizando solución de tiro…</string>
+    <string name="sniper_empty_solution_hint">Seleccione un perfil o ingrese una distancia válida para calcular datos de tiro.</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="action_dismiss">Descartar</string>
 </resources>

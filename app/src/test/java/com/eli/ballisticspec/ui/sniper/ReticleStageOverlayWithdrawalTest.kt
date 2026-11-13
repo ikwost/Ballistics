@@ -60,7 +60,7 @@ class ReticleStageOverlayWithdrawalTest {
         var card = ""
         var deleted = ""
         rule.setContent { MaterialTheme { Column {
-            StickyTacticalHudHeader(listOf(StageTarget("s", "Stage alpha", 300f)), null, 90, false,
+            CompactPrsStageStrip(listOf(StageTarget("s", "Stage alpha", 300f)), null, 90, false,
                 { stage = it }, {}, {})
             MultiTargetRangeCardView(listOf(RangeCardTarget("c", "Card beta", 700f, solution = nominal())),
                 null, true, { card = it }, { deleted = it }, { _,_,_ -> })

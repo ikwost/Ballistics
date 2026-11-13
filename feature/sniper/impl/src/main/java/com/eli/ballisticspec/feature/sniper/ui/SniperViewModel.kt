@@ -63,6 +63,7 @@ class SniperViewModel(
     private var calculationJob: Job? = null
     private val motionCalculationChannel = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
     internal var shotSimulationJob: Job? = null
+    internal val shotSimulationGeneration = java.util.concurrent.atomic.AtomicLong(0L)
     @Volatile internal var calculationGeneration = 0L
     internal var wezJob: Job? = null
     @Volatile internal var wezGeneration = 0L
@@ -147,12 +148,12 @@ class SniperViewModel(
                     val newPitch = sensorSnapshot.pitchInclineDegrees
                     val newRoll = sensorSnapshot.rollCantDegrees
                     val newAzimuth = sensorSnapshot.azimuthHeadingDegrees
-                    if (!newPitch.isFinite() || !newAzimuth.isFinite()) return@collect
+                    if (!newPitch.isFinite() || !newRoll.isFinite() || !newAzimuth.isFinite()) return@collect
                     val newPressure = sensorSnapshot.stationPressureHpa ?: lastPressure
 
                     val hasSignificantDelta = abs(newPitch - lastPitch) > 0.4f ||
-                            abs(newRoll - lastRoll) > 0.4f ||
-                            abs(newAzimuth - lastAzimuth) > 1.5f ||
+                            angularDeltaDegrees(newRoll, lastRoll) > 0.4f ||
+                            angularDeltaDegrees(newAzimuth, lastAzimuth) > 1.5f ||
                             abs(newPressure - lastPressure) > 0.4f
 
                     if (hasSignificantDelta) {
@@ -358,6 +359,7 @@ class SniperViewModel(
         val baselineWind = globalWindBracket
         ++wezGeneration
         wezJob?.cancel()
+        shotSimulationGeneration.incrementAndGet()
         shotSimulationJob?.cancel()
 
         if (isMotionUpdate) {
@@ -465,7 +467,10 @@ class SniperViewModel(
                         }
                     }
                 }
-            } while (isMotionUpdate && motionCalculationChannel.tryReceive().isSuccess)
+            } while (motionCalculationChannel.tryReceive().isSuccess)
         }
     }
+
+    private fun angularDeltaDegrees(a: Float, b: Float): Float =
+        abs(((a - b + 540f) % 360f + 360f) % 360f - 180f)
 }

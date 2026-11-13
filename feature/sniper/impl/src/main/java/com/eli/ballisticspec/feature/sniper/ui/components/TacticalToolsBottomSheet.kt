@@ -46,8 +46,6 @@ fun TacticalToolsBottomSheet(
     onOpenTruing: () -> Unit,
     onOpenMirage: () -> Unit,
     onOpenReticlePicker: () -> Unit,
-    onSimulateShot: () -> Unit,
-    isSimulatingShot: Boolean,
     reticleIlluminationMode: ReticleIlluminationMode,
     onCycleIllumination: () -> Unit,
     onOpenDaTool: () -> Unit = {},

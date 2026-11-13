@@ -1198,4 +1198,18 @@
     <string name="action_discard">Atmesti</string>
     <string name="exp_turret_moa_specs_format">Dabartinis pasirinkimas: %1$s\n• Spragtelėjimo vertė: %2$s MOA\n• Pataikymo taško poslinkis: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">Dabartinis pasirinkimas: %1$s\n• Spragtelėjimo vertė: %2$s mrad\n• Pataikymo taško poslinkis: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">Išlaikymas: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">SUKTI: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">SUKTI: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">Atstatyti tinklelio rodinį</string>
+    <string name="sniper_reticle_zoom_in_action">Priartinti tinklelį</string>
+    <string name="sniper_reticle_zoom_out_action">Atitolinti tinklelį</string>
+    <string name="sniper_wind_rotate_cw_action">Pasukti vėją pagal laikrodį</string>
+    <string name="sniper_wind_rotate_ccw_action">Pasukti vėją prieš laikrodį</string>
+    <string name="sniper_wind_flip_180_cd">Apversti vėją 180°</string>
+    <string name="sniper_calculating_solution">Atnaujinamas šūvio sprendimas…</string>
+    <string name="sniper_empty_solution_hint">Pasirinkite profilį arba įveskite tinkamą atstumą skaičiavimui.</string>
+    <string name="action_retry">Bandyti dar kartą</string>
+    <string name="action_dismiss">Uždaryti</string>
 </resources>

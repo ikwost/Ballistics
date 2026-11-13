@@ -1198,4 +1198,18 @@
     <string name="action_discard">Tupa</string>
     <string name="exp_turret_moa_specs_format">Chaguo la sasa: %1$s\n• Thamani ya mbofyo: %2$s MOA\n• Uhamisho wa sehemu ya mguso: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">Chaguo la sasa: %1$s\n• Thamani ya mbofyo: %2$s mrad\n• Uhamisho wa sehemu ya mguso: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">Shikilia: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">WEKA: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">WEKA: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">Weka upya mwonekano wa retikuli</string>
+    <string name="sniper_reticle_zoom_in_action">Kuza retikuli</string>
+    <string name="sniper_reticle_zoom_out_action">Punguza retikuli</string>
+    <string name="sniper_wind_rotate_cw_action">Zungusha upepo kisaa</string>
+    <string name="sniper_wind_rotate_ccw_action">Zungusha upepo kinyume na saa</string>
+    <string name="sniper_wind_flip_180_cd">Geuza upepo 180°</string>
+    <string name="sniper_calculating_solution">Inasasisha suluhisho la risasi…</string>
+    <string name="sniper_empty_solution_hint">Chagua wasifu au weka umbali halali kukokotoa data.</string>
+    <string name="action_retry">Jaribu tena</string>
+    <string name="action_dismiss">Funga</string>
 </resources>

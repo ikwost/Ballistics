@@ -12,7 +12,7 @@ status: draft
 
 Revision `3550f35125667b7a87838c52bb5f1c2a674834af`. This is the second pass across all tracked `src/main` files. `mapped` means the file is named by a case or is a traceable integration caller; `screened` means no distinct application calculation was found in this file. A numeric-looking expression can be a layout constant or counter, while a calculation can hide behind a method call; the case inventory and source review are authoritative. The signature column flags candidate syntax for manual reconciliation, not proof of a mathematical algorithm.
 
-Screened files: 423; mapped: 158; screened: 265; unresolved candidate files: 0.
+Screened files: 419; mapped: 158; screened: 261; unresolved candidate files: 0.
 
 | Production file | Signature | Disposition / case IDs |
 | --- | --- | --- |
@@ -372,21 +372,17 @@ Screened files: 423; mapped: 158; screened: 265; unresolved candidate files: 0.
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/DensityAltitudeDialog.kt` | yes | mapped: W10 |
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/EngagementRangeCard.kt` | yes | mapped: W15 |
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MirageWindGuideDialog.kt` | yes | screened: cosmetic layout, color, animation, or UI control arithmetic |
-| `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ModeSegmentedSelector.kt` | yes | screened: cosmetic layout, color, animation, or UI control arithmetic |
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MovingTargetSpeedDialog.kt` | yes | mapped: W12 |
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MultiTargetRangeCardView.kt` | yes | mapped: W15 |
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/RangeInputBottomSheet.kt` | yes | mapped: U04, W15 |
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt` | yes | mapped: W14, W19 |
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleChooserDialog.kt` | yes | screened: cosmetic layout, color, animation, or UI control arithmetic |
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleGestureModifier.kt` | yes | mapped: W14 |
-| `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleScopeOrCardContent.kt` | no | screened: no numeric calculation signature |
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperElevationWindCard.kt` | yes | mapped: B19, W14, W20 |
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperHudLayouts.kt` | yes | screened: cosmetic layout, color, animation, or UI control arithmetic |
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperHudTheme.kt` | yes | screened: cosmetic layout, color, animation, or UI control arithmetic |
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperHudTopAppBar.kt` | yes | screened: cosmetic layout, color, animation, or UI control arithmetic |
-| `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperInputDeck.kt` | no | screened: no numeric calculation signature |
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperLargeTurretDialView.kt` | yes | mapped: W20 |
-| `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/StickyTacticalHudHeader.kt` | yes | screened: cosmetic layout, color, animation, or UI control arithmetic |
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TacticalSplitScreenScaffold.kt` | yes | screened: cosmetic layout, color, animation, or UI control arithmetic |
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TacticalToolsBottomSheet.kt` | yes | screened: cosmetic layout, color, animation, or UI control arithmetic |
 | `feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TargetMillingDialog.kt` | yes | mapped: W11 |

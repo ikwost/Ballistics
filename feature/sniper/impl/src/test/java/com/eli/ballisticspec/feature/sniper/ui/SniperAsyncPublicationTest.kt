@@ -11,13 +11,16 @@ import com.eli.ballisticspec.core.model.WindBracket
 import com.eli.ballisticspec.domain.ble.BlePeripheralData
 import com.eli.ballisticspec.domain.ble.BlePeripheralRepository
 import com.eli.ballisticspec.domain.sensor.DeviceSensorRepository
+import com.eli.ballisticspec.domain.sensor.DeviceSensorSnapshot
 import com.eli.ballisticspec.domain.usecase.CalculateSniperSolutionUseCase
 import com.eli.ballisticspec.domain.usecase.FetchOnlineAtmosphericDataUseCase
 import com.eli.ballisticspec.domain.usecase.GetReticleDefinitionsUseCase
 import com.eli.ballisticspec.domain.usecase.ObserveActiveProfileUseCase
 import com.eli.ballisticspec.domain.usecase.SimulateWezHitProbabilityUseCase
 import com.eli.ballisticspec.domain.util.MonteCarloWezSimulator
+import io.mockk.clearMocks
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.CompletableDeferred
@@ -676,5 +679,86 @@ class SniperAsyncPublicationTest {
         assertEquals(false, viewModel.uiState.value.isCalculatingSolution)
         assertSame(primary, viewModel.uiState.value.solution)
         assertEquals(null, viewModel.uiState.value.staleSolution)
+    }
+
+    @Test fun `motion recalculation keeps simulation trigger functional via staleSolution without getting stuck`() = runTest(dispatcher) {
+        runCurrent()
+        advanceTimeBy(30)
+        runCurrent()
+        every { primary.flightTimeSeconds } returns 1.0f
+        val updated: SniperFiringSolution = mockk(relaxed = true)
+        every { updated.flightTimeSeconds } returns 1.05f
+
+        val release = CompletableDeferred<Unit>()
+        coEvery { calculate.invoke(any(), any(), any(), any(), any()) } coAnswers {
+            release.await()
+            updated
+        }
+
+        try {
+            viewModel.recalculateSolution(isMotionUpdate = true)
+            assertEquals(null, viewModel.uiState.value.solution)
+            assertSame(primary, viewModel.uiState.value.staleSolution)
+            assertEquals(false, viewModel.uiState.value.isCalculatingSolution)
+
+            viewModel.onAction(SniperUiAction.TriggerShotSimulation)
+            assertTrue(viewModel.uiState.value.isSimulatingShotTof)
+        } finally {
+            release.complete(Unit)
+            runCurrent()
+        }
+
+        assertSame(updated, viewModel.uiState.value.solution)
+        assertEquals(null, viewModel.uiState.value.staleSolution)
+        assertTrue(viewModel.uiState.value.isSimulatingShotTof)
+
+        advanceTimeBy(1000)
+        runCurrent()
+        assertEquals(false, viewModel.uiState.value.isSimulatingShotTof)
+    }
+
+    @Test fun `sensor azimuth and roll wraparound within hysteresis does not trigger motion recalculation`() = runTest(dispatcher) {
+        val sensorFlow = MutableStateFlow(
+            DeviceSensorSnapshot(
+                pitchInclineDegrees = 5f,
+                rollCantDegrees = 179.8f,
+                azimuthHeadingDegrees = 359.5f
+            )
+        )
+        every { sensor.observeSensors() } returns sensorFlow
+        val localVm = SniperViewModel(
+            observeActiveProfileUseCase = observeProfile,
+            calculateSniperSolutionUseCase = calculate,
+            getReticleDefinitionsUseCase = GetReticleDefinitionsUseCase(),
+            deviceSensorRepository = sensor,
+            fetchOnlineAtmosphericDataUseCase = weather,
+            defaultDispatcher = dispatcher,
+            simulateWezHitProbabilityUseCase = simulate,
+            blePeripheralRepository = ble
+        )
+        runCurrent()
+        advanceTimeBy(30)
+        runCurrent()
+        clearMocks(calculate, answers = false)
+
+        // Wrap across 360->0 azimuth (0.7 deg) and +180->-180 roll (0.3 deg) stay within hysteresis
+        sensorFlow.value = DeviceSensorSnapshot(
+            pitchInclineDegrees = 5f,
+            rollCantDegrees = -179.9f,
+            azimuthHeadingDegrees = 0.2f
+        )
+        runCurrent()
+        coVerify(exactly = 0) { calculate.invoke(any(), any(), any(), any(), any()) }
+        assertSame(primary, localVm.uiState.value.solution)
+
+        // Real 2.8 deg azimuth turn triggers motion recalculation cleanly
+        sensorFlow.value = DeviceSensorSnapshot(
+            pitchInclineDegrees = 5f,
+            rollCantDegrees = -179.9f,
+            azimuthHeadingDegrees = 3.0f
+        )
+        runCurrent()
+        coVerify(exactly = 1) { calculate.invoke(any(), any(), any(), any(), any()) }
+        assertSame(primary, localVm.uiState.value.solution)
     }
 }

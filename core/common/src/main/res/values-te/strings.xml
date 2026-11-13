@@ -1198,4 +1198,18 @@
     <string name="action_discard">మార్పులను విస్మరించండి</string>
     <string name="exp_turret_moa_specs_format">ప్రస్తుత ఎంపిక: %1$s\n• ఒక్కో క్లిక్ విలువ: %2$s MOA\n• తాకే బిందువు స్థానభ్రంశం: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">ప్రస్తుత ఎంపిక: %1$s\n• ఒక్కో క్లిక్ విలువ: %2$s mrad\n• తాకే బిందువు స్థానభ్రంశం: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">హోల్డ్: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">డయల్: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">డయల్: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">రెటికిల్ వీక్షణను రీసెట్ చేయండి</string>
+    <string name="sniper_reticle_zoom_in_action">రెటికిల్ జూమ్ ఇన్</string>
+    <string name="sniper_reticle_zoom_out_action">రెటికిల్ జూమ్ అవుట్</string>
+    <string name="sniper_wind_rotate_cw_action">గాలిని సవ్యదిశలో తిప్పండి</string>
+    <string name="sniper_wind_rotate_ccw_action">గాలిని అపసవ్యదిశలో తిప్పండి</string>
+    <string name="sniper_wind_flip_180_cd">గాలిని 180° తిప్పండి</string>
+    <string name="sniper_calculating_solution">ఫైరింగ్ సొల్యూషన్ అప్‌డేట్ అవుతోంది…</string>
+    <string name="sniper_empty_solution_hint">గణించడానికి ప్రొఫైల్ ఎంచుకోండి లేదా సరైన దూరాన్ని నమోదు చేయండి.</string>
+    <string name="action_retry">మళ్ళీ ప్రయత్నించండి</string>
+    <string name="action_dismiss">మూసివేయండి</string>
 </resources>

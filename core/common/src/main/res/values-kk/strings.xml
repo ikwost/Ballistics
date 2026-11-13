@@ -1198,4 +1198,18 @@
     <string name="action_discard">Өзгерістерді тастау</string>
     <string name="exp_turret_moa_specs_format">Ағымдағы таңдау: %1$s\n• Шертім мәні: %2$s MOA\n• Тию нүктесінің ығысуы: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">Ағымдағы таңдау: %1$s\n• Шертім мәні: %2$s mrad\n• Тию нүктесінің ығысуы: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">Түзету: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">БҰРУ: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">БҰРУ: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">Тор көрінісін қалпына келтіру</string>
+    <string name="sniper_reticle_zoom_in_action">Торды үлкейту</string>
+    <string name="sniper_reticle_zoom_out_action">Торды кішірейту</string>
+    <string name="sniper_wind_rotate_cw_action">Желді сағат тілімен бұру</string>
+    <string name="sniper_wind_rotate_ccw_action">Желді сағат тіліне қарсы бұру</string>
+    <string name="sniper_wind_flip_180_cd">Желді 180° бұру</string>
+    <string name="sniper_calculating_solution">Ату шешімін жаңарту…</string>
+    <string name="sniper_empty_solution_hint">Ату деректерін есептеу үшін профильді таңдаңыз немесе дұрыс қашықтық енгізіңіз.</string>
+    <string name="action_retry">Қайталау</string>
+    <string name="action_dismiss">Жабу</string>
 </resources>

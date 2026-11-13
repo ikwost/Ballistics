@@ -16,8 +16,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -92,7 +97,7 @@ fun TacticalWindCard(
     val speedLabel = stringResource(R.string.sniper_wind_title)
     val decreaseLabel = stringResource(R.string.scale_canvas_format, speedLabel, "−$stepDisplayValue ${windSpeedUnit.symbol}")
     val increaseLabel = stringResource(R.string.scale_canvas_format, speedLabel, "+$stepDisplayValue ${windSpeedUnit.symbol}")
-    val flipLabel = stringResource(R.string.scale_canvas_format, speedLabel, "180°")
+    val flipLabel = stringResource(R.string.sniper_wind_flip_180_cd)
 
     Surface(
         modifier = modifier,
@@ -100,109 +105,142 @@ fun TacticalWindCard(
         color = MaterialTheme.colorScheme.surfaceContainer,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f))
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 4.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+                .padding(horizontal = 4.dp, vertical = 4.dp)
         ) {
-            // Dec Stepper
-            FilledTonalButton(
-                onClick = {
-                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-                    onAdjustWindSpeedStep(-stepDeltaMps)
-                },
-                modifier = Modifier.size(width = 48.dp, height = 48.dp).semantics { contentDescription = decreaseLabel },
-                shape = RoundedCornerShape(6.dp),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
-                colors = ButtonDefaults.filledTonalButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    contentColor = MaterialTheme.colorScheme.onSurface
-                ),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-            ) {
-                Text(
-                    text = "-$stepDisplayValue",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    fontFamily = FontFamily.Monospace
-                )
-            }
-
-            // Center: Tap to open wind setup sheet, Long press to quick-flip direction
-            Column(
+            Row(
                 modifier = Modifier
-                    .weight(1f)
-                    .combinedClickable(
-                        onClick = onOpenWindSetupSheet,
-                        onLongClickLabel = flipLabel,
-                        onLongClick = {
-                            view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-                            onQuickFlipDirection()
-                        }
-                    )
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = 2.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                    .fillMaxWidth()
+                    .padding(horizontal = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
                     text = directionLabel,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.secondary,
                     fontWeight = FontWeight.Bold,
-                    softWrap = true
+                    softWrap = true,
+                    modifier = Modifier.weight(1f)
                 )
 
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Text(
-                        text = "%.1f".format(Locale.US, avgDisplay),
-                        style = MaterialTheme.typography.titleLarge.withTabularDigits(),
-                        fontWeight = FontWeight.Black,
-                        fontFamily = FontFamily.Monospace,
-                        color = MaterialTheme.colorScheme.secondary
+                FilledTonalIconButton(
+                    onClick = {
+                        view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                        onQuickFlipDirection()
+                    },
+                    modifier = Modifier
+                        .size(48.dp)
+                        .semantics { contentDescription = flipLabel },
+                    colors = IconButtonDefaults.filledTonalIconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        contentColor = MaterialTheme.colorScheme.secondary
                     )
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.SwapHoriz,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                // Dec Stepper
+                FilledTonalButton(
+                    onClick = {
+                        view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                        onAdjustWindSpeedStep(-stepDeltaMps)
+                    },
+                    modifier = Modifier.size(width = 48.dp, height = 48.dp).semantics { contentDescription = decreaseLabel },
+                    shape = RoundedCornerShape(6.dp),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+                    colors = ButtonDefaults.filledTonalButtonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        contentColor = MaterialTheme.colorScheme.onSurface
+                    ),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                ) {
                     Text(
-                        text = " ${windSpeedUnit.symbol}",
+                        text = "-$stepDisplayValue",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.secondary,
-                        modifier = Modifier.padding(bottom = 2.dp)
+                        fontFamily = FontFamily.Monospace
                     )
                 }
 
-                Text(
-                    text = stringResource(R.string.sniper_wind_speed_gust_format,
-                        "%.1f".format(Locale.US, avgDisplay), windSpeedUnit.symbol,
-                        "%.1f".format(Locale.US, gustDisplay)),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontFamily = FontFamily.Monospace,
-                    softWrap = true
-                )
-            }
+                // Center: Tap to open wind setup sheet, Long press to quick-flip direction
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .combinedClickable(
+                            onClick = onOpenWindSetupSheet,
+                            onLongClickLabel = flipLabel,
+                            onLongClick = {
+                                view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                                onQuickFlipDirection()
+                            }
+                        )
+                        .heightIn(min = 48.dp)
+                        .padding(horizontal = 2.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Row(verticalAlignment = Alignment.Bottom) {
+                        Text(
+                            text = "%.1f".format(Locale.US, avgDisplay),
+                            style = MaterialTheme.typography.titleLarge.withTabularDigits(),
+                            fontWeight = FontWeight.Black,
+                            fontFamily = FontFamily.Monospace,
+                            color = MaterialTheme.colorScheme.secondary
+                        )
+                        Text(
+                            text = " ${windSpeedUnit.symbol}",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.secondary,
+                            modifier = Modifier.padding(bottom = 2.dp)
+                        )
+                    }
 
-            // Inc Stepper
-            FilledTonalButton(
-                onClick = {
-                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-                    onAdjustWindSpeedStep(stepDeltaMps)
-                },
-                modifier = Modifier.size(width = 48.dp, height = 48.dp).semantics { contentDescription = increaseLabel },
-                shape = RoundedCornerShape(6.dp),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
-                colors = ButtonDefaults.filledTonalButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    contentColor = MaterialTheme.colorScheme.onSurface
-                ),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-            ) {
-                Text(
-                    text = "+$stepDisplayValue",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    fontFamily = FontFamily.Monospace
-                )
+                    Text(
+                        text = stringResource(R.string.sniper_wind_speed_gust_format,
+                            "%.1f".format(Locale.US, avgDisplay), windSpeedUnit.symbol,
+                            "%.1f".format(Locale.US, gustDisplay)),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontFamily = FontFamily.Monospace,
+                        softWrap = true
+                    )
+                }
+
+                // Inc Stepper
+                FilledTonalButton(
+                    onClick = {
+                        view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                        onAdjustWindSpeedStep(stepDeltaMps)
+                    },
+                    modifier = Modifier.size(width = 48.dp, height = 48.dp).semantics { contentDescription = increaseLabel },
+                    shape = RoundedCornerShape(6.dp),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+                    colors = ButtonDefaults.filledTonalButtonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        contentColor = MaterialTheme.colorScheme.onSurface
+                    ),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                ) {
+                    Text(
+                        text = "+$stepDisplayValue",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = FontFamily.Monospace
+                    )
+                }
             }
         }
     }

@@ -1215,4 +1215,18 @@
     <string name="action_discard">Itapon</string>
     <string name="exp_turret_moa_specs_format">Kasalukuyang napili: %1$s\n• Halaga ng bawat klik: %2$s MOA\n• Paglipat ng tama: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">Kasalukuyang napili: %1$s\n• Halaga ng bawat klik: %2$s mrad\n• Paglipat ng tama: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">Pagtama: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">DIAL: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">DIAL: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">I-reset ang view ng reticle</string>
+    <string name="sniper_reticle_zoom_in_action">I-zoom in ang reticle</string>
+    <string name="sniper_reticle_zoom_out_action">I-zoom out ang reticle</string>
+    <string name="sniper_wind_rotate_cw_action">I-ikot ang hangin pakanan</string>
+    <string name="sniper_wind_rotate_ccw_action">I-ikot ang hangin pakaliwa</string>
+    <string name="sniper_wind_flip_180_cd">Baliktarin ang hangin ng 180°</string>
+    <string name="sniper_calculating_solution">Ina-update ang firing solution…</string>
+    <string name="sniper_empty_solution_hint">Pumili ng profile o maglagay ng wastong distansya upang makalkula.</string>
+    <string name="action_retry">Subukan muli</string>
+    <string name="action_dismiss">Isara</string>
 </resources>

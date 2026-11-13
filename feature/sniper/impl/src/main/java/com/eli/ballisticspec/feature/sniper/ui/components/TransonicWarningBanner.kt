@@ -16,6 +16,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecNotice
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecNoticeBannerVariant
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.model.TransonicState
+import java.util.Locale
 
 /**
  * Tactical Material 3 Notice Banner for the Mach 1.2 to 0.8 transonic transition zone
@@ -45,7 +46,7 @@ fun TransonicWarningBanner(
         when (transonicState) {
             TransonicState.TRANSONIC -> {
                 BallisticSpecNoticeBanner(
-                    title = stringResource(R.string.sniper_transonic_title_format, "%.2f".format(mach)),
+                    title = stringResource(R.string.sniper_transonic_title_format, "%.2f".format(Locale.US, mach)),
                     subtitle = stringResource(R.string.sniper_transonic_description),
                     icon = BallisticIcons.Warning,
                     variant = BallisticSpecNoticeBannerVariant.WARNING
@@ -53,7 +54,7 @@ fun TransonicWarningBanner(
             }
             TransonicState.SUBSONIC -> {
                 BallisticSpecNoticeBanner(
-                    title = stringResource(R.string.sniper_subsonic_title_format, "%.2f".format(mach)),
+                    title = stringResource(R.string.sniper_subsonic_title_format, "%.2f".format(Locale.US, mach)),
                     subtitle = stringResource(R.string.sniper_subsonic_description),
                     icon = BallisticIcons.Warning,
                     variant = BallisticSpecNoticeBannerVariant.ERROR

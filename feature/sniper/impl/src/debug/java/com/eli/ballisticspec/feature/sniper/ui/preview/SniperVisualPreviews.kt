@@ -26,7 +26,7 @@ import com.eli.ballisticspec.feature.sniper.ui.ReticleDisplayMode
 import com.eli.ballisticspec.feature.sniper.ui.SniperHudScreen
 import com.eli.ballisticspec.feature.sniper.ui.SniperUiState
 import com.eli.ballisticspec.feature.sniper.ui.components.ReticleCanvasView
-import com.eli.ballisticspec.feature.sniper.ui.components.StickyTacticalHudHeader
+import com.eli.ballisticspec.feature.sniper.ui.components.CompactPrsStageStrip
 import com.eli.ballisticspec.feature.sniper.ui.components.TrajectoryTruingDialog
 import com.eli.ballisticspec.feature.sniper.ui.components.TrajectoryTruingResultCard
 import com.eli.ballisticspec.feature.sniper.ui.components.WezSimulationResultContent
@@ -55,6 +55,11 @@ internal object SniperVisualFixtures {
             ReticleElement.Line(2f, -.3f, 2f, .3f), ReticleElement.Dot(3f, 1f),
             ReticleElement.Label("2", 2f, -.6f), ReticleElement.Label("4", .4f, 4f)
         )
+    )
+    val sampleStageTargets = listOf(
+        StageTarget(id = "T1", name = "T1: 350m", distanceMeters = 350f),
+        StageTarget(id = "T2", name = "T2: 500m", distanceMeters = 500f),
+        StageTarget(id = "T3", name = "T3: 650m", distanceMeters = 650f)
     )
     val solved = SniperUiState(
         activeProfile = profile, targetInput = SniperTargetInput(distanceMeters = 500f),
@@ -116,7 +121,7 @@ private fun SniperNightVisionPreview() = SniperVisualScreen(SniperVisualFixtures
 @Composable
 private fun CountdownPreview(seconds: Int?, running: Boolean) {
     BallisticPreviewEnvironment(darkTheme = false, fullScreen = false) {
-        StickyTacticalHudHeader(SniperVisualFixtures.solved.stageTargets, "T2", seconds, running, {}, {}, {})
+        CompactPrsStageStrip(SniperVisualFixtures.sampleStageTargets, "T2", seconds, running, {}, {}, {})
     }
 }
 @Preview(name = "Countdown absent defaults to 90", widthDp = 600, heightDp = 72, locale = "en")

@@ -10,7 +10,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
-import com.eli.ballisticspec.feature.sniper.ui.components.StickyTacticalHudHeader
+import com.eli.ballisticspec.core.model.StageTarget
+import com.eli.ballisticspec.feature.sniper.ui.components.CompactPrsStageStrip
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -37,8 +38,8 @@ class SniperStageCountdownHeaderCharacterizationTest {
             var resets = 0
             rule.setContent {
                 MaterialTheme(colorScheme = colors) {
-                    StickyTacticalHudHeader(
-                        stageTargets = emptyList(), activeStageTargetId = null,
+                    CompactPrsStageStrip(
+                        stageTargets = listOf(StageTarget("t1", "T1", 300f)), activeStageTargetId = "t1",
                         stageTimerSecondsRemaining = seconds, isStageTimerRunning = running,
                         onSelectStageTarget = {}, onToggleStageTimer = { toggles++ },
                         onResetStageTimer = { resets++ }
@@ -53,7 +54,7 @@ class SniperStageCountdownHeaderCharacterizationTest {
                 }
             assertEquals(1, layouts.size)
             assertEquals(text, layouts.single().layoutInput.text.text)
-            assertEquals("Actual rendered countdown text urgency", if (urgent) colors.error else colors.primary,
+            assertEquals("Actual rendered countdown text urgency", if (urgent) colors.error else colors.tertiary,
                 layouts.single().layoutInput.style.color)
             println("COUNTDOWN_HEADER seconds=$seconds running=$running text=$text color=${layouts.single().layoutInput.style.color}")
             val toggle = if (running) "Pause Stage Timer" else "Start Stage Timer"
@@ -76,4 +77,18 @@ class SniperStageCountdownHeaderCharacterizationTest {
     @Test fun sixteenRunningIsNotUrgent() = header(16, true, "00:16", false)
     @Test fun sixtyRunningDisplaysOneMinute() = header(60, true, "01:00", false)
     @Test fun ninetyRunningDisplaysOneMinuteThirty() = header(90, true, "01:30", false)
+
+    @Test fun emptyStageTargetsHidesStrip() {
+        rule.setContent {
+            MaterialTheme(colorScheme = lightColorScheme()) {
+                CompactPrsStageStrip(
+                    stageTargets = emptyList(), activeStageTargetId = null,
+                    stageTimerSecondsRemaining = 90, isStageTimerRunning = false,
+                    onSelectStageTarget = {}, onToggleStageTimer = {}, onResetStageTimer = {}
+                )
+            }
+        }
+        rule.onNodeWithContentDescription("Start Stage Timer").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Reset Stage Timer").assertDoesNotExist()
+    }
 }

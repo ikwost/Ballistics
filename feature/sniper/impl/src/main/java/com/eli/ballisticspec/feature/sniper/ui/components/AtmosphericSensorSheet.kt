@@ -85,29 +85,33 @@ fun AtmosphericSensorSheet(
         onDismissRequest = onDismiss,
         title = stringResource(R.string.sniper_atmosphere_sensor_title),
         trailingAction = {
+            val statusColor = when {
+                isSensorLocked -> MaterialTheme.colorScheme.tertiaryContainer
+                pressureProvenance == DataProvenance.DEVICE_BLE -> MaterialTheme.colorScheme.secondaryContainer
+                else -> MaterialTheme.colorScheme.primaryContainer
+            }
+            val statusContentColor = when {
+                isSensorLocked -> MaterialTheme.colorScheme.onTertiaryContainer
+                pressureProvenance == DataProvenance.DEVICE_BLE -> MaterialTheme.colorScheme.onSecondaryContainer
+                else -> MaterialTheme.colorScheme.onPrimaryContainer
+            }
+            val statusLabel = when {
+                isSensorLocked -> stringResource(R.string.sniper_sensor_manual)
+                pressureProvenance == DataProvenance.DEVICE_BLE -> "BLE"
+                pressureProvenance == DataProvenance.INTERNET_WEATHER -> "OPEN-METEO"
+                pressureProvenance == DataProvenance.CALCULATED_TOOL -> stringResource(R.string.sniper_source_da_tool)
+                isBarometerAvailable -> stringResource(R.string.sniper_sensor_live)
+                else -> stringResource(R.string.sniper_sensor_estimated)
+            }
             Surface(
                 shape = CircleShape,
-                color = if (isSensorLocked) {
-                    MaterialTheme.colorScheme.tertiaryContainer
-                } else {
-                    MaterialTheme.colorScheme.primaryContainer
-                }
+                color = statusColor
             ) {
                 Text(
-                    text = if (isSensorLocked) {
-                        stringResource(R.string.sniper_sensor_manual)
-                    } else if (isBarometerAvailable) {
-                        stringResource(R.string.sniper_sensor_live)
-                    } else {
-                        stringResource(R.string.sniper_sensor_estimated)
-                    },
+                    text = statusLabel,
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
-                    color = if (isSensorLocked) {
-                        MaterialTheme.colorScheme.onTertiaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.onPrimaryContainer
-                    },
+                    color = statusContentColor,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                 )
             }

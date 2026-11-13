@@ -1215,4 +1215,18 @@
     <string name="action_discard">မသိမ်းပါ</string>
     <string name="exp_turret_moa_specs_format">လက်ရှိရွေးချယ်မှု: %1$s\n• တစ်ချက်နှိပ်တန်ဖိုး: %2$s MOA\n• ထိမှန်ရာအမှတ် ရွေ့လျားမှု: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">လက်ရှိရွေးချယ်မှု: %1$s\n• တစ်ချက်နှိပ်တန်ဖိုး: %2$s mrad\n• ထိမှန်ရာအမှတ် ရွေ့လျားမှု: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">ချိန်ဆ: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">လှည့်: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">လှည့်: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">လေဆာကွက် မြင်ကွင်း ပြန်စရန်</string>
+    <string name="sniper_reticle_zoom_in_action">လေဆာကွက် ချဲ့ရန်</string>
+    <string name="sniper_reticle_zoom_out_action">လေဆာကွက် ချုံ့ရန်</string>
+    <string name="sniper_wind_rotate_cw_action">လေလမ်းကြောင်း နာရီလက်တံအတိုင်း လှည့်ရန်</string>
+    <string name="sniper_wind_rotate_ccw_action">လေလမ်းကြောင်း နာရီလက်တံပြောင်းပြန် လှည့်ရန်</string>
+    <string name="sniper_wind_flip_180_cd">လေလမ်းကြောင်း 180° ပြောင်းပြန်လှန်ရန်</string>
+    <string name="sniper_calculating_solution">ပစ်ခတ်မှု တွက်ချက်မှု အပ်ဒိတ်လုပ်နေသည်…</string>
+    <string name="sniper_empty_solution_hint">တွက်ချက်ရန် ပရိုဖိုင်ရွေးပါ သို့မဟုတ် မှန်ကန်သော အကွာအဝေးထည့်ပါ။</string>
+    <string name="action_retry">ထပ်ကြိုးစားပါ</string>
+    <string name="action_dismiss">ပိတ်ပါ</string>
 </resources>

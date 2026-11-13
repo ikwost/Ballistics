@@ -23,6 +23,10 @@ private fun SniperConfiguration(landscape: Boolean = false) {
     ) { SniperVisualScreen(SniperVisualFixtures.solved) }
 }
 
+@Preview(name = "Sniper phone 360 portrait", widthDp = 360, heightDp = 780, locale = "en")
+@Composable
+private fun SniperPhone360Preview() = SniperConfiguration()
+
 @Preview(name = "Sniper portrait width 600", widthDp = 600, heightDp = 900, locale = "en")
 @Composable
 private fun SniperWidth600Preview() = SniperConfiguration()

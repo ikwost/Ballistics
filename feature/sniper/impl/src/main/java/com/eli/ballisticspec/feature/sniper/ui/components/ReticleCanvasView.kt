@@ -5,7 +5,12 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -21,13 +26,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.eli.ballisticspec.core.common.R
+import com.eli.ballisticspec.core.model.AngularCorrectionUnit
 import com.eli.ballisticspec.core.model.ReticleDefinition
 import com.eli.ballisticspec.core.model.ReticleElement
 import com.eli.ballisticspec.core.model.ReticleIlluminationMode
@@ -35,6 +47,7 @@ import com.eli.ballisticspec.core.model.SniperFiringSolution
 import com.eli.ballisticspec.core.model.StageTarget
 import com.eli.ballisticspec.core.model.TargetContour
 import com.eli.ballisticspec.core.model.TargetDimensions
+import com.eli.ballisticspec.core.model.isMoaFamily
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.hypot
@@ -86,12 +99,20 @@ fun ReticleCanvasView(
     val leadColor = MaterialTheme.colorScheme.secondary
     val density = LocalDensity.current
 
-    val dialText = remember(dialedElevationMil, dialedWindageMil) {
+    val dialOverlayFormat = stringResource(R.string.sniper_reticle_dial_overlay_format)
+    val dialText = remember(dialedElevationMil, dialedWindageMil, reticle.unit, dialOverlayFormat) {
+        val factor = if (reticle.unit.isMoaFamily) 3.43775f else 1f
+        val unitLabel = if (reticle.unit.isMoaFamily) {
+            AngularCorrectionUnit.MOA.symbol
+        } else {
+            AngularCorrectionUnit.MIL.symbol
+        }
         String.format(
             Locale.US,
-            "DIAL: ▲%.1f ◄%.1f",
-            dialedElevationMil,
-            dialedWindageMil
+            dialOverlayFormat,
+            "%.1f".format(Locale.US, dialedElevationMil * factor),
+            "%.1f".format(Locale.US, dialedWindageMil * factor),
+            unitLabel
         )
     }
 
@@ -105,26 +126,29 @@ fun ReticleCanvasView(
     }
     val silhouettePath = remember { Path() }
 
+    val resetZoom = {
+        zoomScale = 1.0f
+        panOffset = Offset.Zero
+    }
+    val adjustTransform = { zoomChange: Float, panChange: Offset ->
+        zoomScale = (zoomScale * zoomChange).coerceIn(0.5f, 5.0f)
+        val newPan = panOffset + panChange
+        val dist = hypot(newPan.x, newPan.y)
+        val maxPan = with(density) { 90.dp.toPx() * zoomScale.coerceAtLeast(1f) }
+        panOffset = if (dist > maxPan && dist > 0f) {
+            Offset(newPan.x / dist * maxPan, newPan.y / dist * maxPan)
+        } else {
+            newPan
+        }
+    }
+    val isTransformed = abs(zoomScale - 1f) > 0.05f || panOffset != Offset.Zero
+    val resetCd = stringResource(R.string.sniper_reticle_reset_view_cd)
+    val zoomInActionLabel = stringResource(R.string.sniper_reticle_zoom_in_action)
+    val zoomOutActionLabel = stringResource(R.string.sniper_reticle_zoom_out_action)
+
     Surface(
         modifier = modifier
-            .clip(CircleShape)
-            .reticlePinchPanAndReset(
-                onResetZoom = {
-                    zoomScale = 1.0f
-                    panOffset = Offset.Zero
-                },
-                onTransform = { zoomChange, panChange ->
-                    zoomScale = (zoomScale * zoomChange).coerceIn(0.5f, 5.0f)
-                    val newPan = panOffset + panChange
-                    val dist = kotlin.math.hypot(newPan.x, newPan.y)
-                    val maxPan = with(density) { 90.dp.toPx() }
-                    panOffset = if (dist > maxPan && dist > 0f) {
-                        Offset(newPan.x / dist * maxPan, newPan.y / dist * maxPan)
-                    } else {
-                        newPan
-                    }
-                }
-            ),
+            .clip(CircleShape),
         shape = CircleShape,
         color = MaterialTheme.colorScheme.surfaceContainerLowest
     ) {
@@ -134,7 +158,32 @@ fun ReticleCanvasView(
                 .padding(8.dp),
             contentAlignment = Alignment.Center
         ) {
-            Canvas(modifier = Modifier.fillMaxSize()) {
+            Canvas(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .reticlePinchPanAndReset(
+                        onResetZoom = resetZoom,
+                        onTransform = adjustTransform,
+                        isPanEnabled = { zoomScale > 1.05f || panOffset != Offset.Zero }
+                    )
+                    .semantics {
+                        contentDescription = "${reticle.name} (${"%.1f".format(Locale.US, zoomScale)}x)"
+                        customActions = listOf(
+                            CustomAccessibilityAction(zoomInActionLabel) {
+                                adjustTransform(1.25f, Offset.Zero)
+                                true
+                            },
+                            CustomAccessibilityAction(zoomOutActionLabel) {
+                                adjustTransform(0.8f, Offset.Zero)
+                                true
+                            },
+                            CustomAccessibilityAction(resetCd) {
+                                resetZoom()
+                                true
+                            }
+                        )
+                    }
+            ) {
                 val center = Offset(size.width / 2f + panOffset.x, size.height / 2f + panOffset.y)
                 val ocularRadius = size.minDimension / 2f
 
@@ -268,6 +317,21 @@ fun ReticleCanvasView(
                             )
                         }
                     }
+                }
+            }
+
+            if (isTransformed) {
+                FilledTonalIconButton(
+                    onClick = resetZoom,
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(bottom = 8.dp)
+                        .size(48.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.RestartAlt,
+                        contentDescription = resetCd
+                    )
                 }
             }
         }

@@ -14,9 +14,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Dialpad
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -25,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -32,6 +37,7 @@ import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.theme.withTabularDigits
 import com.eli.ballisticspec.domain.util.UnitConverterUtil
 import java.util.Locale
+import kotlin.math.roundToInt
 
 /**
  * 50% Target Range Card for the co-located bottom deck.
@@ -92,20 +98,32 @@ fun TacticalRangeCard(
             }
 
             // Center: Tap to open direct numeric keypad sheet
+            val directInputCd = stringResource(R.string.sniper_direct_keypad_input_cd)
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .clickable { onOpenDirectInput() }
+                    .clickable(role = Role.Button, onClickLabel = directInputCd) { onOpenDirectInput() }
                     .heightIn(min = 48.dp)
                     .padding(horizontal = 2.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(
-                    text = stringResource(R.string.sniper_target_range_tab),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontWeight = FontWeight.Bold
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.sniper_target_range_tab),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Icon(
+                        imageVector = Icons.Default.Dialpad,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(13.dp)
+                    )
+                }
 
                 val primaryNum = targetDistDisplay.toString()
                 Row(verticalAlignment = Alignment.Bottom) {
@@ -127,9 +145,9 @@ fun TacticalRangeCard(
 
                 val secondaryDist = if (isMetric) {
                     val yd = UnitConverterUtil.convertMetersToYards(targetDistM)
-                    if (yd.isFinite()) "${yd.toInt()} yd" else "—"
+                    if (yd.isFinite()) "${yd.roundToInt()} yd" else "—"
                 } else {
-                    "${targetDistM.toInt()} m"
+                    if (targetDistM.isFinite()) "${targetDistM.roundToInt()} m" else "—"
                 }
                 Text(
                     text = secondaryDist,

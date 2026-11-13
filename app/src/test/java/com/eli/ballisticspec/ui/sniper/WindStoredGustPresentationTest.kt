@@ -48,8 +48,8 @@ class WindStoredGustPresentationTest {
         rule.runOnIdle { assertEquals(listOf(value to expectedGust),emitted) }
     }
     @Test fun sliderZeroKeepsExistingPair()=slider(0f,0f)
-    @Test fun sliderFourKeepsExistingPair()=slider(4f,6f)
-    @Test fun sliderTwentyKeepsExistingPair()=slider(20f,30f)
+    @Test fun sliderFourKeepsExistingPair()=slider(4f,5.6f)
+    @Test fun sliderTwentyKeepsExistingPair()=slider(20f,28f)
     private fun mirage(title:String,avg:Float,gust:Float) {
         val emitted=mutableListOf<SniperUiAction>()
         rule.setContent { MaterialTheme { SniperHudScreen(SniperUiState(showMirageDialog=true),emitted::add,{}) } }

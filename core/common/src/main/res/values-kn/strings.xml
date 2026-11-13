@@ -1198,4 +1198,18 @@
     <string name="action_discard">ಬದಲಾವಣೆಗಳನ್ನು ತ್ಯಜಿಸಿ</string>
     <string name="exp_turret_moa_specs_format">ಪ್ರಸ್ತುತ ಆಯ್ಕೆ: %1$s\n• ಪ್ರತಿ ಕ್ಲಿಕ್ ಮೌಲ್ಯ: %2$s MOA\n• ತಾಕುವ ಬಿಂದುವಿನ ಸ್ಥಳಾಂತರ: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">ಪ್ರಸ್ತುತ ಆಯ್ಕೆ: %1$s\n• ಪ್ರತಿ ಕ್ಲಿಕ್ ಮೌಲ್ಯ: %2$s mrad\n• ತಾಕುವ ಬಿಂದುವಿನ ಸ್ಥಳಾಂತರ: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">ಹೋಲ್ಡ್: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">ಡಯಲ್: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">AJ: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">ಡಯಲ್: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">ರೆಟಿಕಲ್ ನೋಟ ಮರುಹೊಂದಿಸಿ</string>
+    <string name="sniper_reticle_zoom_in_action">ರೆಟಿಕಲ್ ಜೂಮ್ ಇನ್</string>
+    <string name="sniper_reticle_zoom_out_action">ರೆಟಿಕಲ್ ಜೂಮ್ ಔಟ್</string>
+    <string name="sniper_wind_rotate_cw_action">ಗಾಳಿಯನ್ನು ಪ್ರದಕ್ಷಿಣಾಕಾರವಾಗಿ ತಿರುಗಿಸಿ</string>
+    <string name="sniper_wind_rotate_ccw_action">ಗಾಳಿಯನ್ನು ಅಪ್ರದಕ್ಷಿಣಾಕಾರವಾಗಿ ತಿರುಗಿಸಿ</string>
+    <string name="sniper_wind_flip_180_cd">ಗಾಳಿ 180° ತಿರುಗಿಸಿ</string>
+    <string name="sniper_calculating_solution">ಫೈರಿಂಗ್ ಪರಿಹಾರ ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="sniper_empty_solution_hint">ಡೇಟಾ ಲೆಕ್ಕಹಾಕಲು ಪ್ರೊಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಮಾನ್ಯ ದೂರವನ್ನು ನಮೂದಿಸಿ.</string>
+    <string name="action_retry">ಮರುಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="action_dismiss">ವಜಾಗೊಳಿಸಿ</string>
 </resources>

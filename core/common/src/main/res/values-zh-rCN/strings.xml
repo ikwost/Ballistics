@@ -1214,4 +1214,18 @@
     <string name="action_discard">舍弃</string>
     <string name="exp_turret_moa_specs_format">当前选择: %1$s\n• 每格调整量: %2$s MOA\n• 弹着点偏移: %3$s in / 100 yd (%4$s cm / 100 m)</string>
     <string name="exp_turret_mil_specs_format">当前选择: %1$s\n• 每格调整量: %2$s mrad\n• 弹着点偏移: %3$s cm / 100 m (%4$s in / 100 yd)</string>
+    <string name="sniper_turret_hold_placeholder">修正量: --.- %1$s</string>
+    <string name="sniper_dial_clicks_placeholder">旋钮: -- clk</string>
+    <string name="sniper_aerodynamic_jump_format">气动跳动: %1$s MIL</string>
+    <string name="sniper_reticle_dial_overlay_format">旋钮: ▲%1$s ◄%2$s %3$s</string>
+    <string name="sniper_reticle_reset_view_cd">重置分划视图</string>
+    <string name="sniper_reticle_zoom_in_action">放大分划</string>
+    <string name="sniper_reticle_zoom_out_action">缩小分划</string>
+    <string name="sniper_wind_rotate_cw_action">顺时针旋转风向</string>
+    <string name="sniper_wind_rotate_ccw_action">逆时针旋转风向</string>
+    <string name="sniper_wind_flip_180_cd">风向反转 180°</string>
+    <string name="sniper_calculating_solution">正在更新弹道解算…</string>
+    <string name="sniper_empty_solution_hint">请选择配置文件或输入有效距离以计算弹道数据。</string>
+    <string name="action_retry">重试</string>
+    <string name="action_dismiss">关闭</string>
 </resources>

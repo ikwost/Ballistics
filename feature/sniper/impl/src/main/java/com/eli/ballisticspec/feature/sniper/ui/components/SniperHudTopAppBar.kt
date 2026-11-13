@@ -26,7 +26,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecAutoResizeText
 
 /**
  * Top app bar for Sniper Tactical HUD with profile information and quick-access utility toggles.
@@ -48,17 +51,21 @@ fun SniperHudTopAppBar(
         modifier = modifier,
         title = {
             Column {
-                Text(
+                BallisticSpecAutoResizeText(
                     text = stringResource(R.string.sniper_hud_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                    minFontSize = 11.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
-                Text(
+                BallisticSpecAutoResizeText(
                     text = activeProfileTitle,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                    minFontSize = 9.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         },
