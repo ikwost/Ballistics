@@ -265,12 +265,7 @@ class BuzzerPlayer(
         try {
             vibrator?.let { vib ->
                 if (vib.hasVibrator()) {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        vib.vibrate(VibrationEffect.createOneShot(durationMs, VibrationEffect.DEFAULT_AMPLITUDE))
-                    } else {
-                        @Suppress("DEPRECATION")
-                        vib.vibrate(durationMs)
-                    }
+                    vib.vibrate(VibrationEffect.createOneShot(durationMs, VibrationEffect.DEFAULT_AMPLITUDE))
                 }
             }
         } catch (_: Exception) {}

@@ -15,7 +15,7 @@ status: stable
 - **Current Stage:** `STAGE 4 — Autonomous Wave-by-Wave Execution`
 - **Grill Iteration:** `3 / 3 (COMPLETED)`
 - **Plan Status:** `STATUS: APPROVED_FOR_EXECUTION`
-- **Current Wave:** `Wave 2 — Contained Legacy Modernization`
+- **Current Wave:** `Wave 3 — Architectural & Boundary Remediation`
 - **Completed Tasks:**
   - `STAGE-1`: Full codebase audit completed (`findings.md`)
   - `STAGE-2`: Multiphase remediation plan synthesized (`remediation-plan.md`)
@@ -24,5 +24,7 @@ status: stable
   - `W1-T2`: Feature Target dead code purge (PASS)
   - `W1-T3`: Core & App unused import purge (PASS)
   - `W1-T4`: Feature modules unused import purge (PASS)
-- **Next Pending Task:** `W2-T1`
+  - `W2-T1`: Deprecated Material3 tab row & pre-minSdk-26 Vibrator cleanup (PASS)
+  - `W2-T2`: Kotlin/KTX idioms (`toUri()`, redundant Elvis/safe-call, unused catch bindings, string templates) (PASS)
+- **Next Pending Task:** `W3-T1`
 - **Skipped Tasks:** None (`SKIPPED.md`)

@@ -16,10 +16,8 @@ import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.SecondaryScrollableTabRow
 import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRowDefaults
-import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -107,18 +105,10 @@ internal fun MatchManagementContent(
                     ?.coerceIn(0, (state.sectors.size - 1).coerceAtLeast(0))
                     ?: 0
 
-                ScrollableTabRow(
+                SecondaryScrollableTabRow(
                     selectedTabIndex = safeIndex,
                     edgePadding = 16.dp,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                    indicator = { tabPositions ->
-                        val indicatorIndex = safeIndex.coerceIn(0, (tabPositions.size - 1).coerceAtLeast(0))
-                        if (tabPositions.isNotEmpty() && indicatorIndex in tabPositions.indices) {
-                            TabRowDefaults.SecondaryIndicator(
-                                Modifier.tabIndicatorOffset(tabPositions[indicatorIndex])
-                            )
-                        }
-                    }
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
                 ) {
                     state.sectors.forEachIndexed { index, sectorWithStages ->
                         Tab(

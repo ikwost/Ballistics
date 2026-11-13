@@ -127,7 +127,7 @@ class ValidateTrajectoryTruingUseCase(
 
         val coroutineContext = currentCoroutineContext()
         val checkActive: () -> Unit = { coroutineContext.ensureActive() }
-        val dragModel = profile.dragModel ?: DragModel.G1
+        val dragModel = profile.dragModel
         fun solveAt(velocityMps: Float, bc: Float) = SniperBallisticsSolver.solveCancellable(
             dragModel = dragModel,
             ballisticCoefficient = bc,

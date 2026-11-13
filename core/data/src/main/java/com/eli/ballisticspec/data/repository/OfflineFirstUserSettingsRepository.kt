@@ -191,7 +191,7 @@ private inline fun <reified T : Enum<T>> SharedPreferencesView.getEnum(key: Stri
     val rawName = getString(key, null) ?: return defaultValue
     return try {
         enumValueOf<T>(rawName)
-    } catch (e: IllegalArgumentException) {
+    } catch (_: IllegalArgumentException) {
         defaultValue
     }
 }

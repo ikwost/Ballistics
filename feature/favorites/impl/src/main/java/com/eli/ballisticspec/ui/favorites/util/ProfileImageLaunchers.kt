@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.widget.Toast
+import androidx.core.net.toUri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -50,7 +51,7 @@ fun rememberProfileImageLaunchers(
         sourceUri?.let { uri ->
             scope.launch {
                 val cachedUri = imageAcquisitionRepository.copyUriToCache(uri.toString(), "profile_photo_")
-                onAction(AddEditProfileUiAction.ImageUriSelected(cachedUri.toString()))
+                onAction(AddEditProfileUiAction.ImageUriSelected(cachedUri))
             }
         }
     }
@@ -61,7 +62,7 @@ fun rememberProfileImageLaunchers(
         sourceUri?.let { uri ->
             scope.launch {
                 val cachedUri = imageAcquisitionRepository.copyUriToCache(uri.toString(), "profile_photo_")
-                onAction(AddEditProfileUiAction.ImageUriSelected(cachedUri.toString()))
+                onAction(AddEditProfileUiAction.ImageUriSelected(cachedUri))
             }
         }
     }
@@ -71,11 +72,10 @@ fun rememberProfileImageLaunchers(
             val tempPair = imageAcquisitionRepository.createCameraTempImage()
             if (tempPair != null) {
                 val (fileUriString, captureUriString) = tempPair
-                tempCameraUri = Uri.parse(fileUriString)
-                cameraLauncher.launch(Uri.parse(captureUriString))
+                tempCameraUri = fileUriString.toUri()
+                cameraLauncher.launch(captureUriString.toUri())
             }
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (_: Exception) {
             Toast.makeText(
                 context,
                 context.getString(R.string.camera_permission_required),

@@ -245,7 +245,7 @@ class AddEditProfileViewModel(
                 persistDraft(published)
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 if (!operationOwnership.ownsInitialization(initializer)) return@launch
                 val fallbackState = AddEditProfileUiState()
                 initialSnapshot = ProfileFormSnapshotMapper.fromState(fallbackState)

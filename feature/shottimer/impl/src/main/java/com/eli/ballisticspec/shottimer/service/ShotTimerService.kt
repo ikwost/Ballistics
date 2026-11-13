@@ -150,7 +150,7 @@ class ShotTimerService : Service(), KoinComponent {
                 }
                 if (captureOwner == null || stageJob?.isActive != true) removeForegroundNotification()
             }
-            ACTION_START_STAGE -> intent?.let { handleStartStageIntent(it) }
+            ACTION_START_STAGE -> handleStartStageIntent(intent)
         }
         return START_STICKY
     }
