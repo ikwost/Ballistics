@@ -23,23 +23,24 @@ system-invariants: Immutable observable UI state and explicit domain actions; lo
 - [MVI Architecture](docs/architecture/mvi-architecture.md): Observable state, feature action boundaries, and domain use case orchestration.
 
 ## Multi-Module System Registry
-- :app: Android application entry point, Navigation3 root host, and Koin dependency injection graph assembler.
+All 7 `:feature:<name>:api` modules use `com.eli.ballisticspec.feature.<name>.api`; feature `:impl` modules span 3 package patterns shown below:
+- `:app`: Android application entry point, Navigation3 root host, and Koin dependency injection graph assembler — pkg `com.eli.ballisticspec`; previews `app/src/debug/.../ui/preview`; tests `app/src/test/...`, `app/src/androidTest/...`.
 - **Core Modules**:
-  - `:core:model`: Fundamental domain entities, enums, value objects, and Result monads.
-  - `:core:common`: Shared utilities, math functions, extensions, and dispatchers.
-  - `:core:domain`: Pure business logic, exterior ballistics solvers, and domain use cases.
-  - `:core:data`: Room entities/DAOs, typed JSON DataStore, and repository implementations.
-  - `:core:designsystem`: Material 3 theme tokens, typography, colors, and atomic UI components.
-  - `:core:ui`: Shared composable widgets, canvas math, loupe magnifier, and dialogs.
-  - `:core:navigation`: Centralized Navigation3 contracts, NavKey definitions, and navigator interfaces.
+  - `:core:model`: Fundamental domain entities, enums, value objects, and Result monads — pkg `com.eli.ballisticspec.core.model` *(grouped `*Models.kt`)*; tests `core/model/src/test/...`.
+  - `:core:common`: Shared utilities, math functions, extensions, dispatchers, and centralized resources (`strings.xml`, `file_paths.xml`) — parity tested via `app/src/test/...` (`AllLanguagesStringParityTest`).
+  - `:core:domain`: Pure business logic, exterior ballistics solvers, and domain use cases — pkg `com.eli.ballisticspec.domain` (`.usecase`, `.util`, `.repository`); tests `core/domain/src/test/...`, `app/src/test/.../domain/usecase/`.
+  - `:core:data`: Room entities/DAOs, typed JSON DataStore, and repository implementations — pkg `com.eli.ballisticspec.data` (`.repository`, `.dao`, `.entity`, `.database`, `.scanner`); tests `core/data/src/test/...`, `app/src/test/.../data/repository/`, `app/src/androidTest/.../data/`.
+  - `:core:designsystem`: Material 3 theme tokens, typography, colors, and atomic UI components — pkg `com.eli.ballisticspec.core.designsystem.ui` (`.components`, `.theme`); previews `core/designsystem/src/debug/.../ui/components`; tests `app/src/test/.../core/designsystem/`, `app/src/androidTest/.../core/designsystem/`.
+  - `:core:ui`: Shared composable widgets, canvas math, loupe magnifier, and dialogs — pkg `com.eli.ballisticspec.core.ui` (`.components.picker`, `.mapper`); previews `core/ui/src/debug/.../core/ui/preview`; tests `core/ui/src/test/...`, `app/src/test/.../core/ui/`, `app/src/test/.../ui/fields/`, `app/src/test/.../ui/picker/`, `app/src/androidTest/.../core/ui/`.
+  - `:core:navigation`: Centralized Navigation3 contracts, NavKey definitions, and navigator interfaces — pkg `com.eli.ballisticspec.core.navigation`; tests `app/src/test/.../ui/navigation/`.
 - **Feature Modules (API and implementation pairs)**:
-  - `:feature:target:api` / `:feature:target:impl` ([Target Analysis](docs/features/target-analysis.md)): Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics.
-  - `:feature:ballistics:api` / `:feature:ballistics:impl` ([Ballistic Table](docs/features/ballistic-table.md)): Exterior ballistics drop table, trajectory simulation, and custom distance calculations.
-  - `:feature:favorites:api` / `:feature:favorites:impl` ([Favorites & Profiles](docs/features/favorites-profiles.md)): Firearm and ammunition profile management and active configuration selection.
-  - `:feature:shottimer:api` / `:feature:shottimer:impl` ([Shot Timer](docs/features/shot-timer.md)): Real-time acoustic shot timer, split analytics, and drill history.
-  - `:feature:hitfactor:api` / `:feature:hitfactor:impl` ([Hit Factor](docs/features/hit-factor.md)): Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs.
-  - `:feature:sniper:api` / `:feature:sniper:impl` ([Sniper Mode](docs/features/sniper-mode.md)): Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing.
-  - `:feature:settings:api` / `:feature:settings:impl` ([Settings & Preferences](docs/features/settings-prefs.md)): Global unit preferences, top bar customization, visual canvas styles, and locale settings.
+  - `:feature:target:api` / `:feature:target:impl` ([Target Analysis](docs/features/target-analysis.md)): Target photo capture, perspective crop, calibration, shot marking, and MPI group statistics — pkg `com.eli.ballisticspec.ui.target`; previews `src/debug/.../ui/target/preview`; tests `feature/target/impl/src/test/...`, `app/src/test/.../ui/target/`, `app/src/androidTest/.../ui/target/`.
+  - `:feature:ballistics:api` / `:feature:ballistics:impl` ([Ballistic Table](docs/features/ballistic-table.md)): Exterior ballistics drop table, trajectory simulation, and custom distance calculations — pkg `com.eli.ballisticspec.ui.ballistics`; previews `src/debug/.../ui/ballistics/preview`; tests `feature/ballistics/impl/src/test/...`, `app/src/test/.../ui/ballistics/`, `app/src/androidTest/.../ui/ballistics/`.
+  - `:feature:favorites:api` / `:feature:favorites:impl` ([Favorites & Profiles](docs/features/favorites-profiles.md)): Firearm and ammunition profile management and active configuration selection — pkg `com.eli.ballisticspec.ui.favorites`; previews `src/debug/.../ui/favorites/preview`; tests `feature/favorites/impl/src/test/...`, `app/src/test/.../ui/favorites/`, `app/src/androidTest/.../ui/favorites/`.
+  - `:feature:shottimer:api` / `:feature:shottimer:impl` ([Shot Timer](docs/features/shot-timer.md)): Real-time acoustic shot timer, split analytics, and drill history — pkg `com.eli.ballisticspec.shottimer.ui` *(no `.feature.`)*; previews `src/debug/.../shottimer/ui` & `.preview`; tests `feature/shottimer/impl/src/test/...`, `app/src/test/.../ui/shottimer/`, `app/src/test/.../shottimer/service/`, `app/src/androidTest/.../ui/shottimer/`.
+  - `:feature:hitfactor:api` / `:feature:hitfactor:impl` ([Hit Factor](docs/features/hit-factor.md)): Practical shooting scoring, Major/Minor power factors, and tactical break-even trade-offs — pkg `com.eli.ballisticspec.feature.hitfactor.ui`; previews `src/debug/.../feature/hitfactor/ui/preview`; tests `feature/hitfactor/impl/src/test/...`, `app/src/test/.../ui/hitfactor/`.
+  - `:feature:sniper:api` / `:feature:sniper:impl` ([Sniper Mode](docs/features/sniper-mode.md)): Tactical sniper HUD, vector reticle canvas, WEZ Monte Carlo simulation, and trajectory truing — pkg `com.eli.ballisticspec.feature.sniper.ui` (`.components`, `.match`); previews `src/debug/.../feature/sniper/ui/preview` & `.match.preview`; tests `feature/sniper/impl/src/test/...`, `app/src/test/.../ui/sniper/`, `app/src/test/.../feature/sniper/ui/`, `app/src/androidTest/.../ui/sniper/`.
+  - `:feature:settings:api` / `:feature:settings:impl` ([Settings & Preferences](docs/features/settings-prefs.md)): Global unit preferences, top bar customization, visual canvas styles, and locale settings — pkg `com.eli.ballisticspec.ui.settings`; previews `src/debug/.../ui/settings/preview`; tests `feature/settings/impl/src/test/...`, `app/src/androidTest/.../ui/settings/`.
 
 ## Machine-Readable Operational Manuals & Build Config
 - [AGENTS.md Operational Manual](AGENTS.md): Machine-readable ADB harness, intent registry, subsystem skill pointers, and hard constraints.

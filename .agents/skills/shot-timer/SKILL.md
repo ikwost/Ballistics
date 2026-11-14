@@ -7,8 +7,9 @@ description: Use when changing acoustic shot detection, recording lifecycle, spl
 
 - **Modules & Package:** `:feature:shottimer:api`, `:feature:shottimer:impl` (`com.eli.ballisticspec.shottimer`; module ownership defines boundaries).
 - **Contracts:** Read [OKF contract](../../../docs/features/shot-timer.md) and [agent workflow](../../../docs/agent-workflows.md) before editing (open `APP-*` items live in the central register).
+- **Entry Points:** UI `feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/` (`ShotTimerScreen.kt`, `ShotTimerViewModel.kt`, `history/ShotTimerHistoryScreen.kt`, `history/ShotTimerHistoryViewModel.kt`); previews `feature/shottimer/impl/src/debug/java/com/eli/ballisticspec/shottimer/ui/` (`preview/`); model `core/model/src/main/java/com/eli/ballisticspec/core/model/ShotTimerModels.kt`; tests `feature/shottimer/impl/src/test/` (`.service`, `.audio`, `.ui`), `app/src/test/.../ui/shottimer/`, `app/src/test/.../shottimer/service/`, `app/src/androidTest/.../ui/shottimer/`.
 - **Action Constraints:** Preserve recording/service cleanup, monotonic timing, audio-format fallback, and timer-to-scoring payload handoff.
-- **Verification:** Review `APP-10`/`APP-11`; test permission combinations, recording lifecycle, and unavailable audio formats; report device evidence separately.
+- **Verification:** Review `APP-10`/`APP-11`; test permission combinations, recording lifecycle, and unavailable audio formats; report device evidence separately. For Compose UI changes, visually inspect boundary-stress previews (3+ digit / extreme numeric values, narrow compact widths, large font scale) and keep transient sensor/trigger button state stable across recompositions.
 - **Optional Supplements:** `android-architecture`, `compose-performance`, `android-viewmodel-state-manager` (local OKF contracts take precedence).
 
 Verification selection and readiness follow the [canonical change policy](../../../docs/agent-workflows.md#proportionate-change-verification).

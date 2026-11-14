@@ -53,6 +53,14 @@ Run from repo root: in PowerShell 5.1/7 use `& ./scripts/agent/<script>.ps1` (no
   - `query_db.ps1`: Reads a consistent on-device `sqlite3` backup or approved `-Snapshot` (copying a live main DB file is unsupported).
 - **ARTEMIS (on-demand only):** Uses `tools/artemis/.venv` directly and fails with setup instructions if missing (never runs `uv`, installs packages, or downloads Python).
 
+### Bounded Context, CLI & Evidence Hygiene
+
+- **Windows CLI & Output Scoping:** `rg`, `python`, and nested `powershell` are NOT on `PATH`; use `.\.venv-docs\Scripts\python.exe`, `git ls-files` + `Select-String` (or Serena), `git status -uno -s`, and `./gradlew <task> --console=plain -q`.
+- **Zero-Polling Async Discipline:** After launching background tasks (`run_command`, `schedule`, `invoke_subagent`), STOP calling tools and wait for reactive wakeup; NEVER poll `manage_task`, `schedule`, or `.system_generated/tasks/*.log`.
+- **Ranged Ledger & Spilled-Output Reads:** Read [implementation status](architecture/implementation-status.md) with `StartLine=35, EndLine=95` for `APP-*` checks, and inspect spilled `.system_generated/steps/*/output.txt` or `TEST-*.xml` files via `Select-String` or bounded line ranges rather than full `46KB` reads.
+- **Exploration & Swarm Thresholds:** Delegate `>15`-file or multi-stage discovery to a read-only `research` subagent (keeping coordinator context `<120K` tokens); keep scratch plans `<15KB`; reserve `swarm_monitor` for `>=4`-worker or long migration swarms (skip for `<=3`-worker short tasks).
+- **Non-Redundant Gates & Evidence Path:** Run `& ./scripts/agent/verify_docs.ps1` once per doc/skill/role edit (`verify_okf.ps1` and `verify_html_selectors.ps1 -PlanSelectors` are already included; run `& ./scripts/agent/test_agent_tools.ps1` only when `scripts/agent/` changes). After user-authorized `git commit`, do not re-run `& ./scripts/agent/verify_docs.ps1` already executed by `.git/hooks/pre-commit`. Save `tap_and_capture.ps1 -Output` PNGs under gitignored `build/agent-evidence/<name>.png` (never repository root).
+
 ## Verification and reporting
 
 - **Specialized Profile Rules:** Follow [source reconciliation](okf-profile.md#project-documentation-tooling-source-reconciliation) for math source-scan work and [historical artifact compatibility](okf-profile.md#historical-artifact-compatibility) for archived pin resolution (neither waives live checks; skip for unrelated tasks).

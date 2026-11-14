@@ -7,8 +7,9 @@ description: Use when changing Hit Factor calculation, Major/Minor scoring, tact
 
 - **Modules & Package:** `:feature:hitfactor:api`, `:feature:hitfactor:impl`, `:core:model`, `:core:domain` (`com.eli.ballisticspec.feature.hitfactor`; module ownership defines boundaries).
 - **Contracts:** Read [OKF contract](../../../docs/features/hit-factor.md) and [agent workflow](../../../docs/agent-workflows.md) before editing (open `APP-*` items live in the central register).
+- **Entry Points:** UI `feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/` (`HitFactorScreen.kt`, `HitFactorViewModel.kt`); previews `feature/hitfactor/impl/src/debug/java/com/eli/ballisticspec/feature/hitfactor/ui/preview/`; model `core/model/src/main/java/com/eli/ballisticspec/core/model/HitFactorModels.kt`; tests `feature/hitfactor/impl/src/test/`, `app/src/test/.../ui/hitfactor/`.
 - **Action Constraints:** Keep scoring in model/domain layers and guard tactical divisions; use rendered accessibility descriptions, not conceptual identifiers.
-- **Verification:** Review `APP-11`; test score time boundaries and both unsaved and history handoffs.
+- **Verification:** Review `APP-11`; test score time boundaries and both unsaved and history handoffs. For Compose UI changes, visually inspect boundary-stress previews (3+ digit / extreme numeric values, narrow compact widths, large font scale) and keep transient sensor/trigger button state stable across recompositions.
 - **Optional Supplements:** `android-viewmodel-state-manager`, `compose-performance` (local OKF contracts take precedence).
 
 Verification selection and readiness follow the [canonical change policy](../../../docs/agent-workflows.md#proportionate-change-verification).
