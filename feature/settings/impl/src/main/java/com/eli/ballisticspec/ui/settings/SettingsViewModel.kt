@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 
 class SettingsViewModel(
     private val useCases: SettingsUseCases,
-    private val savedStateHandle: SavedStateHandle
+    savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
     internal var dialogState: SettingsDialogState by savedStateHandle.serializedState(DIALOG_STATE_KEY) {

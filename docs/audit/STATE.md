@@ -15,7 +15,7 @@ status: stable
 - **Current Stage:** `STAGE 4 — Autonomous Wave-by-Wave Execution`
 - **Grill Iteration:** `3 / 3 (COMPLETED)`
 - **Plan Status:** `STATUS: APPROVED_FOR_EXECUTION`
-- **Current Wave:** `Wave 4 — UDF/MVI & Compose State Hardening`
+- **Current Wave:** `Wave 5 — Final Verification & Hygiene Sweep`
 - **Completed Tasks:**
   - `STAGE-1`: Full codebase audit completed (`findings.md`)
   - `STAGE-2`: Multiphase remediation plan synthesized (`remediation-plan.md`)
@@ -29,5 +29,7 @@ status: stable
   - `W3-T1`: `OpenMeteoWeatherDataSource` injectable `ioDispatcher` & Koin binding (PASS)
   - `W3-T2`: `BallisticSpecApplication.warmUpAppAsync` `SupervisorJob() + defaultDispatcher` (`AndroidBlePeripheralDataSource.externalScope` retained per `DEC-007`) (PASS)
   - `W3-T3`: Injectable dispatchers on `PerspectiveWarpUtil` & `BallisticTableExporter` + catch cleanup (PASS)
-- **Next Pending Task:** `W4-T1`
+  - `W4-T1`: Compose explicit `Locale.US` formatting & hoisted `stringResource` labels (PASS)
+  - `W4-T2`: ViewModel/StateHolder backing field cleanup, `TargetDomainStateHolder` `combine` race fix (`DEC-008`), & `stageCountdownClock` retention (`DEC-007`) (PASS)
+- **Next Pending Task:** `W5-T1`
 - **Skipped Tasks:** None (`SKIPPED.md`)

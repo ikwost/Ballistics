@@ -46,6 +46,7 @@ fun MatchManagementScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val clipboardLabel = stringResource(R.string.match_qr_clipboard_label)
 
     MatchManagementContent(
         state = state,
@@ -55,7 +56,7 @@ fun MatchManagementScreen(
         onCopyExportPayload = { payload ->
             val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
             clipboard.setPrimaryClip(
-                ClipData.newPlainText(context.getString(R.string.match_qr_clipboard_label), payload)
+                ClipData.newPlainText(clipboardLabel, payload)
             )
         },
         modifier = modifier

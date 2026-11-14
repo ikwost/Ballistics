@@ -91,6 +91,7 @@ fun HitFactorScreen(
 
     val minorLabel = stringResource(R.string.shot_timer_hf_minor_short)
     val majorLabel = stringResource(R.string.shot_timer_hf_major_short)
+    val shareChooserTitle = stringResource(R.string.shot_timer_hf_share_btn)
     HitFactorContent(
         state = state,
         onAction = viewModel::onAction,
@@ -101,7 +102,7 @@ fun HitFactorScreen(
                 putExtra(Intent.EXTRA_TEXT, shareText)
                 type = "text/plain"
             }
-            val shareIntent = Intent.createChooser(sendIntent, context.getString(R.string.shot_timer_hf_share_btn))
+            val shareIntent = Intent.createChooser(sendIntent, shareChooserTitle)
             context.startActivity(shareIntent)
         },
         modifier = modifier

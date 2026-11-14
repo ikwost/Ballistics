@@ -614,13 +614,13 @@ private fun TrajectoryInspectorCard(
     val devVal = if (isMetric) point.deviationCm else point.deviationInches
     val devStr = when {
         abs(devVal) < 0.05f -> "0.0 $devSymbol"
-        devVal > 0f -> "+${"%.1f".format(devVal)} $devSymbol"
-        else -> "${"%.1f".format(devVal)} $devSymbol"
+        devVal > 0f -> "+${"%.1f".format(java.util.Locale.US, devVal)} $devSymbol"
+        else -> "${"%.1f".format(java.util.Locale.US, devVal)} $devSymbol"
     }
 
     val scopeCorrStr = when (selectedCorrectionUnit) {
-        AngularCorrectionUnit.MOA -> "${"%.1f".format(point.elevationMOA)} MOA"
-        AngularCorrectionUnit.MIL -> "${"%.1f".format(point.elevationMIL)} MIL"
+        AngularCorrectionUnit.MOA -> "${"%.1f".format(java.util.Locale.US, point.elevationMOA)} MOA"
+        AngularCorrectionUnit.MIL -> "${"%.1f".format(java.util.Locale.US, point.elevationMIL)} MIL"
         AngularCorrectionUnit.CLICKS_MOA -> "${(point.elevationMOA / 0.25f).roundToInt()} clk"
         AngularCorrectionUnit.CLICKS_MIL -> "${(point.elevationMIL / 0.10f).roundToInt()} clk"
     }

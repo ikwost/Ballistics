@@ -15,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository
 import org.koin.compose.koinInject
@@ -31,6 +32,7 @@ fun rememberProfileImageLaunchers(
     onAction: (AddEditProfileUiAction) -> Unit
 ): ProfileImageLaunchersHolder {
     val context = LocalContext.current
+    val cameraPermissionRequiredMsg = stringResource(R.string.camera_permission_required)
     val scope = rememberCoroutineScope()
     val imageAcquisitionRepository = koinInject<ImageAcquisitionRepository>()
     var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
@@ -78,7 +80,7 @@ fun rememberProfileImageLaunchers(
         } catch (_: Exception) {
             Toast.makeText(
                 context,
-                context.getString(R.string.camera_permission_required),
+                cameraPermissionRequiredMsg,
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -92,7 +94,7 @@ fun rememberProfileImageLaunchers(
         } else {
             Toast.makeText(
                 context,
-                context.getString(R.string.camera_permission_required),
+                cameraPermissionRequiredMsg,
                 Toast.LENGTH_SHORT
             ).show()
         }

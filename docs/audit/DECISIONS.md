@@ -61,3 +61,10 @@ status: stable
   - *Option A:* Remove `private val` on those two parameters and rewrite `AppModuleRuntimeGraphTest`.
   - *Option B:* Retain `private val` on `AndroidBlePeripheralDataSource.externalScope` and `SniperViewModel.stageCountdownClock` so reflection-based DI lifetime verification remains intact, while removing unused `private val` backing fields from all non-reflected constructor parameters (`userSettingsRepository`, `blePeripheralRepository`, `TargetAnalysisViewModel.defaultDispatcher`, `TargetDomainStateHolder.defaultDispatcher`, `SettingsViewModel.savedStateHandle`).
 - **Recommended Answer:** **Option B**. Honors Grill Iteration 1's reflection-safety rule and preserves `AppModuleRuntimeGraphTest` without altering production DI contracts.
+
+## DEC-008: Remediation of Pre-Existing `TargetDomainStateHolder` Unreachable Branch / Profile-Unit Race
+- **Context:** Wave 4 testing exposed a pre-existing baseline regression (introduced in commit `49621e6e`) in `TargetDomainStateHolder.kt` where `syncedActiveProfileFlow = activeProfileFlow.onEach { ... lastAppliedProfile = activeProfile }` mutated `lastAppliedProfile` prior to `combine(...)`, rendering `if (activeProfile != lastAppliedProfile)` inside `domainCalculationsFlow` unreachable dead code and causing new active profile units (`cm`, `METERS`) to be immediately overwritten by `unitSettings`, failing 2 tests in `TargetAnalysisViewModelTest`.
+- **Options Considered:**
+  - *Option A:* Ignore the failures or document them without fixing `TargetDomainStateHolder.kt`.
+  - *Option B:* Remove `syncedActiveProfileFlow` and unused `onEach` import, pass `activeProfileFlow` directly into `combine`, perform `domainState.update` and `lastAppliedProfile = activeProfile` inside `if (activeProfile != lastAppliedProfile)`, and omit `unitSettings.turretIncrement` in the active-profile `else` branch to preserve rifle-specific turret clicks per `TargetCalibrationMappers.kt`.
+- **Recommended Answer:** **Option B**. Eliminates an unreachable branch/state race in UDF flow combination and restores 100% pass rate on `TargetAnalysisViewModelTest` and `TargetDomainStateHolderTest`.

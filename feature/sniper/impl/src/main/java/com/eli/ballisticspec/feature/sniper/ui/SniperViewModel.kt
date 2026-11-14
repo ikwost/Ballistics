@@ -43,9 +43,9 @@ class SniperViewModel(
     internal val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default,
     internal val simulateWezHitProbabilityUseCase: SimulateWezHitProbabilityUseCase = SimulateWezHitProbabilityUseCase(defaultDispatcher),
     val validateTrajectoryTruingUseCase: ValidateTrajectoryTruingUseCase = ValidateTrajectoryTruingUseCase(defaultDispatcher),
-    private val userSettingsRepository: UserSettingsRepository? = null,
+    userSettingsRepository: UserSettingsRepository? = null,
     private val targetRepository: com.eli.ballisticspec.domain.repository.TargetRepository? = null,
-    private val blePeripheralRepository: BlePeripheralRepository? = null,
+    blePeripheralRepository: BlePeripheralRepository? = null,
     private val stageCountdownClock: StageCountdownClock = AndroidStageCountdownClock,
     private val appSnackbarManager: AppSnackbarManager = AppSnackbarManager()
 ) : ViewModel() {

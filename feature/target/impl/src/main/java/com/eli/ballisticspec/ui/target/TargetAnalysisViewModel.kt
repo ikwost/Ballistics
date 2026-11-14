@@ -30,7 +30,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import kotlin.math.hypot
 
 private data class ScannerMessagesSnapshot(
     val scannerState: TargetScannerState,
@@ -42,7 +41,7 @@ class TargetAnalysisViewModel(
     private val useCases: TargetUseCases,
     private val scannerManager: TargetScannerManager,
     private val savedStateHandle: SavedStateHandle,
-    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
+    defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) : ViewModel() {
 
     private val transientStateManager = TargetTransientStateManager(savedStateHandle)

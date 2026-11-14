@@ -34,7 +34,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 
 private data class TargetUnitPreferencesSnapshot(
@@ -65,7 +64,7 @@ internal class TargetDomainStateHolder(
     private val clearTargetImpactsUseCase: ClearTargetImpactsUseCase = ClearTargetImpactsUseCase(),
     private val setTargetAimPointUseCase: SetTargetAimPointUseCase = SetTargetAimPointUseCase(),
     private val addTargetGroupUseCase: AddTargetGroupUseCase = AddTargetGroupUseCase(),
-    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
+    defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) {
     @Volatile
     private var lastAppliedProfile: ShootingProfile? = null
@@ -91,37 +90,28 @@ internal class TargetDomainStateHolder(
         }
         .distinctUntilChanged()
 
-    private val syncedActiveProfileFlow: Flow<ShootingProfile?> = activeProfileFlow.onEach { activeProfile ->
-        if (activeProfile != null) {
-            if (activeProfile != lastAppliedProfile) {
-                domainState.update { current ->
-                    current.copy(calibration = activeProfile.applyToCalibration(current.calibration))
-                }
-                lastAppliedProfile = activeProfile
-            }
-        } else {
-            lastAppliedProfile = null
-        }
-    }
-
     val domainCalculationsFlow: Flow<TargetDomainCalculationResult> = combine(
         domainState,
-        syncedActiveProfileFlow,
+        activeProfileFlow,
         unitSettingsFlow
     ) { domain, activeProfile, unitSettings ->
         lastUnitSettings = unitSettings
         val baseCalibration = if (activeProfile != null) {
             if (activeProfile != lastAppliedProfile) {
-                activeProfile.applyToCalibration(domain.calibration)
+                domainState.update { current ->
+                    current.copy(calibration = activeProfile.applyToCalibration(current.calibration))
+                }
+                lastAppliedProfile = activeProfile
+                domainState.value.calibration
             } else {
                 domain.calibration.withDisplayUnits(
                     unitSettings.scaleUnit,
                     unitSettings.distanceUnit,
-                    unitSettings.velocityUnit,
-                    unitSettings.turretIncrement
+                    unitSettings.velocityUnit
                 )
             }
         } else {
+            lastAppliedProfile = null
             domain.calibration.withDisplayUnits(
                 unitSettings.scaleUnit,
                 unitSettings.distanceUnit,
