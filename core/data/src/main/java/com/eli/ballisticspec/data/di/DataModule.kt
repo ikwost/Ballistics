@@ -55,7 +55,9 @@ val dataModule = module {
         AndroidDeviceSensorDataSource(context = androidContext())
     }
     single<WeatherRepository> {
-        OpenMeteoWeatherDataSource()
+        OpenMeteoWeatherDataSource(
+            ioDispatcher = get(named("IoDispatcher"))
+        )
     }
     single<BlePeripheralRepository> {
         AndroidBlePeripheralDataSource(

@@ -9,6 +9,7 @@ import com.eli.ballisticspec.core.model.BallisticColumn
 import com.eli.ballisticspec.core.model.TrajectoryPoint
 import com.eli.ballisticspec.core.model.isMetric
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -17,15 +18,24 @@ import java.util.Locale
 
 object BallisticTableExporter {
 
-    suspend fun exportTableBitmap(context: Context, state: BallisticTableUiState.Success): File? = withContext(Dispatchers.IO) {
+    suspend fun exportTableBitmap(
+        context: Context,
+        state: BallisticTableUiState.Success,
+        ioDispatcher: CoroutineDispatcher = Dispatchers.IO
+    ): File? = withContext(ioDispatcher) {
         val bitmap = renderTableBitmap(context, state)
         saveBitmapToCache(context, bitmap)
     }
 
-    suspend fun shareTableAsImage(context: Context, state: BallisticTableUiState.Success) {
-        val file = exportTableBitmap(context, state)
+    suspend fun shareTableAsImage(
+        context: Context,
+        state: BallisticTableUiState.Success,
+        ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+        mainDispatcher: CoroutineDispatcher = Dispatchers.Main
+    ) {
+        val file = exportTableBitmap(context, state, ioDispatcher = ioDispatcher)
         if (file != null) {
-            withContext(Dispatchers.Main) {
+            withContext(mainDispatcher) {
                 shareImageFile(context, file)
             }
         }
@@ -42,8 +52,7 @@ object BallisticTableExporter {
                 outputStream.flush()
             }
             file
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (_: Exception) {
             null
         }
     }
@@ -126,7 +135,11 @@ object BallisticTableExporter {
         return sb.toString()
     }
 
-    suspend fun exportTableCsv(context: Context, state: BallisticTableUiState.Success): File? = withContext(Dispatchers.IO) {
+    suspend fun exportTableCsv(
+        context: Context,
+        state: BallisticTableUiState.Success,
+        ioDispatcher: CoroutineDispatcher = Dispatchers.IO
+    ): File? = withContext(ioDispatcher) {
         try {
             val activeColumns = BallisticColumn.entries.filter { state.selectedColumns.contains(it) }
             val distanceHeader = if (state.result.params.unitSystem.isMetric) "DISTANCE_M" else "DISTANCE_YD"
@@ -138,16 +151,20 @@ object BallisticTableExporter {
             file
         } catch (e: CancellationException) {
             throw e
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (_: Exception) {
             null
         }
     }
 
-    suspend fun shareTableAsCsv(context: Context, state: BallisticTableUiState.Success) {
-        val file = exportTableCsv(context, state)
+    suspend fun shareTableAsCsv(
+        context: Context,
+        state: BallisticTableUiState.Success,
+        ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+        mainDispatcher: CoroutineDispatcher = Dispatchers.Main
+    ) {
+        val file = exportTableCsv(context, state, ioDispatcher = ioDispatcher)
         if (file != null) {
-            withContext(Dispatchers.Main) {
+            withContext(mainDispatcher) {
                 shareCsvFile(context, file)
             }
         }

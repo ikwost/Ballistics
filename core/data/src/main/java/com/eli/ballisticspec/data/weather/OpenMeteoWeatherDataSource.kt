@@ -6,6 +6,7 @@ import com.eli.ballisticspec.core.model.OpenMeteoWeatherResponse
 import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.domain.repository.WeatherRepository
 import com.eli.ballisticspec.domain.util.SniperBallisticsSolver
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -21,14 +22,13 @@ import java.net.UnknownHostException
  */
 class OpenMeteoWeatherDataSource(
     private val json: Json = Json { ignoreUnknownKeys = true },
-    private val defaultLatitude: Double = 31.7683,
-    private val defaultLongitude: Double = 35.2137
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : WeatherRepository {
 
     override suspend fun fetchCurrentAtmosphericData(
         latitude: Double,
         longitude: Double
-    ): Result<AtmosphericConditions, DataError.Network> = withContext(Dispatchers.IO) {
+    ): Result<AtmosphericConditions, DataError.Network> = withContext(ioDispatcher) {
         if (!latitude.isFinite() || !longitude.isFinite() || latitude !in -90.0..90.0 || longitude !in -180.0..180.0) {
             return@withContext Result.Error(DataError.Network.UNKNOWN)
         }
@@ -69,11 +69,11 @@ class OpenMeteoWeatherDataSource(
             )
 
             Result.Success(atmosphere)
-        } catch (e: SocketTimeoutException) {
+        } catch (_: SocketTimeoutException) {
             Result.Error(DataError.Network.TIMEOUT)
-        } catch (e: UnknownHostException) {
+        } catch (_: UnknownHostException) {
             Result.Error(DataError.Network.NO_INTERNET)
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             Result.Error(DataError.Network.UNKNOWN)
         } finally {
             connection?.disconnect()

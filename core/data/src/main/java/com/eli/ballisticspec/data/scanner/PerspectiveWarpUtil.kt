@@ -14,6 +14,7 @@ import androidx.core.net.toUri
 import androidx.exifinterface.media.ExifInterface
 import com.eli.ballisticspec.core.model.PointF
 import com.eli.ballisticspec.domain.scanner.PerspectiveQuad
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
@@ -129,7 +130,9 @@ object PerspectiveWarpUtil {
         canvasWidth: Float,
         canvasHeight: Float,
         imageRotationDegrees: Float = 0f,
-        applyMagicColor: Boolean = false
+        applyMagicColor: Boolean = false,
+        ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+        defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
     ): Uri {
         require(imageRotationDegrees.isFinite()) { "Crop rotation must be finite" }
         require(canvasWidth.isFinite() && canvasWidth > 0f &&
@@ -139,7 +142,7 @@ object PerspectiveWarpUtil {
         var outputFile: File? = null
         var published = false
         try {
-            val result = withContext(Dispatchers.IO) {
+            val result = withContext(ioDispatcher) {
                 val uri = sourceImageUri.toUri()
                 var sourceBitmap: Bitmap? = null
                 var outputBitmap: Bitmap? = null
@@ -231,7 +234,7 @@ object PerspectiveWarpUtil {
                     // Default result, the IO finally block still recycles this bitmap.
                     outputBitmap = createBitmap(plan.width, plan.height)
                     val destination = requireNotNull(outputBitmap)
-                    withContext(Dispatchers.Default) {
+                    withContext(defaultDispatcher) {
                         currentCoroutineContext().ensureActive()
                         val canvas = Canvas(destination)
                         val paint = Paint().apply { isFilterBitmap = true }

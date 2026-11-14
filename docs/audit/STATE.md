@@ -15,7 +15,7 @@ status: stable
 - **Current Stage:** `STAGE 4 — Autonomous Wave-by-Wave Execution`
 - **Grill Iteration:** `3 / 3 (COMPLETED)`
 - **Plan Status:** `STATUS: APPROVED_FOR_EXECUTION`
-- **Current Wave:** `Wave 3 — Architectural & Boundary Remediation`
+- **Current Wave:** `Wave 4 — UDF/MVI & Compose State Hardening`
 - **Completed Tasks:**
   - `STAGE-1`: Full codebase audit completed (`findings.md`)
   - `STAGE-2`: Multiphase remediation plan synthesized (`remediation-plan.md`)
@@ -26,5 +26,8 @@ status: stable
   - `W1-T4`: Feature modules unused import purge (PASS)
   - `W2-T1`: Deprecated Material3 tab row & pre-minSdk-26 Vibrator cleanup (PASS)
   - `W2-T2`: Kotlin/KTX idioms (`toUri()`, redundant Elvis/safe-call, unused catch bindings, string templates) (PASS)
-- **Next Pending Task:** `W3-T1`
+  - `W3-T1`: `OpenMeteoWeatherDataSource` injectable `ioDispatcher` & Koin binding (PASS)
+  - `W3-T2`: `BallisticSpecApplication.warmUpAppAsync` `SupervisorJob() + defaultDispatcher` (`AndroidBlePeripheralDataSource.externalScope` retained per `DEC-007`) (PASS)
+  - `W3-T3`: Injectable dispatchers on `PerspectiveWarpUtil` & `BallisticTableExporter` + catch cleanup (PASS)
+- **Next Pending Task:** `W4-T1`
 - **Skipped Tasks:** None (`SKIPPED.md`)

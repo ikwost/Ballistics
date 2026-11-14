@@ -9,12 +9,15 @@ import com.eli.ballisticspec.ui.favorites.AddEditProfileUseCases
 import com.eli.ballisticspec.ui.favorites.FavoritesUseCases
 import com.eli.ballisticspec.ui.settings.SettingsUseCases
 import com.eli.ballisticspec.ui.target.TargetUseCases
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
+import org.koin.core.qualifier.named
 
 class BallisticSpecApplication : Application() {
     override fun onCreate() {
@@ -29,7 +32,9 @@ class BallisticSpecApplication : Application() {
     }
 
     private fun warmUpAppAsync(koin: org.koin.core.Koin) {
-        CoroutineScope(Dispatchers.Default).launch {
+        val defaultDispatcher = koin.getOrNull<CoroutineDispatcher>(named("DefaultDispatcher"))
+            ?: Dispatchers.Default
+        CoroutineScope(SupervisorJob() + defaultDispatcher).launch {
             try {
                 // 1. Pre-warm database & persistent repositories off the UI thread
                 koin.get<TargetDatabase>()

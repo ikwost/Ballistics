@@ -52,3 +52,12 @@ status: stable
   - *Option A:* Delete or bypass pre-commit verification (violates `AGENTS.md`).
   - *Option B:* Repair only lines 12–18 of `docs/audit/session-improvement-plan.md` from `- "resource: <path>"` to `- resource: <path>`, regenerate OKF indexes (`docs/audit/index.md`), and keep `session-improvement-plan.md` untracked (`??`).
 - **Recommended Answer:** **Option B**. Preserves the external document's full body and metadata while unblocking `verify_docs.ps1` / `verify_okf.ps1`.
+
+## DEC-007: Retention of Reflection-Inspected Fields in Koin Runtime Graph Tests
+- **Context:** Running `AppModuleRuntimeGraphTest` (`W3` / `W4` verification) revealed that `application_graph_resolves_roots_with_real_owner_saved_state_and_binding_lifetimes` uses Java reflection (`getDeclaredField`) to verify runtime DI wiring on:
+  - `AndroidBlePeripheralDataSource.externalScope` (asserted same as `ApplicationScope`), and
+  - `SniperViewModel.stageCountdownClock` (asserted same as singleton `StageCountdownClock`).
+- **Options Considered:**
+  - *Option A:* Remove `private val` on those two parameters and rewrite `AppModuleRuntimeGraphTest`.
+  - *Option B:* Retain `private val` on `AndroidBlePeripheralDataSource.externalScope` and `SniperViewModel.stageCountdownClock` so reflection-based DI lifetime verification remains intact, while removing unused `private val` backing fields from all non-reflected constructor parameters (`userSettingsRepository`, `blePeripheralRepository`, `TargetAnalysisViewModel.defaultDispatcher`, `TargetDomainStateHolder.defaultDispatcher`, `SettingsViewModel.savedStateHandle`).
+- **Recommended Answer:** **Option B**. Honors Grill Iteration 1's reflection-safety rule and preserves `AppModuleRuntimeGraphTest` without altering production DI contracts.
