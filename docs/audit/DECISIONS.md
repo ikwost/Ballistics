@@ -46,11 +46,11 @@ status: stable
   - *Option B:* Add valid OKF YAML frontmatter (`type: Report`, `title`, `description`, `tags`, `sources`, `status: stable`) to every `docs/audit/*.md` file and regenerate `docs/index.md` / `docs/audit/index.md` via `python -B scripts/okf/okf.py indexes --bundle docs` in Wave 5.
 - **Recommended Answer:** **Option B**. Satisfies both the audit deliverable structure and repository documentation gates (`verify_docs.ps1`, `verify_okf.ps1`).
 
-## DEC-006: Minimal Frontmatter Repair on Untracked `docs/audit/session-improvement-plan.md`
-- **Context:** Concurrent session `6d218863-0e71-492d-af0c-f6cc9e9bef5e` left untracked `docs/audit/session-improvement-plan.md` on disk with `sources:` entries formatted as quoted strings (`- "resource: ..."`) rather than YAML mappings (`- resource: ...`), causing `verify_okf.ps1` in `.git/hooks/pre-commit` to fail with 7 failures.
+## DEC-006: Minimal Frontmatter Repair on Untracked `session-improvement-plan.md` (in `docs/audit/`)
+- **Context:** Concurrent session `6d218863-0e71-492d-af0c-f6cc9e9bef5e` left untracked `session-improvement-plan.md` (in `docs/audit/`) on disk with `sources:` entries formatted as quoted strings (`- "resource: ..."`) rather than YAML mappings (`- resource: ...`), causing `verify_okf.ps1` in `.git/hooks/pre-commit` to fail with 7 failures.
 - **Options Considered:**
   - *Option A:* Delete or bypass pre-commit verification (violates `AGENTS.md`).
-  - *Option B:* Repair only lines 12–18 of `docs/audit/session-improvement-plan.md` from `- "resource: <path>"` to `- resource: <path>`, regenerate OKF indexes (`docs/audit/index.md`), and keep `session-improvement-plan.md` untracked (`??`).
+  - *Option B:* Repair only lines 12–18 of `session-improvement-plan.md` (in `docs/audit/`) from `- "resource: <path>"` to `- resource: <path>`, regenerate OKF indexes (`docs/audit/index.md`), and keep `session-improvement-plan.md` untracked (`??`).
 - **Recommended Answer:** **Option B**. Preserves the external document's full body and metadata while unblocking `verify_docs.ps1` / `verify_okf.ps1`.
 
 ## DEC-007: Retention of Reflection-Inspected Fields in Koin Runtime Graph Tests

@@ -26,18 +26,21 @@ function Get-AgentFiles([string]$Directory, [string[]]$Extensions) {
     }
 }
 function Get-ProjectDocuments([string]$Root = (Get-AgentRoot)) {
-    $manifest = Import-PowerShellDataFile (Join-Path $PSScriptRoot 'documentation.psd1')
+    $manifest = $script:AgentDocManifest
     $files = @(Get-ChildItem -LiteralPath $Root -File -Force | Where-Object { $_.Extension -in $manifest.Extensions })
     foreach ($dir in $manifest.Roots) { $files += @(Get-AgentFiles (Join-Path $Root $dir) $manifest.Extensions) }
     $files | Sort-Object FullName -Unique
 }
-function Test-TextHygiene([string]$Path) {
+function Test-TextHygiene([string]$Path, $DecodedBody = $null) {
     $bytes = [System.IO.File]::ReadAllBytes($Path)
-    if (($bytes.Length -ge 3 -and $bytes[0] -eq 239 -and $bytes[1] -eq 187 -and $bytes[2] -eq 191) -or
+    $hasUtf8Bom = ($bytes.Length -ge 3 -and $bytes[0] -eq 239 -and $bytes[1] -eq 187 -and $bytes[2] -eq 191)
+    if ($hasUtf8Bom -or
         ($bytes.Length -ge 2 -and (($bytes[0] -eq 255 -and $bytes[1] -eq 254) -or ($bytes[0] -eq 254 -and $bytes[1] -eq 255)))) {
         'Byte order mark is not allowed'
     }
-    try { $body = Read-AgentText $Path } catch { 'Invalid UTF-8'; return }
+    $offset = if ($hasUtf8Bom) { 3 } else { 0 }
+    try { $body = ([System.Text.UTF8Encoding]::new($false, $true)).GetString($bytes, $offset, $bytes.Length - $offset) } catch { 'Invalid UTF-8'; return }
+    if ($DecodedBody -is [ref]) { $DecodedBody.Value = $body }
     if ($body -match '[\x00-\x08\x0B\x0C\x0E-\x1F]') { 'Unexpected control character' }
     if ($body -match '\u00C3[\u0080-\u00FF]|\u00C2[\u0080-\u00FF]|\u00E2\u20AC|\u00E2\u201D|\uFFFD') { 'Possible mojibake' }
     if ([IO.Path]::GetExtension($Path) -ine '.md') { return }
@@ -429,18 +432,28 @@ function Get-AgentArtemisInterpreter([string]$Directory) {
 }
 
 # Internal registered evidence resolver. It grants no text-hygiene exception.
-function Get-NativeResolutionPath([string]$Root,[string]$Relative) {
+function Resolve-SafeAgentFilePath([string]$Root,[string]$Relative,[switch]$ExactCase) {
     if ($Relative -notmatch '^[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$' -or @($Relative.Split('/') | Where-Object { $_ -in @('.','..') }).Count) { throw "Unsafe resolution path: $Relative" }
     $full=[IO.Path]::GetFullPath((Join-Path $Root $Relative))
     $null=Get-AgentRelativePath $Root $full
-    $cursor=Get-Item -LiteralPath $Root -Force
+    $cursor=[IO.DirectoryInfo]::new($Root)
+    if (-not $cursor.Exists) { throw "Resolution root missing: $Root" }
     if ($cursor.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Resolution root is a reparse point' }
+    $caseDrift=$false
     foreach ($part in $Relative.Split('/')) {
-        $cursor=Get-Item -LiteralPath (Join-Path $cursor.FullName $part) -Force
+        if ($cursor -isnot [IO.DirectoryInfo]) { throw "Resolution path is not a directory: $Relative" }
+        $entries=$cursor.GetFileSystemInfos($part)
+        if ($entries.Count -ne 1) { throw "Resolution path not found: $Relative" }
+        $cursor=$entries[0]
         if ($cursor.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Resolution reparse point: $Relative" }
+        if ($ExactCase -and $cursor.Name -cne $part) { $caseDrift=$true }
     }
-    if ($cursor.PSIsContainer) { throw "Resolution expected a file: $Relative" }
+    if ($cursor -is [IO.DirectoryInfo]) { throw "Resolution expected a file: $Relative" }
+    if ($caseDrift) { throw "Favorites metadata path case drift: $Relative" }
     $full
+}
+function Get-NativeResolutionPath([string]$Root,[string]$Relative) {
+    Resolve-SafeAgentFilePath $Root $Relative
 }
 function Get-NativeResolutionSha([byte[]]$Bytes) {
     $sha=[Security.Cryptography.SHA256]::Create()
@@ -585,14 +598,7 @@ function Test-NativeMetadataRegistrations([string]$Root,[hashtable[]]$Registrati
 
 # Standalone Favorites GREEN historical view; never shares H01 qualification.
 function Get-FavoritesMetadataPath([string]$Root,[string]$Relative) {
-    $full=Get-NativeResolutionPath $Root $Relative
-    $cursor=Get-Item -LiteralPath $Root -Force
-    foreach ($part in $Relative.Split('/')) {
-        $entry=@(Get-ChildItem -LiteralPath $cursor.FullName -Force -Filter $part)
-        if ($entry.Count -ne 1 -or $entry[0].Name -cne $part) { throw "Favorites metadata path case drift: $Relative" }
-        $cursor=$entry[0]
-    }
-    $full
+    Resolve-SafeAgentFilePath $Root $Relative -ExactCase
 }
 function Assert-FavoritesMetadataFields($Object,[string[]]$Names) {
     $actual=@($Object.PSObject.Properties.Name)
@@ -696,7 +702,7 @@ function ConvertFrom-FrozenIndexJson([byte[]]$Bytes) {
         elseif ($token -in @('}',']')) { if ($stack.Count) { $stack.RemoveAt($stack.Count-1) } }
         elseif ($token.StartsWith('"') -and $i+1 -lt $tokens.Count -and $tokens[$i+1].Value -eq ':') {
             if (-not $stack.Count -or $null -eq $stack[$stack.Count-1]) { throw 'Invalid frozen index JSON key scope' }
-            $key=@(('['+$token+']' | ConvertFrom-Json))[0]
+            $key=if ($token.Contains('\')) { @(('['+$token+']' | ConvertFrom-Json))[0] } else { $token.Substring(1,$token.Length-2) }
             $scope=$stack[$stack.Count-1]
             if ($scope.ContainsKey($key)) { throw 'Duplicate frozen index JSON key' }
             $scope[$key]=$true
@@ -1208,4 +1214,17 @@ function Test-GaussianMetadataRegistrations([string]$Root,[hashtable[]]$Registra
         foreach($path in $expected){$qualification[$path]=[pscustomobject]@{SourceContainer=$m.sourceContainer;Raw=$views[$path].original;Archive=$m.archive;Entry=$views[$path].entry}}
     } catch {$qualification=@{};$problems=@("Gaussian metadata view: $($_.Exception.Message)")}
     [pscustomobject]@{Problems=$problems;Qualification=$qualification}
+}
+
+function Test-AgentSkillRouterBudget([string]$SkillName,[string]$Body,[int]$MaxLines=500,[int]$MaxEstimatedTokens=5000) {
+    $problems=[System.Collections.Generic.List[string]]::new()
+    $lineCount=if([string]::IsNullOrEmpty($Body)){0}else{[regex]::Split($Body,"\r?\n").Count}
+    $estimatedTokens=[int][Math]::Ceiling($Body.Length / 4.0)
+    if($lineCount -gt $MaxLines){
+        $problems.Add("$SkillName : SKILL.md exceeds router line budget ($lineCount > $MaxLines lines); move detailed reference content to docs/ or references/")
+    }
+    if($estimatedTokens -gt $MaxEstimatedTokens){
+        $problems.Add("$SkillName : SKILL.md exceeds router token budget (~$estimatedTokens > $MaxEstimatedTokens tokens); move detailed reference content to docs/ or references/")
+    }
+    $problems
 }

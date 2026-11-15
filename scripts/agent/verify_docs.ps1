@@ -2,7 +2,7 @@ param([string]$Root = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
 $errors = [System.Collections.Generic.List[string]]::new()
-$manifest = Import-PowerShellDataFile (Join-Path $PSScriptRoot 'documentation.psd1')
+$manifest = $script:AgentDocManifest
 $gaussianMetadataResult=Test-GaussianMetadataRegistrations $Root $manifest.GaussianMetadataViews
 foreach ($problem in $gaussianMetadataResult.Problems) { $errors.Add($problem) }
 $rawDiffResult=Test-WindRawDiffRegistrations $Root $manifest.WindRawDiffViews
@@ -35,8 +35,9 @@ $resourceMap = Get-ResourceMap (Join-Path $Root 'core/common/src/main/res/values
 $linkCount = 0; $resourceCount = 0; $testCount = 0
 foreach ($doc in $documents) {
     $relative = Get-AgentRelativePath $Root $doc.FullName
-    foreach ($problem in @(Test-TextHygiene $doc.FullName)) { $errors.Add("$relative : $problem") }
-    try { $body = Read-AgentText $doc.FullName } catch { continue }
+    $body = $null
+    foreach ($problem in @(Test-TextHygiene $doc.FullName ([ref]$body))) { $errors.Add("$relative : $problem") }
+    if ($null -eq $body) { continue }
     $activeBody = Remove-MarkdownFencedContent $body
     foreach ($target in @(Get-MarkdownTargets $body | Sort-Object -Unique)) {
         foreach ($problem in @(Test-DocumentTarget $doc.FullName $target $Root $sourceContextResult.Qualification)) { $errors.Add("$relative : $problem") }
@@ -76,7 +77,7 @@ foreach ($role in $actualRoles) {
         }
     }
 }
-foreach ($adapter in @('AGENTS.md','CLAUDE.md','.github/copilot-instructions.md')) {
+foreach ($adapter in @('AGENTS.md','GEMINI.md','CLAUDE.md','.github/copilot-instructions.md')) {
     $body = Read-AgentText (Join-Path $Root $adapter)
     $listed = @([regex]::Matches($body, '\.agents/subagents/([\w-]+)\.md') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
     foreach ($difference in @(Compare-Object @($manifest.Roles | Sort-Object) $listed)) { $errors.Add("$adapter : role registry mismatch $($difference.InputObject)") }
@@ -85,6 +86,7 @@ foreach ($skill in $manifest.Skills) {
     $path = Join-Path $Root ".agents/skills/$skill/SKILL.md"; $body = Read-AgentText $path
     if ($body -notmatch '(?s)^---\r?\n.*?\r?\n---') { $errors.Add("$skill : missing frontmatter") }
     if ($body -notmatch "(?m)^name: $([regex]::Escape($skill))\s*$" -or $body -notmatch '(?m)^description:\s*\S+') { $errors.Add("$skill : invalid name/description") }
+    foreach ($problem in @(Test-AgentSkillRouterBudget $skill $body)) { $errors.Add($problem) }
 }
 $settings = Read-AgentText (Join-Path $Root 'settings.gradle.kts')
 $llms = Read-AgentText (Join-Path $Root 'llms.txt')

@@ -20,16 +20,16 @@ The audit identified **15 distinct defects** ranging from critical physical sens
 
 | Iteration | Focused Surface | Visual Evidence Artifact | Primary Finding |
 | :--- | :--- | :--- | :--- |
-| **Iter 1** | HUD State & Night Vision | [audit_iter1_nightvision.png](audit_iter1_nightvision.png) | Distorted tab boxes, white status bar leak in NVG |
+| **Iter 1** | HUD State & Night Vision | `audit_iter1_nightvision.png` | Distorted tab boxes, white status bar leak in NVG |
 | **Iter 1** | Transonic Warning Banner | `SniperTransonicPreview_0.png` | Dynamic banner causes abrupt layout reflow |
-| **Iter 2** | Turret Dial Cockpit | [audit_iter2_turrets.png](audit_iter2_turrets.png) | Nested scrollview, windage dial hidden below fold |
-| **Iter 2** | Range Table Mode | [audit_iter2_table.png](audit_iter2_table.png) | "No targets programmed" sliced in half |
-| **Iter 2** | Fullscreen Optic Glass | [audit_iter2_fullscreen.png](audit_iter2_fullscreen.png) | Ungrounded steppers, fire button missing, mode tabs steal space |
-| **Iter 3** | Dual Input Deck Interaction | [audit_iter3_deck.png](audit_iter3_deck.png) | Scrolled deck pushes DOPE hold card completely out of sight |
-| **Iter 3** | Direct Range Keypad Sheet | [audit_iter3_rangesheet.png](audit_iter3_rangesheet.png) | "Backs\npace" awkward word wrap on keypad button |
+| **Iter 2** | Turret Dial Cockpit | `audit_iter2_turrets.png` | Nested scrollview, windage dial hidden below fold |
+| **Iter 2** | Range Table Mode | `audit_iter2_table.png` | "No targets programmed" sliced in half |
+| **Iter 2** | Fullscreen Optic Glass | `audit_iter2_fullscreen.png` | Ungrounded steppers, fire button missing, mode tabs steal space |
+| **Iter 3** | Dual Input Deck Interaction | `audit_iter3_deck.png` | Scrolled deck pushes DOPE hold card completely out of sight |
+| **Iter 3** | Direct Range Keypad Sheet | `audit_iter3_rangesheet.png` | "Backs\npace" awkward word wrap on keypad button |
 | **Iter 4** | Large Font Accessibility (1.5x) | `SniperLargeFontPreview_0.png` | Title truncated, reticle completely pushed off screen |
 | **Iter 4** | RTL / Arabic Layout | `SniperArabicNightPreview_0.png` | Reticle vector scope ring & crosshair blackout |
-| **Iter 5** | Landscape Failure on Phones | [sniper_landscape_screen.png](sniper_landscape_screen.png) | `840.dp` check locks phone in clipped single-pane |
+| **Iter 5** | Landscape Failure on Phones | `sniper_landscape_screen.png` | `840.dp` check locks phone in clipped single-pane |
 | **Iter 5** | Motion Solution Nullification | `SniperNoSolutionPreview_0.png` | Solution perpetually null while phone is moving |
 
 ---

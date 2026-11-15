@@ -970,6 +970,11 @@ try {
         $null=& (Join-Path $PSScriptRoot 'generate_audit_dossier.ps1') -Output 'relative-dossier.md' 6>$null
         Assert-AgentCheck ($LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath (Join-Path $scratch 'relative-dossier.md'))) 'Dossier relative output follows PowerShell location'
     } finally { Pop-Location }
+    Assert-AgentCheck (@(Test-AgentSkillRouterBudget 'sniper-mode' "---`nname: sniper-mode`ndescription: Router skill.`n---`nShort body.`n").Count -eq 0) 'Compact SKILL.md passes router budget check'
+    $overLines = (@(1..501 | ForEach-Object { "line $_" }) -join "`n")
+    Assert-AgentCheck (((@(Test-AgentSkillRouterBudget 'bloated-lines' $overLines) -join ' ') -match 'exceeds router line budget')) 'SKILL.md over 500 lines fails router line budget check'
+    $overTokens = ('x' * 20004)
+    Assert-AgentCheck (((@(Test-AgentSkillRouterBudget 'bloated-tokens' $overTokens) -join ' ') -match 'exceeds router token budget')) 'SKILL.md over 5,000 estimated tokens fails router token budget check'
 } catch { $failures.Add("Unexpected fixture error: $_") }
 finally {
     # Remove only the uniquely created fixture tree, after containment validation.

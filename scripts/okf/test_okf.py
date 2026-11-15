@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from okf import inspect, render_index
+from okf import attest_concept, generate_visualization, inspect, render_index, walk_bundle_markdown
 
 
 class OKFTests(unittest.TestCase):
@@ -146,6 +146,242 @@ status: stable
         self.assertEqual(0, result.returncode)
         self.assertEqual("optional", json.loads(result.stdout)["diagnostics"]["optional"][0]["category"])
         self.assertEqual(1, subprocess.run(command + ["--profile", "project"], capture_output=True).returncode)
+
+    def test_walk_bundle_markdown_skips_dot_entries_and_escaping_symlinks(self):
+        from unittest.mock import patch
+        visible = self.write("visible.md", "---\ntype: Reference\n---\n")
+        self.write(".hidden_file.md", "broken without frontmatter")
+        self.write(".hidden_dir/secret.md", "broken without frontmatter")
+        outside = self.repo / "outside.md"
+        outside.write_text("outside secret", encoding="utf-8")
+        files = walk_bundle_markdown(self.bundle)
+        self.assertEqual([visible], files)
+        self.assertFalse(any(self.scan("spec").values()))
+
+        escape_link = self.write("escape.md", "---\ntype: Reference\n---\n")
+        orig_is_symlink = Path.is_symlink
+        orig_resolve = Path.resolve
+
+        def fake_is_symlink(p):
+            if p.name == "escape.md":
+                return True
+            return orig_is_symlink(p)
+
+        def fake_resolve(p, *args, **kwargs):
+            if p.name == "escape.md":
+                return orig_resolve(outside, *args, **kwargs)
+            return orig_resolve(p, *args, **kwargs)
+
+        with patch.object(Path, "is_symlink", fake_is_symlink), patch.object(Path, "resolve", fake_resolve):
+            walked = walk_bundle_markdown(self.bundle)
+        self.assertEqual([visible], walked)
+        self.assertNotIn(escape_link, walked)
+
+    def test_stale_after_flags_expired_concept_in_project_profile(self):
+        (self.repo / "README.md").write_text("source", encoding="utf-8")
+        path = self.write(
+            "concept.md",
+            """---
+type: Reference
+title: Freshness Concept
+description: Tests stale_after enforcement.
+tags: [test]
+sources: [{resource: ../README.md}]
+status: stable
+stale_after: '2020-01-01T00:00:00Z'
+---
+Body.
+""",
+        )
+        self.assertFalse(any(self.scan("spec").values()))
+        project_issues = self.scan("project")["project"]
+        self.assertTrue(any(item["rule"] == "project.freshness.stale" for item in project_issues))
+
+        path.write_text(
+            path.read_text(encoding="utf-8").replace("2020-01-01T00:00:00Z", "2099-01-01T00:00:00Z"),
+            encoding="utf-8",
+        )
+        self.assertFalse(any(self.scan("project").values()))
+
+    def test_check_json_includes_trust_tiers(self):
+        self.write("u.md", "---\ntype: Reference\n---\n")
+        self.write("m.md", "---\ntype: Reference\nverified: [{by: process:ci, at: '2026-01-01T00:00:00Z'}]\n---\n")
+        self.write("h.md", "---\ntype: Reference\nverified: [{by: human:eli, at: '2026-01-01T00:00:00Z'}]\n---\n")
+        command = [
+            sys.executable,
+            "-B",
+            str(Path(__file__).with_name("okf.py")),
+            "check",
+            "--bundle",
+            str(self.bundle),
+            "--repo-root",
+            str(self.repo),
+            "--profile",
+            "spec",
+            "--format",
+            "json",
+        ]
+        result = subprocess.run(command, capture_output=True, text=True, check=True)
+        payload = json.loads(result.stdout)
+        self.assertEqual(
+            {"unverified": 1, "machine-confirmed": 1, "human-reviewed": 1},
+            payload["trust_tiers"],
+        )
+
+    def test_attested_computation_validation_and_attest_cli(self):
+        (self.repo / "README.md").write_text("source", encoding="utf-8")
+        concept = self.write(
+            "drop_eval.md",
+            """---
+type: Attested Computation
+title: Drop Benchmark
+description: Attested trajectory drop check.
+tags: [ballistics]
+sources: [{resource: ../README.md}]
+status: stable
+runtime: python3
+computation: /computations/drop.sql
+executor:
+  resource: /executors/run_drop.py
+  receipt: [executed_sql, result_value]
+attester:
+  resource: /attesters/missing_attester.py
+claimed_value: 42.5
+tolerance: 0.1
+---
+Body.
+""",
+        )
+        project_msgs = " ".join(item["message"] for item in self.scan("project")["project"])
+        self.assertIn("missing local executor", project_msgs)
+        self.assertIn("missing local attester", project_msgs)
+        self.assertIn("missing local computation", project_msgs)
+
+        self.write("computations/drop.sql", "SELECT 42.5 AS drop_cm; -- canonical comment\n")
+        self.write("executors/run_drop.py", "# executor stub\n")
+        self.write(
+            "attesters/custom_attester.py",
+            """def attest(expected_comp, receipt, claimed_value, tolerance=0.0):
+    if receipt.get("custom_flag") is False:
+        return {"attested": False, "reasons": ["custom_flag was False"]}
+    return {"attested": True, "reasons": []}
+""",
+        )
+        concept.write_text(
+            concept.read_text(encoding="utf-8").replace("missing_attester.py", "custom_attester.py"),
+            encoding="utf-8",
+        )
+        self.assertFalse(any(self.scan("project").values()))
+
+        # Test built-in attestation by pointing attester to a non-.py descriptor or testing directly
+        builtin_concept = self.write(
+            "builtin_eval.md",
+            """---
+type: Attested Computation
+title: Builtin Eval
+description: Uses builtin canonical SQL/computation attester.
+tags: [ballistics]
+sources: [{resource: ../README.md}]
+status: stable
+runtime: sql
+executor:
+  resource: /executors/run_drop.py
+  receipt: [executed_sql, result_value]
+claimed_value: 42.5
+tolerance: 0.1
+---
+```sql
+SELECT 42.5 AS drop_cm;
+```
+""",
+        )
+        receipt_path = self.repo / "receipt.json"
+        receipt_path.write_text(
+            json.dumps({"executed_sql": "  select 42.5 as drop_cm /* comment */ ; ", "result_value": 42.55}),
+            encoding="utf-8",
+        )
+        res_pass = attest_concept(builtin_concept, receipt_path, bundle=self.bundle)
+        self.assertTrue(res_pass["attested"], res_pass["reasons"])
+
+        # Out-of-tolerance failure
+        receipt_path.write_text(
+            json.dumps({"executed_sql": "SELECT 42.5 AS drop_cm", "result_value": 43.0}),
+            encoding="utf-8",
+        )
+        res_tol_fail = attest_concept(builtin_concept, receipt_path, bundle=self.bundle)
+        self.assertFalse(res_tol_fail["attested"])
+        self.assertTrue(any("tolerance" in r for r in res_tol_fail["reasons"]))
+
+        # Mismatched SQL failure via CLI
+        receipt_path.write_text(
+            json.dumps({"executed_sql": "SELECT 99.9 AS wrong_query", "result_value": 42.5}),
+            encoding="utf-8",
+        )
+        cli = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                str(Path(__file__).with_name("okf.py")),
+                "attest",
+                "--concept",
+                str(builtin_concept),
+                "--receipt",
+                str(receipt_path),
+                "--bundle",
+                str(self.bundle),
+                "--format",
+                "json",
+            ],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(1, cli.returncode)
+        self.assertFalse(json.loads(cli.stdout)["attested"])
+
+        # Custom .py attester invocation
+        receipt_path.write_text(
+            json.dumps({"executed_sql": "SELECT 42.5 AS drop_cm", "result_value": 42.5, "custom_flag": False}),
+            encoding="utf-8",
+        )
+        res_custom = attest_concept(concept, receipt_path, bundle=self.bundle)
+        self.assertFalse(res_custom["attested"])
+        self.assertIn("custom_flag was False", res_custom["reasons"])
+
+    def test_generate_visualization_edges_and_script_escaping(self):
+        self.write("index.md", "---\nokf_version: '0.2'\n---\n# Index\n* [A](a.md)\n")
+        self.write("log.md", "# Log\n## 2026-01-01\n* Init\n")
+        self.write(
+            "a.md",
+            """---
+type: Architecture
+title: Node A
+description: First node.
+tags: [arch]
+---
+Links to [Node B](/sub/b.md#section) and ```\n[ignored](missing.md)\n```
+Danger payload: </script><script>alert("xss")</script>
+""",
+        )
+        self.write(
+            "sub/b.md",
+            """---
+type: Feature
+title: Node B
+description: Second node.
+tags: [feat]
+---
+Backlink to [Node A](../a.md).
+""",
+        )
+        out_html = self.repo / "build" / "viz.html"
+        stats = generate_visualization(self.bundle, out_html, bundle_name="TestBundle")
+        self.assertEqual(2, stats["concepts"])
+        self.assertEqual(2, stats["edges"])
+        html_text = out_html.read_text(encoding="utf-8")
+        self.assertNotIn("</script><script>alert", html_text)
+        self.assertIn("<\\/script>\\u003cscript>alert", html_text)
+        self.assertIn("a__sub/b", html_text)
+        self.assertIn("sub/b__a", html_text)
 
 
 class SourceImpactTests(unittest.TestCase):
