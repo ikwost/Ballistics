@@ -1,27 +1,104 @@
 {
   "schema": 1,
-  "comparison_base": "39698b267b8af0ef6f4735924ffe23f129a71e4e",
-  "review": "Pending independent implementation review; this author selection is not approval.",
+  "comparison_base": "ba38867b49ccc821f7c49fba8f23159f326c6024",
+  "review": "Independent review of the release candidate remains pending.",
   "groups": [
     {
       "paths": [
-        "docs/*",
-        ".agents/*",
-        "scripts/*",
-        ".github/*",
-        ".gitattributes",
-        "artifacts/sdd-reaudit-20261105/*",
-        "artifacts/sdd-implementation-20261105/*"
+        ".github/workflows/verify_docs.yml"
       ],
-      "reason": "Authorized verification tooling and policy pilot; application inputs are read-only. Review canonical claims, helper failures, HTML parity, and full changed-path disposition. Preserve historical audit bytes with scoped Git attributes.",
+      "reason": "Review the PR summary, exact migration path coverage, and preservation of the native verifier exit.",
       "checks": [
-        "manual-review",
+        "contract-review",
+        "manual-review"
+      ],
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        ".github/change-selection.json"
+      ],
+      "reason": "Review the PR summary, exact migration path coverage, and preservation of the native verifier exit.",
+      "checks": [
+        "contract-review",
+        "manual-review"
+      ],
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "docs/agent-workflows.md",
+        "docs/architecture/ui-navigation.md",
+        "docs/features/settings-prefs.md",
+        "docs/okf-profile.md",
+        "docs/reports/okf-v03-migration-plan.md"
+      ],
+      "reason": "Validate Markdown, source relationships and index discovery while reviewing the migration's documentation claims.",
+      "checks": [
         "contract-review",
         "docs",
-        "helpers",
-        "okf-tests",
-        "html-inventory",
-        "selector-plans"
+        "manual-review"
+      ],
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "docs/reports/index.md"
+      ],
+      "reason": "Validate Markdown, source relationships and index discovery while reviewing the migration's documentation claims.",
+      "checks": [
+        "docs",
+        "manual-review"
+      ],
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "scripts/okf/check_change_selection.py",
+        "scripts/okf/okf.py",
+        "scripts/okf/portable_bundle.py",
+        "scripts/okf/test_change_selection.py",
+        "scripts/okf/upstream.json"
+      ],
+      "reason": "Run OKF tooling tests and documentation validation, checking v0.2 compatibility and portable v0.3 preservation.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "manual-review",
+        "okf-tests"
+      ],
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "scripts/okf/coverage_attestation.py",
+        "scripts/okf/coverage_computation.py",
+        "scripts/okf/document_format.py",
+        "scripts/okf/format_change_selection.py",
+        "scripts/okf/h01_archive.py",
+        "scripts/okf/markdown_links.py",
+        "scripts/okf/portable_history.py",
+        "scripts/okf/portable_io.py",
+        "scripts/okf/portable_references.py",
+        "scripts/okf/qualify_h01.ps1",
+        "scripts/okf/repository_citations.py",
+        "scripts/okf/test_coverage_attestation.py",
+        "scripts/okf/test_format_change_selection.py",
+        "scripts/okf/test_h01_archive.py",
+        "scripts/okf/test_okf_v03.py",
+        "scripts/okf/test_portable_bundle.py",
+        "scripts/okf/test_portable_history.py",
+        "scripts/okf/test_v03_attestation.py",
+        "scripts/okf/v03_attestation.py",
+        "scripts/okf/v03_reading.py",
+        "scripts/okf/vendor/v03/SPEC.md",
+        "scripts/okf/vendor/v03/validate.py"
+      ],
+      "reason": "Run OKF tooling tests and documentation validation, checking v0.2 compatibility and portable v0.3 preservation.",
+      "checks": [
+        "docs",
+        "manual-review",
+        "okf-tests"
       ],
       "deadline": "merge"
     }
