@@ -4,7 +4,12 @@ title: 'Agent workflows and documentation ownership'
 description: Explains agent workflows and documentation ownership.
 tags: [documentation]
 sources:
-  - resource: ../AGENTS.md
+  - id: repository-policy
+    resource: ../AGENTS.md
+  - id: change-selection
+    resource: ../scripts/okf/check_change_selection.py
+  - id: ci-review-report
+    resource: ../.github/workflows/verify_docs.yml
 status: stable
 ---
 
@@ -12,7 +17,7 @@ status: stable
 
 ## Authority and current behavior
 
-- **Hierarchy:** User instructions and runtime permissions govern all tasks. [AGENTS.md](../AGENTS.md) defines project operations; [llms.txt](../llms.txt) indexes modules.
+- **Hierarchy:** User instructions and runtime permissions govern all tasks. [AGENTS.md](../AGENTS.md) defines project operations.[^repository-policy] [llms.txt](../llms.txt) indexes modules.
 - **Contracts vs. Entry Points:** The [OKF bundle](index.md) holds curated feature/architecture contracts describing shipped behavior; its [project profile](okf-profile.md) separates portable OKF conformance from local publishing rules. Skills in `.agents/skills/` are operational triggers linking to `docs/`. ADRs record historical decisions, not shipped guarantees; read [implementation status](architecture/implementation-status.md) before changing contracts with open gaps. Retired root snapshots are pointers only.
 
 ## Portable roles and dependencies
@@ -65,7 +70,7 @@ Run from repo root: in PowerShell 5.1/7 use `& ./scripts/agent/<script>.ps1` (no
 
 - **Specialized Profile Rules:** Follow [source reconciliation](okf-profile.md#project-documentation-tooling-source-reconciliation) for math source-scan work and [historical artifact compatibility](okf-profile.md#historical-artifact-compatibility) for archived pin resolution (neither waives live checks; skip for unrelated tasks).
 - **`verify_docs.ps1` Scope:** Validates local references, UTF-8/BOM hygiene, fence pairing, skill/role/module registries, `R.string.*` / `resource_ref:` keys, quoted `-Class` test files in `docs/architecture/ADR-*`, OKF project conformance, deterministic index freshness, and `AGENTS.md` app/activity/FileProvider/deep-link registry parity against Gradle, manifest, XML, and source resolvers ( across root docs, `docs/`, `.agents/`, and adapters, excluding build outputs and third-party checkouts). Does NOT execute tests, check remote URLs, enforce Kotlin architecture, exercise OS intent delivery, or certify numerical accuracy.
-- **PR impact disposition:** `scripts/okf/check_change_selection.py` checks the full base-to-candidate path set against `.github/change-selection.json` and collects declared source relationships from both revisions. A changed source can require `contract-review` even when the candidate removes its citation. A material change to a concept's citation or claim attribution can also require `contract-review` on that concept. Missing bases and incomplete citation indexes return `2` (unknown scope). Unclassified paths, incomplete selections, or a moved comparison base fail. The selection report records path coverage and check selection. The author updates affected claims or explains why they still hold. Independent review, check execution, and owner exceptions require separate evidence. The older source-impact reporter remains advisory when called alone.
+- **PR impact disposition:** `scripts/okf/check_change_selection.py` checks the full base-to-candidate path set against `.github/change-selection.json` and collects declared source relationships from both revisions. A changed source can require `contract-review` even when the candidate removes its citation. A material change to a concept's citation or claim attribution can also require `contract-review` on that concept.[^change-selection] Missing bases and incomplete citation indexes return `2` (unknown scope). Unclassified paths, incomplete selections, or a moved comparison base fail. The selection report records path coverage and check selection. The author updates affected claims or explains why they still hold. Independent review, check execution, and owner exceptions require separate evidence. The older source-impact reporter remains advisory when called alone.
 
 ## Proportionate change verification
 
@@ -106,7 +111,11 @@ The 48dp screen converts metadata density to layout pixels without a fallback de
 
 PR CI runs the selection validator against the event comparison base and candidate checkout, without `continue-on-error`. The record groups paths with rationale, selected checks and deadline; update/review it for each change. The validator includes uncited changes and application/build/manifest inputs consumed by documentation validation. It requires explicit application test selection for such inputs; it does not execute those application tests or replace their gates. Review the selected classes/scenarios manually. Existing docs/helpers/OKF jobs execute their own gates; source-impact cannot prove complete behavioral impact.
 
-Git-candidate selection reads each revision's citations from that revision and reads the disposition from the selected candidate tree. Explicit WORKTREE mode uses the checkout for the candidate side and requires the current HEAD identity. CI summarizes affected contracts and retains the full per-OS report, including the runtime base and candidate identities. The summary distinguishes base and candidate sources so reviewers can follow removed citations to their previous evidence. Remote required-status settings and runs require separate inspection. Hooks provide optional early feedback. A scoped owner disposition handles unknown or new inputs.
+Git-candidate selection reads each revision's citations from that revision and reads the disposition from the selected candidate tree. Explicit WORKTREE mode uses the checkout for the candidate side and requires the current HEAD identity. CI summarizes affected contracts and retains the full per-OS report, including the runtime base and candidate identities.[^ci-review-report] The summary distinguishes base and candidate sources so reviewers can follow removed citations to their previous evidence. Remote required-status settings and runs require separate inspection. Hooks provide optional early feedback. A scoped owner disposition handles unknown or new inputs.
+
+[^repository-policy]: [Machine-readable repository policy](../AGENTS.md).
+[^change-selection]: [Two-revision change selection](../scripts/okf/check_change_selection.py).
+[^ci-review-report]: [Documentation verification workflow](../.github/workflows/verify_docs.yml).
 
 Return this block with actual values (a completed audit may report a failing gate):
 

@@ -1,39 +1,15 @@
 {
   "schema": 1,
-  "comparison_base": "ba38867b49ccc821f7c49fba8f23159f326c6024",
-  "review": "Independent review of the release candidate remains pending.",
+  "comparison_base": "130a83cb4c1a7f91901cc5c0a910e89dfc016b75",
+  "review": "Independent review of the documentation enrichment remains separate from this path selection.",
   "groups": [
     {
       "paths": [
-        ".github/workflows/verify_docs.yml"
-      ],
-      "reason": "Review the PR summary, exact migration path coverage, and preservation of the native verifier exit.",
-      "checks": [
-        "contract-review",
-        "manual-review"
-      ],
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        ".github/change-selection.json"
-      ],
-      "reason": "Review the PR summary, exact migration path coverage, and preservation of the native verifier exit.",
-      "checks": [
-        "contract-review",
-        "manual-review"
-      ],
-      "deadline": "merge"
-    },
-    {
-      "paths": [
+        ".github/change-selection.json",
         "docs/agent-workflows.md",
-        "docs/architecture/ui-navigation.md",
-        "docs/features/settings-prefs.md",
-        "docs/okf-profile.md",
-        "docs/reports/okf-v03-migration-plan.md"
+        "docs/okf-profile.md"
       ],
-      "reason": "Validate Markdown, source relationships and index discovery while reviewing the migration's documentation claims.",
+      "reason": "Review the new claim to source bindings and verify the v0.3 publishing rules against the checkout tools.",
       "checks": [
         "contract-review",
         "docs",
@@ -43,12 +19,12 @@
     },
     {
       "paths": [
-        "docs/audits/index.md",
         "docs/index.md",
-        "docs/reports/index.md"
+        "docs/log.md"
       ],
-      "reason": "Validate Markdown, source relationships and index discovery while reviewing the migration's documentation claims.",
+      "reason": "Check the root discovery metadata and the dated migration entry against the verified local cutover.",
       "checks": [
+        "contract-review",
         "docs",
         "manual-review"
       ],
@@ -56,64 +32,15 @@
     },
     {
       "paths": [
-        "scripts/okf/check_change_selection.py",
         "scripts/okf/okf.py",
-        "scripts/okf/portable_bundle.py",
-        "scripts/okf/test_change_selection.py",
-        "scripts/okf/upstream.json",
-        "scripts/okf/vendor/v03/SPEC.md"
+        "scripts/okf/test_okf_v03.py"
       ],
-      "reason": "Run OKF tooling tests and documentation validation, checking v0.2 compatibility and portable v0.3 preservation.",
+      "reason": "Verify that the v0.3 viewer connects claim markers to the declared source ID while preserving normal Markdown navigation.",
       "checks": [
         "contract-review",
         "docs",
         "manual-review",
         "okf-tests"
-      ],
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        "scripts/okf/coverage_attestation.py",
-        "scripts/okf/coverage_computation.py",
-        "scripts/okf/document_format.py",
-        "scripts/okf/format_change_selection.py",
-        "scripts/okf/h01_archive.py",
-        "scripts/okf/markdown_links.py",
-        "scripts/okf/portable_history.py",
-        "scripts/okf/portable_io.py",
-        "scripts/okf/portable_references.py",
-        "scripts/okf/qualify_h01.ps1",
-        "scripts/okf/repository_citations.py",
-        "scripts/okf/test_coverage_attestation.py",
-        "scripts/okf/test_format_change_selection.py",
-        "scripts/okf/test_h01_archive.py",
-        "scripts/okf/test_okf_v03.py",
-        "scripts/okf/test_portable_bundle.py",
-        "scripts/okf/test_portable_history.py",
-        "scripts/okf/test_v03_attestation.py",
-        "scripts/okf/v03_attestation.py",
-        "scripts/okf/v03_reading.py",
-        "scripts/okf/vendor/v03/validate.py"
-      ],
-      "reason": "Run OKF tooling tests and documentation validation, checking v0.2 compatibility and portable v0.3 preservation.",
-      "checks": [
-        "docs",
-        "manual-review",
-        "okf-tests"
-      ],
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        "scripts/agent/verify_okf.ps1"
-      ],
-      "reason": "Check the default documentation gate on the tracked v0.3 checkout and preserve native validator failures.",
-      "checks": [
-        "contract-review",
-        "docs",
-        "helpers",
-        "manual-review"
       ],
       "deadline": "merge"
     }

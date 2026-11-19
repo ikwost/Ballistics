@@ -906,8 +906,12 @@ _VIZ_JS = """\
     if (sources.length) {
       const ul = document.createElement("ul");
       ul.className = "sources-list";
-      for (const s of sources) {
+      for (const [index, s] of sources.entries()) {
         const li = document.createElement("li");
+        if (typeof s.id === "string") {
+          li.id = "okf-source-" + (index + 1);
+          li.tabIndex = -1;
+        }
         const label = s.title || s.resource || s.id || "source";
         if (s.resource && /^https?:\\/\\//.test(s.resource)) {
           const a = document.createElement("a");
@@ -1112,6 +1116,34 @@ _V03_CONCEPT_BODY = r"""
     }
 
     const body = bundle.bodies[conceptId] || "";
+    const sourceNumbers = new Map();
+    (data.sources || []).forEach((source, index) => {
+      if (typeof source.id === "string" && !sourceNumbers.has(source.id)) {
+        sourceNumbers.set(source.id, index + 1);
+      }
+    });
+    const parser = new marked.Marked({
+      extensions: [{
+        name: "okfClaimSource",
+        level: "inline",
+        start: (input) => input.indexOf("[^"),
+        tokenizer(input) {
+          const match = /^\[\^([^\]\n]+)\](?!:)/.exec(input);
+          if (!match || !sourceNumbers.has(match[1])) return;
+          return { type: "okfClaimSource", raw: match[0], number: sourceNumbers.get(match[1]), id: match[1] };
+        },
+        renderer(citation) {
+          const link = document.createElement("a");
+          link.className = "claim-source";
+          link.href = "#okf-source-" + citation.number;
+          link.textContent = "[" + citation.number + "]";
+          link.setAttribute("aria-label", "Source for claim: " + citation.id);
+          const marker = document.createElement("sup");
+          marker.appendChild(link);
+          return marker.outerHTML;
+        },
+      }],
+    });
     const renderer = new marked.Renderer();
     renderer.html = () => "";
     renderer.image = (_href, _title, alternative) => {
@@ -1120,7 +1152,7 @@ _V03_CONCEPT_BODY = r"""
       return description.outerHTML;
     };
     const bodyEl = document.getElementById("detail-body");
-    bodyEl.innerHTML = marked.parse(body, { breaks: false, gfm: true, renderer });
+    bodyEl.innerHTML = parser.parse(body, { breaks: false, gfm: true, renderer });
     const headings = new Map();
     bodyEl.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((heading) => {
       const slug = heading.textContent.trim().toLowerCase()
@@ -1132,6 +1164,13 @@ _V03_CONCEPT_BODY = r"""
     const mappedLinks = bundle.body_links[conceptId] || {};
     bodyEl.querySelectorAll("a[href]").forEach((link) => {
       const href = link.getAttribute("href");
+      if (link.classList.contains("claim-source")) {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          document.getElementById(href.slice(1))?.focus();
+        });
+        return;
+      }
       const target = Object.hasOwn(mappedLinks, href) ? mappedLinks[href] : null;
       if (target) {
         link.className = "internal";

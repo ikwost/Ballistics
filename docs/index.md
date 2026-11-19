@@ -1,8 +1,10 @@
 ---
 okf_version: '0.3'
+title: BallisticSpec knowledge bundle
+description: Use this bundle to find BallisticSpec feature contracts, architecture decisions, agent workflows, and audit evidence.
 ---
 
-# Knowledge bundle
+# BallisticSpec knowledge bundle
 
 ## Playbook
 

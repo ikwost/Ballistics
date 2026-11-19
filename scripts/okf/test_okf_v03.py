@@ -246,6 +246,10 @@ Inline `[code](/ignored.md)` and ![image](/ignored.md).
                          {"id": "With Name", "fragment": "detail"})
         self.assertIn("detail-replacement", html)
         self.assertIn("data.lifecycle.outcome", html)
+        old_node = next(node["data"] for node in graph["nodes"] if node["data"]["id"] == "nested/old")
+        self.assertEqual(old_node["sources"][0]["id"], "on")
+        self.assertIn('name: "okfClaimSource"', html)
+        self.assertIn('sourceNumbers.get(match[1])', html)
 
         historical = self.lookup("nested/old")
         self.assertEqual(historical["concept"]["path"], "nested/old.md")
