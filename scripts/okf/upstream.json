@@ -12,5 +12,28 @@
       "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/open-knowledge-format/ad30107c31c06aec8a7d5636e0d1058118604e6f/LICENSE.md",
       "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac"
     }
+  },
+  "compatibility": {
+    "0.3": {
+      "project": "open-knowledge-format/open-knowledge-format",
+      "commit": "527e81aff55992be21507e97004286789126f88c",
+      "files": {
+        "vendor/v03/SPEC.md": {
+          "url": "https://raw.githubusercontent.com/open-knowledge-format/open-knowledge-format/527e81aff55992be21507e97004286789126f88c/SPEC.md",
+          "sha256": "a1fcc51be23fce5c1e4e198f0a71af6046a5286503959caa4009311f74fac3f1"
+        },
+        "vendor/v03/validate.py": {
+          "url": "https://raw.githubusercontent.com/open-knowledge-format/open-knowledge-format/527e81aff55992be21507e97004286789126f88c/skills/okf-generate/scripts/validate.py",
+          "sha256": "7f92df7d6a2118a5b7e5c388aa97de48f6ad31b942abc9e2fc7d344830661f49"
+        }
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "license_url": "https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/LICENSE.md",
+        "notice_in": "vendor/v03/validate.py",
+        "license_copy": "vendor/LICENSE.txt"
+      },
+      "local_adapter": "okf.py"
+    }
   }
 }

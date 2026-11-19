@@ -7,6 +7,8 @@ sources:
   - resource: ../scripts/agent/verify_docs.ps1
   - resource: ../scripts/agent/documentation.psd1
   - resource: ../scripts/okf/okf.py
+  - resource: ../scripts/okf/portable_bundle.py
+  - resource: ../scripts/okf/upstream.json
   - resource: audits/math/build_source_scan.py
   - resource: https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/ad30107c31c06aec8a7d5636e0d1058118604e6f/SPEC.md
 status: stable
@@ -20,6 +22,15 @@ status: stable
   - **Project Profile (Local Publishing Policy):** Additionally requires `title`, one-sentence `description`, `tags`, `sources` (grounded in existing files or historical scope descriptions; add generated/verified timestamps only with real evidence), and `status` (`stable|draft|deprecated`), plus resolving local checkout references (`sources`, body links, and `Attested Computation` `executor`/`attester`/`computation` paths) and flagging expired `stale_after` timestamps (`project.freshness.stale`). Bundle discovery skips hidden dot-entries and symlinks resolving outside the bundle root. Reported separately from portable spec diagnostics.
   - **Skill Router Budget (`verify_docs.ps1`):** Enforces the Agent Skills "Router + Reference" budget across `.agents/skills/*/SKILL.md` (`<= 500` lines and `<= 5,000` estimated tokens); detailed domain contracts belong in `docs/` concepts.
 - **Validation, Attestation & Visualization CLI:** Run `& ./scripts/agent/verify_okf.ps1` from repo root (requires prepared Python 3.13+ with PyYAML 6.0.3 in `.venv-docs` from `scripts/okf/requirements.txt` or `-Python`; helpers never install packages). `scripts/okf/okf.py` supports `check --profile spec|project [--format text|json]` (JSON output includes `trust_tiers` summary counts), `indexes [--check]`, `attest --concept <path> --receipt <json-path> [--bundle <dir>] [--claimed-value <val>] [--tolerance <float>]` (deterministic receipt & computation provenance verification), and `visualize --bundle <dir> [--out <html-path>]` (generates a self-contained Cytoscape.js + Marked.js bundle graph viewer).
+
+## Local OKF v0.3 candidates
+
+The checkout bundle remains on v0.2. The [migration plan](reports/okf-v03-migration-plan.md) defines the preservation and activation requirements. Use the existing project profile for authoring and its full-repository links. Portable candidates are separate, local projections of an immutable Git revision with a pinned policy and detached evidence.
+
+- [Portable bundle tooling](../scripts/okf/portable_bundle.py) builds or independently verifies a candidate from its revision and policy. Keep reports and historical registrations outside the candidate. A project-source path copied into the bundle retains its Git and byte identity in the verification report.
+- Run the pinned validator through `okf.py upstream-check --bundle <candidate> --strict --format json`. Run the local spec check separately. The strict validator's result is structural evidence. The portable verifier separately checks file identity and offline reference resolution.
+- For a v0.3 bundle, `okf.py lookup --bundle <candidate> --concept <id>` reads the exact concept. Adding `--current` follows declared replacements. It reports when earlier verification no longer applies to the current content. The viewer includes both Markdown and provenance relationships. Browser rendering uses external JavaScript dependencies.
+- Keep meaningful edits, verification events and expiry separate. A citation shows where to check a claim. A `verified` event records an actual review. The receipt and independent authority for a coverage calculation remain outside the measured package.
 
 ## Project documentation tooling: source reconciliation
 > Scope: Read when modifying `docs/audits/math/build_source_scan.py` or math source-scan manifests; skip for feature, UI, or general documentation tasks.

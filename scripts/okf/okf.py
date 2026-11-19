@@ -1,4 +1,4 @@
-"""Offline OKF v0.2 bundle checks, deterministic index generation, attestation, and visualization."""
+"""Offline OKF bundle checks, deterministic indexes, attestation, and visualization."""
 from __future__ import annotations
 
 import argparse
@@ -6,43 +6,25 @@ import hashlib
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 try:
     import yaml
+    import v03_reading as v03
+    from v03_attestation import attest_v03
+    from document_format import (
+        DuplicateKeyError, allow_legacy_fallback, declared_version, frontmatter, modern_format, root_text, split_frontmatter,
+    )
+    from markdown_links import link_destinations, prose
     from vendor.document import OKFDocument, OKFDocumentError, is_stale, normalize_verified, trust_tier
 except ImportError as exc:
     print(f"OKF setup error: {exc}; install scripts/okf/requirements.txt", file=sys.stderr)
     sys.exit(2)
-
-
-class UniqueLoader(yaml.SafeLoader):
-    pass
-
-
-class DuplicateKeyError(ValueError):
-    pass
-
-
-def unique_mapping(loader, node):
-    result = {}
-    for key_node, value_node in node.value:
-        key = loader.construct_object(key_node)
-        try:
-            duplicate = key in result
-        except TypeError as exc:
-            raise ValueError("unhashable YAML key") from exc
-        if duplicate:
-            raise DuplicateKeyError(f"duplicate YAML key: {key}")
-        result[key] = loader.construct_object(value_node)
-    return result
-
-
-UniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, unique_mapping)
 
 
 def timestamp(value):
@@ -78,9 +60,13 @@ def exact_path(path: Path, root: Path):
 
 
 def anchors(raw: str):
+    return anchors_from_lines(raw.splitlines())
+
+
+def anchors_from_lines(lines):
     seen, found = {}, set()
     fenced = False
-    for line in raw.splitlines():
+    for line in lines:
         if re.match(r"^\s*(`{3,}|~{3,})", line):
             fenced = not fenced
             continue
@@ -97,16 +83,6 @@ def anchors(raw: str):
     return found
 
 
-def frontmatter(raw, strict):
-    doc = OKFDocument.parse(raw)
-    if strict:
-        lines = raw.splitlines()
-        if lines and lines[0] == "---":
-            end = lines.index("---", 1)
-            yaml.load("\n".join(lines[1:end]), Loader=UniqueLoader)
-    return doc
-
-
 def walk_bundle_markdown(bundle: Path) -> list[Path]:
     """Walk bundle markdown files deterministically, skipping dot-entries and escaping symlinks."""
     root = bundle.resolve()
@@ -121,15 +97,12 @@ def walk_bundle_markdown(bundle: Path) -> list[Path]:
         for entry in entries:
             if entry.name.startswith("."):
                 continue
-            if entry.is_symlink():
-                try:
-                    resolved = entry.resolve(strict=True)
-                except OSError:
-                    continue
-                if not (resolved == root or resolved.is_relative_to(root)):
-                    continue
-            else:
-                resolved = entry.resolve()
+            try:
+                resolved = entry.resolve(strict=True)
+            except (OSError, RuntimeError):
+                continue
+            if not resolved.is_relative_to(root):
+                continue
             if entry.is_dir():
                 if resolved in visited_dirs:
                     continue
@@ -142,9 +115,41 @@ def walk_bundle_markdown(bundle: Path) -> list[Path]:
     return sorted(results, key=lambda p: p.relative_to(bundle).as_posix())
 
 
+def check_v03_references(path, metadata, body, bundle, repo, add, profile):
+    references = [*v03.path_fields(metadata), *(("link", link) for link in link_destinations(body))]
+    project = profile == "project"
+    for field, resource in references:
+        if not text(resource):
+            continue
+        resolved = v03.resolve_reference(resource, path, bundle, boundary=repo if project else bundle, scope=field == "source")
+        parsed = urlsplit(resource) if resolved.kind == "external" else None
+        escapes_checkout = project and parsed is not None and not (parsed.scheme or parsed.netloc)
+        if resolved.kind == "unresolved" or escapes_checkout:
+            category = "project" if project else "optional"
+            add(category, path, f"unresolved local {field}: {resource}", f"{category}.reference.unresolved")
+        if not project or resolved.kind != "local" or not resolved.fragment:
+            continue
+        target, fragment = resolved.path, resolved.fragment
+        try:
+            if re.fullmatch(r"L\d+(?:-L\d+)?", fragment):
+                nums = [int(number) for number in re.findall(r"\d+", fragment)]
+                count = len(target.read_text(encoding="utf-8").splitlines())
+                if nums != sorted(nums) or any(number < 1 or number > count for number in nums):
+                    add("project", path, f"invalid line anchor: {resource}")
+            elif target.suffix in (".md", ".txt") and fragment not in anchors(target.read_text(encoding="utf-8")):
+                add("project", path, f"missing heading anchor: {resource}")
+        except (OSError, UnicodeError):
+            add("project", path, f"unreadable anchor target: {resource}")
+
+
 def inspect(bundle: Path, repo: Path, profile: str, *, now: datetime | None = None):
     issues = {"core": [], "optional": [], "project": []}
     concepts = {}
+    version = declared_version(root_text(bundle))
+    modern = modern_format(version)
+    legacy_fallback = allow_legacy_fallback(version)
+    valid_time = v03.parse_instant if modern else timestamp
+    valid_actor = v03.valid_actor if modern else actor
     def add(section, path, message, rule=None):
         issues[section].append({"category": section, "rule": rule or f"{section}.validation", "path": path.relative_to(bundle).as_posix(), "message": message})
     for path in walk_bundle_markdown(bundle):
@@ -154,13 +159,28 @@ def inspect(bundle: Path, repo: Path, profile: str, *, now: datetime | None = No
             if path.read_bytes().startswith(b"\xef\xbb\xbf"):
                 add("core", path, "UTF-8 BOM")
             if path.name == "index.md":
+                opening = raw.partition("\n")[0]
+                if opening.strip() == "---" and opening != "---":
+                    add("core", path, "YAML frontmatter delimiter must be exactly ---")
                 if raw.startswith("---\n"):
-                    doc = frontmatter(raw, profile == "project")
+                    doc = frontmatter(raw, profile == "project", version)
                     if path == bundle / "index.md":
-                        if set(doc.frontmatter) - {"okf_version"}:
+                        metadata = doc.frontmatter
+                        if not modern and set(metadata) - {"okf_version"}:
                             add("core", path, "root index frontmatter may contain only okf_version")
-                        if doc.frontmatter.get("okf_version") != "0.2":
-                            add("optional", path, "root index should declare okf_version: '0.2'", "optional.index.version")
+                        if metadata.get("okf_version") not in ("0.2", "0.3"):
+                            message = "root index should declare a supported quoted okf_version"
+                            add("optional", path, message, "optional.index.version")
+                        if modern:
+                            for field in ("title", "description"):
+                                if field in metadata and not text(metadata[field]):
+                                    add("optional", path, f"root index {field} must be a nonblank string")
+                            if "license" in metadata:
+                                license = metadata["license"]
+                                spdx = isinstance(license, str) and re.fullmatch(r"[A-Za-z0-9.+-]+(?: (?:AND|OR|WITH) [A-Za-z0-9.+-]+)*", license)
+                                reference = v03.resolve_reference(license, path, bundle)
+                                if not spdx and (reference.kind != "local" or not reference.path.is_file()):
+                                    add("optional", path, "root index license needs an SPDX expression or an in-bundle file")
                     else:
                         add("core", path, "nested index must not have frontmatter")
                     body = doc.body
@@ -172,7 +192,7 @@ def inspect(bundle: Path, repo: Path, profile: str, *, now: datetime | None = No
                     add("core", path, "index needs a linked entry", "core.index.structure")
                 continue
             if path.name == "log.md":
-                if raw.startswith("---\n"):
+                if raw.startswith("---\n") or (modern and raw.splitlines() and raw.splitlines()[0].strip() == "---"):
                     add("core", path, "log must not have frontmatter")
                 dates = re.findall(r"(?m)^##\s+(.+)$", raw)
                 valid_dates = True
@@ -190,44 +210,54 @@ def inspect(bundle: Path, repo: Path, profile: str, *, now: datetime | None = No
                 if not re.search(r"(?m)^\s*[*-]\s+\S", raw):
                     add("core", path, "log needs a list entry", "core.log.structure")
                 continue
-            if not raw.startswith("---\n"):
+            if not modern and not raw.startswith("---\n"):
                 add("core", path, "missing YAML frontmatter")
                 continue
-            doc = frontmatter(raw, profile == "project")
+            doc = frontmatter(raw, profile == "project", version)
             fm = doc.frontmatter
+            if modern and "type" not in fm:
+                add("optional", path, "Markdown file is not a typed concept", "optional.discovery.untyped")
+                continue
             if not text(fm.get("type")):
                 add("core", path, "type must be a nonblank string")
+                if modern:
+                    continue
             concepts[path] = doc
         except DuplicateKeyError as exc:
-            add("project", path, str(exc), "project.yaml.duplicate_key")
+            category = "core" if modern else "project"
+            add(category, path, str(exc), f"{category}.yaml.duplicate_key")
         except (UnicodeError, OSError, OKFDocumentError, yaml.YAMLError, ValueError) as exc:
             add("core", path, str(exc))
     for path, doc in concepts.items():
         fm, body = doc.frontmatter, doc.body
+        if modern:
+            fm = {key: value for key, value in fm.items() if not v03.empty(value)}
         def opt(message): add("optional", path, message)
         def project(message, rule=None): add("project", path, message, rule)
         for key in ("title", "description", "resource"):
             if key in fm and not text(fm[key]): opt(f"{key} must be a nonblank string")
-        if "tags" in fm and (not isinstance(fm["tags"], list) or any(not text(x) for x in fm["tags"])):
+        tags = v03.items(fm.get("tags")) if modern else fm.get("tags", [])
+        if not isinstance(tags, list) or any(not text(tag) for tag in tags):
             opt("tags must be a string list")
         for key in ("stale_after",):
-            if key in fm and not timestamp(fm[key]): opt(f"{key} needs an offset datetime")
+            if key in fm and not valid_time(fm[key]):
+                opt(f"{key} is malformed" if modern else f"{key} needs an offset datetime")
         if "status" in fm and fm["status"] not in ("draft", "stable", "deprecated"):
             opt("status must be draft, stable or deprecated")
         for key in ("generated",):
             if key in fm:
                 item = fm[key]
-                if not isinstance(item, dict) or not actor(item.get("by")) or ("at" in item and not timestamp(item["at"])):
+                if not isinstance(item, dict) or not valid_actor(item.get("by")) or ("at" in item and not valid_time(item["at"])):
                     opt("generated needs actor by and optional offset datetime at")
         if "verified" in fm:
             items = fm["verified"] if isinstance(fm["verified"], list) else [fm["verified"]]
-            if any(not isinstance(item, dict) or not actor(item.get("by")) or not timestamp(item.get("at")) for item in items):
+            if any(not isinstance(item, dict) or not valid_actor(item.get("by")) or not valid_time(item.get("at")) for item in items):
                 opt("verified needs mapping or list of by/at events")
         for key in ("usage_window",):
-            if key in fm and (not isinstance(fm[key], dict) or any(not timestamp(fm[key].get(k)) for k in ("from", "to"))):
+            if key in fm and (not isinstance(fm[key], dict) or any(not valid_time(fm[key].get(k)) for k in ("from", "to"))):
                 opt(f"{key} needs from/to offset datetimes")
         ids = set()
-        sources = fm.get("sources", [])
+        sources = v03.source_entries(fm) if modern else fm.get("sources", [])
         if not isinstance(sources, list):
             opt("sources must be a list")
             sources = []
@@ -239,11 +269,11 @@ def inspect(bundle: Path, repo: Path, profile: str, *, now: datetime | None = No
                 if not text(item["id"]): opt("source ids must be unique nonblank strings")
                 elif item["id"] in ids: opt("source ids must be unique nonblank strings")
                 else: ids.add(item["id"])
-            if "last_modified" in item and not timestamp(item["last_modified"]): opt("source last_modified needs offset datetime")
-            if "author" in item and not actor(item["author"]): opt("source author needs actor")
+            if "last_modified" in item and not valid_time(item["last_modified"]): opt("source last_modified needs offset datetime")
+            if "author" in item and not valid_actor(item["author"]): opt("source author needs actor")
             if "usage_count" in item and (type(item["usage_count"]) is not int or item["usage_count"] < 0): opt("source usage_count needs nonnegative integer")
-            if "usage_window" in item and (not isinstance(item["usage_window"], dict) or any(not timestamp(item["usage_window"].get(k)) for k in ("from", "to"))): opt("source usage_window needs from/to offset datetimes")
-        for label in re.findall(r"\[\^([^\]]+)\]", body):
+            if "usage_window" in item and (not isinstance(item["usage_window"], dict) or any(not valid_time(item["usage_window"].get(k)) for k in ("from", "to"))): opt("source usage_window needs from/to offset datetimes")
+        for label in re.findall(r"\[\^([^\]]+)\]", prose(body) if modern else body):
             if label not in ids: opt(f"footnote source id missing: {label}")
         if fm.get("type") == "Attested Computation":
             if not text(fm.get("runtime")): opt("Attested Computation needs runtime")
@@ -252,21 +282,26 @@ def inspect(bundle: Path, repo: Path, profile: str, *, now: datetime | None = No
             executor_cfg = fm.get("executor") if isinstance(fm.get("executor"), dict) else {}
             if "receipt" in executor_cfg and (not isinstance(executor_cfg["receipt"], list) or any(not text(x) for x in executor_cfg["receipt"])):
                 opt("executor receipt must be a string list")
-            if "parameters" in fm and (not isinstance(fm["parameters"], list) or any(not isinstance(p, dict) or not text(p.get("name")) or not text(p.get("type")) or type(p.get("required")) is not bool for p in fm["parameters"])):
+            parameters = v03.items(fm.get("parameters")) if modern else fm.get("parameters", [])
+            if not isinstance(parameters, list) or any(not isinstance(p, dict) or not text(p.get("name")) or not text(p.get("type")) or type(p.get("required")) is not bool for p in parameters):
                 opt("parameters need name, type and boolean required")
         if profile == "project":
             for key in ("title", "description", "tags", "sources", "status"):
                 if key not in fm: project(f"project requires {key}")
             if fm.get("status") == "stable" and not sources: project("stable project concept needs a source")
-            if "stale_after" in fm and timestamp(fm["stale_after"]) and is_stale(fm, now=now):
+            stale = v03.freshness(fm, now) == "stale" if modern else is_stale(fm, now=now)
+            if "stale_after" in fm and valid_time(fm["stale_after"]) and stale:
                 project(f"concept is stale (stale_after: {fm['stale_after']})", "project.freshness.stale")
+            if modern:
+                check_v03_references(path, fm, body, bundle, repo, add, profile)
+                continue
             # Local source paths refer to the full repository, not just the distributed bundle.
             for item in sources:
                 if not isinstance(item, dict) or not isinstance(item.get("resource"), str): continue
                 resource = item["resource"]
                 if resource.startswith(("http:", "https:")) or " " in resource: continue
                 target = (bundle / resource.lstrip("/")) if resource.startswith("/") else (path.parent / resource)
-                if not exact_path(target, repo):
+                if not exact_path(target, repo) and (not legacy_fallback or resource.startswith("/") or not exact_path(bundle / resource, repo)):
                     project(f"missing local source: {resource}")
             if fm.get("type") == "Attested Computation":
                 exec_res = fm.get("executor", {}).get("resource") if isinstance(fm.get("executor"), dict) else None
@@ -278,8 +313,11 @@ def inspect(bundle: Path, repo: Path, profile: str, *, now: datetime | None = No
                     if raw_res.startswith(("http:", "https:")) or " " in raw_res or "\n" in raw_res:
                         continue
                     target = (bundle / raw_res.lstrip("/")) if raw_res.startswith("/") else (path.parent / raw_res)
-                    if not exact_path(target, repo):
+                    if not exact_path(target, repo) and (not legacy_fallback or raw_res.startswith("/") or not exact_path(bundle / raw_res, repo)):
                         project(f"missing local {role}: {raw_res}")
+        if modern:
+            check_v03_references(path, fm, body, bundle, repo, add, profile)
+            continue
         # Structural OKF permits broken relationships; the project requires live local links.
         if profile == "project":
             unfenced = re.sub(r"(?ms)^\s*(`{3,}|~{3,})[^\n]*\n.*?^\s*\1\s*$", "", body)
@@ -302,28 +340,49 @@ def inspect(bundle: Path, repo: Path, profile: str, *, now: datetime | None = No
 
 
 def render_index(bundle: Path, directory: Path, concepts):
+    original_header = root_text(bundle)
+    version = declared_version(original_header)
+    modern = modern_format(version)
     grouped = {}
     for path, doc in concepts.items():
         if path.parent == directory:
             title = doc.frontmatter.get("title") or path.stem.replace("-", " ").title()
             desc = doc.frontmatter.get("description") or ""
             grouped.setdefault(str(doc.frontmatter.get("type", "Concept")), []).append((path.name, title, desc))
-    lines = []
-    if directory == bundle:
-        lines += ["---", "okf_version: '0.2'", "---", ""]
-    lines += ["# " + ("Knowledge bundle" if directory == bundle else directory.name.replace("-", " ").title()), ""]
+    heading = "Knowledge bundle" if directory == bundle else directory.name.replace("-", " ").title()
+    if modern and directory == bundle:
+        title = frontmatter(original_header, True, version).frontmatter.get("title")
+        if text(title):
+            heading = " ".join(title.split())
+    lines = ["# " + heading, ""]
     for kind in sorted(grouped, key=str.casefold):
         lines += ["## " + kind, ""]
         for name, title, desc in sorted(grouped[kind], key=lambda row: row[0].casefold()):
-            lines.append(f"* [{title}]({name})" + (f" - {desc}" if desc else ""))
+            destination = quote(name) if modern else name
+            lines.append(f"* [{title}]({destination})" + (f" - {desc}" if desc else ""))
         lines.append("")
-    subdirs = sorted((p for p in directory.iterdir() if not p.name.startswith(".") and p.is_dir() and bool(walk_bundle_markdown(p))), key=lambda p: p.name.casefold())
+    if modern:
+        children = {directory / path.relative_to(directory).parts[0] for path in concepts
+                    if path.is_relative_to(directory) and path.parent != directory}
+    else:
+        children = {path for path in directory.iterdir() if not path.name.startswith(".") and path.is_dir()
+                    and path.resolve().is_relative_to(bundle.resolve()) and walk_bundle_markdown(path)}
+    subdirs = sorted(children, key=lambda path: path.name.casefold())
     if subdirs:
         lines += ["## Directories", ""]
         for sub in subdirs:
-            lines.append(f"* [{sub.name.replace('-', ' ').title()}]({sub.name}/index.md) - Browse {sub.name.replace('-', ' ')} concepts.")
+            destination = quote(sub.name) if modern else sub.name
+            lines.append(f"* [{sub.name.replace('-', ' ').title()}]({destination}/index.md) - Browse {sub.name.replace('-', ' ')} concepts.")
         lines.append("")
-    return "\n".join(lines).rstrip() + "\n"
+    body = "\n".join(lines).rstrip() + "\n"
+    if directory != bundle:
+        return body
+    header, _, _ = split_frontmatter(original_header)
+    if not header:
+        header = "---\nokf_version: '0.2'\n---\n"
+    if not header.endswith("\n"):
+        header += "\n"
+    return header + "\n" + body
 
 
 def canonicalize_computation(raw_text: str) -> str:
@@ -359,11 +418,35 @@ def attest_concept(
     bundle: Path | None = None,
     claimed_value: Any = None,
     tolerance: float | None = None,
+    attester_sha256: str | None = None,
+    run_record: Path | None = None,
+    run_record_sha256: str | None = None,
+    verification_inputs: dict | None = None,
 ) -> dict[str, Any]:
     """Deterministically verify an Attested Computation concept against an execution receipt."""
-    concept_path = Path(concept_path).resolve()
+    concept_path = Path(concept_path).absolute()
     receipt_path = Path(receipt_path).resolve()
-    bundle_root = Path(bundle).resolve() if bundle is not None else concept_path.parent
+    bundle_root = Path(bundle).resolve() if bundle is not None else concept_path.parent.resolve()
+    version = declared_version(root_text(bundle_root))
+    if bundle is None:
+        for parent in concept_path.parents:
+            selected = declared_version(root_text(parent))
+            if selected is not None:
+                version = selected
+                if modern_format(version):
+                    bundle_root = parent.resolve()
+                break
+    explicit_review = any(value is not None for value in (attester_sha256, run_record, run_record_sha256, verification_inputs))
+    if modern_format(version) or explicit_review:
+        return attest_v03(
+            concept_path, receipt_path, bundle_root,
+            version=version if modern_format(version) else "0.3", claimed_value=claimed_value, tolerance=tolerance,
+            attester_sha256=attester_sha256, run_record=run_record, run_record_sha256=run_record_sha256,
+            verification_inputs=verification_inputs,
+        )
+    concept_path = concept_path.resolve()
+    if bundle is None:
+        bundle_root = concept_path.parent
     doc = OKFDocument.parse(concept_path.read_text(encoding="utf-8"))
     fm = doc.frontmatter
     reasons: list[str] = []
@@ -374,6 +457,9 @@ def attest_concept(
             "concept": concept_path.name,
             "reasons": [f"concept type must be 'Attested Computation', got {fm.get('type')!r}"],
         }
+
+    if version is None and not text(fm.get("runtime")):
+        return {"attested": False, "concept": concept_path.name, "reasons": ["unversioned computation requires runtime"]}
 
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     if not isinstance(receipt, dict):
@@ -770,7 +856,7 @@ _VIZ_JS = """\
 
     const resourceEl = document.getElementById("detail-resource");
     resourceEl.innerHTML = "";
-    if (data.resource) {
+    /*__RESOURCE_CONDITION__*/
       const a = document.createElement("a");
       a.href = data.resource;
       a.textContent = data.resource;
@@ -779,7 +865,7 @@ _VIZ_JS = """\
       a.className = "external";
       resourceEl.appendChild(a);
     } else {
-      resourceEl.textContent = "—";
+      /*__RESOURCE_TEXT__*/
     }
 
     const tagsEl = document.getElementById("detail-tags");
@@ -804,7 +890,7 @@ _VIZ_JS = """\
     if (data.stale) {
       const label = data.stale_after ? `stale (since ${data.stale_after})` : "stale";
       badgesEl.appendChild(makeBadge(label, "stale"));
-    } else if (data.stale_after) {
+    /*__FRESHNESS_CONDITION__*/
       badgesEl.appendChild(makeBadge(`stale after ${data.stale_after}`, "fresh"));
     }
 
@@ -841,11 +927,7 @@ _VIZ_JS = """\
       sourcesEl.textContent = "—";
     }
 
-    const body = bundle.bodies[conceptId] || "";
-    const html = marked.parse(body, { breaks: false, gfm: true });
-    const bodyEl = document.getElementById("detail-body");
-    bodyEl.innerHTML = html;
-    rewriteInternalLinks(bodyEl, conceptId);
+    /*__CONCEPT_BODY__*/
 
     const bl = backlinks[conceptId] || [];
     const blSection = document.getElementById("detail-backlinks");
@@ -955,6 +1037,7 @@ _VIZ_HTML_TEMPLATE = """\
         <div class="muted" id="detail-id"></div>
       </header>
       <div class="badges" id="detail-badges"></div>
+/*__VIZ_REPLACEMENT__*/
       <dl class="frontmatter">
         <dt>Description</dt><dd id="detail-description"></dd>
         <dt>Resource</dt><dd id="detail-resource"></dd>
@@ -983,6 +1066,106 @@ window.BUNDLE = __BUNDLE_DATA__;
 </body>
 </html>
 """
+
+
+_LEGACY_CONCEPT_BODY = """\
+    const body = bundle.bodies[conceptId] || "";
+    const html = marked.parse(body, { breaks: false, gfm: true });
+    const bodyEl = document.getElementById("detail-body");
+    bodyEl.innerHTML = html;
+    rewriteInternalLinks(bodyEl, conceptId);
+"""
+
+_V03_CONCEPT_BODY = r"""
+    const history = data.verification_history;
+    const historyLabels = {
+      historical: "before the last change",
+      invalid: "invalid",
+      unknown: "generation date unavailable",
+    };
+    verifiedEl.textContent = history.length ? history.map(({ event, state }) => {
+      const label = formatActorEvent(event);
+      return historyLabels[state] ? label + " (" + historyLabels[state] + ")" : label;
+    }).join("; ") : "—";
+
+    const replacement = document.getElementById("detail-replacement");
+    replacement.replaceChildren();
+    replacement.hidden = data.lifecycle.outcome === "found";
+    if (data.lifecycle.outcome === "replaced") {
+      const targetId = data.lifecycle.id;
+      const link = document.createElement("a");
+      link.href = "#" + encodeURIComponent(targetId);
+      link.textContent = nodeIndex[targetId].label;
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        showDetail(targetId);
+      });
+      replacement.append("Current replacement: ", link);
+    } else {
+      const messages = {
+        no_replacement: "No replacement declared.",
+        missing_replacement: "Replacement is missing from the bundle.",
+        cycle: "Replacement chain contains a cycle.",
+        not_current: "This status is excluded from current lookups.",
+      };
+      replacement.textContent = messages[data.lifecycle.outcome] || "";
+    }
+
+    const body = bundle.bodies[conceptId] || "";
+    const renderer = new marked.Renderer();
+    renderer.html = () => "";
+    renderer.image = (_href, _title, alternative) => {
+      const description = document.createElement("span");
+      description.textContent = alternative;
+      return description.outerHTML;
+    };
+    const bodyEl = document.getElementById("detail-body");
+    bodyEl.innerHTML = marked.parse(body, { breaks: false, gfm: true, renderer });
+    const headings = new Map();
+    bodyEl.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach((heading) => {
+      const slug = heading.textContent.trim().toLowerCase()
+        .replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
+      const previous = headings.get(slug) || 0;
+      headings.set(slug, previous + 1);
+      heading.id = "okf-heading-" + slug + (previous ? "-" + previous : "");
+    });
+    const mappedLinks = bundle.body_links[conceptId] || {};
+    bodyEl.querySelectorAll("a[href]").forEach((link) => {
+      const href = link.getAttribute("href");
+      const target = Object.hasOwn(mappedLinks, href) ? mappedLinks[href] : null;
+      if (target) {
+        link.className = "internal";
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          if (target.id !== conceptId) showDetail(target.id);
+          if (target.fragment) document.getElementById("okf-heading-" + target.fragment)?.scrollIntoView();
+        });
+      } else if (/^(https?:\/\/|mailto:)/i.test(href)) {
+        link.className = "external";
+        link.target = "_blank";
+        link.rel = "noopener";
+      } else {
+        link.removeAttribute("href");
+        link.setAttribute("aria-disabled", "true");
+      }
+    });
+""".lstrip("\n")
+
+
+def _viewer_javascript(modern):
+    resource = ("    if (data.resource && /^https?:\\/\\//i.test(data.resource)) {\n"
+                if modern else "    if (data.resource) {\n")
+    resource_text = '      resourceEl.textContent = data.resource || "—";\n' if modern else '      resourceEl.textContent = "—";\n'
+    freshness = '    } else if (data.stale_after) {\n'
+    if modern:
+        freshness = ('    } else if (data.freshness === "malformed") {\n'
+                     '      badgesEl.appendChild(makeBadge("Invalid freshness date", "stale"));\n' + freshness)
+    return (
+        _VIZ_JS.replace("    /*__RESOURCE_CONDITION__*/\n", resource)
+        .replace("      /*__RESOURCE_TEXT__*/\n", resource_text)
+        .replace("    /*__FRESHNESS_CONDITION__*/\n", freshness)
+        .replace("    /*__CONCEPT_BODY__*/\n", _V03_CONCEPT_BODY if modern else _LEGACY_CONCEPT_BODY)
+    )
 
 
 def _safe_script_json(value: Any) -> str:
@@ -1015,6 +1198,78 @@ def _extract_bundle_links(body: str, doc_dir: Path, bundle_root: Path) -> list[s
     return out
 
 
+def read_viewer_documents(bundle, version):
+    """Read the viewer's concept set using the bundle's declared format."""
+    modern = modern_format(version)
+    concepts = {}
+    for path in walk_bundle_markdown(bundle):
+        if path.name in ("index.md", "log.md"):
+            continue
+        try:
+            doc = frontmatter(path.read_text(encoding="utf-8"), strict=False, version=version)
+        except (OSError, UnicodeError, ValueError, yaml.YAMLError):
+            continue
+        if modern and not text(doc.frontmatter.get("type")):
+            continue
+        concepts[path] = doc
+    return concepts
+
+
+def _v03_graph_links(path, doc, bundle, concepts):
+    """Return the concept links exposed in the reader and their graph targets."""
+    body_links = {}
+    targets = {}
+    for resource in link_destinations(doc.body):
+        link = v03.resolve_reference(resource, path, bundle)
+        if link.kind == "local" and link.path in concepts:
+            target = v03.concept_id(link.path, bundle)
+            body_links[resource] = {"id": target, "fragment": link.fragment}
+            if urlsplit(resource).path:
+                targets[target] = None
+    for field, resource in v03.path_fields(doc.frontmatter):
+        link = v03.resolve_reference(resource, path, bundle, scope=field == "source")
+        if link.kind == "local" and link.path in concepts:
+            targets[v03.concept_id(link.path, bundle)] = None
+    return body_links, list(targets)
+
+
+def _v03_concept_state(path, concepts, bundle, now):
+    metadata = concepts[path].frontmatter
+    freshness = v03.freshness(metadata, now)
+    return {
+        "status": v03.status(metadata),
+        "trust_tier": v03.trust_tier(metadata),
+        "stale": freshness == "stale",
+        "freshness": freshness,
+        "verification_history": [
+            {"event": event, "state": state} for event, state in v03.verification_history(metadata)
+        ],
+        "lifecycle": v03.current_lookup(path, concepts, bundle),
+    }
+
+
+def lookup_concept(bundle, identifier, *, current=False, now=None):
+    version = declared_version(root_text(bundle))
+    concepts = {path: doc for path, doc in read_viewer_documents(bundle, version).items() if text(doc.frontmatter.get("type"))}
+    matches = {v03.concept_id(path, bundle): path for path in concepts}
+    if current:
+        lookup = v03.current_lookup(matches.get(identifier), concepts, bundle, fallback=allow_legacy_fallback(version))
+    elif identifier in matches:
+        lookup = {"outcome": "found", "id": identifier, "trail": [identifier]}
+    else:
+        lookup = {"outcome": "missing", "id": None, "trail": []}
+    result = {"requested": identifier, "current": current, "lookup": lookup, "concept": None}
+    if lookup["id"] is not None:
+        path = matches[lookup["id"]]
+        doc = concepts[path]
+        state = _v03_concept_state(path, concepts, bundle, now)
+        result["concept"] = {
+            "id": lookup["id"], "path": path.relative_to(bundle).as_posix(), **state,
+            "metadata": doc.frontmatter, "body": doc.body,
+        }
+    return result
+
+
 def generate_visualization(
     bundle: Path,
     out_path: Path,
@@ -1031,15 +1286,13 @@ def generate_visualization(
     nodes: list[dict[str, Any]] = []
     bodies: dict[str, str] = {}
     links_by_id: dict[str, list[str]] = {}
+    body_links: dict[str, dict] = {}
     types_set: set[str] = set()
+    version = declared_version(root_text(bundle))
+    modern = modern_format(version)
+    concepts = read_viewer_documents(bundle, version)
 
-    for md_path in walk_bundle_markdown(bundle):
-        if md_path.name in ("index.md", "log.md"):
-            continue
-        try:
-            doc = OKFDocument.parse(md_path.read_text(encoding="utf-8"))
-        except (OSError, UnicodeError, OKFDocumentError):
-            continue
+    for md_path, doc in concepts.items():
         fm = doc.frontmatter or {}
         concept_id = md_path.relative_to(bundle).with_suffix("").as_posix()
         ctype = str(fm.get("type") or "Unknown")
@@ -1078,17 +1331,22 @@ def generate_visualization(
             }
         )
         bodies[concept_id] = body_text
-        links_by_id[concept_id] = _extract_bundle_links(body_text, md_path.parent, bundle)
+        if modern:
+            nodes[-1]["data"].update(_v03_concept_state(md_path, concepts, bundle, now))
+            body_links[concept_id], links_by_id[concept_id] = _v03_graph_links(md_path, doc, bundle, concepts)
+        else:
+            links_by_id[concept_id] = _extract_bundle_links(body_text, md_path.parent, bundle)
 
     ids = set(bodies.keys())
     edges: list[dict[str, Any]] = []
     seen_edges: set[tuple[str, str]] = set()
     for cid, targets in links_by_id.items():
         for target in targets:
-            if target == cid or target not in ids or (cid, target) in seen_edges:
+            if (not modern and target == cid) or target not in ids or (cid, target) in seen_edges:
                 continue
             seen_edges.add((cid, target))
-            edges.append({"data": {"id": f"{cid}__{target}", "source": cid, "target": target}})
+            edge_id = f"edge:{len(edges)}" if modern else f"{cid}__{target}"
+            edges.append({"data": {"id": edge_id, "source": cid, "target": target}})
 
     graph = {
         "nodes": nodes,
@@ -1097,10 +1355,13 @@ def generate_visualization(
         "types": sorted(types_set),
         "palette": _VIZ_TYPE_PALETTE,
     }
+    if modern:
+        graph["body_links"] = body_links
     name = bundle_name or bundle.name
     replacements = {
         "/*__VIZ_CSS__*/": _VIZ_CSS,
-        "/*__VIZ_JS__*/": _VIZ_JS,
+        "/*__VIZ_JS__*/": _viewer_javascript(modern),
+        "/*__VIZ_REPLACEMENT__*/\n": '      <p id="detail-replacement" class="muted" hidden></p>\n' if modern else "",
         "__BUNDLE_NAME__": _safe_script_json(name),
         "__BUNDLE_DATA__": _safe_script_json(graph),
     }
@@ -1116,13 +1377,37 @@ def generate_visualization(
     }
 
 
-def summarize_trust_tiers(concepts: dict[Path, OKFDocument]) -> dict[str, int]:
-    """Count concepts by OKF v0.2 trust tier."""
+def summarize_trust_tiers(concepts: dict[Path, OKFDocument], version=None) -> dict[str, int]:
+    """Count concepts by the bundle version's trust rules."""
     counts = {"unverified": 0, "machine-confirmed": 0, "human-reviewed": 0}
+    rank_trust = v03.trust_tier if modern_format(version) else trust_tier
     for doc in concepts.values():
-        tier = trust_tier(doc.frontmatter)
+        tier = rank_trust(doc.frontmatter)
         counts[tier] = counts.get(tier, 0) + 1
     return counts
+
+
+def check_upstream(bundle, *, strict=False, output_format="text", now=None):
+    root = Path(__file__).resolve().parent
+    try:
+        pin = json.loads((root / "upstream.json").read_bytes())
+        version = pin["compatibility"]["0.3"]
+        license_copy = version["license"]["license_copy"]
+        files = {**version["files"], license_copy: pin["files"][license_copy]}
+        for name, record in files.items():
+            if hashlib.sha256((root / name).read_bytes()).hexdigest() != record["sha256"]:
+                raise ValueError(f"Pinned upstream file SHA-256 differs: {name}")
+        command = [sys.executable, "-B", str(root / "vendor/v03/validate.py"), str(bundle)]
+        if strict:
+            command.append("--strict")
+        if output_format == "json":
+            command.append("--json")
+        if now is not None:
+            command += ["--now", now]
+        return subprocess.run(command).returncode
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"Pinned upstream OKF v0.3 check unavailable: {exc}", file=sys.stderr)
+        return 2
 
 
 def main():
@@ -1133,6 +1418,12 @@ def main():
     check.add_argument("--repo-root", default=".")
     check.add_argument("--profile", choices=("spec", "project"), default="project")
     check.add_argument("--format", choices=("text", "json"), default="text")
+    check.add_argument("--now", help="Validation clock as an ISO date or offset datetime")
+    upstream = sub.add_parser("upstream-check", help="Run the pinned upstream OKF v0.3 validator")
+    upstream.add_argument("--bundle", required=True)
+    upstream.add_argument("--strict", action="store_true")
+    upstream.add_argument("--format", choices=("text", "json"), default="text")
+    upstream.add_argument("--now")
     indexes = sub.add_parser("indexes")
     indexes.add_argument("--bundle", required=True)
     indexes.add_argument("--check", action="store_true")
@@ -1140,12 +1431,22 @@ def main():
     visualize.add_argument("--bundle", required=True)
     visualize.add_argument("--out", default="build/okf-viz.html")
     visualize.add_argument("--name", default=None)
+    visualize.add_argument("--now", help="Freshness clock as an ISO date or offset datetime")
+    lookup = sub.add_parser("lookup", help="Read a concept by its bundle-relative ID")
+    lookup.add_argument("--bundle", required=True)
+    lookup.add_argument("--concept", required=True, help="Exact bundle-relative concept ID without .md")
+    lookup.add_argument("--current", action="store_true", help="Follow deprecated concept replacements")
+    lookup.add_argument("--format", choices=("text", "json"), default="text")
+    lookup.add_argument("--now", help="Freshness clock as an ISO date or offset datetime")
     attest = sub.add_parser("attest")
     attest.add_argument("--concept", required=True)
     attest.add_argument("--receipt", required=True)
     attest.add_argument("--bundle", default=None)
     attest.add_argument("--claimed-value", default=None)
     attest.add_argument("--tolerance", type=float, default=None)
+    attest.add_argument("--attester-sha256", help="SHA-256 of the independently reviewed Python attester")
+    attest.add_argument("--run-record", help="Detached authoritative run record")
+    attest.add_argument("--run-record-sha256", help="SHA-256 taken from the independent run authority")
     attest.add_argument("--format", choices=("text", "json"), default="text")
     args = parser.parse_args()
 
@@ -1165,12 +1466,17 @@ def main():
             bundle=bundle_dir,
             claimed_value=args.claimed_value,
             tolerance=args.tolerance,
+            attester_sha256=args.attester_sha256,
+            run_record=args.run_record,
+            run_record_sha256=args.run_record_sha256,
         )
         if args.format == "json":
             print(json.dumps(result, indent=2))
         else:
             status = "PASS" if result["attested"] else "FAIL"
             print(f"OKF attest [{status}]: {result['concept']}")
+            if result["attested"] and result.get("reason"):
+                print(result["reason"])
             for reason in result["reasons"]:
                 print(f"  - {reason}")
         return 0 if result["attested"] else 1
@@ -1180,22 +1486,60 @@ def main():
         print(f"Missing bundle: {bundle}", file=sys.stderr)
         return 2
 
+    if args.command == "upstream-check":
+        return check_upstream(bundle, strict=args.strict, output_format=args.format, now=args.now)
+
+    now_value = getattr(args, "now", None)
+    now = v03.parse_instant(now_value)
+    if now_value is not None and now is None:
+        parser.error("--now requires an ISO date or offset datetime")
+
     if args.command == "visualize":
-        stats = generate_visualization(bundle, Path(args.out), bundle_name=args.name)
+        stats = generate_visualization(bundle, Path(args.out), bundle_name=args.name, now=now)
         print(
             f"Generated OKF visualization: {args.out} "
             f"({stats['concepts']} concepts, {stats['edges']} edges, {stats['bytes']} bytes)"
         )
         return 0
 
-    issues, concepts = inspect(bundle, Path(getattr(args, "repo_root", ".")).resolve(), getattr(args, "profile", "spec"))
+    if args.command == "lookup":
+        result = lookup_concept(bundle, args.concept, current=args.current, now=now)
+        if args.format == "json":
+            print(json.dumps(result, default=str, indent=2))
+        else:
+            outcome = result["lookup"]["outcome"].replace("_", " ")
+            print(f"OKF lookup for {args.concept}: {outcome}")
+            if result["concept"]:
+                concept = result["concept"]
+                print(f"{concept['id']} ({concept['status']}, {concept['trust_tier']}, {concept['freshness']})")
+                print(concept["body"])
+        return 0 if result["concept"] else 1
+
+    version = declared_version(root_text(bundle))
+    issues, concepts = inspect(bundle, Path(getattr(args, "repo_root", ".")).resolve(), getattr(args, "profile", "spec"), now=now)
     if args.command == "indexes":
         stale = []
-        dirs = sorted({bundle, *(p.parent for p in concepts)}, key=lambda p: str(p))
-        for directory in dirs:
+        dirs = {bundle, *(path.parent for path in concepts)}
+        if modern_format(version):
+            dirs.update(parent for path in concepts for parent in path.parents if parent.is_relative_to(bundle))
+        for directory in sorted(dirs):
             target = directory / "index.md"
-            expected = render_index(bundle, directory, concepts)
-            if not target.exists() or target.read_text(encoding="utf-8") != expected:
+            if target.is_symlink() or not target.resolve().is_relative_to(bundle):
+                print(f"Invalid index output path: {target}", file=sys.stderr)
+                return 2
+            try:
+                expected = render_index(bundle, directory, concepts)
+            except (OSError, ValueError, yaml.YAMLError) as exc:
+                print(f"Unable to render index {target}: {exc}", file=sys.stderr)
+                return 1
+            current = None
+            if target.exists():
+                if directory == bundle and modern_format(version):
+                    current = target.read_bytes().decode("utf-8")
+                else:
+                    current = target.read_text(encoding="utf-8")
+                    expected = expected.replace("\r\n", "\n")
+            if current != expected:
                 stale.append(target.relative_to(bundle).as_posix())
                 if not args.check: target.write_text(expected, encoding="utf-8", newline="\n")
         if stale: print(("Stale" if args.check else "Updated") + " indexes: " + ", ".join(stale))
@@ -1207,7 +1551,7 @@ def main():
                 {
                     "profile": args.profile,
                     "diagnostics": issues,
-                    "trust_tiers": summarize_trust_tiers(concepts),
+                    "trust_tiers": summarize_trust_tiers(concepts, version),
                 },
                 indent=2,
             )

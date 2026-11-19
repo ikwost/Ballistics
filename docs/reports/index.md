@@ -11,6 +11,7 @@
 ## Implementation Plan
 
 * [Design system modernization with compatibility gates](design-system-modernization-plan.md) - Reconciles the modernization proposal into three phases with explicit presentation contracts, consumer gates, and unexecuted acceptance requirements.
+* [OKF v0.3 migration with evidence preservation](okf-v03-migration-plan.md) - Plans the migration to OKF v0.3 while preserving document identities, local workflows, and access to cited evidence.
 * [SDD verification re-audit and change plan](sdd-verification-change-plan.md) - Records the documentation re-audit and proposes evidence-safe, scoped review and verification gates.
 
 ## Implementation Report

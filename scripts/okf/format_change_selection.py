@@ -1,0 +1,94 @@
+"""Render a bounded PR summary from the existing selection evidence artifact."""
+
+import argparse
+from collections import defaultdict
+from html import escape
+import json
+import os
+from pathlib import Path
+import re
+from urllib.parse import quote
+
+
+def render(report, outcome, repository=None, limit=20):
+    lines = ['## Documentation impact', '', f'Selection step: <code>{escape(outcome)}</code>.']
+    if report is None:
+        lines.extend(['', 'Selection evidence is unavailable.'])
+        return '\n'.join(lines) + '\n'
+
+    base, candidate = report.get('base'), report.get('candidate')
+
+    def ref(text, revision=None, query=None, fragment=None):
+        label = f'<code>{escape(text[:240])}</code>'
+        if repository and revision and re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', revision):
+            url = f'{repository}/blob/{revision}/{quote(text)}'
+            if query is not None:
+                url += '?' + quote(query, safe='=&%')
+            if fragment is not None:
+                url += '#' + quote(fragment)
+            return f'<a href="{escape(url, quote=True)}">{label}</a>'
+        return label
+
+    def citation(entry, revision):
+        if entry is None:
+            return 'no citation'
+        target = entry['target']
+        if target['kind'] == 'repository':
+            return ref(target['location'], revision, target.get('query'), target.get('fragment'))
+        return ref(entry['resource'])
+
+    contracts = defaultdict(list)
+    present_in_candidate = set()
+    for row in report.get('paths', []):
+        before = set(row.get('baseConsumers', []))
+        after = set(row.get('candidateConsumers', []))
+        present_in_candidate.update(after)
+        for doc in before | after:
+            appearances = []
+            if doc in before:
+                appearances.append(f'base {ref(row["path"], base)}')
+            if doc in after:
+                appearances.append(f'candidate {ref(row["path"], candidate)}')
+            contracts[doc].append('Source changed: ' + ' · '.join(appearances))
+
+    for change in report.get('citationChanges', []):
+        doc = change['path']
+        old, new = change['old'], change['new']
+        if new is not None:
+            present_in_candidate.add(doc)
+        contracts[doc].append(f'Citation changed: base {citation(old, base)} → candidate {citation(new, candidate)}')
+
+    total = sum(map(len, contracts.values()))
+    lines.extend(['', f'{len(contracts)} affected contracts, {total} changes, {len(report.get("errors", []))} selection issues.'])
+    if report.get('scope') == 'UNKNOWN':
+        lines.append('The scope is unknown. The artifact preserves details available from the incomplete comparison.')
+    shown = 0
+    for doc in sorted(contracts):
+        if shown >= limit:
+            break
+        revision = candidate if doc in present_in_candidate else base
+        lines.extend(['', f'- {ref(doc, revision)}'])
+        for entry in sorted(contracts[doc])[:limit - shown]:
+            lines.append(f'  - {entry}')
+            shown += 1
+    if shown < total:
+        lines.extend(['', f'Showing {shown} of {total} changes. See the per-OS selection artifact for the full list.'])
+    return '\n'.join(lines) + '\n'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--report', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--outcome', required=True)
+    args = parser.parse_args()
+    report = json.loads(args.report.read_text(encoding='utf-8')) if args.report.is_file() else None
+    server = os.environ.get('GITHUB_SERVER_URL')
+    repo = os.environ.get('GITHUB_REPOSITORY')
+    repository = f'{server.rstrip("/")}/{repo}' if server and repo else None
+    with args.output.open('a', encoding='utf-8', newline='\n') as out:
+        out.write(render(report, args.outcome, repository))
+
+
+if __name__ == '__main__':
+    main()

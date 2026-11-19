@@ -2,66 +2,72 @@
 from __future__ import annotations
 import argparse
 import fnmatch
+import io
 import json
-import posixpath
+import os
 import subprocess
 from pathlib import Path
-from check_source_impact import _resolve_source
-from vendor.document import OKFDocument, OKFDocumentError
+from repository_citations import CitationTree, GitFile, citation_input_paths, compare_citations, read_citation_index
 
 
-def git(repo, *args):
-    run = subprocess.run(['git', *args], cwd=repo, capture_output=True)
+def git(repo, *args, input_bytes=None):
+    run = subprocess.run(
+        ['git', *args], cwd=repo, input=input_bytes, capture_output=True,
+        env={**os.environ, 'GIT_NO_LAZY_FETCH': '1', 'GIT_NO_REPLACE_OBJECTS': '1'},
+    )
     if run.returncode:
         raise ValueError(run.stderr.decode('utf-8', 'replace').strip())
     return run.stdout.decode('utf-8', 'surrogateescape')
 
 
-def changed_paths(repo, base, candidate='HEAD', worktree=False):
+def worktree_changes(repo, candidate):
+    staged = git(repo, 'diff', '--no-renames', '--name-only', '-z', '--cached', candidate)
+    unstaged = git(repo, 'diff', '--no-renames', '--name-only', '-z')
+    untracked = git(repo, 'ls-files', '--others', '--exclude-standard', '-z')
+    return set(filter(None, (staged + unstaged + untracked).split('\0')))
+
+
+def changed_paths(repo, base, candidate='HEAD', worktree=False, *, edited_paths=None):
     # --no-renames includes both deleted and added names. Never a last-commit-only diff.
     paths = set(filter(None, git(repo, 'diff', '--no-renames', '--name-only', '-z', base, candidate).split('\0')))
     if worktree:
-        paths.update(filter(None, git(repo, 'diff', '--no-renames', '--name-only', '-z', candidate).split('\0')))
-        paths.update(filter(None, git(repo, 'ls-files', '--others', '--exclude-standard', '-z').split('\0')))
+        paths.update(worktree_changes(repo, candidate) if edited_paths is None else edited_paths)
     return sorted(paths)
 
 
-def source_consumers(repo, paths, candidate=None):
-    """Declared local citations only, including sources whose concepts also changed."""
-    consumers = {p: [] for p in paths}
-    bundle = repo / 'docs'
-    if candidate:
-        names = git(repo, 'ls-tree', '-r', '--name-only', '-z', candidate, '--', 'docs').split('\0')
-        concepts = [(repo / name, name) for name in sorted(filter(None, names)) if name.endswith('.md')]
-    else:
-        concepts = [(path, path.relative_to(repo).as_posix()) for path in sorted(bundle.rglob('*.md'))]
-    for concept, concept_name in concepts:
-        if concept.name in ('index.md', 'log.md'):
+def git_files(repo, revision):
+    files = {}
+    listing = git(repo, 'ls-tree', '--full-tree', '-r', '-z', revision)
+    for record in filter(None, listing.split('\0')):
+        metadata, path = record.split('\t', 1)
+        mode, _, oid = metadata.split()
+        files[path] = GitFile(mode, oid)
+    return files
+
+
+def git_blobs(repo, *file_lists):
+    # Batch immutable object IDs, shared by the two trees where their bytes match.
+    oids = sorted({files[path].oid for files in file_lists for path in citation_input_paths(files)
+                   if files[path].mode in ('100644', '100755')})
+    if not oids:
+        return {}
+    request = ('\n'.join(oids) + '\n').encode('ascii')
+    raw = git(repo, 'cat-file', '--batch', input_bytes=request).encode('utf-8', 'surrogateescape')
+    stream = io.BytesIO(raw)
+    blobs = {}
+    for oid in oids:
+        header = stream.readline().split()
+        object_id = oid.encode('ascii')
+        if header == [object_id, b'missing']:
             continue
-        candidate_text = git(repo, 'show', f'{candidate}:{concept_name}') if candidate else None
-        try:
-            text = candidate_text if candidate else concept.read_text(encoding='utf-8-sig')
-            doc = OKFDocument.parse(text)
-        except (OSError, UnicodeError, ValueError, OKFDocumentError):
-            continue  # The independent documentation gate diagnoses invalid concepts.
-        for source in doc.frontmatter.get('sources', []) or []:
-            if not isinstance(source, dict):
-                continue
-            resource = source.get('resource')
-            if candidate:
-                # Resolve Git paths lexically: mutable checkout symlinks must not
-                # change the meaning of a committed candidate's declared inputs.
-                if not isinstance(resource, str) or resource.startswith(('http:', 'https:')) or ' ' in resource:
-                    continue
-                prefix = 'docs' if resource.startswith('/') else posixpath.dirname(concept_name)
-                resolved = posixpath.normpath(posixpath.join(prefix, resource.lstrip('/')))
-                if resolved == '..' or resolved.startswith('../'):
-                    continue
-            else:
-                resolved = _resolve_source(concept, resource, bundle, repo)
-            if resolved in consumers:
-                consumers[resolved].append(concept_name)
-    return consumers
+        if len(header) != 3 or header[:2] != [object_id, b'blob']:
+            raise ValueError(f'invalid response while reading Git blob {oid}')
+        size = int(header[2])
+        data = stream.read(size)
+        if len(data) != size or stream.read(1) != b'\n':
+            raise ValueError(f'incomplete response while reading Git blob {oid}')
+        blobs[oid] = data
+    return blobs
 
 
 def required_checks(path, consumers):
@@ -97,8 +103,25 @@ def evaluate(repo, base, candidate, disposition_path, worktree=False):
     disposition = json.loads(raw_disposition)
     if not isinstance(disposition, dict):
         raise ValueError('Disposition root must be an object')
-    paths = changed_paths(repo, base_oid, candidate_oid, worktree)
-    consumers = source_consumers(repo, paths, None if worktree else candidate_oid)
+    edited = worktree_changes(repo, candidate_oid) if worktree else None
+    paths = changed_paths(repo, base_oid, candidate_oid, worktree, edited_paths=edited)
+    base_files = git_files(repo, base_oid)
+    candidate_files = base_files if base_oid == candidate_oid else git_files(repo, candidate_oid)
+    blobs = git_blobs(repo, base_files, {} if worktree else candidate_files)
+    base_index = read_citation_index(CitationTree(repo, base_files, blobs))
+    if worktree:
+        working_paths = set(filter(None, git(repo, 'ls-files', '--cached', '--others', '--exclude-standard', '-z').split('\0')))
+        candidate_tree = CitationTree(repo, candidate_files, blobs, working_paths=working_paths, edited_paths=edited)
+        candidate_index = read_citation_index(candidate_tree)
+    else:
+        candidate_index = base_index if base_oid == candidate_oid else read_citation_index(CitationTree(repo, candidate_files, blobs))
+    citation_changes = compare_citations(base_index, candidate_index, paths)
+    citation_paths = {path for change in citation_changes for path in change['changedPaths']}
+    citation_errors = {
+        'base': base_index.errors,
+        'candidate': candidate_index.errors,
+    }
+    partial = any(citation_errors.values())
     errors = []
     if type(disposition.get('schema')) is not int or disposition.get('schema') != 1:
         errors.append('Unsupported disposition schema')
@@ -110,8 +133,14 @@ def evaluate(repo, base, candidate, disposition_path, worktree=False):
     rows = []
     for path in paths:
         matches = [g for g in groups if isinstance(g, dict) and isinstance(g.get('paths'), list) and any(isinstance(p, str) and fnmatch.fnmatchcase(path, p) for p in g['paths'])]
-        needed = required_checks(path, consumers[path])
-        row = {'path': path, 'consumers': consumers[path], 'required': sorted(needed)}
+        base_consumers = base_index.consumers.get(path, set())
+        candidate_consumers = candidate_index.consumers.get(path, set())
+        consumers = sorted(base_consumers | candidate_consumers)
+        needed = required_checks(path, consumers)
+        if path in citation_paths:
+            needed.add('contract-review')
+        row = {'path': path, 'baseConsumers': sorted(base_consumers), 'candidateConsumers': sorted(candidate_consumers),
+               'consumers': consumers, 'required': sorted(needed)}
         if len(matches) != 1:
             errors.append(f'{path}: requires exactly one disposition group (found {len(matches)})')
         else:
@@ -146,13 +175,17 @@ def evaluate(repo, base, candidate, disposition_path, worktree=False):
                     errors.append(f'{path}: application test/scenario selection or reasoned no-behavior-change disposition required')
             row.update(selected=checks, deadline=group.get('deadline'), reason=group.get('reason'))
         rows.append(row)
-    return {'scope': 'WORKTREE_ONLY' if worktree else 'GIT_CANDIDATE', 'base': base_oid, 'candidate': candidate_oid,
+    errors.extend(f'{side} citation index: {error}' for side, problems in citation_errors.items() for error in problems)
+    scope = 'UNKNOWN' if partial else ('WORKTREE_ONLY' if worktree else 'GIT_CANDIDATE')
+    return {'scope': scope, 'base': base_oid, 'candidate': candidate_oid,
             'head': head_oid, 'inputSource': 'WORKTREE' if worktree else f'GIT_TREE:{candidate_oid}',
             'dispositionPath': disposition_name, 'index_entries': git(repo, 'ls-files', '--stage'),
             'status': git(repo, 'status', '--porcelain=v1', '--untracked-files=all'),
             'independentReview': 'NOT_PROVEN', 'remoteRequiredStatuses': 'NOT_RUN',
             'limitation': 'Path/citation selection only; no semantic conformance, check execution, or reviewer authorization is proved.',
-            'paths': rows, 'errors': errors, 'gate': 'FAIL' if errors else 'PASS'}
+            'paths': rows, 'citationChanges': citation_changes,
+            'citationIndex': {'complete': not partial, 'errors': citation_errors},
+            'errors': errors, 'gate': 'FAIL' if errors else 'PASS'}
 
 
 def main():
@@ -167,9 +200,10 @@ def main():
     try:
         repo=Path(a.repo_root).resolve()
         report=evaluate(repo,a.base,a.candidate,a.disposition,a.worktree)
-        code = 1 if report['errors'] else 0
+        code = 2 if report['scope'] == 'UNKNOWN' else int(bool(report['errors']))
     except (OSError, ValueError, TypeError) as exc:
-        report = {'scope': 'UNKNOWN', 'gate': 'FAIL', 'paths': [], 'errors': [str(exc)], 'independentReview': 'NOT_PROVEN', 'remoteRequiredStatuses': 'NOT_RUN'}
+        report = {'scope': 'UNKNOWN', 'gate': 'FAIL', 'paths': [], 'citationChanges': [], 'errors': [str(exc)],
+                  'independentReview': 'NOT_PROVEN', 'remoteRequiredStatuses': 'NOT_RUN'}
         code = 2
     data=json.dumps(report,indent=2,ensure_ascii=True)+'\n'
     if a.output:

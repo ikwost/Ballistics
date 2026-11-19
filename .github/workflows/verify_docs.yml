@@ -38,6 +38,7 @@ jobs:
         run: ./scripts/agent/test_agent_tools.ps1
 
       - name: Full-change impact disposition
+        id: selection
         if: github.event_name == 'pull_request'
         shell: pwsh
         env:
@@ -46,8 +47,15 @@ jobs:
           python -B scripts/okf/check_change_selection.py --repo-root . --base $env:COMPARISON_BASE --candidate HEAD --output change-selection-result.json
           exit $LASTEXITCODE
 
-      - name: Preserve selection evidence
+      - name: Summarize contract review
         if: always() && github.event_name == 'pull_request'
+        shell: pwsh
+        env:
+          SELECTION_OUTCOME: ${{ steps.selection.outcome }}
+        run: python -B scripts/okf/format_change_selection.py --report change-selection-result.json --output $env:GITHUB_STEP_SUMMARY --outcome $env:SELECTION_OUTCOME
+
+      - name: Preserve selection evidence
+        if: always() && github.event_name == 'pull_request' && steps.selection.outcome != 'skipped' && steps.selection.outcome != 'cancelled'
         uses: actions/upload-artifact@v4
         with:
           name: change-selection-${{ matrix.os }}

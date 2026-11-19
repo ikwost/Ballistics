@@ -1,5 +1,6 @@
 """Meaningful selection fixtures without Git mutations or application builds."""
 import contextlib
+import hashlib
 import io
 import json
 import tempfile
@@ -15,9 +16,13 @@ class SelectionTests(unittest.TestCase):
         self.base='a'*40; self.candidate='b'*40
     def doc(self,name,source):
         (self.repo/'docs'/name).write_text('---\ntype: Reference\nsources:\n- resource: '+source+'\n---\n',encoding='utf-8')
-    def git(self,repo,*args):
+        target=(self.repo/'docs'/source).resolve();target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_text('fixture source',encoding='utf-8')
+    def git(self,repo,*args,input_bytes=None):
         if args[0]=='rev-parse': return (self.base if args[-1].startswith('base') else self.candidate)+'\n'
         if args[0]=='diff': return self.diff
+        if args[0]=='ls-tree': return ''
+        if args[0]=='ls-files' and '--cached' in args: return checkout_names(repo)
         if args[0]=='ls-files': return ''
         if args[0]=='status': return ' M app/source.kt\n?? fixture.json\n'
         raise AssertionError(args)
@@ -53,10 +58,11 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(r['gate'],'FAIL')
     def test_target_movement_invalidates_base(self):
         (self.repo/'record.json').write_text(json.dumps({'schema':1,'comparison_base':self.base,'groups':[]}),encoding='utf-8')
-        with patch.object(selection,'git',return_value='c'*40):
-            with patch.object(selection,'changed_paths',return_value=[]):
-                r=selection.evaluate(self.repo,'base','HEAD','record.json',True)
+        self.diff=''
+        with patch.object(selection,'git',side_effect=self.git):
+            r=selection.evaluate(self.repo,'moved-base','HEAD','record.json',True)
         self.assertEqual(r['gate'],'FAIL')
+        self.assertIn('comparison_base differs', r['errors'][0])
     def test_full_diff_includes_deletions_renames_and_worktree_inputs(self):
         calls=[]
         def git(repo,*args):
@@ -94,6 +100,10 @@ class SelectionTests(unittest.TestCase):
             with patch.object(selection,'git',side_effect=self.git):
                 selection.evaluate(self.repo,'base','HEAD','record.json',True)
 
+def checkout_names(repo):
+    return ''.join(path.relative_to(repo).as_posix()+'\0' for path in sorted(repo.rglob('*')) if path.is_file())
+
+
 class CandidateInputTests(unittest.TestCase):
     """Immutable Git-blob fixtures; no Git writes or invented reviewer execution."""
     def setUp(self):
@@ -103,12 +113,33 @@ class CandidateInputTests(unittest.TestCase):
         self.concept='---\ntype: Reference\nsources:\n- resource: ../core/source.kt\n---\n'
         self.record={'schema':1,'comparison_base':self.base,'groups':[{'paths':['*'],'reason':'Candidate fixture selection under review','checks':['manual-review','docs','application-selection'],'deadline':'merge','application':{'rationale':'Candidate fixture application selection','named_tests':['ExampleTest']}}]}
         self.blobs={}
-        for oid in (self.head,self.other):
-            self.blobs[oid+':docs/consumer.md']=self.concept
-            self.blobs[oid+':record.json']=json.dumps(self.record)
+        self.trees={oid: set() for oid in (self.base,self.head,self.other)}
+        self.changed=['core/source.kt']
+        for oid in self.trees:
+            self.tree_file(oid,'docs/index.md',"---\nokf_version: '0.2'\n---\n")
+            self.tree_file(oid,'docs/consumer.md',self.concept)
+            self.tree_file(oid,'record.json',json.dumps(self.record))
+            self.tree_file(oid,'core/source.kt','base source' if oid==self.base else 'candidate source')
         (self.repo/'docs/consumer.md').write_text(self.concept,encoding='utf-8')
         (self.repo/'record.json').write_text(json.dumps(self.record),encoding='utf-8')
-    def git(self,repo,*args):
+        (self.repo/'core').mkdir()
+        (self.repo/'core/source.kt').write_text('candidate source',encoding='utf-8')
+
+    def tree_file(self, revision, path, text):
+        self.trees[revision].add(path)
+        self.blobs[f'{revision}:{path}'] = text
+
+    def catalog(self, revision):
+        for path in sorted(self.trees[revision]):
+            text = self.blobs.get(f'{revision}:{path}')
+            if text is None:
+                yield path, hashlib.sha1(f'{revision}:{path}'.encode()).hexdigest(), None
+            else:
+                blob = text.encode('utf-8')
+                oid = hashlib.sha1(f'blob {len(blob)}\0'.encode() + blob).hexdigest()
+                yield path, oid, blob
+
+    def git(self,repo,*args,input_bytes=None):
         if args[0]=='rev-parse':
             if args[-1]=='HEAD':return self.head
             ref=args[-1].removesuffix('^{commit}')
@@ -116,8 +147,20 @@ class CandidateInputTests(unittest.TestCase):
         if args[0]=='show':
             if args[1] not in self.blobs:raise ValueError('candidate blob unavailable')
             return self.blobs[args[1]]
-        if args[0]=='ls-tree':return 'docs/consumer.md\0'
-        if args[0]=='diff':return 'core/source.kt\0'
+        if args[0]=='ls-tree':
+            return ''.join(f'100644 blob {oid}\t{path}\0' for path, oid, _ in self.catalog(args[-1]))
+        if args[0]=='cat-file':
+            blobs = {oid: blob for ref in self.trees for _, oid, blob in self.catalog(ref)}
+            response = bytearray()
+            for oid in input_bytes.decode('ascii').splitlines():
+                content = blobs[oid]
+                if content is None:
+                    response.extend(f'{oid} missing\n'.encode())
+                else:
+                    response.extend(f'{oid} blob {len(content)}\n'.encode() + content + b'\n')
+            return response.decode('utf-8', 'surrogateescape')
+        if args[0]=='diff':return ''.join(path+'\0' for path in self.changed)
+        if args[0]=='ls-files' and '--cached' in args:return checkout_names(repo)
         if args[0]=='ls-files':return ''
         if args[0]=='status':return ' D docs/consumer.md\n M record.json\n'
         raise AssertionError(args)
@@ -152,6 +195,173 @@ class CandidateInputTests(unittest.TestCase):
         self.assertEqual(working['gate'],'PASS');self.assertEqual(working['scope'],'WORKTREE_ONLY')
     def test_unavailable_candidate_blob_is_not_silently_skipped(self):
         del self.blobs[self.head+':docs/consumer.md']
-        with self.assertRaisesRegex(ValueError,'blob unavailable'):self.run_candidate()
+        code, result = self.cli()
+        self.assertEqual(code, 2)
+        self.assertEqual(result['scope'], 'UNKNOWN')
+        self.assertEqual(result['paths'][0]['baseConsumers'], ['docs/consumer.md'])
+        self.assertEqual(result['paths'][0]['candidateConsumers'], [])
+        self.assertIn('Git blob unavailable', result['citationIndex']['errors']['candidate'][0])
+
+    def cli(self):
+        report_path = self.repo / 'selection-result.json'
+        args = ['selection', '--repo-root', str(self.repo), '--base', 'base',
+                '--disposition', 'record.json', '--output', str(report_path)]
+        with patch('sys.argv', args), patch.object(selection, 'git', side_effect=self.git):
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = selection.main()
+        return code, json.loads(report_path.read_text(encoding='utf-8'))
+
+    def set_record_checks(self, *checks):
+        record = json.loads(self.blobs[self.head+':record.json'])
+        record['groups'][0]['checks'].extend(checks)
+        self.tree_file(self.head, 'record.json', json.dumps(record))
+
+    def remove_tree_file(self, revision, path):
+        self.trees[revision].remove(path)
+        del self.blobs[f'{revision}:{path}']
+
+    def test_replace_citation_and_delete_old_source(self):
+        self.changed = ['core/source.kt', 'docs/consumer.md']
+        self.remove_tree_file(self.head, 'core/source.kt')
+        for oid in (self.base, self.head):
+            self.tree_file(oid, 'core/replacement.kt', 'unchanged replacement source')
+        self.tree_file(self.head, 'docs/consumer.md', self.concept.replace('source.kt', 'replacement.kt'))
+        code, result = self.cli()
+        self.assertEqual(code, 1)
+        old_source, edited_doc = result['paths']
+        self.assertEqual(old_source['baseConsumers'], ['docs/consumer.md'])
+        self.assertEqual(old_source['candidateConsumers'], [])
+        self.assertIn('contract-review', old_source['required'])
+        self.assertIn('contract-review', edited_doc['required'])
+        change, = result['citationChanges']
+        self.assertEqual(change['old']['target']['location'], 'core/source.kt')
+        self.assertEqual(change['new']['target']['location'], 'core/replacement.kt')
+
+    def test_consumers_from_renamed_and_deleted_concepts_are_retained(self):
+        self.changed = ['core/source.kt', 'docs/consumer.md', 'docs/removed.md', 'docs/sub/moved.md']
+        self.tree_file(self.base, 'docs/removed.md', self.concept)
+        self.remove_tree_file(self.head, 'docs/consumer.md')
+        self.tree_file(self.head, 'docs/sub/moved.md', self.concept.replace('../core/', '../../core/'))
+        self.set_record_checks('contract-review')
+        code, result = self.cli()
+        self.assertEqual(code, 0)
+        self.assertEqual([row['path'] for row in result['paths']], self.changed)
+        source = result['paths'][0]
+        self.assertEqual(source['baseConsumers'], ['docs/consumer.md', 'docs/removed.md'])
+        self.assertEqual(source['candidateConsumers'], ['docs/sub/moved.md'])
+        self.assertEqual(source['consumers'], ['docs/consumer.md', 'docs/removed.md', 'docs/sub/moved.md'])
+        self.assertEqual(
+            [(row['path'], bool(row['old']), bool(row['new'])) for row in result['citationChanges']],
+            [('docs/consumer.md', True, False), ('docs/removed.md', True, False), ('docs/sub/moved.md', False, True)],
+        )
+
+    def test_doc_only_swap_between_unchanged_sources_needs_review(self):
+        self.changed = ['docs/consumer.md']
+        for oid in (self.base, self.head):
+            self.tree_file(oid, 'core/source.kt', 'same bytes')
+            self.tree_file(oid, 'core/replacement.kt', 'same bytes')
+        self.tree_file(self.head, 'docs/consumer.md', self.concept.replace('source.kt', 'replacement.kt'))
+        code, result = self.cli()
+        self.assertEqual(code, 1)
+        row, = result['paths']
+        self.assertEqual(row['path'], 'docs/consumer.md')
+        self.assertEqual(row['required'], ['contract-review', 'docs', 'manual-review'])
+        change, = result['citationChanges']
+        self.assertEqual(change['old']['target']['location'], 'core/source.kt')
+        self.assertEqual(change['new']['target']['location'], 'core/replacement.kt')
+        self.assertEqual(change['old']['target']['payload'], change['new']['target']['payload'])
+
+    def test_source_reordering_and_equivalent_uri_spelling_are_ordinary_doc_changes(self):
+        self.changed = ['docs/consumer.md']
+        first = "- id: first\n  resource: ../core/extra%20source.kt?name=%66oo#%E2%9C%93\n"
+        second = "- id: second\n  resource: https://example.org/source\n"
+        body = "First claim.[^first]\n\nSecond [claim](guide.md).[^second]\n"
+        for oid, declarations in ((self.base, first+second), (self.head, second+first)):
+            self.tree_file(oid, 'core/extra source.kt', 'unchanged first source')
+            self.tree_file(oid, 'docs/consumer.md', '---\ntype: Reference\nsources:\n'+declarations+'---\n'+body)
+        candidate_doc = self.blobs[self.head+':docs/consumer.md']
+        self.tree_file(
+            self.head, 'docs/consumer.md',
+            candidate_doc.replace('%66oo#%E2%9C%93', 'foo#✓').replace('(guide.md)', '(navigation.md)'),
+        )
+        code, result = self.cli()
+        self.assertEqual(code, 0)
+        self.assertEqual(len(result['paths']), 1)
+        self.assertEqual(result['citationChanges'], [])
+
+    def test_single_source_mapping_syntax_exact_case_and_fragments(self):
+        self.changed = ['core/Evidence One.kt']
+        for oid in (self.base, self.head):
+            self.tree_file(oid, 'core/Evidence One.kt', f'{oid} source')
+        self.remove_tree_file(self.base, 'docs/consumer.md')
+        self.tree_file(self.head, 'docs/consumer.md',
+                       '---\ntype: Reference\nsources: {resource: "../core/Evidence%20One.kt#proof"}\n---\n')
+        self.tree_file(self.head, 'docs/wrong-case.md',
+                       '---\ntype: Reference\nsources: {resource: "../core/evidence%20One.kt#proof"}\n---\n')
+        result = self.run_candidate()
+        row, = result['paths']
+        self.assertEqual(row['baseConsumers'], [])
+        self.assertEqual(row['candidateConsumers'], ['docs/consumer.md'])
+        self.assertEqual(result['citationChanges'], [])
+
+    def test_claim_binding_and_duplicate_counts_are_evidence_changes(self):
+        self.changed = ['docs/consumer.md']
+        declarations = (
+            '---\ntype: Reference\nsources:\n'
+            '- id: first\n  resource: ../core/source.kt\n'
+            '- id: second\n  resource: https://example.org/source\n'
+            '- resource: https://example.org/archive\n'
+        )
+        ignored = '\n\nExample `[^first]`\n\n~~~md\nExample.[^second]\n~~~\n'
+        self.tree_file(self.base, 'docs/consumer.md',
+                       declarations+'- resource: https://example.org/archive\n---\nClaim A.[^first] Claim B.[^second]'+ignored)
+        self.tree_file(self.head, 'docs/consumer.md',
+                       declarations+'---\nClaim A.[^second] Claim B.[^first]'+ignored.replace('[^first]', '[^second]'))
+        result = self.run_candidate()
+        self.assertEqual(result['gate'], 'FAIL')
+        first, second, removed = result['citationChanges']
+        self.assertEqual(first['old']['claims'], [{'text': 'Claim A. Claim B.', 'prefix': 'Claim A.'}])
+        self.assertEqual(second['new']['claims'], first['old']['claims'])
+        self.assertEqual(removed['old']['ordinal'], 4)
+        self.assertIsNone(removed['new'])
+
+    def test_each_tree_resolves_using_its_own_root_version(self):
+        self.changed = ['docs/index.md', 'docs/evidence/source.md']
+        for oid in (self.base, self.head):
+            self.tree_file(oid, 'docs/sub/guide.md', self.concept.replace('../core/source.kt', 'evidence/source.md#proof'))
+            self.tree_file(oid, 'docs/evidence/source.md', f'# Proof\n\n{oid}\n')
+        self.tree_file(self.head, 'docs/index.md', "---\nokf_version: '0.3'\n---\n")
+        result = self.run_candidate()
+        source, root = result['paths']
+        self.assertEqual(source['baseConsumers'], ['docs/sub/guide.md'])
+        self.assertEqual(source['candidateConsumers'], [])
+        self.assertIn('contract-review', root['required'])
+        change, = result['citationChanges']
+        self.assertEqual(change['old']['target']['fragment'], 'proof')
+        self.assertEqual(change['new']['target']['kind'], 'unresolved')
+
+    def test_malformed_concept_leaves_partial_index_and_actual_diff(self):
+        self.changed = ['core/source.kt', 'docs/broken.md']
+        self.tree_file(self.head, 'docs/broken.md', '---\ntype: Reference\nsources: wrong shape\n---\n')
+        code, result = self.cli()
+        self.assertEqual(code, 2)
+        self.assertFalse(result['citationIndex']['complete'])
+        self.assertEqual([row['path'] for row in result['paths']], self.changed)
+        self.assertEqual(result['paths'][0]['consumers'], ['docs/consumer.md'])
+        self.assertEqual(result['citationChanges'], [])
+        self.assertIn('sources must be a mapping or list', result['citationIndex']['errors']['candidate'][0])
+
+    def test_v03_source_ids_use_core_yaml_in_both_trees(self):
+        for oid in (self.base, self.head):
+            self.tree_file(oid, 'docs/index.md', "---\nokf_version: '0.3'\n---\n")
+            self.tree_file(oid, 'docs/consumer.md',
+                           '---\ntype: Reference\nsources: {id: on, resource: ../core/source.kt}\n---\nClaim.[^on]\n')
+        self.set_record_checks('contract-review')
+        code, result = self.cli()
+        self.assertEqual(code, 0)
+        self.assertTrue(result['citationIndex']['complete'])
+        row, = result['paths']
+        self.assertEqual(row['baseConsumers'], ['docs/consumer.md'])
+        self.assertEqual(row['candidateConsumers'], ['docs/consumer.md'])
 
 if __name__=='__main__': unittest.main()
