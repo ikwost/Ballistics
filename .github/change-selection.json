@@ -43,6 +43,8 @@
     },
     {
       "paths": [
+        "docs/audits/index.md",
+        "docs/index.md",
         "docs/reports/index.md"
       ],
       "reason": "Validate Markdown, source relationships and index discovery while reviewing the migration's documentation claims.",
@@ -58,7 +60,8 @@
         "scripts/okf/okf.py",
         "scripts/okf/portable_bundle.py",
         "scripts/okf/test_change_selection.py",
-        "scripts/okf/upstream.json"
+        "scripts/okf/upstream.json",
+        "scripts/okf/vendor/v03/SPEC.md"
       ],
       "reason": "Run OKF tooling tests and documentation validation, checking v0.2 compatibility and portable v0.3 preservation.",
       "checks": [
@@ -91,7 +94,6 @@
         "scripts/okf/test_v03_attestation.py",
         "scripts/okf/v03_attestation.py",
         "scripts/okf/v03_reading.py",
-        "scripts/okf/vendor/v03/SPEC.md",
         "scripts/okf/vendor/v03/validate.py"
       ],
       "reason": "Run OKF tooling tests and documentation validation, checking v0.2 compatibility and portable v0.3 preservation.",
@@ -99,6 +101,19 @@
         "docs",
         "manual-review",
         "okf-tests"
+      ],
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "scripts/agent/verify_okf.ps1"
+      ],
+      "reason": "Check the default documentation gate on the tracked v0.3 checkout and preserve native validator failures.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "helpers",
+        "manual-review"
       ],
       "deadline": "merge"
     }

@@ -1391,10 +1391,9 @@ def check_upstream(bundle, *, strict=False, output_format="text", now=None):
     root = Path(__file__).resolve().parent
     try:
         pin = json.loads((root / "upstream.json").read_bytes())
-        version = pin["compatibility"]["0.3"]
-        license_copy = version["license"]["license_copy"]
-        files = {**version["files"], license_copy: pin["files"][license_copy]}
-        for name, record in files.items():
+        if pin["spec_version"] != "0.3":
+            raise ValueError("The active upstream pin must declare OKF v0.3")
+        for name, record in pin["files"].items():
             if hashlib.sha256((root / name).read_bytes()).hexdigest() != record["sha256"]:
                 raise ValueError(f"Pinned upstream file SHA-256 differs: {name}")
         command = [sys.executable, "-B", str(root / "vendor/v03/validate.py"), str(bundle)]

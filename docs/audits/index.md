@@ -2,4 +2,4 @@
 
 ## Directories
 
-* [Math](math/index.md) - Browse calculation audit concepts.
+* [Math](math/index.md) - Browse math concepts.

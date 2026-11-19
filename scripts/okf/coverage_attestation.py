@@ -7,6 +7,7 @@ from pathlib import Path
 
 
 COMPUTATION_SHA256 = "3997de204403ca8e6bf6393e13187d954f8298a5d29a9ba6955576cd15d70b08"
+_SCOPES = ("LOCAL_FIXTURE", "OWNER_RELEASE")
 _OBSERVATION_SOURCES = (
     "coverage_attestation.py", "portable_bundle.py", "portable_history.py", "portable_io.py", "portable_references.py", "markdown_links.py",
     "h01_archive.py", "check_change_selection.py", "repository_citations.py", "document_format.py", "vendor/document.py",
@@ -47,21 +48,23 @@ def observe_coverage(repo, revision, policy, package, *, historical_registry=Non
     }
 
 
-def record_coverage_run(observation, *, run_id, attempt_id):
-    """Run the pinned fixture computation and assemble an owner-retained record."""
+def record_coverage_run(observation, *, run_id, attempt_id, scope="LOCAL_FIXTURE"):
+    """Run the pinned computation and prepare a record for the designated authority."""
     if any(not isinstance(value, str) or not value.strip() for value in (run_id, attempt_id)):
         raise ValueError("coverage run and attempt IDs must be nonempty strings")
+    if scope not in _SCOPES:
+        raise ValueError("unsupported coverage run scope")
     source = Path(__file__).with_name("coverage_computation.py")
     artifact = source.read_bytes()
     digest = _sha256(artifact)
     if digest != COMPUTATION_SHA256:
         raise ValueError("reviewed coverage computation bytes differ from the pin")
-    scope = {}
-    exec(compile(artifact, str(source), "exec"), scope)
-    result = scope["measure"](observation["occurrences"])
+    namespace = {}
+    exec(compile(artifact, str(source), "exec"), namespace)
+    result = namespace["measure"](observation["occurrences"])
     return {
         "schema": 1,
-        "scope": "LOCAL_FIXTURE",
+        "scope": scope,
         "run_id": run_id,
         "attempt_id": attempt_id,
         "runtime": "python",
@@ -78,7 +81,7 @@ def _same_pair(candidate, expected):
 
 
 def attest(computation, receipt, claimed, *, tolerance=0.0, context=None):
-    """Reviewed attester for the local fixture's separately verified observation."""
+    """Verify coverage against a detached run record and a fresh package observation."""
     context = context or {}
     run = context.get("run_record")
     observed = context.get("coverage")
@@ -86,7 +89,9 @@ def attest(computation, receipt, claimed, *, tolerance=0.0, context=None):
         return {"ok": False, "reason": "authoritative coverage run record is unavailable"}
     if not isinstance(observed, dict):
         return {"ok": False, "reason": "independent package observation is unavailable"}
-    if type(run.get("schema")) is not int or run["schema"] != 1 or run.get("scope") != "LOCAL_FIXTURE" or run.get("runtime") != "python":
+    scope = context.get("coverage_scope", "LOCAL_FIXTURE")
+    if (type(run.get("schema")) is not int or run["schema"] != 1 or scope not in _SCOPES
+            or run.get("scope") != scope or run.get("runtime") != "python"):
         return {"ok": False, "reason": "coverage run record has an unsupported identity"}
     if any(not isinstance(run.get(key), str) or not run[key].strip() or run[key] != receipt.get(key)
            for key in ("run_id", "attempt_id")):
@@ -106,17 +111,23 @@ def attest(computation, receipt, claimed, *, tolerance=0.0, context=None):
     displayed = receipt.get("result") if claimed is None else claimed
     if tolerance != 0 or not all(_same_pair(value, pair) for value in (run.get("result"), receipt.get("result"), displayed)):
         return {"ok": False, "reason": "coverage integers differ from independently counted evidence"}
-    reason = "no applicable occurrences" if denominator == 0 else f"local fixture coverage {numerator}/{denominator}"
+    label = "release coverage" if scope == "OWNER_RELEASE" else "local fixture coverage"
+    reason = "no applicable occurrences" if denominator == 0 else f"{label} {numerator}/{denominator}"
     return {"ok": True, "reason": reason}
 
 
 def attest_coverage(repo, revision, policy, package, bundle, concept, receipt, *,
-                    attester_sha256, run_record=None, run_record_sha256=None, claimed_value=None, historical_registry=None):
+                    attester_sha256, run_record=None, run_record_sha256=None, claimed_value=None,
+                    historical_registry=None, scope="LOCAL_FIXTURE"):
     """Supply a fresh observation separately from the receipt and authority."""
     import yaml
     from okf import attest_concept
 
     try:
+        if scope not in _SCOPES:
+            raise ValueError("unsupported coverage run scope")
+        if scope == "OWNER_RELEASE" and (not run_record or not run_record_sha256):
+            raise ValueError("release coverage requires the owner's detached run record and independent SHA-256 pin")
         inputs = [Path(receipt)]
         if run_record is not None:
             inputs.append(Path(run_record))
@@ -128,5 +139,5 @@ def attest_coverage(repo, revision, policy, package, bundle, concept, receipt, *
     return attest_concept(
         concept, receipt, bundle=bundle, claimed_value=claimed_value,
         attester_sha256=attester_sha256, run_record=run_record, run_record_sha256=run_record_sha256,
-        verification_inputs={"coverage": observation},
+        verification_inputs={"coverage": observation, "coverage_scope": scope},
     )

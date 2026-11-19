@@ -83,6 +83,24 @@ attester: {resource: /coverage_attestation.py}
         self.assertEqual(verdict["reason"], "local fixture coverage 5/5")
         self.assertEqual(verdict["runRecordSha256"], self.record_pin)
 
+    def test_release_requires_the_owner_pin_and_matching_scope(self):
+        missing = self.verify(scope="OWNER_RELEASE", run_record_sha256=None)
+        self.assertIn("owner's detached run record", missing["reasons"][0])
+        mismatched = self.verify(scope="OWNER_RELEASE")
+        self.assertIn("unsupported identity", mismatched["reasons"][0])
+
+        fixture = self.fixture
+        observation = coverage.observe_coverage(fixture.repo, fixture.revision, fixture.policy(), self.package)
+        self.record = coverage.record_coverage_run(
+            observation, run_id=self.receipt["run_id"], attempt_id=self.receipt["attempt_id"], scope="OWNER_RELEASE",
+        )
+        self.write_record()
+
+        self.assertFalse(self.verify()["attested"])
+        verdict = self.verify(scope="OWNER_RELEASE")
+        self.assertTrue(verdict["attested"], verdict)
+        self.assertEqual(verdict["reason"], "release coverage 5/5")
+
     def test_receipt_cannot_supply_or_rewrite_authoritative_run(self):
         self.receipt["run_record"] = self.record
         self.write_receipt()
