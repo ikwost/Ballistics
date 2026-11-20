@@ -4,21 +4,27 @@ title: Current unit-system contract
 description: Defines shipped unit dimensions, synchronization order, and storage meanings.
 tags: [architecture, units, persistence]
 sources:
-  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt
+  - id: unit-preferences-model
+    resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt
+  - id: unit-sync-order
+    resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResetUserSettingsUseCase.kt
+  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/entity/TargetAnalysisEntity.kt
+  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/ShootingProfile.kt
+  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticsModels.kt
   - resource: ../../feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsViewModel.kt
 status: stable
 ---
 
 # Current unit-system contract
 
-Original four-dimension review: Git `7290a9d` (`2026-09-16`); added preferences reconciled in the `2026-10-01` source audit (no runtime verification implied). Read with [Settings](../features/settings-prefs.md) and [requirements register](implementation-status.md).
+Original four-dimension review: Git `7290a9d` (`2026-09-16`); added preferences reconciled in the `2026-10-01` source audit (no runtime verification implied). Canonical single owner of the 11-dimension consumer matrix; read with [Settings](../features/settings-prefs.md), [Favorites](../features/favorites-profiles.md), [Ballistic Table](../features/ballistic-table.md), [Sniper Mode](../features/sniper-mode.md), [Match Management](../features/match-management.md), [Shot Timer](../features/shot-timer.md), [Design system](design-system.md), [MVI](mvi-architecture.md), and [requirements register](implementation-status.md).
 
 ## Physical unit preferences
 
-`UnitPreferences` defines 11 physical unit dimensions plus 4 reference/presentation preferences (wind reference, target designation, hold style, hold precision). `APP-04` tracks compatibility and conversion acceptance across consumers (see [remaining queue](../reports/remaining-implementation-execution.md)).
+`UnitPreferences` defines 11 physical unit dimensions plus 4 reference/presentation preferences (wind reference, target designation, hold style, hold precision).[^unit-preferences-model] `APP-04` tracks compatibility and conversion acceptance across consumers (see [remaining queue](../reports/remaining-implementation-execution.md)).
 
 | Dimension / Field | Type & Options | Canonical Storage & Consumer Contract |
 | :--- | :--- | :--- |
@@ -31,13 +37,14 @@ Original four-dimension review: Git `7290a9d` (`2026-09-16`); added preferences 
 | Temperature (`temperatureUnit`) | Celsius / Fahrenheit | Updates settings directly; stores Celsius (`MvTempNode` stays Celsius/FPS). Wired into [HUD atmosphere sheet & DA](../reports/atmosphere-unit-preferences.md) (`66` host PASS), [Favorites 4 zero-condition fields](../reports/favorites-environment-unit-preferences.md) (`157` host PASS), and [MV-temp node readouts](../reports/remaining-unit-readouts.md). |
 | Pressure (`pressureUnit`) | hPa / inHg | Updates settings directly; stores hPa. Wired into [HUD atmosphere sheet](../reports/atmosphere-unit-preferences.md) (`66` host PASS) and [Favorites zero-condition fields](../reports/favorites-environment-unit-preferences.md) (`157` host PASS). |
 | Altitude (`altitudeUnit`) | Meters / Feet | Updates settings directly; feet-to-metres DA submission remains canonical ([HUD atmosphere/DA](../reports/atmosphere-unit-preferences.md), `66` host PASS; live preference toggles do not reset drafts or schedule solves). |
-| Wind Speed (`windSpeedUnit`) | m/s / mph / knots / km/h | Updates settings directly; canonical m/s callbacks and stored gust. Wired into [Sniper HUD wind readouts](../reports/wind-speed-preference.md) (`121` host PASS) and [Favorites zero wind](../reports/favorites-environment-unit-preferences.md) (`157` host PASS). |
+| Wind Speed (`windSpeedUnit`) | m/s / mph / knots / km/h | Updates settings directly; canonical m/s callbacks and stored gust. Wired into [Sniper HUD wind readouts](../reports/wind-speed-preference.md) (`121` host PASS), [Favorites zero wind](../reports/favorites-environment-unit-preferences.md) (`157` host PASS), and [Match Management wind inputs](../reports/match-wind-unit-preferences.md). |
 | Energy (`energyUnit`) | Joules / Foot-pounds | Updates settings directly; outside trajectory parameters (toggling triggers no recalculation). Wired into [Table, PNG & HUD energy](../reports/energy-unit-preferences.md) (`78` host PASS; independent of distance/table overrides; CSV `ENERGY_J` stays canonical joules; historical table rounding and HUD truncation preserved). |
 
 ## Write ordering and precedence
 
-- **Original 4-Field Sequential Sync (`UpdateUnitPreferencesUseCase`):** Writes active calibration -> active profile (if present) -> settings sequentially (not an atomic transaction; a profile write error returns early and leaves calibration mutated). DataStore-only reactive synchronization remains a proposed migration (`APP-02`).
-- **Profile Selection (`SelectActiveProfileUseCase`):** Separate synchronization path that does not currently check every write result; test alongside global unit toggles.
+Original 4-field global synchronization via `UpdateUnitPreferencesUseCase` writes active calibration -> active profile (if present) -> settings sequentially (not an atomic transaction; a profile write error returns early and leaves calibration mutated; DataStore-only reactive synchronization remains a proposed migration under `APP-02`).[^unit-sync-order]
+
+- **Profile Selection (`SelectActiveProfileUseCase`):** Checks `saveShootingProfile` (`Result.Error`), while subsequent `setActiveShootingProfile`, `updateCalibration`, and `updateSettings` calls return `Unit` inside `try/catch` tracking `failedBoundary`; test alongside global unit toggles.
 - **Added Granular Units, Presets & Reset:** Added physical-unit actions update settings directly (presets also write them, while calibration/profile sync covers only the original 4 fields). Changing one granular dimension must not mutate others. First-install defaults are locale-dependent; `ResetUserSettingsUseCase` explicitly applies Imperial. Ballistic table unit overrides are transient/local.
 
 ## Storage units
@@ -57,3 +64,6 @@ Use `ShootingProfile.zeroParameters` and `velocityMps`/`velocityInFps` accessors
 ## Acceptance checks
 
 Test initial locale defaults, explicit Imperial reset, independent granular changes, transient table overrides, saved profile selection, unit/value round trips, and each sequential write-failure point (`UnitSystemInvariantsIntegrationTest` covers current multi-repository flows, not cross-store atomicity). See [ADR-004](ADR-004-unit-system-ssot.md), [profiles](../features/favorites-profiles.md), [data lifetime](data-layer.md), and `APP-02`–`APP-04` in [implementation status](implementation-status.md).
+
+[^unit-preferences-model]: [UserSettings.kt](../../core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt).
+[^unit-sync-order]: [UpdateUnitPreferencesUseCase.kt](../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt).

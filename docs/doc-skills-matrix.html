@@ -742,7 +742,7 @@
   <!-- Navigation Bar -->
   <header>
     <div class="brand">
-      <span class="brand-badge">OKF Matrix</span>
+      <span class="brand-badge">OKF v0.3 Matrix</span>
       <h1>BallisticSpec Knowledge & Dependency Graph</h1>
     </div>
     <div class="nav-links">
@@ -798,7 +798,7 @@
         <div class="matrix-col" id="col-arch">
           <div class="col-header">
             <span class="col-title" style="color: var(--cyan-glow);">&#9881; OKF Architecture</span>
-            <span class="col-count" id="count-arch">4 Docs</span>
+            <span class="col-count" id="count-arch">6 Docs</span>
           </div>
           <div class="col-cards" id="cards-arch"></div>
         </div>
@@ -919,7 +919,7 @@
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly',
           upstreams: [],
-          downstreams: ['doc-sniper', 'doc-ballistics', 'doc-target', 'doc-timer', 'doc-hitfactor', 'doc-favorites', 'doc-settings'],
+          downstreams: ['doc-sniper', 'doc-match', 'doc-ballistics', 'doc-target', 'doc-shot-timer', 'doc-hitfactor', 'doc-favorites', 'doc-settings'],
           skills: ['skill-mvi'],
           gates: ['gate-boundaries', 'gate-kointest', 'gate-graphroot', 'role-designer']
         },
@@ -930,11 +930,11 @@
           badge: 'Architecture',
           name: 'UI Navigation 3',
           file: 'docs/architecture/ui-navigation.md',
-          desc: 'Jetpack Navigation 3, single Activity host, AppDestinations registry, deep-links, predictive back.',
+          desc: 'Jetpack Navigation 3, single Activity host, AppDestinations registry, deep-links, local Activity-store shim.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/dump_ui.ps1 -Filter "Target Analysis"',
           upstreams: [],
-          downstreams: ['doc-sniper', 'doc-target', 'doc-ballistics', 'doc-timer', 'doc-hitfactor', 'doc-favorites', 'doc-settings'],
+          downstreams: ['doc-sniper', 'doc-match', 'doc-target', 'doc-ballistics', 'doc-shot-timer', 'doc-hitfactor', 'doc-favorites', 'doc-settings'],
           skills: ['skill-nav'],
           gates: ['role-qa', 'gate-boundaries']
         },
@@ -945,13 +945,13 @@
           badge: 'Architecture',
           name: 'Design System & Tokens',
           file: 'docs/architecture/design-system.md',
-          desc: 'Material 3 theme, dark mode, typography, BallisticUnitTextField, Canvas gesture coordination.',
+          desc: 'Material 3 theme, dark mode, typography, BallisticUnitTextField, localization boundaries, Canvas presentation.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/verify_preview_coverage.ps1',
           upstreams: [],
-          downstreams: ['doc-target', 'doc-ballistics', 'doc-sniper', 'doc-timer', 'doc-hitfactor', 'doc-favorites', 'doc-settings'],
+          downstreams: ['doc-target', 'doc-ballistics', 'doc-sniper', 'doc-match', 'doc-shot-timer', 'doc-hitfactor', 'doc-favorites', 'doc-settings'],
           skills: ['skill-design'],
-          gates: ['role-designer', 'gate-previews']
+          gates: ['role-designer', 'role-localizer', 'gate-previews']
         },
         {
           id: 'doc-data',
@@ -960,13 +960,43 @@
           badge: 'Architecture',
           name: 'Data Layer & Persistence',
           file: 'docs/architecture/data-layer.md',
-          desc: 'Room SSOT, SQLite migrations, Typed JSON DataStore, repository pattern, active session lifetime.',
+          desc: 'Room SSOT (TargetDatabase v13), SQLite migrations, Typed JSON DataStore, repository pattern, active session lifetime.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
-          cli: '& ./scripts/agent/query_db.ps1 -Query "SELECT COUNT(*) FROM profiles"',
+          cli: '& ./scripts/agent/query_db.ps1 -Query "SELECT COUNT(*) FROM target_analyses"',
           upstreams: [],
-          downstreams: ['doc-favorites', 'doc-sniper', 'doc-timer', 'doc-hitfactor', 'doc-ballistics', 'doc-target', 'doc-settings'],
+          downstreams: ['doc-favorites', 'doc-sniper', 'doc-match', 'doc-shot-timer', 'doc-hitfactor', 'doc-ballistics', 'doc-target', 'doc-settings'],
           skills: ['skill-data'],
           gates: ['gate-boundaries', 'role-testeng']
+        },
+        {
+          id: 'doc-unit-system',
+          col: 'arch',
+          type: 'type-arch',
+          badge: 'Architecture',
+          name: 'Unit System SSOT',
+          file: 'docs/architecture/unit-system.md',
+          desc: '11 physical unit dimensions, sequential 4-unit synchronization order, granular DataStore preferences, and canonical storage meanings.',
+          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
+          cli: '& ./scripts/agent/run_test.ps1 -Class UnitSystemInvariantsIntegrationTest -q',
+          upstreams: [],
+          downstreams: ['doc-ballistics', 'doc-favorites', 'doc-sniper', 'doc-match', 'doc-settings', 'doc-target'],
+          skills: ['skill-settings', 'skill-ballistics', 'skill-favorites'],
+          gates: ['role-math', 'role-testeng']
+        },
+        {
+          id: 'doc-status',
+          col: 'arch',
+          type: 'type-arch',
+          badge: 'Register',
+          name: 'Implementation Status',
+          file: 'docs/architecture/implementation-status.md',
+          desc: 'Central APP-01..APP-20 requirements register, open caveats, and recorded evidence status (read lines 56-115 boundedly).',
+          constraints: ['Read StartLine=56, EndLine=115 for APP-* contracts and evidence; dated 2026-10 checkpoints live in docs/reports/checkpoint-register-2026-10.md.'],
+          cli: '& ./scripts/agent/verify_docs.ps1',
+          upstreams: [],
+          downstreams: ['doc-target', 'doc-ballistics', 'doc-shot-timer', 'doc-hitfactor', 'doc-sniper', 'doc-match', 'doc-favorites', 'doc-settings'],
+          skills: [],
+          gates: ['role-doc', 'role-testeng', 'role-math', 'role-qa']
         },
 
         // --- 2. FEATURE DOCS ---
@@ -977,13 +1007,13 @@
           badge: 'Feature Doc',
           name: 'Target Analysis',
           file: 'docs/features/target-analysis.md',
-          desc: 'Target camera capture, calibration ruler, homography perspective crop, bullet dispersion.',
+          desc: 'Target photo capture, FileProvider caching, calibration ruler, homography perspective crop, bullet dispersion.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class TargetAnalysisViewModelTest -q',
-          upstreams: ['doc-mvi', 'doc-design', 'doc-data', 'doc-nav'],
-          downstreams: ['doc-camera'],
+          upstreams: ['doc-mvi', 'doc-design', 'doc-data', 'doc-nav', 'doc-unit-system', 'doc-status'],
+          downstreams: [],
           skills: ['skill-target'],
-          gates: ['role-testeng', 'role-qa']
+          gates: ['role-testeng', 'role-qa', 'role-math']
         },
         {
           id: 'doc-ballistics',
@@ -995,7 +1025,7 @@
           desc: 'G1-scaled trajectory table; see canonical contract for solver and unit boundaries.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class BallisticTableViewModelTest -q',
-          upstreams: ['doc-mvi', 'doc-design', 'doc-data'],
+          upstreams: ['doc-mvi', 'doc-design', 'doc-data', 'doc-unit-system', 'doc-status'],
           downstreams: ['doc-sniper'],
           skills: ['skill-ballistics'],
           gates: ['role-math', 'role-testeng']
@@ -1007,10 +1037,10 @@
           badge: 'Feature Doc',
           name: 'Shot Timer',
           file: 'docs/features/shot-timer.md',
-          desc: 'Acoustic shot detection, AudioRecord PCM buffers, dynamic peak thresholding, split times, drills.',
+          desc: 'Acoustic shot detection, Float/16-bit AudioCaptureManager PCM capture, split timing, permissions, stopped review.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class ShotTimerViewModelTest -q',
-          upstreams: ['doc-mvi', 'doc-design', 'doc-data'],
+          upstreams: ['doc-mvi', 'doc-design', 'doc-data', 'doc-nav', 'doc-status'],
           downstreams: ['doc-hitfactor'],
           skills: ['skill-timer'],
           gates: ['role-qa', 'role-testeng']
@@ -1025,7 +1055,7 @@
           desc: 'USPSA/IPSC match scoring, Major/Minor power factor matrices, stage points, HF calculation.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class HitFactorViewModelTest -q',
-          upstreams: ['doc-mvi', 'doc-design', 'doc-data'],
+          upstreams: ['doc-mvi', 'doc-design', 'doc-data', 'doc-shot-timer', 'doc-status'],
           downstreams: [],
           skills: ['skill-hitfactor'],
           gates: ['role-testeng', 'role-designer']
@@ -1037,13 +1067,28 @@
           badge: 'Feature Doc',
           name: 'Sniper Mode HUD',
           file: 'docs/features/sniper-mode.md',
-          desc: 'Real-time Mil/MOA turret solution, WEZ simulation, muzzle velocity truing, sector/stage cards.',
+          desc: 'Real-time Mil/MOA turret solution, 3D RK4 solver, WEZ simulation, muzzle velocity truing, BLE/weather inputs.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class SniperViewModelTest -q',
-          upstreams: ['doc-ballistics', 'doc-mvi', 'doc-design', 'doc-data'],
+          upstreams: ['doc-ballistics', 'doc-match', 'doc-mvi', 'doc-design', 'doc-data', 'doc-unit-system', 'doc-status'],
           downstreams: [],
           skills: ['skill-sniper'],
           gates: ['role-math', 'role-designer', 'role-qa']
+        },
+        {
+          id: 'doc-match',
+          col: 'features',
+          type: 'type-feature',
+          badge: 'Feature Doc',
+          name: 'Match Management',
+          file: 'docs/features/match-management.md',
+          desc: 'Sector/stage CRUD, default DOPE cards, Base64/QR exchange, wind unit preference, and Sniper HUD stage handoff.',
+          constraints: ['Read the linked canonical contract and current implementation status (APP-12); this optional map does not restate acceptance requirements.'],
+          cli: '& ./scripts/agent/run_test.ps1 -Class MatchManagementViewModelTest -q',
+          upstreams: ['doc-mvi', 'doc-design', 'doc-data', 'doc-nav', 'doc-unit-system', 'doc-status'],
+          downstreams: ['doc-sniper'],
+          skills: ['skill-sniper'],
+          gates: ['role-testeng', 'role-qa']
         },
         {
           id: 'doc-favorites',
@@ -1055,7 +1100,7 @@
           desc: 'Firearm & cartridge database, bullet specs, drag coefficients, active profile synchronization.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class FavoritesViewModelTest -q',
-          upstreams: ['doc-mvi', 'doc-data', 'doc-design'],
+          upstreams: ['doc-mvi', 'doc-data', 'doc-design', 'doc-unit-system', 'doc-status'],
           downstreams: ['doc-sniper', 'doc-ballistics'],
           skills: ['skill-favorites'],
           gates: ['role-testeng', 'role-designer']
@@ -1067,28 +1112,13 @@
           badge: 'Feature Doc',
           name: 'Settings & Units',
           file: 'docs/features/settings-prefs.md',
-          desc: 'Global Imperial/Metric preference, display theme, per-app language, audio buzzer volume.',
+          desc: 'Global Imperial/Metric preference, display theme, per-app language, 11 unit preferences and reset order.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/verify_strings.ps1',
-          upstreams: ['doc-mvi', 'doc-data', 'doc-design'],
+          upstreams: ['doc-mvi', 'doc-data', 'doc-design', 'doc-unit-system', 'doc-status'],
           downstreams: ['doc-sniper', 'doc-ballistics', 'doc-target'],
           skills: ['skill-settings'],
           gates: ['role-localizer', 'gate-strings']
-        },
-        {
-          id: 'doc-camera',
-          col: 'features',
-          type: 'type-feature',
-          badge: 'Feature Doc',
-          name: 'Target Camera Flow',
-          file: 'docs/features/target-analysis.md',
-          desc: 'Target-photo acquisition, FileProvider caching and permissions; consult the linked Target Analysis contract.',
-          constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
-          cli: 'adb shell pm grant com.eli.ballisticspec android.permission.CAMERA',
-          upstreams: ['doc-target', 'doc-mvi'],
-          downstreams: [],
-          skills: ['skill-target'],
-          gates: ['role-qa']
         },
 
         // --- 3. OPERATIONAL SKILLS ---
@@ -1103,7 +1133,7 @@
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class AppModuleKoinTest -q',
           upstreams: ['doc-mvi'],
-          downstreams: ['doc-sniper', 'doc-ballistics', 'doc-target', 'doc-timer', 'doc-hitfactor', 'doc-favorites', 'doc-settings'],
+          downstreams: ['doc-sniper', 'doc-match', 'doc-ballistics', 'doc-target', 'doc-shot-timer', 'doc-hitfactor', 'doc-favorites', 'doc-settings'],
           skills: [],
           gates: ['gate-boundaries', 'role-testeng']
         },
@@ -1116,11 +1146,11 @@
           file: '.agents/skills/ui-navigation/SKILL.md',
           desc: 'Playbook for Navigation 3 NavKey destinations, Activity-scoped ViewModel lifetime, and deep links.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
-          cli: 'adb shell am start -d "app://sniper"',
+          cli: 'adb shell am start -W -a android.intent.action.VIEW -d "app://sniper" com.eli.ballisticspec/.MainActivity',
           upstreams: ['doc-nav'],
-          downstreams: ['doc-sniper', 'doc-target', 'doc-ballistics'],
+          downstreams: ['doc-sniper', 'doc-match', 'doc-target', 'doc-ballistics'],
           skills: [],
-          gates: ['role-qa']
+          gates: ['role-qa', 'role-artemis']
         },
         {
           id: 'skill-design',
@@ -1129,7 +1159,7 @@
           badge: 'Skill',
           name: 'design-system',
           file: '.agents/skills/design-system/SKILL.md',
-          desc: 'Playbook for Material3 tokens, custom Compose Canvas gestures, and BallisticUnitTextField.',
+          desc: 'Playbook for Material3 tokens, custom Compose Canvas gestures, localization boundaries, and BallisticUnitTextField.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/verify_preview_coverage.ps1',
           upstreams: ['doc-design'],
@@ -1144,11 +1174,11 @@
           badge: 'Skill',
           name: 'data-layer',
           file: '.agents/skills/data-layer/SKILL.md',
-          desc: 'Playbook for Room database entities, DAOs, schema versioning, and DataStore preferences.',
+          desc: 'Playbook for Room database entities, DAOs, schema versioning (v13), and DataStore preferences.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
-          cli: '& ./scripts/agent/query_db.ps1 -Query "PRAGMA table_info(firearms);"',
+          cli: '& ./scripts/agent/query_db.ps1 -Query "PRAGMA table_info(target_analyses);"',
           upstreams: ['doc-data'],
-          downstreams: ['doc-favorites', 'doc-sniper'],
+          downstreams: ['doc-favorites', 'doc-sniper', 'doc-match'],
           skills: [],
           gates: ['gate-boundaries', 'role-testeng']
         },
@@ -1159,10 +1189,10 @@
           badge: 'Skill',
           name: 'sniper-mode',
           file: '.agents/skills/sniper-mode/SKILL.md',
-          desc: 'Playbook for Sniper Mode HUD, WEZ calculations, truing algorithms, and stage workflows.',
+          desc: 'Playbook for Sniper Mode HUD, WEZ calculations, truing algorithms, and Match Management sector/stage workflows.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class SniperViewModelTest -q',
-          upstreams: ['doc-sniper', 'doc-ballistics'],
+          upstreams: ['doc-sniper', 'doc-match', 'doc-ballistics'],
           downstreams: [],
           skills: [],
           gates: ['role-math', 'role-designer']
@@ -1260,6 +1290,21 @@
 
         // --- 4. SUBAGENTS & VERIFICATION GATES ---
         {
+          id: 'role-doc',
+          col: 'gates',
+          type: 'type-role',
+          badge: 'Subagent',
+          name: 'doc-maintainer',
+          file: '.agents/subagents/doc-maintainer.md',
+          desc: 'Specialist owning docs/, .agents/skills/, .agents/subagents/, adapters, llms.txt, and scripts/agent/. App source and schemas stay read-only.',
+          constraints: ['Read docs/agent-workflows.md and docs/okf-profile.md; application Kotlin, XML, Gradle files, and schemas stay read-only during doc work.'],
+          cli: '& ./scripts/agent/verify_docs.ps1',
+          upstreams: ['doc-status', 'skill-data', 'skill-mvi', 'skill-nav'],
+          downstreams: [],
+          skills: [],
+          gates: []
+        },
+        {
           id: 'role-designer',
           col: 'gates',
           type: 'type-role',
@@ -1311,10 +1356,10 @@
           badge: 'Subagent',
           name: 'ballistics-math-auditor',
           file: '.agents/subagents/ballistics-math-auditor.md',
-          desc: 'Specialist for exterior trajectory calculations, numerical benchmarks, and floating-point errors.',
+          desc: 'Specialist for exterior trajectory calculations, numerical benchmarks, and floating-point bounds.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
           cli: '& ./scripts/agent/run_test.ps1 -Class BallisticTrajectoryMathTest -q',
-          upstreams: ['doc-ballistics', 'skill-ballistics'],
+          upstreams: ['doc-ballistics', 'skill-ballistics', 'skill-sniper', 'skill-target'],
           downstreams: [],
           skills: [],
           gates: []
@@ -1333,6 +1378,21 @@
           downstreams: [],
           skills: [],
           gates: ['gate-strings']
+        },
+        {
+          id: 'role-artemis',
+          col: 'gates',
+          type: 'type-role',
+          badge: 'Subagent',
+          name: 'artemis-runner',
+          file: '.agents/subagents/artemis-runner.md',
+          desc: 'Executes ARTEMIS exploratory UI/device automation on explicit user request only using prepared tools/artemis/.venv.',
+          constraints: ['Explicit invocation only; report device, profile, native exit code, and actual task outcome separately.'],
+          cli: '& ./scripts/agent/run_artemis.ps1 -Task "smoke" -Device emulator-5554',
+          upstreams: ['skill-nav'],
+          downstreams: [],
+          skills: [],
+          gates: []
         },
         {
           id: 'gate-boundaries',

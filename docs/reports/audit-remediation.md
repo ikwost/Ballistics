@@ -6,6 +6,7 @@ tags: [documentation]
 sources:
   - resource: ../../AGENTS.md
 status: deprecated
+superseded_by: documentation-audit-2026-10-28.md
 ---
 
 # Documentation audit remediation

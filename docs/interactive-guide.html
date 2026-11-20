@@ -1037,7 +1037,7 @@
     <div class="container">
       <div class="badge-bar">
         <span class="badge badge-cyan">BallisticSpec v1.0.0</span>
-        <span class="badge badge-emerald">Open Knowledge Format v0.2</span>
+        <span class="badge badge-emerald">Open Knowledge Format v0.3</span>
         <span class="badge badge-amber">11 Project Skills</span>
         <span class="badge badge-purple">7 Subagent Roles</span>
         <span class="badge badge-cyan">Zero-Grep PSI Protocol</span>
@@ -1117,9 +1117,9 @@
             <div class="arch-node-desc">Clean Architecture module index (:core:*, :feature:*, :app) and API boundaries.</div>
           </div>
           <div class="arch-node" onclick="showNodeDetail('claude-md')">
-            <div class="arch-node-name">CLAUDE.md / Copilot</div>
-            <div class="arch-node-path">/.github/copilot-instructions.md</div>
-            <div class="arch-node-desc">Portable adapters synchronizing identical subagent registries across LLM hosts.</div>
+            <div class="arch-node-name">CLAUDE.md / GEMINI.md / Copilot</div>
+            <div class="arch-node-path">CLAUDE.md · GEMINI.md · .github/copilot-instructions.md</div>
+            <div class="arch-node-desc">Portable adapters synchronizing identical 7-role subagent registries across LLM hosts.</div>
           </div>
         </div>
 
@@ -1131,28 +1131,28 @@
           </div>
           <div class="arch-node" onclick="showNodeDetail('skill-ballistics')">
             <div class="arch-node-name">ballistic-table</div>
-            <div class="arch-node-path">.agents/skills/ballistic-table</div>
+            <div class="arch-node-path">.agents/skills/ballistic-table/SKILL.md</div>
             <div class="arch-node-desc">G1-scaled trajectory table, ammo presets and local unit overrides; see canonical contract.</div>
           </div>
           <div class="arch-node" onclick="showNodeDetail('skill-timer')">
             <div class="arch-node-name">shot-timer</div>
-            <div class="arch-node-path">.agents/skills/shot-timer</div>
-            <div class="arch-node-desc">Acoustic shot detection, AudioRecord lifecycle, split timing, monotonic clock.</div>
+            <div class="arch-node-path">.agents/skills/shot-timer/SKILL.md</div>
+            <div class="arch-node-desc">Acoustic shot detection, Float/16-bit AudioCaptureManager lifecycle, split timing, monotonic clock.</div>
           </div>
           <div class="arch-node" onclick="showNodeDetail('skill-sniper')">
             <div class="arch-node-name">sniper-mode</div>
-            <div class="arch-node-path">.agents/skills/sniper-mode</div>
-            <div class="arch-node-desc">HUD solver, Canvas reticle rendering, WEZ, truing, match DOPE card management.</div>
+            <div class="arch-node-path">.agents/skills/sniper-mode/SKILL.md</div>
+            <div class="arch-node-desc">HUD solver, Canvas reticle rendering, WEZ, truing, Match Management DOPE cards.</div>
           </div>
           <div class="arch-node" onclick="showNodeDetail('skill-target')">
             <div class="arch-node-name">target-analysis</div>
-            <div class="arch-node-path">.agents/skills/target-analysis</div>
+            <div class="arch-node-path">.agents/skills/target-analysis/SKILL.md</div>
             <div class="arch-node-desc">Target calibration, perspective matrix transformation, bullet impact grouping.</div>
           </div>
           <div class="arch-node" onclick="showNodeDetail('skill-mvi')">
             <div class="arch-node-name">mvi-architecture</div>
-            <div class="arch-node-path">.agents/skills/mvi-architecture</div>
-            <div class="arch-node-desc">ViewModel MVI/UDF backing fields, 2-tier StateFlows, Koin DI scoping.</div>
+            <div class="arch-node-path">.agents/skills/mvi-architecture/SKILL.md</div>
+            <div class="arch-node-desc">ViewModel MVI/UDF backing fields, StateFlow composition, Koin DI scoping.</div>
           </div>
         </div>
 
@@ -1592,11 +1592,11 @@
 $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
 
 # 2. Discover previews declared in module
-& $cli preview list :feature:sniper:impl
+& $cli preview list .?:feature:sniper:impl@debug
 
 # 3. Headless render to HTML gallery + PNG evidence
-& $cli preview render :feature:sniper:impl `
-    --fqn="com.eli.ballisticspec.feature.sniper.ui.SniperHudPreview" `
+& $cli preview render .?:feature:sniper:impl@debug `
+    --fqn="com.eli.ballisticspec.feature.sniper.ui.preview.SniperPreviewsKt.SniperNoSolutionPreview" `
     --output="build/previews/sniper" `
     --component-tree
 
@@ -1623,8 +1623,8 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
       <div class="filter-bar">
         <input type="text" id="skillSearch" class="search-input" placeholder="Search skills by name, module, package, or keywords (e.g., audio, solver, navigation)...">
         <button class="chip-btn active" data-filter="all">All Skills (11)</button>
-        <button class="chip-btn" data-filter="feature">Features (6)</button>
-        <button class="chip-btn" data-filter="core">Architecture & Core (3)</button>
+        <button class="chip-btn" data-filter="feature">Features (7)</button>
+        <button class="chip-btn" data-filter="core">Architecture & Core (2)</button>
         <button class="chip-btn" data-filter="ui">UI & Navigation (2)</button>
       </div>
 
@@ -1656,9 +1656,9 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
     <!-- ========================================== -->
     <div id="tab-okf" class="tab-pane">
       <div class="section-header">
-        <h2 class="section-title"><span>📚</span> Open Knowledge Format (OKF v0.2) Bundle</h2>
+        <h2 class="section-title"><span>📚</span> Open Knowledge Format (OKF v0.3) Bundle</h2>
         <p class="section-desc">
-          The <code style="color:var(--cyan)">docs/</code> directory is an OKF v0.2 knowledge bundle representing the Single Source of Truth (SSOT) for shipped product contracts, Architecture Decision Records (ADRs), and scientific audit packages.
+          The <code style="color:var(--cyan)">docs/</code> directory is an OKF v0.3 knowledge bundle representing the Single Source of Truth (SSOT) for shipped product contracts, Architecture Decision Records (ADRs), and scientific audit packages.
         </p>
       </div>
 
@@ -1666,12 +1666,12 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:24px;">
           <h3 style="color:var(--cyan);font-size:1.25rem;margin-bottom:12px;">🌟 Portable Spec vs. Project Profile</h3>
           <p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:14px;">
-            BallisticSpec separates structural OKF conformance from strict local publishing policies:
+            BallisticSpec separates structural OKF v0.3 conformance from strict local publishing policies:
           </p>
           <ul style="color:var(--text-muted);font-size:0.9rem;padding-left:20px;display:flex;flex-direction:column;gap:8px;">
-            <li><strong style="color:var(--text-main)">Portable Spec (Pinned v0.2):</strong> Requires only <code style="color:var(--cyan)">type</code> on concepts. Root index carries <code style="color:var(--cyan)">okf_version: '0.2'</code>. Missing indexes or optional fields do not fail structural conformance.</li>
+            <li><strong style="color:var(--text-main)">Portable Spec (Pinned v0.3):</strong> Requires <code style="color:var(--cyan)">type</code> on concepts and <code style="color:var(--cyan)">okf_version: '0.3'</code> on root <code style="color:var(--cyan)">docs/index.md</code>; supports explicit <code style="color:var(--cyan)">sources[].id</code> + <code style="color:var(--cyan)">[^id]</code> claim-to-source bindings.</li>
             <li><strong style="color:var(--text-main)">Project Profile (Local Gate):</strong> Requires <code style="color:var(--cyan)">title</code>, one-sentence <code style="color:var(--cyan)">description</code>, <code style="color:var(--cyan)">tags</code>, <code style="color:var(--cyan)">status: stable|draft|deprecated</code>, and verifiable <code style="color:var(--cyan)">sources:</code> pointing to actual code.</li>
-            <li><strong style="color:var(--text-main)">Deterministic Indexes:</strong> Nested <code style="color:var(--cyan)">index.md</code> files are generated deterministically by <code style="color:var(--cyan)">scripts/okf/okf.py indexes --bundle docs --check</code>.</li>
+            <li><strong style="color:var(--text-main)">Deterministic Indexes:</strong> Nested <code style="color:var(--cyan)">index.md</code> files stay frontmatter-free and are generated deterministically by <code style="color:var(--cyan)">scripts/okf/okf.py indexes --bundle docs --check</code>.</li>
           </ul>
         </div>
 
@@ -1686,11 +1686,12 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
               <span>Grounding Example</span>
             </div>
             <pre><code><span class="code-property">sources:</span>
-  - <span class="code-property">resource:</span> <span class="code-string">../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt</span>
-  - <span class="code-property">resource:</span> <span class="code-string">../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SolveSniperSolutionUseCase.kt</span></code></pre>
+  - <span class="code-property">id:</span> <span class="code-string">sniper-vm</span>
+    <span class="code-property">resource:</span> <span class="code-string">../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt</span>
+  - <span class="code-property">resource:</span> <span class="code-string">../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt</span></code></pre>
           </div>
           <p style="color:var(--text-dim);font-size:0.85rem;margin-top:10px;">
-            ⚡ If a developer or agent edits a Kotlin source without updating the corresponding concept document, CI flags the concept for immediate human review.
+            ⚡ If a developer or agent edits a Kotlin source without reviewing affected citing contracts, <code style="color:var(--cyan)">scripts/okf/check_change_selection.py</code> requires <code style="color:var(--cyan)">contract-review</code>.
           </p>
         </div>
       </div>
@@ -1705,69 +1706,69 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
                 <th>ADR Identifier</th>
                 <th>Title & Focus</th>
                 <th>Status</th>
-                <th>Associated Test Class Verified by Gate</th>
+                <th>Associated Verification in ADR</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-001</code></td>
-                <td>MVI Architecture & State Management</td>
+                <td>MVI Architecture, Unidirectional Data Flow (UDF), and Mandatory Domain Layer</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>TargetAnalysisViewModelTest</code></td>
+                <td><code>TargetAnalysisViewModelTest</code> · <code>BallisticTableViewModelTest</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-002</code></td>
-                <td>Multi-Module Clean Architecture</td>
+                <td>Multi-Module Architecture and Dependency Boundaries</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>ModuleBoundaryArchitectureTest</code></td>
+                <td><code>AppModuleKoinTest</code> · <code>AppModuleRuntimeGraphTest</code> · <code>verify_module_boundaries.ps1</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-003</code></td>
-                <td>Offline-First Room Data Layer & SSOT</td>
+                <td>Offline-First Data Layer, Persistence Tiers, and Active Session Lifecycle</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>ProfileNameMigrationTest</code></td>
+                <td><code>TargetDomainStateHolderTest</code> · <code>DefaultActiveSessionRepositoryTest</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-004</code></td>
-                <td>Unit System SSOT & US-Locale Formatting</td>
+                <td>Unit System Normalization and Single Source of Truth (SSOT) Architecture</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>UnitConverterUtilTest</code></td>
+                <td><code>UnitSystemInvariantsIntegrationTest</code> · <code>UpdateUserSettingsUseCaseTest</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-005</code></td>
-                <td>Target Analysis Canvas Coordinate Transformations</td>
+                <td>Target Canvas Normalized Coordinates, Gesture Transformation, and Perspective Homography Pipeline</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>TargetImageCoordinateUtilTest</code></td>
+                <td><code>TargetImageCoordinateUtilTest</code> · <code>PerspectiveWarpUtilTest</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-006</code></td>
-                <td>Exterior Ballistics Engine & Drag Formulations</td>
+                <td>G1 Exterior Ballistics Simulation Engine and Optical Sight Height Geometry</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>BallisticTrajectoryMathTest</code></td>
+                <td><code>CalculateBallisticTrajectoryUseCaseTest</code> · <code>ResolveBallisticTrajectoryParamsUseCaseTest</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-007</code></td>
-                <td>Jetpack Navigation 3 & Scene Transitions</td>
+                <td>Jetpack Navigation 3 Type-Safe Scene Architecture and Deep Link Contracts</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>HitFactorRouteReentryTest</code></td>
+                <td><code>MainActivityViewModelTest</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-008</code></td>
-                <td>Shot Timer DSP & Acoustic Threshold Detection</td>
+                <td>Bimodal Acoustic Shot Detection and DSP Pipeline</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>ShotDetectorTest</code></td>
+                <td><code>ShotDetectorTest</code> · <code>ShotTimerViewModelTest</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-009</code></td>
-                <td>Hit Factor USPSA/IPSC Scoring Rules</td>
+                <td>Practical Shooting Hit Factor Scoring and Tactical Analytics Engine</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>HitFactorUseCasesTest</code></td>
+                <td><code>HitFactorScoreTest</code> · <code>HitFactorViewModelTest</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-010</code></td>
-                <td>Sniper Mode HUD & Real-time WEZ Solver</td>
+                <td>Sniper Mode Tactical HUD, Vector Reticle Engine, and Environmental Ballistics Physics</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>SniperBallisticsSolverTest</code></td>
+                <td><code>SniperBallisticsSolverTest</code> · <code>SniperViewModelTest</code></td>
               </tr>
             </tbody>
           </table>
@@ -1795,7 +1796,7 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
               <option value="sniper-reticle">1. Add Mil-Dot Zoom & Canvas Reticle to Sniper HUD</option>
               <option value="timer-audio">2. Fix AudioRecord Buffer Underrun in Shot Timer DSP</option>
               <option value="spanish-i18n">3. Localize Hit Factor Scoring into Spanish (es-ES)</option>
-              <option value="room-migration">4. Add Room AutoMigration for Saved Target Impact Calibration</option>
+              <option value="room-migration">4. Add Room Migration (MIGRATION_12_13) for Saved Target Profiles</option>
             </select>
           </div>
           <div class="sim-btn-group">
@@ -1926,7 +1927,7 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
             <tr>
               <td><strong>OKF Bundle Spec Gate</strong></td>
               <td><span class="cmd-badge" onclick="copyCmd('& ./scripts/agent/verify_okf.ps1')">& ./scripts/agent/verify_okf.ps1 📋</span></td>
-              <td>OKF v0.2 portable spec conformance + BallisticSpec project profile rules (title, description, tags, sources, status).</td>
+              <td>OKF v0.3 portable spec conformance + BallisticSpec project profile rules (title, description, tags, sources, status).</td>
               <td><span class="badge badge-emerald">Exit 0</span></td>
             </tr>
             <tr>
@@ -1995,7 +1996,7 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
 
   <footer>
     <div class="container">
-      <p>BallisticSpec Open Knowledge Format (OKF v0.2) Interactive Architectural Guide</p>
+      <p>BallisticSpec Open Knowledge Format (OKF v0.3) Interactive Architectural Guide</p>
       <p style="margin-top:6px;font-size:0.8rem;">Clean Architecture • Jetpack Compose Navigation 3 • 11 Operational Skills • 7 Subagent Roles</p>
     </div>
   </footer>
@@ -2133,7 +2134,7 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         name: "doc-maintainer",
         risk: "Low",
         skills: "data-layer, mvi-architecture, ui-navigation",
-        scope: "Owns docs/, .agents/skills/, .agents/subagents/, host adapters (AGENTS.md, CLAUDE.md), llms.txt, and scripts/agent/. Application Kotlin, XML, Gradle files, and schemas remain read-only.",
+        scope: "Owns docs/, .agents/skills/, .agents/subagents/, host adapters (AGENTS.md, CLAUDE.md, GEMINI.md, .github/copilot-instructions.md), llms.txt, and scripts/agent/. Application Kotlin, XML, Gradle files, and schemas remain read-only.",
         gates: "verify_docs.ps1; test_agent_tools.ps1 for helper edits.",
         concurrency: "Strictly 1 writer at a time. Read-only audit mode permitted anytime."
       },
@@ -2150,9 +2151,9 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         id: "ballistics-math-auditor",
         name: "ballistics-math-auditor",
         risk: "High",
-        skills: "ballistic-table, sniper-mode, hit-factor",
+        skills: "ballistic-table, sniper-mode, target-analysis",
         scope: "Numerical solvers (RK4 / Euler), G1/G7 drag functions, Coriolis/Eötvös, acoustic peak detection algorithms, physics consistency.",
-        gates: "math_case_matrix.py, numerical benchmarks against JBM reference tables.",
+        gates: "specified numerical benchmark or NOT_RUN; pinned reference evidence in docs/audits/math/.",
         concurrency: "Read-only verification or targeted math module repair."
       },
       {
@@ -2215,9 +2216,9 @@ intents:
         title: "llms.txt: Multi-Module Clean Architecture Index",
         badge: "Module Map",
         icon: "🗺",
-        desc: "Exhaustive index of every Gradle module in BallisticSpec. Parity is strictly checked against settings.gradle.kts to guarantee zero undocumented module sprawl.",
-        meta: "<strong>Verified by:</strong> verify_docs.ps1 (Compares settings.gradle.kts include() entries with llms.txt regex)<br><strong>Layers:</strong> :app -> :feature:*:impl -> :feature:*:api -> :core:*",
-        codeTitle: "llms.txt Structure",
+        desc: "Exhaustive index of all 22 Gradle modules in BallisticSpec. Parity is strictly checked against settings.gradle.kts to guarantee zero undocumented module sprawl.",
+        meta: "<strong>Verified by:</strong> verify_docs.ps1 (Compares settings.gradle.kts include() entries with llms.txt)<br><strong>Layers:</strong> :app -> :feature:*:impl -> :feature:*:api -> :core:*",
+        codeTitle: "llms.txt Modules (22)",
         code: `## Modules
 - :app
 - :core:common
@@ -2227,23 +2228,37 @@ intents:
 - :core:model
 - :core:navigation
 - :core:ui
+- :feature:target:api
+- :feature:target:impl
 - :feature:ballistics:api
 - :feature:ballistics:impl
+- :feature:shottimer:api
+- :feature:shottimer:impl
+- :feature:hitfactor:api
+- :feature:hitfactor:impl
+- :feature:favorites:api
+- :feature:favorites:impl
 - :feature:sniper:api
-- :feature:sniper:impl`
+- :feature:sniper:impl
+- :feature:settings:api
+- :feature:settings:impl`
       },
       "claude-md": {
-        title: "Portable Host Adapters (CLAUDE.md / copilot-instructions.md)",
+        title: "Portable Host Adapters (CLAUDE.md / GEMINI.md / Copilot)",
         badge: "Cross-LLM Portability",
         icon: "🔄",
         desc: "Ensures any coding assistant (Antigravity, Claude Code, GitHub Copilot, Codex) operates with identical subagent roles, risk thresholds, and verification gates.",
         meta: "<strong>Rule:</strong> verify_docs.ps1 parses all adapter files and asserts that all 7 subagents are enumerated without drift.",
-        codeTitle: "CLAUDE.md Role Parity Table",
-        code: `| Role | Specification | Applicable Gate |
-| :--- | :--- | :--- |
-| doc-maintainer | .agents/subagents/doc-maintainer.md | verify_docs.ps1 |
-| test-engineer | .agents/subagents/test-engineer.md | run_test.ps1 |
-| qa-inspector | .agents/subagents/qa-inspector.md | dump_ui.ps1 |`
+        codeTitle: "GEMINI.md Roles Registry",
+        code: `## Roles
+
+- [doc-maintainer](./.agents/subagents/doc-maintainer.md)
+- [test-engineer](./.agents/subagents/test-engineer.md)
+- [qa-inspector](./.agents/subagents/qa-inspector.md)
+- [ballistics-math-auditor](./.agents/subagents/ballistics-math-auditor.md)
+- [localization-specialist](./.agents/subagents/localization-specialist.md)
+- [artemis-runner](./.agents/subagents/artemis-runner.md)
+- [android-ui-designer](./.agents/subagents/android-ui-designer.md)`
       },
       "skill-sniper": {
         title: "Skill: sniper-mode",
@@ -2260,12 +2275,72 @@ description: Use when changing the Sniper Mode HUD, solver interfaces, reticle p
 - **Modules & Package:** :feature:sniper:api, :feature:sniper:impl, :core:domain
 - **Contracts:** Read OKF contract docs/features/sniper-mode.md`
       },
+      "skill-ballistics": {
+        title: "Skill: ballistic-table",
+        badge: "Feature Skill",
+        icon: "📐",
+        desc: "Operational entry point for the G1-scaled Ballistic Trajectory Table, exterior trajectory calculations, ammo presets, and local table unit overrides.",
+        meta: "<strong>Modules:</strong> :feature:ballistics:api, :feature:ballistics:impl, :core:domain<br><strong>Contract:</strong> docs/features/ballistic-table.md<br><strong>Gate:</strong> run_test.ps1 -Class BallisticTrajectoryMathTest -q",
+        codeTitle: ".agents/skills/ballistic-table/SKILL.md",
+        code: `---
+name: ballistic-table
+description: Use when changing the Ballistic Trajectory Table, exterior trajectory calculations, ammo presets, or local table unit overrides.
+---
+# ballistic-table
+- **Modules & Package:** :feature:ballistics:api, :feature:ballistics:impl, :core:domain
+- **Action Constraints:** Keep table overrides local; normalize velocity by declared unit; do not imply a sniper-solver contract.`
+      },
+      "skill-timer": {
+        title: "Skill: shot-timer",
+        badge: "Feature Skill",
+        icon: "⏱",
+        desc: "Operational entry point for acoustic shot detection, AudioCaptureManager PCM fallback lifecycle, split timing, drills, and timer history.",
+        meta: "<strong>Modules:</strong> :feature:shottimer:api, :feature:shottimer:impl<br><strong>Contract:</strong> docs/features/shot-timer.md<br><strong>Gate:</strong> run_test.ps1 -Class ShotDetectorTest -q",
+        codeTitle: ".agents/skills/shot-timer/SKILL.md",
+        code: `---
+name: shot-timer
+description: Use when changing acoustic shot detection, recording lifecycle, split timing, drills, or timer history.
+---
+# shot-timer
+- **Modules & Package:** :feature:shottimer:api, :feature:shottimer:impl
+- **Action Constraints:** Preserve recording/service cleanup, monotonic timing, audio-format fallback, and timer-to-scoring payload handoff.`
+      },
+      "skill-target": {
+        title: "Skill: target-analysis",
+        badge: "Feature Skill",
+        icon: "🖼",
+        desc: "Operational entry point for target-photo workflows, calibration, impact marking, perspective crop homography, and dispersion statistics.",
+        meta: "<strong>Modules:</strong> :feature:target:api, :feature:target:impl<br><strong>Contract:</strong> docs/features/target-analysis.md<br><strong>Gate:</strong> run_test.ps1 -Class TargetAnalysisViewModelTest -q",
+        codeTitle: ".agents/skills/target-analysis/SKILL.md",
+        code: `---
+name: target-analysis
+description: Use when changing target-photo workflows, calibration, impact marking, perspective crop, or dispersion statistics.
+---
+# target-analysis
+- **Modules & Package:** :feature:target:api, :feature:target:impl
+- **Action Constraints:** Preserve image/display coordinate conversions and current mode/dirty state.`
+      },
+      "skill-mvi": {
+        title: "Skill: mvi-architecture",
+        badge: "Architecture Skill",
+        icon: "🏛",
+        desc: "Governs immutable UiState/UiAction contracts, StateFlow exposure with explicit backing fields, domain use cases, and Koin DI module boundaries.",
+        meta: "<strong>Modules:</strong> :feature:*:impl, :core:domain, :core:model, :core:ui, :app<br><strong>Contract:</strong> docs/architecture/mvi-architecture.md<br><strong>Assembly:</strong> app/src/main/java/com/eli/ballisticspec/AppModule.kt",
+        codeTitle: ".agents/skills/mvi-architecture/SKILL.md",
+        code: `---
+name: mvi-architecture
+description: Use when creating or changing a ViewModel, UiState/UiAction contract, StateFlow exposure, one-off UI messages, domain use cases, Koin modules, or Gradle module dependency edges.
+---
+# mvi-architecture
+- Keep ViewModels below 450 lines by delegating to focused handlers or domain use cases.
+- Depend on core:domain interfaces; production features exclude core:data.`
+      },
       "role-doc": {
         title: "Subagent: doc-maintainer",
         badge: "Documentation Guardian",
         icon: "📝",
-        desc: "Specialized agent dedicated to maintaining docs/, .agents/skills/, .agents/subagents/, schemas, and scripts/agent/ helper tools.",
-        meta: "<strong>Risk:</strong> Low<br><strong>Scope:</strong> Read-only on production Kotlin, XML, and Gradle files.<br><strong>Gate:</strong> verify_docs.ps1, test_agent_tools.ps1<br><strong>Discipline:</strong> 3 attempts max on a repair hypothesis. Never restore whole files or wipe worktree.",
+        desc: "Specialized agent dedicated to maintaining docs/, .agents/skills/, .agents/subagents/, and scripts/agent/ helper tools (application Kotlin, XML, Gradle, and Room schemas remain read-only).",
+        meta: "<strong>Risk:</strong> Low<br><strong>Scope:</strong> Read-only on production Kotlin, XML, Gradle, and Room schemas.<br><strong>Gate:</strong> verify_docs.ps1, test_agent_tools.ps1<br><strong>Discipline:</strong> 3 attempts max on a repair hypothesis. Never restore whole files or wipe worktree.",
         codeTitle: ".agents/subagents/doc-maintainer.md",
         code: `role_id: doc-maintainer
 risk: low
@@ -2275,29 +2350,124 @@ Read the shared workflow docs/agent-workflows.md.
 Inherit host model; this role does not register tools or grant permissions.
 Application Kotlin, XML, Gradle files, and schemas remain read-only during documentation work.`
       },
+      "role-ui": {
+        title: "Subagent: android-ui-designer",
+        badge: "UI & Design Persona",
+        icon: "🎨",
+        desc: "Owns Jetpack Compose screens, core/designsystem tokens, and core/ui widgets; hands off newly minted user-visible string keys to localization-specialist via the parent.",
+        meta: "<strong>Risk:</strong> Medium<br><strong>Skills:</strong> design-system, ui-navigation<br><strong>Gates:</strong> render_all_previews.ps1, verify_strings.ps1, verify_docs.ps1",
+        codeTitle: ".agents/subagents/android-ui-designer.md",
+        code: `# Role: android-ui-designer
+role_id: android-ui-designer
+risk: medium
+project_skills: design-system, ui-navigation
+
+- Reuse centralized resources; never hardcode user-visible strings.
+- Inspect fresh build/previews/run-<guid>/ PNGs across Compact, Expanded, Dark, Font Scaling/RTL.`
+      },
+      "role-math": {
+        title: "Subagent: ballistics-math-auditor",
+        badge: "High-Risk Math Persona",
+        icon: "🧮",
+        desc: "Audits and verifies numerical solvers, physical unit conversion boundaries, and acoustics/scoring math against pinned benchmark evidence.",
+        meta: "<strong>Risk:</strong> High<br><strong>Skills:</strong> ballistic-table, sniper-mode, target-analysis<br><strong>Evidence:</strong> docs/audits/math/report.md",
+        codeTitle: ".agents/subagents/ballistics-math-auditor.md",
+        code: `# Role: ballistics-math-auditor
+role_id: ballistics-math-auditor
+risk: high
+project_skills: ballistic-table, sniper-mode, target-analysis
+
+- Never change trajectory math without pinned reference benchmark evidence.
+- Execute specified benchmark through run_test.ps1; report NOT_RUN if unavailable.`
+      },
+      "role-qa": {
+        title: "Subagent: qa-inspector",
+        badge: "Device & DB Verification",
+        icon: "📱",
+        desc: "Performs non-blind ADB UI inspection using semantic hierarchy bounds and non-destructive SQLite snapshot queries.",
+        meta: "<strong>Risk:</strong> Low<br><strong>Skills:</strong> ui-navigation<br><strong>Gates:</strong> dump_ui.ps1, tap_and_capture.ps1, query_db.ps1",
+        codeTitle: ".agents/subagents/qa-inspector.md",
+        code: `# Role: qa-inspector
+role_id: qa-inspector
+risk: low
+project_skills: ui-navigation
+
+- Run & ./scripts/agent/dump_ui.ps1 -Filter 'visible text' (matches rendered text, not resource keys).
+- Use query_db.ps1 only with consistent snapshot or on-device SQLite backup.`
+      },
+      "role-test": {
+        title: "Subagent: test-engineer",
+        badge: "Verification Persona",
+        icon: "🧪",
+        desc: "Owns src/test/ and src/androidTest/ suites with deterministic fakes and class-filtered hermetic execution.",
+        meta: "<strong>Risk:</strong> Medium<br><strong>Skills:</strong> mvi-architecture<br><strong>Gates:</strong> run_test.ps1 -Class SniperBallisticsSolverTest -q (filtered unit or instrumentation runs)",
+        codeTitle: ".agents/subagents/test-engineer.md",
+        code: `# Role: test-engineer
+role_id: test-engineer
+risk: medium
+project_skills: mvi-architecture
+
+- Use & ./scripts/agent/run_test.ps1 -Class <ClassName> -q for unit tests.
+- Never run unfiltered Gradle tests; report unavailable environments separately.`
+      },
       "okf-features": {
         title: "docs/features/: Curated Feature Contracts",
         badge: "SSOT Contracts",
         icon: "📑",
         desc: "Markdown concepts describing shipped functionality, physical formulas, constraints, and open gap items (APP-* register).",
-        meta: "<strong>Frontmatter:</strong> type: Feature, title, description, tags, sources, status: stable|draft|deprecated<br><strong>Impact check:</strong> Git source-impact flags when cited code changes without concept edits.",
+        meta: "<strong>Frontmatter:</strong> type: Feature Contract, title, description, tags, sources, status: stable|draft|deprecated<br><strong>Impact check:</strong> Git source-impact flags when cited code changes without concept edits.",
         codeTitle: "docs/features/ballistic-table.md",
         code: `---
-type: Feature
-title: Ballistic Trajectory Table
-description: Trajectory calculations, G1-scaled trajectory table, and local unit overrides.
-tags: [ballistics, trajectory, exterior-ballistics]
+type: Feature Contract
+title: Ballistic trajectory table
+description: Describes the shipped G1-scaled trajectory table and its unit boundaries.
+tags: [ballistics, trajectory, units]
 sources:
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateTrajectoryUseCase.kt
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateBallisticTrajectoryUseCase.kt
 status: stable
 ---`
+      },
+      "okf-adrs": {
+        title: "docs/architecture/: ADRs & Guides",
+        badge: "Architecture SSOT",
+        icon: "📚",
+        desc: "Ten accepted Architecture Decision Records (ADR-001 through ADR-010) plus cross-cutting guides for MVI, Navigation3, data persistence, design system, units, and the APP-01..APP-20 register.",
+        meta: "<strong>Index:</strong> docs/architecture/index.md<br><strong>Status Register:</strong> docs/architecture/implementation-status.md (APP-01..APP-20)",
+        codeTitle: "docs/architecture/index.md Excerpt",
+        code: `## Architecture Decision
+- ADR-001-mvi-architecture.md: MVI Architecture & Mandatory Domain Layer
+- ADR-003-data-layer.md: Offline-First Data Layer & Active Session Lifecycle
+- ADR-006-ballistics-engine.md: G1 Exterior Ballistics Engine & Sight Height
+- ADR-008-shot-timer-dsp.md: Bimodal Acoustic Shot Detection & DSP Pipeline
+- ADR-010-sniper-mode.md: Sniper Mode Tactical HUD, Vector Reticle & Physics`
+      },
+      "okf-audits": {
+        title: "docs/audits/math/: Scientific Audit Packet",
+        badge: "Pinned Math Evidence",
+        icon: "🔬",
+        desc: "Frozen scientific audit packet containing numerical reports, pinned reference runs, and build source-scan integrity scripts.",
+        meta: "<strong>Entry Docs:</strong> docs/audits/math/report.md, docs/audits/math/evidence.md, docs/audits/math/index.md<br><strong>Policy:</strong> Read via Select-String + bounded ranges; never modify frozen math packets in doc tasks.",
+        codeTitle: "Pinned Integrity & Scan Check",
+        code: `# Read-only coherence check (never publish or renew snapshot during doc edits):
+.\.venv-docs\Scripts\python.exe -B docs/audits/math/build_source_scan.py --check-current`
+      },
+      "okf-profile": {
+        title: "docs/okf-profile.md: Portable Spec vs Project Profile",
+        badge: "OKF v0.3 Policy",
+        icon: "⚖",
+        desc: "Defines BallisticSpec's OKF v0.3 bundle ownership, strict portable spec checks versus checkout project-profile rules, and the Agent Skills Router budget.",
+        meta: "<strong>Spec Version:</strong> OKF v0.3 (scripts/okf/vendor/v03/SPEC.md)<br><strong>CLI:</strong> scripts/okf/okf.py, scripts/agent/verify_okf.ps1",
+        codeTitle: "Validation Tiers in docs/okf-profile.md",
+        code: `- Portable Core: requires YAML type; root index.md declares okf_version: '0.3'.
+- Project Profile: adds title, one-sentence description, tags, live sources, status (stable|draft|deprecated).
+- Skill Router Budget: each SKILL.md <= 500 lines and <= 5,000 estimated tokens.`
       },
       "gate-verify-docs": {
         title: "scripts/agent/verify_docs.ps1",
         badge: "Master Linter",
         icon: "🛡",
-        desc: "The primary 8-point automated gate validating all documents, local reference targets, Android string resources, ADR test existence, skill/role registries, and app metadata parity.",
-        meta: "<strong>Execution:</strong> & ./scripts/agent/verify_docs.ps1<br><strong>Key Checks:</strong><br>1. UTF-8 no BOM & no control chars/mojibake<br>2. Local Markdown links & anchor exact casing<br>3. R.string.* keys against strings.xml<br>4. -Class &lt;Name&gt; test references in ADRs against actual test files<br>5. documentation.psd1 manifest parity with .agents/skills & subagents<br>6. Deep links parity with AppScreenNavigation.kt",
+        desc: "The primary automated gate validating all documents, local reference targets, Android string resources, ADR test existence, skill/role registries, OKF checks, HTML guide selectors, and app metadata parity.",
+        meta: "<strong>Execution:</strong> & ./scripts/agent/verify_docs.ps1<br><strong>Key Checks:</strong><br>1. UTF-8 no BOM & no control chars/mojibake<br>2. Local Markdown links & anchor exact casing<br>3. R.string.* keys against strings.xml<br>4. -Class &lt;Name&gt; test references in ADRs against actual test files<br>5. documentation.psd1 manifest parity with .agents/skills & subagents<br>6. Deep links parity with AppScreenNavigation.kt & OKF v0.3 + HTML guides",
         codeTitle: "verify_docs.ps1 Check Excerpt",
         code: `$resourceMap = Get-ResourceMap 'core/common/src/main/res/values/strings.xml'
 foreach ($doc in $documents) {
@@ -2308,6 +2478,44 @@ foreach ($doc in $documents) {
         }
     }
 }`
+      },
+      "gate-verify-okf": {
+        title: "scripts/agent/verify_okf.ps1",
+        badge: "OKF Schema & Index Gate",
+        icon: "🔍",
+        desc: "Runs BallisticSpec's Python OKF v0.3 validator, strict pinned upstream validator, index determinism check, and HTML guide path/selector inventory checks.",
+        meta: "<strong>Execution:</strong> & ./scripts/agent/verify_okf.ps1 (run automatically inside verify_docs.ps1)<br><strong>Environment:</strong> .venv-docs Python 3.13+ with PyYAML 6.0.3",
+        codeTitle: "OKF v0.3 CLI Commands",
+        code: `.\.venv-docs\Scripts\python.exe -B scripts/okf/okf.py check --bundle docs --profile spec --format json
+.\.venv-docs\Scripts\python.exe -B scripts/okf/okf.py check --bundle docs --profile project --format json
+.\.venv-docs\Scripts\python.exe -B scripts/okf/okf.py upstream-check --bundle docs --strict --format json`
+      },
+      "gate-run-test": {
+        title: "scripts/agent/run_test.ps1",
+        badge: "Hermetic Test Harness",
+        icon: "⚡",
+        desc: "Executes class-filtered unit or instrumentation Gradle tests with console logging and supports -Plan dry-run inspection without launching Gradle.",
+        meta: "<strong>Unit:</strong> & ./scripts/agent/run_test.ps1 -Class SniperBallisticsSolverTest -q<br><strong>Instrumentation:</strong> -Kind instrumentation -Module :app -Class &lt;FQCN&gt; -q",
+        codeTitle: "Hermetic Test Commands",
+        code: `# Unit test examples
+& ./scripts/agent/run_test.ps1 -Class BallisticTrajectoryMathTest -q
+& ./scripts/agent/run_test.ps1 -Class TargetDatabaseMigrationTest -q
+
+# Dry-run routing plan (no Gradle launch)
+& ./scripts/agent/run_test.ps1 -Class ShotDetectorTest -Plan`
+      },
+      "gate-preview": {
+        title: "scripts/agent/render_all_previews.ps1",
+        badge: "Visual Preview Harness",
+        icon: "🖼",
+        desc: "Renders Compose @Preview functions headlessly via Android CLI to PNGs and an HTML gallery for multi-configuration visual verification.",
+        meta: "<strong>Execution:</strong> & ./scripts/agent/render_all_previews.ps1 -TargetModule :feature:sniper:impl<br><strong>Policy:</strong> docs/agent-workflows.md#compose-ui-preview-verification",
+        codeTitle: "Preview Inspection Permutations",
+        code: `Inspect fresh build/previews/run-<guid>/ PNGs for modified composables across:
+1. Compact (360dp)
+2. Expanded (840dp+ / Landscape HUD)
+3. Dark Theme
+4. Font Scaling (1.5x-2.0x) / RTL`
       }
     };
 
@@ -2336,7 +2544,7 @@ foreach ($doc in $documents) {
         {
           index: 1,
           title: "User Rules & Operational Manual",
-          source: "C:/Users/.../AGENTS.md & GEMINI.md",
+          source: "<repo-root>/AGENTS.md & GEMINI.md",
           timing: "Pre-Prompt (Injected via <user_rules>)",
           tokenCost: 1100,
           naiveCost: 1100,
@@ -2408,12 +2616,12 @@ description: Use when changing the Sniper Mode HUD, solver interfaces, reticle p
           timing: "Contract Verification (Before Code)",
           tokenCost: 650,
           naiveCost: 35000,
-          rationale: "Follows the link from SKILL.md. Grounded in docs/ (SSOT). Verifies shipped behavior, open gaps (APP-10), and cited sources before touching any Kotlin code.",
+          rationale: "Follows the link from SKILL.md. Grounded in docs/ (SSOT). Verifies shipped behavior, open gaps (APP-07), and cited sources before touching any Kotlin code.",
           failure: "If code is read before the contract, the agent hallucinates requirements, invents unsupported reticle math, or misses RTL layout constraints.",
           snippetType: "OKF Concept Document",
           snippet: `---
-type: Feature
-title: Sniper Mode HUD
+type: Feature Contract
+title: Sniper Mode
 sources:
   - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt
 status: stable
@@ -2442,21 +2650,22 @@ Handoff: Newly minted user-visible strings must be handed off to localization-sp
         {
           index: 7,
           title: "Two-Phase PSI Symbolic Code",
-          source: "JetBrains PSI: SniperCanvasReticle.kt",
+          source: "JetBrains PSI: feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt",
           timing: "Targeted Code Edit (Zero-Grep Protocol)",
           tokenCost: 480,
           naiveCost: 62000,
-          rationale: "Serena Phase 1 (overview) -> Phase 2 (exact function body). Loads only the 40 lines of SniperReticleCanvas without dumping the 1,500-line file!",
+          rationale: "Serena Phase 1 (overview) -> Phase 2 (exact function body). Loads only ReticleCanvasView without dumping unrelated file code!",
           failure: "Naïve agents dump whole source files, consuming 60,000+ tokens and blowing context. Serena injects only the exact function modified.",
           snippetType: "PSI Symbol Retrieval Result",
-          snippet: `>> CALL: jet_brains_find_symbol(name="SniperReticleCanvas", include_body=true)
+          snippet: `>> CALL: jet_brains_find_symbol(name_path_pattern="ReticleCanvasView", include_body=true)
 << RESULT:
 @Composable
-fun SniperReticleCanvas(
-    state: ReticleState,
+fun ReticleCanvasView(
+    reticle: ReticleDefinition,
+    solution: SniperFiringSolution?,
     modifier: Modifier = Modifier
 ) {
-    // Exact 35 lines of canvas gesture and drawing logic
+    // Bounded ReticleCanvasView body with reticlePinchPanAndReset gestures
 }`
         }
       ],
@@ -2529,10 +2738,10 @@ NEVER run unfiltered Gradle test tasks.`
           timing: "Contract Verification",
           tokenCost: 620,
           naiveCost: 32000,
-          rationale: "Reads ADR-008-shot-timer-dsp.md. Understands the threshold multiplier formula before inspecting code.",
-          failure: "Agent rewrites detection math with arbitrary numbers, failing benchmark regressions.",
-          snippetType: "ADR-008 Excerpt",
-          snippet: `Minimum buffer multiplier = max(AudioRecord.getMinBufferSize(...) * 2, 4096)`
+          rationale: "Reads docs/features/shot-timer.md and docs/architecture/ADR-008-shot-timer-dsp.md. Confirms Float/16-bit PCM fallback, ShotTimerService lifecycle, and no in-process FGS fallback before inspecting code.",
+          failure: "Agent introduces an unsupported in-process capture fallback or breaks delivered-frame continuity.",
+          snippetType: "ADR-008 & Contract Excerpt",
+          snippet: `Recording uses Float PCM with 16-bit fallback inside ShotTimerService; no in-process fallback on FGS failure.`
         },
         {
           index: 6,
@@ -2549,14 +2758,14 @@ NEVER run unfiltered Gradle test tasks.`
         {
           index: 7,
           title: "Two-Phase PSI Symbolic Code",
-          source: "JetBrains PSI: AudioRecordProvider.kt",
+          source: "JetBrains PSI: feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/AudioCaptureManager.kt",
           timing: "Targeted Code Edit",
           tokenCost: 390,
           naiveCost: 45000,
-          rationale: "Loads only startRecording() and createAudioRecord() functions via PSI.",
-          failure: "Dumping entire 900-line AudioRecordProvider wastes 40,000 tokens.",
+          rationale: "Loads only startCapture(scope: CoroutineScope): Boolean via PSI (Float PCM with 16-bit fallback inside ShotTimerService).",
+          failure: "Dumping the entire AudioCaptureManager.kt file wastes tokens and context.",
           snippetType: "Symbol Code",
-          snippet: `fun createAudioRecord(sampleRate: Int): AudioRecord = ...`
+          snippet: `fun startCapture(scope: CoroutineScope): Boolean`
         }
       ],
       i18n: [
@@ -2623,11 +2832,11 @@ NEVER run unfiltered Gradle test tasks.`
         {
           index: 5,
           title: "Curated OKF Contract Grounding",
-          source: "docs/architecture/design-system.md#strings",
+          source: "docs/architecture/design-system.md#localization-boundaries",
           timing: "Contract Verification",
           tokenCost: 540,
           naiveCost: 24000,
-          rationale: "Verifies type-safe format args (%1$s, %1$d) policy.",
+          rationale: "Verifies type-safe format args (%1$s, %1$d, %1$.4f) and Locale.US policy.",
           failure: "Missing format specifiers crashes Android formatting at runtime.",
           snippetType: "Contract Spec",
           snippet: `All locale variants must preserve exact format argument types and counts.`
@@ -2651,10 +2860,10 @@ NEVER run unfiltered Gradle test tasks.`
           timing: "Targeted File Edit",
           tokenCost: 320,
           naiveCost: 12000,
-          rationale: "Appends only the translated keys matching values/strings.xml.",
+          rationale: "Appends only the translated keys matching core/common/src/main/res/values/strings.xml.",
           failure: "Overwriting whole file destroys existing translations.",
           snippetType: "XML Snippet",
-          snippet: `<string name="hitfactor_score">Puntuación: %1$d | Factor: %2$.4f</string>`
+          snippet: `<string name="hit_factor_title">Puntuación Hit Factor</string>\n<string name="shot_timer_hf_result">Hit Factor (HF): %1$.4f</string>`
         }
       ],
       db: [
@@ -2713,10 +2922,10 @@ NEVER run unfiltered Gradle test tasks.`
           timing: "Intent Matching",
           tokenCost: 220,
           naiveCost: 19000,
-          rationale: "Matches data-layer skill. Injects SSOT rule: Room is single source of truth; schema export required.",
-          failure: "Agent forgets to export schema or misses AutoMigration annotation.",
+          rationale: "Matches data-layer skill. Injects SSOT rule: Room is single source of truth; schema export and explicit Migration(X, Y) required.",
+          failure: "Agent forgets to export schema or misses explicit Migration(X, Y) from preserved baseline 12.",
           snippetType: "SKILL.md",
-          snippet: `name: data-layer\nConstraints: Room DB is Single Source of Truth; export schema to schemas/`
+          snippet: `name: data-layer\nConstraints: Room DB is Single Source of Truth; export schema under core/data/schemas/`
         },
         {
           index: 5,
@@ -2726,9 +2935,9 @@ NEVER run unfiltered Gradle test tasks.`
           tokenCost: 610,
           naiveCost: 28000,
           rationale: "Reads ADR-003-data-layer.md for offline-first migration protocol.",
-          failure: "Agent writes destructive migration instead of non-destructive default values.",
+          failure: "Agent writes destructive migration instead of non-destructive explicit Migration(12, 13).",
           snippetType: "ADR-003 Excerpt",
-          snippet: `Database versioning policy: every entity change requires schema export + MigrationTestHelper test.`
+          snippet: `Schema 12 is the preserved baseline; version 13 migrates explicitly via MIGRATION_12_13 while keeping destructive fallback bounded to 1-11.`
         },
         {
           index: 6,
@@ -2745,14 +2954,14 @@ NEVER run unfiltered Gradle test tasks.`
         {
           index: 7,
           title: "Two-Phase PSI Symbolic Code",
-          source: "JetBrains PSI: AppDatabase.kt",
+          source: "JetBrains PSI: core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt",
           timing: "Targeted Code Edit",
           tokenCost: 380,
           naiveCost: 38000,
-          rationale: "Loads only @Database declaration to increment version and add AutoMigration.",
+          rationale: "Loads only TargetDatabase declaration to increment version, export schema, and inspect MIGRATION_12_13.",
           failure: "Reading all entity files consumes 35,000+ unnecessary tokens.",
           snippetType: "Symbol Code",
-          snippet: `@Database(version = 4, autoMigrations = [AutoMigration(from = 3, to = 4)])`
+          snippet: `@Database(entities = [TargetAnalysisEntity::class, ...], version = 13, exportSchema = true)`
         }
       ]
     };
@@ -2934,15 +3143,15 @@ NEVER run unfiltered Gradle test tasks.`
           title: "Two-Phase Symbolic Retrieval",
           desc: "Agent follows SERENA-HEADROOM-PROTOCOL. Never greps whole codebase. Uses JetBrains PSI index to locate symbols and modify exact bodies.",
           actions: [
-            "Phase 1: jet_brains_get_symbols_overview on SniperCanvasReticle.kt",
-            "Phase 2: jet_brains_find_symbol on ReticleGestureModifier (include_body=true)",
-            "Implements pinch-to-zoom gesture with Compose PointerInputScope"
+            "Phase 1: jet_brains_get_symbols_overview on feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt",
+            "Phase 2: jet_brains_find_symbol on ReticleCanvasView (include_body=true)",
+            "Updates pinch-to-zoom and pan behavior via reticlePinchPanAndReset"
           ],
           codeTitle: "psi-symbol-navigation.log",
-          code: `>> CALL: jet_brains_get_symbols_overview(file="SniperCanvasReticle.kt")
-<< RESULT: Declared: fun SniperReticleCanvas(...), class ReticleState
->> CALL: jet_brains_find_symbol(name="SniperReticleCanvas", include_body=true)
-[Edit Applied] Added PointerInputScope.detectTransformGestures with zoom clamp`
+          code: `>> CALL: jet_brains_get_symbols_overview(relative_path="feature/sniper/impl/.../ReticleCanvasView.kt")
+<< RESULT: Declared: fun ReticleCanvasView(reticle: ReticleDefinition, solution: SniperFiringSolution?, modifier: Modifier = Modifier, ...)
+>> CALL: jet_brains_find_symbol(name_path_pattern="ReticleCanvasView", include_body=true)
+[Edit Applied] Updated ReticleCanvasView zoom/pan bounds with reticlePinchPanAndReset`
         },
         {
           phase: "Phase 5: Verification Gates",
@@ -2974,7 +3183,7 @@ Visual check: Compact (360dp), Dark Theme, RTL alignment verified.`
           ],
           codeTitle: "final-gate-output.txt",
           code: `PS> & ./scripts/agent/verify_docs.ps1
-Docs: 48; references: 312; explicit resources: 184; test files: 10; modules: 12
+Docs: 3055; references: 2672; explicit resources: 224; referenced test files: 18; modules: 22; roles: 7
 PASS: verify_docs gate passed cleanly with 0 errors.
 
 Task completed with full evidence and zero regressions.`
@@ -2995,11 +3204,11 @@ Task completed with full evidence and zero regressions.`
           phase: "Phase 2: Skill & Contract Lookup",
           badge: "Contract Lookup",
           title: "Read docs/features/shot-timer.md",
-          desc: "Identifies required monotonic timing (System.nanoTime) and fallback sample rates (PCM 16-bit 44.1kHz vs 48kHz).",
-          actions: ["Reads docs/features/shot-timer.md", "Reads ADR-008-shot-timer-dsp.md"],
+          desc: "Identifies Float PCM with 16-bit fallback inside ShotTimerService, monotonic timing, and no in-process capture fallback on FGS failure.",
+          actions: ["Reads docs/features/shot-timer.md", "Reads docs/architecture/ADR-008-shot-timer-dsp.md"],
           codeTitle: "contract.md",
-          code: `- Preserve recording/service cleanup
-- Fallback buffer size must calculate minBufferSize * 2 for low-end hardware`
+          code: `- Recording uses Float PCM with 16-bit fallback inside ShotTimerService
+- No in-process audio-capture fallback if foreground-service start fails`
         },
         {
           phase: "Phase 3: Role Delegation",
@@ -3013,11 +3222,11 @@ Task completed with full evidence and zero regressions.`
         {
           phase: "Phase 4: PSI Navigation & Code Modification",
           badge: "Serena Protocol",
-          title: "Modify AudioRecord Lifecycle off Main Thread",
-          desc: "Locates AudioRecordProvider via JetBrains PSI symbol search.",
-          actions: ["Replaces buffer allocation with fallback query", "Wraps in CoroutineScope(Dispatchers.IO)"],
+          title: "Modify AudioCaptureManager Capture Loop off Main Thread",
+          desc: "Locates AudioCaptureManager via JetBrains PSI symbol search in feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/AudioCaptureManager.kt.",
+          actions: ["Retrieves AudioCaptureManager/startCapture body on dedicated single-thread executor", "Preserves Float PCM -> 16-bit PCM fallback and delivered-frame epoch continuity"],
           codeTitle: "diff.kt",
-          code: `val bufferSize = maxOf(AudioRecord.getMinBufferSize(sampleRate, channelConfig, audioFormat) * 2, 4096)`
+          code: `val bufferSize = maxOf(minBufferSize, nativeBurstFrames * if (encoding == AudioFormat.ENCODING_PCM_FLOAT) 4 else 2 * 2)`
         },
         {
           phase: "Phase 5: Verification Gates",
@@ -3026,7 +3235,7 @@ Task completed with full evidence and zero regressions.`
           desc: "Executes unit tests against synthetic audio frames.",
           actions: ["& ./scripts/agent/run_test.ps1 -Class ShotDetectorTest -q -> PASS"],
           codeTitle: "test-run.log",
-          code: `PASS: ShotDetectorTest (12 test cases, 0 buffer drops)`
+          code: `PASS: ShotDetectorTest (hermetic audio & continuity checks passed)`
         },
         {
           phase: "Phase 6: PR Impact & Final Gate",
@@ -3035,7 +3244,7 @@ Task completed with full evidence and zero regressions.`
           desc: "Documentation gate passes with 0 errors.",
           actions: ["& ./scripts/agent/verify_docs.ps1 -> PASS"],
           codeTitle: "verify.log",
-          code: `Docs: 48; references: 312; explicit resources: 184. PASS.`
+          code: `Docs: 3055; references: 2672; explicit resources: 224; referenced test files: 18; modules: 22; roles: 7. PASS.`
         }
       ],
       "spanish-i18n": [
@@ -3053,9 +3262,9 @@ Task completed with full evidence and zero regressions.`
           badge: "Contract Lookup",
           title: "Review Centralized String Architecture",
           desc: "All strings live strictly in core/common/src/main/res/values/strings.xml. Features never define private strings.",
-          actions: ["Reads docs/architecture/design-system.md#strings", "Checks format args"],
+          actions: ["Reads docs/architecture/design-system.md#localization-boundaries", "Checks format args"],
           codeTitle: "strings.xml",
-          code: `<string name="hitfactor_score_format">Puntaje: %1$d | Factor: %2$.4f</string>`
+          code: `<string name="shot_timer_hf_result">Hit Factor (HF): %1$.4f</string>`
         },
         {
           phase: "Phase 3: Role Delegation",
@@ -3069,11 +3278,11 @@ Task completed with full evidence and zero regressions.`
         {
           phase: "Phase 4: String Translation & Parity Sync",
           badge: "File Edit",
-          title: "Update values-es/strings.xml",
+          title: "Update core/common/src/main/res/values-es/strings.xml",
           desc: "Matches exact string keys and argument specifiers.",
-          actions: ["Preserves %1$d, %2$.4f format specifiers", "Writes clean UTF-8 without BOM"],
+          actions: ["Preserves %1$.4f format specifier", "Writes clean UTF-8 without BOM"],
           codeTitle: "values-es/strings.xml",
-          code: `+ <string name="hitfactor_stage_title">Resumen de Etapa</string>\n+ <string name="hitfactor_score_format">Puntuación: %1$d | Factor: %2$.4f</string>`
+          code: `+ <string name="hit_factor_title">Puntuación Hit Factor</string>\n+ <string name="shot_timer_hf_result">Hit Factor (HF): %1$.4f</string>`
         },
         {
           phase: "Phase 5: Verification Gates",
@@ -3082,7 +3291,7 @@ Task completed with full evidence and zero regressions.`
           desc: "Verifies zero missing keys and 100% argument format type parity.",
           actions: ["& ./scripts/agent/verify_strings.ps1 -> PASS", "& ./scripts/agent/run_test.ps1 -Class AllLanguagesStringParityTest -q -> PASS"],
           codeTitle: "verify_strings.log",
-          code: `Checked 8 locale files. 184 keys inspected. Format argument types match 100%. Exit Code: 0.`
+          code: `Checked 75 locale files. 1,210 keys inspected. Format argument types match 100%. Exit Code: 0.`
         },
         {
           phase: "Phase 6: PR Impact & Final Gate",
@@ -3091,7 +3300,7 @@ Task completed with full evidence and zero regressions.`
           desc: "Docs resource reference check validates that all R.string keys in docs exist.",
           actions: ["& ./scripts/agent/verify_docs.ps1 -> PASS"],
           codeTitle: "verify_docs.log",
-          code: `explicit resources: 184 checked against strings.xml -> 0 missing. PASS.`
+          code: `explicit resources: 224 checked against core/common/src/main/res/values/strings.xml -> 0 missing. PASS.`
         }
       ],
       "room-migration": [
@@ -3108,10 +3317,10 @@ Task completed with full evidence and zero regressions.`
           phase: "Phase 2: Skill & Contract Lookup",
           badge: "Contract Lookup",
           title: "Read docs/architecture/data-layer.md & ADR-003",
-          desc: "Reviews offline-first policy, Room AutoMigration rules, and schema export requirements.",
-          actions: ["Reads ADR-003-data-layer.md", "Notes schema version increment"],
+          desc: "Reviews offline-first policy, explicit Migration(12, 13) from preserved baseline 12, and exported schema requirements.",
+          actions: ["Reads docs/architecture/ADR-003-data-layer.md", "Notes schema version 12 -> 13 and disposable 1-11 recreation rules"],
           codeTitle: "data-layer.md",
-          code: `- Increment Database version\n- Export schema to schemas/com.eli.ballisticspec.data.AppDatabase/\n- Write MigrationTestHelper test`
+          code: `- Increment TargetDatabase version (12 -> 13)\n- Export schema under core/data/schemas/com.eli.ballisticspec.data.database.TargetDatabase/ (12.json, 13.json)\n- Write TargetDatabaseMigrationTest`
         },
         {
           phase: "Phase 3: Role Delegation",
@@ -3125,20 +3334,20 @@ Task completed with full evidence and zero regressions.`
         {
           phase: "Phase 4: Entity & Migration Implementation",
           badge: "File Edit",
-          title: "Update Entity & Define Migration(X, Y)",
-          desc: "Applies non-destructive column additions with default values.",
-          actions: ["Updates TargetSessionEntity.kt", "Increments AppDatabase version to 4"],
-          codeTitle: "Migration.kt",
-          code: `@Database(version = 4, autoMigrations = [AutoMigration(from = 3, to = 4)])`
+          title: "Update Entity & Define Migration(12, 13)",
+          desc: "Applies non-destructive column/index migration with explicit MIGRATION_12_13.",
+          actions: ["Updates core/data/src/main/java/com/eli/ballisticspec/data/entity/TargetAnalysisEntity.kt", "Updates core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt (version = 13, MIGRATION_12_13, disposable 1-11)"],
+          codeTitle: "TargetDatabase.kt",
+          code: `@Database(entities = [TargetAnalysisEntity::class, ...], version = 13, exportSchema = true)`
         },
         {
           phase: "Phase 5: Verification Gates",
           badge: "Gate Execution",
           title: "Execute Migration Tests & DB Query Check",
           desc: "Validates migration without data loss.",
-          actions: ["& ./scripts/agent/run_test.ps1 -Class TargetDatabaseMigrationTest -q -> PASS", "& ./scripts/agent/query_db.ps1 -Query 'PRAGMA table_info(target_sessions);' -> PASS"],
+          actions: ["& ./scripts/agent/run_test.ps1 -Class TargetDatabaseMigrationTest -q -> PASS", "& ./scripts/agent/query_db.ps1 -Query 'PRAGMA table_info(target_analyses);' -> PASS"],
           codeTitle: "migration-test.log",
-          code: `PASS: TargetDatabaseMigrationTest (migrated v3 to v4, validated 5 tables)`
+          code: `PASS: TargetDatabaseMigrationTest (migrated preserved v12 to v13, validated 7 tables)`
         },
         {
           phase: "Phase 6: PR Impact & Final Gate",
@@ -3338,23 +3547,23 @@ Task completed with full evidence and zero regressions.`
     // --- Live Linter Sandbox Logic ---
     const SAMPLE_DOCS = {
       valid: `---
-type: Feature
+type: Feature Contract
 title: Acoustic Shot Detection
-description: AudioRecord lifecycle and high-sensitivity acoustic pulse detection.
+description: AudioCaptureManager PCM fallback lifecycle and high-sensitivity acoustic pulse detection.
 tags: [shot-timer, audio, dsp]
 sources:
-  - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/AudioRecordProvider.kt
+  - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/AudioCaptureManager.kt
 status: stable
 ---
 
 # Acoustic Shot Detection
 
-Referenced string: R.string.shottimer_armed_status
+Referenced string: R.string.shot_timer_ready
 Referenced helper: scripts/agent/verify_docs.ps1
 Referenced test class in ADR: -Class "ShotDetectorTest"
 `,
       "missing-source": `---
-type: Feature
+type: Feature Contract
 title: Unanchored Trajectory Concept
 description: Missing real source resource grounding.
 tags: [broken]
@@ -3366,7 +3575,7 @@ status: stable
 This concept document fails project profile validation because sources: is empty.
 `,
       "bad-status": `---
-type: Feature
+type: Feature Contract
 title: Unknown Status Test
 description: Invalid status field test.
 tags: [test]
@@ -3379,7 +3588,7 @@ status: under-review
 Project profile restricts status strictly to stable | draft | deprecated.
 `,
       "bom-error": `\uFEFF---
-type: Feature
+type: Feature Contract
 title: BOM Violation Document
 description: Contains byte-order-mark which breaks cross-platform scripts.
 tags: [bom]

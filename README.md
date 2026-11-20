@@ -24,7 +24,7 @@
    - **Calibration & Grouping:** Dual-pin scale calibration (in/cm) and color-coded multi-group impact marking.
    - **Dispersion & Turret Clicks:** Extreme Spread (in, mm, MOA), Mean Radius, Radial SD, MPI offset, and integer-rounded turret click adjustments ($1/4\text{ MOA}$, $1/8\text{ MOA}$, $1/2\text{ MOA}$, $0.1\text{ MIL}$, $0.05\text{ MIL}$) with $\text{UP}/\text{DOWN}/\text{LEFT}/\text{RIGHT}$ guidance.
 3. **G1 Exterior Ballistics Trajectory Table ([contract](docs/features/ballistic-table.md)):**
-   - **Drag Solver:** Float-state Euler trajectory integration with Mach-dependent G1 drag lookup and shared Double/RK4 bore zeroing (main-loop RK4 migration, G7 selection, explicit impossible-zero failure, and accuracy guarantees remain open).
+   - **Drag Solver:** Float-state Euler trajectory integration with Mach-dependent G1 drag lookup and shared Double/RK4 bore zeroing (main-loop RK4 migration, G7 selection, and accuracy guarantees remain open).
    - **Sight Height & Overrides:** Platform presets (AR-15, Handgun, Bolt-Action), optic riser mounts (Lower 1/3, 1.93", Unity FAST), and transient table distance/unit overrides isolated from global preferences.
 4. **Acoustic Shot Timer & Bimodal DSP Engine ([contract](docs/features/shot-timer.md)):**
    - **Live & Dry Fire Detection:** Separate transient detectors with lockout/threshold echo handling (environmental/device noise and reflection rejection require per-device verification).
@@ -34,7 +34,7 @@
 6. **Sniper Mode Tactical HUD, WEZ & Match Management ([Sniper](docs/features/sniper-mode.md), [Match](docs/features/match-management.md)):**
    - **3DOF Solver & Reticle:** Point-mass live RK4 integration with station pressure, moist-air density altitude, sound speed, powder temperature sensitivity, rifle cant tilt correction, transonic boundary detection ($0.8 \le \text{Mach} \le 1.2$), and hardware-accelerated MIL/MOA Christmas-tree vector reticle.
    - **WEZ, Truing & Milling:** Fixed $N=1000$ Monte Carlo hit-probability simulation with Wilson 95% confidence interval, empirical MV/BC truing, and stadiametric MIL range milling.
-   - **Match Management:** Sector/stage CRUD, default DOPE cards, target entries, and compressed payload import/export (stage loading currently opens Sniper Mode without transferring entries; online weather uses fixed coordinates; sensor/BLE paths have scoped limits).
+   - **Match Management:** Sector/stage CRUD, default DOPE cards, target entries, and compressed payload import/export (stage loading delivers DOPE entries into Sniper Mode via `SniperUiAction.LoadMatchStageTargets`; online weather uses fixed coordinates; sensor/BLE paths have scoped limits).
 7. **Profiles & Preferences ([Favorites](docs/features/favorites-profiles.md), [Settings](docs/features/settings-prefs.md), [Units](docs/architecture/unit-system.md)):**
    - **Firearm/Ammo Profiles & 11-Dimension Units:** Saves rifles, calibers, bullet weights (gr), G1 BCs, and MVs. Original scale/distance/turret/velocity controls synchronize repositories sequentially; added granular unit controls update settings directly and format display/input while preserving canonical storage.
 
@@ -55,7 +55,7 @@
 ## Tech Stack & Dependencies
 
 - **Core & UI:** Kotlin ([libs.versions.toml](gradle/libs.versions.toml)), Jetpack Compose (Material 3 + Compose BOM), Jetpack Navigation 3 (`androidx.navigation3`), Coroutines & `StateFlow`.
-- **DI & Persistence:** Koin BOM 4.2.2 (`koin-android`, `koin-androidx-compose`, Compiler Plugin 1.2.1), Room Database (KSP), Jetpack typed JSON DataStore.
+- **DI & Persistence:** Koin BOM 4.2.2 (`koin-android`, `koin-androidx-compose`, Compiler Plugin 1.2.3), Room Database (KSP), Jetpack typed JSON DataStore.
 - **Vision, Media & Serialization:** Google ML Kit Document Scanner, Coil 3.6.3, ZXing 3.5.4, `kotlinx-serialization-json` 1.12.0, `kotlinx-collections-immutable` 0.5.2.
 - **Testing:** JUnit 4, Turbine, MockK, Robolectric, Kotlin Coroutines Test.
 

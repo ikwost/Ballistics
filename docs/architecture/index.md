@@ -2,16 +2,16 @@
 
 ## Architecture Decision
 
-* [ADR-001: MVI Architecture, Unidirectional Data Flow (UDF), and Mandatory Domain Layer](ADR-001-mvi-architecture.md) - Records the ADR-001 architecture decision and its implementation context.
-* [ADR-002: Multi-Module Architecture and Dependency Boundaries](ADR-002-multi-module.md) - Records the ADR-002 architecture decision and its implementation context.
-* [ADR-003: Offline-First Data Layer, Persistence Tiers, and Active Session Lifecycle](ADR-003-data-layer.md) - Records the ADR-003 architecture decision and its implementation context.
-* [ADR-004: Unit System Normalization and Single Source of Truth (SSOT) Architecture](ADR-004-unit-system-ssot.md) - Records the ADR-004 architecture decision and its implementation context.
-* [ADR-005: Target Canvas Normalized Coordinates, Gesture Transformation, and Perspective Homography Pipeline](ADR-005-target-canvas-coordinates.md) - Records the ADR-005 architecture decision and its implementation context.
-* [ADR-006: G1 Exterior Ballistics Simulation Engine and Optical Sight Height Geometry](ADR-006-ballistics-engine.md) - Records the ADR-006 architecture decision and its implementation context.
-* [ADR-007: Jetpack Navigation 3 Type-Safe Scene Architecture and Deep Link Contracts](ADR-007-navigation3-architecture.md) - Records the ADR-007 architecture decision and its implementation context.
-* [ADR-008: Bimodal Acoustic Shot Detection and DSP Pipeline](ADR-008-shot-timer-dsp.md) - Records the ADR-008 architecture decision and its implementation context.
-* [ADR-009: Practical Shooting Hit Factor Scoring and Tactical Analytics Engine](ADR-009-hit-factor.md) - Records the ADR-009 architecture decision and its implementation context.
-* [ADR-010: Sniper Mode Tactical HUD, Vector Reticle Engine, and Environmental Ballistics Physics](ADR-010-sniper-mode.md) - Records the ADR-010 architecture decision and its implementation context.
+* [ADR-001: MVI Architecture, Unidirectional Data Flow (UDF), and Mandatory Domain Layer](ADR-001-mvi-architecture.md) - Mandates immutable observable UI state, explicit action boundaries, and domain use cases while permitting local continuous gesture state.
+* [ADR-002: Multi-Module Architecture and Dependency Boundaries](ADR-002-multi-module.md) - Enforces the 22-module `:app`, `:core:*`, and `:feature:*:{api,impl}` hierarchy isolating `:core:data` from production features.
+* [ADR-003: Offline-First Data Layer, Persistence Tiers, and Active Session Lifecycle](ADR-003-data-layer.md) - Separates durable Room records and typed JSON DataStore preferences from process-local active calibration state.
+* [ADR-004: Unit System Normalization and Single Source of Truth (SSOT) Architecture](ADR-004-unit-system-ssot.md) - Governs sequential four-field unit synchronization across calibration, profile, and settings alongside direct granular unit preferences.
+* [ADR-005: Target Canvas Normalized Coordinates, Gesture Transformation, and Perspective Homography Pipeline](ADR-005-target-canvas-coordinates.md) - Stores target marks in normalized image coordinates and separates display transforms from perspective crop homography validation.
+* [ADR-006: G1 Exterior Ballistics Simulation Engine and Optical Sight Height Geometry](ADR-006-ballistics-engine.md) - Isolates table trajectory computation and optical sight-height geometry behind domain use cases using G1 drag lookup and RK4 bore zeroing.
+* [ADR-007: Jetpack Navigation 3 Type-Safe Scene Architecture and Deep Link Contracts](ADR-007-navigation3-architecture.md) - Centralizes serializable Navigation3 routes, back-stack handling, and strict raw-URI deep-link resolution in `:app`.
+* [ADR-008: Bimodal Acoustic Shot Detection and DSP Pipeline](ADR-008-shot-timer-dsp.md) - Isolates microphone capture and live/dry-fire acoustic DSP from UI state behind foreground-service permission and lifecycle controls.
+* [ADR-009: Practical Shooting Hit Factor Scoring and Tactical Analytics Engine](ADR-009-hit-factor.md) - Places Major/Minor Hit Factor scoring and break-even calculations in shared model and domain contracts decoupled from UI entry.
+* [ADR-010: Sniper Mode Tactical HUD, Vector Reticle Engine, and Environmental Ballistics Physics](ADR-010-sniper-mode.md) - Keeps the 3DOF moist-air RK4 sniper solver and Monte Carlo WEZ simulator separate from HUD presentation and the simple trajectory table.
 
 ## Architecture Guide
 

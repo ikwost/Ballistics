@@ -70,9 +70,16 @@ def git_blobs(repo, *file_lists):
     return blobs
 
 
+DOC_EXTENSIONS = ('.md', '.txt', '.rst', '.adoc')
+
+
 def required_checks(path, consumers):
     checks = {'manual-review'}
-    if path.startswith(('docs/', '.agents/')) or path in ('AGENTS.md', 'llms.txt', 'CLAUDE.md', 'GEMINI.md'):
+    if (
+        path.startswith(('docs/', '.agents/'))
+        or ('/' not in path and path.endswith(DOC_EXTENSIONS))
+        or (path.startswith(('.github/', '.codex/', '.claude/')) and path.endswith(DOC_EXTENSIONS))
+    ):
         checks.add('docs')
     if path.startswith('scripts/agent/'):
         checks.update(('docs', 'helpers'))

@@ -44,7 +44,7 @@ status: stable
 
 Run from repo root: in PowerShell 5.1/7 use `& ./scripts/agent/<script>.ps1` (no nested PowerShell); in Bash use `pwsh -NoProfile -File ./scripts/agent/<script>.ps1`; in non-PowerShell Windows shells use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File <script>`.
 
-- **Docs & OKF:** `& ./scripts/agent/verify_docs.ps1`; `& ./scripts/agent/verify_okf.ps1` (pass `-Python` for Python 3.13+ when `.venv-docs` is absent; install `scripts/okf/requirements.txt` manually). Check index freshness via `python -B scripts/okf/okf.py indexes --bundle docs --check` (omit `--check` to generate and review).
+- **Docs & OKF:** `& ./scripts/agent/verify_docs.ps1`; `& ./scripts/agent/verify_okf.ps1` (pass `-Python` for Python 3.13+ when `.venv-docs` is absent; helpers never install dependencies—install `scripts/okf/requirements.txt` manually). Check index freshness via `python -B scripts/okf/okf.py indexes --bundle docs --check` (omit `--check` to generate and review).
 - **Tooling & Module Boundaries:** `& ./scripts/agent/test_agent_tools.ps1` (offline/no Gradle); `& ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly` (leaves resolved variant graphs `NOT_RUN`; omit `-SourceOnly` for full Gradle graph audit).
 - **Previews:** `& ./scripts/agent/verify_preview_coverage.ps1` (advisory name-matching heuristic; exit 0 is not visual coverage) and `& ./scripts/agent/render_all_previews.ps1` (writes HTML gallery under `build/previews`; supports `-TargetModule :feature:sniper:impl` and `-SkipRender`). Both require Android CLI + debug build refs (e.g., `.?:feature:sniper:impl@debug`), fail on CLI discovery errors, and require visual PNG inspection plus separate runtime checks.
 - **Tests (`run_test.ps1`):**
@@ -60,11 +60,8 @@ Run from repo root: in PowerShell 5.1/7 use `& ./scripts/agent/<script>.ps1` (no
 
 ### Bounded Context, CLI & Evidence Hygiene
 
-- **Windows CLI & Output Scoping:** `rg`, `python`, and nested `powershell` are NOT on `PATH`; use `.\.venv-docs\Scripts\python.exe`, `git ls-files` + `Select-String` (or Serena), `git status -uno -s`, and `./gradlew <task> --console=plain -q`.
-- **Zero-Polling Async Discipline:** After launching background tasks (`run_command`, `schedule`, `invoke_subagent`), STOP calling tools and wait for reactive wakeup; NEVER poll `manage_task`, `schedule`, or `.system_generated/tasks/*.log`.
-- **Ranged Ledger & Spilled-Output Reads:** Read [implementation status](architecture/implementation-status.md) with `StartLine=35, EndLine=95` for `APP-*` checks, and inspect spilled `.system_generated/steps/*/output.txt` or `TEST-*.xml` files via `Select-String` or bounded line ranges rather than full `46KB` reads.
+- **Canonical CLI, Polling, Reads & Gates:** Windows CLI/output scoping, zero-polling async discipline, ranged ledger/spilled-output reads, non-redundant gate invocations, and `build/agent-evidence/` capture paths are specified in [AGENTS.md §5](../AGENTS.md#5-operations-and-delegation).
 - **Exploration & Swarm Thresholds:** Delegate `>15`-file or multi-stage discovery to a read-only `research` subagent (keeping coordinator context `<120K` tokens); keep scratch plans `<15KB`; reserve `swarm_monitor` for `>=4`-worker or long migration swarms (skip for `<=3`-worker short tasks).
-- **Non-Redundant Gates & Evidence Path:** Run `& ./scripts/agent/verify_docs.ps1` once per doc/skill/role edit (`verify_okf.ps1` and `verify_html_selectors.ps1 -PlanSelectors` are already included; run `& ./scripts/agent/test_agent_tools.ps1` only when `scripts/agent/` changes). After user-authorized `git commit`, do not re-run `& ./scripts/agent/verify_docs.ps1` already executed by `.git/hooks/pre-commit`. Save `tap_and_capture.ps1 -Output` PNGs under gitignored `build/agent-evidence/<name>.png` (never repository root).
 
 ## Verification and reporting
 
@@ -100,6 +97,14 @@ Review challenges acceptance coverage, test selection, meaningful assertions, ch
 - Required absent/skipped/cancelled/stale/failing/NOT_RUN checks hold readiness. Only a user/designated owner can grant a scoped exception naming candidate/scope, missing evidence, risk and expiry/resolution. Retain the actual FAIL/NOT_RUN; implementers cannot self-waive. A machine-valid disposition is not that authorization.
 - Initially reviewed release-only requirements remain visible outstanding at merge. Reclassifying an unmet merge requirement after failure/absence is a merge exception, not routine scheduling. Routine justified non-applicability is normal selection. Release closure retains actual outcomes in this same record.
 - Changes to relevant source, fixtures, tests, config or tooling invalidate affected evidence and review conclusions. Reuse unrelated valid results. Keep records to criterion links, selection/deadlines, review decision and command/outcome/candidate/environment/artifact links.
+
+### Compose UI preview verification
+> Scope: Read when developing or fixing Compose UI. Determine required previews, runtime checks, and deadlines using [proportionate change verification](#proportionate-change-verification). Skip for non-UI or documentation-only tasks.
+
+1. **Resolve CLI:** Read the `android-cli` skill. Resolve `android` from `PATH` or invoke `& 'C:\Program Files\Android\Android Studio\plugins\android\resources\android-cli\bin\android.exe'`. Check `preview --help` for installed flags.
+2. **Discover & Render:** Run `android preview list <target>`, then `android preview render <target> --fqn=<discovered-name> --output=<evidence-directory>` using actual module/build references and discovered FQNs (never guess).
+3. **Inspect & Cover:** Visually inspect rendered PNGs across relevant states (compact/expanded widths, light/dark themes, font scaling, long localized text); pass `--component-tree` to diagnose bounds/semantics. Add or adapt focused previews when coverage is missing (keep app source read-only in doc tasks).
+4. **Report & Complement:** Perform the selected device/emulator checks and tests for runtime behavior (interactions, navigation, IME/insets, permissions, hardware) by the deadlines set under the canonical policy above. Report static-preview and runtime outcomes separately, retaining target, preview FQNs, configurations, evidence paths, and `PASS`/`FAIL`/`NOT_RUN` with failure diagnostics. Never claim visual pass on command exit alone; missing or failing required checks hold readiness under that policy.
 
 ### Preview evidence limits
 

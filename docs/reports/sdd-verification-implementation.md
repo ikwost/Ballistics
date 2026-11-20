@@ -1,7 +1,7 @@
 ---
 type: Implementation Report
 title: SDD verification tooling implementation
-description: Records the bounded documentation and tooling pilot, evidence limits, and pending independent review.
+description: Records the bounded documentation and tooling pilot, independent Astra/max recheck approval, and evidence limits.
 tags: [documentation, verification, tooling]
 sources:
   - resource: ../agent-workflows.md

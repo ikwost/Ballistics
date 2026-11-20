@@ -20,7 +20,7 @@ Load only relevant rules, reusing instructions already present. After compaction
 - Subsystem changes: read the matching skill below and its linked contract. Use [llms.txt](llms.txt) for module discovery and [OKF index](docs/index.md) for contract discovery when the relevant path is unknown.
 - Documentation: adopt [doc-maintainer](.agents/subagents/doc-maintainer.md); keep application source read-only and run the docs gate. Read the [project profile](docs/okf-profile.md) for OKF, archival or source-scan work, selecting its applicable sections.
 - Tests, tooling, review or delivery: read applicable [workflow sections](docs/agent-workflows.md), including proportionate verification, candidate freshness and readiness. Select checks from the full candidate diff; missing/failing required checks hold readiness. Only the user/designated owner may accept a scoped exception. Helper changes require the helper suite.
-- Compose/UI and localization: apply the preview section below, matching feature/design skill, and dynamic centralized string/parity gates; preserve separate visual and runtime evidence.
+- Compose/UI and localization: apply [Compose UI preview verification](docs/agent-workflows.md#compose-ui-preview-verification) (ranged tail read), matching feature/design skill, and dynamic centralized string/parity gates; preserve separate visual and runtime evidence.
 - Build, security or performance: load matching architecture/build, permissions/credentials or profiling guidance and relevant contracts. Use official Android documentation tools for API questions. Do not omit checks to reduce text.
 - Skill work: honor explicit invocation; select authoring or evaluation instructions for the actual request and validate referenced resources. Evaluation needs its prerequisites and authorization; authoring does not authorize paid/model runs.
 - Mixed work takes the union of applicable rules and handoffs. General questions require no unrelated Android manuals or skill activation from incidental words.
@@ -152,17 +152,17 @@ file_provider_spec:
 ## 3. Subsystem References
 
 Curated subsystem behavior lives in OKF [feature](docs/features/index.md) and [architecture](docs/architecture/index.md) concepts. Agents MUST read the matching `SKILL.md` operational entry point before modifying a subsystem:
-- Target Analysis (`feature/target/**`): @.agents/skills/target-analysis/SKILL.md
-- Ballistic Table (`feature/ballistics/**`): @.agents/skills/ballistic-table/SKILL.md
-- Shot Timer (`feature/shottimer/**`): @.agents/skills/shot-timer/SKILL.md
-- Hit Factor (`feature/hitfactor/**`): @.agents/skills/hit-factor/SKILL.md
-- Sniper Mode (`feature/sniper/**`): @.agents/skills/sniper-mode/SKILL.md
-- Favorites & Profiles (`feature/favorites/**`): @.agents/skills/favorites-profiles/SKILL.md
-- Settings & Preferences (`feature/settings/**`): @.agents/skills/settings-prefs/SKILL.md
-- UI Navigation (`app/**/navigation/**`, `core/navigation/**`): @.agents/skills/ui-navigation/SKILL.md
-- Design System (`core/designsystem/**`, `core/ui/**`): @.agents/skills/design-system/SKILL.md
-- Data Layer (`core/data/**` Room/DataStore): @.agents/skills/data-layer/SKILL.md
-- MVI Architecture (`*ViewModel.kt`, DI/use-cases): @.agents/skills/mvi-architecture/SKILL.md
+- Target Analysis (`feature/target/**`): [SKILL.md](.agents/skills/target-analysis/SKILL.md)
+- Ballistic Table (`feature/ballistics/**`): [SKILL.md](.agents/skills/ballistic-table/SKILL.md)
+- Shot Timer (`feature/shottimer/**`): [SKILL.md](.agents/skills/shot-timer/SKILL.md)
+- Hit Factor (`feature/hitfactor/**`): [SKILL.md](.agents/skills/hit-factor/SKILL.md)
+- Sniper Mode & Match Management (`feature/sniper/**`): [SKILL.md](.agents/skills/sniper-mode/SKILL.md)
+- Favorites & Profiles (`feature/favorites/**`): [SKILL.md](.agents/skills/favorites-profiles/SKILL.md)
+- Settings & Preferences (`feature/settings/**`): [SKILL.md](.agents/skills/settings-prefs/SKILL.md)
+- UI Navigation (`app/**/navigation/**`, `core/navigation/**`): [SKILL.md](.agents/skills/ui-navigation/SKILL.md)
+- Design System (`core/designsystem/**`, `core/ui/**`): [SKILL.md](.agents/skills/design-system/SKILL.md)
+- Data Layer (`core/data/**` Room/DataStore): [SKILL.md](.agents/skills/data-layer/SKILL.md)
+- MVI Architecture (`*ViewModel.kt`, DI/use-cases): [SKILL.md](.agents/skills/mvi-architecture/SKILL.md)
 
 ## 4. Specialized roles
 
@@ -182,30 +182,10 @@ Parent owns documentation/localization handoffs. Return the completion block wit
 
 ## 5. Operations and delegation
 
-For tasks needing host prerequisites, delegation, ownership or verification, read the applicable [agent workflow sections](docs/agent-workflows.md).
-- **Discovery & Symbolic Tooling:** Use `git ls-files` for filenames and `Select-String` for non-source text as built-ins (or `rg --files` / `rg` when installed, excluding build outputs). Follow the Serena protocol above for source symbols. If symbolic tooling is unavailable, report affected source checks as `NOT_RUN` and continue independent work without changing config or hooks.
-- **Testing:** Run `& ./scripts/agent/run_test.ps1 -Class <ClassName> -q` (for device tests: `-Kind instrumentation -Module :app -Class <fqcn> -q`). NEVER run unfiltered Gradle tests.
-- **UI Inspection:** Run `& ./scripts/agent/dump_ui.ps1 -Filter '<visible text>' -Device <serial>`. DO NOT paste raw unfiltered dumps or guess tap coordinates.
-- **Verification Gates:**
-  - Docs & helpers: `& ./scripts/agent/verify_docs.ps1`; `& ./scripts/agent/test_agent_tools.ps1`.
-  - Module boundaries: `& ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly` (resolved Gradle graphs remain `NOT_RUN`).
-  - Previews (requires Android CLI & build prerequisites; inspect PNGs as name-matching is not visual proof): `& ./scripts/agent/verify_preview_coverage.ps1`; `& ./scripts/agent/render_all_previews.ps1`.
-  - OKF validation (requires `.venv-docs` or `-Python`; helpers never install dependencies): `& ./scripts/agent/verify_okf.ps1`.
-- **Invariants & Guardrails:**
-  - Use official Android doc tools for API questions; run `android describe` only for architecture/build-artifact audits.
-  - Keep editable numerical formatting compatible with `Locale.US` parsing.
-  - Policy guardrails (edit preservation, recovery, ARTEMIS, `git commit`) follow the canonical preamble; doc-task read-only boundaries (app Kotlin/XML/Gradle/schemas read-only; `scripts/agent/` in doc-tooling scope) follow [agent workflow sections](docs/agent-workflows.md).
-  - Write files as UTF-8 without BOM with explicit script encoding.
-  - Centralize user-visible strings in `core/common`, discover locale files dynamically (never hardcode locale counts), and run `verify_strings.ps1`.
-- **Windows CLI & Output Scoping:** `rg`, `python`, and nested `powershell` are NOT on `PATH`. Run `.\.venv-docs\Scripts\python.exe` for Python, `git ls-files` + `Select-String` (or Serena) for search, `git status -uno -s` (avoids root screenshot overflow), and `./gradlew <task> --console=plain -q` or `& ./scripts/agent/run_test.ps1 -Module :<mod> -Class <fqcn> -q`.
+For tasks needing host prerequisites, delegation, ownership, or verification, read [agent workflows](docs/agent-workflows.md) (thresholds `>15` files / `<120K` / `swarm_monitor >=4` and preview limits).
+- **Discovery & Test/UI Guardrails:** Use `git ls-files` + `Select-String` (or `rg --files` / `rg` when installed, excluding build outputs). NEVER run unfiltered Gradle tests. DO NOT paste raw unfiltered dumps or guess tap coordinates. Save `tap_and_capture.ps1 -Output` PNGs under gitignored `build/agent-evidence/<name>.png` (never repository root).
+- **API, Strings, Encoding & Tool Scope:** Use official Android doc tools for API questions; run `android describe` only for architecture/build-artifact audits. Keep editable numerical formatting compatible with `Locale.US` parsing. Write files as UTF-8 without BOM with explicit script encoding. Centralize user-visible strings in `core/common`, discover locale files dynamically (never hardcode locale counts), and run `verify_strings.ps1`. OKF/tool helpers require `.venv-docs` or `-Python` and never install dependencies.
+- **Windows CLI & Output Scoping:** `rg`, `python`, and nested `powershell` are NOT on `PATH`. Run `.\.venv-docs\Scripts\python.exe` for Python, `git ls-files` + `Select-String` (or Serena) for search, `git status -uno -s` (avoids root screenshot overflow), and `./gradlew <task> --console=plain -q` or §1 `& ./scripts/agent/run_test.ps1`. Inspect spilled `.system_generated/steps/*/output.txt` or `TEST-*.xml` via `Select-String` or bounded line ranges rather than full `46KB` reads.
 - **Zero-Polling Async Discipline:** After launching background tasks (`run_command`, `schedule`, `invoke_subagent`), STOP calling tools and wait for reactive wakeup. NEVER loop on `manage_task` (`status`/`list`), `schedule`, or `.system_generated/tasks/*.log`.
-- **Ranged Ledger Lookup:** When checking `APP-*` contracts or evidence status in `docs/architecture/implementation-status.md`, read `StartLine=35, EndLine=95` instead of loading the entire file (`L106–L147` is historical checkpoints).
+- **Bounded Reads & Ledger Lookup:** When checking `APP-*` contracts or evidence status in [implementation status](docs/architecture/implementation-status.md), read `StartLine=56, EndLine=115` (`L1–L55` is frontmatter; `L116–L148` is follow-ups/caveats/qualifications; dated checkpoints live in `docs/reports/checkpoint-register-2026-10.md`). Never read `docs/audits/math/*` (`60KB–3.7MB`) unbounded; use `Select-String` + bounded ranges. Read `docs/okf-profile.md` `StartLine=1, EndLine=42` unless editing math source-scan/harnesses/archival pins.
 - **Non-Redundant Gates & Commit Hygiene:** Run `& ./scripts/agent/verify_docs.ps1` once per doc/skill/role edit (it already runs `verify_okf.ps1` and `verify_html_selectors.ps1 -PlanSelectors`; do not run `verify_okf.ps1` again separately, and run `test_agent_tools.ps1` only when `scripts/agent/` changes). When the user explicitly authorizes `git commit`, `.git/hooks/pre-commit` executes `verify_docs.ps1` automatically—do not re-run `verify_docs.ps1` afterward if no files changed.
-
-### Compose UI preview verification
-> Scope: Read when developing or fixing Compose UI. Determine required previews, runtime checks, and deadlines using [proportionate change verification](docs/agent-workflows.md#proportionate-change-verification). Skip for non-UI or documentation-only tasks.
-
-1. **Resolve CLI:** Read the `android-cli` skill. Resolve `android` from `PATH` or invoke `& 'C:\Program Files\Android\Android Studio\plugins\android\resources\android-cli\bin\android.exe'`. Check `preview --help` for installed flags.
-2. **Discover & Render:** Run `android preview list <target>`, then `android preview render <target> --fqn=<discovered-name> --output=<evidence-directory>` using actual module/build references and discovered FQNs (never guess).
-3. **Inspect & Cover:** Visually inspect rendered PNGs across relevant states (compact/expanded widths, light/dark themes, font scaling, long localized text); pass `--component-tree` to diagnose bounds/semantics. Add or adapt focused previews when coverage is missing (keep app source read-only in doc tasks).
-4. **Report & Complement:** Perform the selected device/emulator checks and tests for runtime behavior (interactions, navigation, IME/insets, permissions, hardware) by the deadlines set under the canonical policy above. Report static-preview and runtime outcomes separately, retaining target, preview FQNs, configurations, evidence paths, and `PASS`/`FAIL`/`NOT_RUN` with failure diagnostics. Never claim visual pass on command exit alone; missing or failing required checks hold readiness under that policy.

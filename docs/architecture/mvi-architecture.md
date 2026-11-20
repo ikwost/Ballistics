@@ -5,13 +5,23 @@ description: Describes observable UI state, use-case orchestration, and module o
 tags: [architecture, mvi, modules]
 sources:
   - resource: ../../settings.gradle.kts
+  - id: core-ui-domain-edge
+    resource: ../../core/ui/build.gradle.kts
   - resource: ../../app/src/main/java/com/eli/ballisticspec/AppModule.kt
   - resource: ../../app/src/main/java/com/eli/ballisticspec/MainActivityViewModel.kt
   - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperHudScreen.kt
+  - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt
   - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/Result.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/repository/ImageAcquisitionRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/AndroidImageAcquisitionRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/util/TargetImageFileHelper.kt
+  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/ble/AndroidBlePeripheralDataSource.kt
+  - resource: ../../core/ui/src/main/java/com/eli/ballisticspec/core/ui/UiMessageManager.kt
+  - resource: ../../core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/theme/BallisticPreviewEnvironment.kt
+  - id: boundary-verifier
+    resource: ../../scripts/agent/verify_module_boundaries.ps1
+  - resource: ../../scripts/agent/module_boundaries.init.gradle
+  - resource: ../../scripts/agent/test_module_boundaries.ps1
 status: stable
 ---
 
@@ -22,13 +32,20 @@ status: stable
   - ViewModels expose state via `combine`/`stateIn` (`WhileSubscribed`), `MutableStateFlow`/`asStateFlow`, or explicit backing fields (`field =`). `MainActivityViewModel.deepLinkEvents` uses `SharedFlow<NavKey>` for navigation events; app-wide transient messages use state-based `UiMessageManager`/`AppSnackbarManager`.
   - Domain use cases return `core.model.Result<D,E>` with contract-specific errors (`AppResult`/`AppError` are not used in repository APIs). Global unit changes coordinate repositories sequentially ([settings](../features/settings-prefs.md), [unit contract](unit-system.md), `APP-01`/`APP-02` in [implementation status](implementation-status.md)).
 - **22-Module Architecture & Boundary Enforcement ([ADR-002](ADR-002-multi-module.md), [settings.gradle.kts](../../settings.gradle.kts)):**
-  - Separates `:app` Koin assembly (`AppModule.kt`), 7 `:core:*` modules (`:core:domain` holds repository interfaces; `:core:data` holds implementations), and 7 `:feature:*:api` / `:feature:*:impl` pairs (no cross-feature `:impl` dependencies; Kotlin package names do not define Gradle boundaries).
+  - Separates `:app` Koin assembly (`AppModule.kt`), 7 `:core:*` modules (`:core:domain` holds repository interfaces; `:core:data` holds implementations), and 7 `:feature:*:api` / `:feature:*:impl` pairs (no cross-feature `:impl` dependencies; Kotlin package names do not define Gradle boundaries; see [UI navigation](ui-navigation.md) and [Data layer](data-layer.md)).
   - All 7 production `:feature:*:impl` modules exclude `:core:data` (`APP-17`): Target and Favorites acquire images via `ImageAcquisitionRepository` (`AndroidImageAcquisitionRepository` -> `TargetImageFileHelper`), and sensor/weather/BLE use lazy singleton `:core:data` bindings. Only Ballistics, Target, and Favorites retain `testImplementation(project(":core:data"))` for real implementation fixtures.
-  - **Verification Gates:** [verify_module_boundaries.ps1](../../scripts/agent/verify_module_boundaries.ps1) and [module_boundaries.init.gradle](../../scripts/agent/module_boundaries.init.gradle) reject production `:core:data` imports/FQNs ([test_module_boundaries.ps1](../../scripts/agent/test_module_boundaries.ps1)) and verify resolved debug/release classpaths (`-SourceOnly` leaves Gradle graphs `NOT_RUN`). `AppModuleRuntimeGraphTest` verifies repository factory/singleton lifetimes, named dispatchers, BLE `ApplicationScope` identity, 11 ViewModel roots, and inactive sensor/BLE/network bindings on simple resolution (distinct from `AppModuleKoinTest` creation checks and hardware integration).
+
+`:core:ui` encapsulates `:core:domain` with `implementation(project(":core:domain"))` rather than leaking domain types via `api(...)`.[^core-ui-domain-edge]
+
+Production `:core:data` references and forbidden debug/release classpath edges are enforced by [verify_module_boundaries.ps1](../../scripts/agent/verify_module_boundaries.ps1) and [module_boundaries.init.gradle](../../scripts/agent/module_boundaries.init.gradle) (`-SourceOnly` leaves Gradle graphs `NOT_RUN`; fixture suite: [test_module_boundaries.ps1](../../scripts/agent/test_module_boundaries.ps1)).[^boundary-verifier] `AppModuleRuntimeGraphTest` verifies repository factory/singleton lifetimes, named dispatchers, BLE `ApplicationScope` identity, 11 ViewModel roots, and inactive sensor/BLE/network bindings on simple resolution (distinct from `AppModuleKoinTest` creation checks and hardware integration), and uses Java reflection (`getDeclaredField`) on `private val` fields `AndroidBlePeripheralDataSource.externalScope` and `SniperViewModel.stageCountdownClock`—retain both backing properties.
+
 - **Runtime `*Route` vs. Preview `*Screen`/`*Content` Split:**
   - `*Route` composables bind Koin ViewModels, collect lifecycle-aware state, and own platform side effects (clipboard/share, permissions, image launchers, and `SniperHudRoute`'s `FLAG_KEEP_SCREEN_ON` window flag + haptics).
-  - Visual `*Screen`/`*Content` composables accept state and callbacks (plus optional focused dependencies like Sniper's truing validator) so debug previews can render deterministic fixtures inside `BallisticPreviewEnvironment` ([preview implementation record](../reports/android-preview-readiness-plan.md)).
+  - Visual `*Screen`/`*Content` composables accept state and callbacks (plus optional focused dependencies like Sniper's truing validator) so debug previews can render deterministic fixtures inside `BallisticPreviewEnvironment` ([Design system](design-system.md), [preview implementation record](../reports/android-preview-readiness-plan.md)).
 - **Nondevice Integration Checkpoints (`2026-10-19`):**
-  - **Cooperative Cancellation ([cancellation report](../audits/math/reference/cooperative-cancellation-green-v1/report.md)):** `162` bounded software PASS for captured-context cooperative checks inside active solver loops (synchronous APIs retain no-op checkers; job cancellation alone is not substituted for active-work assertions).
-  - **Monotonic HUD Countdown ([countdown report](../audits/math/reference/countdown-elapsed-v1/report.md)):** `56` PASS using a bounded state holder and action-time monotonic deadline.
-  - **Sequential Partial-Save ([partial-save report](../audits/math/reference/partial-save-green-v1/report.md)):** Explicit failed-result/retry handling (`246/248` protection PASS, `full_green=false`; process-local retry does not establish durable recovery or cross-store atomicity).
+  - **Cooperative Cancellation ([cancellation report](../audits/math/reference/cooperative-cancellation-green-v1/report.md)):** Bounded software verification for captured-context cooperative checks inside active solver loops (synchronous APIs retain no-op checkers; job cancellation alone is not substituted for active-work assertions).
+  - **Monotonic HUD Countdown ([countdown report](../audits/math/reference/countdown-elapsed-v1/report.md)):** Verified bounded state holder using an action-time monotonic deadline.
+  - **Sequential Partial-Save:** See canonical persistence closure rules in [Data layer](data-layer.md).
+
+[^core-ui-domain-edge]: [core/ui/build.gradle.kts](../../core/ui/build.gradle.kts).
+[^boundary-verifier]: [verify_module_boundaries.ps1](../../scripts/agent/verify_module_boundaries.ps1).

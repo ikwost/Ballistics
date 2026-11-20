@@ -28,7 +28,7 @@
 * [Phase 4 application and presentation repair](phase4-application-repair.md) - Records explicit weather permission, localized turret copy and bounded UI repair verification.
 * [Completed implementation and validation record](remaining-implementation-execution.md) - Records completed implementation, qualified validation and retained evidence provenance.
 * [MV temperature and saved profile mass readouts](remaining-unit-readouts.md) - Records independent display units with unchanged canonical data and qualified host evidence.
-* [SDD verification tooling implementation](sdd-verification-implementation.md) - Records the bounded documentation and tooling pilot, evidence limits, and pending independent review.
+* [SDD verification tooling implementation](sdd-verification-implementation.md) - Records the bounded documentation and tooling pilot, independent Astra/max recheck approval, and evidence limits.
 * [Shot detector delivered PCM continuity repair](shot-detector-continuity-repair.md) - Defines explicit stream continuity and records bounded gate, timestamp, regression and performance evidence.
 * [Shot timer capture error repair](shot-timer-capture-error-repair.md) - Records owned microphone failure cleanup, localized feedback, software evidence and remaining device coverage.
 * [Shot Timer microphone permission recovery](shot-timer-permission-plan.md) - Records the completed permission-flow repair and its scoped host verification evidence.
@@ -37,6 +37,7 @@
 ## Reference
 
 * [Android CLI preview readiness implementation plan](android-preview-readiness-plan.md) - Plans incremental state-driven preview coverage, deterministic fixtures, visual environments, configurations, and runtime boundaries.
+* [Dated checkpoint and audit register (2026-10-08 – 2026-10-20)](checkpoint-register-2026-10.md) - Preserves the October 2026 bounded math, UI, and persistence checkpoint register extracted from implementation status.
 * [Design modernization round reconciliation](design-system-modernization-rounds.md) - Assigns every original modernization round a disposition and execution slice without treating shipped claims as verified behavior.
 
 ## Repair Report
@@ -46,6 +47,7 @@
 
 ## Report
 
+* [Autonomous refactor audit and decisions (2026-11-14)](autonomous-refactor-audit-2026-11-14.md) - Consolidates the five-stage autonomous codebase audit, Waves 1–4 dead-code/modernization/UDF remediation, and enduring architectural decisions.
 * [Documentation and project skills audit, 2026-10-01](documentation-audit-2026-10-01.md) - Records coverage, evidence, repairs and verification for the phased documentation audit.
 * [Documentation cleanup and verification, 2026-10-28](documentation-audit-2026-10-28.md) - Records completed document retirement, clarified contracts and scoped documentation verification.
 * [Numeric editor recovery across calculation publications](numeric-editor-recovery.md) - Records bounded fixes for editor remounting and pending numeric drafts with separate unit-toggle controls.

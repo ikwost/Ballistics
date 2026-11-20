@@ -100,6 +100,15 @@ class SelectionTests(unittest.TestCase):
             with patch.object(selection,'git',side_effect=self.git):
                 selection.evaluate(self.repo,'base','HEAD','record.json',True)
 
+    def test_root_docs_and_host_doc_adapters_require_docs_but_selection_json_does_not(self):
+        for path in ('README.md', 'report.md', 'llms.txt', '.github/copilot-instructions.md'):
+            with self.subTest(path=path):
+                r = self.evaluate([path], ['manual-review'])
+                self.assertEqual(r['gate'], 'FAIL')
+                self.assertIn('docs', str(r['errors']))
+        self.assertEqual(self.evaluate(['.github/change-selection.json'], ['manual-review'])['gate'], 'PASS')
+        self.assertEqual(self.evaluate(['README.md', '.github/copilot-instructions.md'], ['manual-review', 'docs'])['gate'], 'PASS')
+
 def checkout_names(repo):
     return ''.join(path.relative_to(repo).as_posix()+'\0' for path in sorted(repo.rglob('*')) if path.is_file())
 

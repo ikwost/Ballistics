@@ -19,7 +19,7 @@ Read the [OKF contract](../../../docs/architecture/ui-navigation.md) and [agent 
 ## Action constraints
 
 - Keep app-owned Navigation3 assembly, canonical deep links, and transient timer-to-scoring handoff; inspect current back/modal state.
-- ViewModels are Activity-scoped (`NavDisplay` has no entry decorators; ViewModel outlives popped entries and is reused on re-entry; pass `koinViewModel(key = ...)` for parameterized routes per `AddProfileScreen` until APP-16 is decided).
+- ViewModels are Activity-scoped (`NavDisplay` wires `rememberSaveableStateHolderNavEntryDecorator()` plus a local pass-through `rememberViewModelStoreNavEntryDecorator()` shim re-providing Activity `LocalViewModelStoreOwner`, so ViewModels outlive popped entries and reuse on re-entry; pass `koinViewModel(key = ...)` for parameterized routes per `AddProfileScreen` until APP-16 is decided).
 - The resolver compares raw `dataString` using complete-string `when (data)` literals; accept only `app://token` and `app://token/` for twelve lowercase tokens in navigation contract (including `match` and `matches` for Match Management and `sniper` for Sniper Mode); do not trim, casefold, parse/reconstruct, or accept payload suffixes; keep branches as one-line literal lists with final `else -> null`.
 - The `app` scheme is exported and `BROWSABLE`; deep links must only navigate and never carry trusted payloads (APP-20).
 - Drawer uses legacy `BackHandler`; do not claim predictive-back behavior without fresh device evidence.

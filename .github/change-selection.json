@@ -1,28 +1,43 @@
 {
   "schema": 1,
-  "comparison_base": "130a83cb4c1a7f91901cc5c0a910e89dfc016b75",
-  "review": "Independent review of the documentation enrichment remains separate from this path selection.",
+  "comparison_base": "ef57f617b4676111a898fb3e51c45ae6ddd9b709",
+  "review": "Independent review of the Stage A + Stage B documentation and validator updates remains separate from this path selection.",
   "groups": [
     {
       "paths": [
-        ".github/change-selection.json",
+        "docs/architecture/*.md"
+      ],
+      "reason": "Review architecture contract updates, ADR reconciliations, and the implementation-status register extraction.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "manual-review"
+      ],
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "docs/features/*.md"
+      ],
+      "reason": "Verify all eight updated feature contracts, :feature:*:api source grounding, claim bindings, and reciprocal links.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "manual-review"
+      ],
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "AGENTS.md",
+        "README.md",
+        "llms.txt",
         "docs/agent-workflows.md",
-        "docs/okf-profile.md"
-      ],
-      "reason": "Review the new claim to source bindings and verify the v0.3 publishing rules against the checkout tools.",
-      "checks": [
-        "contract-review",
-        "docs",
-        "manual-review"
-      ],
-      "deadline": "merge"
-    },
-    {
-      "paths": [
         "docs/index.md",
-        "docs/log.md"
+        "docs/log.md",
+        ".agents/skills/*/SKILL.md"
       ],
-      "reason": "Check the root discovery metadata and the dated migration entry against the verified local cutover.",
+      "reason": "Inspect root adapter/workflow consolidation, index updates, dated log entry, and reconciled skill entry points.",
       "checks": [
         "contract-review",
         "docs",
@@ -32,15 +47,63 @@
     },
     {
       "paths": [
-        "scripts/okf/okf.py",
-        "scripts/okf/test_okf_v03.py"
+        "docs/reports/*.md",
+        "docs/audit/*",
+        "context_optimization_plan.md",
+        "remediation-plan.md",
+        "report.md",
+        "artifacts/*",
+        "context-optimization-evidence/20261106-instructions/context_optimization_plan.final.snapshot"
       ],
-      "reason": "Verify that the v0.3 viewer connects claim markers to the declared source ID while preserving normal Markdown navigation.",
+      "reason": "Confirm Choice A consolidation of retired docs/audit concepts, report status updates, snapshot preservation, and root/artifact cleanup.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "manual-review"
+      ],
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "docs/decision-tree-flow.html",
+        "docs/doc-skills-matrix.html",
+        "docs/interactive-guide.html",
+        "scripts/agent/html-guide-inventory.json"
+      ],
+      "reason": "Review HTML architectural guide repairs, preserved linter exercise, and regenerated path/selector inventory.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "helpers",
+        "manual-review"
+      ],
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "scripts/okf/check_change_selection.py",
+        "scripts/okf/check_html_guides.py",
+        "scripts/okf/test_change_selection.py",
+        "scripts/okf/test_html_guides.py"
+      ],
+      "reason": "Verify hardened HTML path/anchor/selector and change-selection validator rules along with unit regression tests.",
       "checks": [
         "contract-review",
         "docs",
         "manual-review",
         "okf-tests"
+      ],
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        ".github/change-selection.json"
+      ],
+      "reason": "Verify that the base-to-worktree change-selection disposition covers every modified, added, deleted, and untracked path cleanly.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "manual-review"
       ],
       "deadline": "merge"
     }

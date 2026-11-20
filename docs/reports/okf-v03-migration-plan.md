@@ -21,6 +21,8 @@ status: draft
 
 # OKF v0.3 migration with evidence preservation
 
+> **Progress update (`2026-11-20`):** Live bundle activation landed in commits `130a83cb` (*Make OKF v0.3 the repository documentation format*) and `ef57f617` (*Document OKF v0.3 provenance and render claim links*). Structural v0.3 cutover, repository-aware two-revision selection (`check_change_selection.py`), and `[^id]` claim bindings across architecture and feature contracts are active; offline portable release packaging and detached attestation publication remain draft scope below.
+
 ## Outcome and baseline
 
 Adopt OKF v0.3 for the documentation bundle, its reader and generator, and a separately consumable export. Authors continue to edit `docs/` in the full checkout. One producer derives each release from that source. Preserve each existing document path, concept ID, claim, checkout workflow and historical evidence identity throughout the rollout. This draft covers documentation and its tooling. Implementation and cutover require separate work.

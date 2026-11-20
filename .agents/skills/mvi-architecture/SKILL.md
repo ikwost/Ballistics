@@ -26,7 +26,7 @@ Read the [OKF contract](../../../docs/architecture/mvi-architecture.md) and [age
   - One-off messages: model as consumable state (`UiMessageManager`/`AppSnackbarManager`); do not add new `Channel` or event `SharedFlow` streams without documented reasons.
 - Do not add new `feature:*:impl` imports from `com.eli.ballisticspec.data`; depend on `core:domain` interfaces (production features exclude `core:data`; explicit test-only data edges retain real implementation fixtures).
 - Keep ViewModels below 450 lines by delegating mapping and action logic to focused helpers or domain use cases (`AddEditProfileViewModel` delegates form/preset work to `AddEditProfileFormMapper.kt` and `AddEditProfilePresetHandlers.kt`; `SniperViewModel` delegates environment and stage/truing actions to `SniperEnvironmentActionHandler.kt` and `SniperStageTruingActionHandler.kt`). Extend helpers or add focused handlers rather than expanding ViewModels.
-- Parameterized routes: ViewModels are Activity-scoped today; consult [navigation contract](../../../docs/architecture/ui-navigation.md) before relying on per-entry lifetime.
+- Parameterized routes: ViewModels are Activity-scoped today (`NavDisplay` wires `rememberSaveableStateHolderNavEntryDecorator()` plus a local pass-through `rememberViewModelStoreNavEntryDecorator()` shim re-providing Activity `LocalViewModelStoreOwner` until APP-16 is decided); consult [navigation contract](../../../docs/architecture/ui-navigation.md) before relying on per-entry lifetime.
 - Long-running domain solvers and Monte Carlo loops must check `currentCoroutineContext().ensureActive()` cooperatively for immediate cancellation.
 
 ## Checklist: new ViewModel or use case

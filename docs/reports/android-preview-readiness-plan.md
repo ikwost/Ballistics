@@ -31,6 +31,8 @@ status: stable
 
 # Android CLI preview readiness implementation plan
 
+> **Status note (`2026-11-20`):** Historical P0–P5 preview rollout ledger preserved intact below; later presentation fixes and completed design-system modernization phases are recorded in [phase4-application-repair.md](phase4-application-repair.md), [documentation-tooling-reconciliation.md](documentation-tooling-reconciliation.md), and [design-system-modernization-plan.md](design-system-modernization-plan.md) (`execution-state.json`).
+
 Prepared on 2026-10-29 from six read-only planning sessions; implementation subsequently landed through P1-P5, including the shared preview infrastructure in `deabeeaf`. The dated checkpoints below preserve that rollout history. The latest reconciliation supersedes their earlier not-started summaries; implemented infrastructure does not establish full visual or runtime acceptance.
 
 Revised on 2026-10-30 following an independent review and the user's coverage and rollout decisions. The review's acceptance-coverage and milestone-ordering corrections are incorporated below.

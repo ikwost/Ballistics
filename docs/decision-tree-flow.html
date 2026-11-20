@@ -654,8 +654,8 @@
       <div class="section-header">
         <h2 class="section-title"><span>📐</span> How Does the Agent Slices the SDD?</h2>
         <p class="section-desc">
-          The BallisticSpec Software Design Document (SDD) consists of 48+ Markdown concepts, 10 ADRs, and scientific audits in <code style="color:var(--cyan)">docs/</code>.
-          Dumping the whole bundle consumes <strong>130,000+ tokens</strong>. This simulator illustrates the <strong>5-Stage SDD Slicing Funnel</strong> that extracts only the exact ~250 lines needed.
+          The BallisticSpec Software Design Document (OKF v0.3 bundle) consists of 153 Markdown concepts (225 total files across <code style="color:var(--cyan)">docs/</code>), 10 ADRs, and archived scientific audits (~2.8 MB).
+          Dumping the whole bundle consumes <strong>650,000+ raw tokens</strong>. This simulator illustrates the <strong>SDD Slicing Funnel</strong> that extracts only the relevant contract and cited sources.
         </p>
       </div>
 
@@ -678,7 +678,7 @@
         <div class="sdd-bundle-card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <strong style="color:var(--text-main);font-size:1rem;">Complete OKF SDD Bundle</strong>
-            <span class="badge badge-amber" id="sddTotalBadge">48 Docs (~130k Tokens)</span>
+            <span class="badge badge-amber" id="sddTotalBadge">153 Concepts (~2.8 MB)</span>
           </div>
           <p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:14px;">The agent inspects the repository directory without reading all files into memory:</p>
           <div id="sddFileList" style="max-height:480px;overflow-y:auto;padding-right:4px;">
@@ -820,7 +820,7 @@
   <footer>
     <div class="container">
       <p>BallisticSpec End-to-End Decision Tree & SDD Slicing Guide</p>
-      <p style="margin-top:4px;font-size:0.78rem;">Open Knowledge Format v0.2 • Jetpack Compose • Clean Architecture</p>
+      <p style="margin-top:4px;font-size:0.78rem;">Open Knowledge Format v0.3 • Jetpack Compose • Clean Architecture</p>
     </div>
   </footer>
 
@@ -871,44 +871,44 @@ Contract Link: docs/features/sniper-mode.md`
         {
           stage: "STAGE 3",
           title: "SDD Contract Slicing (Feature Specification)",
-          rule: "Follow the contract link in SKILL.md. Exclude all other 47 feature docs in docs/.",
+          rule: "Follow the contract link in SKILL.md. Exclude the other 7 feature contracts and unrelated reports in docs/ (8 feature contracts total).",
           action: "Loaded ONLY docs/features/sniper-mode.md. Injected shipped HUD specifications and action constraints.",
           sddSlice: "docs/features/sniper-mode.md (~80 lines)",
-          gate: "OKF Project Profile validation (title, description, tags, sources)",
+          gate: "OKF Project Profile validation (title, description, tags, sources, status)",
           codeHeader: "Feature Contract Slice",
           code: `---
-type: Feature
-title: Sniper Mode HUD
+type: Feature Contract
+title: Sniper Mode
 sources:
-  - resource: ../../feature/sniper/impl/.../SniperViewModel.kt
+  - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt
 status: stable
 ---
-## Reticle Canvas Specification:
-- Reticle touch events must separate pinch-zoom from elevation adjustment.
-- Canvas coordinate space transforms must remain physical and invariant under RTL.`
+## HUD, solver, and reticle contracts:
+- Calibrated SFP reticle marks stay fixed while physical holds scale by current/calibration magnification.
+- Reticle coordinates and image transforms must remain physical and invariant under RTL.`
         },
         {
           stage: "STAGE 4",
           title: "Architecture ADR Slicing",
           rule: "IF task changes Canvas coordinate space or solver interaction, load ADR-010-sniper-mode.md.",
           action: "Injected ADR-010. Extracted verified test class reference: SniperBallisticsSolverTest.",
-          sddSlice: "docs/architecture/ADR-010-sniper-mode.md (~60 lines)",
+          sddSlice: "docs/architecture/ADR-010-sniper-mode.md (~35 lines)",
           gate: "ADR referenced test existence check",
           codeHeader: "ADR Slice",
           code: `# ADR-010: Sniper Mode Architecture
-- Decision: Use Jetpack Compose Canvas with Euclidean zoom scaling.
+- Decision: Keep the 3DOF moist-air RK4 solver separate from HUD presentation and Ballistic Table.
 - Verified Test: -Class "SniperBallisticsSolverTest"`
         },
         {
           stage: "STAGE 5",
           title: "Open Gap Register Extraction",
-          rule: "Query docs/architecture/implementation-status.md for open APP-* items related to Sniper HUD.",
-          action: "Extracted APP-10 ('Sniper Reticle Gesture Invariance'). Alerts agent to existing gesture constraints.",
-          sddSlice: "implementation-status.md #APP-10 (~15 lines)",
+          rule: "Query docs/architecture/implementation-status.md (StartLine=56, EndLine=115) for APP-* items related to Sniper HUD.",
+          action: "Extracted APP-07 ('SniperBallisticsSolver & Reticle Optical Mapping'). Alerts agent to W14/W19 optical bounds and open HUD items.",
+          sddSlice: "implementation-status.md (APP-07, bounded range L56-L115)",
           gate: "Central Register consistency check",
           codeHeader: "Gap Register Slice",
-          code: `| ID | Component | Status | Notes |
-| APP-10 | Sniper HUD Gestures | Open | Reticle zoom must clamp between 1.0x and 16.0x |`
+          code: `| ID | Scope | Status | Notes |
+| APP-07 | Sniper Solver & Reticle | Bounded software PASS | W14/W19 separates SFP calibrated marks from physical overlays; built-in catalog is FFP-only |`
         },
         {
           stage: "STAGE 6",
@@ -927,16 +927,18 @@ Scope: Compose UI, Canvas rendering, and Previews.`
           stage: "STAGE 7",
           title: "Two-Phase Serena PSI Code Retrieval",
           rule: "SERENA-HEADROOM-PROTOCOL: Zero grep. Phase 1 (signatures) -> Phase 2 (exact body).",
-          action: "Loaded ONLY SniperReticleCanvas composable body (40 lines) without reading whole 1,400-line file.",
-          sddSlice: "PSI Symbol Body only (0 SDD docs, 40 lines code)",
+          action: "Loaded ONLY ReticleCanvasView composable body via ReticleCanvasView.kt without reading unrelated UI files.",
+          sddSlice: "PSI Symbol Body only (0 SDD docs, targeted composable)",
           gate: "Zero-grep protocol check (No shell rg/find used)",
           codeHeader: "PSI Symbol Retrieval",
-          code: `>> CALL: jet_brains_find_symbol(name="SniperReticleCanvas", include_body=true)
+          code: `>> CALL: jet_brains_find_symbol(name_path_pattern="ReticleCanvasView", relative_path="feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasView.kt", include_body=true)
 << RESULT:
 @Composable
-fun SniperReticleCanvas(state: ReticleState, modifier: Modifier = Modifier) {
-    // 35 lines of touch gesture modifier
-}`
+fun ReticleCanvasView(
+    reticle: ReticleDefinition,
+    solution: SniperFiringSolution?,
+    modifier: Modifier = Modifier
+) { ... }`
         },
         {
           stage: "STAGE 8",
@@ -947,26 +949,26 @@ fun SniperReticleCanvas(state: ReticleState, modifier: Modifier = Modifier) {
           gate: "Exit Code 0 + Visual preview PNG inspection",
           codeHeader: "Gate Execution",
           code: `PS> & ./scripts/agent/render_all_previews.ps1 -TargetModule :feature:sniper:impl
-Rendered: 4 preview PNGs in build/previews/sniper/
+Rendered: inspected PNGs under build/previews/sniper/
 Visual check: Compact (360dp), Dark Theme, RTL alignment verified PASS.
 
 PS> & ./scripts/agent/run_test.ps1 -Class SniperBallisticsSolverTest -q
-PASS: 18 tests completed. Exit Code: 0.`
+PASS: illustrative unit run completed. Exit Code: 0.`
         },
         {
           stage: "STAGE 9",
           title: "Final Review & PR Source-Impact Guardrail",
           rule: "Run verify_docs.ps1. Verify cited sources in docs/features/sniper-mode.md match modified code.",
-          action: "All 8 verify_docs checks passed. Source-impact check validated. Truthful completion block emitted.",
+          action: "All verify_docs checks passed. Source-impact check validated. Truthful completion block emitted.",
           sddSlice: "Diff ledger & PR source-impact hash comparison",
           gate: "& ./scripts/agent/verify_docs.ps1 (0 errors)",
           codeHeader: "Completion Block",
-          code: `=== COMPLETION BLOCK ===
-Status: PASS
+          code: `=== [AGENT_HANDSHAKE_RESPONSE] ===
+Status: COMPLETED
 Gates:
 - verify_docs.ps1: PASS (0 errors)
-- run_test.ps1: PASS (18 tests)
-- render_all_previews.ps1: PASS (4 PNGs inspected)
+- run_test.ps1: PASS
+- render_all_previews.ps1: PASS (PNGs visually inspected)
 - verify_module_boundaries.ps1: PASS`
         }
       ],
@@ -975,7 +977,7 @@ Gates:
           stage: "STAGE 1",
           title: "User Prompt Ingestion & Intent Parsing",
           rule: "Parse verbs ('fix'), nouns ('AudioRecord', 'buffer underrun', 'shot timer').",
-          action: "Identified domain: Acoustic DSP & Hardware AudioRecord Lifecycle.",
+          action: "Identified domain: Acoustic DSP & AudioCaptureManager Lifecycle.",
           sddSlice: "None",
           gate: "Intent validation",
           codeHeader: "Intent Parser",
@@ -985,21 +987,21 @@ Gates:
           stage: "STAGE 2",
           title: "Operational Skill Selection",
           rule: "Matches .agents/skills/shot-timer/SKILL.md frontmatter description.",
-          action: "Selected skill: 'shot-timer'. Loaded constraints: monotonic time, PCM 16-bit 44.1/48kHz.",
+          action: "Selected skill: 'shot-timer'. Loaded constraints: monotonic timing, Float/16-bit PCM fallback, FGS lifecycle.",
           sddSlice: ".agents/skills/shot-timer/SKILL.md",
           gate: "Manifest consistency",
           codeHeader: "Skill Spec",
-          code: `name: shot-timer\nConstraints: Preserve recording/service cleanup, monotonic timing (System.nanoTime), audio-format fallback.`
+          code: `name: shot-timer\nConstraints: Preserve recording/service cleanup, monotonic timing, audio-format fallback, and timer-to-scoring payload handoff.`
         },
         {
           stage: "STAGE 3",
           title: "SDD Contract Slicing (Feature Specification)",
-          rule: "Load docs/features/shot-timer.md. Exclude all other features.",
-          action: "Injected shot-timer.md. Extracted buffer sizing formula and audio recording lifecycle contract.",
+          rule: "Load docs/features/shot-timer.md. Exclude all other 7 feature contracts.",
+          action: "Injected shot-timer.md. Extracted Float/16-bit PCM fallback, no in-process capture fallback on FGS failure, and delivered PCM continuity rules.",
           sddSlice: "docs/features/shot-timer.md",
           gate: "OKF Project Profile validation",
           codeHeader: "Feature Contract",
-          code: `## Acoustic AudioRecord Contract:\n- Sizing: bufferSize = max(getMinBufferSize(...) * 2, 4096)\n- Lifecycle: must release() on Dispatchers.IO`
+          code: `## Capture & Service Contract:\n- Recording uses Float PCM with 16-bit fallback inside ShotTimerService.\n- No in-process audio-capture fallback if foreground-service start fails.\n- Delivered-frame continuity resets narrow DSP history on gaps/overlaps.`
         },
         {
           stage: "STAGE 4",
@@ -1009,17 +1011,17 @@ Gates:
           sddSlice: "docs/architecture/ADR-008-shot-timer-dsp.md",
           gate: "Test class existence check",
           codeHeader: "ADR-008",
-          code: `- Decision: Dual-pass peak energy detection\n- Verified Test: ShotDetectorTest`
+          code: `- Decision: Isolate mic capture & live/dry-fire DSP behind FGS permission/lifecycle controls\n- Verified Test: -Class "ShotDetectorTest"`
         },
         {
           stage: "STAGE 5",
           title: "Open Gap Register Extraction",
-          rule: "Query implementation-status.md for Shot Timer gaps.",
-          action: "No open blocker on buffer sizing. Proceeding to role assignment.",
-          sddSlice: "implementation-status.md (0 items found)",
+          rule: "Query docs/architecture/implementation-status.md (L56-115) for Shot Timer gaps.",
+          action: "Identified APP-10: real OS permission combinations, FGS/screen-off lifetime, and hardware fault injection remain NOT_RUN on device.",
+          sddSlice: "implementation-status.md (APP-10, bounded range L56-L115)",
           gate: "Gap audit",
           codeHeader: "Gap Status",
-          code: `No open APP-* blockers for buffer fallback.`
+          code: `APP-10: Real OS permissions, FGS/screen-off lifetime & hardware fault injection remain open on device.`
         },
         {
           stage: "STAGE 6",
@@ -1034,12 +1036,12 @@ Gates:
         {
           stage: "STAGE 7",
           title: "Two-Phase Serena PSI Code Retrieval",
-          rule: "Zero-grep. Locate AudioRecordProvider.kt via JetBrains PSI symbol search.",
-          action: "Retrieved createAudioRecord() function body (25 lines).",
-          sddSlice: "AudioRecordProvider.kt:createAudioRecord",
+          rule: "Zero-grep. Locate AudioCaptureManager via JetBrains PSI symbol search.",
+          action: "Retrieved startCapture(scope: CoroutineScope) function body in AudioCaptureManager.kt.",
+          sddSlice: "AudioCaptureManager.kt:startCapture",
           gate: "PSI symbol check",
           codeHeader: "PSI Body",
-          code: `fun createAudioRecord(sampleRate: Int): AudioRecord = ...`
+          code: `// feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/AudioCaptureManager.kt\nfun startCapture(scope: CoroutineScope): Boolean = ...`
         },
         {
           stage: "STAGE 8",
@@ -1049,7 +1051,7 @@ Gates:
           sddSlice: "Test execution logs",
           gate: "Exit Code 0",
           codeHeader: "Test Log",
-          code: `PASS: ShotDetectorTest (12 test cases, 0 drops). Exit Code 0.`
+          code: `PASS: ShotDetectorTest (illustrative host suite PASS, Exit Code 0). Hardware mic/FGS remains separate device check.`
         },
         {
           stage: "STAGE 9",
@@ -1061,37 +1063,315 @@ Gates:
           codeHeader: "Gate Result",
           code: `verify_docs.ps1: PASS (0 errors)`
         }
+      ],
+      room: [
+        {
+          stage: "STAGE 1",
+          title: "User Prompt Ingestion & Intent Parsing",
+          rule: "Parse persistence keywords ('Room DB', 'schema migration', 'Target', 'impact calibration').",
+          action: "Identified target subsystem: ':core:data' Room Persistence (TargetDatabase v13).",
+          sddSlice: "None yet",
+          gate: "Input syntax and baseline Git diff check",
+          codeHeader: "Intent Parser",
+          code: `[User Request] "Room DB schema migration for Saved Target impact calibration"\n[Subsystem] Data Layer (:core:data, :core:model)`
+        },
+        {
+          stage: "STAGE 2",
+          title: "Operational Skill Selection",
+          rule: "Matches .agents/skills/data-layer/SKILL.md frontmatter triggers.",
+          action: "Selected skill: 'data-layer'. Bounded modules: :core:data, :core:domain, :core:model.",
+          sddSlice: ".agents/skills/data-layer/SKILL.md",
+          gate: "Skill registry parity check",
+          codeHeader: "Skill Match",
+          code: `name: data-layer\nConstraints: Schema 12 is preserved baseline; explicit migrations + baseline-to-next tests required.`
+        },
+        {
+          stage: "STAGE 3",
+          title: "SDD Contract Slicing (Architecture Specification)",
+          rule: "Follow the contract link in SKILL.md to docs/architecture/data-layer.md.",
+          action: "Loaded data-layer.md: confirmed TargetDatabase v13, target_analyses table, MIGRATION_12_13, and zero SI reinterpretation.",
+          sddSlice: "docs/architecture/data-layer.md",
+          gate: "OKF Project Profile validation",
+          codeHeader: "Architecture Contract",
+          code: `Table: target_analyses (TargetAnalysisEntity.kt)\nPreserved baseline: Schema 12 -> 13 (MIGRATION_12_13). Disposable fallback: v1-11 only.`
+        },
+        {
+          stage: "STAGE 4",
+          title: "Architecture ADR Slicing",
+          rule: "Load ADR-003-data-layer.md for persistence-tier separation.",
+          action: "Injected ADR-003 and noted TargetDomainStateHolderTest / DefaultActiveSessionRepositoryTest.",
+          sddSlice: "docs/architecture/ADR-003-data-layer.md",
+          gate: "ADR test file-existence check",
+          codeHeader: "ADR-003",
+          code: `# ADR-003: Offline-First Data Layer\n- Durable Room records vs process-local ActiveSessionRepository calibration.`
+        },
+        {
+          stage: "STAGE 5",
+          title: "Open Gap Register Extraction",
+          rule: "Query docs/architecture/implementation-status.md (L56-115) for APP-03 & APP-18.",
+          action: "Extracted APP-03 (mixed-unit storage compatibility) and APP-18 (migration recovery requirements).",
+          sddSlice: "implementation-status.md (APP-03, APP-18)",
+          gate: "Central Register consistency check",
+          codeHeader: "Gap Register Slice",
+          code: `APP-03: Never reinterpret stored yards/inches/grains as SI.\nAPP-18: Require explicit MIGRATION_n_(n+1) and exported schema JSON.`
+        },
+        {
+          stage: "STAGE 6",
+          title: "Subagent Role Assignment & Schema Lock",
+          rule: "Assign 'test-engineer' for migration tests; keep doc writers off schemas.",
+          action: "Assigned migration/test scope strictly to :core:data entities, TargetDatabase, and exported schema JSON.",
+          sddSlice: ".agents/subagents/test-engineer.md",
+          gate: "Single-writer concurrency lock",
+          codeHeader: "Role Spec",
+          code: `role_id: test-engineer\nTarget test: TargetDatabaseMigrationTest`
+        },
+        {
+          stage: "STAGE 7",
+          title: "Two-Phase Serena PSI Code Retrieval",
+          rule: "Zero-grep. Inspect TargetDatabase and TargetAnalysisEntity via JetBrains PSI.",
+          action: "Retrieved @Database annotation and MIGRATION_12_13 on TargetDatabase.kt without dumping entities.",
+          sddSlice: "TargetDatabase.kt (@Database + MIGRATION_12_13)",
+          gate: "Zero-grep PSI check",
+          codeHeader: "PSI Body",
+          code: `// core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt\n@Database(entities = [TargetAnalysisEntity::class, ...], version = 13, exportSchema = true)`
+        },
+        {
+          stage: "STAGE 8",
+          title: "Automated Verification Gates (Migration Suite)",
+          rule: "Run TargetDatabaseMigrationTest via run_test.ps1; inspect live DB only via query_db.ps1 backup.",
+          action: "Executed run_test.ps1 -Class TargetDatabaseMigrationTest -q (reopen, disposable v1-11, newer-version refusal).",
+          sddSlice: "Migration test results + exported schema 13.json",
+          gate: "& ./scripts/agent/run_test.ps1 -Class TargetDatabaseMigrationTest -q",
+          codeHeader: "Migration Verification",
+          code: `PS> & ./scripts/agent/run_test.ps1 -Class TargetDatabaseMigrationTest -q\nPASS: illustrative baseline 12->13 & newer-version refusal checks.`
+        },
+        {
+          stage: "STAGE 9",
+          title: "Final Review & PR Source-Impact Guardrail",
+          rule: "Run verify_docs.ps1 & check_change_selection.py against full candidate diff.",
+          action: "Verified docs/architecture/data-layer.md citations remain accurate and verify_docs passes with 0 errors.",
+          sddSlice: "Diff ledger & source-impact check",
+          gate: "& ./scripts/agent/verify_docs.ps1 (0 errors)",
+          codeHeader: "Gate Result",
+          code: `verify_docs.ps1: PASS (0 errors); check_change_selection.py confirms data-layer.md review.`
+        }
+      ],
+      i18n: [
+        {
+          stage: "STAGE 1",
+          title: "User Prompt Ingestion & Intent Parsing",
+          rule: "Parse localization keywords ('Spanish translation', 'Hit Factor', 'scoring').",
+          action: "Identified localization workflow spanning :core:common strings and Hit Factor scoring labels.",
+          sddSlice: "None yet",
+          gate: "Intent validation",
+          codeHeader: "Intent Parser",
+          code: `[User Request] "Add Spanish translation for Hit Factor stage scoring"\n[Domain] Localization (:core:common) + Hit Factor UI`
+        },
+        {
+          stage: "STAGE 2",
+          title: "Operational Skill Selection",
+          rule: "Match design-system (centralized strings) and hit-factor skills.",
+          action: "Selected design-system + hit-factor: user-visible strings stay in core/common; Locale.US stays for numeric parsing.",
+          sddSlice: ".agents/skills/design-system/SKILL.md",
+          gate: "Skill manifest parity",
+          codeHeader: "Skill Spec",
+          code: `name: design-system\nConstraint: Centralize user-visible strings in core/common across all dynamically discovered locales.`
+        },
+        {
+          stage: "STAGE 3",
+          title: "SDD Contract Slicing",
+          rule: "Read docs/architecture/design-system.md#localization-boundaries and docs/features/hit-factor.md.",
+          action: "Injected localization boundary rules: 75 locale XML files, 1,210 keys, PNG exports localized, CSV headers ASCII.",
+          sddSlice: "design-system.md#localization-boundaries",
+          gate: "OKF reference anchor check",
+          codeHeader: "Contract Slice",
+          code: `# Localization boundaries\nAll UI/PNG strings live in core/common/src/main/res/values*/strings.xml with Locale.US numeric formatting.`
+        },
+        {
+          stage: "STAGE 4",
+          title: "Architecture ADR Slicing",
+          rule: "Load ADR-009-hit-factor.md & ADR-004-unit-system-ssot.md.",
+          action: "Verified separation between model/domain scoring and UI localized labels.",
+          sddSlice: "docs/architecture/ADR-009-hit-factor.md",
+          gate: "ADR test reference check",
+          codeHeader: "ADR-009",
+          code: `HitFactorScore uses UI-agnostic Long arithmetic; UI labels format via core/common resources.`
+        },
+        {
+          stage: "STAGE 5",
+          title: "Open Gap Register Extraction",
+          rule: "Check implementation-status.md for APP-19 (localization parity & linguistic review).",
+          action: "Noted APP-19: structural parity is automated across 75 locales; native human linguistic review stays separate.",
+          sddSlice: "implementation-status.md (APP-19)",
+          gate: "Register check",
+          codeHeader: "APP-19",
+          code: `APP-19: Keep verify_strings.ps1 and AllLanguagesStringParityTest green; distinguish parity from human review.`
+        },
+        {
+          stage: "STAGE 6",
+          title: "Subagent Role Assignment",
+          rule: "Parent hands off string keys to 'localization-specialist'.",
+          action: "Assigned localization-specialist to edit core/common/src/main/res/values-es/strings.xml (UTF-8 without BOM).",
+          sddSlice: ".agents/subagents/localization-specialist.md",
+          gate: "Single-writer lock",
+          codeHeader: "Role Spec",
+          code: `role_id: localization-specialist\nGates: verify_strings.ps1 + AllLanguagesStringParityTest`
+        },
+        {
+          stage: "STAGE 7",
+          title: "Resource Inspection",
+          rule: "Read non-code XML directly (no Serena PSI needed for XML resources).",
+          action: "Checked core/common/src/main/res/values-es/strings.xml for shot_timer_hf_result and hit_factor_title.",
+          sddSlice: "values-es/strings.xml (%1$.4f format args)",
+          gate: "Format specifier match",
+          codeHeader: "strings.xml",
+          code: `<string name="hit_factor_title">Puntuación Hit Factor</string>\n<string name="shot_timer_hf_result">Hit Factor (HF): %1$.4f</string>`
+        },
+        {
+          stage: "STAGE 8",
+          title: "Automated Localization Gates",
+          rule: "Run both verify_strings.ps1 (argument signatures) and AllLanguagesStringParityTest (dynamic locale parity).",
+          action: "Validated 75 locale files and 1,210 keys with 0 format-arg mismatches.",
+          sddSlice: "Strings gate + parity test output",
+          gate: "& ./scripts/agent/verify_strings.ps1",
+          codeHeader: "Localization Gate",
+          code: `PS> & ./scripts/agent/verify_strings.ps1\nPASS: 75 resource files, 1210 keys checked.`
+        },
+        {
+          stage: "STAGE 9",
+          title: "Final Review & Docs Parity",
+          rule: "Run verify_docs.ps1 to confirm explicit resource references in docs match strings.xml.",
+          action: "Verified 224 explicit resource checks pass cleanly.",
+          sddSlice: "verify_docs.ps1 resource scan",
+          gate: "& ./scripts/agent/verify_docs.ps1 (0 errors)",
+          codeHeader: "Gate Result",
+          code: `verify_docs.ps1: PASS (explicit resources: 224 checked, 0 missing)`
+        }
+      ],
+      docs: [
+        {
+          stage: "STAGE 1",
+          title: "User Prompt Ingestion & Intent Parsing",
+          rule: "Detect documentation-only scope ('Update Ballistic Table ADR documentation link').",
+          action: "Locked documentation-only mode: application Kotlin, XML, Gradle files, and schemas MUST stay read-only.",
+          sddSlice: "None yet",
+          gate: "Read-only app source invariant",
+          codeHeader: "Intent Parser",
+          code: `[User Request] "Update Ballistic Table ADR documentation link"\n[Mode] Documentation-only (app Kotlin/XML/Gradle/schemas read-only)`
+        },
+        {
+          stage: "STAGE 2",
+          title: "Operational Scope & Workflow Lookup",
+          rule: "Read docs/okf-profile.md (L1-42) and docs/agent-workflows.md#proportionate-change-verification.",
+          action: "Applied OKF v0.3 rules and confirmed doc edits require verify_docs.ps1 (no redundant verify_okf.ps1 call).",
+          sddSlice: "docs/okf-profile.md (L1-42)",
+          gate: "Proportionate verification policy",
+          codeHeader: "Workflow Selection",
+          code: `Change: Docs, skills, roles -> Gate: & ./scripts/agent/verify_docs.ps1`
+        },
+        {
+          stage: "STAGE 3",
+          title: "Target Contract & ADR Reading",
+          rule: "Read docs/architecture/ADR-006-ballistics-engine.md and docs/features/ballistic-table.md.",
+          action: "Verified link targets, OKF v0.3 source IDs, and quoted test class names in ADR-006.",
+          sddSlice: "ADR-006-ballistics-engine.md + ballistic-table.md",
+          gate: "OKF v0.3 reference & anchor resolution",
+          codeHeader: "ADR-006 Frontmatter",
+          code: `sources:\n  - id: table-math\n    resource: ../../core/domain/.../BallisticTrajectoryMath.kt`
+        },
+        {
+          stage: "STAGE 4",
+          title: "Index Consistency Planning",
+          rule: "Ensure description/title changes stay synchronized with deterministic OKF indexes.",
+          action: "Identified docs/architecture/index.md will be updated via okf.py indexes --bundle docs.",
+          sddSlice: "docs/architecture/index.md",
+          gate: "okf.py indexes --bundle docs --check",
+          codeHeader: "Index Sync",
+          code: `.\\.venv-docs\\Scripts\\python.exe -B scripts/okf/okf.py indexes --bundle docs`
+        },
+        {
+          stage: "STAGE 5",
+          title: "Open Gap Register Cross-Check",
+          rule: "Confirm edited prose accurately reflects APP-06 without weakening open requirements.",
+          action: "Checked APP-06 bounds in implementation-status.md (StartLine=56, EndLine=115).",
+          sddSlice: "implementation-status.md (APP-06)",
+          gate: "Truthful status preservation",
+          codeHeader: "APP-06 Alignment",
+          code: `Retain open main-loop RK4/G7/accuracy benchmark scope; never cite file existence as execution PASS.`
+        },
+        {
+          stage: "STAGE 6",
+          title: "Subagent Role Assignment",
+          rule: "Adopt doc-maintainer (.agents/subagents/doc-maintainer.md).",
+          action: "Locked sole-writer discipline on docs/; left docs/audits/math/** and app code untouched.",
+          sddSlice: ".agents/subagents/doc-maintainer.md",
+          gate: "Role boundary enforcement",
+          codeHeader: "Role Spec",
+          code: `role_id: doc-maintainer\nApplication Kotlin, XML, Gradle files, and schemas stay strictly read-only.`
+        },
+        {
+          stage: "STAGE 7",
+          title: "Direct Markdown Edit (UTF-8 No BOM, LF)",
+          rule: "Apply bounded edit_file change preserving existing comments and LF line endings.",
+          action: "Updated the ADR link and paired bottom [^id] citation cleanly in pure LF UTF-8 without BOM.",
+          sddSlice: "Updated ADR-006 / ballistic-table.md",
+          gate: "Text hygiene check (BOM/CRLF)",
+          codeHeader: "Edit Applied",
+          code: `[Ballistic Trajectory Table](../features/ballistic-table.md)[^table-math]`
+        },
+        {
+          stage: "STAGE 8",
+          title: "Automated Documentation & OKF Gate",
+          rule: "Run & ./scripts/agent/verify_docs.ps1 once after edits + okf.py indexes.",
+          action: "verify_docs.ps1 validated 3,055 docs, 153 OKF concepts (225 files strict v0.3), and 18 HTML test selectors.",
+          sddSlice: "Gate output log",
+          gate: "& ./scripts/agent/verify_docs.ps1 (0 errors)",
+          codeHeader: "verify_docs Output",
+          code: `Docs: 3055; references: 2672; OKF project: 153 concepts, 0 failures\n225 files checked: 0 errors, 0 warnings, 0 info.`
+        },
+        {
+          stage: "STAGE 9",
+          title: "Final Review & Git Hygiene",
+          rule: "Verify zero frozen math pins touched; never commit without explicit user consent.",
+          action: "Confirmed git diff -- docs/audits/math/ empty and reported PASS/NOT_RUN honestly.",
+          sddSlice: "git status -s + completion block",
+          gate: "Truthful completion block",
+          codeHeader: "Completion Block",
+          code: `=== [AGENT_HANDSHAKE_RESPONSE] ===\nStatus: COMPLETED\nVerification: verify_docs.ps1 -> PASS (0); Gradle app tests -> NOT_RUN (doc-only change)`
+        }
       ]
     };
 
     // SDD Bundle Files Database for Slicing Simulator
     const ALL_SDD_DOCS = [
-      { path: "docs/features/ballistic-table.md", category: "table", size: "4.2 KB", tokens: 850 },
-      { path: "docs/features/sniper-mode.md", category: "sniper", size: "5.1 KB", tokens: 1100 },
-      { path: "docs/features/shot-timer.md", category: "timer", size: "4.8 KB", tokens: 950 },
-      { path: "docs/features/target-analysis.md", category: "target", size: "5.6 KB", tokens: 1200 },
-      { path: "docs/features/hit-factor.md", category: "hitfactor", size: "3.9 KB", tokens: 780 },
-      { path: "docs/features/favorites-profiles.md", category: "favorites", size: "4.1 KB", tokens: 820 },
-      { path: "docs/features/settings-prefs.md", category: "settings", size: "3.8 KB", tokens: 750 },
-      { path: "docs/features/match-management.md", category: "sniper", size: "4.5 KB", tokens: 900 },
-      { path: "docs/architecture/ADR-001-mvi-architecture.md", category: "core", size: "3.2 KB", tokens: 650 },
-      { path: "docs/architecture/ADR-002-multi-module.md", category: "core", size: "3.5 KB", tokens: 700 },
-      { path: "docs/architecture/ADR-003-data-layer.md", category: "room", size: "4.0 KB", tokens: 800 },
-      { path: "docs/architecture/ADR-004-unit-system-ssot.md", category: "settings", size: "3.6 KB", tokens: 720 },
-      { path: "docs/architecture/ADR-005-target-canvas-coordinates.md", category: "target", size: "4.2 KB", tokens: 840 },
-      { path: "docs/architecture/ADR-006-ballistics-engine.md", category: "table", size: "5.0 KB", tokens: 1050 },
-      { path: "docs/architecture/ADR-007-navigation3-architecture.md", category: "ui", size: "3.8 KB", tokens: 760 },
-      { path: "docs/architecture/ADR-008-shot-timer-dsp.md", category: "timer", size: "4.4 KB", tokens: 880 },
-      { path: "docs/architecture/ADR-009-hit-factor.md", category: "hitfactor", size: "3.9 KB", tokens: 790 },
-      { path: "docs/architecture/ADR-010-sniper-mode.md", category: "sniper", size: "4.6 KB", tokens: 920 },
-      { path: "docs/architecture/data-layer.md", category: "room", size: "5.2 KB", tokens: 1040 },
-      { path: "docs/architecture/design-system.md", category: "ui", size: "4.5 KB", tokens: 900 },
-      { path: "docs/architecture/mvi-architecture.md", category: "core", size: "4.8 KB", tokens: 960 },
-      { path: "docs/architecture/ui-navigation.md", category: "ui", size: "4.1 KB", tokens: 820 },
-      { path: "docs/architecture/unit-system.md", category: "settings", size: "3.9 KB", tokens: 780 },
-      { path: "docs/architecture/implementation-status.md", category: "all", size: "8.2 KB", tokens: 1650 },
-      { path: "docs/okf-profile.md", category: "core", size: "4.4 KB", tokens: 880 },
-      { path: "docs/agent-workflows.md", category: "core", size: "5.0 KB", tokens: 1000 },
+      { path: "docs/features/ballistic-table.md", category: "table", size: "5.2 KB", tokens: 980 },
+      { path: "docs/features/sniper-mode.md", category: "sniper", size: "7.8 KB", tokens: 1450 },
+      { path: "docs/features/shot-timer.md", category: "timer", size: "4.6 KB", tokens: 880 },
+      { path: "docs/features/target-analysis.md", category: "target", size: "5.0 KB", tokens: 950 },
+      { path: "docs/features/hit-factor.md", category: "hitfactor", size: "3.0 KB", tokens: 580 },
+      { path: "docs/features/favorites-profiles.md", category: "favorites", size: "4.8 KB", tokens: 900 },
+      { path: "docs/features/settings-prefs.md", category: "settings", size: "3.3 KB", tokens: 620 },
+      { path: "docs/features/match-management.md", category: "sniper", size: "2.6 KB", tokens: 500 },
+      { path: "docs/architecture/ADR-001-mvi-architecture.md", category: "core", size: "2.3 KB", tokens: 440 },
+      { path: "docs/architecture/ADR-002-multi-module.md", category: "core", size: "2.4 KB", tokens: 460 },
+      { path: "docs/architecture/ADR-003-data-layer.md", category: "room", size: "2.1 KB", tokens: 400 },
+      { path: "docs/architecture/ADR-004-unit-system-ssot.md", category: "settings", size: "2.2 KB", tokens: 420 },
+      { path: "docs/architecture/ADR-005-target-canvas-coordinates.md", category: "target", size: "2.3 KB", tokens: 440 },
+      { path: "docs/architecture/ADR-006-ballistics-engine.md", category: "table", size: "2.2 KB", tokens: 420 },
+      { path: "docs/architecture/ADR-007-navigation3-architecture.md", category: "ui", size: "2.5 KB", tokens: 480 },
+      { path: "docs/architecture/ADR-008-shot-timer-dsp.md", category: "timer", size: "2.3 KB", tokens: 440 },
+      { path: "docs/architecture/ADR-009-hit-factor.md", category: "hitfactor", size: "2.1 KB", tokens: 400 },
+      { path: "docs/architecture/ADR-010-sniper-mode.md", category: "sniper", size: "2.4 KB", tokens: 460 },
+      { path: "docs/architecture/data-layer.md", category: "room", size: "4.4 KB", tokens: 840 },
+      { path: "docs/architecture/design-system.md", category: "ui", size: "3.9 KB", tokens: 740 },
+      { path: "docs/architecture/mvi-architecture.md", category: "core", size: "4.6 KB", tokens: 880 },
+      { path: "docs/architecture/ui-navigation.md", category: "ui", size: "4.1 KB", tokens: 780 },
+      { path: "docs/architecture/unit-system.md", category: "settings", size: "4.0 KB", tokens: 760 },
+      { path: "docs/architecture/implementation-status.md", category: "all", size: "21 KB", tokens: 3900 },
+      { path: "docs/reports/checkpoint-register-2026-10.md", category: "all", size: "8.2 KB", tokens: 1550 },
+      { path: "docs/reports/autonomous-refactor-audit-2026-11-14.md", category: "core", size: "7.9 KB", tokens: 1500 },
+      { path: "docs/okf-profile.md", category: "core", size: "8.3 KB", tokens: 1580 },
+      { path: "docs/agent-workflows.md", category: "core", size: "15 KB", tokens: 2800 },
       { path: "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/regression-report.md", category: "audit", size: "12 KB", tokens: 2400 },
       { path: "docs/audits/math/reference/source-context-resolution-v1/report.md", category: "audit", size: "10 KB", tokens: 2000 },
       { path: "docs/audits/math/reference/gaussian-sources-metadata-v1/report.md", category: "audit", size: "14 KB", tokens: 2800 },

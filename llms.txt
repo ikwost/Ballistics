@@ -5,17 +5,17 @@
 encoding: UTF-8
 ai-crawl: allow
 ai-summary: allowed
-last-updated: 2026-11-11
+last-updated: 2026-11-20
 system-invariants: Immutable observable UI state and explicit domain actions; local continuous gesture state where appropriate; no cross-feature implementation dependencies; original scale/distance/turret/velocity writes are sequential across repositories; added granular unit actions update settings directly and drive display/input formatting while preserving canonical storage; saved records/settings are local, with process-local active state and first-use ML Kit download prerequisites. See implementation status for open requirements.
 
 ## Architecture & Governance
 - [OKF bundle](docs/index.md): Progressive index for curated feature and architecture concepts.
-- [OKF profile](docs/okf-profile.md): Pinned v0.2 specification, project policy, and validation commands.
+- [OKF profile](docs/okf-profile.md): Pinned v0.3 specification, project policy, and validation commands.
 - [Agent workflows](docs/agent-workflows.md): Runtime mapping, ownership, commands, and gate scope.
 - [Implementation status](docs/architecture/implementation-status.md): Current contracts, completed-plan status, and scoped evidence limitations.
 - [Project Overview (README.md)](README.md): Overview, feature summary, tech stack, and build instructions.
 - [ADR Index](docs/architecture/README.md): Master index and lifecycle rules for Architecture Decision Records.
-- [Match Management](docs/features/match-management.md): Sector/stage creation, listing/deletion, DOPE cards, import/export, and incomplete HUD handoff.
+- [Match Management](docs/features/match-management.md): Sector/stage creation, listing/deletion, DOPE cards, import/export, and Sniper HUD stage handoff.
 - [Unit System Contract](docs/architecture/unit-system.md): Shipped physical unit dimensions, synchronization order, and storage meanings.
 - [UI Navigation & Deep Links](docs/architecture/ui-navigation.md): Navigation3 backstack scenes, NavKey destinations, modal transitions, and deep link contracts.
 - [Design System & UI Components](docs/architecture/design-system.md): Material 3 theme tokens, typography, atomic UI components, and numeric field synchronization.
