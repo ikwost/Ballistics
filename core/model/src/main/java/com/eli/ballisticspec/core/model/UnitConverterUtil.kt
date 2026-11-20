@@ -20,6 +20,23 @@ object UnitConverterUtil {
     const val MIL_FACTOR_AT_100_YARDS = 3.6f
     const val MOA_PER_MIL = 3.4377468f
     const val MIL_PER_MOA = 0.2908882f
+    const val DEFAULT_DISTANCE_VALUE = 100.0f
+    const val DEFAULT_YARDS_IN_METERS = DEFAULT_DISTANCE_VALUE * METERS_PER_YARD
+    const val DEFAULT_METERS_IN_YARDS = DEFAULT_DISTANCE_VALUE / METERS_PER_YARD
+
+    fun isDefaultHundredDistance(value: Float): Boolean {
+        return abs(value - DEFAULT_DISTANCE_VALUE) < 0.05f ||
+            abs(value - DEFAULT_YARDS_IN_METERS) < 0.05f ||
+            abs(value - DEFAULT_METERS_IN_YARDS) < 0.05f
+    }
+
+    fun convertNominalDistanceYardsToMeters(yards: Float): Float {
+        return if (isDefaultHundredDistance(yards)) DEFAULT_DISTANCE_VALUE else convertYardsToMeters(yards)
+    }
+
+    fun convertNominalDistanceMetersToYards(meters: Float): Float {
+        return if (isDefaultHundredDistance(meters)) DEFAULT_DISTANCE_VALUE else convertMetersToYards(meters)
+    }
 
     fun convertYardsToMeters(yards: Float): Float = yards * METERS_PER_YARD
 

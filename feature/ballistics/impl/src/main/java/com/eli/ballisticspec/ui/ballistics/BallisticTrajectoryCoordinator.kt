@@ -170,15 +170,20 @@ class BallisticTrajectoryCoordinator(
     private fun manualDistancesIn(unitSystem: MeasurementUnitSystem): BallisticTrajectoryParams {
         val current = manualParamsFlow.value
         if (current.unitSystem == unitSystem) return current
-        fun convert(value: Float): Float = if (current.unitSystem.isMetric) {
+        fun convertZero(value: Float): Float = if (current.unitSystem.isMetric) {
+            UnitConverterUtil.convertNominalDistanceMetersToYards(value)
+        } else {
+            UnitConverterUtil.convertNominalDistanceYardsToMeters(value)
+        }
+        fun convertCustom(value: Float): Float = if (current.unitSystem.isMetric) {
             UnitConverterUtil.metersToYards(value)
         } else {
             UnitConverterUtil.yardsToMeters(value)
         }
         return current.copy(
             unitSystem = unitSystem,
-            zeroDistance = convert(current.zeroDistance),
-            customDistances = current.customDistances.map(::convert)
+            zeroDistance = convertZero(current.zeroDistance),
+            customDistances = current.customDistances.map(::convertCustom)
         )
     }
 

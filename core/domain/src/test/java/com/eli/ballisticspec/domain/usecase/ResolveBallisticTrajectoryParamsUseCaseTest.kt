@@ -217,6 +217,32 @@ class ResolveBallisticTrajectoryParamsUseCaseTest {
         val profile = ShootingProfile(
             id = "yard-profile",
             title = "Yard Profile",
+            distanceYards = 200f,
+            caliberName = ".308 Win",
+            unitSymbol = "in",
+            turretIncrementName = "MOA_QUARTER",
+            rifleName = "Rifle",
+            bulletGrain = "175",
+            velocityFps = "2600",
+            distanceUnitName = DistanceUnit.YARDS.name,
+            zeroDistanceYards = 200f
+        )
+        val resolved = useCase(
+            manualParams = BallisticTrajectoryParams(unitSystem = MeasurementUnitSystem.METRIC),
+            overrides = setOf(ProfileOverride.UNIT_SYSTEM),
+            activeProfile = profile,
+            calibration = TargetCalibration(),
+            userSettings = UserSettings()
+        )
+        assertEquals(MeasurementUnitSystem.METRIC, resolved.unitSystem)
+        assertEquals(182.88f, resolved.zeroDistance, 0.001f)
+    }
+
+    @Test
+    fun `local metric override keeps default 100 imperial profile zero distance at 100`() {
+        val profile = ShootingProfile(
+            id = "yard-profile",
+            title = "Yard Profile",
             distanceYards = 100f,
             caliberName = ".308 Win",
             unitSymbol = "in",
@@ -235,7 +261,7 @@ class ResolveBallisticTrajectoryParamsUseCaseTest {
             userSettings = UserSettings()
         )
         assertEquals(MeasurementUnitSystem.METRIC, resolved.unitSystem)
-        assertEquals(91.44f, resolved.zeroDistance, 0.001f)
+        assertEquals(100f, resolved.zeroDistance, 0.001f)
     }
 
     @Test
@@ -244,11 +270,24 @@ class ResolveBallisticTrajectoryParamsUseCaseTest {
             manualParams = BallisticTrajectoryParams(),
             overrides = emptySet(),
             activeProfile = null,
+            calibration = TargetCalibration(distanceUnit = DistanceUnit.METERS, zeroDistanceValue = 200f),
+            userSettings = UserSettings()
+        )
+        assertEquals(MeasurementUnitSystem.IMPERIAL, resolved.unitSystem)
+        assertEquals(218.7227f, resolved.zeroDistance, 0.001f)
+    }
+
+    @Test
+    fun `imperial table keeps default 100 metric calibration zero distance at 100`() {
+        val resolved = useCase(
+            manualParams = BallisticTrajectoryParams(),
+            overrides = emptySet(),
+            activeProfile = null,
             calibration = TargetCalibration(distanceUnit = DistanceUnit.METERS, zeroDistanceValue = 100f),
             userSettings = UserSettings()
         )
         assertEquals(MeasurementUnitSystem.IMPERIAL, resolved.unitSystem)
-        assertEquals(109.3613f, resolved.zeroDistance, 0.001f)
+        assertEquals(100f, resolved.zeroDistance, 0.001f)
     }
 
     @Test

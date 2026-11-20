@@ -237,7 +237,7 @@ class BallisticTableViewModelTest {
         viewModel.onAction(BallisticTableUiAction.ToggleUnitSystem(MeasurementUnitSystem.METRIC))
         testDispatcher.scheduler.advanceUntilIdle()
         val metric = (viewModel.uiState.value as BallisticTableUiState.Success).params
-        assertEquals(91.44f, metric.zeroDistance, 0.01f)
+        assertEquals(100f, metric.zeroDistance, 0.01f)
         assertTrue(metric.customDistances.any { kotlin.math.abs(it - 160.02f) < 0.01f })
 
         viewModel.onAction(BallisticTableUiAction.ToggleUnitSystem(MeasurementUnitSystem.IMPERIAL))
@@ -262,7 +262,7 @@ class BallisticTableViewModelTest {
         testDispatcher.scheduler.advanceUntilIdle()
         val metric = (viewModel.uiState.value as BallisticTableUiState.Success).params
         assertEquals(MeasurementUnitSystem.METRIC, metric.unitSystem)
-        assertEquals(91.44f, metric.zeroDistance, 0.01f)
+        assertEquals(100f, metric.zeroDistance, 0.01f)
         assertTrue(metric.customDistances.any { kotlin.math.abs(it - 160.02f) < 0.01f })
 
         settingsRepository.updateSettings { it.copy(unitSystem = MeasurementUnitSystem.IMPERIAL) }

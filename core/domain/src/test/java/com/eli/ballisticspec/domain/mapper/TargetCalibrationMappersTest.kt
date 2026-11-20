@@ -81,7 +81,8 @@ class TargetCalibrationMappersTest {
         assertEquals(DistanceUnit.METERS, updated.distanceUnit)
         assertEquals(TurretIncrement.MIL_TENTH, updated.turretIncrement)
         assertEquals(2.54f, updated.referenceLength, 0.0001f)
-        assertEquals(91.44f, updated.distanceValue, 0.001f)
+        assertEquals(100.0f, updated.distanceValue, 0.001f)
+        assertEquals(100.0f, updated.zeroDistanceValue, 0.001f)
         assertEquals(PointF(5f, 5f), updated.referenceP1)
     }
 

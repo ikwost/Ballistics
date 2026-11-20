@@ -380,8 +380,8 @@ class TargetAnalysisViewModelTest {
 
             val updated = awaitItem() as TargetAnalysisUiState.Success
             assertEquals(com.eli.ballisticspec.core.model.DistanceUnit.METERS, updated.calibration.distanceUnit)
-            assertEquals(91.44f, updated.calibration.distanceValue, 0.001f)
-            assertEquals(91.44f, activeSessionRepository.activeCalibration.value.distanceValue, 0.001f)
+            assertEquals(100.0f, updated.calibration.distanceValue, 0.001f)
+            assertEquals(100.0f, activeSessionRepository.activeCalibration.value.distanceValue, 0.001f)
             cancelAndConsumeRemainingEvents()
         }
     }
@@ -406,7 +406,7 @@ class TargetAnalysisViewModelTest {
             assertEquals(com.eli.ballisticspec.core.model.MeasurementUnit.CENTIMETERS, updated.calibration.unit)
             assertEquals(com.eli.ballisticspec.core.model.DistanceUnit.METERS, updated.calibration.distanceUnit)
             assertEquals(2.54f, updated.calibration.referenceLength, 0.0001f)
-            assertEquals(91.44f, updated.calibration.distanceValue, 0.001f)
+            assertEquals(100.0f, updated.calibration.distanceValue, 0.001f)
             cancelAndConsumeRemainingEvents()
         }
     }
@@ -424,7 +424,7 @@ class TargetAnalysisViewModelTest {
             testDispatcher.scheduler.advanceUntilIdle()
             val metric = awaitItem() as TargetAnalysisUiState.Success
             assertEquals(2.54f, metric.calibration.referenceLength, 0.0001f)
-            assertEquals(91.44f, metric.calibration.distanceValue, 0.001f)
+            assertEquals(100.0f, metric.calibration.distanceValue, 0.001f)
 
             viewModel.onAction(TargetAnalysisUiAction.UpdateReferenceLength(3f))
             testDispatcher.scheduler.advanceUntilIdle()

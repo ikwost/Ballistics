@@ -25,8 +25,8 @@ fun TargetCalibration.withDisplayUnits(
     }
     fun distance(value: Float): Float = when {
         this.distanceUnit == distanceUnit -> value
-        this.distanceUnit == DistanceUnit.YARDS -> UnitConverterUtil.yardsToMeters(value)
-        else -> UnitConverterUtil.metersToYards(value)
+        this.distanceUnit == DistanceUnit.YARDS -> UnitConverterUtil.convertNominalDistanceYardsToMeters(value)
+        else -> UnitConverterUtil.convertNominalDistanceMetersToYards(value)
     }
     val velocityText = convertVelocityDisplayText(metadata.velocityFps, this.velocityUnit, velocityUnit)
     return copy(

@@ -15,6 +15,7 @@ import com.eli.ballisticspec.core.model.VelocityUnit
 import com.eli.ballisticspec.core.model.isMetric
 import com.eli.ballisticspec.core.model.unitSystem
 import com.eli.ballisticspec.core.model.velocityUnit
+import com.eli.ballisticspec.domain.mapper.applyToCalibration
 import com.eli.ballisticspec.domain.util.UnitConverterUtil
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -70,27 +71,32 @@ class PrepareProfileDraftUseCase {
         userSettings: UserSettings?,
         draft: ProfileDraftData?
     ): ResolvedProfileForm {
+        val effectiveCalibration = if (editingProfile == null && activeCalibration != null && userSettings != null && activeCalibration == TargetCalibration()) {
+            userSettings.applyToCalibration(activeCalibration)
+        } else {
+            activeCalibration
+        }
         val isEditing = editingProfile != null
         val profileTitle = draft?.profileTitle ?: editingProfile?.title ?: ""
 
         val selectedGunType = when {
             draft != null && draft.gunTypeName.isNotBlank() -> GunTypePreset.fromValue(draft.gunTypeName)
             editingProfile != null -> GunTypePreset.fromValue(editingProfile.gunTypeName)
-            activeCalibration != null -> activeCalibration.gunType
+            effectiveCalibration != null -> effectiveCalibration.gunType
             else -> GunTypePreset.default()
         }
 
         val selectedCaliber = when {
             draft != null && draft.caliberName.isNotBlank() -> CaliberPreset.fromValue(draft.caliberName)
             editingProfile != null -> CaliberPreset.fromValue(editingProfile.caliberName)
-            activeCalibration != null -> activeCalibration.caliber
+            effectiveCalibration != null -> effectiveCalibration.caliber
             else -> selectedGunType.defaultCaliber
         }
 
         val selectedTurret = when {
             draft != null && draft.turretName.isNotBlank() -> TurretIncrement.fromString(draft.turretName)
             editingProfile != null -> TurretIncrement.fromString(editingProfile.turretIncrementName)
-            activeCalibration != null -> activeCalibration.turretIncrement
+            effectiveCalibration != null -> effectiveCalibration.turretIncrement
             else -> selectedGunType.defaultTurret
         }
 
@@ -103,9 +109,9 @@ class PrepareProfileDraftUseCase {
                 RiserPreset.PRESETS.find { abs(it.heightInches - editingProfile.riserHeightInches) < 0.01f }
                     ?: RiserPreset(editingProfile.riserHeightInches)
             }
-            activeCalibration != null -> {
-                RiserPreset.PRESETS.find { abs(it.heightInches - activeCalibration.riserHeightInches) < 0.01f }
-                    ?: RiserPreset(activeCalibration.riserHeightInches)
+            effectiveCalibration != null -> {
+                RiserPreset.PRESETS.find { abs(it.heightInches - effectiveCalibration.riserHeightInches) < 0.01f }
+                    ?: RiserPreset(effectiveCalibration.riserHeightInches)
             }
             else -> RiserPreset.PRESETS.first()
         }
@@ -113,29 +119,29 @@ class PrepareProfileDraftUseCase {
         val isMetric = when {
             draft != null -> draft.isMetric
             editingProfile != null -> editingProfile.unitSystem.isMetric
-            activeCalibration != null -> activeCalibration.distanceUnit == DistanceUnit.METERS ||
-                activeCalibration.unit == MeasurementUnit.CENTIMETERS
+            effectiveCalibration != null -> effectiveCalibration.distanceUnit == DistanceUnit.METERS ||
+                effectiveCalibration.unit == MeasurementUnit.CENTIMETERS
             else -> userSettings?.unitSystem == MeasurementUnitSystem.METRIC
         }
 
         val selectedDistanceUnit = when {
             draft != null && draft.distanceUnitName.isNotBlank() -> DistanceUnit.fromValue(draft.distanceUnitName)
             editingProfile != null -> DistanceUnit.fromValue(editingProfile.distanceUnitName)
-            activeCalibration != null -> activeCalibration.distanceUnit
+            effectiveCalibration != null -> effectiveCalibration.distanceUnit
             else -> userSettings?.distanceUnit ?: if (isMetric) DistanceUnit.METERS else DistanceUnit.YARDS
         }
 
         val selectedUnit = when {
             draft != null && draft.unitSymbol.isNotBlank() -> MeasurementUnit.fromValue(draft.unitSymbol)
             editingProfile != null -> MeasurementUnit.fromValue(editingProfile.unitSymbol)
-            activeCalibration != null -> activeCalibration.unit
+            effectiveCalibration != null -> effectiveCalibration.unit
             else -> userSettings?.scaleUnit ?: if (isMetric) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
         }
 
         val isVelocityMps = when {
             draft != null -> draft.isVelocityMps
             editingProfile != null -> editingProfile.velocityUnit == VelocityUnit.METERS_PER_SECOND
-            activeCalibration != null -> activeCalibration.velocityUnit == VelocityUnit.METERS_PER_SECOND
+            effectiveCalibration != null -> effectiveCalibration.velocityUnit == VelocityUnit.METERS_PER_SECOND
             else -> userSettings?.velocityUnit == VelocityUnit.METERS_PER_SECOND || isMetric
         }
 
@@ -145,13 +151,13 @@ class PrepareProfileDraftUseCase {
         val rawVelocityFps = when {
             draft != null -> draft.velocityValue.takeIf { it.isNotBlank() }
             editingProfile != null -> editingProfile.velocityFps.takeIf { it.isNotBlank() }
-            activeCalibration != null -> activeCalibration.metadata.velocityFps.takeIf { it.isNotBlank() }
+            effectiveCalibration != null -> effectiveCalibration.metadata.velocityFps.takeIf { it.isNotBlank() }
             else -> null
         }
         val rawGrain = when {
             draft != null -> draft.bulletGrain.takeIf { it.isNotBlank() }
             editingProfile != null -> editingProfile.bulletGrain.takeIf { it.isNotBlank() }
-            activeCalibration != null -> activeCalibration.metadata.bulletGrain.takeIf { it.isNotBlank() }
+            effectiveCalibration != null -> effectiveCalibration.metadata.bulletGrain.takeIf { it.isNotBlank() }
             else -> null
         }
 
@@ -159,7 +165,7 @@ class PrepareProfileDraftUseCase {
         val rawBc = when {
             draft != null -> draft.ballisticCoefficient.takeIf { it.isNotBlank() }
             editingProfile != null -> editingProfile.ballisticCoefficient.toString().takeIf { it.isNotBlank() }
-            activeCalibration != null && (activeCalibration.metadata.bulletGrain.isNotBlank() || activeCalibration.metadata.velocityFps.isNotBlank()) && activeCalibration.metadata.ballisticCoefficient > 0.01f -> activeCalibration.metadata.ballisticCoefficient.toString()
+            effectiveCalibration != null && (effectiveCalibration.metadata.bulletGrain.isNotBlank() || effectiveCalibration.metadata.velocityFps.isNotBlank()) && effectiveCalibration.metadata.ballisticCoefficient > 0.01f -> effectiveCalibration.metadata.ballisticCoefficient.toString()
             else -> null
         }
         val ballisticCoefficient = rawBc ?: matchingAmmoPreset.defaultBCG1.toString()
@@ -173,18 +179,22 @@ class PrepareProfileDraftUseCase {
 
         val rawDistanceYards = when {
             editingProfile != null -> editingProfile.distanceYards
-            activeCalibration != null -> activeCalibration.distanceValue
-            else -> 100f
+            effectiveCalibration != null -> effectiveCalibration.distanceValue.let {
+                if (UnitConverterUtil.isDefaultHundredDistance(it)) UnitConverterUtil.DEFAULT_DISTANCE_VALUE else it
+            }
+            else -> UnitConverterUtil.DEFAULT_DISTANCE_VALUE
         }
         val rawZeroDistanceYards = when {
             editingProfile != null -> editingProfile.zeroDistanceYards
-            activeCalibration != null -> activeCalibration.zeroDistanceValue
-            else -> 100f
+            effectiveCalibration != null -> effectiveCalibration.zeroDistanceValue.let {
+                if (UnitConverterUtil.isDefaultHundredDistance(it)) UnitConverterUtil.DEFAULT_DISTANCE_VALUE else it
+            }
+            else -> UnitConverterUtil.DEFAULT_DISTANCE_VALUE
         }
 
         val distanceValue = draft?.distanceValue ?: UnitConverterUtil.formatDistanceValue(rawDistanceYards, selectedDistanceUnit)
         val zeroDistanceValue = draft?.zeroDistanceValue ?: UnitConverterUtil.formatDistanceValue(rawZeroDistanceYards, selectedDistanceUnit)
-        val notes = draft?.notes ?: editingProfile?.notes ?: activeCalibration?.metadata?.weatherNotes ?: ""
+        val notes = draft?.notes ?: editingProfile?.notes ?: effectiveCalibration?.metadata?.weatherNotes ?: ""
         val selectedImageUri = draft?.selectedImageUri ?: editingProfile?.imageUri
 
         val selectedAmmoPreset = if (isEditing || draft != null) {

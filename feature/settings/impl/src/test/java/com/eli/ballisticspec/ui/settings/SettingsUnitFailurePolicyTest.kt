@@ -109,7 +109,7 @@ class SettingsUnitFailurePolicyTest {
         val calibration = f.session.activeCalibration.value
         assertEquals(DistanceUnit.METERS.name, persisted.distanceUnitName)
         assertEquals(VelocityUnit.METERS_PER_SECOND.name, persisted.velocityUnitName)
-        assertEquals(91.44f, persisted.distanceYards, .0001f)
+        assertEquals(100f, persisted.distanceYards, .0001f)
         assertEquals(304.8f, persisted.velocityFps.toFloat(), .0001f)
         f.vm.messageManager.messages.value.toList().forEach {
             f.vm.onAction(SettingsUiAction.MessageConsumed(it.id))

@@ -39,7 +39,7 @@ class ResolveBallisticTrajectoryParamsUseCase {
 
         val baseParams = manualParams.copy(
             unitSystem = effectiveUnit,
-            zeroDistance = convertDisplayDistance(manualParams.zeroDistance, manualParams.unitSystem, effectiveUnit),
+            zeroDistance = convertNominalDisplayDistance(manualParams.zeroDistance, manualParams.unitSystem, effectiveUnit),
             customDistances = manualParams.customDistances.map {
                 convertDisplayDistance(it, manualParams.unitSystem, effectiveUnit)
             }
@@ -148,10 +148,20 @@ class ResolveBallisticTrajectoryParamsUseCase {
 
     private fun convertDistance(value: Float, source: DistanceUnit, targetMetric: Boolean): Float =
         when {
-            source == DistanceUnit.YARDS && targetMetric -> UnitConverterUtil.yardsToMeters(value)
-            source == DistanceUnit.METERS && !targetMetric -> UnitConverterUtil.metersToYards(value)
+            source == DistanceUnit.YARDS && targetMetric -> UnitConverterUtil.convertNominalDistanceYardsToMeters(value)
+            source == DistanceUnit.METERS && !targetMetric -> UnitConverterUtil.convertNominalDistanceMetersToYards(value)
             else -> value
         }
+
+    private fun convertNominalDisplayDistance(
+        value: Float,
+        fromSystem: MeasurementUnitSystem,
+        toSystem: MeasurementUnitSystem
+    ): Float = when {
+        fromSystem == toSystem -> value
+        fromSystem == MeasurementUnitSystem.METRIC -> UnitConverterUtil.convertNominalDistanceMetersToYards(value)
+        else -> UnitConverterUtil.convertNominalDistanceYardsToMeters(value)
+    }
 
     private fun convertDisplayDistance(
         value: Float,

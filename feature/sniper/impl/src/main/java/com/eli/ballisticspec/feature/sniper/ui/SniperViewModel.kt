@@ -91,16 +91,46 @@ class SniperViewModel(
         // Observe independent display preferences without changing canonical inputs
         if (userSettingsRepository != null) {
             viewModelScope.launch {
+                var isInitialSettingsEmission = true
                 userSettingsRepository.userSettings.distinctUntilChanged().collect { settings ->
-                    _uiState.update {
-                        it.copy(
-                            isMetric = settings.unitPreferences.isMetricDistance,
+                    var shouldRecalculate = false
+                    _uiState.update { current ->
+                        shouldRecalculate = false
+                        val isMetric = settings.unitPreferences.isMetricDistance
+                        val baseUpdated = current.copy(
+                            isMetric = isMetric,
                             energyUnit = settings.unitPreferences.energyUnit,
                             windSpeedUnit = settings.unitPreferences.windSpeedUnit,
                             temperatureUnit = settings.unitPreferences.temperatureUnit,
                             pressureUnit = settings.unitPreferences.pressureUnit,
                             altitudeUnit = settings.unitPreferences.altitudeUnit
                         )
+                        if (isInitialSettingsEmission && isMetric) {
+                            val updatedZero = if (current.activeProfile == null &&
+                                abs(current.zeroConditions.zeroDistanceMeters - 91.44f) < 0.05f
+                            ) {
+                                shouldRecalculate = true
+                                current.zeroConditions.copy(zeroDistanceMeters = 100f)
+                            } else {
+                                current.zeroConditions
+                            }
+                            val updatedTarget = if (abs(current.targetInput.distanceMeters - 457.2f) < 0.05f) {
+                                shouldRecalculate = true
+                                current.targetInput.copy(distanceMeters = 500f)
+                            } else {
+                                current.targetInput
+                            }
+                            baseUpdated.copy(
+                                zeroConditions = updatedZero,
+                                targetInput = updatedTarget
+                            )
+                        } else {
+                            baseUpdated
+                        }
+                    }
+                    isInitialSettingsEmission = false
+                    if (shouldRecalculate) {
+                        recalculateSolution()
                     }
                 }
             }
@@ -113,7 +143,11 @@ class SniperViewModel(
                 updateStopwatchInputs { current ->
                     val zeroDistMeters = if (profile != null) {
                         profile.zeroParameters.zeroDistanceMeters
-                    } else 91.44f
+                    } else if (current.isMetric) {
+                        100f
+                    } else {
+                        91.44f
+                    }
 
                     val zeroConditions = ZeroConditions(
                         zeroDistanceMeters = zeroDistMeters,

@@ -20,6 +20,19 @@ class UnitConverterUtilTest {
     }
 
     @Test
+    fun `nominal distance conversion preserves default 100 and converts non-default values`() {
+        assertEquals(100f, UnitConverterUtil.convertNominalDistanceYardsToMeters(100f), 0.001f)
+        assertEquals(100f, UnitConverterUtil.convertNominalDistanceYardsToMeters(91.44f), 0.001f)
+        assertEquals(100f, UnitConverterUtil.convertNominalDistanceYardsToMeters(109.36133f), 0.001f)
+        assertEquals(100f, UnitConverterUtil.convertNominalDistanceMetersToYards(100f), 0.001f)
+        assertEquals(100f, UnitConverterUtil.convertNominalDistanceMetersToYards(91.44f), 0.001f)
+        assertEquals(100f, UnitConverterUtil.convertNominalDistanceMetersToYards(109.36133f), 0.001f)
+
+        assertEquals(182.88f, UnitConverterUtil.convertNominalDistanceYardsToMeters(200f), 0.001f)
+        assertEquals(218.72266f, UnitConverterUtil.convertNominalDistanceMetersToYards(200f), 0.001f)
+    }
+
+    @Test
     fun `fpsToMps and mpsToFps conversion accuracy`() {
         val fps = 3000f
         val mps = UnitConverterUtil.fpsToMps(fps)

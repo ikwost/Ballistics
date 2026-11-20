@@ -246,8 +246,8 @@ fun AddEditProfileViewModel.toggleMetricSystem() {
         val newDistanceUnit = targetSys.defaultDistanceUnit
         val newUnit = targetSys.defaultScaleUnit
 
-        val dist = state.distanceValue
-        val zeroDist = state.zeroDistanceValue
+        val dist = normalizeDefaultHundredDistanceText(state.distanceValue)
+        val zeroDist = normalizeDefaultHundredDistanceText(state.zeroDistanceValue)
         val convertedVelocity = if (state.isVelocityMps != targetMetric) {
             if (targetMetric) UnitConverterUtil.fpsToMpsString(state.velocityValue)
             else UnitConverterUtil.mpsToFpsString(state.velocityValue)
@@ -307,12 +307,21 @@ fun AddEditProfileViewModel.onZeroDistanceChanged(zeroDistance: String) {
 fun AddEditProfileViewModel.onDistanceUnitChanged(unit: DistanceUnit) {
     updateFormState { state ->
         if (state.selectedDistanceUnit == unit) return@updateFormState state
+        val dist = normalizeDefaultHundredDistanceText(state.distanceValue)
+        val zeroDist = normalizeDefaultHundredDistanceText(state.zeroDistanceValue)
         state.copy(
             selectedDistanceUnit = unit,
-            distanceErrorResId = useCases.validateProfileInput.validateDistance(state.distanceValue, unit).asStringRes(),
-            zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(state.zeroDistanceValue, unit).asStringRes()
+            distanceValue = dist,
+            zeroDistanceValue = zeroDist,
+            distanceErrorResId = useCases.validateProfileInput.validateDistance(dist, unit).asStringRes(),
+            zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(zeroDist, unit).asStringRes()
         )
     }
+}
+
+private fun normalizeDefaultHundredDistanceText(value: String): String {
+    val parsed = value.toFloatOrNull() ?: return value
+    return if (UnitConverterUtil.isDefaultHundredDistance(parsed)) "100" else value
 }
 
 fun AddEditProfileViewModel.onUnitChanged(unit: MeasurementUnit) = updateFormState { it.copy(selectedUnit = unit) }

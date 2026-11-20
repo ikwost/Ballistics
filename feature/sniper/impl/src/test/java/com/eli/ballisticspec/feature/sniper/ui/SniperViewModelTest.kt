@@ -771,4 +771,27 @@ class SniperViewModelTest {
         assertEquals(27.5f, localVm.uiState.value.atmosphere.temperatureCelsius, 0.01f)
         assertEquals(DataProvenance.INTERNET_WEATHER, localVm.uiState.value.temperatureProvenance)
     }
+
+    @Test
+    fun `metric settings without active profile initializes 100m zero and 500m target distance`() = runTest(testDispatcher) {
+        every { observeActiveProfileUseCase() } returns flowOf(null)
+        val userSettingsRepository = mockk<com.eli.ballisticspec.domain.repository.UserSettingsRepository>()
+        every { userSettingsRepository.userSettings } returns flowOf(
+            com.eli.ballisticspec.core.model.UserSettings(distanceUnit = DistanceUnit.METERS)
+        )
+        val metricViewModel = SniperViewModel(
+            observeActiveProfileUseCase = observeActiveProfileUseCase,
+            calculateSniperSolutionUseCase = calculateSniperSolutionUseCase,
+            getReticleDefinitionsUseCase = getReticleDefinitionsUseCase,
+            deviceSensorRepository = deviceSensorRepository,
+            fetchOnlineAtmosphericDataUseCase = fetchOnlineAtmosphericDataUseCase,
+            defaultDispatcher = testDispatcher,
+            userSettingsRepository = userSettingsRepository
+        )
+        advanceUntilIdle()
+
+        assertTrue(metricViewModel.uiState.value.isMetric)
+        assertEquals(100f, metricViewModel.uiState.value.zeroConditions.zeroDistanceMeters, 0.0001f)
+        assertEquals(500f, metricViewModel.uiState.value.targetInput.distanceMeters, 0.0001f)
+    }
 }

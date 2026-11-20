@@ -9,6 +9,7 @@ import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.TargetCalibration
 import com.eli.ballisticspec.core.model.TurretIncrement
 import com.eli.ballisticspec.core.model.UserSettings
+import com.eli.ballisticspec.core.model.VelocityUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -121,6 +122,28 @@ class PrepareProfileDraftUseCaseTest {
         )
 
         assertEquals(DistanceUnit.METERS, resolved.selectedDistanceUnit)
+        assertEquals("100", resolved.distanceValue)
+        assertEquals("100", resolved.zeroDistanceValue)
+    }
+
+    @Test
+    fun `untouched default calibration with metric user settings resolves 100 meters`() {
+        val resolved = useCase(
+            editingProfile = null,
+            activeCalibration = TargetCalibration(),
+            userSettings = UserSettings(
+                unitSystem = MeasurementUnitSystem.METRIC,
+                scaleUnit = MeasurementUnit.CENTIMETERS,
+                distanceUnit = DistanceUnit.METERS,
+                turretIncrement = TurretIncrement.MIL_TENTH,
+                velocityUnit = VelocityUnit.METERS_PER_SECOND
+            ),
+            draft = null
+        )
+
+        assertTrue(resolved.isMetric)
+        assertEquals(DistanceUnit.METERS, resolved.selectedDistanceUnit)
+        assertEquals(MeasurementUnit.CENTIMETERS, resolved.selectedUnit)
         assertEquals("100", resolved.distanceValue)
         assertEquals("100", resolved.zeroDistanceValue)
     }

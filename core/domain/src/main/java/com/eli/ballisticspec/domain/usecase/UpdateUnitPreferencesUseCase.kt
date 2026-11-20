@@ -110,8 +110,8 @@ class UpdateUnitPreferencesUseCase(
 
     private fun convertDistance(value: Float, from: DistanceUnit, to: DistanceUnit): Float = when {
         from == to -> value
-        from == DistanceUnit.YARDS -> UnitConverterUtil.yardsToMeters(value)
-        else -> UnitConverterUtil.metersToYards(value)
+        from == DistanceUnit.YARDS -> UnitConverterUtil.convertNominalDistanceYardsToMeters(value)
+        else -> UnitConverterUtil.convertNominalDistanceMetersToYards(value)
     }
 
 }
