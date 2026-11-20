@@ -2,7 +2,7 @@
 
 Follow [AGENTS.md](./AGENTS.md) as canonical repository policy. Reuse it if already loaded; otherwise read it before work. Follow its task routing and recover missing rules after compaction or nested-workspace entry. Select only relevant contracts and workflow sections; mixed tasks retain all applicable obligations.
 
-User instructions and runtime permissions govern. Preserve user edits, use one writer, stop a hypothesis after three failed attempts, and never reset or restore whole files as automatic recovery. No ARTEMIS or commits without explicit agreement; no silent installs/config changes. Report actual outcomes and evidence limits. Application source stays read-only in documentation tasks.
+User instructions and runtime permissions govern. Preserve user edits, use one writer, stop a hypothesis after three failed attempts, and never reset or restore whole files as automatic recovery. No ARTEMIS without explicit agreement; deliver code/doc tasks on a branch off origin/master with updated .github/change-selection.json, pushed to origin, and opened as a PR against master; no silent installs/config changes. Report actual outcomes and evidence limits. Application source stays read-only in documentation tasks.
 
 ## Roles
 

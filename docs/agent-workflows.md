@@ -38,7 +38,7 @@ status: stable
   - `doc-maintainer`: Owns root docs, `docs/`, `.agents/skills/`, `.agents/subagents/`, adapters, and `scripts/agent/`. Keep application Kotlin, XML, Gradle files, and schemas read-only during doc tasks.
   - `android-ui-designer` -> `localization-specialist`: UI designer hands new string keys/args to the parent, which schedules `localization-specialist` to update centralized strings before resuming UI integration.
   - `test-engineer`: Owns tests; production code edits require an explicit implementation assignment (never implied by a doc repair).
-- **Failure & Mode Discipline:** Stop a repair hypothesis after 3 failed attempts and report remaining diffs/diagnostics. Preserve user edits; NEVER restore whole files or reset the worktree automatically. Audit mode is read-only and reports actual gate failures; repair mode edits only authorized scope and never hides baseline/environment failures. Never run `git commit` or ARTEMIS without explicit user agreement.
+- **Failure & Mode Discipline:** Stop a repair hypothesis after 3 failed attempts and report remaining diffs/diagnostics. Preserve user edits; NEVER restore whole files or reset the worktree automatically. Audit mode is read-only and reports actual gate failures; repair mode edits only authorized scope and never hides baseline/environment failures. Never run ARTEMIS without explicit user agreement. Deliver code and documentation task changes on a dedicated branch off `origin/master`, with a validated `.github/change-selection.json`, `git push -u origin <branch>`, and a Pull Request against `master` (never commit or force-push directly to `master`).
 
 ## Commands and prerequisites
 
@@ -88,7 +88,7 @@ Review challenges acceptance coverage, test selection, meaningful assertions, ch
 
 ### Candidate and readiness rules
 
-- WIP/checkpoint commits may preserve incomplete work. **Local checks complete** means the selected local checks passed for the stated inputs. **Merge-ready** additionally requires independent review and all merge requirements. **Release-ready** requires closure of outstanding release checks or authorized release exceptions in the same record. Actual commits still require explicit user agreement.
+- WIP/checkpoint commits may preserve incomplete work. **Local checks complete** means the selected local checks passed for the stated inputs. **Merge-ready** additionally requires independent review and all merge requirements. **Release-ready** requires closure of outstanding release checks or authorized release exceptions in the same record. For code or documentation change tasks, create a dedicated task branch off `origin/master` (`feat/*`, `fix/*`, `docs/*`, `refactor/*`, `chore/*`), update `.github/change-selection.json` (`comparison_base` set to `git rev-parse origin/master` and `groups` covering all changed paths), validate with `check_change_selection.py`, commit only task-owned paths plus `.github/change-selection.json` once local checks pass, push via `git push -u origin <branch>`, and open a Pull Request against `master` (`gh pr create` when available, or provide `https://github.com/ikwost/Ballistics/pull/new/<branch>`).
 - Select from the full base-to-candidate diff, including earlier commits, renames, deletions and shared consumers; an unavailable base means unknown scope. Review path-based selection and no-behavior-change declarations. Unrelated historical gaps are not automatically new obligations.
 - Record Git comparison base, branch head, target head and actually tested integration candidate for a merge claim. A branch-head run does not prove its integration result. Target movement or rebase requires regenerating/revalidating the integration claim. Reuse a check only when its relevant tested inputs still match.
 - Record staged, unstaged and relevant untracked inputs. Evidence that consumed unstaged/untracked source, fixtures or generated inputs is worktree-only and cannot certify a staged candidate. Do not auto-stash/reset; resolve the mismatch or retain the narrower claim. A local commit claim records the staged-tree identity when that candidate exists. Do not invent a final commit hash in a record committed by that same commit; runtime evidence records actual identities.
@@ -131,5 +131,5 @@ Status: COMPLETED | INCOMPLETE | BLOCKED
 Attempts: actual number (0 when not attempted)
 Files Touched: task-owned paths, or none
 Verification: command -> PASS (0) | FAIL (actual code) | NOT_RUN (reason)
-Summary: result, baseline failures, remaining work and evidence path
+Summary: result, branch/PR link, baseline failures, remaining work and evidence path
 ```

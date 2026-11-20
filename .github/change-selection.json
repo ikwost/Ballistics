@@ -1,97 +1,22 @@
 {
   "schema": 1,
-  "comparison_base": "ef57f617b4676111a898fb3e51c45ae6ddd9b709",
-  "review": "Independent review of the Stage A + Stage B documentation and validator updates remains separate from this path selection.",
+  "comparison_base": "f3b877f6a32186a8a52eb27af8c171c23e39a100",
+  "review": "Independent review of the branch, push, and PR delivery workflow policy updates remains separate from this path selection.",
   "groups": [
     {
       "paths": [
-        "docs/architecture/*.md"
-      ],
-      "reason": "Review architecture contract updates, ADR reconciliations, and the implementation-status register extraction.",
-      "checks": [
-        "contract-review",
-        "docs",
-        "manual-review"
-      ],
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        "docs/features/*.md"
-      ],
-      "reason": "Verify all eight updated feature contracts, :feature:*:api source grounding, claim bindings, and reciprocal links.",
-      "checks": [
-        "contract-review",
-        "docs",
-        "manual-review"
-      ],
-      "deadline": "merge"
-    },
-    {
-      "paths": [
         "AGENTS.md",
-        "README.md",
-        "llms.txt",
-        "docs/agent-workflows.md",
-        "docs/index.md",
-        "docs/log.md",
-        ".agents/skills/*/SKILL.md"
+        "GEMINI.md",
+        "CLAUDE.md",
+        ".github/copilot-instructions.md",
+        ".agents/subagents/doc-maintainer.md",
+        "docs/agent-workflows.md"
       ],
-      "reason": "Inspect root adapter/workflow consolidation, index updates, dated log entry, and reconciled skill entry points.",
+      "reason": "Review branch, push, and PR delivery workflow updates across canonical docs, host adapters, and doc-maintainer role.",
       "checks": [
         "contract-review",
         "docs",
         "manual-review"
-      ],
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        "docs/reports/*.md",
-        "docs/audit/*",
-        "context_optimization_plan.md",
-        "remediation-plan.md",
-        "report.md",
-        "artifacts/*",
-        "context-optimization-evidence/20261106-instructions/context_optimization_plan.final.snapshot"
-      ],
-      "reason": "Confirm Choice A consolidation of retired docs/audit concepts, report status updates, snapshot preservation, and root/artifact cleanup.",
-      "checks": [
-        "contract-review",
-        "docs",
-        "manual-review"
-      ],
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        "docs/decision-tree-flow.html",
-        "docs/doc-skills-matrix.html",
-        "docs/interactive-guide.html",
-        "scripts/agent/html-guide-inventory.json"
-      ],
-      "reason": "Review HTML architectural guide repairs, preserved linter exercise, and regenerated path/selector inventory.",
-      "checks": [
-        "contract-review",
-        "docs",
-        "helpers",
-        "manual-review"
-      ],
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        "scripts/okf/check_change_selection.py",
-        "scripts/okf/check_html_guides.py",
-        "scripts/okf/test_change_selection.py",
-        "scripts/okf/test_html_guides.py"
-      ],
-      "reason": "Verify hardened HTML path/anchor/selector and change-selection validator rules along with unit regression tests.",
-      "checks": [
-        "contract-review",
-        "docs",
-        "manual-review",
-        "okf-tests"
       ],
       "deadline": "merge"
     },
@@ -99,7 +24,7 @@
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Verify that the base-to-worktree change-selection disposition covers every modified, added, deleted, and untracked path cleanly.",
+      "reason": "Update comparison_base to origin/master and verify PR path disposition covers all workflow changes.",
       "checks": [
         "contract-review",
         "docs",
