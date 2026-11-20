@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.data.scanner.PerspectiveWarpPerformanceProbeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-02T06:04:40.365Z" hostname="ELIYAHUOST" time="3.53">
-  <properties/>
-  <testcase name="record2048PixelPerspectiveWarpCost" classname="com.eli.ballisticspec.data.scanner.PerspectiveWarpPerformanceProbeTest" time="2.982"/>
-  <system-out><![CDATA[BITMAP_PROBE 2048_source_2047_quad n=9 median_ms=127.442200 p90_ms=134.103300 min_ms=112.970400 max_ms=166.297600 samples_ns=112970400,134103300,127442200,166297600,132463700,124425200,120907300,132160700,124985200 native_allocations=NOT_RUN
-]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

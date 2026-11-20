@@ -1,8 +1,0 @@
-{
-    "history_exact":  true,
-    "production_changes":  "Exactly approved two imports and profile-overload named Boolean argument; unchanged raw overload and formulas",
-    "first_resume_green":  "gradlew.bat Access denied before execution; stale XML refused and not counted",
-    "old_history_leaves":  4811,
-    "test_tuning":  "None; frozen assertions/oracles/tolerances unchanged",
-    "unrelated_tracked_diff_exact":  true
-}

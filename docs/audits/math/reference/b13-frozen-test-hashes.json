@@ -1,5 +1,0 @@
-{
-  "core/domain/src/test/java/com/eli/ballisticspec/domain/util/MvTempInterpolatorTest.kt": "820eaddcc6a9c7cf7bef82316021a607ad12e6eb8781a82b9490ea1d4804978e",
-  "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCaseTest.kt": "2967ab0ff4f9dfd2a7c3ed4ac9a9c69b097d039d9cecdc9d37502c6c4cee29ca",
-  "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModelTest.kt": "ee6467814ca9d3cc36fcbbe5a4b40f381f6084eb330111b79abb42fab3a8cbee"
-}

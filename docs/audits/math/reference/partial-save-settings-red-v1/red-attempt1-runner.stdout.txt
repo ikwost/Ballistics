@@ -1,1 +1,0 @@
-FAIL: com.eli.ballisticspec.ui.settings.SettingsUnitFailurePolicyTest (unit)

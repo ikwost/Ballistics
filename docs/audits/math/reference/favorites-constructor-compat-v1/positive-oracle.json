@@ -1,8 +1,0 @@
-{
-  "captured_before_outputs_utc": "2026-10-13T16:39:40.597729+00:00",
-  "policy": "APPROVED_BOUNDED_POLICY_ADJUSTMENT",
-  "oracle": "A constructor/default new form with valid explicit user fields and no Init action generates a UUID, persists intended tagged fields, activates the same entity, holds busy until actual write completion, clears its draft and publishes consumable owned success. Existing real use cases and ProfilePublicationFixture are used. No source-derived readiness assertion.",
-  "test_path": "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileConstructorDefaultSaveCompatibilityTest.kt",
-  "test_sha256": "1b30af27cba9b410e84d59e607c5df4b4868e2cdc1589396f3aac8e51d0f0fde",
-  "withdrawn_historical_oracle": "saveBeforeAnyAcceptedInitializationRejectsWithoutDefaultProfileEffects; preserve unchanged source and historical outcomes; execute unchanged full class and report its failure."
-}

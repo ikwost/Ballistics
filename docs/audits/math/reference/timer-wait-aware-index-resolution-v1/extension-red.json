@@ -1,8 +1,0 @@
-{
-    "utcEnd":  "2026-10-15T16:29:16.3111177Z",
-    "exitCode":  1,
-    "utcStart":  "2026-10-15T16:28:17.4125104Z",
-    "command":  "\u0026 ./scripts/agent/test_agent_tools.ps1",
-    "expected":  "Two absent new validators fail explicit assertions",
-    "capture":  "All PowerShell streams UTF-8 without BOM"
-}

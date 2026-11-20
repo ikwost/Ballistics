@@ -1,6 +1,0 @@
-{
-  "status": "FAIL",
-  "native_exit": "not retained: original long scanner session handle was not forwarded by orchestration",
-  "cause": "byte-exact historical Markdown snapshots named .md were interpreted as current OKF concepts; original index lacked concept metadata",
-  "repair": "rename raw historical Markdown snapshots to .snapshot, preserving bytes and updating only new historical alias map; regenerate own ordinary index before packet freeze"
-}

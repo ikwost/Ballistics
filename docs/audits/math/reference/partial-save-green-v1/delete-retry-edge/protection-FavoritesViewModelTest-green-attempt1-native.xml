@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.ui.favorites.FavoritesViewModelTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-19T04:30:20.592Z" hostname="ELIYAHUOST" time="0.212">
-  <properties/>
-  <testcase name="delete profile removes it from repository" classname="com.eli.ballisticspec.ui.favorites.FavoritesViewModelTest" time="0.186"/>
-  <testcase name="select profile shows profile applied snackbar" classname="com.eli.ballisticspec.ui.favorites.FavoritesViewModelTest" time="0.021"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

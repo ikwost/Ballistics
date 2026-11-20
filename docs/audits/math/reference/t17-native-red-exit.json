@@ -1,5 +1,0 @@
-{
-    "qualification":  "Helper output excerpt/PASS only, not full Gradle stdout. XML archived immediately after named invocation if present.",
-    "xml_present":  true,
-    "native_helper_exit":  1
-}

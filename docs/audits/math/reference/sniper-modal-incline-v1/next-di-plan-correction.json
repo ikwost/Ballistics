@@ -1,8 +1,0 @@
-{
-  "origin": "Parent direct current-source check",
-  "supersedes": "Optional SelectSensitivity.42 mutation in next-di-plan.json only",
-  "finding": "ShotTimerViewModel SelectSensitivity invokes serviceCoordinator.startSensitivityMonitoring, so it must not be described or exercised as a pure configuration mutation in the graph test.",
-  "source": "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerViewModel.kt",
-  "decision": "Omit the optional mutation;retain owner/key identity and independent .37/.61 SavedState config assertions. No monitoring/timer action.",
-  "production_defect": "NOT_CLAIMED"
-}

@@ -1,5 +1,0 @@
-{
-  "before_sha256": "E5AE2968F0AD5A4830F9750600096DDF367BCF175FF9223509FF2AA49EB22A1E",
-  "proposal_sha256": "45E4E85E89B1D159B83E121049E35D82D329221224DAEFB0771AB45484A16371",
-  "qualification": "Compile-only StateFlow type correction; all assertions/oracles exact. Initial invocation executed9 compiler tasks incremental=false, test assertions NOT_RUN."
-}

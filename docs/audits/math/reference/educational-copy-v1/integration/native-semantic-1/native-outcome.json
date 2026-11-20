@@ -1,9 +1,0 @@
-{
-    "command":  "./scripts/agent/run_test.ps1 -Module :app -Class ResourcePresentationSemanticTest -q",
-    "startUtc":  "2026-10-19T10:41:51.2437282Z",
-    "endUtc":  "2026-10-19T10:41:56.5108557Z",
-    "nativeExitCode":  0,
-    "freshTargetXml":  true,
-    "xmlSha256":  "7E5710D7215C4EB6A7106087A4C536399E024F6ED6AC100F4B4258AC4F8A5794",
-    "closedStreamTempDirectory":  "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec-educational-copy-773c3ff49f6c480391d62d3f709f6603"
-}

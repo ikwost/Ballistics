@@ -1,7 +1,0 @@
-{
-    "native_exit":  0,
-    "start_utc":  "2026-10-13T23:19:49.3376125Z",
-    "command":  "run_test.ps1 -Module :app -Class com.eli.ballisticspec.ui.target.TargetImageLaunchersSupersessionTest.currentGalleryCopyPublishesDeclaredCache -q",
-    "end_utc":  "2026-10-13T23:20:01.9565851Z",
-    "capture":  "all emitted wrapper PowerShell streams, wrapper not complete Gradle stdout/stderr"
-}

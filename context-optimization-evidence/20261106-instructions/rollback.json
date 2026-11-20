@@ -1,6 +1,0 @@
-{
-  "rehearsal": "PASS isolated regular-file byte restoration",
-  "targets": "four ordinary Markdown files; no links/moves; wider link matrix not applicable",
-  "rule": "restore only individual targets still matching recorded candidate SHA256; preserve drift and reconcile",
-  "partial_publication": "baseline and per-target hashes identify mixed publication; preserve current files, reconcile only task-owned sections"
-}

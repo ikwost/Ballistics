@@ -1,7 +1,0 @@
-{
-  "utc": "2026-10-15T16:32:55.414496+00:00",
-  "reason": "Second MAX_PATH fixture failure was in the independent Target retained records; all non-contract retained paths now bounded. Preflight max relative length 99",
-  "oracleSha256": "3BC65A14362A22FB739681E6477ED6D382F1038CDAB1E8E48B21DC5FBC816623",
-  "testSha256": "99862C791391034CC89CEBE9F56C6A004E33D12354CCA69ECEBC664DC8DE85A9",
-  "commonSha256": "433E95064692487FD9427103CCABA9CFE4FB4D6B97E548B12E3446199461BD03"
-}

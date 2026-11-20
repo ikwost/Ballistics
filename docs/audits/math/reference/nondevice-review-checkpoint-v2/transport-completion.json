@@ -1,9 +1,0 @@
-{
-  "transport": "/root/review_w15_cache_repair/science_s1_reference_executor",
-  "status": "REQUESTED_TRANSPORT_COMPLETE",
-  "original_message_byte_identity": "UNAVAILABLE",
-  "gaussian_implementation_plan": "Not requested by root, not transported",
-  "independent_saved_file_transcription_comparison": "NOT_RUN by transport agent because its parent grant excluded all files/runs/new reasoning",
-  "local_row_source_hash_anchor_checks": "PASS; not an original-message byte comparison",
-  "note": "This is a recorder summary of the transport agent reply, not an original byte-pinned message"
-}

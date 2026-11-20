@@ -1,4 +1,0 @@
-MODAL_SMOKE_LAYOUT root=Rect.fromLTRB(0.0, 0.0, 400.0, 1400.0) density=1.0
-MODAL_SMOKE_PENDING snapshot=first rulePending=true recomposers=1
-MODAL_SMOKE_RECOMPOSER snapshot=first index=0 hasPendingWork=false changeCount=2
-MODAL_SMOKE_DIALOG snapshot=first nodes=0; boundedFirst=24

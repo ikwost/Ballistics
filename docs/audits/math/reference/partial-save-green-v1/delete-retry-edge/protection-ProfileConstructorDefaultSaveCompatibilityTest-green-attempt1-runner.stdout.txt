@@ -1,1 +1,0 @@
-PASS: com.eli.ballisticspec.ui.favorites.ProfileConstructorDefaultSaveCompatibilityTest (unit, :feature:favorites:impl)

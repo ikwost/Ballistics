@@ -1,1 +1,0 @@
-FAIL: com.eli.ballisticspec.feature.sniper.ui.SniperStageCountdownElapsedTest (unit)

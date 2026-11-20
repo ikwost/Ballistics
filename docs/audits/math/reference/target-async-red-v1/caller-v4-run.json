@@ -1,7 +1,0 @@
-{
-    "native_exit":  1,
-    "start_utc":  "2026-10-13T23:16:33.8666981Z",
-    "command":  "run_test.ps1 -Module :app -Class com.eli.ballisticspec.ui.target.TargetImageCallerSupersessionTest -q",
-    "end_utc":  "2026-10-13T23:16:52.8387895Z",
-    "capture":  "runner summaries/emitted excerpts, not complete Gradle stdout/stderr"
-}

@@ -1,9 +1,0 @@
-{
-    "xmlSha256":  "cb701aab4885f2f6e101eabef1e697ccc20261831499ae9d673c3e11e64f6f88",
-    "capture":  "PowerShell rendered harness summary/excerpts, not complete Gradle stdout/stderr",
-    "startUtc":  "2026-10-15T02:05:57.1773369Z",
-    "endUtc":  "2026-10-15T02:06:04.3726362Z",
-    "nativeExit":  0,
-    "command":  "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/agent/run_test.ps1 -Class ShotTimerDraftOwnershipWaitAwareV2Test -q",
-    "freshXmlCount":  1
-}

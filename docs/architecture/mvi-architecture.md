@@ -41,10 +41,10 @@ Production `:core:data` references and forbidden debug/release classpath edges a
 
 - **Runtime `*Route` vs. Preview `*Screen`/`*Content` Split:**
   - `*Route` composables bind Koin ViewModels, collect lifecycle-aware state, and own platform side effects (clipboard/share, permissions, image launchers, and `SniperHudRoute`'s `FLAG_KEEP_SCREEN_ON` window flag + haptics).
-  - Visual `*Screen`/`*Content` composables accept state and callbacks (plus optional focused dependencies like Sniper's truing validator) so debug previews can render deterministic fixtures inside `BallisticPreviewEnvironment` ([Design system](design-system.md), [preview implementation record](../reports/android-preview-readiness-plan.md)).
+  - Visual `*Screen`/`*Content` composables accept state and callbacks (plus optional focused dependencies like Sniper's truing validator) so debug previews can render deterministic fixtures inside `BallisticPreviewEnvironment` ([Design system](design-system.md)).
 - **Nondevice Integration Checkpoints (`2026-10-19`):**
-  - **Cooperative Cancellation ([cancellation report](../audits/math/reference/cooperative-cancellation-green-v1/report.md)):** Bounded software verification for captured-context cooperative checks inside active solver loops (synchronous APIs retain no-op checkers; job cancellation alone is not substituted for active-work assertions).
-  - **Monotonic HUD Countdown ([countdown report](../audits/math/reference/countdown-elapsed-v1/report.md)):** Verified bounded state holder using an action-time monotonic deadline.
+  - **Cooperative Cancellation:** Bounded software verification for captured-context cooperative checks inside active solver loops (synchronous APIs retain no-op checkers; job cancellation alone is not substituted for active-work assertions).
+  - **Monotonic HUD Countdown:** Verified bounded state holder using an action-time monotonic deadline.
   - **Sequential Partial-Save:** See canonical persistence closure rules in [Data layer](data-layer.md).
 
 [^core-ui-domain-edge]: [core/ui/build.gradle.kts](../../core/ui/build.gradle.kts).

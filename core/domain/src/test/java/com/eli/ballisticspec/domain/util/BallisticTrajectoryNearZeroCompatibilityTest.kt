@@ -22,7 +22,7 @@ class BallisticTrajectoryNearZeroCompatibilityTest {
                 val all = encode(result)
                 val stable = encode(result.copy(nearZeroDistance=null))
                 val stem = "b10-nearzero-full-${unit.name}-${metres.toInt()}"
-                val dir = File(root, "docs/audits/math/reference")
+                val dir = File(System.getProperty("b10.capture.dir") ?: File(root, "build/test-evidence/b10").path).apply { mkdirs() }
                 val output = File(dir, "$stem-$phase-v2.snapshot")
                 check(output.createNewFile()) { "immutable output exists: $output" }
                 output.writeText("ALL\n$all\nSTABLE\n$stable\n", Charsets.UTF_8)

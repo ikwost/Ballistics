@@ -1,3 +1,0 @@
-project: audits/math/reference/favorites-green-metadata-v1/resolution-report.md: missing local link: verify-docs.txt
-project: audits/math/reference/favorites-green-metadata-v1/resolution-report.md: missing local link: verify-okf.txt
-OKF project: 42 concepts, 2 failures

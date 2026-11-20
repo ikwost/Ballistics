@@ -1,7 +1,0 @@
-{
-    "utcEnd":  "2026-10-15T05:51:24.3666745Z",
-    "command":  "\u0026 ./scripts/agent/test_agent_tools.ps1",
-    "exitCode":  0,
-    "utcStart":  "2026-10-15T05:51:04.2112304Z",
-    "capture":  "All PowerShell streams; strict UTF-8 without BOM"
-}

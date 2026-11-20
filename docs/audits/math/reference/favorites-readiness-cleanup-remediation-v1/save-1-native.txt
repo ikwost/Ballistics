@@ -1,1 +1,0 @@
-PASS: SaveFavoriteProfileUseCaseTest.* (unit, :core:domain)

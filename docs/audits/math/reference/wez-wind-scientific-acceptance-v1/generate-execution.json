@@ -1,6 +1,0 @@
-{
-    "ended_utc":  "2026-10-16T08:39:47.3781689Z",
-    "command":  "\u0026 ./.venv-math/Scripts/python.exe -B docs/audits/math/reference/wez-wind-scientific-acceptance-v1/independent_reference.py --generate",
-    "started_utc":  "2026-10-16T08:39:26.9363744Z",
-    "native_exit_code":  1
-}

@@ -1,9 +1,0 @@
-{
-  "existing_methods": 22,
-  "new_methods": 5,
-  "expected_total": 27,
-  "original_bytes_inverse_exact": true,
-  "expected": "Landscape P2 and portrait P1; square/tie/initial placement controls. Exact point identity, no tolerance. Existing actual VM 2-argument route, production unchanged.",
-  "history": "Planning descriptive count21 superseded by independently confirmed current22; frozen planning unchanged.",
-  "test_sha256": "61191470AE4EBBE4BCC27DCEACAA12248EB402738E3B329A969EC83577CA8273"
-}

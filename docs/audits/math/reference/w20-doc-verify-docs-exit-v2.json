@@ -1,6 +1,0 @@
-{
-    "outcome":  "FAIL",
-    "command":  "\u0026 ./scripts/agent/verify_docs.ps1",
-    "log":  "docs/audits/math/reference/w20-doc-verify-docs-v2.txt",
-    "exit_code":  1
-}

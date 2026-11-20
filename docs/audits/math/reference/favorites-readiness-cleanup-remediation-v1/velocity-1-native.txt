@@ -1,1 +1,0 @@
-PASS: VelocityStringBoundaryTest.* (unit, :core:model)

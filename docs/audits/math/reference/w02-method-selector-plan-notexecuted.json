@@ -1,6 +1,0 @@
-{
-  "status": "NOT_EXECUTED; Plan validation rejected before Gradle",
-  "selector": "VectorBallisticsEngineTest.CalculateSightScaleFactorUseCase verifies tall target test invariance",
-  "diagnostic": "FAIL: Use a class/method selector without shell characters or whitespace",
-  "resolution": "Approved full four-case VectorBallisticsEngineTest named class used; unchanged compatibility-only Math.tan expectation, no independent accuracy claim"
-}

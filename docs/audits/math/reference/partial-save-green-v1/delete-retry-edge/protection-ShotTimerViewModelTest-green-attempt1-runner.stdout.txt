@@ -1,1 +1,0 @@
-PASS: com.eli.ballisticspec.shottimer.ui.ShotTimerViewModelTest (unit, :feature:shottimer:impl)

@@ -1,2 +1,0 @@
-Access is denied.
-FAIL: ProfileDraftStabilityCoherenceTest (unit)

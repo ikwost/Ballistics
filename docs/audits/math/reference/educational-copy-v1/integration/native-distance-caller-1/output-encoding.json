@@ -1,8 +1,0 @@
-{
-    "rawEntry":  "native-output-raw.zip!combined-output.raw",
-    "rawSha256":  "7DC155713E4768E41BCB956219310080C4C45B25E4E6061ECEC7A3ACE2F9BA75",
-    "detectedEncoding":  "utf-16",
-    "view":  "native-output-view.txt",
-    "viewSha256":  "967BBE88A365B8C470321ABBFB9D192AF3A8D41A33E31E8F76F479B754641BE3",
-    "qualification":  "Merged PowerShell streams; UTF-8 view is decoded, not raw-byte identical."
-}

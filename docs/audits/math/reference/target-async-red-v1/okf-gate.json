@@ -1,8 +1,0 @@
-{
-    "version":  2,
-    "start_utc":  "2026-10-13T23:23:45.6212645Z",
-    "capture":  "all emitted wrapper streams",
-    "native_exit":  0,
-    "command":  "verify_okf.ps1",
-    "end_utc":  "2026-10-13T23:24:04.9576900Z"
-}

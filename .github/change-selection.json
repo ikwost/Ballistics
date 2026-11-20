@@ -1,18 +1,16 @@
 {
   "schema": 1,
-  "comparison_base": "f3b877f6a32186a8a52eb27af8c171c23e39a100",
-  "review": "Independent review of the branch, push, and PR delivery workflow policy updates remains separate from this path selection.",
+  "comparison_base": "37f81e6ad88840c3f7defaec6cfb4eb2d02903ea",
+  "review": "Full historical documentation/archive cleanup on chore/clean-historical-docs; pre-existing a916e9ae localization baseline failure in WezTranslatedSummaryRenderingTest and parameterized runtime NOT_RUN on BallisticTrajectoryNearZeroCompatibilityTest recorded explicitly.",
   "groups": [
     {
       "paths": [
-        "AGENTS.md",
-        "GEMINI.md",
-        "CLAUDE.md",
-        ".github/copilot-instructions.md",
-        ".agents/subagents/doc-maintainer.md",
-        "docs/agent-workflows.md"
+        "docs/audits/*",
+        "docs/reports/*",
+        "artifacts/*",
+        "context-optimization-evidence/*"
       ],
-      "reason": "Review branch, push, and PR delivery workflow updates across canonical docs, host adapters, and doc-maintainer role.",
+      "reason": "Purge frozen historical audit archives, one-off checkpoint/plan reports, and scratch evidence dumps from active checkout (preserved in local archive tag archive/historical-docs-2026-11).",
       "checks": [
         "contract-review",
         "docs",
@@ -22,9 +20,88 @@
     },
     {
       "paths": [
+        "AGENTS.md",
+        "README.md",
+        ".gitattributes",
+        ".agents/skills/data-layer/SKILL.md",
+        "docs/index.md",
+        "docs/log.md",
+        "docs/okf-profile.md",
+        "docs/agent-workflows.md",
+        "docs/interactive-guide.html",
+        "docs/decision-tree-flow.html",
+        "docs/doc-skills-matrix.html",
+        "docs/architecture/*",
+        "docs/features/*"
+      ],
+      "reason": "Promote durable database and profile invariants, remove dead archive/report links, clean .gitattributes, and update HTML guides and OKF root index.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "manual-review"
+      ],
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "scripts/agent/*"
+      ],
+      "reason": "Remove retired frozen-archive SHA-256 validators and archival helper tests while preserving live doc/OKF/preview/HTML gates and updating html-guide-inventory.json.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "helpers",
+        "manual-review"
+      ],
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "scripts/okf/qualify_h01.ps1"
+      ],
+      "reason": "Remove retired H01 archive qualifier script coupled to deleted docs/audits/math/reference/.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "okf-tests",
+        "manual-review"
+      ],
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "app/src/test/java/com/eli/ballisticspec/ui/picker/BallisticPickerModalDiagnosticTest.kt",
+        "app/src/test/java/com/eli/ballisticspec/ui/sniper/WezTranslatedSummaryRenderingTest.kt",
+        "app/src/test/java/com/eli/ballisticspec/ui/target/TargetLoupeEdgeRenderingTest.kt",
+        "app/src/test/java/com/eli/ballisticspec/ui/target/TargetPhysicalDirectionRtlTest.kt",
+        "app/src/test/java/com/eli/ballisticspec/ui/target/TargetPhysicalGridRenderingTest.kt",
+        "core/domain/src/test/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryNearZeroCompatibilityTest.kt"
+      ],
+      "reason": "Redirect diagnostic test output paths from deleted docs/audits/math/reference/ to gitignored build/test-evidence/.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "application-selection",
+        "manual-review"
+      ],
+      "application": {
+        "rationale": "Redirected 5 Robolectric diagnostic tests and 1 domain compatibility test away from deleted docs/audits/math/reference to build/test-evidence/; 4/5 Robolectric classes PASS, compileDebugUnitTestKotlin PASS, WezTranslatedSummaryRenderingTest has pre-existing baseline FAIL from a916e9ae l10n mismatch before reaching capture(), and BallisticTrajectoryNearZeroCompatibilityTest runtime requires explicit b10.capture.phase.",
+        "named_tests": [
+          "BallisticPickerModalDiagnosticTest",
+          "WezTranslatedSummaryRenderingTest",
+          "TargetLoupeEdgeRenderingTest",
+          "TargetPhysicalDirectionRtlTest",
+          "TargetPhysicalGridRenderingTest",
+          "BallisticTrajectoryNearZeroCompatibilityTest"
+        ]
+      },
+      "deadline": "merge"
+    },
+    {
+      "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Update comparison_base to origin/master and verify PR path disposition covers all workflow changes.",
+      "reason": "Update comparison_base to origin/master SHA 37f81e6a and cover all historical cleanup paths across mutually disjoint groups.",
       "checks": [
         "contract-review",
         "docs",

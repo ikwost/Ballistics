@@ -1,6 +1,0 @@
-{
-  "status": "Initial17 PASS helper-output evidence, raw XML not archived",
-  "reason": "Subsequent four-case named run replaced task XML beforecollection; finalcapture same17 source/test rerun with freshdiagnosticleaf is authoritative XML",
-  "source_or_test_changes": "none",
-  "recovery": "Named repeat PASS recovered XML with original timestamp19:01:58.822Z, earlier than compatibility19:02:23.028Z. This is restored original XML, not a newly executed17-test timestamp; no new execution claim."
-}

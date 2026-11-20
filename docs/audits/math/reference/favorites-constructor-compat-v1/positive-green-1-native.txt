@@ -1,1 +1,0 @@
-PASS: ProfileConstructorDefaultSaveCompatibilityTest (unit, :feature:favorites:impl)

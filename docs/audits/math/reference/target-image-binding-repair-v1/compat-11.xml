@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.domain.usecase.SaveTargetSessionUseCaseTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-14T14:31:31.782Z" hostname="ELIYAHUOST" time="0.136">
-  <properties/>
-  <testcase name="invoke_returns_error_when_repository_fails" classname="com.eli.ballisticspec.domain.usecase.SaveTargetSessionUseCaseTest" time="0.123"/>
-  <testcase name="invoke_delegates_parameters_and_returns_success" classname="com.eli.ballisticspec.domain.usecase.SaveTargetSessionUseCaseTest" time="0.007"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

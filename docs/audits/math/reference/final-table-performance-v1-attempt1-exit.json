@@ -1,9 +1,0 @@
-{
-    "completed_utc":  "2026-10-12T15:25:57.7643998Z",
-    "xml_before_sha256":  null,
-    "fresh_xml":  false,
-    "JAVA_HOME":  "C:/Users/ikwos/.gradle/jdks/eclipse_adoptium-21-amd64-windows.2",
-    "native_exit":  1,
-    "stdout_scope":  "runner summaries/excerpts, not complete Gradle stdout/stderr",
-    "started_utc":  "2026-10-12T15:25:57.4374705Z"
-}

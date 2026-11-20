@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.ui.favorites.MvTemperatureNodeButtonTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-13T16:29:00.521Z" hostname="ELIYAHUOST" time="5.894">
-  <properties/>
-  <testcase name="metricVelocityButtonCreatesCanonicalFpsNode" classname="com.eli.ballisticspec.ui.favorites.MvTemperatureNodeButtonTest" time="5.092"/>
-  <testcase name="imperialVelocityButtonPreservesFpsAndCelsiusSequence" classname="com.eli.ballisticspec.ui.favorites.MvTemperatureNodeButtonTest" time="0.181"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

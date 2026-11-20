@@ -1,1 +1,0 @@
-PASS: SniperAsyncPublicationTest (unit, :feature:sniper:impl)

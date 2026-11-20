@@ -1,1 +1,0 @@
-PASS: HitFactorViewModelTest (unit, :feature:hitfactor:impl)

@@ -1,5 +1,0 @@
-{
-  "old": "    @Test fun ordinaryRightCrosswindRetainsPositiveAj() = runTest(dispatcher) {\n        advanceUntilIdle(); vm.onAction(SniperUiAction.UpdateWindSpeed(10f, 15f))\n        vm.onAction(SniperUiAction.UpdateWindDirection(3f))\n        assertEquals(.1f, vm.uiState.value.aerodynamicJumpMil, 2e-8f)",
-  "new": "    @Test fun ordinaryRightCrosswindRetainsPositiveAj() = runTest(dispatcher) {\n        val primary: SniperFiringSolution = mockk(relaxed = true) {\n            every { aerodynamicJumpMil } returns .1f\n        }\n        coEvery { calculate.invoke(profile = any(), zeroConditions = any(), currentAtmosphere = any(), targetInput = any(), windBracket = any()) } returns primary\n        advanceUntilIdle(); vm.onAction(SniperUiAction.UpdateWindSpeed(10f, 15f))\n        vm.onAction(SniperUiAction.UpdateWindDirection(3f))\n        advanceUntilIdle()\n        assertEquals(.1f, vm.uiState.value.aerodynamicJumpMil, 2e-8f)",
-  "inverse_matches_baseline": true
-}

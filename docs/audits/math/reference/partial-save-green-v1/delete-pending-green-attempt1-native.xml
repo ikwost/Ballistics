@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.ui.favorites.ProfileDeletePendingFailurePolicyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-19T03:38:32.814Z" hostname="ELIYAHUOST" time="0.222">
-  <properties/>
-  <testcase name="unrelatedDelete_cannotDiscardFailedFallback_retryStillSynchronizes" classname="com.eli.ballisticspec.ui.favorites.ProfileDeletePendingFailurePolicyTest" time="0.218"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

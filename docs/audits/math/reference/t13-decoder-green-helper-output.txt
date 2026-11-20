@@ -1,1 +1,0 @@
-PASS: TargetCanvasExifOrientationTest (unit, :feature:target:impl)

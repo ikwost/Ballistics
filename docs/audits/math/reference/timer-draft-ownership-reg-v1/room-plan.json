@@ -1,7 +1,0 @@
-{
-    "module":  ":core:data",
-    "utc":  "2026-10-14T15:21:10.1962267Z",
-    "nativeExit":  0,
-    "class":  "OfflineFirstShotTimerDraftRoomTest",
-    "command":  "run_test.ps1 -Plan"
-}

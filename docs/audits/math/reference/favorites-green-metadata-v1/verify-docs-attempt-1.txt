@@ -1,6 +1,0 @@
-Docs: 451; references: 1906; explicit resources: 205; referenced test files: 18; modules: 22; roles: 7
-FAIL: docs/audits/math/reference/favorites-green-metadata-v1/resolution-report.md : Missing reference: verify-docs.txt
-FAIL: docs/audits/math/reference/favorites-green-metadata-v1/resolution-report.md : Missing reference: 
-verify-indexes.txt
-FAIL: docs/audits/math/reference/favorites-green-metadata-v1/resolution-report.md : Missing reference: verify-okf.txt
-Documentation checks failed: 3

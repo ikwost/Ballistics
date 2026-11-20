@@ -1,7 +1,0 @@
-{
-    "outcome":  "FAIL",
-    "command":  "./.venv-docs/Scripts/python.exe -B scripts/agent/test_math_case_matrix.py",
-    "scope":  "Focused stdlib tooling regression suite; real historical receipt bytes are validated, no native application rerun",
-    "native_exit_code":  1,
-    "capture":  "Separate redirected stdout/stderr through .NET Process; UTF-8 without BOM"
-}

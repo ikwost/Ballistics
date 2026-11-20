@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.ui.favorites.ProfileSaveRetryFailurePolicyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-18T20:20:54.540Z" hostname="ELIYAHUOST" time="0.266">
-  <properties/>
-  <testcase name="newSave_settingsFailure_retryCompletesOneSameIdRecord" classname="com.eli.ballisticspec.ui.favorites.ProfileSaveRetryFailurePolicyTest" time="0.263"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

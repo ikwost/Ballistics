@@ -1,9 +1,0 @@
-{
-    "command":  "\u0026 ./scripts/agent/test_document_targets.ps1",
-    "startedUtc":  "2026-10-15T17:27:02.1787453Z",
-    "endedUtc":  "2026-10-15T17:27:02.4884136Z",
-    "exitCode":  0,
-    "terminatingException":  false,
-    "streams":  "All PowerShell streams merged in invocation order; exception formatted if thrown",
-    "log":  "targeted-green.combined.log"
-}

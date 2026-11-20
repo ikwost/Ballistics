@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.domain.usecase.MvTemperatureDormancyBoundaryTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-13T16:29:14.188Z" hostname="ELIYAHUOST" time="0.176">
-  <properties/>
-  <testcase name="enabledAndDisabledStoredNodesDoNotAlterLiveProfileSolution" classname="com.eli.ballisticspec.domain.usecase.MvTemperatureDormancyBoundaryTest" time="0.171"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

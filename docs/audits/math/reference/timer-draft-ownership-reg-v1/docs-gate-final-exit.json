@@ -1,8 +1,0 @@
-{
-    "startUtc":  "2026-10-14T15:37:12.1631565Z",
-    "endUtc":  "2026-10-14T15:37:23.2722777Z",
-    "nativeExit":  1,
-    "capture":  "Derived UTF8 PS rendered all-streams output",
-    "command":  "verify_docs.ps1",
-    "reason":  "Correction verification after materializing exact referenced preservation proof"
-}

@@ -1,8 +1,0 @@
-Unable to find type [IO.Compression.ZipArchive].
-At C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\scripts\agent\test_gaussian_metadata.ps1:28 char:43
-+ ... eam=[IO.File]::OpenRead($path);$z=[IO.Compression.ZipArchive]::new($s ...
-+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidOperation: (IO.Compression.ZipArchive:TypeName) [], ParentContainsErrorRecordExce 
-   ption
-    + FullyQualifiedErrorId : TypeNotFound
- 

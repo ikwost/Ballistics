@@ -1,7 +1,0 @@
-{
-  "verify_docs": "PASS exit0;106docs1208refs18referencedtests22modules7roles;OKF33concepts0failures",
-  "diff_check": "PASS exit0;git-c core.safecrlf=false diff--check avoids existing normalization warnings only",
-  "source_evidence": "All87 reviewed B11 source/test/XML pins unchanged",
-  "tests_resources_native": "NOT_RUN in documentation phase; no application/test/resource/build mutations or native retries",
-  "scope": "Sixdocs; initial99/current101 preserved; W07Canvas15NOTEXECUTED/externalprerequisitechanges qualified"
-}

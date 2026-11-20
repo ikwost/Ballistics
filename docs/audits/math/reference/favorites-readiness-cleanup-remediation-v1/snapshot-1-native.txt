@@ -1,1 +1,0 @@
-PASS: ProfileFormSnapshotMapperTest.* (unit, :feature:favorites:impl)

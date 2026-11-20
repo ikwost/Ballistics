@@ -1,8 +1,0 @@
-{
-  "checked_utc": "2026-10-16T09:03:59.408018+00:00",
-  "status": "PASS",
-  "errors": [],
-  "scope": "New-leaf UTF8/noBOM/JSON/frontmatter/links/explicit deterministic index only; distinct checker, no old S1 or ordinary broad gate call",
-  "preservation": "PASS",
-  "artifact_checks": "PASS"
-}

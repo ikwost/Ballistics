@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.data.scanner.PerspectiveWarpPerformanceProbeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-05T15:36:31.342Z" hostname="ELIYAHUOST" time="12.079">
-  <properties/>
-  <testcase name="record2048PixelPerspectiveWarpCost" classname="com.eli.ballisticspec.data.scanner.PerspectiveWarpPerformanceProbeTest" time="11.542"/>
-  <system-out><![CDATA[PROBE_ENV java.version=21.0.7 java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium java.home=C:\Users\ikwos\.gradle\jdks\eclipse_adoptium-21-amd64-windows.2 os.name=Windows 11 os.arch=amd64 host=ELIYAHUOST robolectric.sdk=34 graphics.mode.property=unset(default)
-BITMAP_PROBE 2048_source_2047_quad n=9 median_ms=88.480700 p90_ms=94.599200 min_ms=83.718300 max_ms=105.587000 samples_ns=91202400,84455400,88480700,85326500,83718300,105587000,94599200,90190600,87447200 native_allocations=NOT_RUN
-]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

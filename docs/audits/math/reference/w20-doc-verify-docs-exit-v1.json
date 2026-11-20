@@ -1,6 +1,0 @@
-{
-    "outcome":  "FAIL",
-    "tests_or_source_changed":  false,
-    "reason":  "ReadAllBytes file-lock exception: own redirected evidence log inside scanned directory",
-    "exit_code":  1
-}

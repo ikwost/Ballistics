@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.domain.usecase.CropTargetDocumentUseCaseTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-05T10:01:45.106Z" hostname="ELIYAHUOST" time="0.109">
-  <properties/>
-  <testcase name="invoke with valid quad executes scan and returns Result Success with cropped URI" classname="com.eli.ballisticspec.domain.usecase.CropTargetDocumentUseCaseTest" time="0.102"/>
-  <testcase name="invoke propagates cancellation instead of reporting a failed crop" classname="com.eli.ballisticspec.domain.usecase.CropTargetDocumentUseCaseTest" time="0.002"/>
-  <testcase name="invoke when engine throws exception returns Result Error WRITE_FAILED" classname="com.eli.ballisticspec.domain.usecase.CropTargetDocumentUseCaseTest" time="0.002"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

@@ -1,8 +1,0 @@
-{
-  "path": "docs/audits/math/reference/favorites-math-repair-green-v1/index.md",
-  "beforeExists": false,
-  "bytes": 191,
-  "sha256": "86B6495AB49138493E8125C9AEB966B82CE467279606C06D0435AEE24BEEA4AB",
-  "reason": "Parent expressly authorized the one additional new index after intervening Favorites GREEN packet produced a deterministic parent-index dependency; no original GREEN evidence or candidate byte changed.",
-  "discoveryEntry": "Direct link to the immutable historical repair-report.md; its missing metadata prevents concept-derived index entries."
-}

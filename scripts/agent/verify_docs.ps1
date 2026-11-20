@@ -3,24 +3,6 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
 $errors = [System.Collections.Generic.List[string]]::new()
 $manifest = $script:AgentDocManifest
-$gaussianMetadataResult=Test-GaussianMetadataRegistrations $Root $manifest.GaussianMetadataViews
-foreach ($problem in $gaussianMetadataResult.Problems) { $errors.Add($problem) }
-$rawDiffResult=Test-WindRawDiffRegistrations $Root $manifest.WindRawDiffViews
-foreach ($problem in $rawDiffResult.Problems) { $errors.Add($problem) }
-$sourceContextResult=Test-DocumentSourceContexts $Root $manifest.DocumentSourceContexts
-foreach ($problem in $sourceContextResult.Problems) { $errors.Add($problem) }
-$frozenIndexResult=Test-FrozenDiscoveryIndexRegistrations $Root $manifest.FrozenDiscoveryIndexViews
-foreach ($problem in $frozenIndexResult.Problems) { $errors.Add($problem) }
-$h04MetadataResult=Test-H04MetadataRegistrations $Root $manifest.H04MetadataViews
-foreach ($problem in $h04MetadataResult.Problems) { $errors.Add($problem) }
-$favoritesMetadataResult=Test-FavoritesMetadataRegistrations $Root $manifest.FavoritesMetadataViews
-foreach ($problem in $favoritesMetadataResult.Problems) { $errors.Add($problem) }
-$metadataResult=Test-NativeMetadataRegistrations $Root $manifest.NativeMetadataViews $manifest.NativeLogResolutions
-foreach ($problem in $metadataResult.Problems) { $errors.Add($problem) }
-$metadataQualification=$metadataResult.Qualification
-foreach ($registration in $manifest.NativeLogResolutions) {
-    foreach ($problem in @(Test-NativeLogResolution $Root $registration $metadataQualification)) { $errors.Add($problem) }
-}
 $documents = @(Get-ProjectDocuments $Root)
 $helperFiles = @(Get-ChildItem -LiteralPath (Join-Path $Root 'scripts/agent') -File | Where-Object { $_.Extension -in @('.ps1','.psd1') })
 foreach ($helper in $helperFiles) {
@@ -40,7 +22,7 @@ foreach ($doc in $documents) {
     if ($null -eq $body) { continue }
     $activeBody = Remove-MarkdownFencedContent $body
     foreach ($target in @(Get-MarkdownTargets $body | Sort-Object -Unique)) {
-        foreach ($problem in @(Test-DocumentTarget $doc.FullName $target $Root $sourceContextResult.Qualification)) { $errors.Add("$relative : $problem") }
+        foreach ($problem in @(Test-DocumentTarget $doc.FullName $target $Root)) { $errors.Add("$relative : $problem") }
         $linkCount++
     }
     # Explicit resource references are checked in every document, not only err_*.

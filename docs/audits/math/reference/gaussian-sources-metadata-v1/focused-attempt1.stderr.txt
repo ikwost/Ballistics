@@ -1,8 +1,0 @@
-Remove-Item : Cannot remove item C:\Users\ikwos\AppData\Local\Temp\ballisticspec_gaussian_metadata_e25f6b0a956a4e0db2f3
-8ddd7f0b5c80\7ba7dfcb622c4013b8e4f4cb508c3be7\docs\audits\math\reference\gaussian-sources-metadata-v1\original-document
-s.zip: The process cannot access the file 'original-documents.zip' because it is being used by another process.
-At C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\scripts\agent\test_gaussian_metadata.ps1:132 char:42
-+ ... alPath $resolved){Remove-Item -LiteralPath $resolved -Recurse -Force}
-+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : WriteError: (original-documents.zip:FileInfo) [Remove-Item], IOException
-    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand

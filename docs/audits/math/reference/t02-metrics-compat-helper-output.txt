@@ -1,1 +1,0 @@
-PASS: TargetZoomMetricsTest (unit, :feature:target:impl)

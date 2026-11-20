@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.domain.usecase.HitFactorUseCasesTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-05T20:50:02.031Z" hostname="ELIYAHUOST" time="0.018">
-  <properties/>
-  <testcase name="tactical delta subtracts floored net scores after penalties" classname="com.eli.ballisticspec.domain.usecase.HitFactorUseCasesTest" time="0.009"/>
-  <testcase name="tactical delta retains exact point difference when public totals cap" classname="com.eli.ballisticspec.domain.usecase.HitFactorUseCasesTest" time="0.0"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

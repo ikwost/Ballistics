@@ -1,1 +1,0 @@
-PASS: ProfileInitializationSaveEligibilityTest.* (unit, :feature:favorites:impl)

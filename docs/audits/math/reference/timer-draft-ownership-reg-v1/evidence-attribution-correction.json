@@ -1,7 +1,0 @@
-{
-  "utc": "2026-10-14T15:30:21.534349+00:00",
-  "reason": "Attribute reset/recreate UI trace to actual new ViewModel collector; add actual boundary payload outputs before policy failure; assert full service snapshot and restored configuration/metrics. No expectation, PCM, oracle, production, repo or Room source change.",
-  "previousExecutedFeatureVersion": "feature-attempt4/pre-run.json",
-  "newFreeze": "feature-attempt5/pre-run.json",
-  "oracleSha256": "62B4C2F7F26CDDA00E2B44C328B4ABA3609000DD533D3915BBD062E32BF96160"
-}

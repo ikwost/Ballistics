@@ -1,9 +1,0 @@
-{
-  "status": "Source-preserving extraction baseline; no regression/mathfix yet.",
-  "wheel_sha256": "F9CB0DA427B53453714C1498B7C0E3D204331D058E0669FF5FE56DC110546303",
-  "sheet_sha256": "258FAF4F1032C90C120333EAF9F1A5B327E17F9952DD7E9CC4AC4E0370EFDD68",
-  "targeted_git_diff_empty": true,
-  "workspace_tracked_dirty_status": "o05-stage1-baseline-tracked-status.txt, untracked inventory not collected; not a final source scan.",
-  "initial_audit": "O05 initial/sourcefinding Oct7 count overflow and both modulo overflow plus stalecallback; oldInt arithmetic deliberately retained until equivalence then actualRED.",
-  "authorization": "Mechanical active extraction is bounded exception to regression-first; no guards/caps/Long/fixes/effectkey/callback changes or testexecution before highequivalence."
-}

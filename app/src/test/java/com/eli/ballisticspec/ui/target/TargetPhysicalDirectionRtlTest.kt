@@ -227,11 +227,11 @@ class TargetPhysicalDirectionRtlTest {
     private fun capture(node:SemanticsNodeInteraction,leaf:String,expectedDp:Int):ImageBitmap {
         val image=node.captureToImage()
         val root=generateSequence(File(System.getProperty("user.dir")).absoluteFile) { it.parentFile }
-            .first { File(it,"docs/audits/math/reference").isDirectory }
+            .first { File(it,"settings.gradle.kts").isFile }
         val directory=System.getenv("LOCALIZED_EXPORT_EVIDENCE")?.let { File(it, System.getenv("EXPORT_RUN")).apply { mkdirs() } }
-            ?: File(root,"docs/audits/math/reference")
+            ?: File(root,"build/test-evidence").apply { mkdirs() }
         val path=File(directory,"t17-native-green-${testName.methodName}-$leaf.png").toPath()
-        Files.newOutputStream(path,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE).use {
+        Files.newOutputStream(path,StandardOpenOption.CREATE,StandardOpenOption.TRUNCATE_EXISTING,StandardOpenOption.WRITE).use {
             check(image.asAndroidBitmap().compress(Bitmap.CompressFormat.PNG,100,it))
         }
         val pixels=image.toPixelMap()
