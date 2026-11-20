@@ -1,22 +1,18 @@
 {
   "schema": 1,
-  "comparison_base": "f3b877f6a32186a8a52eb27af8c171c23e39a100",
-  "review": "Independent review of the branch, push, and PR delivery workflow policy updates remains separate from this path selection.",
+  "comparison_base": "37f81e6ad88840c3f7defaec6cfb4eb2d02903ea",
+  "review": "Independent review of the v03 path boundary fix and regression test remains separate from this path selection.",
   "groups": [
     {
       "paths": [
-        "AGENTS.md",
-        "GEMINI.md",
-        "CLAUDE.md",
-        ".github/copilot-instructions.md",
-        ".agents/subagents/doc-maintainer.md",
-        "docs/agent-workflows.md"
+        "scripts/okf/v03_reading.py",
+        "scripts/okf/test_okf_v03.py"
       ],
-      "reason": "Review branch, push, and PR delivery workflow updates across canonical docs, host adapters, and doc-maintainer role.",
+      "reason": "Align lexical and resolved path boundaries in v03_reading reference resolution for Windows 8.3 short paths and directory aliases, and add cross-platform regression coverage.",
       "checks": [
-        "contract-review",
         "docs",
-        "manual-review"
+        "manual-review",
+        "okf-tests"
       ],
       "deadline": "merge"
     },
@@ -24,7 +20,7 @@
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Update comparison_base to origin/master and verify PR path disposition covers all workflow changes.",
+      "reason": "Update comparison_base to origin/master and classify the OKF boundary fix and regression test paths.",
       "checks": [
         "contract-review",
         "docs",
