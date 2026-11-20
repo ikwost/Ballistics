@@ -11,7 +11,7 @@ Read the [shared workflow](../../docs/agent-workflows.md) for host mapping, owne
 - Audit mode is read-only and reports findings even when baseline gates fail.
 - Repair mode owns root docs, `docs/`, `.agents/skills/`, `.agents/subagents/`, host adapters, `llms.txt`, and `scripts/agent/` tooling. Application Kotlin, XML, Gradle files, and schemas remain read-only during documentation work.
 - Read applicable skills and source; distinguish implemented behavior, requirements, and proposed migrations; never silently weaken a requirement to conceal a product defect.
-- Preserve initial diffs and user edits; limit one hypothesis to three attempts; report diagnostics and remaining edits, never restore whole files. Write UTF-8 without BOM. Do not commit or invoke ARTEMIS without explicit user instructions.
+- Preserve initial diffs and user edits; limit one hypothesis to three attempts; report diagnostics and remaining edits, never restore whole files. Write UTF-8 without BOM. Do not invoke ARTEMIS without explicit user instructions. Follow the canonical branch, change-selection, push, and PR delivery flow in [shared workflow](../../docs/agent-workflows.md) for documentation tasks.
 
 ## Gates
 
