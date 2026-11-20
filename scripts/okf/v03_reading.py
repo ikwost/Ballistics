@@ -99,10 +99,22 @@ class Reference(NamedTuple):
     fragment: str = ""
 
 
-def _exact_reference(candidate, boundary, fragment):
+def _within_boundary(anchor, lexical_boundary, resolved_boundary):
+    lexical = Path(os.path.abspath(anchor))
+    if lexical.is_relative_to(lexical_boundary):
+        return lexical
+    try:
+        return lexical_boundary / Path(anchor).resolve().relative_to(resolved_boundary)
+    except (OSError, ValueError):
+        return lexical
+
+
+def _exact_reference(candidate, boundary, fragment, *, resolved_boundary=None):
     # Keep lexical spelling until each path element has been matched exactly.
     # An in-tree link is allowed, with containment checked before moving onward.
     candidate = Path(os.path.abspath(candidate))
+    boundary = Path(os.path.abspath(boundary))
+    resolved_boundary = resolved_boundary or boundary.resolve()
     try:
         relative = candidate.relative_to(boundary)
         current = boundary
@@ -110,7 +122,7 @@ def _exact_reference(candidate, boundary, fragment):
             current = next((child for child in current.iterdir() if child.name == part), None)
             if current is None:
                 return Reference("unresolved")
-            if not current.resolve(strict=True).is_relative_to(boundary):
+            if not current.resolve(strict=True).is_relative_to(resolved_boundary):
                 return Reference("external")
         return Reference("local", candidate, fragment)
     except ValueError:
@@ -134,18 +146,21 @@ def resolve_reference(resource, document, bundle, *, boundary=None, fallback=Fal
 
     if "\\" in decoded or ":" in decoded or any(ord(char) < 32 for char in decoded):
         return Reference("unresolved")
-    boundary = (boundary or bundle).resolve()
+    lexical_boundary = Path(os.path.abspath(boundary or bundle))
+    resolved_boundary = lexical_boundary.resolve()
+    bundle = _within_boundary(bundle, lexical_boundary, resolved_boundary)
+    document = _within_boundary(document, lexical_boundary, resolved_boundary)
     if not decoded:
         candidate = document
     elif decoded.startswith("/"):
         candidate = bundle / decoded.lstrip("/")
     else:
-        candidate = document.parent / decoded
-    result = _exact_reference(candidate, boundary, fragment)
+        candidate = _within_boundary(document.parent, lexical_boundary, resolved_boundary) / decoded
+    result = _exact_reference(candidate, lexical_boundary, fragment, resolved_boundary=resolved_boundary)
     if result.kind != "unresolved":
         return result
     if fallback and decoded and not decoded.startswith("/"):
-        alternative = _exact_reference(bundle / decoded, boundary, fragment)
+        alternative = _exact_reference(bundle / decoded, lexical_boundary, fragment, resolved_boundary=resolved_boundary)
         if alternative.kind != "unresolved":
             return alternative
     if scope and " " in decoded and "/" not in decoded and not Path(decoded).suffix:

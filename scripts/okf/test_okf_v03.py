@@ -136,6 +136,42 @@ sources: {resource: ../../outside.md#outside}
         messages = [item["message"] for item in project["project"] if item["path"] == "nested/example.md"]
         self.assertEqual(messages, ["unresolved local link: /target%20Name.md", "unresolved local link: /missing.md"])
 
+        with tempfile.TemporaryDirectory() as alias_parent:
+            alias_repo = Path(alias_parent) / "alias"
+            try:
+                if sys.platform == "win32":
+                    from _winapi import CreateJunction
+
+                    CreateJunction(str(self.repo), str(alias_repo))
+                    self.assertTrue(alias_repo.is_junction())
+                else:
+                    alias_repo.symlink_to(self.repo, target_is_directory=True)
+            except OSError as exc:
+                self.skipTest(f"directory link unavailable: {exc}")
+            alias_bundle = alias_repo / "docs"
+            alias_declaration = alias_bundle / "nested/example.md"
+            self.assertNotEqual(alias_bundle, alias_bundle.resolve())
+            self.assertEqual(
+                resolve_reference("Target%20Name.md?view=one#relative", alias_declaration, alias_bundle).path,
+                alias_bundle / "nested/Target Name.md",
+            )
+            self.assertEqual(
+                resolve_reference("Target%20Name.md?view=one#relative", declaration.resolve(), alias_bundle).path,
+                alias_bundle / "nested/Target Name.md",
+            )
+            self.assertEqual(
+                resolve_reference("/Target%20Name.md#root", declaration.resolve(), alias_bundle).path,
+                alias_bundle / "Target Name.md",
+            )
+            self.assertEqual(resolve_reference("../../outside.md", alias_declaration, alias_bundle).kind, "external")
+            self.assertEqual(
+                resolve_reference("../../outside.md", alias_declaration, alias_bundle, boundary=alias_repo).path,
+                alias_repo / "outside.md",
+            )
+            alias_project, _ = inspect(alias_bundle, alias_repo, "project")
+            alias_messages = [item["message"] for item in alias_project["project"] if item["path"] == "nested/example.md"]
+            self.assertEqual(alias_messages, ["unresolved local link: /target%20Name.md", "unresolved local link: /missing.md"])
+
     def test_legacy_relative_path_field_can_fall_back_to_bundle_root(self):
         self.write("shared.txt", "source")
         self.write(
