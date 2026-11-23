@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "comparison_base": "67a2ba869df86e5fe00c01eb69f2d3ac62c1f7ee",
-  "review": "Phase 2 Android CI & baseline test fixes: add path-scoped Linux Android CI workflow (.github/workflows/android_ci.yml / android-gate), pin Gradle 9.7.0 wrapper SHA-256, add opt-in -PciExcludeQuarantined filter in build.gradle.kts, fix WezTranslatedSummaryRenderingTest localized string lookup, remove unused Robolectric runner from AllLanguagesStringParityTest, and sync docs.",
+  "comparison_base": "f23d32268e0dd75bc6cb3bbb8b31c7360d9a1b42",
+  "review": "Phase 3 release-grade CI: configure Android Lint baseline in app/build.gradle.kts, generate portable app/lint-baseline.xml, add .github/workflows/release_nightly.yml (lint-and-r8 + weekly/tag/manual full-unit-suite), and sync docs/agent-workflows.md.",
   "groups": [
     {
       "paths": [
-        ".github/workflows/android_ci.yml"
+        ".github/workflows/release_nightly.yml"
       ],
-      "reason": "Add path-scoped Linux Android CI workflow (android-gate) running verify_module_boundaries.ps1, debug Kotlin/AAPT2/test compilation, and Tier-1 JVM + guardrail unit tests while skipping Draft PRs and fast-passing doc-only PRs.",
+      "reason": "Add Release & Deep Verification workflow (lint-and-r8 for :app:lintDebug + zero-secret :app:assembleRelease R8 smoke build, plus scheduled/tag/manual full-unit-suite).",
       "checks": [
         "docs",
         "manual-review"
@@ -16,54 +16,35 @@
     },
     {
       "paths": [
-        "build.gradle.kts",
-        "gradle/wrapper/gradle-wrapper.properties"
+        "app/build.gradle.kts",
+        "app/lint-baseline.xml"
       ],
-      "reason": "Pin Gradle 9.7.0 wrapper distributionSha256Sum and add configuration-cache-safe -PciExcludeQuarantined test filter in root build.gradle.kts.",
+      "reason": "Enable lint baseline and checkDependencies in app/build.gradle.kts and record the 1,561 pre-existing baselined lint findings across :app and dependencies in app/lint-baseline.xml.",
       "checks": [
+        "contract-review",
         "docs",
         "application-selection",
         "manual-review"
       ],
       "application": {
-        "rationale": "Verified Gradle wrapper checksum and build script changes locally via verify_module_boundaries.ps1, AllLanguagesStringParityTest, and WezTranslatedSummaryRenderingTest, and live in Android CI android-gate.",
+        "rationale": "Verified locally and in CI via :app:lintDebug and :app:assembleRelease (R8 minification + lintVitalRelease) plus Android CI android-gate.",
         "named_tests": [
           "AllLanguagesStringParityTest",
-          "WezTranslatedSummaryRenderingTest"
+          "AppModuleKoinTest",
+          "AppModuleRuntimeGraphTest"
         ],
         "scenarios": [
-          "Full module boundary verification (verify_module_boundaries.ps1)",
-          "Live Android CI android-gate workflow run"
+          "./gradlew :app:lintDebug :app:assembleRelease",
+          "Live Release & Deep Verification lint-and-r8 job"
         ]
       },
       "deadline": "merge"
     },
     {
       "paths": [
-        "app/src/test/java/com/eli/ballisticspec/ui/sniper/WezTranslatedSummaryRenderingTest.kt",
-        "app/src/test/java/com/eli/ballisticspec/util/AllLanguagesStringParityTest.kt"
+        "docs/agent-workflows.md"
       ],
-      "reason": "Resolve WezTranslatedSummaryRenderingTest localized button/tab string lookup across de/he/ar/fa locales and remove unused RobolectricTestRunner from pure-XML AllLanguagesStringParityTest.",
-      "checks": [
-        "docs",
-        "application-selection",
-        "manual-review"
-      ],
-      "application": {
-        "rationale": "Both modified unit test classes executed locally via run_test.ps1 after edits and passed cleanly.",
-        "named_tests": [
-          "WezTranslatedSummaryRenderingTest",
-          "AllLanguagesStringParityTest"
-        ]
-      },
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        "docs/agent-workflows.md",
-        "docs/architecture/implementation-status.md"
-      ],
-      "reason": "Document Android CI (android-gate) workflow behavior and update APP-07 legacy BryanLitzWezBenchmarkTest failure count (3/5) and -PciExcludeQuarantined note.",
+      "reason": "Document Release & Deep Verification workflow (release_nightly.yml) alongside Verify Documentation and Android CI.",
       "checks": [
         "contract-review",
         "docs",
@@ -75,7 +56,7 @@
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Update comparison_base to merged master (67a2ba86) and classify all Phase 2 task-owned files across disjoint groups.",
+      "reason": "Update comparison_base to merged master (f23d3226) and classify all Phase 3 task-owned files across disjoint groups.",
       "checks": [
         "manual-review"
       ],
