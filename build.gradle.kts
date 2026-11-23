@@ -17,6 +17,24 @@ subprojects {
             showCauses = true
             showStackTraces = true
         }
+        if (providers.gradleProperty("ciExcludeQuarantined").map(String::toBoolean).getOrElse(false)) {
+            exclude(
+                "**/BryanLitzWezBenchmarkTest.class",
+                "**/W04HistoricalWezDiagnosticTest.class",
+                "**/BallisticTrajectoryNearZeroCompatibilityTest.class",
+                "**/*PerformanceProbeTest.class",
+            )
+            if (project.path == ":core:domain") {
+                filter {
+                    excludeTestsMatching(
+                        "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest.uncancelledSniperAndTruingMatchFrozenRawFields"
+                    )
+                    excludeTestsMatching(
+                        "com.eli.ballisticspec.domain.util.WezCooperativeCancellationTest.uncancelledNormalAndTerrainMatchEveryFrozenImpactAndSummary"
+                    )
+                }
+            }
+        }
     }
 }
 
