@@ -6,9 +6,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.LayoutDirection
+import com.eli.ballisticspec.core.common.R as CommonR
 import com.eli.ballisticspec.core.model.*
 import com.eli.ballisticspec.feature.sniper.ui.components.WezSimulationSheet
 import java.io.File
@@ -64,9 +66,13 @@ class WezTranslatedSummaryRenderingTest {
             Locale.setDefault(Locale.forLanguageTag(code))
             val state = mutableStateOf<WezSimulationResult?>(null)
             var requests = 0
+            var runLabel = ""
+            var verticalTabLabel = ""
             rule.setContent {
                 CompositionLocalProvider(LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
                     MaterialTheme {
+                        runLabel = stringResource(CommonR.string.wez_run_simulation)
+                        verticalTabLabel = stringResource(CommonR.string.wez_vertical_pareto_tab)
                         WezSimulationSheet(state.value, { _, _ ->
                             requests++
                             state.value = WezSimulationResult(hitsCount=0,hitProbabilityPercent=0f,
@@ -76,13 +82,15 @@ class WezTranslatedSummaryRenderingTest {
                     }
                 }
             }
-            rule.onNodeWithText("Run 1,000-Shot Monte Carlo WEZ").performScrollTo().performClick()
+            rule.waitForIdle()
+            check(runLabel.isNotBlank() && verticalTabLabel.isNotBlank())
+            rule.onNodeWithText(runLabel).performScrollTo().performClick()
             rule.waitForIdle()
             assertEquals(1, requests)
             rule.onNodeWithText(caption).performScrollTo().assertIsDisplayed()
             capture(caption, code + "-primary")
             rule.onNodeWithText(wind).assertIsDisplayed()
-            rule.onNodeWithText("V-Pareto").performScrollTo().performClick()
+            rule.onNodeWithText(verticalTabLabel).performScrollTo().performClick()
             rule.onNodeWithText(vertical).performScrollTo().assertIsDisplayed()
             rule.onNodeWithText(note).performScrollTo().assertIsDisplayed()
             capture(note, code + "-vertical-note")

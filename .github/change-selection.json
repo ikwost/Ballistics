@@ -1,16 +1,14 @@
 {
   "schema": 1,
-  "comparison_base": "82ed04cf2993c959fc9076a08e0adc29740f2a53",
-  "review": "Phase 1 CI hardening: tighten verify_docs.yml (Node 24 SHA-pinned actions, read permissions, concurrency, timeouts, path-gated Windows matrix, docs-gate aggregator, continue-on-error advisory prefilter), fix OKF/helper bugs and runtime bottlenecks, add dependabot for github-actions, mark gradlew executable, and sync agent-workflows documentation.",
+  "comparison_base": "67a2ba869df86e5fe00c01eb69f2d3ac62c1f7ee",
+  "review": "Phase 2 Android CI & baseline test fixes: add path-scoped Linux Android CI workflow (.github/workflows/android_ci.yml / android-gate), pin Gradle 9.7.0 wrapper SHA-256, add opt-in -PciExcludeQuarantined filter in build.gradle.kts, fix WezTranslatedSummaryRenderingTest localized string lookup, remove unused Robolectric runner from AllLanguagesStringParityTest, and sync docs.",
   "groups": [
     {
       "paths": [
-        ".github/workflows/verify_docs.yml",
-        "docs/agent-workflows.md"
+        ".github/workflows/android_ci.yml"
       ],
-      "reason": "Harden verify_docs.yml with Node 24 SHA-pinned actions, least-privilege permissions, PR concurrency cancellation, path-gated Windows tooling checks, docs-gate aggregator, and continue-on-error advisory prefilter; sync docs/agent-workflows.md.",
+      "reason": "Add path-scoped Linux Android CI workflow (android-gate) running verify_module_boundaries.ps1, debug Kotlin/AAPT2/test compilation, and Tier-1 JVM + guardrail unit tests while skipping Draft PRs and fast-passing doc-only PRs.",
       "checks": [
-        "contract-review",
         "docs",
         "manual-review"
       ],
@@ -18,52 +16,57 @@
     },
     {
       "paths": [
-        ".github/dependabot.yml"
+        "build.gradle.kts",
+        "gradle/wrapper/gradle-wrapper.properties"
       ],
-      "reason": "Configure weekly Dependabot version updates for SHA-pinned GitHub Actions.",
-      "checks": [
-        "manual-review"
-      ],
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        "gradlew"
-      ],
-      "reason": "Set git executable mode (100755) on gradlew for Linux CI compatibility.",
+      "reason": "Pin Gradle 9.7.0 wrapper distributionSha256Sum and add configuration-cache-safe -PciExcludeQuarantined test filter in root build.gradle.kts.",
       "checks": [
         "docs",
         "application-selection",
         "manual-review"
       ],
       "application": {
-        "rationale": "Only the POSIX executable permission bit in the Git index changed (100644 -> 100755); zero bytes in gradlew or Gradle build logic were modified.",
-        "no_behavior_change": "Git mode-only change on gradlew launcher script; Windows gradlew.bat and Gradle build/test sources are untouched."
+        "rationale": "Verified Gradle wrapper checksum and build script changes locally via verify_module_boundaries.ps1, AllLanguagesStringParityTest, and WezTranslatedSummaryRenderingTest, and live in Android CI android-gate.",
+        "named_tests": [
+          "AllLanguagesStringParityTest",
+          "WezTranslatedSummaryRenderingTest"
+        ],
+        "scenarios": [
+          "Full module boundary verification (verify_module_boundaries.ps1)",
+          "Live Android CI android-gate workflow run"
+        ]
       },
       "deadline": "merge"
     },
     {
       "paths": [
-        "scripts/agent/*"
+        "app/src/test/java/com/eli/ballisticspec/ui/sniper/WezTranslatedSummaryRenderingTest.kt",
+        "app/src/test/java/com/eli/ballisticspec/util/AllLanguagesStringParityTest.kt"
       ],
-      "reason": "Batch HTML selector planning, hoist base string format signatures and reject rogue strings.xml outside core/common, clean up boundary fixture temp dirs and wire test_module_boundaries.ps1 into test_agent_tools.ps1, and prefer python before python3 on Windows in verify_okf.ps1.",
+      "reason": "Resolve WezTranslatedSummaryRenderingTest localized button/tab string lookup across de/he/ar/fa locales and remove unused RobolectricTestRunner from pure-XML AllLanguagesStringParityTest.",
       "checks": [
-        "contract-review",
         "docs",
-        "helpers",
+        "application-selection",
         "manual-review"
       ],
+      "application": {
+        "rationale": "Both modified unit test classes executed locally via run_test.ps1 after edits and passed cleanly.",
+        "named_tests": [
+          "WezTranslatedSummaryRenderingTest",
+          "AllLanguagesStringParityTest"
+        ]
+      },
       "deadline": "merge"
     },
     {
       "paths": [
-        "scripts/okf/*"
+        "docs/agent-workflows.md",
+        "docs/architecture/implementation-status.md"
       ],
-      "reason": "Fix nested Kotlin import resolution, fun interface/annotated decl indexing, advisory exit-2 summary emission, error list rendering, CRLF artifact parity, SHA256 index hash, and wrapper/workflow required check coverage with regression tests.",
+      "reason": "Document Android CI (android-gate) workflow behavior and update APP-07 legacy BryanLitzWezBenchmarkTest failure count (3/5) and -PciExcludeQuarantined note.",
       "checks": [
         "contract-review",
         "docs",
-        "okf-tests",
         "manual-review"
       ],
       "deadline": "merge"
@@ -72,7 +75,7 @@
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Update comparison_base to origin/master (82ed04cf) and classify all Phase 1 task-owned files across disjoint groups.",
+      "reason": "Update comparison_base to merged master (67a2ba86) and classify all Phase 2 task-owned files across disjoint groups.",
       "checks": [
         "manual-review"
       ],

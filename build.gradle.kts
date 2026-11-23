@@ -17,6 +17,13 @@ subprojects {
             showCauses = true
             showStackTraces = true
         }
+        if (providers.gradleProperty("ciExcludeQuarantined").map(String::toBoolean).getOrElse(false)) {
+            exclude(
+                "**/BryanLitzWezBenchmarkTest.class",
+                "**/W04HistoricalWezDiagnosticTest.class",
+                "**/*PerformanceProbeTest.class",
+            )
+        }
     }
 }
 

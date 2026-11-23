@@ -1,0 +1,141 @@
+name: Android CI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+jobs:
+  android-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+
+      - name: Determine Android CI scope
+        id: scope
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          IS_DRAFT: ${{ github.event.pull_request.draft }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "run_android=true" >> "$GITHUB_OUTPUT"
+            echo "reason=manual workflow_dispatch" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$EVENT_NAME" = "pull_request" ] && [ "$IS_DRAFT" = "true" ]; then
+            echo "run_android=false" >> "$GITHUB_OUTPUT"
+            echo "reason=draft PR (will run on ready_for_review)" >> "$GITHUB_OUTPUT"
+            echo "Skipping heavy Android CI on draft PR; runs automatically when marked ready for review."
+            exit 0
+          fi
+          PATTERN='^(app/|core/|feature/|build\.gradle\.kts$|settings\.gradle\.kts$|gradle\.properties$|gradle/|gradlew$|scripts/agent/verify_module_boundaries\.ps1$|scripts/agent/module_boundaries\.init\.gradle$|\.github/workflows/android_ci\.yml$)'
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            DIFF_BASE="HEAD^1"
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            DIFF_BASE="HEAD~1"
+          else
+            echo "run_android=true" >> "$GITHUB_OUTPUT"
+            echo "reason=initial push without parent" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --no-renames --name-only "$DIFF_BASE" HEAD | grep -Eq "$PATTERN"; then
+            echo "run_android=true" >> "$GITHUB_OUTPUT"
+            echo "reason=Android/Gradle paths changed" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_android=false" >> "$GITHUB_OUTPUT"
+            echo "reason=no Android/Gradle paths changed" >> "$GITHUB_OUTPUT"
+            echo "No Android/Gradle paths changed; fast-passing android-gate."
+          fi
+
+      - name: Set up JDK 21
+        if: steps.scope.outputs.run_android == 'true'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Prepare Android SDK API 37
+        if: steps.scope.outputs.run_android == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1 || true)"
+          fi
+          if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
+            echo "FAIL: Android sdkmanager not found under $SDK_ROOT" >&2
+            exit 1
+          fi
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          set -o pipefail
+          if [ ! -d "$SDK_ROOT/platforms/android-37" ] && [ ! -d "$SDK_ROOT/platforms/android-37.0" ]; then
+            "$SDKMANAGER" --install "platforms;android-37.0" || "$SDKMANAGER" --install "platforms;android-37"
+          fi
+          if [ -d "$SDK_ROOT/platforms/android-37.0" ] && [ ! -e "$SDK_ROOT/platforms/android-37" ]; then
+            ln -s "$SDK_ROOT/platforms/android-37.0" "$SDK_ROOT/platforms/android-37"
+          fi
+          ls -la "$SDK_ROOT/platforms" | grep -E 'android-3[67]' || true
+
+      - name: Set up Gradle
+        if: steps.scope.outputs.run_android == 'true'
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          gradle-home-cache-cleanup: true
+
+      - name: Verify feature module boundaries (source + variant graphs)
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: ./scripts/agent/verify_module_boundaries.ps1
+
+      - name: Compile debug Kotlin, AAPT2 resources, and unit test sources
+        if: steps.scope.outputs.run_android == 'true'
+        shell: bash
+        run: ./gradlew :app:compileDebugKotlin compileDebugUnitTestKotlin --console=plain
+
+      - name: Run Tier-1 pure-JVM and guardrail unit tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: bash
+        run: |
+          ./gradlew -PciExcludeQuarantined=true \
+            :core:model:testDebugUnitTest \
+            :feature:hitfactor:impl:testDebugUnitTest \
+            :core:domain:testDebugUnitTest \
+            :core:data:testDebugUnitTest \
+              --tests com.eli.ballisticspec.data.database.TargetDatabaseMigrationTest \
+              --tests com.eli.ballisticspec.data.database.ProfileNameMigrationTest \
+            :app:testDebugUnitTest \
+              --tests com.eli.ballisticspec.di.AppModuleKoinTest \
+              --tests com.eli.ballisticspec.di.AppModuleRuntimeGraphTest \
+              --tests com.eli.ballisticspec.util.AllLanguagesStringParityTest \
+              --tests com.eli.ballisticspec.ui.sniper.WezTranslatedSummaryRenderingTest \
+            --console=plain
+
+      - name: Upload JUnit test reports on failure
+        if: failure() && steps.scope.outputs.run_android == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-test-reports-ubuntu-latest
+          path: |
+            **/build/test-results/testDebugUnitTest/*.xml
+            **/build/reports/tests/testDebugUnitTest/
+          retention-days: 7
+          if-no-files-found: ignore
