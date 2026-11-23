@@ -816,7 +816,7 @@
         <div class="matrix-col" id="col-skills">
           <div class="col-header">
             <span class="col-title" style="color: var(--orange-glow);">&#9889; Operational Skills</span>
-            <span class="col-count" id="count-skills">11 Skills</span>
+            <span class="col-count" id="count-skills">12 Skills</span>
           </div>
           <div class="col-cards" id="cards-skills"></div>
         </div>
@@ -1286,6 +1286,21 @@
           downstreams: [],
           skills: [],
           gates: ['role-localizer', 'gate-strings']
+        },
+        {
+          id: 'skill-doc-drift',
+          col: 'skills',
+          type: 'type-skill',
+          badge: 'Skill',
+          name: 'doc-drift-audit',
+          file: '.agents/skills/doc-drift-audit/SKILL.md',
+          desc: 'Pre-PR Stage A deterministic blast-radius prefilter and Stage B read-only semantic contract drift auditor.',
+          constraints: ['Read docs/agent-workflows.md and docs/architecture/implementation-status.md before routing LEGITIMATE_DRIFT patches to doc-maintainer.'],
+          cli: '& .\\.venv-docs\\Scripts\\python.exe -B scripts/okf/doc_drift_prefilter.py --repo-root . --base origin/master',
+          upstreams: ['doc-status'],
+          downstreams: [],
+          skills: [],
+          gates: ['role-doc']
         },
 
         // --- 4. SUBAGENTS & VERIFICATION GATES ---

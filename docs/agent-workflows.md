@@ -27,6 +27,7 @@ status: stable
 
 | Host | Supported repository workflow | Optional native configuration |
 | :--- | :--- | :--- |
+| Antigravity | Read AGENTS + GEMINI and delegate via `invoke_subagent` (or pass role instructions explicitly) | `.agents/agents/` native Markdown definitions (e.g., read-only `doc-drift-auditor`) |
 | Codex | Read AGENTS and pass the selected role to the available delegation tool | `.codex/agents/` TOML; see [Codex subagents](https://developers.openai.com/codex/subagents) |
 | Claude Code | Read CLAUDE and pass the selected role to its available agent tool | `.claude/agents/` Markdown with frontmatter; see [Claude subagents](https://code.claude.com/docs/en/subagents) |
 | Copilot | Read the Copilot adapter and adopt the role or delegate if supported | `.github/agents/` agent files; see [Copilot agents](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli) |
@@ -35,6 +36,7 @@ status: stable
 
 - **Concurrency:** Run **one writer at a time** (including parent); read-only reviewers may run in parallel. Record initial status/diffs on potentially dirty workspaces. Children never spawn unscheduled writers.
 - **Role Boundaries:**
+  - `doc-drift-auditor` -> `doc-maintainer`: The read-only native auditor (`doc-drift-audit` skill) compares Stage A prefilter candidates and Tier-1 patch slices against active OKF contracts and paired skills, returning `NO_UPDATE_NEEDED`, `CONTRACT_VIOLATION` (stop), `AMBIGUOUS_INTENT` (ask user), or `LEGITIMATE_DRIFT` (parent hands minimal patch guidance to `doc-maintainer`).
   - `doc-maintainer`: Owns root docs, `docs/`, `.agents/skills/`, `.agents/subagents/`, adapters, and `scripts/agent/`. Keep application Kotlin, XML, Gradle files, and schemas read-only during doc tasks.
   - `android-ui-designer` -> `localization-specialist`: UI designer hands new string keys/args to the parent, which schedules `localization-specialist` to update centralized strings before resuming UI integration.
   - `test-engineer`: Owns tests; production code edits require an explicit implementation assignment (never implied by a doc repair).
@@ -115,7 +117,7 @@ The 48dp screen converts metadata density to layout pixels without a fallback de
 
 PR CI runs the selection validator against the event comparison base and candidate checkout, without `continue-on-error`. The record groups paths with rationale, selected checks and deadline; update/review it for each change. The validator includes uncited changes and application/build/manifest inputs consumed by documentation validation. It requires explicit application test selection for such inputs; it does not execute those application tests or replace their gates. Review the selected classes/scenarios manually. Existing docs/helpers/OKF jobs execute their own gates; source-impact cannot prove complete behavioral impact.
 
-Git-candidate selection reads each revision's citations from that revision and reads the disposition from the selected candidate tree. Explicit WORKTREE mode uses the checkout for the candidate side and requires the current HEAD identity. CI summarizes affected contracts and retains the full per-OS report, including the runtime base and candidate identities.[^ci-review-report] The summary distinguishes base and candidate sources so reviewers can follow removed citations to their previous evidence. Remote required-status settings and runs require separate inspection. Hooks provide optional early feedback. A scoped owner disposition handles unknown or new inputs.
+Git-candidate selection reads each revision's citations from that revision and reads the disposition from the selected candidate tree. Explicit WORKTREE mode uses the checkout for the candidate side and requires the current HEAD identity. CI summarizes affected contracts and retains the full per-OS report, including the runtime base and candidate identities, plus an advisory behavioral doc-drift prefilter summary (`doc_drift_prefilter.py`, excluding historical ADRs; returning `exit 2` only on unavailable Git or OKF index state).[^ci-review-report] The summary distinguishes base and candidate sources so reviewers can follow removed citations to their previous evidence. Remote required-status settings and runs require separate inspection. Hooks provide optional early feedback. A scoped owner disposition handles unknown or new inputs.
 
 [^repository-policy]: [Machine-readable repository policy](../AGENTS.md).
 [^change-selection]: [Two-revision change selection](../scripts/okf/check_change_selection.py).

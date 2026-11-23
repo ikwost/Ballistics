@@ -443,3 +443,106 @@ function Test-AgentSkillRouterBudget([string]$SkillName,[string]$Body,[int]$MaxL
     }
     $problems
 }
+
+function Test-AgentsMdByteBudget([string]$Body,[int]$MaxBytes=22000) {
+    $problems=[System.Collections.Generic.List[string]]::new()
+    $byteCount=if([string]::IsNullOrEmpty($Body)){0}else{[System.Text.Encoding]::UTF8.GetByteCount($Body)}
+    if($byteCount -gt $MaxBytes){
+        $problems.Add("AGENTS.md exceeds UTF-8 byte ceiling ($byteCount > $MaxBytes bytes; Antigravity truncates files at 24000 bytes)")
+    }
+    $problems
+}
+
+function Test-AgentNativeDefinition([string]$AgentName,[string]$Body) {
+    $problems=[System.Collections.Generic.List[string]]::new()
+    if([string]::IsNullOrEmpty($Body) -or $Body -notmatch '\A---\r?\n(?<fm>[\s\S]*?)\r?\n---(?:\r?\n|\z)'){
+        $problems.Add("$AgentName : missing or malformed YAML frontmatter")
+        return $problems
+    }
+    $allowedKeys=@('name','description','model','mainAgent','subagent','inheritMcp','inheritScopes','commandExecutionPolicy','excludeDefaultComponents','tools')
+    $requiredKeys=@('name','description','model','subagent','inheritMcp','inheritScopes','commandExecutionPolicy','excludeDefaultComponents','tools')
+    $allowedModels=@('inherit','flash_lite','flash','pro')
+    $allowedTools=@('read_file','send_message')
+    $parsed=@{}
+    $toolList=[System.Collections.Generic.List[string]]::new()
+    $inTools=$false
+    $toolSyntaxError=$false
+    foreach($rawLine in ($matches['fm'] -split '\r?\n')){
+        if(-not $rawLine.Trim() -or $rawLine.TrimStart().StartsWith('#')){ continue }
+        if($inTools -and $rawLine -match '^\s+-\s*(.+?)\s*$'){
+            $toolItem=$matches[1].Trim().Trim('"').Trim("'")
+            if($toolItem){ $toolList.Add($toolItem) }
+            continue
+        }
+        $inTools=$false
+        if($rawLine -match '^([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$'){
+            $key=$matches[1]; $val=$matches[2].Trim()
+            if($key -ceq 'inheritCustomizations'){
+                $problems.Add("$AgentName : inheritCustomizations conflicts with inheritScopes and is prohibited")
+                continue
+            }
+            if($key -cnotin $allowedKeys){
+                $problems.Add("$AgentName : unsupported frontmatter key '$key'")
+                continue
+            }
+            if($parsed.ContainsKey($key)){
+                $problems.Add("$AgentName : duplicate frontmatter key '$key'")
+                continue
+            }
+            $parsed[$key]=$val.Trim('"').Trim("'")
+            if($key -ceq 'tools'){
+                if($val){
+                    $problems.Add("$AgentName : tools must be a YAML list of allowed read-only tools")
+                    $toolSyntaxError=$true
+                } else {
+                    $inTools=$true
+                }
+            }
+        } else {
+            $problems.Add("$AgentName : unsupported frontmatter line '$rawLine'")
+        }
+    }
+    foreach($req in $requiredKeys){
+        if(-not $parsed.ContainsKey($req)){
+            $problems.Add("$AgentName : missing required frontmatter key '$req'")
+        }
+    }
+    if($parsed.ContainsKey('name') -and $parsed['name'] -cne $AgentName){
+        $problems.Add("$AgentName : frontmatter name '$($parsed['name'])' does not match filename")
+    }
+    if($parsed.ContainsKey('description') -and -not $parsed['description']){
+        $problems.Add("$AgentName : description must be non-empty")
+    }
+    if($parsed.ContainsKey('model') -and $parsed['model'] -cnotin $allowedModels){
+        $problems.Add("$AgentName : invalid model '$($parsed['model'])' (expected inherit|flash_lite|flash|pro)")
+    }
+    if($parsed.ContainsKey('mainAgent') -and $parsed['mainAgent'] -cnotin @('true','false')){
+        $problems.Add("$AgentName : mainAgent must be true or false")
+    }
+    if($parsed.ContainsKey('subagent') -and $parsed['subagent'] -cne 'true'){
+        $problems.Add("$AgentName : subagent must be true")
+    }
+    if($parsed.ContainsKey('inheritMcp') -and $parsed['inheritMcp'] -cne 'false'){
+        $problems.Add("$AgentName : inheritMcp must be false for read-only isolation")
+    }
+    if($parsed.ContainsKey('inheritScopes') -and $parsed['inheritScopes'] -cne 'none'){
+        $problems.Add("$AgentName : inheritScopes must be none for hook isolation")
+    }
+    if($parsed.ContainsKey('commandExecutionPolicy') -and $parsed['commandExecutionPolicy'] -cne 'off'){
+        $problems.Add("$AgentName : commandExecutionPolicy must be off")
+    }
+    if($parsed.ContainsKey('excludeDefaultComponents') -and $parsed['excludeDefaultComponents'] -cne 'true'){
+        $problems.Add("$AgentName : excludeDefaultComponents must be true")
+    }
+    if($parsed.ContainsKey('tools') -and -not $toolSyntaxError){
+        if($toolList.Count -eq 0){
+            $problems.Add("$AgentName : tools list must include read_file/send_message")
+        }
+        foreach($toolName in $toolList){
+            if($toolName -cnotin $allowedTools){
+                $problems.Add("$AgentName : disallowed tool '$toolName'")
+            }
+        }
+    }
+    $problems
+}

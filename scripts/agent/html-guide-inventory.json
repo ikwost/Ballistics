@@ -131,6 +131,7 @@
         ".agents/skills/ballistic-table/SKILL.md",
         ".agents/skills/data-layer/SKILL.md",
         ".agents/skills/design-system/SKILL.md",
+        ".agents/skills/doc-drift-audit/SKILL.md",
         ".agents/skills/favorites-profiles/SKILL.md",
         ".agents/skills/hit-factor/SKILL.md",
         ".agents/skills/mvi-architecture/SKILL.md",
@@ -169,7 +170,8 @@
         "scripts/agent/verify_docs.ps1",
         "scripts/agent/verify_module_boundaries.ps1",
         "scripts/agent/verify_preview_coverage.ps1",
-        "scripts/agent/verify_strings.ps1"
+        "scripts/agent/verify_strings.ps1",
+        "scripts/okf/doc_drift_prefilter.py"
       ],
       "selectors": [
         "AppModuleKoinTest",

@@ -20,6 +20,7 @@ jobs:
           python-version: '3.13'
 
       - name: Install OKF validation dependency
+        id: okf_deps
         run: python -m pip install -r scripts/okf/requirements.txt
 
       - name: Test OKF tooling
@@ -61,3 +62,21 @@ jobs:
           name: change-selection-${{ matrix.os }}
           path: change-selection-result.json
           if-no-files-found: error
+
+      - name: Behavioral doc-drift prefilter (advisory)
+        id: drift_prefilter
+        if: (!cancelled()) && github.event_name == 'pull_request' && steps.okf_deps.outcome == 'success'
+        shell: pwsh
+        env:
+          COMPARISON_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python -B scripts/okf/doc_drift_prefilter.py --repo-root . --base $env:COMPARISON_BASE --candidate HEAD --output build/agent-evidence/doc-drift-prefilter.json --summary-output $env:GITHUB_STEP_SUMMARY
+          exit $LASTEXITCODE
+
+      - name: Preserve doc-drift prefilter evidence
+        if: (!cancelled()) && github.event_name == 'pull_request' && steps.drift_prefilter.outcome != 'skipped' && steps.drift_prefilter.outcome != 'cancelled'
+        uses: actions/upload-artifact@v4
+        with:
+          name: doc-drift-prefilter-${{ matrix.os }}
+          path: build/agent-evidence/doc-drift-prefilter.json
+          if-no-files-found: warn
