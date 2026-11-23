@@ -166,6 +166,7 @@ function Test-DocumentTarget([string]$Document, [string]$Target, [string]$Root, 
     } catch { "Invalid local reference: $label" }
 }
 function Get-FormatSignature([string]$Text) {
+    if ([string]::IsNullOrEmpty($Text) -or -not $Text.Contains('%')) { return '' }
     $index = 0; $previous = 0; $signature = @()
     $pattern = '%(?:(\d+)\$)?([-#+ 0,(<]*)(\d*)(?:\.(\d+))?([tT][a-zA-Z]|[a-zA-Z%])'
     foreach ($m in [regex]::Matches($Text, $pattern)) {
@@ -364,8 +365,21 @@ function Resolve-AgentTestInitScript([string]$Root, [string]$InitScript) {
     }
     $absolute
 }
+function Get-AgentTestFileIndex([string]$Root) {
+    $index = @{}
+    foreach ($dir in @('app','core','feature')) {
+        foreach ($file in @(Get-AgentFiles (Join-Path $Root $dir) @('.kt'))) {
+            $full = $file.FullName
+            $sourceSet = if ($full -match '[/\\]src[/\\]androidTest[/\\]') { 'androidTest' } elseif ($full -match '[/\\]src[/\\]test[/\\]') { 'test' } else { continue }
+            $key = "${sourceSet}:$($file.BaseName)"
+            if (-not $index.ContainsKey($key)) { $index[$key] = [System.Collections.Generic.List[System.IO.FileInfo]]::new() }
+            $index[$key].Add($file)
+        }
+    }
+    return $index
+}
 function Get-AgentTestPlan([string]$Root, [string]$Module, [string]$TestClass, [string]$Kind,
-    [string]$InitScript = '', [bool]$NoConfigurationCache = $false) {
+    [string]$InitScript = '', [bool]$NoConfigurationCache = $false, [hashtable]$TestFileIndex = $null) {
     if ($TestClass -notmatch '^[\w.$*?#]+$') { throw 'Use a class/method selector without shell characters or whitespace' }
     # A package or method name must not make a wildcard-only class look targeted.
     # Named test classes use the usual capitalized JVM type convention; allow a
@@ -387,8 +401,13 @@ function Get-AgentTestPlan([string]$Root, [string]$Module, [string]$TestClass, [
     if (-not $Module) {
         $short = ($TestClass -split '\.')[-1]
         $candidates = @()
-        foreach ($dir in @('app','core','feature')) {
-            $candidates += @(Get-AgentFiles (Join-Path $Root $dir) @('.kt') | Where-Object { $_.BaseName -eq $short -and $_.FullName -match "[/\\]src[/\\]$sourceSet[/\\]" })
+        if ($null -ne $TestFileIndex) {
+            $indexKey = "${sourceSet}:$short"
+            if ($TestFileIndex.ContainsKey($indexKey)) { $candidates = @($TestFileIndex[$indexKey]) }
+        } else {
+            foreach ($dir in @('app','core','feature')) {
+                $candidates += @(Get-AgentFiles (Join-Path $Root $dir) @('.kt') | Where-Object { $_.BaseName -eq $short -and $_.FullName -match "[/\\]src[/\\]$sourceSet[/\\]" })
+            }
         }
         if ($candidates.Count -ne 1) { throw "Test class discovery found $($candidates.Count) candidates; specify -Module and an exact class" }
         $relative = Get-AgentRelativePath $Root $candidates[0].FullName
