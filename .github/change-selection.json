@@ -20,7 +20,7 @@
       "paths": [
         "scripts/agent/*"
       ],
-      "reason": "Enforce strict allowlist validation on .agents/agents/*.md and <=22000 UTF-8 byte ceiling on AGENTS.md, register doc-drift-audit skill, and update HTML guide inventory.",
+      "reason": "Enforce strict allowlist validation on .agents/agents/*.md and <=22000 UTF-8 byte ceiling on AGENTS.md, fix POSIX link-resolver containment and symlink fixture for Ubuntu CI, register doc-drift-audit skill, and update HTML guide inventory.",
       "checks": [
         "contract-review",
         "docs",
@@ -33,7 +33,7 @@
       "paths": [
         ".github/workflows/verify_docs.yml"
       ],
-      "reason": "Add non-blocking pull_request Stage A behavioral doc-drift prefilter step and matrix-unique JSON artifact upload.",
+      "reason": "Set fail-fast: false on verify matrix and add non-blocking pull_request Stage A behavioral doc-drift prefilter step with matrix-unique JSON artifact upload.",
       "checks": [
         "contract-review",
         "docs",

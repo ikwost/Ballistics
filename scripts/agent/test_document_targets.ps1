@@ -54,9 +54,13 @@ try {
     $junction=Join-Path $fixtureRoot 'link';$destination=Join-Path $scratch 'junction-destination'
     $null=Get-AgentRelativePath $scratch ([IO.Path]::GetFullPath($junction));$null=Get-AgentRelativePath $scratch ([IO.Path]::GetFullPath($destination))
     $null=New-Item -ItemType Directory -Path $destination;Write-AgentText (Join-Path $destination 'outside.md') '# outside'
-    $null=New-Item -ItemType Junction -Path $junction -Target $destination
+    $linkType = if ($env:OS -eq 'Windows_NT') { 'Junction' } else { 'SymbolicLink' }
+    $null=New-Item -ItemType $linkType -Path $junction -Target $destination
     try { Check-Link ((Join-Path $junction 'outside.md')+'#outside') $false 'In-root junction cannot read outside-root anchor' }
-    finally { $null=Get-AgentRelativePath $scratch ([IO.Path]::GetFullPath($junction)); (Get-Item -LiteralPath $junction).Delete() }
+    finally {
+        $null=Get-AgentRelativePath $scratch ([IO.Path]::GetFullPath($junction))
+        if (Test-Path -LiteralPath $junction) { (Get-Item -LiteralPath $junction -Force).Delete() }
+    }
 } catch { $failures.Add('Unexpected fixture setup: '+$_) }
 finally {
     $relative=Get-AgentRelativePath ([IO.Path]::GetTempPath()) $scratch

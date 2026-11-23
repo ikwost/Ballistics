@@ -128,8 +128,12 @@ function Test-DocumentTarget([string]$Document, [string]$Target, [string]$Root, 
         $nativeAbsolute = $driveAbsolute
         if ([IO.Path]::DirectorySeparatorChar -eq '/') {
             if ($driveAbsolute) { return "Unsupported nonnative drive reference: $label" }
-            # Otherwise a leading slash retains OKF bundle-root semantics.
-            $nativeAbsolute = $relative.StartsWith($rootPath + '/', [StringComparison]::Ordinal)
+            # Otherwise a leading slash retains OKF bundle-root semantics unless it is an OS absolute path.
+            $rootParent = ([IO.Path]::GetDirectoryName($rootPath) + '').Replace('\','/').TrimEnd('/')
+            $nativeAbsolute = ($relative -ceq $rootPath) -or
+                $relative.StartsWith($rootPath + '/', [StringComparison]::Ordinal) -or
+                ($rootParent -and $relative.StartsWith($rootParent + '/', [StringComparison]::Ordinal)) -or
+                ($relative -cmatch '^/(?:tmp|var|etc|home|Users|opt|usr|bin|sbin|lib|root|proc|sys|dev|run|mnt|media|srv|private)/')
         }
         # Context changes only a relative link's parent. Empty/self-anchor links
         # still read the physical snapshot, never the current logical index.
@@ -147,7 +151,7 @@ function Test-DocumentTarget([string]$Document, [string]$Target, [string]$Root, 
         foreach ($segment in @('') + @($contained -split '/')) {
             if ($segment) { $cursor = Join-Path $cursor $segment }
             $item = Get-Item -LiteralPath $cursor -Force -ErrorAction SilentlyContinue
-            if ($null -ne $item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) { return "Reparse reference refused: $label" }
+            if ($null -ne $item -and ((($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) -or $item.LinkTarget)) { return "Reparse reference refused: $label" }
         }
         if (-not (Test-Path -LiteralPath $path)) { return "Missing reference: $label" }
         if ($anchor) {
