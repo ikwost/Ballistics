@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "comparison_base": "37f81e6ad88840c3f7defaec6cfb4eb2d02903ea",
+  "comparison_base": "a2c1ec9d35634f46195833996edb462120fba800",
   "review": "Full historical documentation/archive cleanup on chore/clean-historical-docs; pre-existing a916e9ae localization baseline failure in WezTranslatedSummaryRenderingTest and parameterized runtime NOT_RUN on BallisticTrajectoryNearZeroCompatibilityTest recorded explicitly.",
   "groups": [
     {
@@ -101,7 +101,7 @@
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Update comparison_base to origin/master SHA 37f81e6a and cover all historical cleanup paths across mutually disjoint groups.",
+      "reason": "Update comparison_base to origin/master SHA a2c1ec9d and cover all historical cleanup paths across mutually disjoint groups.",
       "checks": [
         "contract-review",
         "docs",
