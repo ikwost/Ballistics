@@ -6,6 +6,7 @@ tags: [architecture, persistence, state]
 sources:
   - id: target-database
     resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt
+  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/dao/TargetDao.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/DefaultActiveSessionRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/entity/SectorEntities.kt

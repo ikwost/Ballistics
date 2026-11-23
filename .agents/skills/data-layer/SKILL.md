@@ -21,6 +21,7 @@ Read the [OKF contract](../../../docs/architecture/data-layer.md) and [agent wor
 - Keep repository interfaces in `:core:domain` and implementations in `:core:data`.
 - Inject `named("IoDispatcher")` / `named("DefaultDispatcher")`; do not consume unqualified `CoroutineDispatcher` binding in new code.
 - Schema 12 is the first preserved baseline. Zero-user development databases 1-11 are disposable; only those source versions permit destructive recreation. Do not extend allowlist automatically when bumping schema. New versions require explicit migrations and baseline-to-next recovery tests.
+- `TargetDao` keeps explicit ID lookup plus `INSERT` and `UPDATE` with `OnConflictStrategy.ABORT`; never use `@Upsert` or `REPLACE` (`REPLACE` cascade-deletes referencing timer rows, and `@Upsert` can swallow secondary `normalizedProfileTitle` uniqueness collisions).
 - Additive `UserSettings` fields require Kotlin defaults; corrupt `user_settings.json` is replaced with defaults by corruption handler.
 - Never reinterpret stored yards/inches/grains/legacy velocity values as SI (APP-03).
 - `AddEditProfileViewModel` never deletes local image files on Save, replacement/removal, Discard, or Reset: URI strings do not prove exclusive ownership, and `TargetHistoryEntity` or sibling `UserProfile` records may share them; see [data layer contract](../../../docs/architecture/data-layer.md).

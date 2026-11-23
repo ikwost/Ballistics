@@ -311,6 +311,22 @@ try {
     Assert-AgentCheck (((@(Test-AgentSkillRouterBudget 'bloated-lines' $overLines) -join ' ') -match 'exceeds router line budget')) 'SKILL.md over 500 lines fails router line budget check'
     $overTokens = ('x' * 20004)
     Assert-AgentCheck (((@(Test-AgentSkillRouterBudget 'bloated-tokens' $overTokens) -join ' ') -match 'exceeds router token budget')) 'SKILL.md over 5,000 estimated tokens fails router token budget check'
+    Assert-AgentCheck (@(Test-AgentsMdByteBudget ('a' * 22000) 22000).Count -eq 0) 'AGENTS.md at 22000 UTF-8 bytes passes byte budget'
+    # 11001 UTF-16 code units of U+00E9 encode as 22002 UTF-8 bytes (> 22000 limit)
+    $multibyteOver = ([string][char]0x00E9) * 11001
+    Assert-AgentCheck ($multibyteOver.Length -eq 11001 -and ((@(Test-AgentsMdByteBudget $multibyteOver 22000) -join ' ') -match 'exceeds UTF-8 byte ceiling')) 'Multibyte UTF-8 AGENTS.md checks raw byte count rather than UTF-16 length'
+    $validNative = "---`nname: doc-drift-auditor`ndescription: Read-only auditor.`nmodel: inherit`nmainAgent: true`nsubagent: true`ninheritMcp: false`ninheritScopes: none`ncommandExecutionPolicy: off`nexcludeDefaultComponents: true`ntools:`n  - read_file`n  - send_message`n---`n# Auditor`n"
+    Assert-AgentCheck (@(Test-AgentNativeDefinition 'doc-drift-auditor' $validNative).Count -eq 0) 'Valid read-only native agent definition passes allowlist check'
+    Assert-AgentCheck (((@(Test-AgentNativeDefinition 'doc-drift-auditor' ($validNative -replace 'inheritScopes: none', 'typoInheritScope: none')) -join ' ') -match 'unsupported frontmatter key')) 'Unknown native agent frontmatter key is rejected'
+    $dupNative = ($validNative -replace 'mainAgent: true', "mainAgent: true`nmodel: pro")
+    Assert-AgentCheck (((@(Test-AgentNativeDefinition 'doc-drift-auditor' $dupNative) -join ' ') -match 'duplicate frontmatter key')) 'Duplicate native agent frontmatter key is rejected'
+    Assert-AgentCheck (((@(Test-AgentNativeDefinition 'doc-drift-auditor' ($validNative -replace 'inheritScopes: none', "inheritScopes: none`ninheritCustomizations: true")) -join ' ') -match 'inheritCustomizations')) 'inheritCustomizations conflict is rejected'
+    Assert-AgentCheck (((@(Test-AgentNativeDefinition 'doc-drift-auditor' ($validNative -replace 'inheritMcp: false', 'inheritMcp: true')) -join ' ') -match 'inheritMcp must be false')) 'inheritMcp: true is rejected'
+    Assert-AgentCheck (((@(Test-AgentNativeDefinition 'doc-drift-auditor' ($validNative -replace 'inheritScopes: none', 'inheritScopes: all')) -join ' ') -match 'inheritScopes must be none')) 'inheritScopes: all is rejected'
+    Assert-AgentCheck (((@(Test-AgentNativeDefinition 'doc-drift-auditor' ($validNative -replace 'commandExecutionPolicy: off', 'commandExecutionPolicy: auto')) -join ' ') -match 'commandExecutionPolicy must be off')) 'commandExecutionPolicy: auto is rejected'
+    Assert-AgentCheck (((@(Test-AgentNativeDefinition 'doc-drift-auditor' ($validNative -replace 'model: inherit', 'model: gemini-4-hydrogen-high')) -join ' ') -match 'invalid model')) 'Unsupported raw model id is rejected'
+    Assert-AgentCheck (((@(Test-AgentNativeDefinition 'doc-drift-auditor' ($validNative -replace "tools:\n  - read_file\n  - send_message", 'tools: read_file')) -join ' ') -match 'YAML list')) 'Scalar tools syntax is rejected'
+    Assert-AgentCheck (((@(Test-AgentNativeDefinition 'doc-drift-auditor' ($validNative -replace '  - send_message', '  - edit_file')) -join ' ') -match 'disallowed tool')) 'Write tool in native agent tools list is rejected'
 } catch { $failures.Add("Unexpected fixture error: $_") }
 finally {
     # Remove only the uniquely created fixture tree, after containment validation.

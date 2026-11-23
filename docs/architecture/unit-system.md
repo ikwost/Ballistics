@@ -15,6 +15,9 @@ sources:
   - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/ShootingProfile.kt
   - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticsModels.kt
   - resource: ../../feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsViewModel.kt
+  - id: unit-converter-util
+    resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt
+  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/UnitConverterUtil.kt
 status: stable
 ---
 
@@ -45,6 +48,7 @@ Original four-dimension review: Git `7290a9d` (`2026-09-16`); added preferences 
 Original 4-field global synchronization via `UpdateUnitPreferencesUseCase` writes active calibration -> active profile (if present) -> settings sequentially (not an atomic transaction; a profile write error returns early and leaves calibration mutated; DataStore-only reactive synchronization remains a proposed migration under `APP-02`).[^unit-sync-order]
 
 - **Profile Selection (`SelectActiveProfileUseCase`):** Checks `saveShootingProfile` (`Result.Error`), while subsequent `setActiveShootingProfile`, `updateCalibration`, and `updateSettings` calls return `Unit` inside `try/catch` tracking `failedBoundary`; test alongside global unit toggles.
+- **Nominal 100 yd ↔ 100 m Snapping (`UnitConverterUtil`):** `isDefaultHundredDistance`, `convertNominalDistanceYardsToMeters`, and `convertNominalDistanceMetersToYards` snap values within `0.05f` of `100.0f`, `91.44f`, or `109.36133f` to `100.0f` across unit switches so default 100 yd / 100 m setups avoid fractional drift.[^unit-converter-util]
 - **Added Granular Units, Presets & Reset:** Added physical-unit actions update settings directly (presets also write them, while calibration/profile sync covers only the original 4 fields). Changing one granular dimension must not mutate others. First-install defaults are locale-dependent; `ResetUserSettingsUseCase` explicitly applies Imperial. Ballistic table unit overrides are transient/local.
 
 ## Storage units
@@ -67,3 +71,4 @@ Test initial locale defaults, explicit Imperial reset, independent granular chan
 
 [^unit-preferences-model]: [UserSettings.kt](../../core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt).
 [^unit-sync-order]: [UpdateUnitPreferencesUseCase.kt](../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt).
+[^unit-converter-util]: [UnitConverterUtil.kt](../../core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt).

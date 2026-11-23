@@ -24,6 +24,7 @@ Read the [OKF contract](../../../docs/architecture/design-system.md) and [agent 
 - New string keys go to `core/common` and all discovered locales; localization-specialist owns translations.
 - Text fields retain String `value`/`onValueChange` API until APP-05 is decided; do not claim cursor/selection preservation. Preserve `BallisticUnitTextField`'s pending draft and `onDraftValidityChange` contract so invalid edits block Save without overwriting committed values.
 - Keep numerical formatting parseable with `Locale.US` and Canvas coordinates physical.
+- `BallisticTrajectoryChart` intentionally keys `remember(...)` for its 64-entry LRU `labelLayoutCache` on `java.util.Locale.getDefault(Locale.Category.FORMAT)` (enforced by `BallisticTrajectoryChartCacheRetentionTest`; never replace with `LocalLocale.current.platformLocale`).
 
 ## Verification
 

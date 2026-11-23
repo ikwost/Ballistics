@@ -64,6 +64,22 @@ foreach ($adapter in @('AGENTS.md','GEMINI.md','CLAUDE.md','.github/copilot-inst
     $listed = @([regex]::Matches($body, '\.agents/subagents/([\w-]+)\.md') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
     foreach ($difference in @(Compare-Object @($manifest.Roles | Sort-Object) $listed)) { $errors.Add("$adapter : role registry mismatch $($difference.InputObject)") }
 }
+$actualNativeAgentsDir = Join-Path $Root '.agents/agents'
+$actualNativeAgents = if (Test-Path -LiteralPath $actualNativeAgentsDir -PathType Container) { @(Get-ChildItem -LiteralPath $actualNativeAgentsDir -Filter '*.md' -File | ForEach-Object BaseName | Sort-Object) } else { @() }
+$expectedNativeAgents = @($manifest.NativeAgents | Where-Object { $_ } | Sort-Object)
+if ($expectedNativeAgents.Count -eq 0 -and $actualNativeAgents.Count -gt 0) {
+    foreach ($extra in $actualNativeAgents) { $errors.Add("Native agent registry mismatch: $extra =>") }
+} elseif ($actualNativeAgents.Count -eq 0 -and $expectedNativeAgents.Count -gt 0) {
+    foreach ($missing in $expectedNativeAgents) { $errors.Add("Native agent registry mismatch: $missing <=") }
+} elseif ($expectedNativeAgents.Count -gt 0 -or $actualNativeAgents.Count -gt 0) {
+    foreach ($difference in @(Compare-Object $expectedNativeAgents $actualNativeAgents)) { $errors.Add("Native agent registry mismatch: $($difference.InputObject) $($difference.SideIndicator)") }
+}
+foreach ($nativeAgent in $actualNativeAgents) {
+    $nativePath = Join-Path $actualNativeAgentsDir "$nativeAgent.md"
+    if (Test-Path -LiteralPath $nativePath -PathType Leaf) {
+        foreach ($problem in @(Test-AgentNativeDefinition $nativeAgent (Read-AgentText $nativePath))) { $errors.Add($problem) }
+    }
+}
 foreach ($skill in $manifest.Skills) {
     $path = Join-Path $Root ".agents/skills/$skill/SKILL.md"; $body = Read-AgentText $path
     if ($body -notmatch '(?s)^---\r?\n.*?\r?\n---') { $errors.Add("$skill : missing frontmatter") }
@@ -76,6 +92,8 @@ $modules = @([regex]::Matches($settings, 'include\("(:[^"]+)"\)') | ForEach-Obje
 $documented = @([regex]::Matches($llms, ':app\b|:core:[a-z]+\b|:feature:[a-z]+:(?:api|impl)\b') | ForEach-Object Value | Sort-Object -Unique)
 foreach ($difference in @(Compare-Object $modules $documented)) { $errors.Add("Module registry mismatch: $($difference.InputObject)") }
 $agents = Read-AgentText (Join-Path $Root 'AGENTS.md')
+$agentsMaxBytes = if ($manifest.ContainsKey('AgentsMdMaxBytes')) { [int]$manifest.AgentsMdMaxBytes } else { 22000 }
+foreach ($problem in @(Test-AgentsMdByteBudget $agents $agentsMaxBytes)) { $errors.Add($problem) }
 $build = Read-AgentText (Join-Path $Root 'app/build.gradle.kts')
 $androidManifest = Read-AgentText (Join-Path $Root 'app/src/main/AndroidManifest.xml')
 $filePaths = Read-AgentText (Join-Path $Root 'core/common/src/main/res/xml/file_paths.xml')
