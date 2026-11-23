@@ -21,6 +21,8 @@ try {
     Assert-AgentCheck ($LASTEXITCODE -eq 0) 'Actual illustrative HTML exercise regressions pass'
     & (Join-Path $PSScriptRoot 'test_document_targets.ps1')
     Assert-AgentCheck ($LASTEXITCODE -eq 0) 'Independent local-link resolver regressions pass'
+    & (Join-Path $PSScriptRoot 'test_module_boundaries.ps1')
+    Assert-AgentCheck ($LASTEXITCODE -eq 0) 'Module source boundary fixture regressions pass'
     $doc=Join-Path $scratch 'README.md'
     Write-AgentText $doc '[![License](https://example.invalid/badge.svg)](LICENSE)'
     $targets=@(Get-MarkdownTargets (Read-AgentText $doc))
@@ -148,6 +150,7 @@ try {
     Assert-AgentCheck ((Get-FormatSignature '%1$s %2$d') -ceq (Get-FormatSignature '%2$d %1$s')) 'Positional reordering passes'
     Assert-AgentCheck ((Get-FormatSignature '%% %n %1$.2f') -ceq '1:f') 'Percent/newline do not consume arguments'
     Assert-AgentCheck ((Get-FormatSignature '%s %<s') -ceq '1:s|1:s') 'Relative format argument is retained'
+    Assert-AgentCheck ((Get-FormatSignature 'plain text') -ceq '') 'Plain text without percent returns empty format signature'
     $unit=Get-AgentTestPlan $root '' 'AllLanguagesStringParityTest' 'unit'
     Assert-AgentCheck ($unit.Module -eq ':app' -and $unit.Task -eq ':app:testDebugUnitTest') 'Actual unit test routes to app'
     $instrument=Get-AgentTestPlan $root ':app' 'com.example.ScreenTest' 'instrumentation'
@@ -205,6 +208,9 @@ try {
     $planExit=$LASTEXITCODE; $actualPlan=$actualPlan | ConvertFrom-Json
     Assert-AgentCheck ($planExit -eq 0 -and (& $same $actualPlan.Arguments ($base+@('--init-script',$workspaceInit,'--no-configuration-cache')))) 'Actual runner combined -Plan exposes exact bounded invocation without Gradle'
     Assert-AgentCheck ($actualPlan.Arguments -notcontains 'clean' -and $actualPlan.Arguments -notcontains '--refresh-dependencies') 'Harness introduces no clean or cache mutation arguments'
+    $batchPlans=@(& $runner -Classes @('AllLanguagesStringParityTest','AppModuleKoinTest') -Plan) -join "`n"
+    $batchExit=$LASTEXITCODE; $batchPlans=$batchPlans | ConvertFrom-Json
+    Assert-AgentCheck ($batchExit -eq 0 -and @($batchPlans).Count -eq 2 -and $batchPlans[0].Module -eq ':app' -and $batchPlans[1].Module -eq ':app') 'Batch -Classes -Plan resolves multiple selectors in one invocation'
     $artemis=@(Get-AgentArtemisArguments 'Task' 'Inspect target' 'flash' 'fixture-device')
     Assert-AgentCheck ($artemis[-2] -eq '--device-serial' -and $artemis[-1] -eq 'fixture-device' -and $artemis[3] -eq 'Inspect target') 'ARTEMIS device flag and task argument match CLI contract'
     Assert-AgentCheck ((@(Get-AgentArtemisArguments 'Doctor' '' '' '') -join ' ') -eq '-m artemis doctor') 'ARTEMIS doctor arguments invoke existing interpreter directly'

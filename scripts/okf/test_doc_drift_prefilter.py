@@ -442,6 +442,94 @@ class DocDriftPrefilterTests(unittest.TestCase):
         self.assertEqual(cur, self.rev_parse('HEAD'))
         return new_base
 
+    def test_nested_import_after_resolved_import_fun_interface_and_annotations(self) -> None:
+        self.seed_standard_docs()
+        self.write(
+            'core/model/FirstDep.kt',
+            'package com.eli.ballisticspec.core.model\nclass FirstDep\n',
+        )
+        self.write(
+            'core/model/OuterContainer.kt',
+            'package com.eli.ballisticspec.core.model\n'
+            'fun interface OuterCallback { fun onEvent() }\n'
+            'class OuterContainer { enum class InnerMode { FAST } }\n',
+        )
+        self.write(
+            'feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticUseCases.kt',
+            'package com.eli.ballisticspec.ui.ballistics\n'
+            'import com.eli.ballisticspec.core.model.FirstDep\n'
+            'import com.eli.ballisticspec.core.model.OuterContainer.InnerMode\n'
+            '@Composable fun BallisticUseCases(a: FirstDep, m: InnerMode) {}\n',
+        )
+        self.write(
+            'feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperScreen.kt',
+            'package com.eli.ballisticspec.feature.sniper.ui\n'
+            'import com.eli.ballisticspec.core.model.OuterCallback\n'
+            'import com.eli.ballisticspec.ui.ballistics.BallisticUseCases\n'
+            'class SniperScreen(val cb: OuterCallback)\n',
+        )
+        base = self.commit('base nested')
+        self.write(
+            'core/model/OuterContainer.kt',
+            'package com.eli.ballisticspec.core.model\n'
+            'fun interface OuterCallback { fun onEvent(x: Int) }\n'
+            'class OuterContainer { enum class InnerMode { FAST, ACCURATE } }\n',
+        )
+        self.commit('edit outer container')
+
+        r = evaluate_prefilter(self.repo, base, 'HEAD')
+        docs = {c['doc']: c for c in r['candidateContracts']}
+        self.assertIn('docs/features/ballistic-table.md', docs)
+        self.assertIn('docs/features/sniper-mode.md', docs)
+
+    def test_tier1_wrapper_yaml_summary_cap_and_exit2_summary(self) -> None:
+        self.seed_standard_docs()
+        self.write('gradlew', '#!/bin/sh\n')
+        self.write('.github/workflows/ci.yaml', 'name: CI\n')
+        base = self.commit('base tier1')
+        self.write('gradlew', '#!/bin/sh\necho hi\n')
+        self.write('.github/workflows/ci.yaml', 'name: CI2\n')
+        self.commit('edit wrapper and yaml')
+
+        r = evaluate_prefilter(self.repo, base, 'HEAD')
+        self.assertEqual(2, r['counts']['tier1BehavioralFiles'])
+
+        from doc_drift_prefilter import render_summary_markdown
+        fake_report = {
+            'scope': 'GIT_CANDIDATE',
+            'base': base,
+            'mergeBase': base,
+            'candidate': self.rev_parse('HEAD'),
+            'baseDiverged': False,
+            'counts': {'tier1BehavioralFiles': 1, 'candidateContracts': 0, 'skippedAdrs': 0},
+            'candidateContracts': [],
+            'governanceDocs': [],
+            'ledgerAdvisory': None,
+            'hubAlerts': [
+                {'path': f'core/Hub{i}.kt', 'affectedContractCount': 6, 'topContracts': ['docs/a.md']}
+                for i in range(18)
+            ],
+        }
+        md = render_summary_markdown(fake_report)
+        self.assertIn('Hub14.kt', md)
+        self.assertNotIn('Hub15.kt', md)
+        self.assertIn('(+3 more shared-hub notices; see artifact.)', md)
+
+        summary_err = self.repo / 'build/agent-evidence/err-summary.md'
+        old_argv = sys.argv
+        try:
+            sys.argv = [
+                'doc_drift_prefilter.py',
+                '--repo-root', str(self.repo),
+                '--base', 'nonexistent-ref',
+                '--summary-output', str(summary_err),
+            ]
+            self.assertEqual(2, prefilter_main())
+        finally:
+            sys.argv = old_argv
+        err_text = summary_err.read_text(encoding='utf-8')
+        self.assertIn('Prefilter unavailable (advisory exit `2`)', err_text)
+
 
 if __name__ == '__main__':
     unittest.main()

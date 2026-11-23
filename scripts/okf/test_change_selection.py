@@ -109,6 +109,40 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(self.evaluate(['.github/change-selection.json'], ['manual-review'])['gate'], 'PASS')
         self.assertEqual(self.evaluate(['README.md', '.github/copilot-instructions.md'], ['manual-review', 'docs'])['gate'], 'PASS')
 
+    def test_gradle_wrapper_daemon_and_workflows_require_expected_checks(self):
+        for path in ('gradlew', 'gradlew.bat', 'gradle/wrapper/gradle-wrapper.properties', 'gradle/gradle-daemon-jvm.properties'):
+            with self.subTest(path=path):
+                r = self.evaluate([path], ['manual-review', 'docs'])
+                self.assertEqual(r['gate'], 'FAIL')
+                self.assertIn('application-selection', str(r['errors']))
+                r_ok = self.evaluate([path], ['manual-review', 'docs', 'application-selection'])
+                self.assertEqual(r_ok['gate'], 'PASS')
+        for wf in ('.github/workflows/new_ci.yml', '.github/workflows/new_ci.yaml'):
+            with self.subTest(wf=wf):
+                r = self.evaluate([wf], ['manual-review'])
+                self.assertEqual(r['gate'], 'FAIL')
+                self.assertIn('docs', str(r['errors']))
+                r_ok = self.evaluate([wf], ['manual-review', 'docs'])
+                self.assertEqual(r_ok['gate'], 'PASS')
+
+    def test_output_writes_lf_hash_and_handles_existing_file(self):
+        out_path = self.repo / 'out.json'
+        self.diff = 'docs/guide.md\0'
+        record = {'schema': 1, 'comparison_base': self.base, 'groups': [{'paths': ['*'], 'reason': 'Reviewed bounded fixture selection', 'checks': ['docs', 'manual-review'], 'deadline': 'merge'}]}
+        (self.repo / 'record.json').write_text(json.dumps(record), encoding='utf-8')
+        args = ['selection', '--repo-root', str(self.repo), '--base', 'base', '--disposition', 'record.json', '--worktree', '--output', str(out_path)]
+        with patch('sys.argv', args), patch.object(selection, 'git', side_effect=self.git), contextlib.redirect_stdout(io.StringIO()):
+            code = selection.main()
+        self.assertEqual(code, 0)
+        raw_bytes = out_path.read_bytes()
+        self.assertNotIn(b'\r\n', raw_bytes)
+        payload = json.loads(raw_bytes.decode('utf-8'))
+        self.assertNotIn('index_entries', payload)
+        self.assertRegex(payload['index_entries_sha256'], r'^[0-9a-f]{64}$')
+        with patch('sys.argv', args), patch.object(selection, 'git', side_effect=self.git), contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            code2 = selection.main()
+        self.assertEqual(code2, 2)
+
 def checkout_names(repo):
     return ''.join(path.relative_to(repo).as_posix()+'\0' for path in sorted(repo.rglob('*')) if path.is_file())
 

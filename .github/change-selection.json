@@ -1,26 +1,52 @@
 {
   "schema": 1,
-  "comparison_base": "e97c8e20ac8de3f7b767cb2d7dbf3da692b92bf9",
-  "review": "Add two-stage behavioral doc-drift guard (Stage A deterministic prefilter, Stage B read-only doc-drift-auditor native agent and skill, advisory CI Job Summary step, local frontmatter/byte guardrails), apply AGP 9.5.2 update, and close 4 doc/skill micro-gaps + matrix/settings-prefs polish.",
+  "comparison_base": "82ed04cf2993c959fc9076a08e0adc29740f2a53",
+  "review": "Phase 1 CI hardening: tighten verify_docs.yml (Node 24 SHA-pinned actions, read permissions, concurrency, timeouts, path-gated Windows matrix, docs-gate aggregator, continue-on-error advisory prefilter), fix OKF/helper bugs and runtime bottlenecks, add dependabot for github-actions, mark gradlew executable, and sync agent-workflows documentation.",
   "groups": [
     {
       "paths": [
-        "scripts/okf/doc_drift_prefilter.py",
-        "scripts/okf/test_doc_drift_prefilter.py"
+        ".github/workflows/verify_docs.yml",
+        "docs/agent-workflows.md"
       ],
-      "reason": "Add deterministic 3-tier behavioral doc-drift prefilter with chunked streaming patch export and isolated Git fixture tests.",
+      "reason": "Harden verify_docs.yml with Node 24 SHA-pinned actions, least-privilege permissions, PR concurrency cancellation, path-gated Windows tooling checks, docs-gate aggregator, and continue-on-error advisory prefilter; sync docs/agent-workflows.md.",
       "checks": [
+        "contract-review",
         "docs",
-        "okf-tests",
         "manual-review"
       ],
       "deadline": "merge"
     },
     {
       "paths": [
+        ".github/dependabot.yml"
+      ],
+      "reason": "Configure weekly Dependabot version updates for SHA-pinned GitHub Actions.",
+      "checks": [
+        "manual-review"
+      ],
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "gradlew"
+      ],
+      "reason": "Set git executable mode (100755) on gradlew for Linux CI compatibility.",
+      "checks": [
+        "docs",
+        "application-selection",
+        "manual-review"
+      ],
+      "application": {
+        "rationale": "Only the POSIX executable permission bit in the Git index changed (100644 -> 100755); zero bytes in gradlew or Gradle build logic were modified.",
+        "no_behavior_change": "Git mode-only change on gradlew launcher script; Windows gradlew.bat and Gradle build/test sources are untouched."
+      },
+      "deadline": "merge"
+    },
+    {
+      "paths": [
         "scripts/agent/*"
       ],
-      "reason": "Enforce strict allowlist validation on .agents/agents/*.md and <=22000 UTF-8 byte ceiling on AGENTS.md, fix POSIX link-resolver containment and symlink fixture for Ubuntu CI, register doc-drift-audit skill, and update HTML guide inventory.",
+      "reason": "Batch HTML selector planning, hoist base string format signatures and reject rogue strings.xml outside core/common, clean up boundary fixture temp dirs and wire test_module_boundaries.ps1 into test_agent_tools.ps1, and prefer python before python3 on Windows in verify_okf.ps1.",
       "checks": [
         "contract-review",
         "docs",
@@ -31,59 +57,23 @@
     },
     {
       "paths": [
-        ".github/workflows/verify_docs.yml"
+        "scripts/okf/*"
       ],
-      "reason": "Set fail-fast: false on verify matrix and add non-blocking pull_request Stage A behavioral doc-drift prefilter step with matrix-unique JSON artifact upload.",
+      "reason": "Fix nested Kotlin import resolution, fun interface/annotated decl indexing, advisory exit-2 summary emission, error list rendering, CRLF artifact parity, SHA256 index hash, and wrapper/workflow required check coverage with regression tests.",
       "checks": [
         "contract-review",
         "docs",
+        "okf-tests",
         "manual-review"
       ],
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        ".agents/agents/doc-drift-auditor.md",
-        ".agents/skills/*",
-        ".agents/subagents/doc-maintainer.md",
-        "AGENTS.md",
-        "docs/agent-workflows.md",
-        "docs/architecture/*",
-        "docs/doc-skills-matrix.html"
-      ],
-      "reason": "Add read-only doc-drift-auditor agent and doc-drift-audit skill, document Antigravity handoff in workflows, fix 4 doc/skill micro-gaps (TargetDao, Locale.Category.FORMAT cache, UnitConverterUtil snapping, AppModuleRuntimeGraphTest fields), link unit-system.md in settings-prefs skill, and add skill card to matrix HTML.",
-      "checks": [
-        "contract-review",
-        "docs",
-        "manual-review"
-      ],
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        "gradle/libs.versions.toml"
-      ],
-      "reason": "Bump AGP from 9.5.1 to 9.5.2 in version catalog.",
-      "checks": [
-        "docs",
-        "application-selection",
-        "manual-review"
-      ],
-      "application": {
-        "rationale": "AGP 9.5.1 -> 9.5.2 patch upgrade verified by clean Kotlin compilation via ./gradlew.bat :app:compileDebugKotlin :core:domain:compileDebugUnitTestKotlin --console=plain -q (exit 0).",
-        "scenarios": [
-          "Gradle debug Kotlin compilation (:app:compileDebugKotlin, :core:domain:compileDebugUnitTestKotlin) under AGP 9.5.2"
-        ]
-      },
       "deadline": "merge"
     },
     {
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Update comparison_base to e97c8e20 and classify all 22 task-owned files across mutually disjoint groups.",
+      "reason": "Update comparison_base to origin/master (82ed04cf) and classify all Phase 1 task-owned files across disjoint groups.",
       "checks": [
-        "docs",
         "manual-review"
       ],
       "deadline": "merge"

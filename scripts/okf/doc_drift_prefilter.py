@@ -51,18 +51,20 @@ _IMPORT_RE = re.compile(r'^\s*import\s+([\w.*]+)(?:\s+as\s+[A-Za-z_]\w*)?', re.M
 _FQN_RE = re.compile(r'\b(com\.eli\.ballisticspec(?:\.[a-z_]\w*)+\.[A-Za-z_]\w*)\b')
 _TYPE_DECL_RE = re.compile(
     r'^\s*(?:(?:public|private|protected|internal|abstract|sealed|open|final|'
-    r'data|value|inline|enum|annotation|expect|actual|companion)\s+)*'
+    r'data|value|inline|enum|annotation|expect|actual|companion|fun)\s+)*'
     r'(?:class|interface|object|typealias)\s+([A-Za-z_]\w*)',
     re.MULTILINE,
 )
 _FUN_DECL_RE = re.compile(
-    r'^(?:(?:public|internal|private|inline|suspend|operator|infix|tailrec|'
+    r'^(?:@[A-Za-z_]\w*(?:\([^)\n]*\))?\s+)*'
+    r'(?:(?:public|internal|private|inline|suspend|operator|infix|tailrec|'
     r'external|actual)\s+)*fun\s+(?:<[^>]+>\s+)?'
     r'(?:[A-Za-z_][\w<>, ?.*]*\.)?([A-Za-z_]\w*)\s*\(',
     re.MULTILINE,
 )
 _PROP_DECL_RE = re.compile(
-    r'^(?:(?:public|internal|private|const|lateinit)\s+)*'
+    r'^(?:@[A-Za-z_]\w*(?:\([^)\n]*\))?\s+)*'
+    r'(?:(?:public|internal|private|const|lateinit)\s+)*'
     r'(?:val|var)\s+(?:<[^>]+>\s+)?'
     r'(?:[A-Za-z_][\w<>, ?.*]*\.)?([A-Za-z_]\w*)',
     re.MULTILINE,
@@ -354,11 +356,20 @@ def classify_path_tier(entry: dict, direct_docs: set[str]) -> int:
         path == 'app/src/main/AndroidManifest.xml'
         or (path.startswith('core/common/src/main/res/xml/') and path.endswith('.xml'))
         or (path.startswith('core/data/schemas/') and path.endswith('.json'))
-        or path in ('settings.gradle.kts', 'build.gradle.kts', 'gradle/libs.versions.toml', 'gradle.properties')
+        or path in (
+            'settings.gradle.kts',
+            'build.gradle.kts',
+            'gradle/libs.versions.toml',
+            'gradle.properties',
+            'gradlew',
+            'gradlew.bat',
+            'gradle/gradle-daemon-jvm.properties',
+        )
+        or path.startswith('gradle/wrapper/')
         or path.endswith('/build.gradle.kts')
         or (path.startswith('scripts/agent/') and path.endswith(('.ps1', '.psd1')))
         or (path.startswith('scripts/okf/') and path.endswith('.py'))
-        or (path.startswith('.github/workflows/') and path.endswith('.yml'))
+        or (path.startswith('.github/workflows/') and path.endswith(('.yml', '.yaml')))
     ):
         return 1
     return 1 if direct_docs else 3
@@ -514,9 +525,11 @@ class KotlinReferenceIndex:
 
             for imp in exact_imports:
                 imp_pkg, _, imp_sym = imp.rpartition('.')
-                targets.update(self.symbol_owners.get((imp_pkg, imp_sym), ()))
-                # Kotlin nested symbol import (e.g. pkg.Outer.Inner)
-                if not targets and imp_pkg:
+                owners = self.symbol_owners.get((imp_pkg, imp_sym), ())
+                if owners:
+                    targets.update(owners)
+                elif imp_pkg:
+                    # Kotlin nested symbol import (e.g. pkg.Outer.Inner)
                     outer_pkg, _, outer_sym = imp_pkg.rpartition('.')
                     if outer_pkg and outer_sym:
                         targets.update(self.symbol_owners.get((outer_pkg, outer_sym), ()))
@@ -1213,11 +1226,14 @@ def render_summary_markdown(report: dict) -> str:
         )
     if report.get('hubAlerts'):
         lines.append('')
-        for alert in report['hubAlerts']:
+        hub_alerts = report['hubAlerts']
+        for alert in hub_alerts[:15]:
             tops = ', '.join(f'`{d}`' for d in alert['topContracts'])
             lines.append(
                 f"- **Shared-hub notice:** `{alert['path']}` affects `{alert['affectedContractCount']}` contracts (top: {tops})."
             )
+        if len(hub_alerts) > 15:
+            lines.append(f'- _(+{len(hub_alerts) - 15} more shared-hub notices; see artifact.)_')
     lines.append('')
     return '\n'.join(lines)
 
@@ -1263,6 +1279,15 @@ def main() -> int:
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(err_report, indent=2, ensure_ascii=True) + '\n', encoding='utf-8', newline='\n')
+        if args.summary_output:
+            args.summary_output.parent.mkdir(parents=True, exist_ok=True)
+            safe_exc = ' '.join(str(exc).split())[:300]
+            with args.summary_output.open('a', encoding='utf-8', newline='\n') as out:
+                out.write(
+                    '## Behavioral doc-drift prefilter (advisory)\n\n'
+                    '> [!WARNING]\n'
+                    f'> Prefilter unavailable (advisory exit `2`): `{safe_exc}`\n'
+                )
         print(f'Prefilter unavailable: {exc}', file=sys.stderr)
         return 2
 

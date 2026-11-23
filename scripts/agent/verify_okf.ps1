@@ -9,7 +9,8 @@ if (-not $candidate) {
     $prepared = Join-Path $Root $relative
     if (Test-Path -LiteralPath $prepared -PathType Leaf) { $candidate = $prepared }
     else {
-        foreach ($name in @('python3','python')) {
+        $names = if ($env:OS -eq 'Windows_NT') { @('python','python3') } else { @('python3','python') }
+        foreach ($name in $names) {
             $command = Get-Command $name -ErrorAction SilentlyContinue
             if ($command) { $candidate = $command.Source; break }
         }

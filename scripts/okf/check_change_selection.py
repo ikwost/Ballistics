@@ -2,10 +2,12 @@
 from __future__ import annotations
 import argparse
 import fnmatch
+import hashlib
 import io
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 from repository_citations import CitationTree, GitFile, citation_input_paths, compare_citations, read_citation_index
 
@@ -79,6 +81,7 @@ def required_checks(path, consumers):
         path.startswith(('docs/', '.agents/'))
         or ('/' not in path and path.endswith(DOC_EXTENSIONS))
         or (path.startswith(('.github/', '.codex/', '.claude/')) and path.endswith(DOC_EXTENSIONS))
+        or (path.startswith('.github/workflows/') and path.endswith(('.yml', '.yaml')))
     ):
         checks.add('docs')
     if path.startswith('scripts/agent/'):
@@ -86,7 +89,18 @@ def required_checks(path, consumers):
     if path.startswith('scripts/okf/'):
         checks.update(('docs', 'okf-tests'))
     # These inputs are consumed by verify_docs/common.ps1, not just cited by concepts.
-    if path.startswith(('app/', 'core/', 'feature/')) or path in ('settings.gradle.kts', 'gradle/libs.versions.toml', 'gradle.properties', 'build.gradle.kts'):
+    if (
+        path.startswith(('app/', 'core/', 'feature/', 'gradle/wrapper/'))
+        or path in (
+            'settings.gradle.kts',
+            'gradle/libs.versions.toml',
+            'gradle.properties',
+            'build.gradle.kts',
+            'gradlew',
+            'gradlew.bat',
+            'gradle/gradle-daemon-jvm.properties',
+        )
+    ):
         checks.update(('docs', 'application-selection'))
     if '/res/values' in path and path.endswith('/strings.xml'):
         checks.add('strings')
@@ -186,7 +200,10 @@ def evaluate(repo, base, candidate, disposition_path, worktree=False):
     scope = 'UNKNOWN' if partial else ('WORKTREE_ONLY' if worktree else 'GIT_CANDIDATE')
     return {'scope': scope, 'base': base_oid, 'candidate': candidate_oid,
             'head': head_oid, 'inputSource': 'WORKTREE' if worktree else f'GIT_TREE:{candidate_oid}',
-            'dispositionPath': disposition_name, 'index_entries': git(repo, 'ls-files', '--stage'),
+            'dispositionPath': disposition_name,
+            'index_entries_sha256': hashlib.sha256(
+                git(repo, 'ls-files', '--stage').encode('utf-8', 'surrogateescape')
+            ).hexdigest(),
             'status': git(repo, 'status', '--porcelain=v1', '--untracked-files=all'),
             'independentReview': 'NOT_PROVEN', 'remoteRequiredStatuses': 'NOT_RUN',
             'limitation': 'Path/citation selection only; no semantic conformance, check execution, or reviewer authorization is proved.',
@@ -215,7 +232,12 @@ def main():
     data=json.dumps(report,indent=2,ensure_ascii=True)+'\n'
     if a.output:
         # Caller owns the output; preserve previous evidence.
-        with Path(a.output).open('x',encoding='utf-8') as f: f.write(data)
+        try:
+            with Path(a.output).open('x', encoding='utf-8', newline='\n') as f:
+                f.write(data)
+        except OSError as exc:
+            print(f'Selection output failed: {exc}', file=sys.stderr)
+            return 2
     print(f"Selection {report['gate']}: {len(report['paths'])} paths; {report['scope']}; independent review NOT_PROVEN")
     for error in report['errors']: print(error)
     return code
