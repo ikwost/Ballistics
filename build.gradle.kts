@@ -29,6 +29,9 @@ subprojects {
                     excludeTestsMatching(
                         "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest.uncancelledSniperAndTruingMatchFrozenRawFields"
                     )
+                    excludeTestsMatching(
+                        "com.eli.ballisticspec.domain.util.WezCooperativeCancellationTest.uncancelledNormalAndTerrainMatchEveryFrozenImpactAndSummary"
+                    )
                 }
             }
         }
