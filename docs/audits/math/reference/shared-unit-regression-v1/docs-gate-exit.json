@@ -1,9 +1,0 @@
-{
-    "startUtc":  "2026-10-14T04:52:37.2959334Z",
-    "endUtc":  "2026-10-14T04:53:27.7848425Z",
-    "nativeExit":  1,
-    "captureEncoding":  "UTF-8 without BOM",
-    "command":  "\u0026 ./scripts/agent/verify_docs.ps1",
-    "rawEqualsReadableBytes":  true,
-    "fullGradleStdout":  false
-}

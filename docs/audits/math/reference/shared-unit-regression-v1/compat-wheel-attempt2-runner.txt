@@ -1,1 +1,0 @@
-PASS: com.eli.ballisticspec.ui.picker.BallisticWheelPickerBoundaryTest (unit, :app)

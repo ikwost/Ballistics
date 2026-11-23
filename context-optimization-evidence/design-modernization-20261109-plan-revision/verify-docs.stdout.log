@@ -1,5 +1,0 @@
-Docs: 3052; references: 2595; explicit resources: 224; referenced test files: 18; modules: 22; roles: 7
-OKF project: 150 concepts, 0 failures
-PASS: HTML inventoried paths and test filenames; prose, runner execution and browser behavior are separate
-PASS: 18 HTML selectors routed with -Plan; tests NOT_RUN
-PASS: local documentation structure and references. Application tests, remote links and numerical behavior were not executed.

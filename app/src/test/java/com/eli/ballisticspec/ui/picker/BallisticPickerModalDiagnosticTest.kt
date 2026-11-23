@@ -51,8 +51,10 @@ class BallisticPickerModalDiagnosticTest {
             appendLine("Events before dispatch: $events")
         }
         val workspace = Path.of(System.getProperty("user.dir")).let { if (it.fileName.toString() == "app") it.parent else it }
-        Files.writeString(workspace.resolve("docs/audits/math/reference/o05-modal-actual-semantics.txt"), text,
-            Charsets.UTF_8, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)
+        val outputDir = workspace.resolve("build/test-evidence")
+        Files.createDirectories(outputDir)
+        Files.writeString(outputDir.resolve("o05-modal-actual-semantics.txt"), text,
+            Charsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE)
         println(text)
     }
 }

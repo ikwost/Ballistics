@@ -1,9 +1,0 @@
-gradlew.bat : Exception in thread "main" java.lang.RuntimeException: Could not create parent directory for lock file 
-C:\.gradle\wrapper\dists\gradle-9.7.0-bin\d4tj7w02tcgubx9zk9hbippn6\gradle-9.7.0-bin.zip.lck
-At C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\scripts\agent\run_test.ps1:20 char:17
-+         $output=& $launch.Executable @arguments 2>&1
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (Exception in th...7.0-bin.zip.lck:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-	at org.gradle.wrapper.GradleWrapperMain.main(SourceFile:65)

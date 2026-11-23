@@ -1303,7 +1303,7 @@ Gates:
           stage: "STAGE 6",
           title: "Subagent Role Assignment",
           rule: "Adopt doc-maintainer (.agents/subagents/doc-maintainer.md).",
-          action: "Locked sole-writer discipline on docs/; left docs/audits/math/** and app code untouched.",
+          action: "Locked sole-writer discipline on docs/; kept app Kotlin, XML, Gradle files, and schemas strictly read-only.",
           sddSlice: ".agents/subagents/doc-maintainer.md",
           gate: "Role boundary enforcement",
           codeHeader: "Role Spec",
@@ -1333,7 +1333,7 @@ Gates:
           stage: "STAGE 9",
           title: "Final Review & Git Hygiene",
           rule: "Verify zero frozen math pins touched; never commit without explicit user consent.",
-          action: "Confirmed git diff -- docs/audits/math/ empty and reported PASS/NOT_RUN honestly.",
+          action: "Confirmed git diff -- app/ core/ feature/ empty and reported PASS/NOT_RUN honestly.",
           sddSlice: "git status -s + completion block",
           gate: "Truthful completion block",
           codeHeader: "Completion Block",
@@ -1368,14 +1368,8 @@ Gates:
       { path: "docs/architecture/ui-navigation.md", category: "ui", size: "4.1 KB", tokens: 780 },
       { path: "docs/architecture/unit-system.md", category: "settings", size: "4.0 KB", tokens: 760 },
       { path: "docs/architecture/implementation-status.md", category: "all", size: "21 KB", tokens: 3900 },
-      { path: "docs/reports/checkpoint-register-2026-10.md", category: "all", size: "8.2 KB", tokens: 1550 },
-      { path: "docs/reports/autonomous-refactor-audit-2026-11-14.md", category: "core", size: "7.9 KB", tokens: 1500 },
       { path: "docs/okf-profile.md", category: "core", size: "8.3 KB", tokens: 1580 },
-      { path: "docs/agent-workflows.md", category: "core", size: "15 KB", tokens: 2800 },
-      { path: "docs/audits/math/reference/timer-draft-wait-aware-reg-v1/regression-report.md", category: "audit", size: "12 KB", tokens: 2400 },
-      { path: "docs/audits/math/reference/source-context-resolution-v1/report.md", category: "audit", size: "10 KB", tokens: 2000 },
-      { path: "docs/audits/math/reference/gaussian-sources-metadata-v1/report.md", category: "audit", size: "14 KB", tokens: 2800 },
-      { path: "docs/audits/math/reference/wind-raw-diff-archival-v1/report.md", category: "audit", size: "15 KB", tokens: 3000 }
+      { path: "docs/agent-workflows.md", category: "core", size: "15 KB", tokens: 2800 }
     ];
 
     const SDD_SLICES_DATA = {

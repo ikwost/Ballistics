@@ -1,8 +1,0 @@
-{
-    "utc":  "2026-10-13T23:40:44.6637984Z",
-    "sourcePins":  9031,
-    "newTestsVerifiedAbsent":  true,
-    "scope":  "Three new regression classes; current production only; historical packets preserved",
-    "resourceGates":  "NOT_RUN",
-    "helperGates":  "NOT_RUN"
-}

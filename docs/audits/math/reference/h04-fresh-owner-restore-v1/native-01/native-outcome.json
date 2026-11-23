@@ -1,9 +1,0 @@
-{
-    "command":  "./scripts/agent/run_test.ps1 -Module :app -Class HitFactorLifetimeBoundaryTest -q",
-    "startUtc":  "2026-10-19T05:49:28.5660290Z",
-    "endUtc":  "2026-10-19T05:49:53.3646878Z",
-    "nativeExitCode":  0,
-    "freshTargetXml":  true,
-    "xmlSha256":  "BC456027C337A01572CDED05B81568D906FF63EE0D788F663CF2FE06E09373E6",
-    "closedStreamTempDirectory":  "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec-h04-dfedf65e0aac4f138fcc8cd0dce371f6"
-}

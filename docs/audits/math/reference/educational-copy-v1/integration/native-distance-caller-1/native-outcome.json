@@ -1,9 +1,0 @@
-{
-    "command":  "./scripts/agent/run_test.ps1 -Module :app -Class ParameterExplanationDistanceCallerTest -q",
-    "startUtc":  "2026-10-19T10:44:03.8063462Z",
-    "endUtc":  "2026-10-19T10:44:25.0078524Z",
-    "nativeExitCode":  0,
-    "freshTargetXml":  true,
-    "xmlSha256":  "34D11226C6ED5B238893371874F5B93CF3916CD1A472D6F6188687F7C49925E9",
-    "closedStreamTempDirectory":  "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec-educational-copy-844518c7c15949e3801fb4055541e3d2"
-}

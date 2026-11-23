@@ -1,9 +1,0 @@
-{
-  "settings": {
-    "module": ":feature:settings:impl",
-    "module_path": "feature/settings/impl",
-    "expected_tests": 9,
-    "class": "com.eli.ballisticspec.ui.settings.SettingsUnitFailurePolicyTest",
-    "source": "feature/settings/impl/src/test/java/com/eli/ballisticspec/ui/settings/SettingsUnitFailurePolicyTest.kt"
-  }
-}

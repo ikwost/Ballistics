@@ -1,2 +1,0 @@
-PASS: repinned same-size archived-original body mutation fails full reconstruction and returns zero qualification.
-H04 metadata view: H04 current report is not byte-exact prefix plus entire original

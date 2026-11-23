@@ -1,8 +1,0 @@
-{
-    "class":  "com.eli.ballisticspec.ui.picker.ParameterExplanationDistanceCallerTest",
-    "label":  "caller-plan",
-    "plan":  true,
-    "startUtc":  "2026-10-14T05:10:27.8362342Z",
-    "endUtc":  "2026-10-14T05:10:27.9756233Z",
-    "nativeExit":  0
-}

@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.ui.sniper.WezWilsonCalloutTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-08T18:52:22.809Z" hostname="ELIYAHUOST" time="13.694">
-  <properties/>
-  <testcase name="oneHitRunShowsAsymmetricBoundsUnderGermanLocale" classname="com.eli.ballisticspec.ui.sniper.WezWilsonCalloutTest" time="11.661"/>
-  <testcase name="zeroHitsRunShowsAsymmetricBoundsUnderGermanLocale" classname="com.eli.ballisticspec.ui.sniper.WezWilsonCalloutTest" time="0.446"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

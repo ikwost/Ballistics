@@ -1,5 +1,0 @@
-{
-  "exit_code": 1,
-  "failure": "Verifier attempted ReadAllBytes of its still-open stdout capture under documentation inventory. No valid document-content verdict; capture moved outside inventory for retry.",
-  "capture": "verify-docs-attempt1.txt"
-}

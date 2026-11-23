@@ -1,1 +1,0 @@
-PASS: com.eli.ballisticspec.domain.usecase.ResetUserSettingsUseCaseTest (unit, :core:domain)

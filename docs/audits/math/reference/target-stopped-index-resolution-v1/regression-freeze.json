@@ -1,5 +1,0 @@
-{
-  "utc": "2026-10-15T05:48:50.553324+00:00",
-  "fixture_sha256": "9ebad77c791f7993eeb4fd910e0d5fd1c47815d4f3584ea8de4e246132c03697",
-  "oracle": "Fixed literals and independent SHA256 pins; frozen before production changes and RED."
-}

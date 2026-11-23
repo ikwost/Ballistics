@@ -1,6 +1,0 @@
-{
-    "issue":  "PowerShell if output enumerates a one-element registration array to Hashtable; preserve explicit array assignment in fixture save helper",
-    "utc":  "2026-10-15T16:41:36.1590506Z",
-    "observedType":  "System.Collections.Hashtable",
-    "indexZeroIsNull":  true
-}

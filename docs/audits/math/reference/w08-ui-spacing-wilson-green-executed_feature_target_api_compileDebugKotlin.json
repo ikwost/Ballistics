@@ -1,5 +1,0 @@
-{
-    "task": ":feature:target:api:compileDebugKotlin",
-    "incremental": false,
-    "compiler_execution": "doFirst reached"
-}

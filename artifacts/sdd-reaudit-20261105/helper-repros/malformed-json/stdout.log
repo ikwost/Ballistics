@@ -1,4 +1,0 @@
-=== Executing Deep Component-Tree Accessibility Audit ===
-Warning: Failed to parse a11y JSON for C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\artifacts\sdd-reaudit-20261105\helper-repros\malformed-json\preview.json : Invalid object passed in, ':' or '}' expected. (7): {broken
-Living Styleguide generated at: artifacts/sdd-reaudit-20261105/helper-repros/malformed-json\index.html
-Audit Summary: 0 trees audited, 0 a11y violation(s) found.

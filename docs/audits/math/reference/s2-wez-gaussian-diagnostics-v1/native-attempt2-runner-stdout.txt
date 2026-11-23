@@ -1,1 +1,0 @@
-PASS: WezGaussianAcceptanceTest (unit, :core:domain)

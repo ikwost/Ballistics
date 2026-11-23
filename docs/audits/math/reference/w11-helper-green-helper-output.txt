@@ -1,1 +1,0 @@
-PASS: TargetMillingRangeBoundaryTest (unit, :feature:sniper:impl)

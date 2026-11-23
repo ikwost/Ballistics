@@ -92,11 +92,13 @@ class TargetPhysicalGridRenderingTest {
         assertEquals(1f,density,0f)
         val image=rule.onNodeWithTag("physical-grid").captureToImage()
         assertEquals(400,image.width); assertEquals(400,image.height)
+        val root=generateSequence(File(System.getProperty("user.dir")).absoluteFile){it.parentFile}
+            .first{File(it,"settings.gradle.kts").isFile}
         val dir=System.getenv("LOCALIZED_EXPORT_EVIDENCE")?.let { File(it, System.getenv("EXPORT_RUN")).apply { mkdirs() } }
-            ?: File("docs/audits/math/reference").let { if(it.isDirectory) it else File("../docs/audits/math/reference") }
+            ?: File(root,"build/test-evidence").apply { mkdirs() }
         val path=File(dir,"t15-native-green-${name.methodName}.png").toPath()
         Files.deleteIfExists(path)
-        Files.newOutputStream(path,StandardOpenOption.CREATE,StandardOpenOption.WRITE).use {
+        Files.newOutputStream(path,StandardOpenOption.CREATE,StandardOpenOption.TRUNCATE_EXISTING,StandardOpenOption.WRITE).use {
             assertTrue(image.asAndroidBitmap().compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))
         }
         return image

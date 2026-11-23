@@ -1,9 +1,0 @@
-{
-    "startUtc":  "2026-10-14T04:54:28.3684555Z",
-    "endUtc":  "2026-10-14T04:54:28.8507022Z",
-    "nativeExit":  1,
-    "captureEncoding":  "UTF-8 without BOM",
-    "command":  ".venv-docs/Scripts/python.exe -B docs/audits/math/build_source_scan.py --check-current",
-    "rawEqualsReadableBytes":  true,
-    "writesCurrentPair":  false
-}

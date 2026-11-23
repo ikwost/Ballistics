@@ -1,5 +1,0 @@
-{
-    "task": ":feature:ballistics:impl:compileDebugUnitTestKotlin",
-    "incremental": false,
-    "compiler_execution": "doFirst reached"
-}

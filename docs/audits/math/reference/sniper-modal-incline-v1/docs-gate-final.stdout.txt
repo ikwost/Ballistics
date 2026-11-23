@@ -1,3 +1,0 @@
-Docs: 1172; references: 2296; explicit resources: 205; referenced test files: 18; modules: 22; roles: 7
-OKF project: 110 concepts, 0 failures
-PASS: local documentation structure and references. Application tests, remote links and numerical behavior were not executed.

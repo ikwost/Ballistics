@@ -1,1 +1,0 @@
-PASS: com.eli.ballisticspec.ui.favorites.ProfileSelectionFailurePolicyTest (unit, :feature:favorites:impl)

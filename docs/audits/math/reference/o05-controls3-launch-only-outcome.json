@@ -1,5 +1,0 @@
-{
-  "status": "NOT_EXECUTED: init script absent after inline command preparation quoting error",
-  "stale_XML": "o05-native-controls3-prerepair.xml identical prior controls XML UTC05:48:24.978; not fresh execution",
-  "actual_third_runtime_attempt": "Fresh o05-native-controls3-actual prefix, apply_patch semantics only"
-}

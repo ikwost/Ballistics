@@ -1,1 +1,0 @@
-Preview evidence: C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\artifacts\sdd-implementation-20261105\live-preview\run-b0679f741a8f4e2e92406d89f5a74e3c/report.json; gate FAIL; physical accessibility NOT_RUN

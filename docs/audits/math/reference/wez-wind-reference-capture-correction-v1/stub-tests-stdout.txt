@@ -1,5 +1,0 @@
-CAPTURE_STUB {"test": "test_both_zero_exceptions_empty_publish_21_rows_and_both_errors", "status": "FAIL", "normal_cases": 0, "strict_cases": 0, "comparison_rows": 21, "publication_bytes": 5782, "raw_input_hash_unchanged": true}
-CAPTURE_STUB {"test": "test_canonical_21_pair_preserves_entire_recorded_success_comparison", "status": "PASS", "normal_cases": 21, "strict_cases": 21, "comparison_rows": 21, "publication_bytes": 35826, "raw_input_hash_unchanged": true}
-CAPTURE_STUB {"test": "test_duplicate_and_unexpected_reject_without_dropping_raw_entries", "status": "FAIL", "normal_cases": 23, "strict_cases": 21, "comparison_rows": 21, "publication_bytes": 36561, "raw_input_hash_unchanged": true}
-CAPTURE_STUB {"test": "test_one_missing_case_publishes_one_missing_and_20_residual_rows", "status": "FAIL", "normal_cases": 20, "strict_cases": 21, "comparison_rows": 21, "publication_bytes": 34765, "raw_input_hash_unchanged": true}
-CAPTURE_STUB {"test": "test_one_zero_exception_empty_vs_complete_publishes_21_missing_rows", "status": "FAIL", "normal_cases": 0, "strict_cases": 21, "comparison_rows": 21, "publication_bytes": 11055, "raw_input_hash_unchanged": true}

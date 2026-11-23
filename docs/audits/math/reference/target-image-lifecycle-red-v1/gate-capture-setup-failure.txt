@@ -1,1 +1,0 @@
-Start-Process did not launch either gate: duplicate Path/PATH environment key. Empty allstreams artifacts are invalid setup captures, not gate evidence. The capture attempt below uses all PowerShell streams directly.

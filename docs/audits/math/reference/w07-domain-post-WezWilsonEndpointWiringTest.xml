@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.domain.util.WezWilsonEndpointWiringTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-08T05:51:14.222Z" hostname="ELIYAHUOST" time="0.056">
-  <properties/>
-  <testcase name="continuousHoldCenterWiresAllHitsInterval" classname="com.eli.ballisticspec.domain.util.WezWilsonEndpointWiringTest" time="0.046"/>
-  <testcase name="fixedNegativeFourCmDialOffsetWiresZeroHitsInterval" classname="com.eli.ballisticspec.domain.util.WezWilsonEndpointWiringTest" time="0.006"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

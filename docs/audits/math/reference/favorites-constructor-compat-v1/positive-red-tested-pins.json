@@ -1,8 +1,0 @@
-{
-  "holder_sha256": "0d3686b8a28b3ad7ec89611091ed5cf3c33de23b07e87e7c29620d044a4c1df4",
-  "viewmodel_sha256": "86e09a213905fc066164714d3d09cf6c63dc74ee41f2b8b6e7f30b0c33e507bd",
-  "temperature_section_sha256": "82afeb910f188512b7aa59badf679dfe70fe2d6671284919609f14b919614be4",
-  "test_sha256": "1b30af27cba9b410e84d59e607c5df4b4868e2cdc1589396f3aac8e51d0f0fde",
-  "fixture_sha256": "d3b8850e14beb63838f2820c85f6c998514ae4c9442d3547d2e5106e149701bb",
-  "freshness": "XML timestamp 16:39:52.042Z after invocation start 16:39:47.7503820Z; archived before correction"
-}

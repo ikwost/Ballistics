@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.domain.usecase.CalculateShotSplitsUseCaseTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-15T02:09:22.214Z" hostname="ELIYAHUOST" time="0.022">
-  <properties/>
-  <testcase name="testEmptyShotsReturnsZeroMetrics" classname="com.eli.ballisticspec.domain.usecase.CalculateShotSplitsUseCaseTest" time="0.005"/>
-  <testcase name="testSingleShotMetrics" classname="com.eli.ballisticspec.domain.usecase.CalculateShotSplitsUseCaseTest" time="0.001"/>
-  <testcase name="testMultipleShotsCalculatesSplitsCorrectly" classname="com.eli.ballisticspec.domain.usecase.CalculateShotSplitsUseCaseTest" time="0.012"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

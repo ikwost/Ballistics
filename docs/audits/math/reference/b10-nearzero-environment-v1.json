@@ -1,9 +1,0 @@
-{
-  "python": "3.14.7 (main, Sep  1 2026, 14:17:30) [MSC v.1944 64 bit (AMD64)]",
-  "executable": "C:\\Users\\ikwos\\AndroidStudioProjects\\BallisticSpec\\.venv-math\\Scripts\\python.exe",
-  "numpy": "2.5.3",
-  "scipy": "1.18.0",
-  "platform": "Windows-11-10.0.22631-SP0",
-  "protocol_sha256": "9BEFA5FD3BB40545C214260FFF6F65E1BA846B300B3129C45256A2F20B172A23",
-  "generator_sha256": "C0A4563853E9609862DB34D6D549C31A4ED1AE6D87361ABD188C2742FD3CF10D"
-}

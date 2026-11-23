@@ -1,7 +1,0 @@
-{
-    "utcEnd":  "2026-10-15T16:40:31.6578269Z",
-    "command":  "\u0026 ./scripts/agent/verify_okf.ps1",
-    "exitCode":  1,
-    "utcStart":  "2026-10-15T16:39:51.3405920Z",
-    "capture":  "All streams UTF-8 without BOM"
-}

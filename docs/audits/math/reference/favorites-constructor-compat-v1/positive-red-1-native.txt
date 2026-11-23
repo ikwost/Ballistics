@@ -1,2 +1,0 @@
-Access is denied.
-FAIL: ProfileConstructorDefaultSaveCompatibilityTest (unit)

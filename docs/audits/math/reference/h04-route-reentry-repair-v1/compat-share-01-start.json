@@ -1,7 +1,0 @@
-{
-    "utc":  "2026-10-15T05:58:17.8030561Z",
-    "class":  "HitFactorShareTextBoundaryTest",
-    "module":  ":feature:hitfactor:impl",
-    "command":  "\u0026 ./scripts/agent/run_test.ps1 -Class HitFactorShareTextBoundaryTest -Module :feature:hitfactor:impl -q",
-    "initScript":  null
-}

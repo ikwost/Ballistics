@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.ui.sniper.WezSheetWithdrawalTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-07T12:32:33.886Z" hostname="ELIYAHUOST" time="5.254">
-  <properties/>
-  <testcase name="legacyCurveCannotExposeRangeViewAndRemainingTabsWork" classname="com.eli.ballisticspec.ui.sniper.WezSheetWithdrawalTest" time="4.521"/>
-  <testcase name="noResultAlsoHidesRangeViewWhilePreservingRangeUncertaintyInput" classname="com.eli.ballisticspec.ui.sniper.WezSheetWithdrawalTest" time="0.168"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

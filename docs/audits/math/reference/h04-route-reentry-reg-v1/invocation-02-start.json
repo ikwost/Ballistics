@@ -1,5 +1,0 @@
-{
-    "utc":  "2026-10-15T05:45:05.3733407Z",
-    "command":  "\u0026 ./scripts/agent/run_test.ps1 -Class HitFactorRouteReentryTest -Module :app -q",
-    "initScript":  null
-}

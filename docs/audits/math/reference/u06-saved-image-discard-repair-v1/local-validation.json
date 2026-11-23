@@ -1,7 +1,0 @@
-{
-  "utf8_no_bom": "PASS",
-  "markdown_metadata_and_local_links": "PASS",
-  "owned_and_reference_deterministic_indexes": "PASS",
-  "checked_files": 35,
-  "scope": "local only; full repository gates deferred"
-}

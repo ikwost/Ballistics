@@ -1205,10 +1205,10 @@
             <div class="arch-node-path">ADR-001 to ADR-010</div>
             <div class="arch-node-desc">Architecture Decision Records citing actual test classes and patterns.</div>
           </div>
-          <div class="arch-node" onclick="showNodeDetail('okf-audits')">
-            <div class="arch-node-name">docs/audits/</div>
-            <div class="arch-node-path">docs/audits/math/</div>
-            <div class="arch-node-desc">Scientific audit packets, byte-exact snapshots, and source scans.</div>
+          <div class="arch-node" onclick="showNodeDetail('okf-status')">
+            <div class="arch-node-name">implementation-status</div>
+            <div class="arch-node-path">docs/architecture/implementation-status.md</div>
+            <div class="arch-node-desc">Central APP-01..APP-20 contracts, open caveats, and evidence ledger.</div>
           </div>
           <div class="arch-node" onclick="showNodeDetail('okf-profile')">
             <div class="arch-node-name">okf-profile.md</div>
@@ -2153,7 +2153,7 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         risk: "High",
         skills: "ballistic-table, sniper-mode, target-analysis",
         scope: "Numerical solvers (RK4 / Euler), G1/G7 drag functions, Coriolis/Eötvös, acoustic peak detection algorithms, physics consistency.",
-        gates: "specified numerical benchmark or NOT_RUN; pinned reference evidence in docs/audits/math/.",
+        gates: "specified numerical benchmark or NOT_RUN; pinned invariants in docs/architecture/implementation-status.md.",
         concurrency: "Read-only verification or targeted math module repair."
       },
       {
@@ -2370,7 +2370,7 @@ project_skills: design-system, ui-navigation
         badge: "High-Risk Math Persona",
         icon: "🧮",
         desc: "Audits and verifies numerical solvers, physical unit conversion boundaries, and acoustics/scoring math against pinned benchmark evidence.",
-        meta: "<strong>Risk:</strong> High<br><strong>Skills:</strong> ballistic-table, sniper-mode, target-analysis<br><strong>Evidence:</strong> docs/audits/math/report.md",
+        meta: "<strong>Risk:</strong> High<br><strong>Skills:</strong> ballistic-table, sniper-mode, target-analysis<br><strong>Contracts:</strong> docs/features/ballistic-table.md, docs/features/sniper-mode.md",
         codeTitle: ".agents/subagents/ballistics-math-auditor.md",
         code: `# Role: ballistics-math-auditor
 role_id: ballistics-math-auditor
@@ -2441,15 +2441,15 @@ status: stable
 - ADR-008-shot-timer-dsp.md: Bimodal Acoustic Shot Detection & DSP Pipeline
 - ADR-010-sniper-mode.md: Sniper Mode Tactical HUD, Vector Reticle & Physics`
       },
-      "okf-audits": {
-        title: "docs/audits/math/: Scientific Audit Packet",
-        badge: "Pinned Math Evidence",
-        icon: "🔬",
-        desc: "Frozen scientific audit packet containing numerical reports, pinned reference runs, and build source-scan integrity scripts.",
-        meta: "<strong>Entry Docs:</strong> docs/audits/math/report.md, docs/audits/math/evidence.md, docs/audits/math/index.md<br><strong>Policy:</strong> Read via Select-String + bounded ranges; never modify frozen math packets in doc tasks.",
-        codeTitle: "Pinned Integrity & Scan Check",
-        code: `# Read-only coherence check (never publish or renew snapshot during doc edits):
-.\.venv-docs\Scripts\python.exe -B docs/audits/math/build_source_scan.py --check-current`
+      "okf-status": {
+        title: "docs/architecture/implementation-status.md: APP-01..APP-20",
+        badge: "Requirements Register",
+        icon: "📋",
+        desc: "Central register of shipped application contracts, open requirements, caveats, and test evidence across all 20 APP items.",
+        meta: "<strong>Entry Doc:</strong> docs/architecture/implementation-status.md<br><strong>Policy:</strong> Read StartLine=56, EndLine=115 boundedly for APP-* rows.",
+        codeTitle: "Docs & OKF Bundle Verification",
+        code: `# Verify local docs, links, OKF project conformance, and HTML guides:
+& ./scripts/agent/verify_docs.ps1`
       },
       "okf-profile": {
         title: "docs/okf-profile.md: Portable Spec vs Project Profile",

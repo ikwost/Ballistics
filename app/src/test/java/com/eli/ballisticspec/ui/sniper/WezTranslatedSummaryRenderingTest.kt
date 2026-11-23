@@ -92,9 +92,10 @@ class WezTranslatedSummaryRenderingTest {
     private fun capture(text: String, leaf: String) {
         val image = rule.onNodeWithText(text).captureToImage()
         val root = generateSequence(File(System.getProperty("user.dir")).absoluteFile) { it.parentFile }
-            .first { File(it, "docs/audits/math/reference").isDirectory }
-        val path = File(root, "docs/audits/math/reference/w08-translated-spacing-$leaf.png").toPath()
-        Files.newOutputStream(path, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE).use {
+            .first { File(it, "settings.gradle.kts").isFile }
+        val dir = File(root, "build/test-evidence").apply { mkdirs() }
+        val path = File(dir, "w08-translated-spacing-$leaf.png").toPath()
+        Files.newOutputStream(path, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE).use {
             check(image.asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it))
         }
     }

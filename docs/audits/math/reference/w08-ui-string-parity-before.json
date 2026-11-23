@@ -1,8 +1,0 @@
-{
-  "status": "PASS",
-  "native_exit_code": 0,
-  "helper": "scripts/agent/verify_strings.ps1",
-  "helper_sha256": "4D83BCD46A03D2523D6F7EE669C0AB4E8876D07B4BB2E072959C763525A146E2",
-  "actual_output": "PASS: 75 resource files, 743 keys; argument signatures and required aliases.",
-  "qualification": "Structural parity only, not linguistic correctness; no resources edited."
-}

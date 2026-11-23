@@ -24,21 +24,21 @@ Original four-dimension review: Git `7290a9d` (`2026-09-16`); added preferences 
 
 ## Physical unit preferences
 
-`UnitPreferences` defines 11 physical unit dimensions plus 4 reference/presentation preferences (wind reference, target designation, hold style, hold precision).[^unit-preferences-model] `APP-04` tracks compatibility and conversion acceptance across consumers (see [remaining queue](../reports/remaining-implementation-execution.md)).
+`UnitPreferences` defines 11 physical unit dimensions plus 4 reference/presentation preferences (wind reference, target designation, hold style, hold precision).[^unit-preferences-model] `APP-04` tracks compatibility and conversion acceptance across consumers.
 
 | Dimension / Field | Type & Options | Canonical Storage & Consumer Contract |
 | :--- | :--- | :--- |
 | Scale (`scaleUnit`) | `MeasurementUnit` (in / cm) | Original 4-field sync (`UpdateUnitPreferencesUseCase`); target reference scale. |
 | Distance (`distanceUnit`) | `DistanceUnit` (yd / m) | Original 4-field sync; displayed distance (see storage table below for profile vs. session yards). |
 | Turret (`turretIncrement`) | `TurretIncrement` (MOA / MIL) | Original 4-field sync; click increments. |
-| Velocity (`velocityUnit`) | `VelocityUnit` (fps / m/s) | Original 4-field sync; MV-temperature row velocity readouts follow the form's actual velocity tag ([remaining readouts](../reports/remaining-unit-readouts.md), `144` host PASS). |
-| Bullet Weight (`bulletWeightUnit`) | Grains / Grams | Updates settings directly; `bulletGrain`/drafts/profiles/solver remain grains. Wired into [Favorites weight input](../reports/favorites-bullet-weight-units.md) (`139` host PASS; represented unit/generation guards edits; invalid input commits before raw publication; display switches preserve canonical text) and [timer/profile mass readouts](../reports/remaining-unit-readouts.md) (`144` host PASS). |
-| Bullet Dimension (`bulletDimensionUnit`) | Inches / Millimeters | Updates settings directly; stores inches. Wired into [Favorites twist & bullet length](../reports/favorites-bullet-dimension-units.md) (`179` host PASS; exact `25.4` decimal conversion preserves endpoints; represented edits bypass legacy direct-action filters). |
-| Temperature (`temperatureUnit`) | Celsius / Fahrenheit | Updates settings directly; stores Celsius (`MvTempNode` stays Celsius/FPS). Wired into [HUD atmosphere sheet & DA](../reports/atmosphere-unit-preferences.md) (`66` host PASS), [Favorites 4 zero-condition fields](../reports/favorites-environment-unit-preferences.md) (`157` host PASS), and [MV-temp node readouts](../reports/remaining-unit-readouts.md). |
-| Pressure (`pressureUnit`) | hPa / inHg | Updates settings directly; stores hPa. Wired into [HUD atmosphere sheet](../reports/atmosphere-unit-preferences.md) (`66` host PASS) and [Favorites zero-condition fields](../reports/favorites-environment-unit-preferences.md) (`157` host PASS). |
-| Altitude (`altitudeUnit`) | Meters / Feet | Updates settings directly; feet-to-metres DA submission remains canonical ([HUD atmosphere/DA](../reports/atmosphere-unit-preferences.md), `66` host PASS; live preference toggles do not reset drafts or schedule solves). |
-| Wind Speed (`windSpeedUnit`) | m/s / mph / knots / km/h | Updates settings directly; canonical m/s callbacks and stored gust. Wired into [Sniper HUD wind readouts](../reports/wind-speed-preference.md) (`121` host PASS), [Favorites zero wind](../reports/favorites-environment-unit-preferences.md) (`157` host PASS), and [Match Management wind inputs](../reports/match-wind-unit-preferences.md). |
-| Energy (`energyUnit`) | Joules / Foot-pounds | Updates settings directly; outside trajectory parameters (toggling triggers no recalculation). Wired into [Table, PNG & HUD energy](../reports/energy-unit-preferences.md) (`78` host PASS; independent of distance/table overrides; CSV `ENERGY_J` stays canonical joules; historical table rounding and HUD truncation preserved). |
+| Velocity (`velocityUnit`) | `VelocityUnit` (fps / m/s) | Original 4-field sync; MV-temperature row velocity readouts follow the form's actual velocity tag (`144` host PASS). |
+| Bullet Weight (`bulletWeightUnit`) | Grains / Grams | Updates settings directly; `bulletGrain`/drafts/profiles/solver remain grains. Wired into Favorites weight input (`139` host PASS; represented unit/generation guards edits; invalid input commits before raw publication; display switches preserve canonical text) and timer/profile mass readouts (`144` host PASS). |
+| Bullet Dimension (`bulletDimensionUnit`) | Inches / Millimeters | Updates settings directly; stores inches. Wired into Favorites twist & bullet length (`179` host PASS; exact `25.4` decimal conversion preserves endpoints; represented edits bypass legacy direct-action filters). |
+| Temperature (`temperatureUnit`) | Celsius / Fahrenheit | Updates settings directly; stores Celsius (`MvTempNode` stays Celsius/FPS). Wired into HUD atmosphere sheet & DA (`66` host PASS), Favorites 4 zero-condition fields (`157` host PASS), and MV-temp node readouts. |
+| Pressure (`pressureUnit`) | hPa / inHg | Updates settings directly; stores hPa. Wired into HUD atmosphere sheet (`66` host PASS) and Favorites zero-condition fields (`157` host PASS). |
+| Altitude (`altitudeUnit`) | Meters / Feet | Updates settings directly; feet-to-metres DA submission remains canonical (HUD atmosphere/DA `66` host PASS; live preference toggles do not reset drafts or schedule solves). |
+| Wind Speed (`windSpeedUnit`) | m/s / mph / knots / km/h | Updates settings directly; canonical m/s callbacks and stored gust. Wired into Sniper HUD wind readouts (`121` host PASS), Favorites zero wind (`157` host PASS), and Match Management wind inputs. |
+| Energy (`energyUnit`) | Joules / Foot-pounds | Updates settings directly; outside trajectory parameters (toggling triggers no recalculation). Wired into Table, PNG & HUD energy (`78` host PASS; independent of distance/table overrides; CSV `ENERGY_J` stays canonical joules; historical table rounding and HUD truncation preserved). |
 
 ## Write ordering and precedence
 

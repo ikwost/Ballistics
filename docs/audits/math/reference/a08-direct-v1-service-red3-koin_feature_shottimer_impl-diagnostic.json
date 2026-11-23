@@ -1,9 +1,0 @@
-{
-    "project": ":feature:shottimer:impl",
-    "plugin_present": true,
-    "extension_present": true,
-    "compileSafety_prior": true,
-    "compileSafety_effective": false,
-    "di_validation": "NOT_RUN",
-    "outcome": "temporary invocation-only DSL override"
-}

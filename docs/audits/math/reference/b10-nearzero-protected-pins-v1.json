@@ -1,7 +1,0 @@
-{
-  "core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt": "0DA48688D87186688E8AFA72D3C3CAAA1ECD3787FA0FD49899F39731D9F48D9E",
-  "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt": "A710B34CA1A19A37B380A5CD25D19242231A7666486C0DBCD2957F7195616534",
-  "docs/audits/math/reference/jbm_mcg1.txt": "0E40F44240ABC62427065D5BF2DB67FE4522A093E8A9A6C839F2ACC930074635",
-  "docs/audits/math/reference/point_mass_reference.py": "D6C8FB3A72D19C265ECAF27AA5DFE99406E55E8F12752095FF8B19A0116894E6",
-  "docs/audits/math/reference/point_mass_fixture.json": "7AB4C966EE1B85B1F30E3080949F53D1A0DEE5874470908BDF3C2027517C33D6"
-}

@@ -1,7 +1,0 @@
-{
-  "utc": "2026-10-14T15:26:16.342052+00:00",
-  "reason": "Three VM gate release continuations require scheduler.runCurrent before blocking IO completion await; observed awaitCommits timeouts are fixture sequencing misses, not RED. Five release sequences corrected, no oracle or production change. A literal count precondition expected4 but found5; failed before writes, then corrected from exact source inspection.",
-  "before": "A3D72C9E61A74B2D243058F3E06FA3D2490499FF48CE9BE8AF3BF46D5B544973",
-  "after": "5637EB1FBBB9527FF35E3D6C47D9C80B10ABE3CFB7014D648E432D74859C912A",
-  "oracleSha256": "62B4C2F7F26CDDA00E2B44C328B4ABA3609000DD533D3915BBD062E32BF96160"
-}

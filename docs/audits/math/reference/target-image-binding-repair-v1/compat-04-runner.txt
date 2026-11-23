@@ -1,2 +1,0 @@
-PASS: com.eli.ballisticspec.ui.target.TargetScannerManagerTest.* (unit, :feature:target:impl)
-

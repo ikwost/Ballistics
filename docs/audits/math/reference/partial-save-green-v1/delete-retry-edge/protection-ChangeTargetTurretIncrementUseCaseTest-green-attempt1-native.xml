@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.domain.usecase.ChangeTargetTurretIncrementUseCaseTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-19T04:54:48.723Z" hostname="ELIYAHUOST" time="0.136">
-  <properties/>
-  <testcase name="invoke with MOA_HALF when no active profile updates calibration and user settings" classname="com.eli.ballisticspec.domain.usecase.ChangeTargetTurretIncrementUseCaseTest" time="0.13"/>
-  <testcase name="invoke with MIL_TENTH updates active calibration, active profile, and user settings" classname="com.eli.ballisticspec.domain.usecase.ChangeTargetTurretIncrementUseCaseTest" time="0.002"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

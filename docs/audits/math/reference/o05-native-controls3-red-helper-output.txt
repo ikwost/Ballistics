@@ -1,3 +1,0 @@
-FAIL: Cannot find path 
-'C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\docs\audits\math\reference\o05-native-controls3-red.init.gradle' 
-because it does not exist.

@@ -1,7 +1,0 @@
-{
-  "verify_docs": "PASS0:107docs/1284references/33OKF/0failures; no application or remote/numeric tests",
-  "git_diff_check": "PASS0",
-  "tests_strings_helpers": "NOT_RUN no relevant changes",
-  "prior_packet": "39E241667E7F64F16ED58B5FD00C83C19E30E4187AD4AA9419DD2CCD46FF08F9 retained immutable",
-  "prior_artifacts": "Every25 oldpin exact except authorizedcurrentarchitecturepath; stage1bytes archived under exact oldhash."
-}

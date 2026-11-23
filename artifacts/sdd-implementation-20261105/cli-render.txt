@@ -1,9 +1,0 @@
-android.exe : Build log: C:\Users\ikwos\AppData\Local\Temp\build-log-7653209676101050522.log
-At line:2 char:1
-+ & 'C:\Program Files\Android\Android Studio\plugins\android\resources\ ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (Build log: C:\U...76101050522.log:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\artifacts\sdd-implementation-20261105\live-preview\com\eli\ballisticspec\core\designsystem\ui\components\BallisticSpecButtonKt\BallisticSpecButtonDarkPreview_0.png
-C:\Users\ikwos\AndroidStudioProjects\BallisticSpec\artifacts\sdd-implementation-20261105\live-preview\com\eli\ballisticspec\core\designsystem\ui\components\BallisticSpecButtonKt\BallisticSpecButtonDarkPreview_0.json

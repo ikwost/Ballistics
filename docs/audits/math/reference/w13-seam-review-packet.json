@@ -1,7 +1,0 @@
-{
-  "before_sha256": "13292D2A73F377924C9022100E4FF3AC56FA5ABD41D47E110C46FCFBA6B70DD7",
-  "proposal_sha256": "4909257DF4AC411E06AFC23279E9E1335FE7D623359F7D1BC61B6B07F1407A98",
-  "helper_sha256": "8FEB36EA5FA49841654D5C4F0491B3680690BE3A21C824DE0C1351884956E020",
-  "full_inverse_exact": true,
-  "qualification": "Mechanical legacy extraction only; VM and render labels unchanged. Native modifier seam pending separate review."
-}

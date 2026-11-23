@@ -17,6 +17,4 @@ description: Use this bundle to find BallisticSpec feature contracts, architectu
 ## Directories
 
 * [Architecture](architecture/index.md) - Browse architecture concepts.
-* [Audits](audits/index.md) - Browse audits concepts.
 * [Features](features/index.md) - Browse features concepts.
-* [Reports](reports/index.md) - Browse reports concepts.

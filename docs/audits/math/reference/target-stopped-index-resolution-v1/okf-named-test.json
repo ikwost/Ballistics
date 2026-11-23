@@ -1,7 +1,0 @@
-{
-    "utcEnd":  "2026-10-15T05:52:29.2929262Z",
-    "command":  "\u0026 ./.venv-docs/Scripts/python.exe -B scripts/okf/test_okf.py OKFTests.test_index_determinism_and_check_no_write",
-    "exitCode":  0,
-    "utcStart":  "2026-10-15T05:52:26.6198863Z",
-    "capture":  "All streams; UTF-8 without BOM"
-}

@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "checks": {
-    "baseline-head.txt": true,
-    "baseline-worktree.diff": true,
-    "baseline-index.diff": true
-  },
-  "note": "Tracked preexisting HEAD/staged/unstaged binary diff bytes unchanged. Full untracked status includes authorized checkpoint files and existing work."
-}

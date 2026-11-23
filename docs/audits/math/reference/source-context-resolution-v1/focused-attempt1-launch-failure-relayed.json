@@ -1,8 +1,0 @@
-{
-  "status": "NOT_EXECUTED",
-  "provenance": "transcribed from tool-observed Python traceback, not original stderr bytes",
-  "error": "FileNotFoundError [WinError 2]: powershell.exe not on child PATH",
-  "stdout_bytes": 0,
-  "stderr_bytes": 0,
-  "correction": "resolve existing SystemRoot/System32/WindowsPowerShell/v1.0/powershell.exe"
-}

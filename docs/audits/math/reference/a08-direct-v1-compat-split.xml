@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-12T10:54:42.474Z" hostname="ELIYAHUOST" time="0.123">
-  <properties/>
-  <testcase name="testRapidSplitsAfterLockoutTriggerSeparately" classname="com.eli.ballisticspec.shottimer.audio.ShotDetectorTest" time="0.12"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

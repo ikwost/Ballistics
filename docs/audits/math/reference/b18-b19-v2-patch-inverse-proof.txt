@@ -1,1 +1,0 @@
-Exact proposal inverse equals original bytes; new named argument exactoccurrences1, imports2. V1 rejected because CRLF-specific replacement omitted argument; original unchanged. No test changes.

@@ -1,3 +1,0 @@
-Docs: 435; references: 1886; explicit resources: 205; referenced test files: 18; modules: 22; roles: 7
-core: audits/math/reference/favorites-math-repair-green-v1/repair-report.md: missing YAML frontmatter
-OKF project: 39 concepts, 1 failures

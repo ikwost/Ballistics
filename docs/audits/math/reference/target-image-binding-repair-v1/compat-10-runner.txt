@@ -1,2 +1,0 @@
-PASS: com.eli.ballisticspec.domain.usecase.CropTargetDocumentUseCaseTest.* (unit, :core:domain)
-

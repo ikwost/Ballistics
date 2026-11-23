@@ -1,5 +1,0 @@
-Docs: 787; references: 1969; explicit resources: 205; referenced test files: 18; modules: 22; roles: 7
-FAIL: docs/audits/math/reference/shared-unit-regression-v1/current-freshness-runner.txt : Unclosed fenced code block
-FAIL: docs/audits/math/reference/timer-draft-ownership-reg-v1/regression-report.md : Missing reference: 
-preservation.json
-Documentation checks failed: 2

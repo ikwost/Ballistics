@@ -1,7 +1,0 @@
-{
-    "utcEnd":  "2026-10-15T16:35:38.4895351Z",
-    "command":  "\u0026 ./scripts/agent/test_agent_tools.ps1",
-    "exitCode":  1,
-    "utcStart":  "2026-10-15T16:32:55.4237322Z",
-    "capture":  "All streams UTF-8 without BOM"
-}

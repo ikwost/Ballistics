@@ -1,1 +1,0 @@
-Native helper exit1 each W06 invocation. Tool-reported failure excerpts:5 tests completed,5 failed;6 tests completed,6 failed;6 tests completed,6 failed. Exact assertion/system output is in preserved XML. This outcome summary is not full Gradle stdout/stderr. All are actual assertion failures, zeroerrors/skips, not compile/harness failures.

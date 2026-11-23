@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.ui.settings.SettingsScreenTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-19T04:30:05.234Z" hostname="ELIYAHUOST" time="5.179">
-  <properties/>
-  <testcase name="reset defaults button displays reset confirmation dialog" classname="com.eli.ballisticspec.ui.settings.SettingsScreenTest" time="4.453"/>
-  <testcase name="settings screen displays top app bar title and settings sections" classname="com.eli.ballisticspec.ui.settings.SettingsScreenTest" time="0.193"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

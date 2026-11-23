@@ -1,7 +1,0 @@
-{
-  "status": "NOT_EXECUTED configuration failure before tests",
-  "reason": "CREATE_NEW found reused hardcoded w07-native-resumption-red-koin-diagnostic.json; copy substituted prefix only, separate diagnostic leaf missed",
-  "exit": 1,
-  "xml": "No fresh XML; old task XML remains stale evidence",
-  "scope": "Harness filename only; source/fixture unchanged"
-}

@@ -1,1 +1,0 @@
-Native helper exit=0; output is helper status/excerpt, not full Gradle stdout/stderr.

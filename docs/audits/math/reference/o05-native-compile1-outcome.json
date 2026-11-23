@@ -1,6 +1,0 @@
-{
-  "exit": 1,
-  "tests": "NOT_EXECUTED",
-  "XML": "none",
-  "diagnostic": "HugeOptions AbstractList plus ImmutableList must explicitly override subList; test fixture compile issue, not application RED."
-}

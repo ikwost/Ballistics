@@ -1,9 +1,0 @@
-{
-  "attempt": 1,
-  "phase": "baseline-project",
-  "outcome": "NOT_EXECUTED",
-  "launcher_exit": 1,
-  "reason": "Windows CreateProcess did not resolve the relative forward-slash Python executable; WinError 2 occurred before child creation.",
-  "correction": "Resolve an existing workspace executable to an absolute path before launch.",
-  "native_tests": "NOT_RUN"
-}

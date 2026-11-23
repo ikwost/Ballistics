@@ -10,7 +10,6 @@
 
 ## Setup, Limitations & Developer Workflows
 
-- **Git LFS Audit Archives:** Audit evidence ZIP/JAR archives use Git LFS. Run `git lfs install` and `git lfs pull` after cloning before running doc verification. Raw archived text under `docs/audits/math/reference/` bypasses line-ending normalization to preserve recorded hashes.
 - **ML Kit Prerequisite:** Document scanning downloads components via Google Play services on first use; initialize online before offline range visits ([Google scanner setup](https://developers.google.com/ml-kit/vision/doc-scanner/android)). Camera, gallery, and manual crop remain separate workflows.
 - **Contracts & Open Requirements:** Read [implementation status](docs/architecture/implementation-status.md) for session recovery, unit synchronization, canonical storage units, numerical limitations, and permission behavior (feature descriptions do not imply benchmarked accuracy claims).
 - **Workflows & Compatibility:** See [agent workflows](docs/agent-workflows.md) for host-specific commands and [Android Studio releases](https://developer.android.com/studio/releases) for IDE/AGP compatibility. This checkout has no `LICENSE` file.

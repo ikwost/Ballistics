@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.domain.util.WezPerformanceProbeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-07T23:27:07.173Z" hostname="ELIYAHUOST" time="0.128">
-  <properties/>
-  <testcase name="recordFixedWezInput" classname="com.eli.ballisticspec.domain.util.WezPerformanceProbeTest" time="0.125"/>
-  <system-out><![CDATA[WEZ_ENV java.version=21.0.7 java.runtime.version=21.0.7+6-LTS java.vm.name=OpenJDK 64-Bit Server VM java.vendor=Eclipse Adoptium os.name=Windows 11 os.arch=amd64
-WEZ_PROBE seed=42 warmups=20 samples=21 nominal_solve_outside_clock=true supplied_W=4.47 n=1000 samples_ns=1220300,1211100,1181300,1200100,1194900,1243400,1185400,1179700,1174700,1180000,1722700,1353900,1219100,1177700,1179300,1232500,1237400,1580900,1373400,1300300,1190400 calling_thread_allocated_bytes=9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832,9832 blackHole=3.8
-]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.domain.usecase.RotateTargetImageUseCaseTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-10T19:08:07.560Z" hostname="ELIYAHUOST" time="0.025">
-  <properties/>
-  <testcase name="invoke wraps around 360 degrees rotation" classname="com.eli.ballisticspec.domain.usecase.RotateTargetImageUseCaseTest" time="0.02"/>
-  <testcase name="invoke handles empty or zero canvas bounds gracefully" classname="com.eli.ballisticspec.domain.usecase.RotateTargetImageUseCaseTest" time="0.0"/>
-  <testcase name="invoke increases rotation by 90 degrees clockwise" classname="com.eli.ballisticspec.domain.usecase.RotateTargetImageUseCaseTest" time="0.0"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

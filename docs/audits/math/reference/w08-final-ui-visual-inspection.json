@@ -1,6 +1,0 @@
-{
-  "status": "Desktop capture inspection PASS for bounded note-spacing/visible-script scope",
-  "first_green": "Semantic/pixel tests55PASS but four note captures contain old Pareto circles at top edge; not assertion or numerical RED. Preserved source/XML/8PNGs.",
-  "final": "6dp before onlynewthree notes. Four actual de/he/ar/fa notes show no red intrusion; Hebrew/Arabic/Persian glyphs and Latin100 visible with automatic RTL text layout. No tofu visible in inspected captures. Actual Android resource qualifiers and matching semantic text asserted.",
-  "limits": "Text-node desktop captures are not full-screen/device/font/layout certification. Linguistic accuracy of all translated locales NOT_RUN; fil/tl Air drag fallback explicitly qualified."
-}

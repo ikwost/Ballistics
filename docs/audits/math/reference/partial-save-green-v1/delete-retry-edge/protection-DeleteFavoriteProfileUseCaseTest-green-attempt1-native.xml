@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.domain.usecase.DeleteFavoriteProfileUseCaseTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-19T04:50:36.645Z" hostname="ELIYAHUOST" time="0.151">
-  <properties/>
-  <testcase name="deleteProfile_last_profile_clears_active_profile" classname="com.eli.ballisticspec.domain.usecase.DeleteFavoriteProfileUseCaseTest" time="0.141"/>
-  <testcase name="deleteProfile_active_profile_falls_back_to_most_recent_remaining" classname="com.eli.ballisticspec.domain.usecase.DeleteFavoriteProfileUseCaseTest" time="0.007"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

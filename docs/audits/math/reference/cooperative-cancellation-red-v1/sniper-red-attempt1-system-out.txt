@@ -1,8 +1,0 @@
-CANCELLATION_WORK route=truing mode=MUZZLE_VELOCITY forward=1 phase=ZERO marker=true phaseSteps=32 realCalls=10862 afterCancel=10830 zeroBuffers=1 signatures=[ZERO, PRIMARY] returned=false cancelled=true
-CANCELLATION_WORK route=raw mode=MUZZLE_VELOCITY forward=1 phase=PRIMARY marker=true phaseSteps=32 realCalls=11785 afterCancel=2052 zeroBuffers=1 signatures=[ZERO, PRIMARY] returned=false cancelled=true
-CANCELLATION_WORK route=truing mode=BALLISTIC_COEFFICIENT forward=1 phase=PRIMARY marker=true phaseSteps=32 realCalls=10862 afterCancel=1129 zeroBuffers=1 signatures=[ZERO, PRIMARY] returned=false cancelled=true
-CANCELLATION_WORK route=profile mode=MUZZLE_VELOCITY forward=1 phase=PRIMARY marker=true phaseSteps=32 realCalls=11785 afterCancel=2052 zeroBuffers=1 signatures=[ZERO, PRIMARY] returned=false cancelled=true
-CANCELLATION_WORK route=truing mode=BALLISTIC_COEFFICIENT forward=1 phase=ZERO marker=true phaseSteps=32 realCalls=10862 afterCancel=10830 zeroBuffers=1 signatures=[ZERO, PRIMARY] returned=false cancelled=true
-CANCELLATION_WORK route=raw mode=MUZZLE_VELOCITY forward=1 phase=ZERO marker=true phaseSteps=32 realCalls=11785 afterCancel=11753 zeroBuffers=1 signatures=[ZERO, PRIMARY] returned=false cancelled=true
-CANCELLATION_WORK route=truing mode=MUZZLE_VELOCITY forward=1 phase=PRIMARY marker=true phaseSteps=32 realCalls=10862 afterCancel=1129 zeroBuffers=1 signatures=[ZERO, PRIMARY] returned=false cancelled=true
-CANCELLATION_WORK route=profile mode=MUZZLE_VELOCITY forward=1 phase=ZERO marker=true phaseSteps=32 realCalls=11785 afterCancel=11753 zeroBuffers=1 signatures=[ZERO, PRIMARY] returned=false cancelled=true

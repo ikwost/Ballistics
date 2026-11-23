@@ -1,1 +1,0 @@
-PASS: com.eli.ballisticspec.ui.settings.SettingsScreenTest (unit, :feature:settings:impl)

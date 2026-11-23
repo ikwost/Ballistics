@@ -1,1 +1,0 @@
-runtime graph: 11 roots retained per owner/key; timer keys/owners isolated; SavedState config 0.37/0.61; dispatcher/scope bindings; 3 Default-dispatched factories

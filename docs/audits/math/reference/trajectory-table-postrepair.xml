@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.eli.ballisticspec.domain.util.BallisticTrajectoryReferenceTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-02T14:15:30.600Z" hostname="ELIYAHUOST" time="0.08">
-  <properties/>
-  <testcase name="tableDropSpeedAndTimeMatchPinnedG1PointMassModel" classname="com.eli.ballisticspec.domain.util.BallisticTrajectoryReferenceTest" time="0.076"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

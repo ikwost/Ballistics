@@ -1,7 +1,0 @@
-{
-    "oracleSha256":  "3BC65A14362A22FB739681E6477ED6D382F1038CDAB1E8E48B21DC5FBC816623",
-    "utc":  "2026-10-15T16:42:14.0691225Z",
-    "commonSha256":  "ACCDB6E17857A9BED89082131516E9B33C5198F8927FD75854CD21C8A0EA42FC",
-    "reason":  "Explicit one-element array assignment in H04 fixture save; .NET directory creation preserves fixture bytes with less command overhead. Attempt04 reached117 assertions and all Timer negatives passed before fixture save error.",
-    "testSha256":  "2DFA4B11E41F5E45DF023EFF9075AFCA7F25734CDF46CF541F8D86AA7C137F60"
-}

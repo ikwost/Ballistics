@@ -1,1 +1,0 @@
-PASS: HitFactorTimeBoundaryTest (unit, :feature:hitfactor:impl)

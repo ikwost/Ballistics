@@ -1,9 +1,0 @@
-{
-    "command":  "./scripts/agent/run_test.ps1 -Module :app -Class AllLanguagesStringParityTest -q",
-    "startUtc":  "2026-10-19T10:42:26.7749502Z",
-    "endUtc":  "2026-10-19T10:42:32.0504300Z",
-    "nativeExitCode":  0,
-    "freshTargetXml":  true,
-    "xmlSha256":  "21D78F84181893EBA0F5441FDB33732BD0BEF8C81AE0934F1282EBED78B33745",
-    "closedStreamTempDirectory":  "C:\\Users\\ikwos\\AppData\\Local\\Temp\\ballisticspec-educational-copy-8cf79961a01b41d2b1f18cfd81eca34b"
-}
