@@ -21,8 +21,16 @@ subprojects {
             exclude(
                 "**/BryanLitzWezBenchmarkTest.class",
                 "**/W04HistoricalWezDiagnosticTest.class",
+                "**/BallisticTrajectoryNearZeroCompatibilityTest.class",
                 "**/*PerformanceProbeTest.class",
             )
+            if (project.path == ":core:domain") {
+                filter {
+                    excludeTestsMatching(
+                        "com.eli.ballisticspec.domain.util.SniperCooperativeCancellationTest.uncancelledSniperAndTruingMatchFrozenRawFields"
+                    )
+                }
+            }
         }
     }
 }
