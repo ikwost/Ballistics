@@ -3,12 +3,49 @@ package com.eli.ballisticspec.core.designsystem.ui.theme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import kotlin.math.roundToInt
 
-enum class BallisticNightVisionPalette {
-    RED,
-    GREEN,
-    AMBER,
-    CYAN
+enum class BallisticNightVisionPalette(val primaryColor: Color) {
+    RED(Color(0xFFFF1744)),
+    CRIMSON(Color(0xFFFF3D57)),
+    CORAL(Color(0xFFFF5252)),
+    ORANGE(Color(0xFFFF6D00)),
+    TANGERINE(Color(0xFFFF9100)),
+    AMBER(Color(0xFFFFB300)),
+    GOLD(Color(0xFFFFD600)),
+    YELLOW(Color(0xFFFFEA00)),
+    CHARTREUSE(Color(0xFFC6FF00)),
+    LIME(Color(0xFF76FF03)),
+    GREEN(Color(0xFF00E676)),
+    EMERALD(Color(0xFF1DE9B6)),
+    TEAL(Color(0xFF00BFA5)),
+    CYAN(Color(0xFF00E5FF)),
+    SKY(Color(0xFF40C4FF)),
+    BLUE(Color(0xFF5C9DFF)),
+    INDIGO(Color(0xFF8C7BFF)),
+    VIOLET(Color(0xFFBA68FF)),
+    MAGENTA(Color(0xFFE040FB)),
+    ROSE(Color(0xFFFF4081)),
+    WARM_WHITE(Color(0xFFFFF3E0)),
+    WHITE_PHOSPHOR(Color(0xFFE2F1F8))
+}
+
+/**
+ * Exact integer-channel sRGB blend avoiding Oklab hue drift or float quantization collisions
+ * across adjacent dark Night Vision surface elevations.
+ */
+private fun blendSrgb(startArgb: Int, endArgb: Int, fraction: Float): Color {
+    val r1 = (startArgb shr 16) and 0xFF
+    val g1 = (startArgb shr 8) and 0xFF
+    val b1 = startArgb and 0xFF
+    val r2 = (endArgb shr 16) and 0xFF
+    val g2 = (endArgb shr 8) and 0xFF
+    val b2 = endArgb and 0xFF
+    val r = (r1 + (r2 - r1) * fraction).roundToInt().coerceIn(0, 255)
+    val g = (g1 + (g2 - g1) * fraction).roundToInt().coerceIn(0, 255)
+    val b = (b1 + (b2 - b1) * fraction).roundToInt().coerceIn(0, 255)
+    return Color(red = r, green = g, blue = b)
 }
 
 /**
@@ -17,186 +54,66 @@ enum class BallisticNightVisionPalette {
  */
 fun ballisticNightVisionColorScheme(
     palette: BallisticNightVisionPalette = BallisticNightVisionPalette.RED
-): ColorScheme = when (palette) {
-    BallisticNightVisionPalette.RED -> darkColorScheme(
-        primary = Color(0xFFFF1744),
-        onPrimary = Color.Black,
-        primaryContainer = Color(0xFF3E000C),
-        onPrimaryContainer = Color(0xFFFFCDD2),
-        inversePrimary = Color(0xFFFF5252),
-        secondary = Color(0xFFFF5252),
-        onSecondary = Color.Black,
-        secondaryContainer = Color(0xFF4A000F),
-        onSecondaryContainer = Color(0xFFFFCDD2),
-        tertiary = Color(0xFFFF1744),
-        onTertiary = Color.Black,
-        tertiaryContainer = Color(0xFF3E000C),
-        onTertiaryContainer = Color(0xFFFFCDD2),
-        surface = Color(0xFF0A0002),
-        onSurface = Color(0xFFFF8A80),
-        surfaceVariant = Color(0xFF1F0008),
-        onSurfaceVariant = Color(0xFFFFB4AB),
-        surfaceTint = Color(0xFFFF1744),
-        inverseSurface = Color(0xFF2B000C),
-        inverseOnSurface = Color(0xFFFFCDD2),
-        surfaceBright = Color(0xFF33000E),
-        surfaceDim = Color(0xFF060001),
-        surfaceContainer = Color(0xFF140005),
-        surfaceContainerHigh = Color(0xFF200008),
-        surfaceContainerHighest = Color(0xFF2B000C),
-        surfaceContainerLow = Color(0xFF0F0004),
-        surfaceContainerLowest = Color.Black,
-        outline = Color(0xFFB71C1C),
-        outlineVariant = Color(0xFF5C000B),
-        scrim = Color.Black,
-        error = Color(0xFFFF1744),
-        onError = Color.Black,
-        errorContainer = Color(0xFF4A000F),
-        onErrorContainer = Color(0xFFFFCDD2),
-        background = Color.Black,
-        onBackground = Color(0xFFFF8A80)
-    )
+): ColorScheme {
+    val primaryArgb = palette.primaryColor.toArgb()
+    val blackArgb = 0xFF000000.toInt()
+    val whiteArgb = 0xFFFFFFFF.toInt()
 
-    BallisticNightVisionPalette.GREEN -> darkColorScheme(
-        primary = Color(0xFF00E676),
-        onPrimary = Color.Black,
-        primaryContainer = Color(0xFF003314),
-        onPrimaryContainer = Color(0xFFB9F6CA),
-        inversePrimary = Color(0xFF69F0AE),
-        secondary = Color(0xFF69F0AE),
-        onSecondary = Color.Black,
-        secondaryContainer = Color(0xFF003D1A),
-        onSecondaryContainer = Color(0xFFB9F6CA),
-        tertiary = Color(0xFF00E676),
-        onTertiary = Color.Black,
-        tertiaryContainer = Color(0xFF003314),
-        onTertiaryContainer = Color(0xFFB9F6CA),
-        surface = Color(0xFF000A03),
-        onSurface = Color(0xFF69F0AE),
-        surfaceVariant = Color(0xFF001F0A),
-        onSurfaceVariant = Color(0xFFA5D6A7),
-        surfaceTint = Color(0xFF00E676),
-        inverseSurface = Color(0xFF002B0F),
-        inverseOnSurface = Color(0xFFB9F6CA),
-        surfaceBright = Color(0xFF003314),
-        surfaceDim = Color(0xFF000602),
-        surfaceContainer = Color(0xFF001407),
-        surfaceContainerHigh = Color(0xFF00200B),
-        surfaceContainerHighest = Color(0xFF002B0F),
-        surfaceContainerLow = Color(0xFF000F05),
-        surfaceContainerLowest = Color.Black,
-        outline = Color(0xFF1B5E20),
-        outlineVariant = Color(0xFF004D1C),
-        scrim = Color.Black,
-        error = Color(0xFF76FF03),
-        onError = Color.Black,
-        errorContainer = Color(0xFF003D1A),
-        onErrorContainer = Color(0xFFB9F6CA),
-        background = Color.Black,
-        onBackground = Color(0xFF69F0AE)
-    )
+    val primaryContainer = blendSrgb(blackArgb, primaryArgb, 0.22f)
+    val onPrimaryContainer = blendSrgb(primaryArgb, whiteArgb, 0.65f)
+    val secondaryContainer = blendSrgb(blackArgb, primaryArgb, 0.27f)
+    val onSurface = blendSrgb(primaryArgb, whiteArgb, 0.48f)
+    val inverseSurface = blendSrgb(blackArgb, primaryArgb, 0.195f)
 
-    BallisticNightVisionPalette.AMBER -> darkColorScheme(
-        primary = Color(0xFFFFB300),
+    return darkColorScheme(
+        primary = palette.primaryColor,
         onPrimary = Color.Black,
-        primaryContainer = Color(0xFF3A2200),
-        onPrimaryContainer = Color(0xFFFFE082),
-        inversePrimary = Color(0xFFFFCA28),
-        secondary = Color(0xFFFFCA28),
+        primaryContainer = primaryContainer,
+        onPrimaryContainer = onPrimaryContainer,
+        inversePrimary = blendSrgb(primaryArgb, whiteArgb, 0.30f),
+        secondary = blendSrgb(primaryArgb, whiteArgb, 0.25f),
         onSecondary = Color.Black,
-        secondaryContainer = Color(0xFF472A00),
-        onSecondaryContainer = Color(0xFFFFE082),
-        tertiary = Color(0xFFFFB300),
+        secondaryContainer = secondaryContainer,
+        onSecondaryContainer = onPrimaryContainer,
+        tertiary = palette.primaryColor,
         onTertiary = Color.Black,
-        tertiaryContainer = Color(0xFF3A2200),
-        onTertiaryContainer = Color(0xFFFFE082),
-        surface = Color(0xFF0A0600),
-        onSurface = Color(0xFFFFCC80),
-        surfaceVariant = Color(0xFF1F1400),
-        onSurfaceVariant = Color(0xFFFFE0B2),
-        surfaceTint = Color(0xFFFFB300),
-        inverseSurface = Color(0xFF2B1C00),
-        inverseOnSurface = Color(0xFFFFE082),
-        surfaceBright = Color(0xFF332100),
-        surfaceDim = Color(0xFF060400),
-        surfaceContainer = Color(0xFF140D00),
-        surfaceContainerHigh = Color(0xFF201500),
-        surfaceContainerHighest = Color(0xFF2B1C00),
-        surfaceContainerLow = Color(0xFF0F0A00),
+        tertiaryContainer = primaryContainer,
+        onTertiaryContainer = onPrimaryContainer,
+        surface = blendSrgb(blackArgb, primaryArgb, 0.075f),
+        onSurface = onSurface,
+        surfaceVariant = blendSrgb(blackArgb, primaryArgb, 0.145f),
+        onSurfaceVariant = blendSrgb(primaryArgb, whiteArgb, 0.62f),
+        surfaceTint = palette.primaryColor,
+        inverseSurface = inverseSurface,
+        inverseOnSurface = blendSrgb(primaryArgb, whiteArgb, 0.72f),
+        surfaceBright = blendSrgb(blackArgb, primaryArgb, 0.23f),
+        surfaceDim = blendSrgb(blackArgb, primaryArgb, 0.045f),
+        surfaceContainer = blendSrgb(blackArgb, primaryArgb, 0.12f),
+        surfaceContainerHigh = blendSrgb(blackArgb, primaryArgb, 0.16f),
+        surfaceContainerHighest = inverseSurface,
+        surfaceContainerLow = blendSrgb(blackArgb, primaryArgb, 0.095f),
         surfaceContainerLowest = Color.Black,
-        outline = Color(0xFFE65100),
-        outlineVariant = Color(0xFF5C3300),
+        outline = blendSrgb(blackArgb, primaryArgb, 0.62f),
+        outlineVariant = blendSrgb(blackArgb, primaryArgb, 0.34f),
         scrim = Color.Black,
-        error = Color(0xFFFF6D00),
+        error = palette.primaryColor,
         onError = Color.Black,
-        errorContainer = Color(0xFF472A00),
-        onErrorContainer = Color(0xFFFFE082),
+        errorContainer = secondaryContainer,
+        onErrorContainer = onPrimaryContainer,
         background = Color.Black,
-        onBackground = Color(0xFFFFCC80)
-    )
-
-    BallisticNightVisionPalette.CYAN -> darkColorScheme(
-        primary = Color(0xFF00E5FF),
-        onPrimary = Color.Black,
-        primaryContainer = Color(0xFF00323A),
-        onPrimaryContainer = Color(0xFFB2EBF2),
-        inversePrimary = Color(0xFF84FFFF),
-        secondary = Color(0xFF84FFFF),
-        onSecondary = Color.Black,
-        secondaryContainer = Color(0xFF003D47),
-        onSecondaryContainer = Color(0xFFB2EBF2),
-        tertiary = Color(0xFF00E5FF),
-        onTertiary = Color.Black,
-        tertiaryContainer = Color(0xFF00323A),
-        onTertiaryContainer = Color(0xFFB2EBF2),
-        surface = Color(0xFF00090A),
-        onSurface = Color(0xFF80DEEA),
-        surfaceVariant = Color(0xFF001C1F),
-        onSurfaceVariant = Color(0xFFB2EBF2),
-        surfaceTint = Color(0xFF00E5FF),
-        inverseSurface = Color(0xFF00282E),
-        inverseOnSurface = Color(0xFFB2EBF2),
-        surfaceBright = Color(0xFF00323A),
-        surfaceDim = Color(0xFF000506),
-        surfaceContainer = Color(0xFF001316),
-        surfaceContainerHigh = Color(0xFF001E22),
-        surfaceContainerHighest = Color(0xFF00282E),
-        surfaceContainerLow = Color(0xFF000E10),
-        surfaceContainerLowest = Color.Black,
-        outline = Color(0xFF00838F),
-        outlineVariant = Color(0xFF004D56),
-        scrim = Color.Black,
-        error = Color(0xFF40C4FF),
-        onError = Color.Black,
-        errorContainer = Color(0xFF003D47),
-        onErrorContainer = Color(0xFFB2EBF2),
-        background = Color.Black,
-        onBackground = Color(0xFF80DEEA)
+        onBackground = onSurface
     )
 }
 
 fun ballisticNightVisionGradientColors(
     palette: BallisticNightVisionPalette = BallisticNightVisionPalette.RED
-): GradientColors = when (palette) {
-    BallisticNightVisionPalette.RED -> GradientColors(
+): GradientColors {
+    val primaryArgb = palette.primaryColor.toArgb()
+    val blackArgb = 0xFF000000.toInt()
+    return GradientColors(
         top = Color.Black,
-        bottom = Color(0xFF0A0002),
-        container = Color(0xFF140005)
-    )
-    BallisticNightVisionPalette.GREEN -> GradientColors(
-        top = Color.Black,
-        bottom = Color(0xFF000A03),
-        container = Color(0xFF001407)
-    )
-    BallisticNightVisionPalette.AMBER -> GradientColors(
-        top = Color.Black,
-        bottom = Color(0xFF0A0600),
-        container = Color(0xFF140D00)
-    )
-    BallisticNightVisionPalette.CYAN -> GradientColors(
-        top = Color.Black,
-        bottom = Color(0xFF00090A),
-        container = Color(0xFF001316)
+        bottom = blendSrgb(blackArgb, primaryArgb, 0.075f),
+        container = blendSrgb(blackArgb, primaryArgb, 0.12f)
     )
 }
 

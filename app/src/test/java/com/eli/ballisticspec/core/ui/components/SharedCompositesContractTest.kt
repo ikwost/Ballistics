@@ -4,15 +4,21 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.eli.ballisticspec.core.model.DotColorPreset
@@ -218,20 +224,21 @@ class SharedCompositesContractTest {
         }
 
         composeTestRule.onNodeWithText("Night Vision Color").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Red").assertIsSelected()
-        for ((color, label) in listOf(
-            NightVisionColor.AMBER to "Amber",
-            NightVisionColor.GREEN to "Green",
-            NightVisionColor.CYAN to "Cyan",
-            NightVisionColor.RED to "Red"
-        )) {
-            composeTestRule.onNodeWithText(label).assertIsDisplayed().performClick()
+        composeTestRule.onAllNodes(
+            SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)
+        ).assertCountEquals(0)
+        composeTestRule.onNodeWithText("Red").assertDoesNotExist()
+        composeTestRule.onNodeWithText("Green").assertDoesNotExist()
+
+        val expectedSweep = NightVisionColor.entries.drop(1) + NightVisionColor.RED
+        for (color in expectedSweep) {
+            val targetIndex = NightVisionColor.entries.indexOf(color).toFloat()
+            composeTestRule.onNodeWithContentDescription("Night Vision Color")
+                .assertIsDisplayed()
+                .performSemanticsAction(SemanticsActions.SetProgress) { it(targetIndex) }
             composeTestRule.waitForIdle()
             assertEquals(color, selected.value)
         }
-        assertEquals(
-            listOf(NightVisionColor.AMBER, NightVisionColor.GREEN, NightVisionColor.CYAN, NightVisionColor.RED),
-            selections
-        )
+        assertEquals(expectedSweep, selections)
     }
 }

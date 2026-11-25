@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "comparison_base": "5e0dc98479eb0cdf48c95948ff66d99d6c275bce",
-  "review": "Add app-wide Night Vision theme mode with 4 phosphor color options in Settings, adapt secondary target/chart surfaces, unify Sniper Mode under the app-wide theme (removing its local Night Vision toggle), add 75-locale string parity and targeted tests, and sync OKF contracts.",
+  "review": "Add app-wide Night Vision theme mode with 22 spectrum-ordered Night Vision color options via a slider-only picker in Settings, adapt secondary target/chart surfaces, unify Sniper Mode under the app-wide theme (removing its local Night Vision toggle), add 75-locale string parity and targeted tests, and sync OKF contracts.",
   "groups": [
     {
       "paths": [
@@ -44,7 +44,7 @@
         "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/DigitalCoachBanner.kt",
         "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetDispersionMetricsGrid.kt"
       ],
-      "reason": "Parameterize Night Vision ColorSchemes/gradients in :core:designsystem, add LocalNightVisionActive and BallisticNightVisionColorSlider, make BallisticSpecSegmentedControl 2-line auto-sizing, and adapt chart/target secondary surfaces for Night Vision.",
+      "reason": "Parameterize 22 Night Vision ColorSchemes/gradients in :core:designsystem, add LocalNightVisionActive and slider-only BallisticNightVisionColorSlider, make BallisticSpecSegmentedControl 2-line auto-sizing, and adapt chart/target secondary surfaces for Night Vision.",
       "checks": [
         "contract-review",
         "docs",
@@ -52,7 +52,7 @@
         "manual-review"
       ],
       "application": {
-        "rationale": "Verified all 4 Night Vision palettes, gradients, LocalNightVisionActive, slider selection, chart cache retention, and auto-resize semantics.",
+        "rationale": "Verified all 22 Night Vision palettes, gradients, LocalNightVisionActive, slider selection without preset buttons, chart cache retention, and auto-resize semantics.",
         "named_tests": [
           "BallisticNightVisionThemeTest",
           "SharedCompositesContractTest",
@@ -69,7 +69,7 @@
       "paths": [
         "core/common/src/main/res/values*/strings.xml"
       ],
-      "reason": "Add localized Night Vision theme and color keys across all 75 strings.xml files (preserving en-rGB Colour and alias pairs) and remove unused sniper_toggle_night_vision_cd.",
+      "reason": "Add localized Night Vision theme and color slider title keys across all 75 strings.xml files and remove unused sniper_toggle_night_vision_cd.",
       "checks": [
         "contract-review",
         "docs",

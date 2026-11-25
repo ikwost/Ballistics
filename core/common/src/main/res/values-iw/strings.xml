@@ -1230,8 +1230,4 @@
     <string name="action_dismiss">סגור</string>
     <string name="theme_night_vision">ראיית לילה</string>
     <string name="night_vision_color_title">צבע ראיית לילה</string>
-    <string name="night_vision_color_red">אדום</string>
-    <string name="night_vision_color_amber">ענבר</string>
-    <string name="night_vision_color_green">ירוק</string>
-    <string name="night_vision_color_cyan">ציאן</string>
 </resources>

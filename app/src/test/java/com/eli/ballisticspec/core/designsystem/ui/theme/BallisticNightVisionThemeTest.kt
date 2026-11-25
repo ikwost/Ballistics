@@ -58,6 +58,9 @@ class BallisticNightVisionThemeTest {
         val capturedByColor = mutableMapOf<NightVisionColor, ColorScheme>()
         val capturedGradients = mutableMapOf<NightVisionColor, GradientColors>()
 
+        assertEquals(22, NightVisionColor.entries.size)
+        assertEquals(NightVisionColor.entries.size, BallisticNightVisionPalette.entries.size)
+
         for (color in NightVisionColor.entries) {
             composeRule.runOnIdle {
                 isNightVision = true
@@ -87,7 +90,31 @@ class BallisticNightVisionThemeTest {
             assertEquals(scheme.primary, scheme.surfaceTint)
             assertEquals(Color.Black, scheme.scrim)
 
-            // Verify WCAG >= 4.5:1 contrast on inverse and bright/dim surface pairs
+            // Verify WCAG >= 4.5:1 contrast across core, container, surface, and inverse slots
+            assertTrue(
+                "onPrimary/primary contrast < 4.5:1 for $color",
+                contrastRatio(scheme.onPrimary, scheme.primary) >= 4.5f
+            )
+            assertTrue(
+                "onSecondary/secondary contrast < 4.5:1 for $color",
+                contrastRatio(scheme.onSecondary, scheme.secondary) >= 4.5f
+            )
+            assertTrue(
+                "onPrimaryContainer/primaryContainer contrast < 4.5:1 for $color",
+                contrastRatio(scheme.onPrimaryContainer, scheme.primaryContainer) >= 4.5f
+            )
+            assertTrue(
+                "onPrimaryContainer/secondaryContainer contrast < 4.5:1 for $color",
+                contrastRatio(scheme.onPrimaryContainer, scheme.secondaryContainer) >= 4.5f
+            )
+            assertTrue(
+                "onSurface/surface contrast < 4.5:1 for $color",
+                contrastRatio(scheme.onSurface, scheme.surface) >= 4.5f
+            )
+            assertTrue(
+                "onSurfaceVariant/surfaceVariant contrast < 4.5:1 for $color",
+                contrastRatio(scheme.onSurfaceVariant, scheme.surfaceVariant) >= 4.5f
+            )
             assertTrue(
                 "inverseOnSurface/inverseSurface contrast < 4.5:1 for $color",
                 contrastRatio(scheme.inverseOnSurface, scheme.inverseSurface) >= 4.5f

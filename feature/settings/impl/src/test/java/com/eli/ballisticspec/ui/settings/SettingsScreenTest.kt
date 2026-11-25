@@ -9,11 +9,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -153,37 +157,49 @@ class SettingsScreenTest {
 
         // Hidden while DARK is selected
         composeTestRule.onNodeWithText(nvColorTitle).assertDoesNotExist()
+        composeTestRule.onNodeWithContentDescription(nvColorTitle).assertDoesNotExist()
+        val radioCountBeforeNightVision = composeTestRule.onAllNodes(
+            SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)
+        ).fetchSemanticsNodes().size
 
-        // Select NIGHT_VISION -> color picker appears with all color options
+        // Select NIGHT_VISION -> gradient color slider appears without adding any button/chip options
         composeTestRule.onNodeWithText(nvLabel).performClick()
         composeTestRule.waitForIdle()
         composeTestRule.onNodeWithText(nvColorTitle).assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription(nvColorTitle).assertIsDisplayed()
+        composeTestRule.onAllNodes(
+            SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)
+        ).assertCountEquals(radioCountBeforeNightVision)
         assertEquals(ThemeMode.NIGHT_VISION, settingsState.themeMode)
 
-        val expectedPairs = listOf(
-            NightVisionColor.RED to context.getString(R.string.night_vision_color_red),
-            NightVisionColor.AMBER to context.getString(R.string.night_vision_color_amber),
-            NightVisionColor.GREEN to context.getString(R.string.night_vision_color_green),
-            NightVisionColor.CYAN to context.getString(R.string.night_vision_color_cyan)
+        val sliderSweep = listOf(
+            NightVisionColor.ORANGE,
+            NightVisionColor.GREEN,
+            NightVisionColor.CYAN,
+            NightVisionColor.VIOLET,
+            NightVisionColor.WHITE_PHOSPHOR
         )
-        for ((color, label) in expectedPairs) {
-            composeTestRule.onNodeWithText(label).assertIsDisplayed().performClick()
+        for (color in sliderSweep) {
+            val targetIndex = NightVisionColor.entries.indexOf(color).toFloat()
+            composeTestRule.onNodeWithContentDescription(nvColorTitle)
+                .performSemanticsAction(SemanticsActions.SetProgress) { it(targetIndex) }
             composeTestRule.waitForIdle()
             assertEquals(color, settingsState.nightVisionColor)
-            composeTestRule.onNodeWithText(label).assertIsSelected()
         }
 
-        // Switching to LIGHT or SYSTEM hides the Night Vision color picker
+        // Switching to LIGHT or SYSTEM hides the Night Vision color slider
         composeTestRule.onNodeWithText(context.getString(R.string.theme_light)).performClick()
         composeTestRule.waitForIdle()
         composeTestRule.onNodeWithText(nvColorTitle).assertDoesNotExist()
+        composeTestRule.onNodeWithContentDescription(nvColorTitle).assertDoesNotExist()
 
         composeTestRule.onNodeWithText(context.getString(R.string.theme_system)).performClick()
         composeTestRule.waitForIdle()
         composeTestRule.onNodeWithText(nvColorTitle).assertDoesNotExist()
+        composeTestRule.onNodeWithContentDescription(nvColorTitle).assertDoesNotExist()
 
         assertTrue(dispatched.contains(SettingsUiAction.SelectThemeMode(ThemeMode.NIGHT_VISION)))
-        assertTrue(dispatched.contains(SettingsUiAction.SelectNightVisionColor(NightVisionColor.CYAN)))
+        assertTrue(dispatched.contains(SettingsUiAction.SelectNightVisionColor(NightVisionColor.WHITE_PHOSPHOR)))
     }
 
     @Test
@@ -211,19 +227,20 @@ class SettingsScreenTest {
             context.getString(R.string.theme_light),
             context.getString(R.string.theme_dark),
             context.getString(R.string.theme_night_vision),
-            context.getString(R.string.night_vision_color_title),
-            context.getString(R.string.night_vision_color_red),
-            context.getString(R.string.night_vision_color_amber),
-            context.getString(R.string.night_vision_color_green),
-            context.getString(R.string.night_vision_color_cyan)
+            context.getString(R.string.night_vision_color_title)
         ).forEach { label ->
             assertTextHasNoVisualOverflow(label)
+        }
+        composeTestRule.onNodeWithContentDescription(context.getString(R.string.night_vision_color_title))
+            .assertIsDisplayed()
+        listOf("Red", "Amber", "Green", "Cyan").forEach { oldChipLabel ->
+            composeTestRule.onNodeWithText(oldChipLabel).assertDoesNotExist()
         }
     }
 
     @Test
     @Config(qualifiers = "uk")
-    fun `compact 320dp and 2x fontScale renders verbose Ukrainian Night Vision chips without visual overflow`() {
+    fun `compact 320dp and 2x fontScale renders verbose Ukrainian Night Vision selector without visual overflow`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         composeTestRule.setContent {
             CompositionLocalProvider(LocalDensity provides Density(density = 1f, fontScale = 2f)) {
@@ -244,13 +261,12 @@ class SettingsScreenTest {
 
         listOf(
             context.getString(R.string.theme_night_vision),
-            context.getString(R.string.night_vision_color_red),
-            context.getString(R.string.night_vision_color_amber),
-            context.getString(R.string.night_vision_color_green),
-            context.getString(R.string.night_vision_color_cyan)
+            context.getString(R.string.night_vision_color_title)
         ).forEach { label ->
             assertTextHasNoVisualOverflow(label)
         }
+        composeTestRule.onNodeWithContentDescription(context.getString(R.string.night_vision_color_title))
+            .assertIsDisplayed()
     }
 
     private fun assertTextHasNoVisualOverflow(label: String) {

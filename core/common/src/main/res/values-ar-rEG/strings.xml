@@ -1229,8 +1229,4 @@
     <string name="action_dismiss">تجاهل</string>
     <string name="theme_night_vision">الرؤية الليلية</string>
     <string name="night_vision_color_title">لون الرؤية الليلية</string>
-    <string name="night_vision_color_red">أحمر</string>
-    <string name="night_vision_color_amber">كهرماني</string>
-    <string name="night_vision_color_green">أخضر</string>
-    <string name="night_vision_color_cyan">سماوي</string>
 </resources>

@@ -1221,8 +1221,4 @@
     <string name="action_dismiss">Avfärda</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
-    <string name="night_vision_color_red">Red</string>
-    <string name="night_vision_color_amber">Amber</string>
-    <string name="night_vision_color_green">Green</string>
-    <string name="night_vision_color_cyan">Cyan</string>
 </resources>

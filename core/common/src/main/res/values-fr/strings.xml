@@ -1229,8 +1229,4 @@
     <string name="action_dismiss">Fermer</string>
     <string name="theme_night_vision">Vision nocturne</string>
     <string name="night_vision_color_title">Couleur vision nocturne</string>
-    <string name="night_vision_color_red">Rouge</string>
-    <string name="night_vision_color_amber">Ambre</string>
-    <string name="night_vision_color_green">Vert</string>
-    <string name="night_vision_color_cyan">Cyan</string>
 </resources>

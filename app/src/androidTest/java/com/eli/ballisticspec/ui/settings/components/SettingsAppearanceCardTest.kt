@@ -3,10 +3,13 @@ package com.eli.ballisticspec.ui.settings.components
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.eli.ballisticspec.core.model.AppLanguage
 import com.eli.ballisticspec.core.model.NightVisionColor
@@ -49,7 +52,11 @@ class SettingsAppearanceCardTest {
         assertEquals(ThemeMode.NIGHT_VISION, themeMode)
 
         composeTestRule.onNodeWithText("Night Vision Color").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Green").performClick()
+        composeTestRule.onNodeWithText("Green").assertDoesNotExist()
+        composeTestRule.onNodeWithContentDescription("Night Vision Color")
+            .performSemanticsAction(SemanticsActions.SetProgress) {
+                it(NightVisionColor.entries.indexOf(NightVisionColor.GREEN).toFloat())
+            }
         composeTestRule.waitForIdle()
         assertEquals(NightVisionColor.GREEN, selectedNvColor)
 

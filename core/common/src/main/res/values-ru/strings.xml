@@ -1229,8 +1229,4 @@
     <string name="action_dismiss">Закрыть</string>
     <string name="theme_night_vision">Ночной</string>
     <string name="night_vision_color_title">Цвет ночного режима</string>
-    <string name="night_vision_color_red">Красный</string>
-    <string name="night_vision_color_amber">Янтарный</string>
-    <string name="night_vision_color_green">Зелёный</string>
-    <string name="night_vision_color_cyan">Голубой</string>
 </resources>

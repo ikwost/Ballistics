@@ -1221,8 +1221,4 @@
     <string name="action_dismiss">Sluiten</string>
     <string name="theme_night_vision">Nachtzicht</string>
     <string name="night_vision_color_title">Nachtzichtkleur</string>
-    <string name="night_vision_color_red">Rood</string>
-    <string name="night_vision_color_amber">Amber</string>
-    <string name="night_vision_color_green">Groen</string>
-    <string name="night_vision_color_cyan">Cyaan</string>
 </resources>

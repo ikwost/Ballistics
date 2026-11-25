@@ -30,21 +30,28 @@ import kotlin.math.roundToInt
 
 fun NightVisionColor.toDesignSystemPalette(): BallisticNightVisionPalette = when (this) {
     NightVisionColor.RED -> BallisticNightVisionPalette.RED
-    NightVisionColor.GREEN -> BallisticNightVisionPalette.GREEN
+    NightVisionColor.CRIMSON -> BallisticNightVisionPalette.CRIMSON
+    NightVisionColor.CORAL -> BallisticNightVisionPalette.CORAL
+    NightVisionColor.ORANGE -> BallisticNightVisionPalette.ORANGE
+    NightVisionColor.TANGERINE -> BallisticNightVisionPalette.TANGERINE
     NightVisionColor.AMBER -> BallisticNightVisionPalette.AMBER
+    NightVisionColor.GOLD -> BallisticNightVisionPalette.GOLD
+    NightVisionColor.YELLOW -> BallisticNightVisionPalette.YELLOW
+    NightVisionColor.CHARTREUSE -> BallisticNightVisionPalette.CHARTREUSE
+    NightVisionColor.LIME -> BallisticNightVisionPalette.LIME
+    NightVisionColor.GREEN -> BallisticNightVisionPalette.GREEN
+    NightVisionColor.EMERALD -> BallisticNightVisionPalette.EMERALD
+    NightVisionColor.TEAL -> BallisticNightVisionPalette.TEAL
     NightVisionColor.CYAN -> BallisticNightVisionPalette.CYAN
+    NightVisionColor.SKY -> BallisticNightVisionPalette.SKY
+    NightVisionColor.BLUE -> BallisticNightVisionPalette.BLUE
+    NightVisionColor.INDIGO -> BallisticNightVisionPalette.INDIGO
+    NightVisionColor.VIOLET -> BallisticNightVisionPalette.VIOLET
+    NightVisionColor.MAGENTA -> BallisticNightVisionPalette.MAGENTA
+    NightVisionColor.ROSE -> BallisticNightVisionPalette.ROSE
+    NightVisionColor.WARM_WHITE -> BallisticNightVisionPalette.WARM_WHITE
+    NightVisionColor.WHITE_PHOSPHOR -> BallisticNightVisionPalette.WHITE_PHOSPHOR
 }
-
-val NightVisionColor.displayNameRes: Int
-    @StringRes get() = when (this) {
-        NightVisionColor.RED -> R.string.night_vision_color_red
-        NightVisionColor.AMBER -> R.string.night_vision_color_amber
-        NightVisionColor.GREEN -> R.string.night_vision_color_green
-        NightVisionColor.CYAN -> R.string.night_vision_color_cyan
-    }
-
-val NightVisionColor.displayName: String
-    @Composable get() = stringResource(displayNameRes)
 
 val CalibrationDotStyle.displayNameRes: Int
     @StringRes get() = when (this) {
