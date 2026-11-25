@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">Імітувати постріл</string>
     <string name="sniper_hud_title">Тактичний HUD снайпера</string>
     <string name="sniper_navigation_menu_cd">Menu - Тактичний HUD снайпера</string>
-    <string name="sniper_toggle_night_vision_cd">Перемкнути нічне бачення</string>
     <string name="sniper_sensors_weather_cd">Датчики та погода</string>
     <string name="sniper_mission_tools_cd">Тактичні інструменти завдання</string>
     <string name="sniper_collapse_viewer_cd">Згорнути перегляд</string>
@@ -1228,4 +1227,10 @@
     <string name="sniper_empty_solution_hint">Виберіть профіль або введіть коректну дистанцію для розрахунку.</string>
     <string name="action_retry">Повторити</string>
     <string name="action_dismiss">Закрити</string>
+    <string name="theme_night_vision">Нічний</string>
+    <string name="night_vision_color_title">Колір нічного режиму</string>
+    <string name="night_vision_color_red">Червоний</string>
+    <string name="night_vision_color_amber">Бурштиновий</string>
+    <string name="night_vision_color_green">Зелений</string>
+    <string name="night_vision_color_cyan">Блакитний</string>
 </resources>

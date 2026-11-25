@@ -804,7 +804,6 @@
     <string name="sniper_simulate_shot_cd">શોટ અનુકરણ કરો</string>
     <string name="sniper_hud_title">સ્નાઇપર ટેક્ટિકલ HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - સ્નાઇપર ટેક્ટિકલ HUD</string>
-    <string name="sniper_toggle_night_vision_cd">નાઇટ વિઝન મોડ બદલો</string>
     <string name="sniper_sensors_weather_cd">સેન્સર અને હવામાન</string>
     <string name="sniper_mission_tools_cd">ટેક્ટિકલ મિશન સાધનો</string>
     <string name="sniper_collapse_viewer_cd">વ્યૂઅર સંકુચિત કરો</string>
@@ -1212,4 +1211,10 @@
     <string name="sniper_empty_solution_hint">ફાયરિંગ ડેટા ગણવા પ્રોફાઇલ પસંદ કરો અથવા માન્ય અંતર દાખલ કરો.</string>
     <string name="action_retry">ફરી પ્રયાસ કરો</string>
     <string name="action_dismiss">બંધ કરો</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="night_vision_color_red">Red</string>
+    <string name="night_vision_color_amber">Amber</string>
+    <string name="night_vision_color_green">Green</string>
+    <string name="night_vision_color_cyan">Cyan</string>
 </resources>

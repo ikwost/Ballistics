@@ -86,8 +86,18 @@ internal object SniperVisualFixtures {
 }
 
 @Composable
-internal fun SniperVisualScreen(state: SniperUiState, dark: Boolean = false) {
-    BallisticPreviewEnvironment(darkTheme = dark) {
+internal fun SniperVisualScreen(
+    state: SniperUiState,
+    dark: Boolean = false,
+    nightVision: Boolean = false,
+    nightVisionPalette: com.eli.ballisticspec.core.designsystem.ui.theme.BallisticNightVisionPalette =
+        com.eli.ballisticspec.core.designsystem.ui.theme.BallisticNightVisionPalette.RED
+) {
+    BallisticPreviewEnvironment(
+        darkTheme = dark,
+        nightVision = nightVision,
+        nightVisionPalette = nightVisionPalette
+    ) {
         SniperHudScreen(uiState = state, onAction = {}, onNavigateBack = {}, onOpenDrawer = {})
     }
 }
@@ -116,7 +126,11 @@ private fun SniperDensityAltitudeRejectedPreview() = SniperVisualScreen(SniperVi
 
 @Preview(name = "Sniper night vision", widthDp = 360, heightDp = 1100, locale = "en")
 @Composable
-private fun SniperNightVisionPreview() = SniperVisualScreen(SniperVisualFixtures.solved.copy(isNightVisionMode = true), dark = true)
+private fun SniperNightVisionPreview() = SniperVisualScreen(
+    SniperVisualFixtures.solved.copy(themeMode = com.eli.ballisticspec.core.model.ThemeMode.NIGHT_VISION),
+    dark = true,
+    nightVision = true
+)
 
 @Composable
 private fun CountdownPreview(seconds: Int?, running: Boolean) {

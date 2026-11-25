@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticAnimatedCounter
+import com.eli.ballisticspec.core.designsystem.ui.theme.LocalNightVisionActive
 import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.ShotGroup
 import com.eli.ballisticspec.core.model.ShotGroupResult
@@ -90,11 +91,20 @@ internal fun GroupDispersionMetricsGrid(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 if (result.extremeSpreadMOA in 0.01f..1.0f && result.shotCount >= 3) {
+                    val isNightVision = LocalNightVisionActive.current
                     Spacer(modifier = Modifier.width(4.dp))
                     Surface(
                         shape = RoundedCornerShape(4.dp),
-                        color = com.eli.ballisticspec.core.designsystem.ui.theme.SubMoaBadgeContainer,
-                        contentColor = com.eli.ballisticspec.core.designsystem.ui.theme.OnSubMoaBadgeContainer
+                        color = if (isNightVision) {
+                            MaterialTheme.colorScheme.primaryContainer
+                        } else {
+                            com.eli.ballisticspec.core.designsystem.ui.theme.SubMoaBadgeContainer
+                        },
+                        contentColor = if (isNightVision) {
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        } else {
+                            com.eli.ballisticspec.core.designsystem.ui.theme.OnSubMoaBadgeContainer
+                        }
                     ) {
                         Text(
                             text = stringResource(R.string.badge_sub_moa),

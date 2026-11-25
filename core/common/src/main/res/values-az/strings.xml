@@ -821,7 +821,6 @@
     <string name="sniper_simulate_shot_cd">Atışı simulyasiya et</string>
     <string name="sniper_hud_title">Snayperin taktiki HUD-u</string>
     <string name="sniper_navigation_menu_cd">Menu - Snayperin taktiki HUD-u</string>
-    <string name="sniper_toggle_night_vision_cd">Gecə görmə rejimini dəyiş</string>
     <string name="sniper_sensors_weather_cd">Sensorlar və hava</string>
     <string name="sniper_mission_tools_cd">Taktiki missiya alətləri</string>
     <string name="sniper_collapse_viewer_cd">Görünüşü yığ</string>
@@ -1229,4 +1228,10 @@
     <string name="sniper_empty_solution_hint">Atış məlumatını hesablamaq üçün profil seçin və ya düzgün məsafə daxil edin.</string>
     <string name="action_retry">Yenidən cəhd et</string>
     <string name="action_dismiss">Bağla</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="night_vision_color_red">Red</string>
+    <string name="night_vision_color_amber">Amber</string>
+    <string name="night_vision_color_green">Green</string>
+    <string name="night_vision_color_cyan">Cyan</string>
 </resources>

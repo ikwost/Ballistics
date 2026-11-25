@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">Simula sparo</string>
     <string name="sniper_hud_title">HUD tattico da tiratore scelto</string>
     <string name="sniper_navigation_menu_cd">Menu - HUD tattico da tiratore scelto</string>
-    <string name="sniper_toggle_night_vision_cd">Attiva o disattiva la visione notturna</string>
     <string name="sniper_sensors_weather_cd">Sensori e meteo</string>
     <string name="sniper_mission_tools_cd">Strumenti di missione tattica</string>
     <string name="sniper_collapse_viewer_cd">Riduci vista</string>
@@ -1228,4 +1227,10 @@
     <string name="sniper_empty_solution_hint">Seleziona un profilo o inserisci una distanza valida per il calcolo.</string>
     <string name="action_retry">Riprova</string>
     <string name="action_dismiss">Chiudi</string>
+    <string name="theme_night_vision">Visione notturna</string>
+    <string name="night_vision_color_title">Colore visione notturna</string>
+    <string name="night_vision_color_red">Rosso</string>
+    <string name="night_vision_color_amber">Ambra</string>
+    <string name="night_vision_color_green">Verde</string>
+    <string name="night_vision_color_cyan">Ciano</string>
 </resources>

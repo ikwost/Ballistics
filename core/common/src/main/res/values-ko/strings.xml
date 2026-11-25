@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">사격 시뮬레이션</string>
     <string name="sniper_hud_title">저격수 전술 HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - 저격수 전술 HUD</string>
-    <string name="sniper_toggle_night_vision_cd">야간 투시 모드 전환</string>
     <string name="sniper_sensors_weather_cd">센서 및 날씨</string>
     <string name="sniper_mission_tools_cd">전술 임무 도구</string>
     <string name="sniper_collapse_viewer_cd">뷰어 접기</string>
@@ -1228,4 +1227,10 @@
     <string name="sniper_empty_solution_hint">프로필을 선택하거나 유효한 거리를 입력하여 탄도 데이터를 계산하세요.</string>
     <string name="action_retry">다시 시도</string>
     <string name="action_dismiss">닫기</string>
+    <string name="theme_night_vision">야간 투시</string>
+    <string name="night_vision_color_title">야간 투시 색상</string>
+    <string name="night_vision_color_red">빨강</string>
+    <string name="night_vision_color_amber">호박색</string>
+    <string name="night_vision_color_green">초록</string>
+    <string name="night_vision_color_cyan">시안</string>
 </resources>

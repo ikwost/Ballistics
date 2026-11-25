@@ -71,6 +71,7 @@ class SettingsViewModel(
             SettingsUiAction.DismissLanguagePicker -> updateDialogState(SettingsDialogState.None)
             is SettingsUiAction.MessageConsumed -> messageManager.onMessageConsumed(action.messageId)
             is SettingsUiAction.SelectThemeMode -> updateSettings { it.copy(themeMode = action.themeMode) }
+            is SettingsUiAction.SelectNightVisionColor -> updateSettings { it.copy(nightVisionColor = action.color) }
             is SettingsUiAction.SelectLanguage -> {
                 updateSettings { it.copy(language = action.language) }
                 updateDialogState(SettingsDialogState.None)

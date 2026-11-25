@@ -6,7 +6,15 @@ import kotlinx.serialization.json.JsonNames
 
 @Serializable
 enum class ThemeMode {
-    SYSTEM, LIGHT, DARK
+    SYSTEM, LIGHT, DARK, NIGHT_VISION
+}
+
+@Serializable
+enum class NightVisionColor(val hex: Long) {
+    RED(0xFFFF1744),
+    GREEN(0xFF00E676),
+    AMBER(0xFFFFB300),
+    CYAN(0xFF00E5FF)
 }
 
 @Serializable
@@ -258,6 +266,7 @@ enum class TopBarAction(val id: String) {
 @Serializable
 data class UserSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val nightVisionColor: NightVisionColor = NightVisionColor.RED,
     val language: AppLanguage = AppLanguage.SYSTEM,
     val unitSystem: MeasurementUnitSystem = MeasurementUnitSystem.IMPERIAL,
     val scaleUnit: MeasurementUnit = MeasurementUnit.INCHES,

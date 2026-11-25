@@ -160,8 +160,10 @@ fun SettingsScreen(
                 // Section 1: Appearance & Language
                 SettingsAppearanceCard(
                     themeMode = settings.themeMode,
+                    nightVisionColor = settings.nightVisionColor,
                     language = settings.language,
                     onSelectThemeMode = { onAction(SettingsUiAction.SelectThemeMode(it)) },
+                    onSelectNightVisionColor = { onAction(SettingsUiAction.SelectNightVisionColor(it)) },
                     onOpenLanguagePicker = { onAction(SettingsUiAction.ShowLanguagePicker) }
                 )
 

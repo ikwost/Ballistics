@@ -103,7 +103,9 @@ class SniperViewModel(
                             windSpeedUnit = settings.unitPreferences.windSpeedUnit,
                             temperatureUnit = settings.unitPreferences.temperatureUnit,
                             pressureUnit = settings.unitPreferences.pressureUnit,
-                            altitudeUnit = settings.unitPreferences.altitudeUnit
+                            altitudeUnit = settings.unitPreferences.altitudeUnit,
+                            themeMode = settings.themeMode,
+                            nightVisionColor = settings.nightVisionColor
                         )
                         if (isInitialSettingsEmission && isMetric) {
                             val updatedZero = if (current.activeProfile == null &&

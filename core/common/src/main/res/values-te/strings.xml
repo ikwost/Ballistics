@@ -804,7 +804,6 @@
     <string name="sniper_simulate_shot_cd">షాట్‌ను అనుకరించండి</string>
     <string name="sniper_hud_title">స్నిపర్ వ్యూహాత్మక HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - స్నిపర్ వ్యూహాత్మక HUD</string>
-    <string name="sniper_toggle_night_vision_cd">నైట్ విజన్ మోడ్‌ను మార్చండి</string>
     <string name="sniper_sensors_weather_cd">సెన్సార్లు మరియు వాతావరణం</string>
     <string name="sniper_mission_tools_cd">వ్యూహాత్మక మిషన్ సాధనాలు</string>
     <string name="sniper_collapse_viewer_cd">వ్యూయర్‌ను కుదించు</string>
@@ -1212,4 +1211,10 @@
     <string name="sniper_empty_solution_hint">గణించడానికి ప్రొఫైల్ ఎంచుకోండి లేదా సరైన దూరాన్ని నమోదు చేయండి.</string>
     <string name="action_retry">మళ్ళీ ప్రయత్నించండి</string>
     <string name="action_dismiss">మూసివేయండి</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="night_vision_color_red">Red</string>
+    <string name="night_vision_color_amber">Amber</string>
+    <string name="night_vision_color_green">Green</string>
+    <string name="night_vision_color_cyan">Cyan</string>
 </resources>

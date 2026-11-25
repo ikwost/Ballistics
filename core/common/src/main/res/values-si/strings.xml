@@ -821,7 +821,6 @@
     <string name="sniper_simulate_shot_cd">වෙඩි තැබීම අනුකරණය කරන්න</string>
     <string name="sniper_hud_title">ස්නයිපර් උපක්‍රමික HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - ස්නයිපර් උපක්‍රමික HUD</string>
-    <string name="sniper_toggle_night_vision_cd">රාත්‍රී දර්ශන මාදිලිය මාරු කරන්න</string>
     <string name="sniper_sensors_weather_cd">සංවේදක සහ කාලගුණය</string>
     <string name="sniper_mission_tools_cd">උපක්‍රමික මෙහෙයුම් මෙවලම්</string>
     <string name="sniper_collapse_viewer_cd">දසුන හකුළන්න</string>
@@ -1229,4 +1228,10 @@
     <string name="sniper_empty_solution_hint">දත්ත ගණනයට පැතිකඩක් තෝරන්න හෝ වලංගු දුරක් ඇතුළත් කරන්න.</string>
     <string name="action_retry">නැවත උත්සාහ කරන්න</string>
     <string name="action_dismiss">වසන්න</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="night_vision_color_red">Red</string>
+    <string name="night_vision_color_amber">Amber</string>
+    <string name="night_vision_color_green">Green</string>
+    <string name="night_vision_color_cyan">Cyan</string>
 </resources>

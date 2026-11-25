@@ -804,7 +804,6 @@
     <string name="sniper_simulate_shot_cd">Imituoti šūvį</string>
     <string name="sniper_hud_title">Taktinis snaiperio HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - Taktinis snaiperio HUD</string>
-    <string name="sniper_toggle_night_vision_cd">Perjungti naktinį matymą</string>
     <string name="sniper_sensors_weather_cd">Jutikliai ir orai</string>
     <string name="sniper_mission_tools_cd">Taktinės užduoties įrankiai</string>
     <string name="sniper_collapse_viewer_cd">Sutraukti rodinį</string>
@@ -1212,4 +1211,10 @@
     <string name="sniper_empty_solution_hint">Pasirinkite profilį arba įveskite tinkamą atstumą skaičiavimui.</string>
     <string name="action_retry">Bandyti dar kartą</string>
     <string name="action_dismiss">Uždaryti</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="night_vision_color_red">Red</string>
+    <string name="night_vision_color_amber">Amber</string>
+    <string name="night_vision_color_green">Green</string>
+    <string name="night_vision_color_cyan">Cyan</string>
 </resources>

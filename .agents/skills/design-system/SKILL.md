@@ -18,7 +18,7 @@ Read the [OKF contract](../../../docs/architecture/design-system.md) and [agent 
 
 ## Action constraints
 
-- Use shared `MaterialTheme` and `Spacing` tokens; color literals are permitted only in named feature palettes (e.g., `SniperHudTheme`) or marker colors.
+- Use shared `MaterialTheme` and `Spacing` tokens; color literals are permitted only in named feature palettes (e.g., `BallisticNightVisionColorScheme` / `ballisticNightVisionColorScheme`) or marker colors.
 - Search `core/designsystem` and `core/ui` before creating components; extend existing components instead of duplicating in features.
 - No user-visible literal strings in `Text("...")`, `contentDescription`, or `drawText("...")`, including PNG exports (APP-19; CSV headers stay canonical English/ASCII); use `stringResource`/`UiText`.
 - New string keys go to `core/common` and all discovered locales; localization-specialist owns translations.

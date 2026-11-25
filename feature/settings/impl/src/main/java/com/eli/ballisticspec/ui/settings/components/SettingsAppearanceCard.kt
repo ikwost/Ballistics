@@ -1,8 +1,14 @@
 package com.eli.ballisticspec.ui.settings.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
@@ -30,12 +36,19 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSectio
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSegmentedControl
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.model.AppLanguage
+import com.eli.ballisticspec.core.model.NightVisionColor
 import com.eli.ballisticspec.core.model.ThemeMode
+import com.eli.ballisticspec.core.ui.components.BallisticNightVisionColorSlider
 import com.eli.ballisticspec.core.ui.mapper.flagEmoji
 import com.eli.ballisticspec.core.ui.mapper.nativeName
 import kotlinx.collections.immutable.persistentListOf
 
-private val ThemeModes = persistentListOf(ThemeMode.SYSTEM, ThemeMode.LIGHT, ThemeMode.DARK)
+private val ThemeModes = persistentListOf(
+    ThemeMode.SYSTEM,
+    ThemeMode.LIGHT,
+    ThemeMode.DARK,
+    ThemeMode.NIGHT_VISION
+)
 
 @Composable
 fun SettingsAppearanceCard(
@@ -43,7 +56,9 @@ fun SettingsAppearanceCard(
     language: AppLanguage,
     onSelectThemeMode: (ThemeMode) -> Unit,
     onOpenLanguagePicker: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    nightVisionColor: NightVisionColor = NightVisionColor.RED,
+    onSelectNightVisionColor: (NightVisionColor) -> Unit = {}
 ) {
     BallisticSpecSection(
         title = stringResource(R.string.settings_category_appearance),
@@ -68,6 +83,7 @@ fun SettingsAppearanceCard(
                     ThemeMode.SYSTEM -> stringResource(R.string.theme_system)
                     ThemeMode.LIGHT -> stringResource(R.string.theme_light)
                     ThemeMode.DARK -> stringResource(R.string.theme_dark)
+                    ThemeMode.NIGHT_VISION -> stringResource(R.string.theme_night_vision)
                 }
             },
             onItemSelected = { idx ->
@@ -75,6 +91,21 @@ fun SettingsAppearanceCard(
             },
             modifier = Modifier.fillMaxWidth()
         )
+
+        AnimatedVisibility(
+            visible = themeMode == ThemeMode.NIGHT_VISION,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically()
+        ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Spacer(modifier = Modifier.height(12.dp))
+                BallisticNightVisionColorSlider(
+                    title = stringResource(R.string.night_vision_color_title),
+                    selectedColor = nightVisionColor,
+                    onColorSelected = onSelectNightVisionColor
+                )
+            }
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)

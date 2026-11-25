@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">Simuler un tir</string>
     <string name="sniper_hud_title">HUD tactique de tireur d’élite</string>
     <string name="sniper_navigation_menu_cd">Menu - HUD tactique de tireur d’élite</string>
-    <string name="sniper_toggle_night_vision_cd">Basculer le mode vision nocturne</string>
     <string name="sniper_sensors_weather_cd">Capteurs et météo</string>
     <string name="sniper_mission_tools_cd">Outils de mission tactique</string>
     <string name="sniper_collapse_viewer_cd">Réduire la vue</string>
@@ -1228,4 +1227,10 @@
     <string name="sniper_empty_solution_hint">Sélectionnez un profil ou saisissez une distance valide.</string>
     <string name="action_retry">Réessayer</string>
     <string name="action_dismiss">Fermer</string>
+    <string name="theme_night_vision">Vision nocturne</string>
+    <string name="night_vision_color_title">Couleur vision nocturne</string>
+    <string name="night_vision_color_red">Rouge</string>
+    <string name="night_vision_color_amber">Ambre</string>
+    <string name="night_vision_color_green">Vert</string>
+    <string name="night_vision_color_cyan">Cyan</string>
 </resources>

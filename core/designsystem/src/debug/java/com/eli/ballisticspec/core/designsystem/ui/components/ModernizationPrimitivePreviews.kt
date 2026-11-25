@@ -28,8 +28,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
-import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticNightVisionColorScheme
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticType
 
 /** Pairwise fixtures: all required widths, theme modes, font scales and reading directions. */
@@ -246,13 +246,11 @@ private fun ShortLandscapeBottomSheetPreview() {
 @ModernizationPrimitivePreviews
 @Composable
 private fun NightPalettePresentationPreview() {
-    PrimitivePreview {
-        MaterialTheme(colorScheme = BallisticNightVisionColorScheme) {
-            Surface {
-                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    BallisticSpecMetricBadge(text = "+7.0000", unit = stringResource(R.string.unit_meters_label))
-                    BallisticSpecNavigationRow(title = stringResource(R.string.language_label), enabled = true, onClick = {})
-                }
+    BallisticSpecTheme(darkTheme = true, nightVision = true) {
+        Surface {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                BallisticSpecMetricBadge(text = "+7.0000", unit = stringResource(R.string.unit_meters_label))
+                BallisticSpecNavigationRow(title = stringResource(R.string.language_label), enabled = true, onClick = {})
             }
         }
     }

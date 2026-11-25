@@ -182,7 +182,6 @@ internal fun SniperViewModel.handleEnvironmentAction(action: SniperUiAction): Bo
             }
             return true
         }
-        is SniperUiAction.ToggleNightVision -> { _uiState.update { it.copy(isNightVisionMode = !it.isNightVisionMode) }; return true }
         is SniperUiAction.CycleReticleIllumination -> { _uiState.update { it.copy(reticleIlluminationMode = action.mode) }; return true }
         is SniperUiAction.SetMillingDialogVisible -> { _uiState.update { it.copy(showMillingDialog = action.visible) }; return true }
         is SniperUiAction.SetTruingDialogVisible -> { _uiState.update { it.copy(showTruingDialog = action.visible) }; return true }

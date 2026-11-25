@@ -804,7 +804,6 @@
     <string name="sniper_simulate_shot_cd">ഷോട്ട് അനുകരിക്കുക</string>
     <string name="sniper_hud_title">സ്നൈപ്പർ തന്ത്രപരമായ HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - സ്നൈപ്പർ തന്ത്രപരമായ HUD</string>
-    <string name="sniper_toggle_night_vision_cd">നൈറ്റ് വിഷൻ മോഡ് മാറ്റുക</string>
     <string name="sniper_sensors_weather_cd">സെൻസറുകളും കാലാവസ്ഥയും</string>
     <string name="sniper_mission_tools_cd">തന്ത്രപരമായ മിഷൻ ഉപകരണങ്ങൾ</string>
     <string name="sniper_collapse_viewer_cd">കാഴ്ച ചുരുക്കുക</string>
@@ -1212,4 +1211,10 @@
     <string name="sniper_empty_solution_hint">ഡാറ്റ കണക്കാക്കാൻ പ്രൊഫൈൽ തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ സാധുവായ ദൂരം നൽകുക.</string>
     <string name="action_retry">വീണ്ടും ശ്രമിക്കുക</string>
     <string name="action_dismiss">അടയ്ക്കുക</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="night_vision_color_red">Red</string>
+    <string name="night_vision_color_amber">Amber</string>
+    <string name="night_vision_color_green">Green</string>
+    <string name="night_vision_color_cyan">Cyan</string>
 </resources>

@@ -22,7 +22,8 @@ import java.util.Locale
 @Config(sdk = [34])
 class OfflineFirstUserSettingsPersistenceTest {
     private fun nondefaultSettings() = UserSettings(
-        themeMode = ThemeMode.DARK, language = AppLanguage.ARABIC_SOUTH_LEVANTINE,
+        themeMode = ThemeMode.NIGHT_VISION, nightVisionColor = NightVisionColor.CYAN,
+        language = AppLanguage.ARABIC_SOUTH_LEVANTINE,
         unitSystem = MeasurementUnitSystem.METRIC, scaleUnit = MeasurementUnit.INCHES,
         distanceUnit = DistanceUnit.METERS, turretIncrement = TurretIncrement.MOA_EIGHTH,
         velocityUnit = VelocityUnit.METERS_PER_SECOND, bulletWeightUnit = BulletWeightUnit.GRAMS,
@@ -116,5 +117,28 @@ class OfflineFirstUserSettingsPersistenceTest {
             repo.updateSettings { it.copy(themeMode = ThemeMode.LIGHT, defaultParTimeMillis = 2345) }
         }
         open(file) { repo -> assertEquals(updated, repo.userSettings.first()) }
+    }
+
+    @Test fun allNightVisionColorsAndThemeModesSurviveRecreation() = settingsFile { file ->
+        for (color in NightVisionColor.entries) {
+            open(file) { repo ->
+                repo.updateSettings {
+                    it.copy(themeMode = ThemeMode.NIGHT_VISION, nightVisionColor = color)
+                }
+            }
+            open(file) { repo ->
+                val loaded = repo.userSettings.first()
+                assertEquals(ThemeMode.NIGHT_VISION, loaded.themeMode)
+                assertEquals(color, loaded.nightVisionColor)
+            }
+        }
+        for (mode in ThemeMode.entries) {
+            open(file) { repo ->
+                repo.updateSettings { it.copy(themeMode = mode) }
+            }
+            open(file) { repo ->
+                assertEquals(mode, repo.userSettings.first().themeMode)
+            }
+        }
     }
 }

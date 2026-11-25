@@ -812,7 +812,6 @@
     <string name="sniper_simulate_shot_cd">গুলি চালানোর অনুকরণ করুন</string>
     <string name="sniper_hud_title">স্নাইপার ট্যাকটিক্যাল HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - স্নাইপার ট্যাকটিক্যাল HUD</string>
-    <string name="sniper_toggle_night_vision_cd">নাইট ভিশন মোড টগল করুন</string>
     <string name="sniper_sensors_weather_cd">সেন্সর এবং আবহাওয়া</string>
     <string name="sniper_mission_tools_cd">ট্যাকটিক্যাল মিশন টুলস</string>
     <string name="sniper_collapse_viewer_cd">ভিউয়ার সংকুচিত করুন</string>
@@ -1220,4 +1219,10 @@
     <string name="sniper_empty_solution_hint">ফায়ারিং ডেটা গণনার জন্য একটি প্রোফাইল নির্বাচন করুন বা বৈধ দূরত্ব লিখুন।</string>
     <string name="action_retry">আবার চেষ্টা করুন</string>
     <string name="action_dismiss">বাতিল করুন</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="night_vision_color_red">Red</string>
+    <string name="night_vision_color_amber">Amber</string>
+    <string name="night_vision_color_green">Green</string>
+    <string name="night_vision_color_cyan">Cyan</string>
 </resources>

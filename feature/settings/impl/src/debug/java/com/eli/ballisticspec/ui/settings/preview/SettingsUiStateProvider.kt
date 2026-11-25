@@ -24,7 +24,14 @@ class SettingsUiStateProvider : PreviewParameterProvider<SettingsUiState> {
                 themeMode = ThemeMode.LIGHT
             )
         ),
-        // S4: Reset Confirmation Dialog Active
+        // S4: Night Vision Mode (Green Phosphor)
+        SettingsPreviewFixtures.defaults.copy(
+            userSettings = SettingsPreviewFixtures.defaults.userSettings.copy(
+                themeMode = ThemeMode.NIGHT_VISION,
+                nightVisionColor = com.eli.ballisticspec.core.model.NightVisionColor.GREEN
+            )
+        ),
+        // S5: Reset Confirmation Dialog Active
         SettingsPreviewFixtures.defaults.copy(
             dialogState = SettingsDialogState.ResetConfirmation
         ),

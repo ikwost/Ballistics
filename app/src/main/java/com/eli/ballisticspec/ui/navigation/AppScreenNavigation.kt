@@ -34,7 +34,6 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSnackbarHost
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticMotion
-import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticNightVisionColorScheme
 import com.eli.ballisticspec.core.model.TargetEntry
 import com.eli.ballisticspec.core.ui.AppSnackbarManager
 import com.eli.ballisticspec.core.ui.ObserveUserMessages
@@ -174,17 +173,10 @@ fun AppScreenNavigation(
         appSnackbarManager = appSnackbarManager
     )
 
-    var isSniperNightVisionActive by remember { mutableStateOf(false) }
     var pendingMatchStageTargets by remember { mutableStateOf<List<TargetEntry>?>(null) }
     var pendingMatchStageRequestId by remember { mutableLongStateOf(0L) }
-    val appColorScheme = if (currentRoute == AppDestinations.SniperMode && isSniperNightVisionActive) {
-        BallisticNightVisionColorScheme
-    } else {
-        MaterialTheme.colorScheme
-    }
 
-    MaterialTheme(colorScheme = appColorScheme) {
-        AppNavigationDrawer(
+    AppNavigationDrawer(
         drawerState = drawerState,
         currentRoute = currentRoute,
         activeProfile = activeProfile,
@@ -382,7 +374,6 @@ fun AppScreenNavigation(
                                     scope.launch { drawerState.open() }
                                 },
                                 isDrawerOpen = drawerState.isOpen || drawerState.targetValue == DrawerValue.Open,
-                                onNightVisionChanged = { isSniperNightVisionActive = it },
                                 pendingStageTargets = pendingMatchStageTargets,
                                 pendingStageRequestId = pendingMatchStageRequestId,
                                 onPendingStageTargetsConsumed = { consumedId ->
@@ -423,7 +414,6 @@ fun AppScreenNavigation(
         )
     }
 }
-    }
 }
 
 internal fun navigateDrawerRoute(

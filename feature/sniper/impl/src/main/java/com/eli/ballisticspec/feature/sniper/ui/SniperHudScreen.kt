@@ -56,7 +56,6 @@ import com.eli.ballisticspec.feature.sniper.ui.components.ReticleChooserDialog
 import com.eli.ballisticspec.feature.sniper.ui.components.SniperHudLandscapeLayout
 import com.eli.ballisticspec.feature.sniper.ui.components.SniperHudPortraitLayout
 import com.eli.ballisticspec.feature.sniper.ui.components.SniperHudTopAppBar
-import com.eli.ballisticspec.feature.sniper.ui.components.SniperNightVisionColorScheme
 import com.eli.ballisticspec.feature.sniper.ui.components.TacticalToolsBottomSheet
 import com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingDialog
 import com.eli.ballisticspec.feature.sniper.ui.components.TrajectoryTruingDialog
@@ -70,7 +69,6 @@ fun SniperHudRoute(
     onNavigateBack: () -> Unit,
     onOpenDrawer: (() -> Unit)? = null,
     isDrawerOpen: Boolean = false,
-    onNightVisionChanged: (Boolean) -> Unit = {},
     pendingStageTargets: List<com.eli.ballisticspec.core.model.TargetEntry>? = null,
     pendingStageRequestId: Long = 0L,
     onPendingStageTargetsConsumed: (Long) -> Unit = {},
@@ -87,13 +85,6 @@ fun SniperHudRoute(
 
     val view = LocalView.current
 
-    LaunchedEffect(uiState.isNightVisionMode) {
-        onNightVisionChanged(uiState.isNightVisionMode)
-    }
-    DisposableEffect(Unit) {
-        onDispose { onNightVisionChanged(false) }
-    }
-
     // Field Wakelock: Keep screen awake while sniper HUD is active
     val context = LocalContext.current
     DisposableEffect(Unit) {
@@ -101,35 +92,6 @@ fun SniperHudRoute(
         window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         onDispose {
             window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        }
-    }
-
-    // Preserve light status & navigation bar icons over Night Vision dark backdrop
-    DisposableEffect(uiState.isNightVisionMode) {
-        if (!view.isInEditMode) {
-            var unwrappedContext = view.context
-            while (unwrappedContext is android.content.ContextWrapper) {
-                if (unwrappedContext is Activity) break
-                unwrappedContext = unwrappedContext.baseContext
-            }
-            val window = (unwrappedContext as? Activity)?.window
-            if (window != null) {
-                val insetsController = androidx.core.view.WindowCompat.getInsetsController(window, view)
-                val prevLightStatus = insetsController.isAppearanceLightStatusBars
-                val prevLightNav = insetsController.isAppearanceLightNavigationBars
-                if (uiState.isNightVisionMode) {
-                    insetsController.isAppearanceLightStatusBars = false
-                    insetsController.isAppearanceLightNavigationBars = false
-                }
-                onDispose {
-                    insetsController.isAppearanceLightStatusBars = prevLightStatus
-                    insetsController.isAppearanceLightNavigationBars = prevLightNav
-                }
-            } else {
-                onDispose {}
-            }
-        } else {
-            onDispose {}
         }
     }
 
@@ -208,24 +170,19 @@ fun SniperHudScreen(
         onAction(SniperUiAction.ToggleViewerExpanded)
     }
 
-    MaterialTheme(
-        colorScheme = if (uiState.isNightVisionMode) SniperNightVisionColorScheme else MaterialTheme.colorScheme
-    ) {
-        Scaffold(
-            modifier = modifier.fillMaxSize(),
-            topBar = {
-                SniperHudTopAppBar(
-                    activeProfileTitle = uiState.activeProfile?.title ?: stringResource(R.string.sniper_default_profile),
-                    isNightVisionMode = uiState.isNightVisionMode,
-                    isSensorLocked = uiState.isSensorLocked,
-                    onNavigateBack = onNavigateBack,
-                    onOpenDrawer = onOpenDrawer,
-                    onToggleNightVision = { onAction(SniperUiAction.ToggleNightVision) },
-                    onOpenAtmosphereSheet = { showAtmosphericSheet = true },
-                    onOpenTacticalToolsSheet = { showTacticalToolsSheet = true }
-                )
-            }
-        ) { innerPadding ->
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        topBar = {
+            SniperHudTopAppBar(
+                activeProfileTitle = uiState.activeProfile?.title ?: stringResource(R.string.sniper_default_profile),
+                isSensorLocked = uiState.isSensorLocked,
+                onNavigateBack = onNavigateBack,
+                onOpenDrawer = onOpenDrawer,
+                onOpenAtmosphereSheet = { showAtmosphericSheet = true },
+                onOpenTacticalToolsSheet = { showTacticalToolsSheet = true }
+            )
+        }
+    ) { innerPadding ->
             androidx.compose.foundation.layout.BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxSize()
@@ -606,5 +563,4 @@ fun SniperHudScreen(
                 )
             }
         }
-    }
 }

@@ -812,7 +812,6 @@
     <string name="sniper_simulate_shot_cd">จำลองการยิง</string>
     <string name="sniper_hud_title">HUD ยุทธวิธีพลซุ่มยิง</string>
     <string name="sniper_navigation_menu_cd">Menu - HUD ยุทธวิธีพลซุ่มยิง</string>
-    <string name="sniper_toggle_night_vision_cd">สลับโหมดมองกลางคืน</string>
     <string name="sniper_sensors_weather_cd">เซ็นเซอร์และสภาพอากาศ</string>
     <string name="sniper_mission_tools_cd">เครื่องมือภารกิจยุทธวิธี</string>
     <string name="sniper_collapse_viewer_cd">ย่อมุมมอง</string>
@@ -1220,4 +1219,10 @@
     <string name="sniper_empty_solution_hint">เลือกโปรไฟล์หรือกรอกระยะทางที่ถูกต้องเพื่อคำนวณ</string>
     <string name="action_retry">ลองอีกครั้ง</string>
     <string name="action_dismiss">ปิด</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="night_vision_color_red">Red</string>
+    <string name="night_vision_color_amber">Amber</string>
+    <string name="night_vision_color_green">Green</string>
+    <string name="night_vision_color_cyan">Cyan</string>
 </resources>

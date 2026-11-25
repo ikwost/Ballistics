@@ -40,6 +40,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.LocalNightVisionActive
 import com.eli.ballisticspec.core.model.DotColorPreset
 import kotlin.math.roundToInt
 
@@ -71,6 +72,7 @@ fun BallisticDotColorGradientSlider(
 ) {
     val haptic = LocalHapticFeedback.current
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val isNightVisionActive = LocalNightVisionActive.current
 
     val targetIndex = remember(selectedColor) {
         orderedPresets.indexOf(selectedColor).coerceAtLeast(0).toFloat()
@@ -111,6 +113,11 @@ fun BallisticDotColorGradientSlider(
 
     val nearestPresetIndex = clampedPos.roundToInt().coerceIn(0, orderedPresets.lastIndex)
     val currentPreset = orderedPresets[nearestPresetIndex]
+    val thumbBorderColor = when {
+        currentPreset == DotColorPreset.BRIGHT_WHITE -> MaterialTheme.colorScheme.outline
+        isNightVisionActive -> MaterialTheme.colorScheme.onSurface
+        else -> Color.White
+    }
 
     Column(
         modifier = modifier
@@ -172,7 +179,7 @@ fun BallisticDotColorGradientSlider(
                             .background(animatedColor)
                             .border(
                                 width = 2.5.dp,
-                                color = if (currentPreset == DotColorPreset.BRIGHT_WHITE) MaterialTheme.colorScheme.outline else Color.White,
+                                color = thumbBorderColor,
                                 shape = CircleShape
                             )
                     )

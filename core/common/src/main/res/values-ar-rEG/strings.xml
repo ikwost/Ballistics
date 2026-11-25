@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">محاكاة الطلقة</string>
     <string name="sniper_hud_title">شاشة HUD التكتيكية للقناص</string>
     <string name="sniper_navigation_menu_cd">شاشة HUD التكتيكية للقناص - Menu</string>
-    <string name="sniper_toggle_night_vision_cd">تبديل وضع الرؤية الليلية</string>
     <string name="sniper_sensors_weather_cd">المستشعرات والطقس</string>
     <string name="sniper_mission_tools_cd">أدوات المهام التكتيكية</string>
     <string name="sniper_collapse_viewer_cd">طي العارض</string>
@@ -1228,4 +1227,10 @@
     <string name="sniper_empty_solution_hint">اختر ملف تعريف أو أدخل مسافة صالحة لحساب بيانات الإطلاق.</string>
     <string name="action_retry">إعادة المحاولة</string>
     <string name="action_dismiss">تجاهل</string>
+    <string name="theme_night_vision">الرؤية الليلية</string>
+    <string name="night_vision_color_title">لون الرؤية الليلية</string>
+    <string name="night_vision_color_red">أحمر</string>
+    <string name="night_vision_color_amber">كهرماني</string>
+    <string name="night_vision_color_green">أخضر</string>
+    <string name="night_vision_color_cyan">سماوي</string>
 </resources>

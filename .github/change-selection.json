@@ -1,25 +1,15 @@
 {
   "schema": 1,
-  "comparison_base": "f23d32268e0dd75bc6cb3bbb8b31c7360d9a1b42",
-  "review": "Phase 3 release-grade CI: configure Android Lint baseline in app/build.gradle.kts, generate portable app/lint-baseline.xml, add .github/workflows/release_nightly.yml (lint-and-r8 + weekly/tag/manual full-unit-suite), and sync docs/agent-workflows.md.",
+  "comparison_base": "5e0dc98479eb0cdf48c95948ff66d99d6c275bce",
+  "review": "Add app-wide Night Vision theme mode with 4 phosphor color options in Settings, adapt secondary target/chart surfaces, unify Sniper Mode under the app-wide theme (removing its local Night Vision toggle), add 75-locale string parity and targeted tests, and sync OKF contracts.",
   "groups": [
     {
       "paths": [
-        ".github/workflows/release_nightly.yml"
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsPersistenceTest.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepositoryTest.kt"
       ],
-      "reason": "Add Release & Deep Verification workflow (lint-and-r8 for :app:lintDebug + zero-secret :app:assembleRelease R8 smoke build, plus scheduled/tag/manual full-unit-suite).",
-      "checks": [
-        "docs",
-        "manual-review"
-      ],
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        "app/build.gradle.kts",
-        "app/lint-baseline.xml"
-      ],
-      "reason": "Enable lint baseline and checkDependencies in app/build.gradle.kts and record the 1,561 pre-existing baselined lint findings across :app and dependencies in app/lint-baseline.xml.",
+      "reason": "Add ThemeMode.NIGHT_VISION, NightVisionColor enum, and UserSettings.nightVisionColor with backward-compatible persistence tests.",
       "checks": [
         "contract-review",
         "docs",
@@ -27,24 +17,185 @@
         "manual-review"
       ],
       "application": {
-        "rationale": "Verified locally and in CI via :app:lintDebug and :app:assembleRelease (R8 minification + lintVitalRelease) plus Android CI android-gate.",
+        "rationale": "Verified JSON roundtrip, sparse-JSON default coercion, and reset defaults via OfflineFirstUserSettingsPersistenceTest and OfflineFirstUserSettingsRepositoryTest.",
         "named_tests": [
-          "AllLanguagesStringParityTest",
-          "AppModuleKoinTest",
-          "AppModuleRuntimeGraphTest"
+          "OfflineFirstUserSettingsPersistenceTest",
+          "OfflineFirstUserSettingsRepositoryTest"
         ],
         "scenarios": [
-          "./gradlew :app:lintDebug :app:assembleRelease",
-          "Live Release & Deep Verification lint-and-r8 job"
+          "ThemeMode.NIGHT_VISION and all NightVisionColor values survive DataStore recreation; legacy JSON defaults to NightVisionColor.RED."
         ]
       },
       "deadline": "merge"
     },
     {
       "paths": [
-        "docs/agent-workflows.md"
+        "core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/theme/BallisticNightVisionColorScheme.kt",
+        "core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/theme/BallisticPreviewEnvironment.kt",
+        "core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/theme/Theme.kt",
+        "core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/components/BallisticSpecSegmentedControl.kt",
+        "core/designsystem/src/debug/java/com/eli/ballisticspec/core/designsystem/ui/components/ModernizationPrimitivePreviews.kt",
+        "core/designsystem/src/debug/java/com/eli/ballisticspec/core/designsystem/ui/components/SegmentedControlReadinessPreviews.kt",
+        "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/BallisticDotColorGradientSlider.kt",
+        "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/BallisticNightVisionColorSlider.kt",
+        "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/chart/BallisticTrajectoryChart.kt",
+        "core/ui/src/main/java/com/eli/ballisticspec/core/ui/mapper/UnitAndSettingsMappers.kt",
+        "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/BallisticArcBanner.kt",
+        "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/DigitalCoachBanner.kt",
+        "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/components/TargetDispersionMetricsGrid.kt"
       ],
-      "reason": "Document Release & Deep Verification workflow (release_nightly.yml) alongside Verify Documentation and Android CI.",
+      "reason": "Parameterize Night Vision ColorSchemes/gradients in :core:designsystem, add LocalNightVisionActive and BallisticNightVisionColorSlider, make BallisticSpecSegmentedControl 2-line auto-sizing, and adapt chart/target secondary surfaces for Night Vision.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "application-selection",
+        "manual-review"
+      ],
+      "application": {
+        "rationale": "Verified all 4 Night Vision palettes, gradients, LocalNightVisionActive, slider selection, chart cache retention, and auto-resize semantics.",
+        "named_tests": [
+          "BallisticNightVisionThemeTest",
+          "SharedCompositesContractTest",
+          "BallisticSpecAutoResizeTextContractTest",
+          "BallisticTrajectoryChartCacheRetentionTest"
+        ],
+        "scenarios": [
+          "Selecting each NightVisionColor updates MaterialTheme.colorScheme, LocalGradientColors, LocalBackgroundTheme, and LocalNightVisionActive."
+        ]
+      },
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "core/common/src/main/res/values*/strings.xml"
+      ],
+      "reason": "Add localized Night Vision theme and color keys across all 75 strings.xml files (preserving en-rGB Colour and alias pairs) and remove unused sniper_toggle_night_vision_cd.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "strings",
+        "application-selection",
+        "manual-review"
+      ],
+      "application": {
+        "rationale": "Verified 75-file key/signature/alias parity via verify_strings.ps1 and AllLanguagesStringParityTest.",
+        "named_tests": [
+          "AllLanguagesStringParityTest"
+        ],
+        "scenarios": [
+          "verify_strings.ps1"
+        ]
+      },
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsScreen.kt",
+        "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsUiState.kt",
+        "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsViewModel.kt",
+        "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/components/SettingsAppearanceCard.kt",
+        "feature/settings/impl/src/debug/java/com/eli/ballisticspec/ui/settings/preview/SettingsPreviews.kt",
+        "feature/settings/impl/src/debug/java/com/eli/ballisticspec/ui/settings/preview/SettingsUiStateProvider.kt",
+        "feature/settings/impl/src/test/java/com/eli/ballisticspec/ui/settings/SettingsScreenTest.kt",
+        "feature/settings/impl/src/test/java/com/eli/ballisticspec/ui/settings/SettingsViewModelTest.kt"
+      ],
+      "reason": "Expose ThemeMode.NIGHT_VISION and conditional Night Vision color picker in SettingsAppearanceCard, SettingsScreen, and SettingsViewModel.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "application-selection",
+        "manual-review"
+      ],
+      "application": {
+        "rationale": "Verified ViewModel actions/resets and Compose UI conditional visibility of the Night Vision color picker.",
+        "named_tests": [
+          "SettingsViewModelTest",
+          "SettingsScreenTest"
+        ],
+        "scenarios": [
+          "Color selector appears only when ThemeMode.NIGHT_VISION is selected and hides for System/Light/Dark."
+        ]
+      },
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "app/src/main/java/com/eli/ballisticspec/MainActivity.kt",
+        "app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt",
+        "app/src/androidTest/java/com/eli/ballisticspec/ui/settings/components/SettingsAppearanceCardTest.kt",
+        "app/src/test/java/com/eli/ballisticspec/core/designsystem/ui/theme/BallisticNightVisionThemeTest.kt",
+        "app/src/test/java/com/eli/ballisticspec/core/ui/components/SharedCompositesContractTest.kt",
+        "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperHudRuntimeEffectsTest.kt",
+        "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperThemeIntegrationTest.kt"
+      ],
+      "reason": "Wire app-wide Night Vision theme and system bar dark contrast in MainActivity, remove Sniper-only route override in AppScreenNavigation, and add theme/Sniper integration tests.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "application-selection",
+        "manual-review"
+      ],
+      "application": {
+        "rationale": "Verified root graph, deep-link routing, Night Vision theme palettes, and Sniper HUD theme inheritance.",
+        "named_tests": [
+          "AppModuleKoinTest",
+          "AppModuleRuntimeGraphTest",
+          "MainActivityViewModelTest",
+          "BallisticNightVisionThemeTest",
+          "SniperHudRuntimeEffectsTest",
+          "SniperThemeIntegrationTest",
+          "SharedCompositesContractTest"
+        ],
+        "scenarios": [
+          "SniperHudRoute exposes no Night Vision toggle and reflects app-wide ThemeMode and NightVisionColor changes."
+        ]
+      },
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperEnvironmentActionHandler.kt",
+        "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperHudScreen.kt",
+        "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperUiState.kt",
+        "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt",
+        "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperHudTheme.kt",
+        "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperHudTopAppBar.kt",
+        "feature/sniper/impl/src/debug/java/com/eli/ballisticspec/feature/sniper/ui/preview/SniperHudUiStateProvider.kt",
+        "feature/sniper/impl/src/debug/java/com/eli/ballisticspec/feature/sniper/ui/preview/SniperRemediationPreviews.kt",
+        "feature/sniper/impl/src/debug/java/com/eli/ballisticspec/feature/sniper/ui/preview/SniperVisualPreviews.kt",
+        "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModelTest.kt"
+      ],
+      "reason": "Remove Sniper Mode's local Night Vision toggle and theme/window overrides; observe app-wide themeMode and nightVisionColor reactively in SniperViewModel.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "application-selection",
+        "manual-review"
+      ],
+      "application": {
+        "rationale": "Verified reactive SniperViewModel theme tracking, absence of Night Vision toggle, and localized Sniper flows.",
+        "named_tests": [
+          "SniperViewModelTest",
+          "SniperThemeIntegrationTest",
+          "SniperHudRuntimeEffectsTest",
+          "SniperLocalizationFlowTest"
+        ],
+        "scenarios": [
+          "SniperViewModel updates themeMode and nightVisionColor when UserSettingsRepository emits changes."
+        ]
+      },
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        ".agents/skills/design-system/SKILL.md",
+        "docs/architecture/design-system.md",
+        "docs/architecture/implementation-status.md",
+        "docs/architecture/ui-navigation.md",
+        "docs/features/settings-prefs.md",
+        "docs/features/sniper-mode.md"
+      ],
+      "reason": "Sync OKF architecture and feature contracts with app-wide Night Vision theme, Settings color picker, 75-locale string count, and Sniper Mode theme inheritance.",
       "checks": [
         "contract-review",
         "docs",
@@ -56,7 +207,7 @@
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Update comparison_base to merged master (f23d3226) and classify all Phase 3 task-owned files across disjoint groups.",
+      "reason": "Update comparison_base to origin/master (5e0dc984) and classify all changed files across disjoint groups.",
       "checks": [
         "manual-review"
       ],

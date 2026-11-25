@@ -804,7 +804,6 @@
     <string name="sniper_simulate_shot_cd">Simulovať výstrel</string>
     <string name="sniper_hud_title">Taktický HUD ostreľovača</string>
     <string name="sniper_navigation_menu_cd">Menu - Taktický HUD ostreľovača</string>
-    <string name="sniper_toggle_night_vision_cd">Prepnúť nočné videnie</string>
     <string name="sniper_sensors_weather_cd">Senzory a počasie</string>
     <string name="sniper_mission_tools_cd">Nástroje taktickej misie</string>
     <string name="sniper_collapse_viewer_cd">Zbaliť zobrazenie</string>
@@ -1212,4 +1211,10 @@
     <string name="sniper_empty_solution_hint">Vyberte profil alebo zadajte platnú vzdialenosť na výpočet.</string>
     <string name="action_retry">Skúsiť znova</string>
     <string name="action_dismiss">Zavrieť</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="night_vision_color_red">Red</string>
+    <string name="night_vision_color_amber">Amber</string>
+    <string name="night_vision_color_green">Green</string>
+    <string name="night_vision_color_cyan">Cyan</string>
 </resources>

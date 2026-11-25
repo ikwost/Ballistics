@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.eli.ballisticspec.core.common.R
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticNightVisionPalette
 import com.eli.ballisticspec.core.model.AimDotStyle
 import com.eli.ballisticspec.core.model.AmmoTrajectoryPreset
 import com.eli.ballisticspec.core.model.AngularCorrectionUnit
@@ -17,6 +18,7 @@ import com.eli.ballisticspec.core.model.GunTypePreset
 import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
 import com.eli.ballisticspec.core.model.MoaDotStyle
+import com.eli.ballisticspec.core.model.NightVisionColor
 import com.eli.ballisticspec.core.model.RiserPreset
 import com.eli.ballisticspec.core.model.ShotDotStyle
 import com.eli.ballisticspec.core.model.TrajectoryPoint
@@ -25,6 +27,24 @@ import com.eli.ballisticspec.core.model.UnitConverterUtil
 import com.eli.ballisticspec.core.model.deviationUnitSymbol
 import com.eli.ballisticspec.core.model.isMetric
 import kotlin.math.roundToInt
+
+fun NightVisionColor.toDesignSystemPalette(): BallisticNightVisionPalette = when (this) {
+    NightVisionColor.RED -> BallisticNightVisionPalette.RED
+    NightVisionColor.GREEN -> BallisticNightVisionPalette.GREEN
+    NightVisionColor.AMBER -> BallisticNightVisionPalette.AMBER
+    NightVisionColor.CYAN -> BallisticNightVisionPalette.CYAN
+}
+
+val NightVisionColor.displayNameRes: Int
+    @StringRes get() = when (this) {
+        NightVisionColor.RED -> R.string.night_vision_color_red
+        NightVisionColor.AMBER -> R.string.night_vision_color_amber
+        NightVisionColor.GREEN -> R.string.night_vision_color_green
+        NightVisionColor.CYAN -> R.string.night_vision_color_cyan
+    }
+
+val NightVisionColor.displayName: String
+    @Composable get() = stringResource(displayNameRes)
 
 val CalibrationDotStyle.displayNameRes: Int
     @StringRes get() = when (this) {

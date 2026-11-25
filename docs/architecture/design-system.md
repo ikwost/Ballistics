@@ -20,8 +20,9 @@ sources:
   - resource: ../../core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/picker/ParameterExplanation.kt
   - id: chart-format-locale
     resource: ../../core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/chart/BallisticTrajectoryChart.kt
+  - resource: ../../core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/BallisticNightVisionColorSlider.kt
   - resource: ../../feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableExporter.kt
-  - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperHudTheme.kt
+  - resource: ../../core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/theme/BallisticNightVisionColorScheme.kt
   - resource: ../../core/common/src/main/res/values/strings.xml
   - resource: ../../scripts/agent/verify_strings.ps1
 status: stable
@@ -41,8 +42,8 @@ status: stable
 
 ## Components, tokens and strings
 
-- **Modules & Palettes:** `core/designsystem` owns theme tokens (`Theme`, `Color`, `Type`, `Shape`, `Spacing`, `BallisticMotion`, dynamic color) and `BallisticSpec*` base components; `core/ui` owns composite widgets (pickers, wheel picker, bottom sheets, trajectory chart, data grid). Some feature screens still contain raw `dp` or `Color(0x...)` literals; `SniperHudTheme` is an intentional feature palette ([MVI boundaries](mvi-architecture.md)).
-- **Centralized Strings (`APP-19`):** User-facing labels, actions, accessibility descriptions, and PNG export labels belong in `core/common` resources ([Ballistic Table](../features/ballistic-table.md), [implementation status](implementation-status.md)). Discover locale directories and keys dynamically via `verify_strings.ps1` (`75` locale XML files with `1,210` keys as of `2026-11-13`); structural parity does not certify native-human translation quality or rendered layout fit.
+- **Modules & Palettes:** `core/designsystem` owns theme tokens (`Theme`, `Color`, `Type`, `Shape`, `Spacing`, `BallisticMotion`, dynamic color, `BallisticNightVisionColorScheme` / `BallisticNightVisionPalette` for `RED`, `GREEN`, `AMBER`, and `CYAN` Night Vision palettes, and `LocalNightVisionActive`) and `BallisticSpec*` base components (`BallisticSpecSegmentedControl` wraps up to 2 lines with auto-sizing); `core/ui` owns composite widgets (pickers, wheel picker, `BallisticNightVisionColorSlider`, bottom sheets, trajectory chart, data grid). Under active Night Vision (`LocalNightVisionActive`), `BallisticTrajectoryChart` center indicator dots use `surfaceContainerLowest`, and Target banners/badges (`SubMoaBadgeContainer`, `BallisticArcBanner`, `DigitalCoachBanner`) switch to monochromatic `MaterialTheme.colorScheme` tokens; some non-NV feature surfaces still retain intentional photo-contrast or export literals ([MVI boundaries](mvi-architecture.md)).
+- **Centralized Strings (`APP-19`):** User-facing labels, actions, accessibility descriptions, and PNG export labels belong in `core/common` resources ([Ballistic Table](../features/ballistic-table.md), [implementation status](implementation-status.md)). Discover locale directories and keys dynamically via `verify_strings.ps1` (`75` locale XML files with `1,215` keys as of `2026-11-25`); structural parity does not certify native-human translation quality or rendered layout fit.
 
 ### Localization boundaries
 

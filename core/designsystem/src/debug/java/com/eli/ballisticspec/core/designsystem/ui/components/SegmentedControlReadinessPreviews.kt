@@ -39,8 +39,13 @@ private fun ThemeSegments(localeTag: String, dark: Boolean = false) {
         BallisticPreviewEnvironment(darkTheme = dark) {
             Box(Modifier.padding(16.dp)) {
                 BallisticSpecSegmentedControl(
-                    items = persistentListOf(R.string.theme_system, R.string.theme_light, R.string.theme_dark),
-                    selectedIndex = 2,
+                    items = persistentListOf(
+                        R.string.theme_system,
+                        R.string.theme_light,
+                        R.string.theme_dark,
+                        R.string.theme_night_vision
+                    ),
+                    selectedIndex = 3,
                     onItemSelected = {},
                     itemLabel = { stringResource(it) }
                 )

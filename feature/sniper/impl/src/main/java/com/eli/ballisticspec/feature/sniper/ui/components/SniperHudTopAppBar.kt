@@ -9,16 +9,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.NightsStay
 import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -38,11 +35,9 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecAutoRe
 @Composable
 fun SniperHudTopAppBar(
     activeProfileTitle: String,
-    isNightVisionMode: Boolean,
     isSensorLocked: Boolean,
     onNavigateBack: () -> Unit,
     onOpenDrawer: (() -> Unit)?,
-    onToggleNightVision: () -> Unit,
     onOpenAtmosphereSheet: () -> Unit,
     onOpenTacticalToolsSheet: () -> Unit,
     modifier: Modifier = Modifier
@@ -81,16 +76,7 @@ fun SniperHudTopAppBar(
             }
         },
         actions = {
-            // 1. Night Vision Mode 1-Tap Toggle
-            IconButton(onClick = onToggleNightVision) {
-                Icon(
-                    imageVector = if (isNightVisionMode) Icons.Default.NightsStay else Icons.Default.LightMode,
-                    contentDescription = stringResource(R.string.sniper_toggle_night_vision_cd),
-                    tint = if (isNightVisionMode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
-                )
-            }
-
-            // 2. Atmosphere & Sensor Controls Button with Status Dot
+            // 1. Atmosphere & Sensor Controls Button with Status Dot
             IconButton(onClick = onOpenAtmosphereSheet) {
                 Box(contentAlignment = Alignment.TopEnd) {
                     Icon(imageVector = Icons.Default.Sensors, contentDescription = stringResource(R.string.sniper_sensors_weather_cd))
