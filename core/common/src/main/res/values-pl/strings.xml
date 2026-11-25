@@ -819,7 +819,6 @@
     <string name="sniper_simulate_shot_cd">Symuluj strzał</string>
     <string name="sniper_hud_title">Taktyczny HUD snajpera</string>
     <string name="sniper_navigation_menu_cd">Menu - Taktyczny HUD snajpera</string>
-    <string name="sniper_toggle_night_vision_cd">Przełącz tryb noktowizji</string>
     <string name="sniper_sensors_weather_cd">Czujniki i pogoda</string>
     <string name="sniper_mission_tools_cd">Narzędzia misji taktycznej</string>
     <string name="sniper_collapse_viewer_cd">Zwiń widok</string>
@@ -1227,6 +1226,8 @@
     <string name="sniper_empty_solution_hint">Wybierz profil lub wpisz poprawny dystans, aby obliczyć dane.</string>
     <string name="action_retry">Ponów</string>
     <string name="action_dismiss">Zamknij</string>
+    <string name="theme_night_vision">Noktowizja</string>
+    <string name="night_vision_color_title">Kolor noktowizji</string>
     <string name="settings_category_navigation">Uruchamianie i nawigacja</string>
     <string name="keep_screen_on_label">Zawsze włączony ekran</string>
     <string name="keep_screen_on_desc">Zapobiega wygaszaniu ekranu, gdy aplikacja jest na pierwszym planie</string>

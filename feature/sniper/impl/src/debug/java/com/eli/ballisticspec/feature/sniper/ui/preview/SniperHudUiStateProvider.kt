@@ -33,7 +33,10 @@ class SniperHudUiStateProvider : PreviewParameterProvider<SniperUiState> {
             )
         ),
         // S5: Tactical Night Vision Palette (Green on AMOLED Black)
-        SniperVisualFixtures.solved.copy(isNightVisionMode = true),
+        SniperVisualFixtures.solved.copy(
+            themeMode = com.eli.ballisticspec.core.model.ThemeMode.NIGHT_VISION,
+            nightVisionColor = com.eli.ballisticspec.core.model.NightVisionColor.GREEN
+        ),
         // S6: Stage Timer Urgent Countdown (<10s remaining)
         SniperVisualFixtures.solved.copy(stageTimerSecondsRemaining = 7, isStageTimerRunning = true),
         // S7: Out of Bounds / Elevation Solver Envelope Exceeded

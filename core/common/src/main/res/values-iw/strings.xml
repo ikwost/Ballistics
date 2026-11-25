@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">הדמיית ירייה</string>
     <string name="sniper_hud_title">HUD טקטי לצלף</string>
     <string name="sniper_navigation_menu_cd">HUD טקטי לצלף - Menu</string>
-    <string name="sniper_toggle_night_vision_cd">החלפת מצב ראיית לילה</string>
     <string name="sniper_sensors_weather_cd">חיישנים ומזג אוויר</string>
     <string name="sniper_mission_tools_cd">כלי משימה טקטיים</string>
     <string name="sniper_collapse_viewer_cd">כיווץ תצוגה</string>
@@ -1228,6 +1227,8 @@
     <string name="sniper_empty_solution_hint">בחר פרופיל או הזן טווח תקין לחישוב נתוני ירי.</string>
     <string name="action_retry">נסה שוב</string>
     <string name="action_dismiss">סגור</string>
+    <string name="theme_night_vision">ראיית לילה</string>
+    <string name="night_vision_color_title">צבע ראיית לילה</string>
     <string name="settings_category_navigation">הפעלה וניווט</string>
     <string name="keep_screen_on_label">השאר מסך דולק תמיד</string>
     <string name="keep_screen_on_desc">מנע כיבוי אוטומטי של המסך כשהאפליקציה בחזית</string>

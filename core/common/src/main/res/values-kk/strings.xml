@@ -803,7 +803,6 @@
     <string name="sniper_simulate_shot_cd">Атуды модельдеу</string>
     <string name="sniper_hud_title">Мергеннің тактикалық HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - Мергеннің тактикалық HUD</string>
-    <string name="sniper_toggle_night_vision_cd">Түнгі көру режимін қосу</string>
     <string name="sniper_sensors_weather_cd">Сенсорлар мен ауа райы</string>
     <string name="sniper_mission_tools_cd">Тактикалық миссия құралдары</string>
     <string name="sniper_collapse_viewer_cd">Көріністі жию</string>
@@ -1211,6 +1210,8 @@
     <string name="sniper_empty_solution_hint">Ату деректерін есептеу үшін профильді таңдаңыз немесе дұрыс қашықтық енгізіңіз.</string>
     <string name="action_retry">Қайталау</string>
     <string name="action_dismiss">Жабу</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">Іске қосу және навигация</string>
     <string name="keep_screen_on_label">Экранды үнемі қосулы ұстау</string>
     <string name="keep_screen_on_desc">Қолданба алдыңғы планда тұрғанда экранның өшуін болдырмайды</string>

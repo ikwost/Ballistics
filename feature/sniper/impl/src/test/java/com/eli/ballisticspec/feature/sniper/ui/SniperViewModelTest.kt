@@ -794,4 +794,53 @@ class SniperViewModelTest {
         assertEquals(100f, metricViewModel.uiState.value.zeroConditions.zeroDistanceMeters, 0.0001f)
         assertEquals(500f, metricViewModel.uiState.value.targetInput.distanceMeters, 0.0001f)
     }
+
+    @Test
+    fun `app-wide themeMode and nightVisionColor update SniperUiState reactively`() = runTest(testDispatcher) {
+        val settingsFlow = kotlinx.coroutines.flow.MutableStateFlow(
+            com.eli.ballisticspec.core.model.UserSettings(
+                themeMode = com.eli.ballisticspec.core.model.ThemeMode.LIGHT,
+                nightVisionColor = com.eli.ballisticspec.core.model.NightVisionColor.RED
+            )
+        )
+        val userSettingsRepository = object : com.eli.ballisticspec.domain.repository.UserSettingsRepository {
+            override val userSettings = settingsFlow
+            override suspend fun updateSettings(
+                transform: (com.eli.ballisticspec.core.model.UserSettings) -> com.eli.ballisticspec.core.model.UserSettings
+            ) {
+                settingsFlow.value = transform(settingsFlow.value)
+            }
+            override suspend fun resetToDefaults() {
+                settingsFlow.value = com.eli.ballisticspec.core.model.UserSettings()
+            }
+        }
+
+        val reactiveViewModel = SniperViewModel(
+            observeActiveProfileUseCase = observeActiveProfileUseCase,
+            calculateSniperSolutionUseCase = calculateSniperSolutionUseCase,
+            getReticleDefinitionsUseCase = getReticleDefinitionsUseCase,
+            deviceSensorRepository = deviceSensorRepository,
+            fetchOnlineAtmosphericDataUseCase = fetchOnlineAtmosphericDataUseCase,
+            defaultDispatcher = testDispatcher,
+            userSettingsRepository = userSettingsRepository
+        )
+        advanceUntilIdle()
+
+        assertEquals(com.eli.ballisticspec.core.model.ThemeMode.LIGHT, reactiveViewModel.uiState.value.themeMode)
+        assertEquals(com.eli.ballisticspec.core.model.NightVisionColor.RED, reactiveViewModel.uiState.value.nightVisionColor)
+
+        for (color in com.eli.ballisticspec.core.model.NightVisionColor.entries) {
+            settingsFlow.value = settingsFlow.value.copy(
+                themeMode = com.eli.ballisticspec.core.model.ThemeMode.NIGHT_VISION,
+                nightVisionColor = color
+            )
+            advanceUntilIdle()
+            assertEquals(com.eli.ballisticspec.core.model.ThemeMode.NIGHT_VISION, reactiveViewModel.uiState.value.themeMode)
+            assertEquals(color, reactiveViewModel.uiState.value.nightVisionColor)
+        }
+
+        settingsFlow.value = settingsFlow.value.copy(themeMode = com.eli.ballisticspec.core.model.ThemeMode.DARK)
+        advanceUntilIdle()
+        assertEquals(com.eli.ballisticspec.core.model.ThemeMode.DARK, reactiveViewModel.uiState.value.themeMode)
+    }
 }

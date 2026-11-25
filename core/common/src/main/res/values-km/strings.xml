@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">ក្លែងធ្វើការបាញ់</string>
     <string name="sniper_hud_title">HUD យុទ្ធសាស្ត្រអ្នកលបបាញ់</string>
     <string name="sniper_navigation_menu_cd">Menu - HUD យុទ្ធសាស្ត្រអ្នកលបបាញ់</string>
-    <string name="sniper_toggle_night_vision_cd">បិទ/បើកទិដ្ឋភាពពេលយប់</string>
     <string name="sniper_sensors_weather_cd">ឧបករណ៍ចាប់សញ្ញា និងអាកាសធាតុ</string>
     <string name="sniper_mission_tools_cd">ឧបករណ៍បេសកកម្មយុទ្ធសាស្ត្រ</string>
     <string name="sniper_collapse_viewer_cd">បង្រួមទិដ្ឋភាព</string>
@@ -1228,6 +1227,8 @@
     <string name="sniper_empty_solution_hint">ជ្រើសរើសប្រវត្តិរូប ឬបញ្ចូលចម្ងាយត្រឹមត្រូវដើម្បីគណនា។</string>
     <string name="action_retry">ព្យាយាមម្តងទៀត</string>
     <string name="action_dismiss">បិទ</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">ការចាប់ផ្តើម និងការរុករក</string>
     <string name="keep_screen_on_label">រក្សាអេក្រង់ឱ្យបើកជានិច្ច</string>
     <string name="keep_screen_on_desc">ការពារអេក្រង់ពីការរលត់ ខណៈពេលកម្មវិធីស្ថិតនៅផ្ទៃខាងមុខ</string>

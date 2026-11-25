@@ -811,7 +811,6 @@
     <string name="sniper_simulate_shot_cd">Simuler skudd</string>
     <string name="sniper_hud_title">Taktisk skarpskytter-HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - Taktisk skarpskytter-HUD</string>
-    <string name="sniper_toggle_night_vision_cd">Bytt nattsynmodus</string>
     <string name="sniper_sensors_weather_cd">Sensorer og vær</string>
     <string name="sniper_mission_tools_cd">Taktiske oppdragsverktøy</string>
     <string name="sniper_collapse_viewer_cd">Trekk sammen visningen</string>
@@ -1219,6 +1218,8 @@
     <string name="sniper_empty_solution_hint">Velg en profil eller angi en gyldig avstand for å beregne skudddata.</string>
     <string name="action_retry">Prøv igjen</string>
     <string name="action_dismiss">Lukk</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">Oppstart og navigasjon</string>
     <string name="keep_screen_on_label">Hold skjermen alltid på</string>
     <string name="keep_screen_on_desc">Hindrer at skjermen slås av mens appen er i forgrunnen</string>

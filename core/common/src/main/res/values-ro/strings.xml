@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">Simulează focul</string>
     <string name="sniper_hud_title">HUD tactic de lunetist</string>
     <string name="sniper_navigation_menu_cd">Menu - HUD tactic de lunetist</string>
-    <string name="sniper_toggle_night_vision_cd">Comută vederea nocturnă</string>
     <string name="sniper_sensors_weather_cd">Senzori și vreme</string>
     <string name="sniper_mission_tools_cd">Instrumente de misiune tactică</string>
     <string name="sniper_collapse_viewer_cd">Restrânge vizualizarea</string>
@@ -1228,6 +1227,8 @@
     <string name="sniper_empty_solution_hint">Selectați un profil sau introduceți o distanță validă.</string>
     <string name="action_retry">Reîncearcă</string>
     <string name="action_dismiss">Închide</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">Pornire și navigare</string>
     <string name="keep_screen_on_label">Păstrează ecranul mereu aprins</string>
     <string name="keep_screen_on_desc">Previne stingerea ecranului cât timp aplicația este în prim-plan</string>

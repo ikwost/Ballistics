@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">ተኩስ አስመስል</string>
     <string name="sniper_hud_title">የአነጣጣሪ ታክቲካል HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - የአነጣጣሪ ታክቲካል HUD</string>
-    <string name="sniper_toggle_night_vision_cd">የምሽት እይታ ሁነታን ቀይር</string>
     <string name="sniper_sensors_weather_cd">ዳሳሾች እና የአየር ሁኔታ</string>
     <string name="sniper_mission_tools_cd">የታክቲካል ተልዕኮ መሣሪያዎች</string>
     <string name="sniper_collapse_viewer_cd">ዕይታን አሳንስ</string>
@@ -1228,6 +1227,8 @@
     <string name="sniper_empty_solution_hint">የተኩስ መረጃ ለማስላት መገለጫ ይምረጡ ወይም ትክክለኛ ርቀት ያስገቡ።</string>
     <string name="action_retry">እንደገና ሞክር</string>
     <string name="action_dismiss">አሰናብት</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">ጅምር እና አሰሳ</string>
     <string name="keep_screen_on_label">ማያ ገጹን ሁልጊዜ ክፍት አቆይ</string>
     <string name="keep_screen_on_desc">መተግበሪያው ፊት ለፊት ሲሆን ማያ ገጹ እንዳይጠፋ ይከላከላል</string>

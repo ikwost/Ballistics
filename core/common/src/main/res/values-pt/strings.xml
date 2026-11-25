@@ -819,7 +819,6 @@
     <string name="sniper_simulate_shot_cd">Simular disparo</string>
     <string name="sniper_hud_title">HUD tático de atirador de precisão</string>
     <string name="sniper_navigation_menu_cd">Menu - HUD tático de atirador de precisão</string>
-    <string name="sniper_toggle_night_vision_cd">Alternar visão noturna</string>
     <string name="sniper_sensors_weather_cd">Sensores e tempo</string>
     <string name="sniper_mission_tools_cd">Ferramentas de missão tática</string>
     <string name="sniper_collapse_viewer_cd">Recolher visualização</string>
@@ -1227,6 +1226,8 @@
     <string name="sniper_empty_solution_hint">Selecione um perfil ou insira uma distância válida para calcular.</string>
     <string name="action_retry">Tentar novamente</string>
     <string name="action_dismiss">Dispensar</string>
+    <string name="theme_night_vision">Visão noturna</string>
+    <string name="night_vision_color_title">Cor da visão noturna</string>
     <string name="settings_category_navigation">Inicialização e navegação</string>
     <string name="keep_screen_on_label">Manter tela sempre ligada</string>
     <string name="keep_screen_on_desc">Impede que a tela desligue enquanto o app estiver em primeiro plano</string>

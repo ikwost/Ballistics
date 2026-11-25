@@ -811,7 +811,6 @@
     <string name="sniper_simulate_shot_cd">Προσομοίωση βολής</string>
     <string name="sniper_hud_title">Τακτικό HUD ελεύθερου σκοπευτή</string>
     <string name="sniper_navigation_menu_cd">Menu - Τακτικό HUD ελεύθερου σκοπευτή</string>
-    <string name="sniper_toggle_night_vision_cd">Εναλλαγή νυχτερινής όρασης</string>
     <string name="sniper_sensors_weather_cd">Αισθητήρες και καιρός</string>
     <string name="sniper_mission_tools_cd">Εργαλεία τακτικής αποστολής</string>
     <string name="sniper_collapse_viewer_cd">Σύμπτυξη προβολής</string>
@@ -1219,6 +1218,8 @@
     <string name="sniper_empty_solution_hint">Επιλέξτε προφίλ ή εισαγάγετε έγκυρη απόσταση για υπολογισμό.</string>
     <string name="action_retry">Επανάληψη</string>
     <string name="action_dismiss">Απόρριψη</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">Εκκίνηση &amp; Πλοήγηση</string>
     <string name="keep_screen_on_label">Διατήρηση οθόνης πάντα ενεργής</string>
     <string name="keep_screen_on_desc">Αποτρέπει το σβήσιμο της οθόνης όσο η εφαρμογή είναι στο προσκήνιο</string>

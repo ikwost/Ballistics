@@ -803,7 +803,6 @@
     <string name="sniper_simulate_shot_cd">ஷாட் உருவகப்படுத்துங்கள்</string>
     <string name="sniper_hud_title">ஸ்னைப்பர் தந்திரோபாய HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - ஸ்னைப்பர் தந்திரோபாய HUD</string>
-    <string name="sniper_toggle_night_vision_cd">இரவு பார்வை பயன்முறைக்கு மாறு</string>
     <string name="sniper_sensors_weather_cd">சென்சார்கள் மற்றும் வானிலை</string>
     <string name="sniper_mission_tools_cd">தந்திரோபாய பணி கருவிகள்</string>
     <string name="sniper_collapse_viewer_cd">காட்சியைச் சுருக்கு</string>
@@ -1211,6 +1210,8 @@
     <string name="sniper_empty_solution_hint">கணக்கிட சுயவிவரத்தைத் தேர்ந்தெடுக்கவும் அல்லது சரியான தூரத்தை உள்ளிடவும்.</string>
     <string name="action_retry">மீண்டும் முயற்சி செய்</string>
     <string name="action_dismiss">மூடு</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">தொடக்கம் மற்றும் வழிசெலுத்தல்</string>
     <string name="keep_screen_on_label">திரையை எப்போதும் இயக்கத்தில் வைத்திரு</string>
     <string name="keep_screen_on_desc">செயலி முன்னணியில் இருக்கும்போது திரை அணைவதைத் தடுக்கும்</string>

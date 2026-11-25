@@ -61,3 +61,24 @@ private fun SettingsArabicPreview() {
         }
     }
 }
+
+@Preview(name = "Settings - Night Vision", widthDp = 360, heightDp = 800, locale = "en")
+@Composable
+private fun SettingsNightVisionPreview() {
+    BallisticPreviewEnvironment(
+        darkTheme = true,
+        nightVision = true,
+        nightVisionPalette = com.eli.ballisticspec.core.designsystem.ui.theme.BallisticNightVisionPalette.GREEN
+    ) {
+        SettingsScreen(
+            uiState = SettingsPreviewFixtures.defaults.copy(
+                userSettings = SettingsPreviewFixtures.defaults.userSettings.copy(
+                    themeMode = ThemeMode.NIGHT_VISION,
+                    nightVisionColor = com.eli.ballisticspec.core.model.NightVisionColor.GREEN
+                )
+            ),
+            onAction = {},
+            onNavigateBack = {}
+        )
+    }
+}

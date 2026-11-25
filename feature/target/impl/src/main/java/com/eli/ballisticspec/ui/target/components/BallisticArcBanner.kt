@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
+import com.eli.ballisticspec.core.designsystem.ui.theme.LocalNightVisionActive
 import com.eli.ballisticspec.core.model.DistanceUnit
 import com.eli.ballisticspec.core.model.MeasurementUnit
 
@@ -48,7 +49,22 @@ fun BallisticArcBanner(
         return
     }
 
-    val amberAccent = com.eli.ballisticspec.core.designsystem.ui.theme.BallisticArcBannerAccent
+    val isNightVision = LocalNightVisionActive.current
+    val amberAccent = if (isNightVision) {
+        MaterialTheme.colorScheme.tertiary
+    } else {
+        com.eli.ballisticspec.core.designsystem.ui.theme.BallisticArcBannerAccent
+    }
+    val containerColor = if (isNightVision) {
+        MaterialTheme.colorScheme.tertiaryContainer
+    } else {
+        com.eli.ballisticspec.core.designsystem.ui.theme.BallisticArcBannerContainer
+    }
+    val contentColor = if (isNightVision) {
+        MaterialTheme.colorScheme.onTertiaryContainer
+    } else {
+        com.eli.ballisticspec.core.designsystem.ui.theme.OnBallisticArcBannerContainer
+    }
 
     val unitSymbol = if (distanceUnit == DistanceUnit.YARDS) "yd" else "m"
     val targetDistText = "${distanceValue.toInt()} $unitSymbol"
@@ -62,7 +78,7 @@ fun BallisticArcBanner(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        color = com.eli.ballisticspec.core.designsystem.ui.theme.BallisticArcBannerContainer,
+        color = containerColor,
         border = BorderStroke(1.dp, amberAccent.copy(alpha = 0.5f))
     ) {
         Row(
@@ -98,7 +114,7 @@ fun BallisticArcBanner(
                     ),
                     style = com.eli.ballisticspec.core.designsystem.ui.theme.CompactBannerBodyStyle,
                     fontWeight = FontWeight.Medium,
-                    color = com.eli.ballisticspec.core.designsystem.ui.theme.OnBallisticArcBannerContainer
+                    color = contentColor
                 )
             }
         }

@@ -803,7 +803,6 @@
     <string name="sniper_simulate_shot_cd">Simuleeri lasku</string>
     <string name="sniper_hud_title">Snaipri taktikaline HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - Snaipri taktikaline HUD</string>
-    <string name="sniper_toggle_night_vision_cd">Lülita öönägemisrežiimi</string>
     <string name="sniper_sensors_weather_cd">Andurid ja ilm</string>
     <string name="sniper_mission_tools_cd">Taktikalise ülesande tööriistad</string>
     <string name="sniper_collapse_viewer_cd">Ahenda vaade</string>
@@ -1211,6 +1210,8 @@
     <string name="sniper_empty_solution_hint">Valige profiil või sisestage kehtiv kaugus laskeandmete arvutamiseks.</string>
     <string name="action_retry">Proovi uuesti</string>
     <string name="action_dismiss">Sule</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">Käivitus ja navigeerimine</string>
     <string name="keep_screen_on_label">Hoia ekraan alati sees</string>
     <string name="keep_screen_on_desc">Takistab ekraani väljalülitumist, kui rakendus on esiplaanil</string>

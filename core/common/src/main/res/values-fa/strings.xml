@@ -811,7 +811,6 @@
     <string name="sniper_simulate_shot_cd">شبیه‌سازی شلیک</string>
     <string name="sniper_hud_title">HUD تاکتیکی تک‌تیرانداز</string>
     <string name="sniper_navigation_menu_cd">Menu - HUD تاکتیکی تک‌تیرانداز</string>
-    <string name="sniper_toggle_night_vision_cd">تغییر حالت دید در شب</string>
     <string name="sniper_sensors_weather_cd">حسگرها و آب‌وهوا</string>
     <string name="sniper_mission_tools_cd">ابزارهای مأموریت تاکتیکی</string>
     <string name="sniper_collapse_viewer_cd">جمع کردن نما</string>
@@ -1219,6 +1218,8 @@
     <string name="sniper_empty_solution_hint">یک پروفایل انتخاب کنید یا فاصله معتبر وارد نمایید.</string>
     <string name="action_retry">تلاش مجدد</string>
     <string name="action_dismiss">رد کردن</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">راه‌اندازی و ناوبری</string>
     <string name="keep_screen_on_label">روشن نگه داشتن همیشگی صفحه</string>
     <string name="keep_screen_on_desc">جلوگیری از خاموش شدن صفحه هنگام باز بودن برنامه در پیش‌زمینه</string>

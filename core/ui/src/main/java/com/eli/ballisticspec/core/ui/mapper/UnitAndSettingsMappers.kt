@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
+import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticNightVisionPalette
 import com.eli.ballisticspec.core.model.AimDotStyle
 import com.eli.ballisticspec.core.model.AmmoTrajectoryPreset
 import com.eli.ballisticspec.core.model.AngularCorrectionUnit
@@ -22,6 +23,7 @@ import com.eli.ballisticspec.core.model.GunTypePreset
 import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
 import com.eli.ballisticspec.core.model.MoaDotStyle
+import com.eli.ballisticspec.core.model.NightVisionColor
 import com.eli.ballisticspec.core.model.RiserPreset
 import com.eli.ballisticspec.core.model.ShotDotStyle
 import com.eli.ballisticspec.core.model.TrajectoryPoint
@@ -30,6 +32,31 @@ import com.eli.ballisticspec.core.model.UnitConverterUtil
 import com.eli.ballisticspec.core.model.deviationUnitSymbol
 import com.eli.ballisticspec.core.model.isMetric
 import kotlin.math.roundToInt
+
+fun NightVisionColor.toDesignSystemPalette(): BallisticNightVisionPalette = when (this) {
+    NightVisionColor.RED -> BallisticNightVisionPalette.RED
+    NightVisionColor.CRIMSON -> BallisticNightVisionPalette.CRIMSON
+    NightVisionColor.CORAL -> BallisticNightVisionPalette.CORAL
+    NightVisionColor.ORANGE -> BallisticNightVisionPalette.ORANGE
+    NightVisionColor.TANGERINE -> BallisticNightVisionPalette.TANGERINE
+    NightVisionColor.AMBER -> BallisticNightVisionPalette.AMBER
+    NightVisionColor.GOLD -> BallisticNightVisionPalette.GOLD
+    NightVisionColor.YELLOW -> BallisticNightVisionPalette.YELLOW
+    NightVisionColor.CHARTREUSE -> BallisticNightVisionPalette.CHARTREUSE
+    NightVisionColor.LIME -> BallisticNightVisionPalette.LIME
+    NightVisionColor.GREEN -> BallisticNightVisionPalette.GREEN
+    NightVisionColor.EMERALD -> BallisticNightVisionPalette.EMERALD
+    NightVisionColor.TEAL -> BallisticNightVisionPalette.TEAL
+    NightVisionColor.CYAN -> BallisticNightVisionPalette.CYAN
+    NightVisionColor.SKY -> BallisticNightVisionPalette.SKY
+    NightVisionColor.BLUE -> BallisticNightVisionPalette.BLUE
+    NightVisionColor.INDIGO -> BallisticNightVisionPalette.INDIGO
+    NightVisionColor.VIOLET -> BallisticNightVisionPalette.VIOLET
+    NightVisionColor.MAGENTA -> BallisticNightVisionPalette.MAGENTA
+    NightVisionColor.ROSE -> BallisticNightVisionPalette.ROSE
+    NightVisionColor.WARM_WHITE -> BallisticNightVisionPalette.WARM_WHITE
+    NightVisionColor.WHITE_PHOSPHOR -> BallisticNightVisionPalette.WHITE_PHOSPHOR
+}
 
 val CalibrationDotStyle.displayNameRes: Int
     @StringRes get() = when (this) {

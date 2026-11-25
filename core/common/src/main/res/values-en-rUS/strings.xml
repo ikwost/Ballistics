@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">Simulate Shot</string>
     <string name="sniper_hud_title">Sniper Tactical HUD</string>
     <string name="sniper_navigation_menu_cd">Navigation Menu</string>
-    <string name="sniper_toggle_night_vision_cd">Toggle Night Vision Mode</string>
     <string name="sniper_sensors_weather_cd">Sensors &amp; Weather</string>
     <string name="sniper_mission_tools_cd">Tactical Mission Tools</string>
     <string name="sniper_collapse_viewer_cd">Collapse Viewer</string>
@@ -1228,6 +1227,8 @@
     <string name="sniper_empty_solution_hint">Select a profile or enter a valid distance to compute firing data.</string>
     <string name="action_retry">Retry</string>
     <string name="action_dismiss">Dismiss</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">Startup &amp; Navigation</string>
     <string name="keep_screen_on_label">Keep Screen Always On</string>
     <string name="keep_screen_on_desc">Prevent the screen from sleeping while the app is in the foreground</string>

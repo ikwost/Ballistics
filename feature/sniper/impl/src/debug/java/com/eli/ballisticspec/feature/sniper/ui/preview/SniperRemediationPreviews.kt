@@ -26,7 +26,11 @@ private fun SniperWideGermanPreview() = SniperVisualScreen(SniperVisualFixtures.
 @Composable
 private fun SniperArabicNightPreview() {
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-        SniperVisualScreen(SniperVisualFixtures.solved.copy(isNightVisionMode = true))
+        SniperVisualScreen(
+            SniperVisualFixtures.solved.copy(themeMode = com.eli.ballisticspec.core.model.ThemeMode.NIGHT_VISION),
+            dark = true,
+            nightVision = true
+        )
     }
 }
 

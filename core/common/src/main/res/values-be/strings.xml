@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">Імітаваць стрэл</string>
     <string name="sniper_hud_title">Тактычны HUD снайпера</string>
     <string name="sniper_navigation_menu_cd">Menu - Тактычны HUD снайпера</string>
-    <string name="sniper_toggle_night_vision_cd">Пераключыць начное бачанне</string>
     <string name="sniper_sensors_weather_cd">Датчыкі і надвор’е</string>
     <string name="sniper_mission_tools_cd">Інструменты тактычнай місіі</string>
     <string name="sniper_collapse_viewer_cd">Згарнуць прагляд</string>
@@ -1228,6 +1227,8 @@
     <string name="sniper_empty_solution_hint">Выберыце профіль або ўвядзіце карэктную дыстанцыю для разліку даных.</string>
     <string name="action_retry">Паўтарыць</string>
     <string name="action_dismiss">Закрыць</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">Запуск і навігацыя</string>
     <string name="keep_screen_on_label">Трымаць экран заўсёды ўключаным</string>
     <string name="keep_screen_on_desc">Не дазваляць экрану згасаць, пакуль праграма на пярэднім плане</string>

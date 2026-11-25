@@ -819,7 +819,6 @@
     <string name="sniper_simulate_shot_cd">Mô phỏng phát bắn</string>
     <string name="sniper_hud_title">HUD chiến thuật bắn tỉa</string>
     <string name="sniper_navigation_menu_cd">Menu - HUD chiến thuật bắn tỉa</string>
-    <string name="sniper_toggle_night_vision_cd">Chuyển chế độ nhìn đêm</string>
     <string name="sniper_sensors_weather_cd">Cảm biến và thời tiết</string>
     <string name="sniper_mission_tools_cd">Công cụ nhiệm vụ chiến thuật</string>
     <string name="sniper_collapse_viewer_cd">Thu gọn khung xem</string>
@@ -1227,6 +1226,8 @@
     <string name="sniper_empty_solution_hint">Chọn hồ sơ hoặc nhập khoảng cách hợp lệ để tính dữ liệu bắn.</string>
     <string name="action_retry">Thử lại</string>
     <string name="action_dismiss">Đóng</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">Khởi động &amp; Điều hướng</string>
     <string name="keep_screen_on_label">Luôn bật màn hình</string>
     <string name="keep_screen_on_desc">Ngăn màn hình tự tắt khi ứng dụng đang mở ở tiền cảnh</string>

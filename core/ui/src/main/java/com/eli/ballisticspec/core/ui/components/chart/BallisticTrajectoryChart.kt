@@ -100,6 +100,7 @@ fun BallisticTrajectoryChart(
     val primaryColor = MaterialTheme.colorScheme.primary
     val riseColor = MaterialTheme.colorScheme.tertiary
     val dropColor = MaterialTheme.colorScheme.error
+    val indicatorCenterColor = MaterialTheme.colorScheme.surfaceContainerLowest
     val gridColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.18f)
     val textLabelColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
     val lineOfSightColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
@@ -437,7 +438,7 @@ fun BallisticTrajectoryChart(
 
                     if (pt.isZeroDistance) {
                         drawCircle(
-                            color = Color.White,
+                            color = indicatorCenterColor,
                             radius = 2.5f.dp.toPx(),
                             center = Offset(px, py)
                         )
@@ -456,7 +457,7 @@ fun BallisticTrajectoryChart(
                         center = Offset(apexPx, apexPy)
                     )
                     drawCircle(
-                        color = Color.White,
+                        color = indicatorCenterColor,
                         radius = 2.5f.dp.toPx(),
                         center = Offset(apexPx, apexPy)
                     )
@@ -494,7 +495,7 @@ fun BallisticTrajectoryChart(
                         center = Offset(ix, iy)
                     )
                     drawCircle(
-                        color = Color.White,
+                        color = indicatorCenterColor,
                         radius = 2.dp.toPx(),
                         center = Offset(ix, iy)
                     )

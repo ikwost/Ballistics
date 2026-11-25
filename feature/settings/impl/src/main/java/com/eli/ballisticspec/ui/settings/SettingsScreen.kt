@@ -171,9 +171,11 @@ fun SettingsScreen(
                     // Section 1: Appearance & Display
                     SettingsAppearanceCard(
                         themeMode = settings.themeMode,
+                        nightVisionColor = settings.nightVisionColor,
                         language = settings.language,
                         keepScreenOn = settings.keepScreenOn,
                         onSelectThemeMode = { onAction(SettingsUiAction.SelectThemeMode(it)) },
+                        onSelectNightVisionColor = { onAction(SettingsUiAction.SelectNightVisionColor(it)) },
                         onOpenLanguagePicker = { onAction(SettingsUiAction.ShowLanguagePicker) },
                         onToggleKeepScreenOn = { onAction(SettingsUiAction.ToggleKeepScreenOn(it)) }
                     )

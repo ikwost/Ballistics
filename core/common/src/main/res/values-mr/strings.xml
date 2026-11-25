@@ -803,7 +803,6 @@
     <string name="sniper_simulate_shot_cd">शॉट सिम्युलेट करा</string>
     <string name="sniper_hud_title">स्नायपर रणनीतिक HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - स्नायपर रणनीतिक HUD</string>
-    <string name="sniper_toggle_night_vision_cd">नाईट व्हिजन मोड बदला</string>
     <string name="sniper_sensors_weather_cd">सेन्सर्स आणि हवामान</string>
     <string name="sniper_mission_tools_cd">रणनीतिक मिशन साधने</string>
     <string name="sniper_collapse_viewer_cd">व्ह्यूअर लहान करा</string>
@@ -1211,6 +1210,8 @@
     <string name="sniper_empty_solution_hint">मोजणीसाठी प्रोफाइल निवडा किंवा वैध अंतर प्रविष्ट करा.</string>
     <string name="action_retry">पुन्हा प्रयत्न करा</string>
     <string name="action_dismiss">बंद करा</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">प्रारंभ आणि नेव्हिगेशन</string>
     <string name="keep_screen_on_label">स्क्रीन नेहमी चालू ठेवा</string>
     <string name="keep_screen_on_desc">अॅप फोरग्राउंडमध्ये असताना स्क्रीन बंद होण्यापासून रोखा</string>

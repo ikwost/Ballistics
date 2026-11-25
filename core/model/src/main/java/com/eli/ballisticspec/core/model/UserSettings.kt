@@ -6,7 +6,33 @@ import kotlinx.serialization.json.JsonNames
 
 @Serializable
 enum class ThemeMode {
-    SYSTEM, LIGHT, DARK
+    SYSTEM, LIGHT, DARK, NIGHT_VISION
+}
+
+@Serializable
+enum class NightVisionColor(val hex: Long) {
+    RED(0xFFFF1744),
+    CRIMSON(0xFFFF3D57),
+    CORAL(0xFFFF5252),
+    ORANGE(0xFFFF6D00),
+    TANGERINE(0xFFFF9100),
+    AMBER(0xFFFFB300),
+    GOLD(0xFFFFD600),
+    YELLOW(0xFFFFEA00),
+    CHARTREUSE(0xFFC6FF00),
+    LIME(0xFF76FF03),
+    GREEN(0xFF00E676),
+    EMERALD(0xFF1DE9B6),
+    TEAL(0xFF00BFA5),
+    CYAN(0xFF00E5FF),
+    SKY(0xFF40C4FF),
+    BLUE(0xFF5C9DFF),
+    INDIGO(0xFF8C7BFF),
+    VIOLET(0xFFBA68FF),
+    MAGENTA(0xFFE040FB),
+    ROSE(0xFFFF4081),
+    WARM_WHITE(0xFFFFF3E0),
+    WHITE_PHOSPHOR(0xFFE2F1F8)
 }
 
 @Serializable
@@ -269,6 +295,7 @@ enum class AppStartScreen {
 @Serializable
 data class UserSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val nightVisionColor: NightVisionColor = NightVisionColor.RED,
     val language: AppLanguage = AppLanguage.SYSTEM,
     val keepScreenOn: Boolean = false,
     val startScreen: AppStartScreen = AppStartScreen.TARGET_ANALYSIS,

@@ -26,6 +26,7 @@ import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticBackground
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.ThemeMode
 import com.eli.ballisticspec.core.ui.LocalKeepScreenOnEnabled
+import com.eli.ballisticspec.core.ui.mapper.toDesignSystemPalette
 import com.eli.ballisticspec.core.ui.util.AppLanguageManager
 import com.eli.ballisticspec.ui.navigation.AppScreenNavigation
 import com.eli.ballisticspec.ui.navigation.toNavKey
@@ -40,10 +41,11 @@ class MainActivity : ComponentActivity() {
             val viewModel: MainActivityViewModel = koinViewModel()
             val userSettingsNullable by viewModel.userSettings.collectAsStateWithLifecycle()
             val userSettings = userSettingsNullable ?: return@setContent
+            val isNightVision = userSettings.themeMode == ThemeMode.NIGHT_VISION
             val isDark = when (userSettings.themeMode) {
                 ThemeMode.SYSTEM -> isSystemInDarkTheme()
                 ThemeMode.LIGHT -> false
-                ThemeMode.DARK -> true
+                ThemeMode.DARK, ThemeMode.NIGHT_VISION -> true
             }
 
             DisposableEffect(viewModel) {
@@ -110,7 +112,11 @@ class MainActivity : ComponentActivity() {
             }
 
             CompositionLocalProvider(LocalKeepScreenOnEnabled provides userSettings.keepScreenOn) {
-                BallisticSpecTheme(darkTheme = isDark) {
+                BallisticSpecTheme(
+                    darkTheme = isDark,
+                    nightVision = isNightVision,
+                    nightVisionPalette = userSettings.nightVisionColor.toDesignSystemPalette()
+                ) {
                     BallisticBackground(modifier = Modifier.fillMaxSize()) {
                         AppScreenNavigation(
                             startDestination = startDestination,

@@ -81,7 +81,7 @@ class SniperHudRuntimeEffectsTest {
             }
         }
         rule.runOnIdle { assertTrue(events.isEmpty()); state.value = state.value.copy(isSimulatingShotTof = true) }
-        rule.runOnIdle { assertEquals(1, events.size); state.value = state.value.copy(isNightVisionMode = true) }
+        rule.runOnIdle { assertEquals(1, events.size); state.value = state.value.copy(themeMode = com.eli.ballisticspec.core.model.ThemeMode.NIGHT_VISION) }
         rule.runOnIdle { assertEquals(1, events.size); state.value = state.value.copy(isSimulatingShotTof = false, stageTimerSecondsRemaining = 0) }
         rule.runOnIdle { assertEquals(2, events.size); state.value = state.value.copy(isMetric = true) }
         rule.runOnIdle { assertEquals(2, events.size); state.value = state.value.copy(stageTimerSecondsRemaining = 1) }

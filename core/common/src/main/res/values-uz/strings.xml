@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">Otishni simulyatsiya qilish</string>
     <string name="sniper_hud_title">Snayperning taktik HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - Snayperning taktik HUD</string>
-    <string name="sniper_toggle_night_vision_cd">Tungi ko‘rish rejimini yoqish</string>
     <string name="sniper_sensors_weather_cd">Sensorlar va ob-havo</string>
     <string name="sniper_mission_tools_cd">Taktik topshiriq vositalari</string>
     <string name="sniper_collapse_viewer_cd">Ko‘rinishni yig‘ish</string>
@@ -1228,6 +1227,8 @@
     <string name="sniper_empty_solution_hint">Hisoblash uchun profilni tanlang yoki to‘g‘ri masofani kiriting.</string>
     <string name="action_retry">Qayta urinish</string>
     <string name="action_dismiss">Yopish</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">Ishga tushirish va navigatsiya</string>
     <string name="keep_screen_on_label">Ekranni doim yoniq saqlash</string>
     <string name="keep_screen_on_desc">Ilova old fonda bo‘lganda ekran o‘chishining oldini oladi</string>

@@ -10,6 +10,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
@@ -89,6 +90,8 @@ private val DarkGradientColors = GradientColors(
     container = SurfaceContainerDark
 )
 
+val LocalNightVisionActive = staticCompositionLocalOf { false }
+
 /**
  * BallisticSpec Master Theme following Now in Android (NiA) design system patterns.
  * Defaults to curated tactical high-contrast palettes for maximum shooting range visibility.
@@ -96,10 +99,13 @@ private val DarkGradientColors = GradientColors(
 @Composable
 fun BallisticSpecTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    nightVision: Boolean = false,
+    nightVisionPalette: BallisticNightVisionPalette = BallisticNightVisionPalette.RED,
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
+        nightVision -> ballisticNightVisionColorScheme(nightVisionPalette)
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
@@ -115,8 +121,12 @@ fun BallisticSpecTheme(
         )
     }
 
-    val gradientColors = remember(darkTheme) {
-        if (darkTheme) DarkGradientColors else LightGradientColors
+    val gradientColors = remember(darkTheme, nightVision, nightVisionPalette) {
+        when {
+            nightVision -> ballisticNightVisionGradientColors(nightVisionPalette)
+            darkTheme -> DarkGradientColors
+            else -> LightGradientColors
+        }
     }
 
     val spacing = remember { Spacing() }
@@ -124,7 +134,8 @@ fun BallisticSpecTheme(
     CompositionLocalProvider(
         LocalBackgroundTheme provides backgroundTheme,
         LocalGradientColors provides gradientColors,
-        LocalSpacing provides spacing
+        LocalSpacing provides spacing,
+        LocalNightVisionActive provides nightVision
     ) {
         MaterialTheme(
             colorScheme = colorScheme,

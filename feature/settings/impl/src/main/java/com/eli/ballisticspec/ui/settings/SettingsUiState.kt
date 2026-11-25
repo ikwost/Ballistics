@@ -16,6 +16,7 @@ import com.eli.ballisticspec.core.model.HoldPrecision
 import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
 import com.eli.ballisticspec.core.model.MoaDotStyle
+import com.eli.ballisticspec.core.model.NightVisionColor
 import com.eli.ballisticspec.core.model.PressureUnit
 import com.eli.ballisticspec.core.model.ShotDotStyle
 import com.eli.ballisticspec.core.model.TargetDesignationMode
@@ -86,6 +87,7 @@ sealed interface SettingsUiState {
 
 sealed interface SettingsUiAction {
     data class SelectThemeMode(val themeMode: ThemeMode) : SettingsUiAction
+    data class SelectNightVisionColor(val color: NightVisionColor) : SettingsUiAction
     data class SelectLanguage(val language: AppLanguage) : SettingsUiAction
     data class ToggleKeepScreenOn(val enabled: Boolean) : SettingsUiAction
     data class SelectStartScreen(val startScreen: AppStartScreen) : SettingsUiAction

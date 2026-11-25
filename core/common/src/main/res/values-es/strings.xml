@@ -825,7 +825,6 @@
     <string name="sniper_simulate_shot_cd">Simular disparo</string>
     <string name="sniper_hud_title">HUD táctico de francotirador</string>
     <string name="sniper_navigation_menu_cd">Menu - HUD táctico de francotirador</string>
-    <string name="sniper_toggle_night_vision_cd">Alternar visión nocturna</string>
     <string name="sniper_sensors_weather_cd">Sensores y tiempo</string>
     <string name="sniper_mission_tools_cd">Herramientas de misión táctica</string>
     <string name="sniper_collapse_viewer_cd">Contraer vista</string>
@@ -1233,6 +1232,8 @@
     <string name="sniper_empty_solution_hint">Seleccione un perfil o ingrese una distancia válida para calcular datos de tiro.</string>
     <string name="action_retry">Reintentar</string>
     <string name="action_dismiss">Descartar</string>
+    <string name="theme_night_vision">Visión nocturna</string>
+    <string name="night_vision_color_title">Color de visión nocturna</string>
     <string name="settings_category_navigation">Inicio y navegación</string>
     <string name="keep_screen_on_label">Mantener pantalla siempre encendida</string>
     <string name="keep_screen_on_desc">Evita que la pantalla se apague mientras la aplicación está en primer plano</string>

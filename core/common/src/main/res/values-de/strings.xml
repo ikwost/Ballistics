@@ -819,7 +819,6 @@
     <string name="sniper_simulate_shot_cd">Schuss simulieren</string>
     <string name="sniper_hud_title">Taktisches Scharfschützen-HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - Taktisches Scharfschützen-HUD</string>
-    <string name="sniper_toggle_night_vision_cd">Nachtsichtmodus umschalten</string>
     <string name="sniper_sensors_weather_cd">Sensoren und Wetter</string>
     <string name="sniper_mission_tools_cd">Taktische Einsatzwerkzeuge</string>
     <string name="sniper_collapse_viewer_cd">Ansicht verkleinern</string>
@@ -1227,6 +1226,8 @@
     <string name="sniper_empty_solution_hint">Wählen Sie ein Profil oder geben Sie eine gültige Distanz ein.</string>
     <string name="action_retry">Erneut versuchen</string>
     <string name="action_dismiss">Schließen</string>
+    <string name="theme_night_vision">Nachtsicht</string>
+    <string name="night_vision_color_title">Nachtsichtfarbe</string>
     <string name="settings_category_navigation">Start &amp; Navigation</string>
     <string name="keep_screen_on_label">Bildschirm immer eingeschaltet lassen</string>
     <string name="keep_screen_on_desc">Verhindert das Ausschalten des Bildschirms im Vordergrund</string>

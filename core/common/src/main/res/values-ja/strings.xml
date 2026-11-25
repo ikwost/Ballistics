@@ -819,7 +819,6 @@
     <string name="sniper_simulate_shot_cd">発砲を模擬</string>
     <string name="sniper_hud_title">狙撃手用戦術HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - 狙撃手用戦術HUD</string>
-    <string name="sniper_toggle_night_vision_cd">暗視モードを切り替え</string>
     <string name="sniper_sensors_weather_cd">センサーと天気</string>
     <string name="sniper_mission_tools_cd">戦術任務ツール</string>
     <string name="sniper_collapse_viewer_cd">表示を折りたたむ</string>
@@ -1227,6 +1226,8 @@
     <string name="sniper_empty_solution_hint">プロファイルを選択するか有効な距離を入力して計算してください。</string>
     <string name="action_retry">再試行</string>
     <string name="action_dismiss">閉じる</string>
+    <string name="theme_night_vision">暗視</string>
+    <string name="night_vision_color_title">暗視カラー</string>
     <string name="settings_category_navigation">起動とナビゲーション</string>
     <string name="keep_screen_on_label">画面を常にオンにする</string>
     <string name="keep_screen_on_desc">アプリがフォアグラウンドにある間、画面のスリープを防ぎます</string>

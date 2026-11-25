@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">Gayahin ang putok</string>
     <string name="sniper_hud_title">Taktikal na HUD ng sniper</string>
     <string name="sniper_navigation_menu_cd">Menu - Taktikal na HUD ng sniper</string>
-    <string name="sniper_toggle_night_vision_cd">I-toggle ang night vision mode</string>
     <string name="sniper_sensors_weather_cd">Mga sensor at panahon</string>
     <string name="sniper_mission_tools_cd">Mga kasangkapan sa taktikang misyon</string>
     <string name="sniper_collapse_viewer_cd">Paliitin ang tanawin</string>
@@ -1228,6 +1227,8 @@
     <string name="sniper_empty_solution_hint">Pumili ng profile o maglagay ng wastong distansya upang makalkula.</string>
     <string name="action_retry">Subukan muli</string>
     <string name="action_dismiss">Isara</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">Pagsisimula at Nabigasyon</string>
     <string name="keep_screen_on_label">Panatilihing Palaging Bukas ang Screen</string>
     <string name="keep_screen_on_desc">Pigilan ang pagpatay ng screen habang nasa unahan ang app</string>

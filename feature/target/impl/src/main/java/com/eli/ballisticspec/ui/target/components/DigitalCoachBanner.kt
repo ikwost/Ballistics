@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
+import com.eli.ballisticspec.core.designsystem.ui.theme.LocalNightVisionActive
 import com.eli.ballisticspec.core.model.MeasurementUnit
 
 /**
@@ -48,10 +49,19 @@ fun DigitalCoachBanner(
     val isVerticalStringing = verticalSpreadInches > 1.6f * horizontalSpreadInches.coerceAtLeast(0.01f)
     val isHorizontalStringing = horizontalSpreadInches > 1.6f * verticalSpreadInches.coerceAtLeast(0.01f)
 
-    val accentColor = when {
-        isVerticalStringing -> Color(0xFFFFB74D) // Tactical Amber
-        isHorizontalStringing -> Color(0xFF64B5F6) // Tactical Blue
-        else -> Color(0xFF81C784) // Balanced Green
+    val isNightVision = LocalNightVisionActive.current
+    val accentColor = if (isNightVision) {
+        when {
+            isVerticalStringing -> MaterialTheme.colorScheme.tertiary
+            isHorizontalStringing -> MaterialTheme.colorScheme.secondary
+            else -> MaterialTheme.colorScheme.primary
+        }
+    } else {
+        when {
+            isVerticalStringing -> Color(0xFFFFB74D) // Tactical Amber
+            isHorizontalStringing -> Color(0xFF64B5F6) // Tactical Blue
+            else -> Color(0xFF81C784) // Balanced Green
+        }
     }
 
     val hText = if (unit == MeasurementUnit.INCHES) {

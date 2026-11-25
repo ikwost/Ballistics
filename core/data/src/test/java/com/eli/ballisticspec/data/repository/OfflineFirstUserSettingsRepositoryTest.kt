@@ -5,7 +5,9 @@ import androidx.test.core.app.ApplicationProvider
 import com.eli.ballisticspec.core.model.DistanceUnit
 import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
+import com.eli.ballisticspec.core.model.NightVisionColor
 import com.eli.ballisticspec.core.model.ShotDotStyle
+import com.eli.ballisticspec.core.model.ThemeMode
 import com.eli.ballisticspec.core.model.TurretIncrement
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -98,5 +100,25 @@ class OfflineFirstUserSettingsRepositoryTest {
         assertNotNull(reset)
         assertEquals(MeasurementUnitSystem.IMPERIAL, reset.unitSystem)
         assertEquals(ShotDotStyle.RING_WITH_DOT, reset.shotDotStyle)
+    }
+
+    @Test
+    fun `updateThemeMode and nightVisionColor updates and resetToDefaults restores defaults`() = runTest {
+        repository.updateSettings {
+            it.copy(
+                themeMode = ThemeMode.NIGHT_VISION,
+                nightVisionColor = NightVisionColor.AMBER
+            )
+        }
+
+        val updated = repository.userSettings.first()
+        assertEquals(ThemeMode.NIGHT_VISION, updated.themeMode)
+        assertEquals(NightVisionColor.AMBER, updated.nightVisionColor)
+
+        repository.resetToDefaults()
+
+        val reset = repository.userSettings.first()
+        assertEquals(ThemeMode.SYSTEM, reset.themeMode)
+        assertEquals(NightVisionColor.RED, reset.nightVisionColor)
     }
 }

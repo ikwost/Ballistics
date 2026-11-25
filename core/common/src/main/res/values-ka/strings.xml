@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">გასროლის სიმულაცია</string>
     <string name="sniper_hud_title">სნაიპერის ტაქტიკური HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - სნაიპერის ტაქტიკური HUD</string>
-    <string name="sniper_toggle_night_vision_cd">ღამის ხედვის რეჟიმის ჩართვა</string>
     <string name="sniper_sensors_weather_cd">სენსორები და ამინდი</string>
     <string name="sniper_mission_tools_cd">ტაქტიკური მისიის ხელსაწყოები</string>
     <string name="sniper_collapse_viewer_cd">ხედის ჩაკეცვა</string>
@@ -1228,6 +1227,8 @@
     <string name="sniper_empty_solution_hint">აირჩიეთ პროფილი ან შეიყვანეთ სწორი მანძილი.</string>
     <string name="action_retry">თავიდან ცდა</string>
     <string name="action_dismiss">დახურვა</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">გაშვება და ნავიგაცია</string>
     <string name="keep_screen_on_label">ეკრანის მუდმივად ჩართულად დატოვება</string>
     <string name="keep_screen_on_desc">ეკრანის ჩაქრობის თავიდან აცილება, სანამ აპლიკაცია წინა პლანზეა</string>

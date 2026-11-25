@@ -803,7 +803,6 @@
     <string name="sniper_simulate_shot_cd">فائر کی نقل کریں</string>
     <string name="sniper_hud_title">سنائپر ٹیکٹیکل HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - سنائپر ٹیکٹیکل HUD</string>
-    <string name="sniper_toggle_night_vision_cd">نائٹ ویژن موڈ تبدیل کریں</string>
     <string name="sniper_sensors_weather_cd">سینسرز اور موسم</string>
     <string name="sniper_mission_tools_cd">ٹیکٹیکل مشن کے آلات</string>
     <string name="sniper_collapse_viewer_cd">ویوور سکیڑیں</string>
@@ -1211,6 +1210,8 @@
     <string name="sniper_empty_solution_hint">حساب کے لیے پروفائل منتخب کریں یا درست فاصلہ درج کریں۔</string>
     <string name="action_retry">دوبارہ کوشش کریں</string>
     <string name="action_dismiss">بند کریں</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">آغاز اور نیویگیشن</string>
     <string name="keep_screen_on_label">اسکرین ہمیشہ آن رکھیں</string>
     <string name="keep_screen_on_desc">ایپ پیش منظر میں ہونے کے دوران اسکرین کو بند ہونے سے روکیں</string>

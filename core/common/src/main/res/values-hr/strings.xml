@@ -803,7 +803,6 @@
     <string name="sniper_simulate_shot_cd">Simuliraj hitac</string>
     <string name="sniper_hud_title">Taktički HUD snajperista</string>
     <string name="sniper_navigation_menu_cd">Menu - Taktički HUD snajperista</string>
-    <string name="sniper_toggle_night_vision_cd">Prebaci noćni vid</string>
     <string name="sniper_sensors_weather_cd">Senzori i vrijeme</string>
     <string name="sniper_mission_tools_cd">Alati taktičke misije</string>
     <string name="sniper_collapse_viewer_cd">Sažmi prikaz</string>
@@ -1211,6 +1210,8 @@
     <string name="sniper_empty_solution_hint">Odaberite profil ili unesite valjanu udaljenost za izračun.</string>
     <string name="action_retry">Pokušaj ponovno</string>
     <string name="action_dismiss">Odbaci</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">Pokretanje i navigacija</string>
     <string name="keep_screen_on_label">Uvijek uključen zaslon</string>
     <string name="keep_screen_on_desc">Sprječava gašenje zaslona dok je aplikacija u prvom planu</string>

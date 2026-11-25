@@ -803,7 +803,6 @@
     <string name="sniper_simulate_shot_cd">Simular tret</string>
     <string name="sniper_hud_title">HUD tàctic de franctirador</string>
     <string name="sniper_navigation_menu_cd">Menu - HUD tàctic de franctirador</string>
-    <string name="sniper_toggle_night_vision_cd">Alternar visió nocturna</string>
     <string name="sniper_sensors_weather_cd">Sensors i temps</string>
     <string name="sniper_mission_tools_cd">Eines de missió tàctica</string>
     <string name="sniper_collapse_viewer_cd">Contraure vista</string>
@@ -1211,6 +1210,8 @@
     <string name="sniper_empty_solution_hint">Seleccioneu un perfil o introduïu una distància vàlida per calcular dades de tir.</string>
     <string name="action_retry">Torna-ho a provar</string>
     <string name="action_dismiss">Descarta</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">Inici i navegació</string>
     <string name="keep_screen_on_label">Mantén la pantalla sempre encesa</string>
     <string name="keep_screen_on_desc">Evita que la pantalla s’apagui mentre l’aplicació és en primer pla</string>

@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">Simuloi laukaus</string>
     <string name="sniper_hud_title">Tarkka-ampujan taktinen HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - Tarkka-ampujan taktinen HUD</string>
-    <string name="sniper_toggle_night_vision_cd">Vaihda pimeänäkötilaa</string>
     <string name="sniper_sensors_weather_cd">Anturit ja sää</string>
     <string name="sniper_mission_tools_cd">Taktisen tehtävän työkalut</string>
     <string name="sniper_collapse_viewer_cd">Pienennä näkymä</string>
@@ -1228,6 +1227,8 @@
     <string name="sniper_empty_solution_hint">Valitse profiili tai syötä kelvollinen etäisyys laskentaa varten.</string>
     <string name="action_retry">Yritä uudelleen</string>
     <string name="action_dismiss">Hylkää</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">Käynnistys ja navigointi</string>
     <string name="keep_screen_on_label">Pidä näyttö aina päällä</string>
     <string name="keep_screen_on_desc">Estää näytön sammumisen sovelluksen ollessa etualalla</string>

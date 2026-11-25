@@ -7,11 +7,13 @@ import com.eli.ballisticspec.core.model.PressureUnit
 import com.eli.ballisticspec.core.designsystem.ui.util.UiText
 import com.eli.ballisticspec.core.model.AltitudeUnit
 import com.eli.ballisticspec.core.model.AtmosphericConditions
+import com.eli.ballisticspec.core.model.NightVisionColor
 import com.eli.ballisticspec.core.model.RangeCardTarget
 import com.eli.ballisticspec.core.model.ReticleDefinition
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.SniperFiringSolution
 import com.eli.ballisticspec.core.model.SniperTargetInput
+import com.eli.ballisticspec.core.model.ThemeMode
 import com.eli.ballisticspec.core.model.WindBracket
 import com.eli.ballisticspec.core.model.WindSpeedUnit
 import com.eli.ballisticspec.core.model.ZeroConditions
@@ -75,7 +77,8 @@ data class SniperUiState(
     val temperatureUnit: TemperatureUnit = TemperatureUnit.FAHRENHEIT,
     val pressureUnit: PressureUnit = PressureUnit.INCHES_OF_MERCURY,
     val altitudeUnit: AltitudeUnit = AltitudeUnit.FEET,
-    val isNightVisionMode: Boolean = false,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val nightVisionColor: NightVisionColor = NightVisionColor.RED,
     val reticleIlluminationMode: com.eli.ballisticspec.core.model.ReticleIlluminationMode = com.eli.ballisticspec.core.model.ReticleIlluminationMode.OFF,
     val stageTimerSecondsRemaining: Int? = null,
     val isStageTimerRunning: Boolean = false,
@@ -153,7 +156,6 @@ sealed interface SniperUiAction {
         val targetDimensions: com.eli.ballisticspec.core.model.TargetDimensions,
         val uncertainties: com.eli.ballisticspec.core.model.WezUncertainties
     ) : SniperUiAction
-    data object ToggleNightVision : SniperUiAction
     data class CycleReticleIllumination(val mode: com.eli.ballisticspec.core.model.ReticleIlluminationMode) : SniperUiAction
     data object ToggleStageTimer : SniperUiAction
     data object ResetStageTimer : SniperUiAction

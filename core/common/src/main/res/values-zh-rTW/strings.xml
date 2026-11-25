@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">模擬射擊</string>
     <string name="sniper_hud_title">狙擊戰術HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - 狙擊戰術HUD</string>
-    <string name="sniper_toggle_night_vision_cd">切換夜視模式</string>
     <string name="sniper_sensors_weather_cd">感測器與天氣</string>
     <string name="sniper_mission_tools_cd">戰術任務工具</string>
     <string name="sniper_collapse_viewer_cd">收合檢視</string>
@@ -1228,6 +1227,8 @@
     <string name="sniper_empty_solution_hint">請選擇設定檔或輸入有效距離以計算彈道資料。</string>
     <string name="action_retry">重試</string>
     <string name="action_dismiss">關閉</string>
+    <string name="theme_night_vision">夜視</string>
+    <string name="night_vision_color_title">夜視顏色</string>
     <string name="settings_category_navigation">啟動與導覽</string>
     <string name="keep_screen_on_label">保持螢幕恆亮</string>
     <string name="keep_screen_on_desc">應用程式處於前景時防止螢幕自動休眠</string>

@@ -350,6 +350,42 @@ class SettingsViewModelTest {
     }
 
     @Test
+    fun `SelectThemeMode NIGHT_VISION and SelectNightVisionColor update settings and reset restores defaults`() = runTest {
+        viewModel.uiState.test {
+            awaitItem()
+            val initial = (awaitItem() as SettingsUiState.Success).userSettings
+            assertEquals(ThemeMode.SYSTEM, initial.themeMode)
+            assertEquals(com.eli.ballisticspec.core.model.NightVisionColor.RED, initial.nightVisionColor)
+
+            viewModel.onAction(SettingsUiAction.SelectThemeMode(ThemeMode.NIGHT_VISION))
+            assertEquals(ThemeMode.NIGHT_VISION, (awaitItem() as SettingsUiState.Success).userSettings.themeMode)
+
+            for (color in com.eli.ballisticspec.core.model.NightVisionColor.entries) {
+                viewModel.onAction(SettingsUiAction.SelectNightVisionColor(color))
+                val updated = if (color == com.eli.ballisticspec.core.model.NightVisionColor.RED) {
+                    fakeRepository.userSettings.value
+                } else {
+                    (awaitItem() as SettingsUiState.Success).userSettings
+                }
+                assertEquals(color, updated.nightVisionColor)
+            }
+
+            // Existing theme modes remain selectable
+            for (mode in listOf(ThemeMode.LIGHT, ThemeMode.DARK, ThemeMode.SYSTEM)) {
+                viewModel.onAction(SettingsUiAction.SelectThemeMode(mode))
+                assertEquals(mode, (awaitItem() as SettingsUiState.Success).userSettings.themeMode)
+            }
+
+            viewModel.onAction(SettingsUiAction.SelectThemeMode(ThemeMode.NIGHT_VISION))
+            awaitItem()
+            viewModel.onAction(SettingsUiAction.ConfirmResetToDefaults)
+            val reset = (awaitItem() as SettingsUiState.Success).userSettings
+            assertEquals(ThemeMode.SYSTEM, reset.themeMode)
+            assertEquals(com.eli.ballisticspec.core.model.NightVisionColor.RED, reset.nightVisionColor)
+        }
+    }
+
+    @Test
     fun `ToggleKeepScreenOn updates userSettings on and off`() = runTest {
         viewModel.uiState.test {
             awaitItem()

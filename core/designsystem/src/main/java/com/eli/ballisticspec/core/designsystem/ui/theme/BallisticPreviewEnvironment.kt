@@ -12,11 +12,18 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun BallisticPreviewEnvironment(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    nightVision: Boolean = false,
+    nightVisionPalette: BallisticNightVisionPalette = BallisticNightVisionPalette.RED,
     modifier: Modifier = Modifier,
     fullScreen: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    BallisticSpecTheme(darkTheme = darkTheme, dynamicColor = false) {
+    BallisticSpecTheme(
+        darkTheme = darkTheme,
+        nightVision = nightVision,
+        nightVisionPalette = nightVisionPalette,
+        dynamicColor = false
+    ) {
         if (fullScreen) {
             BallisticBackground(modifier = modifier, content = content)
         } else {

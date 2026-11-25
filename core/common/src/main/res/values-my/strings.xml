@@ -820,7 +820,6 @@
     <string name="sniper_simulate_shot_cd">ပစ်ခတ်မှုကို အတုယူပါ</string>
     <string name="sniper_hud_title">စနိုက်ပါ စစ်ဗျူဟာ HUD</string>
     <string name="sniper_navigation_menu_cd">Menu - စနိုက်ပါ စစ်ဗျူဟာ HUD</string>
-    <string name="sniper_toggle_night_vision_cd">ညကြည့်မုဒ် ပြောင်းပါ</string>
     <string name="sniper_sensors_weather_cd">အာရုံခံကိရိယာများနှင့် ရာသီဥတု</string>
     <string name="sniper_mission_tools_cd">စစ်ဗျူဟာ မစ်ရှင် ကိရိယာများ</string>
     <string name="sniper_collapse_viewer_cd">မြင်ကွင်း ချုံ့ပါ</string>
@@ -1228,6 +1227,8 @@
     <string name="sniper_empty_solution_hint">တွက်ချက်ရန် ပရိုဖိုင်ရွေးပါ သို့မဟုတ် မှန်ကန်သော အကွာအဝေးထည့်ပါ။</string>
     <string name="action_retry">ထပ်ကြိုးစားပါ</string>
     <string name="action_dismiss">ပိတ်ပါ</string>
+    <string name="theme_night_vision">Night Vision</string>
+    <string name="night_vision_color_title">Night Vision Color</string>
     <string name="settings_category_navigation">စတင်ခြင်းနှင့် လမ်းညွှန်</string>
     <string name="keep_screen_on_label">ဖန်သားပြင်ကို အမြဲဖွင့်ထားမည်</string>
     <string name="keep_screen_on_desc">အက်ပ်ကို ရှေ့မြင်ကွင်းတွင် ဖွင့်ထားစဉ် ဖန်သားပြင် မပိတ်စေရန် ကာကွယ်သည်</string>
