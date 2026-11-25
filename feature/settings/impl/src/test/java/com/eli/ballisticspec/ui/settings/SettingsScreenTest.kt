@@ -15,6 +15,9 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -22,15 +25,18 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.eli.ballisticspec.core.common.R
+import com.eli.ballisticspec.core.model.AppStartScreen
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
 import com.eli.ballisticspec.core.model.NightVisionColor
 import com.eli.ballisticspec.core.model.ThemeMode
 import com.eli.ballisticspec.core.model.UserSettings
+import com.eli.ballisticspec.core.ui.mapper.titleRes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -48,7 +54,8 @@ class SettingsScreenTest {
     val composeTestRule = createComposeRule()
 
     @Test
-    fun `settings screen displays top app bar title and settings sections`() {
+    fun `settings screen displays top app bar title and all five reorganized sections`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
         composeTestRule.setContent {
             SettingsStateContent(
                 uiState = SettingsUiState.Success(
@@ -63,7 +70,136 @@ class SettingsScreenTest {
             )
         }
 
-        composeTestRule.onNodeWithText("Settings").assertIsDisplayed()
+        composeTestRule.onNodeWithText(context.getString(R.string.settings_title)).assertIsDisplayed()
+        composeTestRule.onNodeWithText(context.getString(R.string.settings_category_appearance))
+            .performScrollTo()
+            .assertIsDisplayed()
+        composeTestRule.onNodeWithText(context.getString(R.string.settings_category_navigation))
+            .performScrollTo()
+            .assertIsDisplayed()
+        composeTestRule.onNodeWithText(context.getString(R.string.settings_category_units))
+            .performScrollTo()
+            .assertIsDisplayed()
+        composeTestRule.onNodeWithText(context.getString(R.string.settings_category_canvas))
+            .performScrollTo()
+            .assertIsDisplayed()
+        composeTestRule.onNodeWithText(context.getString(R.string.settings_category_system))
+            .performScrollTo()
+            .assertIsDisplayed()
+        composeTestRule.onNodeWithText(context.getString(R.string.settings_reset_desc))
+            .performScrollTo()
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun `keep screen on switch defaults off and toggles on and off`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val actions = mutableListOf<SettingsUiAction>()
+        val keepScreenOnLabel = context.getString(R.string.keep_screen_on_label)
+        val keepScreenOn = mutableStateOf(false)
+
+        composeTestRule.setContent {
+            SettingsStateContent(
+                uiState = SettingsUiState.Success(
+                    userSettings = UserSettings(keepScreenOn = keepScreenOn.value)
+                ),
+                onAction = { action ->
+                    actions.add(action)
+                    if (action is SettingsUiAction.ToggleKeepScreenOn) {
+                        keepScreenOn.value = action.enabled
+                    }
+                },
+                onNavigateBack = {}
+            )
+        }
+
+        composeTestRule.onNodeWithText(keepScreenOnLabel)
+            .performScrollTo()
+            .assertIsOff()
+            .performClick()
+
+        assertEquals(listOf(SettingsUiAction.ToggleKeepScreenOn(true)), actions)
+
+        actions.clear()
+        composeTestRule.onNodeWithText(keepScreenOnLabel)
+            .performScrollTo()
+            .assertIsOn()
+            .performClick()
+
+        assertEquals(listOf(SettingsUiAction.ToggleKeepScreenOn(false)), actions)
+    }
+
+    @Test
+    fun `main launch screen row opens picker and lists all seven features`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val actions = mutableListOf<SettingsUiAction>()
+        val dialogState = mutableStateOf<SettingsDialogState>(SettingsDialogState.None)
+
+        composeTestRule.setContent {
+            SettingsStateContent(
+                uiState = SettingsUiState.Success(
+                    userSettings = UserSettings(startScreen = AppStartScreen.TARGET_ANALYSIS),
+                    dialogState = dialogState.value
+                ),
+                onAction = { action ->
+                    actions.add(action)
+                    if (action == SettingsUiAction.ShowStartScreenPicker) {
+                        dialogState.value = SettingsDialogState.StartScreenPicker
+                    }
+                },
+                onNavigateBack = {}
+            )
+        }
+
+        composeTestRule.onNodeWithText(context.getString(R.string.start_screen_label))
+            .performScrollTo()
+            .performClick()
+
+        assertEquals(listOf(SettingsUiAction.ShowStartScreenPicker), actions)
+
+        actions.clear()
+        composeTestRule.onNodeWithText(context.getString(R.string.start_screen_picker_subtitle))
+            .assertIsDisplayed()
+
+        val pickerList = composeTestRule.onNode(hasScrollToIndexAction())
+        AppStartScreen.entries.forEachIndexed { index, screen ->
+            val label = context.getString(screen.titleRes)
+            pickerList.performScrollToIndex(index)
+            val matching = composeTestRule.onAllNodesWithText(label)
+            val lastIdx = matching.fetchSemanticsNodes().lastIndex
+            matching[lastIdx]
+                .assertIsDisplayed()
+                .performClick()
+        }
+
+        val selected = actions.filterIsInstance<SettingsUiAction.SelectStartScreen>().map { it.startScreen }
+        assertEquals(AppStartScreen.entries, selected)
+    }
+
+    @Test
+    fun `expandable units and canvas subgroups reveal hidden controls on click`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        composeTestRule.setContent {
+            SettingsStateContent(
+                uiState = SettingsUiState.Success(userSettings = UserSettings()),
+                onAction = {},
+                onNavigateBack = {}
+            )
+        }
+
+        composeTestRule.onNodeWithText(context.getString(R.string.settings_units_advanced_label))
+            .performScrollTo()
+            .performClick()
+        composeTestRule.onNodeWithText(context.getString(R.string.unit_bullet_weight))
+            .performScrollTo()
+            .assertIsDisplayed()
+
+        composeTestRule.onNodeWithText(context.getString(R.string.settings_canvas_markers_label))
+            .performScrollTo()
+            .performClick()
+        composeTestRule.onNodeWithText(context.getString(R.string.calibration_dot_style_title))
+            .performScrollTo()
+            .assertIsDisplayed()
     }
 
     @Test
@@ -81,10 +217,7 @@ class SettingsScreenTest {
             )
         }
 
-        // Dialog title matching exact strings.xml resource
         composeTestRule.onNodeWithText("Reset All Settings?").assertIsDisplayed()
-
-        // Click the dialog confirm button (last node matching reset text)
         composeTestRule.onAllNodesWithText("Reset All Settings to Defaults")[1].performClick()
         assertTrue(actionEmitted is SettingsUiAction.ConfirmResetToDefaults)
     }
@@ -284,6 +417,3 @@ class SettingsScreenTest {
         }
     }
 }
-
-
-

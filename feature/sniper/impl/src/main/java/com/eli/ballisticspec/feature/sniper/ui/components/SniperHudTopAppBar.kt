@@ -36,7 +36,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecAutoRe
 fun SniperHudTopAppBar(
     activeProfileTitle: String,
     isSensorLocked: Boolean,
-    onNavigateBack: () -> Unit,
+    onNavigateBack: (() -> Unit)?,
     onOpenDrawer: (() -> Unit)?,
     onOpenAtmosphereSheet: () -> Unit,
     onOpenTacticalToolsSheet: () -> Unit,
@@ -69,7 +69,7 @@ fun SniperHudTopAppBar(
                 IconButton(onClick = onOpenDrawer) {
                     Icon(imageVector = Icons.Default.Menu, contentDescription = stringResource(R.string.sniper_navigation_menu_cd))
                 }
-            } else {
+            } else if (onNavigateBack != null) {
                 IconButton(onClick = onNavigateBack) {
                     Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                 }

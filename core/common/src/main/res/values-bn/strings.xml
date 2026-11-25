@@ -367,7 +367,6 @@
     <string name="settings_title">সেটিংস</string>
     <string name="settings_category_appearance">চেহারা ও ভাষা</string>
     <string name="settings_category_units">পরিমাপের একক পদ্ধতি</string>
-    <string name="settings_category_top_bar">টপ বার শর্টকাট</string>
     <string name="settings_category_canvas">টার্গেট ক্যানভাস ও ভিজ্যুয়াল স্টাইল</string>
     <string name="settings_category_export">এক্সপোর্ট ও শেয়ারিং</string>
     <string name="settings_category_system">সিস্টেম ও ডেটা</string>
@@ -1221,4 +1220,27 @@
     <string name="action_dismiss">বাতিল করুন</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">স্টার্টআপ ও নেভিগেশন</string>
+    <string name="keep_screen_on_label">স্ক্রিন সর্বদা চালু রাখুন</string>
+    <string name="keep_screen_on_desc">অ্যাপ ফোরগ্রাউন্ডে থাকলে স্ক্রিন বন্ধ হওয়া রোধ করুন</string>
+    <string name="start_screen_label">মূল লঞ্চ স্ক্রিন</string>
+    <string name="start_screen_desc">অ্যাপ চালু হলে কোন ফিচারটি খুলবে তা নির্বাচন করুন</string>
+    <string name="cd_select_start_screen">মূল লঞ্চ স্ক্রিন নির্বাচন করুন</string>
+    <string name="start_screen_picker_title">মূল লঞ্চ স্ক্রিন</string>
+    <string name="start_screen_picker_subtitle">সাধারণভাবে অ্যাপ চালু করলে যে ফিচার স্ক্রিন খুলবে তা নির্বাচন করুন</string>
+    <string name="start_screen_target_desc">শট গ্রুপ বিশ্লেষণ, টার্গেট ক্যালিব্রেশন এবং বিচ্যুতি পরিমাপ</string>
+    <string name="start_screen_ballistics_desc">ট্র্যাজেক্টরি ড্রপ, বাতাসের বিচ্যুতি ও টারেট সমন্বয় হিসাব</string>
+    <string name="start_screen_timer_desc">অ্যাকোস্টিক শট সনাক্তকরণ, স্প্লিট টাইমিং ও শুটিং ড্রিল</string>
+    <string name="start_screen_hit_factor_desc">USPSA এবং IPSC হিট ফ্যাক্টর স্কোরিং ও বিশ্লেষণ</string>
+    <string name="start_screen_sniper_desc">লাইভ আবহাওয়া, রেটিকল ও স্টেজ কার্ডসহ ট্যাকটিক্যাল HUD</string>
+    <string name="start_screen_match_desc">ম্যাচ স্টেজ, DOPE কার্ড এবং QR শেয়ারিং পরিচালনা করুন</string>
+    <string name="start_screen_favorites_desc">সংরক্ষিত আগ্নেয়াস্ত্র ও গোলাবারুদ ব্যালিস্টিক প্রোফাইল</string>
+    <string name="cd_customize_top_bar">টপ বার শর্টকাট কাস্টমাইজ করুন</string>
+    <string name="settings_units_advanced_label">পরিবেশ, ব্যালিস্টিক ও HUD একক</string>
+    <string name="settings_units_advanced_desc">বুলেটের ওজন, বায়ুমণ্ডল, বাতাস, শক্তি ও HUD হোল্ড প্রদর্শন</string>
+    <string name="settings_canvas_markers_label">মার্কার স্টাইল ও রঙ</string>
+    <string name="settings_canvas_markers_desc">ক্যালিব্রেশন, লক্ষ্যবিন্দু, আঘাত ও MOA কেন্দ্রের ধরন</string>
+    <string name="settings_reset_desc">থিম, ভাষা, স্ক্রিন চালু রাখা, লঞ্চ স্ক্রিন, একক, টপ বার ও ক্যানভাস সেটিংস ডিফল্টে ফিরিয়ে নিন।</string>
+    <string name="cd_expand_section">বিভাগ প্রসারিত করুন</string>
+    <string name="cd_collapse_section">বিভাগ সঙ্কুচিত করুন</string>
 </resources>

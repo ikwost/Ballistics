@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "comparison_base": "5e0dc98479eb0cdf48c95948ff66d99d6c275bce",
+  "comparison_base": "d21f5637b0742f47bebd868610d531ce21dbc1ff",
   "review": "Add app-wide Night Vision theme mode with 22 spectrum-ordered Night Vision color options via a slider-only picker in Settings, adapt secondary target/chart surfaces, unify Sniper Mode under the app-wide theme (removing its local Night Vision toggle), add 75-locale string parity and targeted tests, and sync OKF contracts.",
   "groups": [
     {
@@ -207,7 +207,7 @@
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Update comparison_base to origin/master (5e0dc984) and classify all changed files across disjoint groups.",
+      "reason": "Update comparison_base to origin/master (d21f5637) and classify all changed files across disjoint groups.",
       "checks": [
         "manual-review"
       ],

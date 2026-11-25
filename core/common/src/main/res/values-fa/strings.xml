@@ -367,7 +367,6 @@
     <string name="settings_title">تنظیمات</string>
     <string name="settings_category_appearance">ظاهر و زبان</string>
     <string name="settings_category_units">سیستم واحدهای اندازه‌گیری</string>
-    <string name="settings_category_top_bar">میانبرهای نوار بالا</string>
     <string name="settings_category_canvas">بوم هدف و سبک بصری</string>
     <string name="settings_category_export">خروجی گرفتن و اشتراک‌گذاری</string>
     <string name="settings_category_system">سیستم و داده‌ها</string>
@@ -1221,4 +1220,27 @@
     <string name="action_dismiss">رد کردن</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">راه‌اندازی و ناوبری</string>
+    <string name="keep_screen_on_label">روشن نگه داشتن همیشگی صفحه</string>
+    <string name="keep_screen_on_desc">جلوگیری از خاموش شدن صفحه هنگام باز بودن برنامه در پیش‌زمینه</string>
+    <string name="start_screen_label">صفحه شروع اصلی</string>
+    <string name="start_screen_desc">انتخاب کنید هنگام اجرای برنامه کدام بخش باز شود</string>
+    <string name="cd_select_start_screen">انتخاب صفحه شروع اصلی</string>
+    <string name="start_screen_picker_title">صفحه شروع اصلی</string>
+    <string name="start_screen_picker_subtitle">صفحه‌ای را که در اجرای عادی برنامه باز می‌شود انتخاب کنید</string>
+    <string name="start_screen_target_desc">تحلیل گروه تیرها، کالیبراسیون هدف و اندازه‌گیری پراکندگی</string>
+    <string name="start_screen_ballistics_desc">محاسبه افت مسیر، انحراف باد و تنظیمات طبلک</string>
+    <string name="start_screen_timer_desc">تشخیص صوتی شلیک، زمان‌بندی فاصله‌ای و تمرین‌های تیراندازی</string>
+    <string name="start_screen_hit_factor_desc">امتیازدهی و جزئیات ضریب اصابت USPSA و IPSC</string>
+    <string name="start_screen_sniper_desc">HUD تاکتیکی با آب‌وهوای زنده، رتیکل و کارت‌های مرحله</string>
+    <string name="start_screen_match_desc">مدیریت مراحل مسابقه، کارت‌های DOPE و اشتراک‌گذاری QR</string>
+    <string name="start_screen_favorites_desc">پروفایل‌های بالستیک ذخیره‌شده سلاح و مهمات</string>
+    <string name="cd_customize_top_bar">سفارشی‌سازی میانبرهای نوار بالا</string>
+    <string name="settings_units_advanced_label">واحدهای محیطی، بالستیک و HUD</string>
+    <string name="settings_units_advanced_desc">وزن مرمی، جو، باد، انرژی و نمایش اصلاحات HUD</string>
+    <string name="settings_canvas_markers_label">سبک و رنگ نشانگرها</string>
+    <string name="settings_canvas_markers_desc">ظاهر نقاط کالیبراسیون، نشانه‌گیری، اصابت و مرکز MOA</string>
+    <string name="settings_reset_desc">بازگرداندن پوسته، زبان، روشن ماندن صفحه، صفحه شروع، واحدها، نوار بالا و تنظیمات بوم به حالت کارخانه.</string>
+    <string name="cd_expand_section">باز کردن بخش</string>
+    <string name="cd_collapse_section">بستن بخش</string>
 </resources>

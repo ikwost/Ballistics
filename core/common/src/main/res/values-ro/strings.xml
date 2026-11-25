@@ -376,7 +376,6 @@
     <string name="settings_title">Setări</string>
     <string name="settings_category_appearance">Aspect și limbă</string>
     <string name="settings_category_units">Sistem de unități de măsură</string>
-    <string name="settings_category_top_bar">Comenzi rapide bară superioară</string>
     <string name="settings_category_canvas">Pânză țintă și stil vizual</string>
     <string name="settings_category_export">Export și distribuire</string>
     <string name="settings_category_system">Sistem și date</string>
@@ -1230,4 +1229,27 @@
     <string name="action_dismiss">Închide</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">Pornire și navigare</string>
+    <string name="keep_screen_on_label">Păstrează ecranul mereu aprins</string>
+    <string name="keep_screen_on_desc">Previne stingerea ecranului cât timp aplicația este în prim-plan</string>
+    <string name="start_screen_label">Ecran principal de lansare</string>
+    <string name="start_screen_desc">Alegeți ce funcție se deschide la pornirea aplicației</string>
+    <string name="cd_select_start_screen">Selectați ecranul principal de lansare</string>
+    <string name="start_screen_picker_title">Ecran principal de lansare</string>
+    <string name="start_screen_picker_subtitle">Selectați ecranul care se deschide la o pornire normală</string>
+    <string name="start_screen_target_desc">Analizați grupurile de lovituri, calibrați ținte și măsurați dispersia</string>
+    <string name="start_screen_ballistics_desc">Calculați căderea traiectoriei, deriva vântului și clicurile turelei</string>
+    <string name="start_screen_timer_desc">Detecție acustică a focurilor, timpi intermediari și exerciții</string>
+    <string name="start_screen_hit_factor_desc">Scor și detaliere Hit Factor pentru USPSA și IPSC</string>
+    <string name="start_screen_sniper_desc">HUD tactic cu vreme live, reticul și fișe de stagiu</string>
+    <string name="start_screen_match_desc">Gestionați stagiile competiției, fișele DOPE și partajarea QR</string>
+    <string name="start_screen_favorites_desc">Profiluri balistice salvate pentru arme și muniție</string>
+    <string name="cd_customize_top_bar">Personalizați comenzile rapide din bara de sus</string>
+    <string name="settings_units_advanced_label">Unități de mediu, balistică și HUD</string>
+    <string name="settings_units_advanced_desc">Greutatea proiectilului, atmosferă, vânt, energie și afișaj HUD</string>
+    <string name="settings_canvas_markers_label">Stiluri și culori ale marcajelor</string>
+    <string name="settings_canvas_markers_desc">Aspectul punctelor de calibrare, ochire, impact și centrul MOA</string>
+    <string name="settings_reset_desc">Restabilește tema, limba, ecranul aprins, ecranul de pornire, unitățile, comenzile rapide și opțiunile pânzei la valorile din fabrică.</string>
+    <string name="cd_expand_section">Extinde secțiunea</string>
+    <string name="cd_collapse_section">Restrânge secțiunea</string>
 </resources>

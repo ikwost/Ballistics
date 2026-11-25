@@ -7,6 +7,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.tooling.preview.Preview
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
 import com.eli.ballisticspec.core.model.AppLanguage
+import com.eli.ballisticspec.core.model.AppStartScreen
 import com.eli.ballisticspec.core.model.ThemeMode
 import com.eli.ballisticspec.core.model.UserSettings
 import com.eli.ballisticspec.ui.settings.SettingsScreen
@@ -18,11 +19,28 @@ internal object SettingsPreviewFixtures {
     )
 }
 
-@Preview(name = "Settings - defaults", widthDp = 360, heightDp = 800, locale = "en")
+@Preview(name = "Settings - defaults", widthDp = 360, heightDp = 1200, locale = "en")
 @Composable
 private fun SettingsDefaultsPreview() {
     BallisticPreviewEnvironment(darkTheme = false) {
         SettingsScreen(uiState = SettingsPreviewFixtures.defaults, onAction = {}, onNavigateBack = {})
+    }
+}
+
+@Preview(name = "Settings - tablet expanded", widthDp = 840, heightDp = 1000, locale = "en")
+@Composable
+private fun SettingsTabletPreview() {
+    BallisticPreviewEnvironment(darkTheme = false) {
+        SettingsScreen(
+            uiState = SettingsPreviewFixtures.defaults.copy(
+                userSettings = SettingsPreviewFixtures.defaults.userSettings.copy(
+                    keepScreenOn = true,
+                    startScreen = AppStartScreen.BALLISTIC_TABLE
+                )
+            ),
+            onAction = {},
+            onNavigateBack = {}
+        )
     }
 }
 

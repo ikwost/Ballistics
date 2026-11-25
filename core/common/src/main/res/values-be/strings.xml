@@ -376,7 +376,6 @@
     <string name="settings_title">Налады</string>
     <string name="settings_category_appearance">Знешні выгляд і мова</string>
     <string name="settings_category_units">Сістэма адзінак вымярэння</string>
-    <string name="settings_category_top_bar">Ярлыкі верхняй панэлі</string>
     <string name="settings_category_canvas">Мэтавае палатно і візуальны стыль</string>
     <string name="settings_category_export">Экспарт і абмен</string>
     <string name="settings_category_system">Сістэма і дадзеныя</string>
@@ -1230,4 +1229,27 @@
     <string name="action_dismiss">Закрыць</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">Запуск і навігацыя</string>
+    <string name="keep_screen_on_label">Трымаць экран заўсёды ўключаным</string>
+    <string name="keep_screen_on_desc">Не дазваляць экрану згасаць, пакуль праграма на пярэднім плане</string>
+    <string name="start_screen_label">Галоўны экран запуску</string>
+    <string name="start_screen_desc">Выберыце функцыю, якая адкрываецца пры запуску праграмы</string>
+    <string name="cd_select_start_screen">Выбраць галоўны экран запуску</string>
+    <string name="start_screen_picker_title">Галоўны экран запуску</string>
+    <string name="start_screen_picker_subtitle">Выберыце экран, які адкрываецца пры звычайным запуску праграмы</string>
+    <string name="start_screen_target_desc">Аналіз груп трапленняў, каліброўка мішэняў і вымярэнне роскіду</string>
+    <string name="start_screen_ballistics_desc">Разлік траекторыі, зносу ветрам і паправак барабанаў</string>
+    <string name="start_screen_timer_desc">Акустычнае распазнаванне стрэлаў, спліты і трэніроўкі</string>
+    <string name="start_screen_hit_factor_desc">Падлік хіт-фактару USPSA і IPSC і дэталізацыя</string>
+    <string name="start_screen_sniper_desc">Тактычны HUD з надвор’ем, прыцэльнай сеткай і карткамі этапаў</string>
+    <string name="start_screen_match_desc">Кіраванне этапамі матчу, карткамі DOPE і QR-абменам</string>
+    <string name="start_screen_favorites_desc">Захаваныя балістычныя профілі зброі і патронаў</string>
+    <string name="cd_customize_top_bar">Наладзіць цэтлікі верхняй панэлі</string>
+    <string name="settings_units_advanced_label">Адзінкі асяроддзя, балістыкі і HUD</string>
+    <string name="settings_units_advanced_desc">Вага кулі, атмасфера, вецер, энергія і адлюстраванне паправак HUD</string>
+    <string name="settings_canvas_markers_label">Стылі і колеры маркераў</string>
+    <string name="settings_canvas_markers_desc">Выгляд метак каліброўкі, прыцэльвання, траплення і цэнтра MOA</string>
+    <string name="settings_reset_desc">Аднавіць тэму, мову, актыўны экран, экран запуску, адзінкі, цэтлікі і налады палатна да завадскіх значэнняў.</string>
+    <string name="cd_expand_section">Разгарнуць раздзел</string>
+    <string name="cd_collapse_section">Згарнуць раздзел</string>
 </resources>

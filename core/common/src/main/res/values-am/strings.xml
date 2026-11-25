@@ -376,7 +376,6 @@
     <string name="settings_title">ቅንብሮች</string>
     <string name="settings_category_appearance">መልክ እና ቋንቋ</string>
     <string name="settings_category_units">የመለኪያ ክፍል ስርዓት</string>
-    <string name="settings_category_top_bar">ከፍተኛ አሞሌ አቋራጮች</string>
     <string name="settings_category_canvas">የዒላማ ሸራ እና የእይታ ዘይቤ</string>
     <string name="settings_category_export">ወደ ውጪ መላክ እና ማጋራት።</string>
     <string name="settings_category_system">ስርዓት እና ውሂብ</string>
@@ -1230,4 +1229,27 @@
     <string name="action_dismiss">አሰናብት</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">ጅምር እና አሰሳ</string>
+    <string name="keep_screen_on_label">ማያ ገጹን ሁልጊዜ ክፍት አቆይ</string>
+    <string name="keep_screen_on_desc">መተግበሪያው ፊት ለፊት ሲሆን ማያ ገጹ እንዳይጠፋ ይከላከላል</string>
+    <string name="start_screen_label">ዋና መነሻ ማያ ገጽ</string>
+    <string name="start_screen_desc">መተግበሪያው ሲከፈት የትኛው ባህሪ እንዲከፈት ይምረጡ</string>
+    <string name="cd_select_start_screen">ዋና መነሻ ማያ ገጽ ይምረጡ</string>
+    <string name="start_screen_picker_title">ዋና መነሻ ማያ ገጽ</string>
+    <string name="start_screen_picker_subtitle">በመደበኛ የመተግበሪያ አጀማመር የሚከፈተውን ማያ ገጽ ይምረጡ</string>
+    <string name="start_screen_target_desc">የጥይት ቡድኖችን ይተንትኑ፣ ኢላማዎችን ያስተካክሉ እና ስርጭትን ይለኩ</string>
+    <string name="start_screen_ballistics_desc">የጥይት አቅጣጫ መውደቅን፣ የንፋስ መዛባትን እና የቱሬት ማስተካከያዎችን ያስሉ</string>
+    <string name="start_screen_timer_desc">የድምፅ ጥይት መለየት፣ የጊዜ ክፍፍል እና የተኩስ ልምምዶች</string>
+    <string name="start_screen_hit_factor_desc">የUSPSA እና IPSC የመምታት ነጥብ ስሌት</string>
+    <string name="start_screen_sniper_desc">ቀጥታ የአየር ሁኔታ፣ ሬቲክል እና የደረጃ ካርዶች ያለው ታክቲካል HUD</string>
+    <string name="start_screen_match_desc">የግጥሚያ ደረጃዎችን፣ የDOPE ካርዶችን እና የQR ማጋራትን ያስተዳድሩ</string>
+    <string name="start_screen_favorites_desc">የተቀመጡ የጦር መሣሪያ እና የጥይት መገለጫዎች</string>
+    <string name="cd_customize_top_bar">የላይኛው አሞሌ አቋራጮችን ያብጁ</string>
+    <string name="settings_units_advanced_label">የአካባቢ፣ የባለስቲክስ እና የHUD መለኪያዎች</string>
+    <string name="settings_units_advanced_desc">የጥይት ክብደት፣ ከባቢ አየር፣ ንፋስ፣ ኃይል እና የHUD ማሳያ</string>
+    <string name="settings_canvas_markers_label">የምልክት ቅጦች እና ቀለሞች</string>
+    <string name="settings_canvas_markers_desc">የካሊብሬሽን፣ የማነጣጠሪያ፣ የመምታት እና የMOA ማዕከል ገጽታ</string>
+    <string name="settings_reset_desc">ገጽታን፣ ቋንቋን፣ ማያ ገጽ ክፍት ማቆየትን፣ መነሻ ማያ ገጽን፣ መለኪያዎችን እና የሸራ ምርጫዎችን ወደ ፋብሪካ ነባሪ ይመልሱ።</string>
+    <string name="cd_expand_section">ክፍሉን ዘርጋ</string>
+    <string name="cd_collapse_section">ክፍሉን ሰብስብ</string>
 </resources>

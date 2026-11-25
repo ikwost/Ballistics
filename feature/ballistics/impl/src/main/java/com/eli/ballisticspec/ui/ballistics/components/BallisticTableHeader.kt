@@ -22,10 +22,11 @@ import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BallisticTableHeader(
-    onNavigateBack: () -> Unit,
+    onNavigateBack: (() -> Unit)?,
     onShareTable: () -> Unit,
     onShareCsv: (() -> Unit)? = null,
     onNavigateToSniperMode: (() -> Unit)? = null,
+    onOpenDrawer: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     var showShareMenu by remember { mutableStateOf(false) }
@@ -33,6 +34,7 @@ fun BallisticTableHeader(
     BallisticSpecTopAppBar(
         title = stringResource(R.string.ballistic_table_title),
         onBackClick = onNavigateBack,
+        onOpenDrawer = onOpenDrawer,
         actions = {
             if (onNavigateToSniperMode != null) {
                 BallisticSpecIconButton(

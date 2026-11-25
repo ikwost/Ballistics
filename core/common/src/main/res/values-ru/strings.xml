@@ -339,7 +339,6 @@
     <string name="settings_title">Настройки</string>
     <string name="settings_category_appearance">Внешний Вид и Язык</string>
     <string name="settings_category_units">Система Единиц Измерения</string>
-    <string name="settings_category_top_bar">Ярлыки Верхней Панели</string>
     <string name="settings_category_canvas">Полотно Мишени и Визуальный Стиль</string>
     <string name="settings_category_export">Экспорт и Совместное Использование</string>
     <string name="settings_category_system">Система и Данные</string>
@@ -1229,4 +1228,27 @@
     <string name="action_dismiss">Закрыть</string>
     <string name="theme_night_vision">Ночной</string>
     <string name="night_vision_color_title">Цвет ночного режима</string>
+    <string name="settings_category_navigation">Запуск и навигация</string>
+    <string name="keep_screen_on_label">Держать экран всегда включённым</string>
+    <string name="keep_screen_on_desc">Запрещает отключение экрана, пока приложение находится на переднем плане</string>
+    <string name="start_screen_label">Главный экран запуска</string>
+    <string name="start_screen_desc">Выберите раздел, открываемый при запуске приложения</string>
+    <string name="cd_select_start_screen">Выбрать главный экран запуска</string>
+    <string name="start_screen_picker_title">Главный экран запуска</string>
+    <string name="start_screen_picker_subtitle">Выберите экран, который открывается при обычном запуске приложения</string>
+    <string name="start_screen_target_desc">Анализ групп попаданий, калибровка мишеней и измерение кучности</string>
+    <string name="start_screen_ballistics_desc">Расчёт снижения траектории, ветрового сноса и кликов барабанов</string>
+    <string name="start_screen_timer_desc">Акустическое распознавание выстрелов, сплиты и тренировки</string>
+    <string name="start_screen_hit_factor_desc">Подсчёт хит-фактора USPSA и IPSC и детализация</string>
+    <string name="start_screen_sniper_desc">Тактический HUD с погодой, прицельной сеткой и карточками этапов</string>
+    <string name="start_screen_match_desc">Управление этапами матча, карточками DOPE и QR-обменом</string>
+    <string name="start_screen_favorites_desc">Сохранённые баллистические профили оружия и патронов</string>
+    <string name="cd_customize_top_bar">Настроить ярлыки верхней панели</string>
+    <string name="settings_units_advanced_label">Единицы среды, баллистики и HUD</string>
+    <string name="settings_units_advanced_desc">Вес пули, атмосфера, ветер, энергия и отображение поправок HUD</string>
+    <string name="settings_canvas_markers_label">Стили и цвета меток</string>
+    <string name="settings_canvas_markers_desc">Вид точек калибровки, прицеливания, попаданий и центра MOA</string>
+    <string name="settings_reset_desc">Сбрасывает тему, язык, активный экран, экран запуска, единицы, ярлыки и параметры холста к заводским настройкам.</string>
+    <string name="cd_expand_section">Развернуть раздел</string>
+    <string name="cd_collapse_section">Свернуть раздел</string>
 </resources>

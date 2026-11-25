@@ -339,7 +339,6 @@
     <string name="settings_title">الإعدادات</string>
     <string name="settings_category_appearance">المظهر واللغة</string>
     <string name="settings_category_units">نظام وحدة القياس</string>
-    <string name="settings_category_top_bar">اختصارات الشريط العلوي</string>
     <string name="settings_category_canvas">قماش الهدف والنمط المرئي</string>
     <string name="settings_category_export">التصدير والمشاركة</string>
     <string name="settings_category_system">النظام والبيانات</string>
@@ -1229,4 +1228,27 @@
     <string name="action_dismiss">تجاهل</string>
     <string name="theme_night_vision">الرؤية الليلية</string>
     <string name="night_vision_color_title">لون الرؤية الليلية</string>
+    <string name="settings_category_navigation">بدء التشغيل والتنقل</string>
+    <string name="keep_screen_on_label">إبقاء الشاشة مضاءة دائماً</string>
+    <string name="keep_screen_on_desc">منع إطفاء الشاشة أثناء تشغيل التطبيق في المقدمة</string>
+    <string name="start_screen_label">شاشة البدء الرئيسية</string>
+    <string name="start_screen_desc">اختر الميزة التي تفتح عند تشغيل التطبيق</string>
+    <string name="cd_select_start_screen">تحديد شاشة البدء الرئيسية</string>
+    <string name="start_screen_picker_title">شاشة البدء الرئيسية</string>
+    <string name="start_screen_picker_subtitle">اختر الشاشة التي تفتح عند التشغيل العادي للتطبيق</string>
+    <string name="start_screen_target_desc">تحليل مجموعات الطلقات ومعايرة الأهداف وقياس التشتت</string>
+    <string name="start_screen_ballistics_desc">حساب سقوط المسار وانحراف الرياح وتعديلات البرج</string>
+    <string name="start_screen_timer_desc">كشف الطلقات الصوتي وتوقيت الفواصل وتمارين الرماية</string>
+    <string name="start_screen_hit_factor_desc">حساب معامل الإصابة لـ USPSA وIPSC وتفصيل النقاط</string>
+    <string name="start_screen_sniper_desc">شاشة HUD تكتيكية بالطقس المباشر والشبكية وبطاقات المراحل</string>
+    <string name="start_screen_match_desc">إدارة مراحل المباريات وبطاقات DOPE ومشاركة QR</string>
+    <string name="start_screen_favorites_desc">ملفات الأسلحة والذخيرة الباليستية المحفوظة</string>
+    <string name="cd_customize_top_bar">تخصيص اختصارات الشريط العلوي</string>
+    <string name="settings_units_advanced_label">وحدات البيئة والباليستية وHUD</string>
+    <string name="settings_units_advanced_desc">وزن المقذوف والغلاف الجوي والرياح والطاقة وعرض التصحيح</string>
+    <string name="settings_canvas_markers_label">أنماط العلامات والألوان</string>
+    <string name="settings_canvas_markers_desc">مظهر علامات المعايرة ونقطة التصويب والإصابة ومركز MOA</string>
+    <string name="settings_reset_desc">استعادة السمة واللغة وإبقاء الشاشة وشاشة البدء والوحدات واختصارات الشريط وتفضيلات اللوحة إلى إعدادات المصنع.</string>
+    <string name="cd_expand_section">توسيع القسم</string>
+    <string name="cd_collapse_section">طي القسم</string>
 </resources>

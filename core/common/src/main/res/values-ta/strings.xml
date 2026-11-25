@@ -367,7 +367,6 @@
     <string name="settings_title">அமைப்புகள்</string>
     <string name="settings_category_appearance">தோற்றம் &amp; மொழி</string>
     <string name="settings_category_units">அளவீட்டு அலகு அமைப்பு</string>
-    <string name="settings_category_top_bar">மேல் பட்டை குறுக்குவழிகள்</string>
     <string name="settings_category_canvas">இலக்கு கேன்வாஸ் &amp; விஷுவல் ஸ்டைல்</string>
     <string name="settings_category_export">ஏற்றுமதி &amp; பகிர்வு</string>
     <string name="settings_category_system">சிஸ்டம் &amp; டேட்டா</string>
@@ -1213,4 +1212,27 @@
     <string name="action_dismiss">மூடு</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">தொடக்கம் மற்றும் வழிசெலுத்தல்</string>
+    <string name="keep_screen_on_label">திரையை எப்போதும் இயக்கத்தில் வைத்திரு</string>
+    <string name="keep_screen_on_desc">செயலி முன்னணியில் இருக்கும்போது திரை அணைவதைத் தடுக்கும்</string>
+    <string name="start_screen_label">முதன்மை தொடக்கத் திரை</string>
+    <string name="start_screen_desc">செயலியைத் திறக்கும்போது எந்த அம்சம் திறக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="cd_select_start_screen">முதன்மை தொடக்கத் திரையைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="start_screen_picker_title">முதன்மை தொடக்கத் திரை</string>
+    <string name="start_screen_picker_subtitle">சாதாரண தொடக்கத்தில் திறக்கும் அம்சத் திரையைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="start_screen_target_desc">குழுத் துப்பாக்கிச் சூடு பகுப்பாய்வு, இலக்கு அளவீடு மற்றும் சிதறல் அளவீடு</string>
+    <string name="start_screen_ballistics_desc">பாதை வீழ்ச்சி, காற்றின் விலகல் மற்றும் டரட் சரிசெய்தல்களைக் கணக்கிடு</string>
+    <string name="start_screen_timer_desc">ஒலி மூலம் சூடு கண்டறிதல், இடைவெளி நேரம் மற்றும் பயிற்சிகள்</string>
+    <string name="start_screen_hit_factor_desc">USPSA மற்றும் IPSC ஹிட் ஃபேக்டர் மதிப்பீடு மற்றும் விவரம்</string>
+    <string name="start_screen_sniper_desc">நேரலை வானிலை, ரெட்டிக்கிள் மற்றும் ஸ்டேஜ் கார்டுகளுடன் தந்திரோபாய HUD</string>
+    <string name="start_screen_match_desc">போட்டி நிலைகள், DOPE கார்டுகள் மற்றும் QR பகிர்வை நிர்வகிக்கவும்</string>
+    <string name="start_screen_favorites_desc">சேமிக்கப்பட்ட துப்பாக்கி மற்றும் தோட்டா சுயவிவரங்கள்</string>
+    <string name="cd_customize_top_bar">மேல் பட்டை குறுக்குவழிகளைத் தனிப்பயனாக்கு</string>
+    <string name="settings_units_advanced_label">சுற்றுச்சூழல், பாலிஸ்டிக் மற்றும் HUD அலகுகள்</string>
+    <string name="settings_units_advanced_desc">தோட்டா எடை, வளிமண்டலம், காற்று, ஆற்றல் மற்றும் HUD காட்சி</string>
+    <string name="settings_canvas_markers_label">குறியீட்டு பாணிகள் மற்றும் வண்ணங்கள்</string>
+    <string name="settings_canvas_markers_desc">அளவீடு, குறி புள்ளி, தாக்கம் மற்றும் MOA மையத் தோற்றம்</string>
+    <string name="settings_reset_desc">தீம், மொழி, திரை இயக்கம், தொடக்கத் திரை, அலகுகள், குறுக்குவழிகள் மற்றும் கேன்வாஸ் விருப்பங்களை இயல்புநிலைக்கு மீட்டமைக்கவும்.</string>
+    <string name="cd_expand_section">பிரிவை விரிவாக்கு</string>
+    <string name="cd_collapse_section">பிரிவைச் சுருக்கு</string>
 </resources>

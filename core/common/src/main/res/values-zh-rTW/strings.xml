@@ -376,7 +376,6 @@
     <string name="settings_title">設定</string>
     <string name="settings_category_appearance">外觀與語言</string>
     <string name="settings_category_units">計量單位系統</string>
-    <string name="settings_category_top_bar">頂端列捷徑</string>
     <string name="settings_category_canvas">靶紙畫布與視覺風格</string>
     <string name="settings_category_export">匯出與分享</string>
     <string name="settings_category_system">系統與資料</string>
@@ -1230,4 +1229,27 @@
     <string name="action_dismiss">關閉</string>
     <string name="theme_night_vision">夜視</string>
     <string name="night_vision_color_title">夜視顏色</string>
+    <string name="settings_category_navigation">啟動與導覽</string>
+    <string name="keep_screen_on_label">保持螢幕恆亮</string>
+    <string name="keep_screen_on_desc">應用程式處於前景時防止螢幕自動休眠</string>
+    <string name="start_screen_label">主啟動畫面</string>
+    <string name="start_screen_desc">選擇啟動應用程式時預設開啟的功能畫面</string>
+    <string name="cd_select_start_screen">選擇主啟動畫面</string>
+    <string name="start_screen_picker_title">主啟動畫面</string>
+    <string name="start_screen_picker_subtitle">選擇正常啟動應用程式時開啟的功能畫面</string>
+    <string name="start_screen_target_desc">分析彈著群、校準靶標並測量散佈</string>
+    <string name="start_screen_ballistics_desc">計算彈道下墜、風偏與調整轉塔刻度</string>
+    <string name="start_screen_timer_desc">聲學槍聲偵測、分段計時與射擊訓練</string>
+    <string name="start_screen_hit_factor_desc">USPSA 與 IPSC 命中係數計分與明細</string>
+    <string name="start_screen_sniper_desc">含即時氣象、分劃線與關卡卡的戰術 HUD</string>
+    <string name="start_screen_match_desc">管理比賽關卡、DOPE 彈道卡與 QR 分享</string>
+    <string name="start_screen_favorites_desc">已儲存的槍枝與彈藥彈道設定檔</string>
+    <string name="cd_customize_top_bar">自訂頂端列捷徑</string>
+    <string name="settings_units_advanced_label">環境、彈道與 HUD 單位</string>
+    <string name="settings_units_advanced_desc">彈頭重量、大氣、風速、動能與 HUD 修正量顯示</string>
+    <string name="settings_canvas_markers_label">標記樣式與顏色</string>
+    <string name="settings_canvas_markers_desc">校準點、瞄準點、彈著點與 MOA 中心的外觀</string>
+    <string name="settings_reset_desc">將主題、語言、螢幕恆亮、啟動畫面、單位、捷徑與畫布偏好重設為出廠預設值。</string>
+    <string name="cd_expand_section">展開區段</string>
+    <string name="cd_collapse_section">摺疊區段</string>
 </resources>

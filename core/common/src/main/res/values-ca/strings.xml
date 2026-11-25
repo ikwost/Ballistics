@@ -367,7 +367,6 @@
     <string name="settings_title">Configuració</string>
     <string name="settings_category_appearance">Aparença i llenguatge</string>
     <string name="settings_category_units">Sistema d\'unitats de mesura</string>
-    <string name="settings_category_top_bar">Dreceres de la barra superior</string>
     <string name="settings_category_canvas">Tela objectiu i estil visual</string>
     <string name="settings_category_export">Exportació i compartició</string>
     <string name="settings_category_system">Sistema i dades</string>
@@ -1213,4 +1212,27 @@
     <string name="action_dismiss">Descarta</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">Inici i navegació</string>
+    <string name="keep_screen_on_label">Mantén la pantalla sempre encesa</string>
+    <string name="keep_screen_on_desc">Evita que la pantalla s’apagui mentre l’aplicació és en primer pla</string>
+    <string name="start_screen_label">Pantalla d’inici principal</string>
+    <string name="start_screen_desc">Tria quina funció s’obre en iniciar l’aplicació</string>
+    <string name="cd_select_start_screen">Selecciona la pantalla d’inici principal</string>
+    <string name="start_screen_picker_title">Pantalla d’inici principal</string>
+    <string name="start_screen_picker_subtitle">Selecciona la pantalla que s’obre en un inici normal de l’aplicació</string>
+    <string name="start_screen_target_desc">Analitza agrupacions, calibra dianes i mesura la dispersió</string>
+    <string name="start_screen_ballistics_desc">Calcula la caiguda de trajectòria, deriva del vent i clics</string>
+    <string name="start_screen_timer_desc">Detecció acústica de trets, temps parcials i exercicis</string>
+    <string name="start_screen_hit_factor_desc">Puntuació i desglossament de Hit Factor USPSA i IPSC</string>
+    <string name="start_screen_sniper_desc">HUD tàctic amb clima en directe, retícula i fitxes d’etapa</string>
+    <string name="start_screen_match_desc">Gestiona etapes de competició, targetes DOPE i codis QR</string>
+    <string name="start_screen_favorites_desc">Perfils balístics d’armes i munició desats</string>
+    <string name="cd_customize_top_bar">Personalitza les dreceres de la barra superior</string>
+    <string name="settings_units_advanced_label">Unitats ambientals, balístiques i HUD</string>
+    <string name="settings_units_advanced_desc">Pes del projectil, atmosfera, vent, energia i visualització HUD</string>
+    <string name="settings_canvas_markers_label">Estils i colors dels marcadors</string>
+    <string name="settings_canvas_markers_desc">Aspecte dels punts de calibratge, punteria, impacte i centre MOA</string>
+    <string name="settings_reset_desc">Restaura el tema, idioma, pantalla encesa, pantalla d’inici, unitats, dreceres i preferències del llenç als valors de fàbrica.</string>
+    <string name="cd_expand_section">Desplega la secció</string>
+    <string name="cd_collapse_section">Replega la secció</string>
 </resources>

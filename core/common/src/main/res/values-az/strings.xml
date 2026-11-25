@@ -376,7 +376,6 @@
     <string name="settings_title">Parametrlər</string>
     <string name="settings_category_appearance">Görünüş və Dil</string>
     <string name="settings_category_units">Ölçmə Vahidi Sistemi</string>
-    <string name="settings_category_top_bar">Üst Panel Qısayolları</string>
     <string name="settings_category_canvas">Hədəf Kətan və Vizual Stil</string>
     <string name="settings_category_export">İxrac və Paylaşma</string>
     <string name="settings_category_system">Sistem və Məlumat</string>
@@ -1230,4 +1229,27 @@
     <string name="action_dismiss">Bağla</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">Başlanğıc və Naviqasiya</string>
+    <string name="keep_screen_on_label">Ekranı həmişə açıq saxla</string>
+    <string name="keep_screen_on_desc">Tətbiq ön planda olarkən ekranın sönməsinin qarşısını al</string>
+    <string name="start_screen_label">Əsas başlanğıc ekranı</string>
+    <string name="start_screen_desc">Tətbiq açıldıqda hansı bölmənin açılacağını seçin</string>
+    <string name="cd_select_start_screen">Əsas başlanğıc ekranını seç</string>
+    <string name="start_screen_picker_title">Əsas başlanğıc ekranı</string>
+    <string name="start_screen_picker_subtitle">Adi işə salma zamanı açılacaq bölmə ekranını seçin</string>
+    <string name="start_screen_target_desc">Atış qruplarını təhlil edin, hədəfləri kalibrləyin və səpilməni ölçün</string>
+    <string name="start_screen_ballistics_desc">Trayektoriya enişini, külək sürüşməsini və klik düzəlişlərini hesablayın</string>
+    <string name="start_screen_timer_desc">Akustik atış aşkarlanması, split vaxtları və atış məşqləri</string>
+    <string name="start_screen_hit_factor_desc">USPSA və IPSC hit faktor hesablanması və təhlili</string>
+    <string name="start_screen_sniper_desc">Canlı hava, tor və mərhələ kartları ilə taktiki HUD</string>
+    <string name="start_screen_match_desc">Yarış mərhələlərini, DOPE kartlarını və QR paylaşımını idarə edin</string>
+    <string name="start_screen_favorites_desc">Yadda saxlanmış silah və sursat ballistik profilləri</string>
+    <string name="cd_customize_top_bar">Üst panel qısayollarını fərdiləşdir</string>
+    <string name="settings_units_advanced_label">Ətraf mühit, Ballistik və HUD vahidləri</string>
+    <string name="settings_units_advanced_desc">Güllə çəkisi, atmosfer, külək, enerji və HUD düzəliş göstəricisi</string>
+    <string name="settings_canvas_markers_label">Marker üslubları və rənglər</string>
+    <string name="settings_canvas_markers_desc">Kalibrləmə, nişan nöqtəsi, zərbə və MOA mərkəzi görünüşü</string>
+    <string name="settings_reset_desc">Mövzunu, dili, ekranın açıq qalmasını, başlanğıc ekranını, vahidləri, qısayolları və kətan seçimlərini zavod ayarlarına qaytarın.</string>
+    <string name="cd_expand_section">Bölməni genişləndir</string>
+    <string name="cd_collapse_section">Bölməni yığ</string>
 </resources>

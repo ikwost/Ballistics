@@ -24,6 +24,7 @@ class OfflineFirstUserSettingsPersistenceTest {
     private fun nondefaultSettings() = UserSettings(
         themeMode = ThemeMode.NIGHT_VISION, nightVisionColor = NightVisionColor.CYAN,
         language = AppLanguage.ARABIC_SOUTH_LEVANTINE,
+        keepScreenOn = true, startScreen = AppStartScreen.SNIPER_MODE,
         unitSystem = MeasurementUnitSystem.METRIC, scaleUnit = MeasurementUnit.INCHES,
         distanceUnit = DistanceUnit.METERS, turretIncrement = TurretIncrement.MOA_EIGHTH,
         velocityUnit = VelocityUnit.METERS_PER_SECOND, bulletWeightUnit = BulletWeightUnit.GRAMS,
@@ -139,6 +140,45 @@ class OfflineFirstUserSettingsPersistenceTest {
             open(file) { repo ->
                 assertEquals(mode, repo.userSettings.first().themeMode)
             }
+        }
+    }
+
+    @Test fun keepScreenOnAndAllSevenStartScreensPersistAcrossRecreationAndResetToDefaults() = settingsFile { file ->
+        open(file) { repo ->
+            val initial = repo.userSettings.first()
+            assertFalse(initial.keepScreenOn)
+            assertEquals(AppStartScreen.TARGET_ANALYSIS, initial.startScreen)
+        }
+
+        AppStartScreen.entries.forEach { screen ->
+            open(file) { repo ->
+                repo.updateSettings { it.copy(keepScreenOn = true, startScreen = screen) }
+            }
+            open(file) { repo ->
+                val loaded = repo.userSettings.first()
+                assertTrue(loaded.keepScreenOn)
+                assertEquals(screen, loaded.startScreen)
+            }
+        }
+
+        open(file) { repo -> repo.resetToDefaults() }
+        open(file) { repo ->
+            val reset = repo.userSettings.first()
+            assertFalse(reset.keepScreenOn)
+            assertEquals(AppStartScreen.TARGET_ANALYSIS, reset.startScreen)
+        }
+    }
+
+    @Test fun unknownStartScreenAndLegacyJsonWithoutNewKeysCoerceToDefaults() = settingsFile { file ->
+        file.writeText(
+            """{"themeMode":"DARK","startScreen":"LEGACY_UNKNOWN_SCREEN"}""",
+            Charsets.UTF_8
+        )
+        open(file) { repo ->
+            val loaded = repo.userSettings.first()
+            assertEquals(ThemeMode.DARK, loaded.themeMode)
+            assertFalse(loaded.keepScreenOn)
+            assertEquals(AppStartScreen.TARGET_ANALYSIS, loaded.startScreen)
         }
     }
 }

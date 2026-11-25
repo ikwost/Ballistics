@@ -376,7 +376,6 @@
     <string name="settings_title">Nastavení</string>
     <string name="settings_category_appearance">Vzhled a jazyk</string>
     <string name="settings_category_units">Systém měrných jednotek</string>
-    <string name="settings_category_top_bar">Zkratky horního panelu</string>
     <string name="settings_category_canvas">Plátno terče a vizuální styl</string>
     <string name="settings_category_export">Export a sdílení</string>
     <string name="settings_category_system">Systém a data</string>
@@ -1230,4 +1229,27 @@
     <string name="action_dismiss">Zavřít</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">Spuštění a navigace</string>
+    <string name="keep_screen_on_label">Ponechat obrazovku stále zapnutou</string>
+    <string name="keep_screen_on_desc">Zabrání vypnutí obrazovky, dokud je aplikace v popředí</string>
+    <string name="start_screen_label">Hlavní úvodní obrazovka</string>
+    <string name="start_screen_desc">Vyberte funkci, která se otevře při spuštění aplikace</string>
+    <string name="cd_select_start_screen">Vybrat hlavní úvodní obrazovku</string>
+    <string name="start_screen_picker_title">Hlavní úvodní obrazovka</string>
+    <string name="start_screen_picker_subtitle">Vyberte obrazovku funkce, která se otevře při běžném spuštění</string>
+    <string name="start_screen_target_desc">Analýza zásahů, kalibrace terčů a měření rozptylu</string>
+    <string name="start_screen_ballistics_desc">Výpočet propadu dráhy, snosu větrem a klikání věžiček</string>
+    <string name="start_screen_timer_desc">Akustická detekce výstřelů, mezičasy a střelecké drily</string>
+    <string name="start_screen_hit_factor_desc">Výpočet a rozpis Hit Factoru pro USPSA a IPSC</string>
+    <string name="start_screen_sniper_desc">Taktický HUD s počasím, záměrným křížem a kartami stage</string>
+    <string name="start_screen_match_desc">Správa závodních stage, DOPE karet a sdílení QR</string>
+    <string name="start_screen_favorites_desc">Uložené balistické profily zbraní a střeliva</string>
+    <string name="cd_customize_top_bar">Upravit zkratky horní lišty</string>
+    <string name="settings_units_advanced_label">Jednotky prostředí, balistiky a HUD</string>
+    <string name="settings_units_advanced_desc">Hmotnost střely, atmosféra, vítr, energie a zobrazení přenesení HUD</string>
+    <string name="settings_canvas_markers_label">Styly a barvy značek</string>
+    <string name="settings_canvas_markers_desc">Vzhled bodů kalibrace, záměrného bodu, zásahu a středu MOA</string>
+    <string name="settings_reset_desc">Obnoví motiv, jazyk, trvalé podsvícení, úvodní obrazovku, jednotky, zkratky a předvolby plátna na tovární hodnoty.</string>
+    <string name="cd_expand_section">Rozbalit sekci</string>
+    <string name="cd_collapse_section">Sbalit sekci</string>
 </resources>

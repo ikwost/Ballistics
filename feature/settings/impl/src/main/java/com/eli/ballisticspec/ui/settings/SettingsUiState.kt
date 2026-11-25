@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import com.eli.ballisticspec.core.model.AimDotStyle
 import com.eli.ballisticspec.core.model.AltitudeUnit
 import com.eli.ballisticspec.core.model.AppLanguage
+import com.eli.ballisticspec.core.model.AppStartScreen
 import com.eli.ballisticspec.core.model.BulletDimensionUnit
 import com.eli.ballisticspec.core.model.BulletWeightUnit
 import com.eli.ballisticspec.core.model.CalibrationDotStyle
@@ -51,6 +52,10 @@ sealed interface SettingsDialogState {
     @Serializable
     @SerialName("language_picker")
     data object LanguagePicker : SettingsDialogState
+
+    @Serializable
+    @SerialName("start_screen_picker")
+    data object StartScreenPicker : SettingsDialogState
 }
 
 @Immutable
@@ -71,6 +76,9 @@ sealed interface SettingsUiState {
 
         val showLanguagePickerDialog: Boolean
             get() = dialogState is SettingsDialogState.LanguagePicker
+
+        val showStartScreenPickerDialog: Boolean
+            get() = dialogState is SettingsDialogState.StartScreenPicker
     }
 
     @Immutable
@@ -81,6 +89,8 @@ sealed interface SettingsUiAction {
     data class SelectThemeMode(val themeMode: ThemeMode) : SettingsUiAction
     data class SelectNightVisionColor(val color: NightVisionColor) : SettingsUiAction
     data class SelectLanguage(val language: AppLanguage) : SettingsUiAction
+    data class ToggleKeepScreenOn(val enabled: Boolean) : SettingsUiAction
+    data class SelectStartScreen(val startScreen: AppStartScreen) : SettingsUiAction
     data class SelectUnitSystem(val unitSystem: MeasurementUnitSystem) : SettingsUiAction
     data class SelectScaleUnit(val scaleUnit: MeasurementUnit) : SettingsUiAction
     data class SelectDistanceUnit(val distanceUnit: DistanceUnit) : SettingsUiAction
@@ -117,6 +127,8 @@ sealed interface SettingsUiAction {
     data object DismissTopBarCustomization : SettingsUiAction
     data object ShowLanguagePicker : SettingsUiAction
     data object DismissLanguagePicker : SettingsUiAction
+    data object ShowStartScreenPicker : SettingsUiAction
+    data object DismissStartScreenPicker : SettingsUiAction
     data class MessageConsumed(val messageId: Long) : SettingsUiAction
 }
 

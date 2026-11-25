@@ -339,7 +339,6 @@
     <string name="settings_title">Paramètres</string>
     <string name="settings_category_appearance">Apparence &amp; Langue</string>
     <string name="settings_category_units">Système d\'unités de mesure</string>
-    <string name="settings_category_top_bar">Raccourcis de la barre supérieure</string>
     <string name="settings_category_canvas">Canevas de cible &amp; Style visuel</string>
     <string name="settings_category_export">Exportation &amp; Partage</string>
     <string name="settings_category_system">Système &amp; Données</string>
@@ -1229,4 +1228,27 @@
     <string name="action_dismiss">Fermer</string>
     <string name="theme_night_vision">Vision nocturne</string>
     <string name="night_vision_color_title">Couleur vision nocturne</string>
+    <string name="settings_category_navigation">Démarrage &amp; Navigation</string>
+    <string name="keep_screen_on_label">Garder l’écran toujours allumé</string>
+    <string name="keep_screen_on_desc">Empêche la mise en veille de l’écran lorsque l’application est au premier plan</string>
+    <string name="start_screen_label">Écran de démarrage principal</string>
+    <string name="start_screen_desc">Choisir la fonctionnalité affichée à l’ouverture de l’application</string>
+    <string name="cd_select_start_screen">Sélectionner l’écran de démarrage principal</string>
+    <string name="start_screen_picker_title">Écran de démarrage principal</string>
+    <string name="start_screen_picker_subtitle">Sélectionnez l’écran affiché lors d’un lancement normal</string>
+    <string name="start_screen_target_desc">Analyser les groupements, calibrer les cibles et mesurer la dispersion</string>
+    <string name="start_screen_ballistics_desc">Calculer la flèche, la dérive au vent et les clics de tourelle</string>
+    <string name="start_screen_timer_desc">Détection acoustique des tirs, temps intermédiaires et exercices</string>
+    <string name="start_screen_hit_factor_desc">Calcul et détail du Hit Factor USPSA et IPSC</string>
+    <string name="start_screen_sniper_desc">HUD tactique avec météo en direct, réticule et fiches de stage</string>
+    <string name="start_screen_match_desc">Gérer les stages de match, fiches DOPE et partage QR</string>
+    <string name="start_screen_favorites_desc">Profils balistiques d’armes et de munitions enregistrés</string>
+    <string name="cd_customize_top_bar">Personnaliser les raccourcis de la barre supérieure</string>
+    <string name="settings_units_advanced_label">Unités environnementales, balistiques &amp; HUD</string>
+    <string name="settings_units_advanced_desc">Poids du projectile, atmosphère, vent, énergie et affichage HUD</string>
+    <string name="settings_canvas_markers_label">Styles et couleurs des marqueurs</string>
+    <string name="settings_canvas_markers_desc">Apparence des repères d’étalonnage, visée, impact et centre MOA</string>
+    <string name="settings_reset_desc">Réinitialise le thème, la langue, l’écran actif, l’écran de démarrage, les unités, les raccourcis et les options du canevas.</string>
+    <string name="cd_expand_section">Déplier la section</string>
+    <string name="cd_collapse_section">Replier la section</string>
 </resources>

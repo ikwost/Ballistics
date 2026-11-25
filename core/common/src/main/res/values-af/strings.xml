@@ -367,7 +367,6 @@
     <string name="settings_title">Instellings</string>
     <string name="settings_category_appearance">Voorkoms &amp; Taal</string>
     <string name="settings_category_units">Meeteenheidstelsel</string>
-    <string name="settings_category_top_bar">Topbalkkortpaaie</string>
     <string name="settings_category_canvas">Doeldoek en visuele styl</string>
     <string name="settings_category_export">Uitvoer en deel</string>
     <string name="settings_category_system">Stelsel en data</string>
@@ -1213,4 +1212,27 @@
     <string name="action_dismiss">Sluit</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">Opstart &amp; Navigasie</string>
+    <string name="keep_screen_on_label">Hou skerm altyd aan</string>
+    <string name="keep_screen_on_desc">Voorkom dat die skerm slaap terwyl die program op die voorgrond is</string>
+    <string name="start_screen_label">Hoof-opstartskerm</string>
+    <string name="start_screen_desc">Kies watter funksie oopmaak wanneer die program begin word</string>
+    <string name="cd_select_start_screen">Kies hoof-opstartskerm</string>
+    <string name="start_screen_picker_title">Hoof-opstartskerm</string>
+    <string name="start_screen_picker_subtitle">Kies die funksieskerm wat by gewone opstart oopmaak</string>
+    <string name="start_screen_target_desc">Ontleed skootgroepe, kalibreer teikens en meet verspreiding</string>
+    <string name="start_screen_ballistics_desc">Bereken trajekval, windafwyking en toringverstellings</string>
+    <string name="start_screen_timer_desc">Akoestiese skootopsporing, tussentye en skietoefeninge</string>
+    <string name="start_screen_hit_factor_desc">USPSA- en IPSC-trefpuntfaktor en uiteensetting</string>
+    <string name="start_screen_sniper_desc">Taktiese HUD met weer, kruishaar en baankaarte</string>
+    <string name="start_screen_match_desc">Bestuur wedstrydbane, DOPE-kaarte en QR-deling</string>
+    <string name="start_screen_favorites_desc">Gestoorde vuurwapen- en ammunisie-ballistiese profiele</string>
+    <string name="cd_customize_top_bar">Pasmaak boonste balkkortpaaie</string>
+    <string name="settings_units_advanced_label">Omgewings-, Ballistiese &amp; HUD-eenhede</string>
+    <string name="settings_units_advanced_desc">Koeëlgewig, atmosfeer, wind, energie en HUD-mikpunte</string>
+    <string name="settings_canvas_markers_label">Merkerstyle &amp; Kleure</string>
+    <string name="settings_canvas_markers_desc">Voorkoms van kalibrasie-, mikpunt-, trefpunt- en MOA-merkers</string>
+    <string name="settings_reset_desc">Herstel tema, taal, hou-skerm-aan, opstartskerm, eenhede, kortpaaie en doekvoorkeure na fabrieksverstellings.</string>
+    <string name="cd_expand_section">Vou afdeling oop</string>
+    <string name="cd_collapse_section">Vou afdeling toe</string>
 </resources>

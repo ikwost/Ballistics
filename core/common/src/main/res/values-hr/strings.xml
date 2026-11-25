@@ -367,7 +367,6 @@
     <string name="settings_title">postavke</string>
     <string name="settings_category_appearance">Izgled i jezik</string>
     <string name="settings_category_units">Sustav mjernih jedinica</string>
-    <string name="settings_category_top_bar">Prečaci gornje trake</string>
     <string name="settings_category_canvas">Ciljano platno i vizualni stil</string>
     <string name="settings_category_export">Izvoz i dijeljenje</string>
     <string name="settings_category_system">Sustav i podaci</string>
@@ -1213,4 +1212,27 @@
     <string name="action_dismiss">Odbaci</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">Pokretanje i navigacija</string>
+    <string name="keep_screen_on_label">Uvijek uključen zaslon</string>
+    <string name="keep_screen_on_desc">Sprječava gašenje zaslona dok je aplikacija u prvom planu</string>
+    <string name="start_screen_label">Glavni početni zaslon</string>
+    <string name="start_screen_desc">Odaberite koja se značajka otvara pri pokretanju aplikacije</string>
+    <string name="cd_select_start_screen">Odaberi glavni početni zaslon</string>
+    <string name="start_screen_picker_title">Glavni početni zaslon</string>
+    <string name="start_screen_picker_subtitle">Odaberite zaslon značajke koji se otvara pri uobičajenom pokretanju</string>
+    <string name="start_screen_target_desc">Analizirajte grupe pogodaka, kalibrirajte mete i mjerite rasipanje</string>
+    <string name="start_screen_ballistics_desc">Izračunajte pad putanje, zanos vjetra i klikove turete</string>
+    <string name="start_screen_timer_desc">Akustično prepoznavanje hitaca, prolazna vremena i vježbe</string>
+    <string name="start_screen_hit_factor_desc">USPSA i IPSC bodovanje faktora pogotka i pregled</string>
+    <string name="start_screen_sniper_desc">Taktički HUD s vremenom uživo, končanicom i karticama stagea</string>
+    <string name="start_screen_match_desc">Upravljajte natjecateljskim stagevima, DOPE karticama i QR dijeljenjem</string>
+    <string name="start_screen_favorites_desc">Spremljeni balistički profili oružja i streljiva</string>
+    <string name="cd_customize_top_bar">Prilagodi prečace gornje trake</string>
+    <string name="settings_units_advanced_label">Jedinice okoline, balistike i HUD-a</string>
+    <string name="settings_units_advanced_desc">Masa zrna, atmosfera, vjetar, energija i prikaz HUD korekcije</string>
+    <string name="settings_canvas_markers_label">Stilovi i boje oznaka</string>
+    <string name="settings_canvas_markers_desc">Izgled točaka kalibracije, nišanjenja, pogotka i MOA središta</string>
+    <string name="settings_reset_desc">Vraća temu, jezik, uvijek uključen zaslon, početni zaslon, jedinice, prečace i postavke platna na tvorničke vrijednosti.</string>
+    <string name="cd_expand_section">Proširi odjeljak</string>
+    <string name="cd_collapse_section">Sažmi odjeljak</string>
 </resources>

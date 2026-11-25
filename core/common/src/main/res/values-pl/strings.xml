@@ -339,7 +339,6 @@
     <string name="settings_title">Ustawienia</string>
     <string name="settings_category_appearance">Wygląd i język</string>
     <string name="settings_category_units">Układ jednostek miar</string>
-    <string name="settings_category_top_bar">Skróty górnego paska</string>
     <string name="settings_category_canvas">Płótno tarczy i styl wizualny</string>
     <string name="settings_category_export">Eksport i udostępnianie</string>
     <string name="settings_category_system">System i dane</string>
@@ -1229,4 +1228,27 @@
     <string name="action_dismiss">Zamknij</string>
     <string name="theme_night_vision">Noktowizja</string>
     <string name="night_vision_color_title">Kolor noktowizji</string>
+    <string name="settings_category_navigation">Uruchamianie i nawigacja</string>
+    <string name="keep_screen_on_label">Zawsze włączony ekran</string>
+    <string name="keep_screen_on_desc">Zapobiega wygaszaniu ekranu, gdy aplikacja jest na pierwszym planie</string>
+    <string name="start_screen_label">Główny ekran startowy</string>
+    <string name="start_screen_desc">Wybierz funkcję otwieraną przy uruchomieniu aplikacji</string>
+    <string name="cd_select_start_screen">Wybierz główny ekran startowy</string>
+    <string name="start_screen_picker_title">Główny ekran startowy</string>
+    <string name="start_screen_picker_subtitle">Wybierz ekran otwierany przy zwykłym uruchomieniu aplikacji</string>
+    <string name="start_screen_target_desc">Analizuj grupy przestrzelin, kalibruj tarcze i mierz skupienie</string>
+    <string name="start_screen_ballistics_desc">Obliczaj opad, poprawkę na wiatr i kliki bębnów</string>
+    <string name="start_screen_timer_desc">Akustyczne wykrywanie strzałów, splity i treningi strzeleckie</string>
+    <string name="start_screen_hit_factor_desc">Punktacja i podsumowanie Hit Factor USPSA i IPSC</string>
+    <string name="start_screen_sniper_desc">Taktyczny HUD z pogodą na żywo, siatką i kartami torów</string>
+    <string name="start_screen_match_desc">Zarządzaj torami zawodów, kartami DOPE i kodami QR</string>
+    <string name="start_screen_favorites_desc">Zapisane profile balistyczne broni i amunicji</string>
+    <string name="cd_customize_top_bar">Dostosuj skróty górnego paska</string>
+    <string name="settings_units_advanced_label">Jednostki środowiska, balistyki i HUD</string>
+    <string name="settings_units_advanced_desc">Masa pocisku, atmosfera, wiatr, energia i wyświetlanie poprawek HUD</string>
+    <string name="settings_canvas_markers_label">Style i kolory znaczników</string>
+    <string name="settings_canvas_markers_desc">Wygląd punktów kalibracji, celowania, trafień i środka MOA</string>
+    <string name="settings_reset_desc">Przywraca motyw, język, podtrzymanie ekranu, ekran startowy, jednostki, skróty i ustawienia płótna do domyślnych.</string>
+    <string name="cd_expand_section">Rozwiń sekcję</string>
+    <string name="cd_collapse_section">Zwiń sekcję</string>
 </resources>

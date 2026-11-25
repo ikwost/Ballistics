@@ -34,6 +34,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSnackbarHost
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticMotion
+import com.eli.ballisticspec.core.model.AppStartScreen
 import com.eli.ballisticspec.core.model.TargetEntry
 import com.eli.ballisticspec.core.ui.AppSnackbarManager
 import com.eli.ballisticspec.core.ui.ObserveUserMessages
@@ -87,8 +88,8 @@ object AppDestinations {
     @Serializable
     data object MatchManagement : NavKey, AppDestination
 
-    fun fromIntent(intent: Intent?): NavKey {
-        return fromIntentOrNull(intent) ?: TargetAnalysis
+    fun fromIntent(intent: Intent?, fallback: NavKey = TargetAnalysis): NavKey {
+        return fromIntentOrNull(intent) ?: fallback
     }
 
     fun fromIntentOrNull(intent: Intent?): NavKey? {
@@ -120,6 +121,16 @@ fun <T : Any> rememberViewModelStoreNavEntryDecorator(
     }
 }
 
+fun AppStartScreen.toNavKey(): NavKey = when (this) {
+    AppStartScreen.TARGET_ANALYSIS -> AppDestinations.TargetAnalysis
+    AppStartScreen.BALLISTIC_TABLE -> AppDestinations.BallisticTable
+    AppStartScreen.SHOT_TIMER -> AppDestinations.ShotTimer
+    AppStartScreen.HIT_FACTOR -> AppDestinations.HitFactor()
+    AppStartScreen.SNIPER_MODE -> AppDestinations.SniperMode
+    AppStartScreen.MATCH_MANAGEMENT -> AppDestinations.MatchManagement
+    AppStartScreen.FAVORITES -> AppDestinations.Favorites
+}
+
 /**
  * Top-Level App Screen Orchestrator leveraging Jetpack Navigation 3
  * with full backstack state management, system back gesture support, and Gmail-style side menu drawer.
@@ -128,6 +139,7 @@ fun <T : Any> rememberViewModelStoreNavEntryDecorator(
 fun AppScreenNavigation(
     modifier: Modifier = Modifier,
     startDestination: NavKey = AppDestinations.TargetAnalysis,
+    rootDestination: NavKey = AppDestinations.TargetAnalysis,
     deepLinkEvents: Flow<NavKey>? = null,
     targetViewModel: TargetAnalysisViewModel = koinViewModel(),
     tableViewModel: BallisticTableViewModel? = null,
@@ -139,13 +151,21 @@ fun AppScreenNavigation(
     val scope = rememberCoroutineScope()
 
     val currentRoute = backStack.lastOrNull() ?: startDestination
+    val popBack: () -> Unit = {
+        if (backStack.size > 1) {
+            backStack.removeLastOrNull()
+        }
+    }
+    val openDrawer: () -> Unit = {
+        scope.launch { drawerState.open() }
+    }
 
     if (deepLinkEvents != null) {
         androidx.compose.runtime.LaunchedEffect(deepLinkEvents) {
             deepLinkEvents.collect { dest ->
                 val current = backStack.lastOrNull() ?: startDestination
                 if (current != dest) {
-                    navigateTopLevel(backStack, dest)
+                    navigateTopLevel(backStack, dest, rootDestination)
                 }
             }
         }
@@ -186,7 +206,7 @@ fun AppScreenNavigation(
         onToggleGroupRow = { targetViewModel.onAction(TargetAnalysisUiAction.ToggleGroupRow) },
         onToggleTargetGrid = { targetViewModel.onAction(TargetAnalysisUiAction.ToggleTargetGrid) },
         onNavigateToRoute = { destinationRoute ->
-            navigateDrawerRoute(backStack, currentRoute, destinationRoute as NavKey)
+            navigateDrawerRoute(backStack, currentRoute, destinationRoute as NavKey, rootDestination)
         },
         onTakeCameraPhoto = {
             if (currentRoute != AppDestinations.TargetAnalysis) {
@@ -223,9 +243,7 @@ fun AppScreenNavigation(
             ) {
                 NavDisplay(
                     backStack = backStack,
-                    onBack = {
-                        backStack.removeLastOrNull()
-                    },
+                    onBack = popBack,
                     entryDecorators = listOf(
                         rememberSaveableStateHolderNavEntryDecorator(),
                         rememberViewModelStoreNavEntryDecorator()
@@ -236,9 +254,7 @@ fun AppScreenNavigation(
                     entryProvider = entryProvider {
                         entry<AppDestinations.TargetAnalysis> {
                             TargetAnalysisScreenRoute(
-                                onOpenDrawer = {
-                                    scope.launch { drawerState.open() }
-                                },
+                                onOpenDrawer = openDrawer,
                                 onNavigateToFavorites = {
                                     backStack.add(AppDestinations.Favorites)
                                 },
@@ -257,31 +273,25 @@ fun AppScreenNavigation(
                         entry<AppDestinations.BallisticTable> {
                             val resolvedTableViewModel = tableViewModel ?: koinViewModel()
                             BallisticTableRoute(
-                                onNavigateBack = {
-                                    backStack.removeLastOrNull()
-                                },
+                                onNavigateBack = if (backStack.size > 1) popBack else null,
                                 onNavigateToSniperMode = {
                                     backStack.add(AppDestinations.SniperMode)
                                 },
+                                onOpenDrawer = if (backStack.size <= 1) openDrawer else null,
                                 viewModel = resolvedTableViewModel
                             )
                         }
                         entry<AppDestinations.Favorites> {
                             FavoritesRoute(
-                                onNavigateBack = {
-                                    backStack.removeLastOrNull()
-                                },
+                                onNavigateBack = if (backStack.size > 1) popBack else null,
                                 onNavigateToAddProfile = {
                                     backStack.add(AppDestinations.AddProfile())
                                 },
                                 onNavigateToEditProfile = { profile ->
                                     backStack.add(AppDestinations.AddProfile(profileId = profile.id))
                                 },
-                                onProfileApplied = {
-                                    if (backStack.size > 1) {
-                                        backStack.removeLastOrNull()
-                                    }
-                                }
+                                onProfileApplied = { popBack() },
+                                onOpenDrawer = if (backStack.size <= 1) openDrawer else null
                             )
                         }
                         entry<AppDestinations.AddProfile>(
@@ -299,26 +309,18 @@ fun AppScreenNavigation(
                         ) { navKey ->
                             AddProfileScreen(
                                 profileId = navKey.profileId,
-                                onNavigateBack = {
-                                    backStack.removeLastOrNull()
-                                },
-                                onProfileSaved = {
-                                    backStack.removeLastOrNull()
-                                }
+                                onNavigateBack = popBack,
+                                onProfileSaved = popBack
                             )
                         }
                         entry<AppDestinations.Settings> {
                             SettingsRoute(
-                                onNavigateBack = {
-                                    backStack.removeLastOrNull()
-                                }
+                                onNavigateBack = popBack
                             )
                         }
                         entry<AppDestinations.ShotTimer> {
                             ShotTimerRoute(
-                                onNavigateBack = {
-                                    backStack.removeLastOrNull()
-                                },
+                                onNavigateBack = if (backStack.size > 1) popBack else null,
                                 onNavigateToHistory = {
                                     backStack.add(AppDestinations.ShotTimerHistory)
                                 },
@@ -333,15 +335,14 @@ fun AppScreenNavigation(
                                             sessionId = sessionId
                                         )
                                     )
-                                }
+                                },
+                                onOpenDrawer = if (backStack.size <= 1) openDrawer else null
                             )
                         }
 
                         entry<AppDestinations.ShotTimerHistory> {
                             ShotTimerHistoryRoute(
-                                onNavigateBack = {
-                                    backStack.removeLastOrNull()
-                                },
+                                onNavigateBack = popBack,
                                 onNavigateToHitFactor = { initialTime, initialShots, sessionId ->
                                     backStack.add(
                                         AppDestinations.HitFactor(
@@ -359,20 +360,15 @@ fun AppScreenNavigation(
                                 initialTimeSeconds = navKey.initialTimeSeconds,
                                 initialShotsCount = navKey.initialShotsCount,
                                 sessionId = navKey.sessionId,
-                                onNavigateBack = {
-                                    backStack.removeLastOrNull()
-                                }
+                                onNavigateBack = if (backStack.size > 1) popBack else null,
+                                onOpenDrawer = if (backStack.size <= 1) openDrawer else null
                             )
                         }
 
                         entry<AppDestinations.SniperMode> {
                             SniperHudRoute(
-                                onNavigateBack = {
-                                    backStack.removeLastOrNull()
-                                },
-                                onOpenDrawer = {
-                                    scope.launch { drawerState.open() }
-                                },
+                                onNavigateBack = if (backStack.size > 1) popBack else null,
+                                onOpenDrawer = if (backStack.size <= 1) openDrawer else null,
                                 isDrawerOpen = drawerState.isOpen || drawerState.targetValue == DrawerValue.Open,
                                 pendingStageTargets = pendingMatchStageTargets,
                                 pendingStageRequestId = pendingMatchStageRequestId,
@@ -386,14 +382,13 @@ fun AppScreenNavigation(
 
                         entry<AppDestinations.MatchManagement> {
                             com.eli.ballisticspec.feature.sniper.ui.match.MatchManagementScreen(
-                                onNavigateBack = {
-                                    backStack.removeLastOrNull()
-                                },
+                                onNavigateBack = if (backStack.size > 1) popBack else null,
                                 onLoadStageIntoSniperHud = { stageEntries ->
                                     pendingMatchStageTargets = stageEntries
                                     pendingMatchStageRequestId += 1L
                                     navigateMatchToSniperHud(backStack)
-                                }
+                                },
+                                onOpenDrawer = if (backStack.size <= 1) openDrawer else null
                             )
                         }
 
@@ -419,13 +414,14 @@ fun AppScreenNavigation(
 internal fun navigateDrawerRoute(
     backStack: MutableList<NavKey>,
     currentRoute: NavKey,
-    destinationRoute: NavKey
+    destinationRoute: NavKey,
+    rootDestination: NavKey = AppDestinations.TargetAnalysis
 ) {
     if (currentRoute != destinationRoute) {
-        if (destinationRoute == AppDestinations.Favorites && currentRoute != AppDestinations.TargetAnalysis) {
+        if (destinationRoute == AppDestinations.Favorites && currentRoute != rootDestination) {
             backStack.add(AppDestinations.Favorites)
         } else {
-            navigateTopLevel(backStack, destinationRoute)
+            navigateTopLevel(backStack, destinationRoute, rootDestination)
         }
     }
 }
@@ -441,17 +437,21 @@ internal fun navigateMatchToSniperHud(backStack: MutableList<NavKey>) {
     }
 }
 
-private fun navigateTopLevel(backStack: MutableList<NavKey>, destinationRoute: NavKey) {
-    val idx = backStack.indexOf(AppDestinations.TargetAnalysis)
+private fun navigateTopLevel(
+    backStack: MutableList<NavKey>,
+    destinationRoute: NavKey,
+    rootDestination: NavKey = AppDestinations.TargetAnalysis
+) {
+    val idx = backStack.indexOf(rootDestination)
     if (idx != -1) {
         while (backStack.size > idx + 1) {
             backStack.removeAt(backStack.lastIndex)
         }
     } else {
         backStack.clear()
-        backStack.add(AppDestinations.TargetAnalysis)
+        backStack.add(rootDestination)
     }
-    if (destinationRoute != AppDestinations.TargetAnalysis) {
+    if (destinationRoute != rootDestination) {
         backStack.add(destinationRoute)
     }
 }

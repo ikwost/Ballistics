@@ -367,7 +367,6 @@
     <string name="settings_title">Innstillinger</string>
     <string name="settings_category_appearance">Utseende &amp; Språk</string>
     <string name="settings_category_units">Måleenhetssystem</string>
-    <string name="settings_category_top_bar">Snarveier på topplinjen</string>
     <string name="settings_category_canvas">Skivevisning &amp; Visuell stil</string>
     <string name="settings_category_export">Eksport &amp; Deling</string>
     <string name="settings_category_system">System &amp; Data</string>
@@ -1221,4 +1220,27 @@
     <string name="action_dismiss">Lukk</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">Oppstart og navigasjon</string>
+    <string name="keep_screen_on_label">Hold skjermen alltid på</string>
+    <string name="keep_screen_on_desc">Hindrer at skjermen slås av mens appen er i forgrunnen</string>
+    <string name="start_screen_label">Hovedstartskjerm</string>
+    <string name="start_screen_desc">Velg hvilken funksjon som åpnes når appen startes</string>
+    <string name="cd_select_start_screen">Velg hovedstartskjerm</string>
+    <string name="start_screen_picker_title">Hovedstartskjerm</string>
+    <string name="start_screen_picker_subtitle">Velg funksjonsskjermen som åpnes ved vanlig oppstart</string>
+    <string name="start_screen_target_desc">Analyser skuddgrupper, kalibrer blinker og mål spredning</string>
+    <string name="start_screen_ballistics_desc">Beregn kulefall, vindavdrift og klikkjusteringer</string>
+    <string name="start_screen_timer_desc">Akustisk skuddeteksjon, mellomtider og skyteøvelser</string>
+    <string name="start_screen_hit_factor_desc">USPSA- og IPSC-treffaktor og poengberegning</string>
+    <string name="start_screen_sniper_desc">Taktisk HUD med direkte vær, retikkel og stage-kort</string>
+    <string name="start_screen_match_desc">Administrer stevne-stager, DOPE-kort og QR-deling</string>
+    <string name="start_screen_favorites_desc">Lagrede våpen- og ammunisjonsprofiler</string>
+    <string name="cd_customize_top_bar">Tilpass snarveier på topplinjen</string>
+    <string name="settings_units_advanced_label">Miljø-, ballistikk- og HUD-enheter</string>
+    <string name="settings_units_advanced_desc">Kulevekt, atmosfære, vind, energi og HUD-visning</string>
+    <string name="settings_canvas_markers_label">Markørstiler og farger</string>
+    <string name="settings_canvas_markers_desc">Utseende for kalibrering, siktepunkt, treff og MOA-senter</string>
+    <string name="settings_reset_desc">Gjenopprett tema, språk, skjerm alltid på, startskjerm, enheter, snarveier og lerretsvalg til standard.</string>
+    <string name="cd_expand_section">Utvid seksjon</string>
+    <string name="cd_collapse_section">Skjul seksjon</string>
 </resources>

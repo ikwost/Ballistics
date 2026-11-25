@@ -4,9 +4,11 @@ import android.content.Intent
 import android.net.Uri
 import androidx.navigation3.runtime.NavKey
 import app.cash.turbine.test
+import com.eli.ballisticspec.core.model.AppStartScreen
 import com.eli.ballisticspec.core.model.UserSettings
 import com.eli.ballisticspec.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.ballisticspec.ui.navigation.AppDestinations
+import com.eli.ballisticspec.ui.navigation.toNavKey
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.flowOf
@@ -207,6 +209,38 @@ class MainActivityViewModelTest {
             assertEquals(AppDestinations.ShotTimer, awaitItem())
 
             cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun resolveStartDestination_routes_normal_and_null_intents_to_each_configured_start_screen() {
+        val launcherIntent = Intent(Intent.ACTION_MAIN).apply {
+            addCategory(Intent.CATEGORY_LAUNCHER)
+        }
+        val unknownIntent = Intent(Intent.ACTION_VIEW, Uri.parse("app://unknown"))
+
+        AppStartScreen.entries.forEach { screen ->
+            val expected = screen.toNavKey()
+            assertEquals(expected, viewModel.resolveStartDestination(null, screen))
+            assertEquals(expected, viewModel.resolveStartDestination(launcherIntent, screen))
+            assertEquals(expected, viewModel.resolveStartDestination(unknownIntent, screen))
+            assertEquals(expected, AppDestinations.fromIntent(launcherIntent, fallback = expected))
+        }
+    }
+
+    @Test
+    fun resolveStartDestination_preserves_explicit_deep_links_over_configured_start_screen() {
+        AppStartScreen.entries.forEach { configuredStart ->
+            supportedTokens.forEach { (token, expected) ->
+                listOf("app://$token", "app://$token/").forEach { raw ->
+                    val intent = rawIntent(raw)
+                    assertEquals(
+                        "Deep link $raw should override start screen $configuredStart",
+                        expected,
+                        viewModel.resolveStartDestination(intent, configuredStart)
+                    )
+                }
+            }
         }
     }
 }

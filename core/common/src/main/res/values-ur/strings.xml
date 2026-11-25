@@ -367,7 +367,6 @@
     <string name="settings_title">ترتیبات</string>
     <string name="settings_category_appearance">ظاہری شکل اور زبان</string>
     <string name="settings_category_units">پیمائش یونٹ کا نظام</string>
-    <string name="settings_category_top_bar">ٹاپ بار شارٹ کٹس</string>
     <string name="settings_category_canvas">ٹارگٹ کینوس اور بصری انداز</string>
     <string name="settings_category_export">ایکسپورٹ اور شیئرنگ</string>
     <string name="settings_category_system">سسٹم اور ڈیٹا</string>
@@ -1213,4 +1212,27 @@
     <string name="action_dismiss">بند کریں</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">آغاز اور نیویگیشن</string>
+    <string name="keep_screen_on_label">اسکرین ہمیشہ آن رکھیں</string>
+    <string name="keep_screen_on_desc">ایپ پیش منظر میں ہونے کے دوران اسکرین کو بند ہونے سے روکیں</string>
+    <string name="start_screen_label">مرکزی لانچ اسکرین</string>
+    <string name="start_screen_desc">منتخب کریں کہ ایپ کھولنے پر کون سا فیچر کھلے</string>
+    <string name="cd_select_start_screen">مرکزی لانچ اسکرین منتخب کریں</string>
+    <string name="start_screen_picker_title">مرکزی لانچ اسکرین</string>
+    <string name="start_screen_picker_subtitle">عام ایپ لانچ پر کھلنے والی فیچر اسکرین منتخب کریں</string>
+    <string name="start_screen_target_desc">شاٹ گروپس کا تجزیہ، ہدف کی کیلیبریشن اور پھیلاؤ کی پیمائش</string>
+    <string name="start_screen_ballistics_desc">ٹراجیکٹری ڈراپ، ہوا کا انحراف اور ٹیرٹ ایڈجسٹمنٹ کا حساب</string>
+    <string name="start_screen_timer_desc">صوتی شاٹ شناخت، اسپلٹ ٹائمنگ اور شوٹنگ مشقیں</string>
+    <string name="start_screen_hit_factor_desc">USPSA اور IPSC ہٹ فیکٹر اسکورنگ اور تفصیل</string>
+    <string name="start_screen_sniper_desc">لائیو موسم، ریٹیکل اور اسٹیج کارڈز کے ساتھ ٹیکٹیکل HUD</string>
+    <string name="start_screen_match_desc">میچ اسٹیجز، DOPE کارڈز اور QR شیئرنگ کا انتظام کریں</string>
+    <string name="start_screen_favorites_desc">محفوظ کردہ اسلحہ اور گولہ بارود پروفائلز</string>
+    <string name="cd_customize_top_bar">ٹاپ بار شارٹ کٹس حسبِ ضرورت بنائیں</string>
+    <string name="settings_units_advanced_label">ماحولیاتی، بیلسٹک اور HUD اکائیاں</string>
+    <string name="settings_units_advanced_desc">گولی کا وزن، ماحول، ہوا، توانائی اور HUD ہولڈ ڈسپلے</string>
+    <string name="settings_canvas_markers_label">مارکر اسٹائلز اور رنگ</string>
+    <string name="settings_canvas_markers_desc">کیلیبریشن، نشانہ نقطہ، اثر اور MOA مرکز کی ظاہری شکل</string>
+    <string name="settings_reset_desc">تھیم، زبان، اسکرین آن، لانچ اسکرین، اکائیاں، شارٹ کٹس اور کینوس ترجیحات کو فیکٹری ڈیفالٹ پر بحال کریں۔</string>
+    <string name="cd_expand_section">سیکشن پھیلائیں</string>
+    <string name="cd_collapse_section">سیکشن سمیٹیں</string>
 </resources>

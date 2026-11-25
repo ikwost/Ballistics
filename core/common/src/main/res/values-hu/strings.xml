@@ -376,7 +376,6 @@
     <string name="settings_title">Beállítások</string>
     <string name="settings_category_appearance">Megjelenés és nyelv</string>
     <string name="settings_category_units">Mértékegység-rendszer</string>
-    <string name="settings_category_top_bar">Felső sáv parancsikonjai</string>
     <string name="settings_category_canvas">Céltáblavászon és vizuális stílus</string>
     <string name="settings_category_export">Exportálás és megosztás</string>
     <string name="settings_category_system">Rendszer és adatok</string>
@@ -1230,4 +1229,27 @@
     <string name="action_dismiss">Bezárás</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">Indítás és navigáció</string>
+    <string name="keep_screen_on_label">Képernyő állandó ébrentartása</string>
+    <string name="keep_screen_on_desc">Megakadályozza a képernyő kikapcsolását, amíg az alkalmazás előtérben van</string>
+    <string name="start_screen_label">Fő indítóképernyő</string>
+    <string name="start_screen_desc">Válassza ki, melyik funkció nyíljon meg indításkor</string>
+    <string name="cd_select_start_screen">Fő indítóképernyő kiválasztása</string>
+    <string name="start_screen_picker_title">Fő indítóképernyő</string>
+    <string name="start_screen_picker_subtitle">Válassza ki a normál indításkor megnyíló képernyőt</string>
+    <string name="start_screen_target_desc">Találati csoportok elemzése, célkalibrálás és szórásmérés</string>
+    <string name="start_screen_ballistics_desc">Röppálya-esés, széleltérítés és toronykattintások számítása</string>
+    <string name="start_screen_timer_desc">Akusztikus lövésérzékelés, részidők és lövészeti gyakorlatok</string>
+    <string name="start_screen_hit_factor_desc">USPSA és IPSC találati faktor számítás és részletezés</string>
+    <string name="start_screen_sniper_desc">Taktikai HUD élő időjárással, szálkereszttel és pályakártyákkal</string>
+    <string name="start_screen_match_desc">Versenypályák, DOPE-kártyák és QR-megosztás kezelése</string>
+    <string name="start_screen_favorites_desc">Mentett fegyver- és lőszerprofilok</string>
+    <string name="cd_customize_top_bar">Felső sáv parancsikonjainak testreszabása</string>
+    <string name="settings_units_advanced_label">Környezeti, ballisztikai és HUD-egységek</string>
+    <string name="settings_units_advanced_desc">Lövedéktömeg, légkör, szél, energia és HUD-tartás kijelzése</string>
+    <string name="settings_canvas_markers_label">Jelölőstílusok és színek</string>
+    <string name="settings_canvas_markers_desc">A kalibrálási, célzási, találati és MOA-középpont megjelenése</string>
+    <string name="settings_reset_desc">Visszaállítja a témát, nyelvet, képernyő ébrentartást, indítóképernyőt, egységeket, parancsikonokat és a vászon beállításait.</string>
+    <string name="cd_expand_section">Szakasz kibontása</string>
+    <string name="cd_collapse_section">Szakasz összecsukása</string>
 </resources>

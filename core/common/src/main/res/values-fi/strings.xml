@@ -376,7 +376,6 @@
     <string name="settings_title">Asetukset</string>
     <string name="settings_category_appearance">Ulkoasu &amp; kieli</string>
     <string name="settings_category_units">Mittayksikköjärjestelmä</string>
-    <string name="settings_category_top_bar">Yläpalkin pikavalinnat</string>
     <string name="settings_category_canvas">Taulunäkymä &amp; visuaalinen tyyli</string>
     <string name="settings_category_export">Vienti &amp; jakaminen</string>
     <string name="settings_category_system">Järjestelmä &amp; tiedot</string>
@@ -1230,4 +1229,27 @@
     <string name="action_dismiss">Hylkää</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">Käynnistys ja navigointi</string>
+    <string name="keep_screen_on_label">Pidä näyttö aina päällä</string>
+    <string name="keep_screen_on_desc">Estää näytön sammumisen sovelluksen ollessa etualalla</string>
+    <string name="start_screen_label">Pääaloitusnäyttö</string>
+    <string name="start_screen_desc">Valitse toiminto, joka avautuu sovelluksen käynnistyessä</string>
+    <string name="cd_select_start_screen">Valitse pääaloitusnäyttö</string>
+    <string name="start_screen_picker_title">Pääaloitusnäyttö</string>
+    <string name="start_screen_picker_subtitle">Valitse näkymä, joka avautuu normaalissa käynnistyksessä</string>
+    <string name="start_screen_target_desc">Analysoi osumakuvioita, kalibroi tauluja ja mittaa hajontaa</string>
+    <string name="start_screen_ballistics_desc">Laske lentoradan putoama, tuulipoikkeama ja napsusäädöt</string>
+    <string name="start_screen_timer_desc">Akustinen laukausten tunnistus, väliajat ja harjoitukset</string>
+    <string name="start_screen_hit_factor_desc">USPSA- ja IPSC-osumakertoimen laskenta ja erittely</string>
+    <string name="start_screen_sniper_desc">Taktinen HUD säätiedoilla, ristikolla ja rastikorteilla</string>
+    <string name="start_screen_match_desc">Hallitse kilpailurasteja, DOPE-kortteja ja QR-jakoa</string>
+    <string name="start_screen_favorites_desc">Tallennetut ase- ja patruunaprofiilit</string>
+    <string name="cd_customize_top_bar">Mukauta yläpalkin pikavalintoja</string>
+    <string name="settings_units_advanced_label">Ympäristö-, ballistiikka- ja HUD-yksiköt</string>
+    <string name="settings_units_advanced_desc">Luodin paino, ilmanala, tuuli, energia ja HUD-ennakkonäyttö</string>
+    <string name="settings_canvas_markers_label">Merkkien tyylit ja värit</string>
+    <string name="settings_canvas_markers_desc">Kalibrointi-, tähtäys-, osuma- ja MOA-keskipisteen ulkoasu</string>
+    <string name="settings_reset_desc">Palauttaa teeman, kielen, näytön päälläpidon, aloitusnäytön, yksiköt, pikavalinnat ja piirtoalueen tehdasasetuksiin.</string>
+    <string name="cd_expand_section">Laajenna osio</string>
+    <string name="cd_collapse_section">Tiivistä osio</string>
 </resources>

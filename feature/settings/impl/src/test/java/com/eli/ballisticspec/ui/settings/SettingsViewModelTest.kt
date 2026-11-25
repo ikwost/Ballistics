@@ -2,6 +2,7 @@ package com.eli.ballisticspec.ui.settings
 
 import app.cash.turbine.test
 import com.eli.ballisticspec.core.model.AimDotStyle
+import com.eli.ballisticspec.core.model.AppStartScreen
 import com.eli.ballisticspec.core.model.CalibrationDotStyle
 import com.eli.ballisticspec.core.model.DataError
 import com.eli.ballisticspec.core.model.DistanceUnit
@@ -94,10 +95,13 @@ class SettingsViewModelTest {
             awaitItem()
             val state = awaitItem() as SettingsUiState.Success
             assertEquals(ThemeMode.SYSTEM, state.userSettings.themeMode)
+            assertFalse(state.userSettings.keepScreenOn)
+            assertEquals(AppStartScreen.TARGET_ANALYSIS, state.userSettings.startScreen)
             assertEquals(MeasurementUnitSystem.IMPERIAL, state.userSettings.unitSystem)
             assertTrue(state.userSettings.hideInlineMetricButtons)
             assertFalse(state.showResetConfirmationDialog)
             assertFalse(state.showTopBarCustomizationDialog)
+            assertFalse(state.showStartScreenPickerDialog)
         }
     }
 
@@ -379,6 +383,72 @@ class SettingsViewModelTest {
             assertEquals(ThemeMode.SYSTEM, reset.themeMode)
             assertEquals(com.eli.ballisticspec.core.model.NightVisionColor.RED, reset.nightVisionColor)
         }
+    }
+
+    @Test
+    fun `ToggleKeepScreenOn updates userSettings on and off`() = runTest {
+        viewModel.uiState.test {
+            awaitItem()
+            assertFalse((awaitItem() as SettingsUiState.Success).userSettings.keepScreenOn)
+
+            viewModel.onAction(SettingsUiAction.ToggleKeepScreenOn(true))
+            assertTrue((awaitItem() as SettingsUiState.Success).userSettings.keepScreenOn)
+
+            viewModel.onAction(SettingsUiAction.ToggleKeepScreenOn(false))
+            assertFalse((awaitItem() as SettingsUiState.Success).userSettings.keepScreenOn)
+        }
+    }
+
+    @Test
+    fun `ShowStartScreenPicker and DismissStartScreenPicker updates dialog state`() = runTest {
+        viewModel.uiState.test {
+            awaitItem()
+            assertFalse((awaitItem() as SettingsUiState.Success).showStartScreenPickerDialog)
+
+            viewModel.onAction(SettingsUiAction.ShowStartScreenPicker)
+            assertTrue((awaitItem() as SettingsUiState.Success).showStartScreenPickerDialog)
+
+            viewModel.onAction(SettingsUiAction.DismissStartScreenPicker)
+            assertFalse((awaitItem() as SettingsUiState.Success).showStartScreenPickerDialog)
+        }
+    }
+
+    @Test
+    fun `SelectStartScreen updates userSettings for all seven screens and dismisses picker`() = runTest {
+        viewModel.uiState.test {
+            awaitItem()
+            awaitItem()
+
+            AppStartScreen.entries.drop(1).forEach { screen ->
+                viewModel.onAction(SettingsUiAction.ShowStartScreenPicker)
+                testDispatcher.scheduler.advanceUntilIdle()
+                assertTrue((expectMostRecentItem() as SettingsUiState.Success).showStartScreenPickerDialog)
+
+                viewModel.onAction(SettingsUiAction.SelectStartScreen(screen))
+                testDispatcher.scheduler.advanceUntilIdle()
+                val settled = expectMostRecentItem() as SettingsUiState.Success
+                assertEquals(screen, settled.userSettings.startScreen)
+                assertFalse(settled.showStartScreenPickerDialog)
+            }
+            viewModel.onAction(SettingsUiAction.SelectStartScreen(AppStartScreen.TARGET_ANALYSIS))
+            testDispatcher.scheduler.advanceUntilIdle()
+            assertEquals(AppStartScreen.TARGET_ANALYSIS, (expectMostRecentItem() as SettingsUiState.Success).userSettings.startScreen)
+        }
+    }
+
+    @Test
+    fun `ConfirmResetToDefaults restores keepScreenOn and startScreen to defaults`() = runTest {
+        viewModel.onAction(SettingsUiAction.ToggleKeepScreenOn(true))
+        viewModel.onAction(SettingsUiAction.SelectStartScreen(AppStartScreen.MATCH_MANAGEMENT))
+        testDispatcher.scheduler.advanceUntilIdle()
+        assertTrue(fakeRepository.userSettings.value.keepScreenOn)
+        assertEquals(AppStartScreen.MATCH_MANAGEMENT, fakeRepository.userSettings.value.startScreen)
+
+        viewModel.onAction(SettingsUiAction.ConfirmResetToDefaults)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertFalse(fakeRepository.userSettings.value.keepScreenOn)
+        assertEquals(AppStartScreen.TARGET_ANALYSIS, fakeRepository.userSettings.value.startScreen)
     }
 }
 

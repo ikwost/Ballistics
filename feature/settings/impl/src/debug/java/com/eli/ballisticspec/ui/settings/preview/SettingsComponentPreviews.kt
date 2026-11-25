@@ -9,7 +9,9 @@ import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironm
 import com.eli.ballisticspec.core.model.*
 import com.eli.ballisticspec.ui.settings.SettingsScreen
 import com.eli.ballisticspec.ui.settings.components.LanguagePickerBottomSheet
+import com.eli.ballisticspec.ui.settings.components.SettingsCanvasCard
 import com.eli.ballisticspec.ui.settings.components.SettingsUnitsCard
+import com.eli.ballisticspec.ui.settings.components.StartScreenPickerBottomSheet
 import com.eli.ballisticspec.ui.settings.components.TopBarCustomizationBottomSheet
 
 // Explicit independent preferences. Locale changes below never change these physical units.
@@ -48,7 +50,38 @@ private fun SettingsMixedUnitsCardPreview() {
             holdPrecision = s.holdPrecision, hideInlineMetricButtons = s.hideInlineMetricButtons,
             onSelectUnitSystem = {}, onSelectScaleUnit = {}, onSelectDistanceUnit = {},
             onSelectTurretIncrement = {}, onSelectVelocityUnit = {}, onToggleHideInlineMetric = {},
+            initiallyAdvancedExpanded = true,
             modifier = Modifier.padding(16.dp)
+        )
+    }
+}
+
+@Preview(name = "Settings canvas - markers expanded", widthDp = 360, heightDp = 1800, locale = "en")
+@Composable
+private fun SettingsCanvasExpandedPreview() {
+    BallisticPreviewEnvironment(darkTheme = false) {
+        SettingsCanvasCard(
+            settings = mixedPreviewSettings,
+            onSelectCalibrationDotStyle = {}, onSelectCalibrationDotColor = {},
+            onSelectAimDotStyle = {}, onSelectAimDotColor = {},
+            onSelectShotDotStyle = {}, onSelectShotDotColor = {},
+            onSelectMoaDotStyle = {}, onSelectMoaDotColor = {},
+            onToggleShowImpactNumbers = {}, onToggleHapticFeedback = {},
+            onToggleAutoMagnifier = {},
+            initiallyMarkersExpanded = true,
+            modifier = Modifier.padding(16.dp)
+        )
+    }
+}
+
+@Preview(name = "Settings - start screen picker", widthDp = 360, heightDp = 800, locale = "en")
+@Composable
+private fun SettingsStartScreenPickerPreview() {
+    BallisticPreviewEnvironment(darkTheme = false) {
+        StartScreenPickerBottomSheet(
+            currentStartScreen = AppStartScreen.SNIPER_MODE,
+            onSelectStartScreen = {},
+            onDismiss = {}
         )
     }
 }

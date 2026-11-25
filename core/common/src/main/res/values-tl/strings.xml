@@ -376,7 +376,6 @@
     <string name="settings_title">Mga Setting</string>
     <string name="settings_category_appearance">Appearance &amp; Language</string>
     <string name="settings_category_units">Measurement Unit System</string>
-    <string name="settings_category_top_bar">Top Bar Shortcuts</string>
     <string name="settings_category_canvas">Target Canvas &amp; Visual Style</string>
     <string name="settings_category_export">Export &amp; Sharing</string>
     <string name="settings_category_system">System &amp; Data</string>
@@ -1230,4 +1229,27 @@
     <string name="action_dismiss">Isara</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">Pagsisimula at Nabigasyon</string>
+    <string name="keep_screen_on_label">Panatilihing Palaging Bukas ang Screen</string>
+    <string name="keep_screen_on_desc">Pigilan ang pagpatay ng screen habang nasa unahan ang app</string>
+    <string name="start_screen_label">Pangunahing Screen sa Pagbukas</string>
+    <string name="start_screen_desc">Piliin kung aling tampok ang bubukas kapag binuksan ang app</string>
+    <string name="cd_select_start_screen">Piliin ang pangunahing screen sa pagbukas</string>
+    <string name="start_screen_picker_title">Pangunahing Screen sa Pagbukas</string>
+    <string name="start_screen_picker_subtitle">Piliin ang screen na bubukas sa karaniwang paglunsad ng app</string>
+    <string name="start_screen_target_desc">Suriin ang mga tama, i-calibrate ang target, at sukatin ang kalat</string>
+    <string name="start_screen_ballistics_desc">Kalkulahin ang bagsak ng bala, tulak ng hangin, at turret clicks</string>
+    <string name="start_screen_timer_desc">Tunog na pagtukoy ng putok, split timing, at mga drill</string>
+    <string name="start_screen_hit_factor_desc">Pagbilang at detalye ng USPSA at IPSC hit factor</string>
+    <string name="start_screen_sniper_desc">Tactical HUD na may live na panahon, reticle, at stage cards</string>
+    <string name="start_screen_match_desc">Pamahalaan ang match stages, DOPE cards, at QR sharing</string>
+    <string name="start_screen_favorites_desc">Mga nakasave na profile ng baril at bala</string>
+    <string name="cd_customize_top_bar">I-customize ang mga shortcut sa itaas na bar</string>
+    <string name="settings_units_advanced_label">Mga Yunit sa Kapaligiran, Ballistics at HUD</string>
+    <string name="settings_units_advanced_desc">Timbang ng bala, atmospera, hangin, enerhiya, at HUD hold display</string>
+    <string name="settings_canvas_markers_label">Mga Estilo at Kulay ng Pananda</string>
+    <string name="settings_canvas_markers_desc">Hitsura ng calibration, aim point, impact, at MOA center</string>
+    <string name="settings_reset_desc">Ibalik ang tema, wika, screen always on, launch screen, yunit, mga shortcut, at kagustuhan sa canvas sa default.</string>
+    <string name="cd_expand_section">Palawakin ang seksyon</string>
+    <string name="cd_collapse_section">Tiklupin ang seksyon</string>
 </resources>

@@ -367,7 +367,6 @@
     <string name="settings_title">Mipangilio</string>
     <string name="settings_category_appearance">Mwonekano na Lugha</string>
     <string name="settings_category_units">Mfumo wa Kitengo cha Vipimo</string>
-    <string name="settings_category_top_bar">Njia za mkato za Upau wa Juu</string>
     <string name="settings_category_canvas">Turubai Lengwa &amp; Mtindo wa Kuonekana</string>
     <string name="settings_category_export">Hamisha na Kushiriki</string>
     <string name="settings_category_system">Mfumo na Data</string>
@@ -1213,4 +1212,27 @@
     <string name="action_dismiss">Funga</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">Kuanzisha na Uelekezaji</string>
+    <string name="keep_screen_on_label">Weka Skrini Ikiwa Imewaka Daima</string>
+    <string name="keep_screen_on_desc">Zuia skrini kuzima programu ikiwa mbele</string>
+    <string name="start_screen_label">Skrini Kuu ya Kuanzia</string>
+    <string name="start_screen_desc">Chagua kipengele kitakachofunguka unapozindua programu</string>
+    <string name="cd_select_start_screen">Chagua skrini kuu ya kuanzia</string>
+    <string name="start_screen_picker_title">Skrini Kuu ya Kuanzia</string>
+    <string name="start_screen_picker_subtitle">Chagua skrini ya kipengele inayofunguka kwenye uzinduzi wa kawaida</string>
+    <string name="start_screen_target_desc">Chambua makundi ya risasi, rekebisha shabaha na pima mtawanyiko</string>
+    <string name="start_screen_ballistics_desc">Kokotoa kushuka kwa risasi, upepo na marekebisho ya turret</string>
+    <string name="start_screen_timer_desc">Utambuzi wa sauti ya risasi, muda wa mgawanyiko na mazoezi</string>
+    <string name="start_screen_hit_factor_desc">Alama na mchanganuo wa Hit Factor ya USPSA na IPSC</string>
+    <string name="start_screen_sniper_desc">HUD ya kimbinu yenye hali ya hewa, reticle na kadi za hatua</string>
+    <string name="start_screen_match_desc">Simamia hatua za mashindano, kadi za DOPE na kushiriki QR</string>
+    <string name="start_screen_favorites_desc">Wasifu wa bunduki na risasi uliohifadhiwa</string>
+    <string name="cd_customize_top_bar">Badilisha njia za mkato za upau wa juu</string>
+    <string name="settings_units_advanced_label">Vipimo vya Mazingira, Balistiki na HUD</string>
+    <string name="settings_units_advanced_desc">Uzito wa risasi, angahewa, upepo, nishati na onyesho la HUD</string>
+    <string name="settings_canvas_markers_label">Mitindo na Rangi za Alama</string>
+    <string name="settings_canvas_markers_desc">Mwonekano wa alama za urekebishaji, shabaha, pigo na kituo cha MOA</string>
+    <string name="settings_reset_desc">Rejesha mandhari, lugha, skrini kuwaka, skrini ya kuanzia, vipimo, njia za mkato na mapendeleo ya turubai.</string>
+    <string name="cd_expand_section">Panua sehemu</string>
+    <string name="cd_collapse_section">Kunja sehemu</string>
 </resources>

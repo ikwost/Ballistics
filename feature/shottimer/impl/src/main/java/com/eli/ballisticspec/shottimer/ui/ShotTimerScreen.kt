@@ -41,11 +41,12 @@ import org.koin.compose.koinInject
 
 @Composable
 fun ShotTimerRoute(
-    onNavigateBack: () -> Unit,
+    onNavigateBack: (() -> Unit)?,
     onNavigateToHistory: () -> Unit,
     modifier: Modifier = Modifier,
     onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToHitFactor: ((initialTimeSeconds: Double, initialShotsCount: Int, sessionId: String?) -> Unit)? = null,
+    onOpenDrawer: (() -> Unit)? = null,
     viewModel: ShotTimerViewModel = koinViewModel(),
     appSnackbarManager: AppSnackbarManager = koinInject()
 ) {
@@ -219,6 +220,7 @@ fun ShotTimerRoute(
                 onNavigateToHistory = onNavigateToHistory,
                 onNavigateToFavorites = onNavigateToFavorites,
                 onNavigateToHitFactor = onNavigateToHitFactor,
+                onOpenDrawer = onOpenDrawer,
                 modifier = modifier
             )
         }
@@ -235,11 +237,12 @@ fun ShotTimerScreen(
     showSensDialog: Boolean,
     onDismissSensDialog: () -> Unit,
     onShareClick: () -> Unit,
-    onNavigateBack: () -> Unit,
+    onNavigateBack: (() -> Unit)?,
     onNavigateToHistory: () -> Unit,
     modifier: Modifier = Modifier,
     onNavigateToFavorites: (() -> Unit)? = null,
-    onNavigateToHitFactor: ((initialTimeSeconds: Double, initialShotsCount: Int, sessionId: String?) -> Unit)? = null
+    onNavigateToHitFactor: ((initialTimeSeconds: Double, initialShotsCount: Int, sessionId: String?) -> Unit)? = null,
+    onOpenDrawer: (() -> Unit)? = null
 ) {
     var showProfileDialog by rememberSaveable { mutableStateOf(false) }
     var showDrillDialog by rememberSaveable { mutableStateOf(false) }
@@ -261,6 +264,7 @@ fun ShotTimerScreen(
                 BallisticSpecTopAppBar(
                     title = stringResource(R.string.shot_timer_title),
                     onBackClick = onNavigateBack,
+                    onOpenDrawer = onOpenDrawer,
                     actions = {
                         BallisticSpecIconButton(
                             icon = BallisticIcons.Balance,

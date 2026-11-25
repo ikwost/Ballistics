@@ -376,7 +376,6 @@
     <string name="settings_title">Tetapan</string>
     <string name="settings_category_appearance">Rupa &amp; Bahasa</string>
     <string name="settings_category_units">Sistem Unit Pengukuran</string>
-    <string name="settings_category_top_bar">Pintasan Bar Atas</string>
     <string name="settings_category_canvas">Kanvas Sasaran &amp; Gaya Visual</string>
     <string name="settings_category_export">Eksport &amp; Perkongsian</string>
     <string name="settings_category_system">Sistem &amp; Data</string>
@@ -1230,4 +1229,27 @@
     <string name="action_dismiss">Tutup</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">Permulaan &amp; Navigasi</string>
+    <string name="keep_screen_on_label">Pastikan Skrin Sentiasa Hidup</string>
+    <string name="keep_screen_on_desc">Halang skrin daripada terpadam semasa apl berada di latar hadapan</string>
+    <string name="start_screen_label">Skrin Pelancaran Utama</string>
+    <string name="start_screen_desc">Pilih ciri yang dibuka apabila melancarkan apl</string>
+    <string name="cd_select_start_screen">Pilih skrin pelancaran utama</string>
+    <string name="start_screen_picker_title">Skrin Pelancaran Utama</string>
+    <string name="start_screen_picker_subtitle">Pilih skrin ciri yang dibuka semasa pelancaran apl biasa</string>
+    <string name="start_screen_target_desc">Analisis kumpulan tembakan, tentukur sasaran dan ukur serakan</string>
+    <string name="start_screen_ballistics_desc">Kira kejatuhan trajektori, hanyutan angin dan pelarasan turet</string>
+    <string name="start_screen_timer_desc">Pengesanan tembakan akustik, masa pisah dan latihan menembak</string>
+    <string name="start_screen_hit_factor_desc">Pemarkahan dan pecahan hit factor USPSA dan IPSC</string>
+    <string name="start_screen_sniper_desc">HUD taktikal dengan cuaca langsung, retikel dan kad peringkat</string>
+    <string name="start_screen_match_desc">Urus peringkat perlawanan, kad DOPE dan perkongsian QR</string>
+    <string name="start_screen_favorites_desc">Profil balistik senjata api dan peluru yang disimpan</string>
+    <string name="cd_customize_top_bar">Sesuaikan pintasan bar atas</string>
+    <string name="settings_units_advanced_label">Unit Persekitaran, Balistik &amp; HUD</string>
+    <string name="settings_units_advanced_desc">Berat peluru, atmosfera, angin, tenaga dan paparan pegangan HUD</string>
+    <string name="settings_canvas_markers_label">Gaya &amp; Warna Penanda</string>
+    <string name="settings_canvas_markers_desc">Penampilan titik penentukuran, titik sasaran, impak dan pusat MOA</string>
+    <string name="settings_reset_desc">Pulihkan tema, bahasa, skrin sentiasa hidup, skrin mula, unit, pintasan dan pilihan kanvas ke tetapan kilang.</string>
+    <string name="cd_expand_section">Kembangkan bahagian</string>
+    <string name="cd_collapse_section">Kuncupkan bahagian</string>
 </resources>

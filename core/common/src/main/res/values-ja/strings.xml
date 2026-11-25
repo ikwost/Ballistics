@@ -339,7 +339,6 @@
     <string name="settings_title">設定</string>
     <string name="settings_category_appearance">外観と表示言語</string>
     <string name="settings_category_units">測定単位系</string>
-    <string name="settings_category_top_bar">トップバーのショートカット</string>
     <string name="settings_category_canvas">ターゲットキャンバスと視覚スタイル</string>
     <string name="settings_category_export">エクスポートと共有</string>
     <string name="settings_category_system">システムとデータ</string>
@@ -1229,4 +1228,27 @@
     <string name="action_dismiss">閉じる</string>
     <string name="theme_night_vision">暗視</string>
     <string name="night_vision_color_title">暗視カラー</string>
+    <string name="settings_category_navigation">起動とナビゲーション</string>
+    <string name="keep_screen_on_label">画面を常にオンにする</string>
+    <string name="keep_screen_on_desc">アプリがフォアグラウンドにある間、画面のスリープを防ぎます</string>
+    <string name="start_screen_label">メイン起動画面</string>
+    <string name="start_screen_desc">アプリ起動時に開く機能を選択します</string>
+    <string name="cd_select_start_screen">メイン起動画面を選択</string>
+    <string name="start_screen_picker_title">メイン起動画面</string>
+    <string name="start_screen_picker_subtitle">通常起動時に開く機能画面を選択してください</string>
+    <string name="start_screen_target_desc">着弾群の解析、標的の較正、散布界の計測</string>
+    <string name="start_screen_ballistics_desc">弾道落下、風偏、タレットクリック数の計算</string>
+    <string name="start_screen_timer_desc">音響ショット検出、スプリット計測、射撃ドリル</string>
+    <string name="start_screen_hit_factor_desc">USPSAおよびIPSCヒットファクターの採点と内訳</string>
+    <string name="start_screen_sniper_desc">ライブ気象・レティクル・ステージカード付き戦術HUD</string>
+    <string name="start_screen_match_desc">マッチステージ、DOPEカード、QR共有の管理</string>
+    <string name="start_screen_favorites_desc">保存済みの銃器および弾薬の弾道プロファイル</string>
+    <string name="cd_customize_top_bar">トップバーのショートカットをカスタマイズ</string>
+    <string name="settings_units_advanced_label">環境・弾道・HUD単位</string>
+    <string name="settings_units_advanced_desc">弾頭重量、大気、風速、エネルギー、HUDホールド表示</string>
+    <string name="settings_canvas_markers_label">マーカースタイルと色</string>
+    <string name="settings_canvas_markers_desc">較正点、照準点、着弾点、MOA中心の表示設定</string>
+    <string name="settings_reset_desc">テーマ、言語、画面常時点灯、起動画面、単位、ショートカット、キャンバス設定を初期値に戻します。</string>
+    <string name="cd_expand_section">セクションを展開</string>
+    <string name="cd_collapse_section">セクションを折りたたむ</string>
 </resources>

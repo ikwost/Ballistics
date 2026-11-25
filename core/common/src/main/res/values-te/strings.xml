@@ -367,7 +367,6 @@
     <string name="settings_title">సెట్టింగ్‌లు</string>
     <string name="settings_category_appearance">స్వరూపం &amp; భాష</string>
     <string name="settings_category_units">కొలత యూనిట్ వ్యవస్థ</string>
-    <string name="settings_category_top_bar">టాప్ బార్ సత్వరమార్గాలు</string>
     <string name="settings_category_canvas">టార్గెట్ కాన్వాస్ &amp; విజువల్ స్టైల్</string>
     <string name="settings_category_export">ఎగుమతి &amp; భాగస్వామ్యం</string>
     <string name="settings_category_system">సిస్టమ్ &amp; డేటా</string>
@@ -1213,4 +1212,27 @@
     <string name="action_dismiss">మూసివేయండి</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">ప్రారంభం &amp; నావిగేషన్</string>
+    <string name="keep_screen_on_label">స్క్రీన్‌ను ఎల్లప్పుడూ ఆన్‌లో ఉంచండి</string>
+    <string name="keep_screen_on_desc">యాప్ ముందుభాగంలో ఉన్నప్పుడు స్క్రీన్ ఆఫ్ కాకుండా నిరోధిస్తుంది</string>
+    <string name="start_screen_label">ప్రధాన ప్రారంభ స్క్రీన్</string>
+    <string name="start_screen_desc">యాప్‌ను ప్రారంభించినప్పుడు ఏ ఫీచర్ తెరవాలో ఎంచుకోండి</string>
+    <string name="cd_select_start_screen">ప్రధాన ప్రారంభ స్క్రీన్‌ను ఎంచుకోండి</string>
+    <string name="start_screen_picker_title">ప్రధాన ప్రారంభ స్క్రీన్</string>
+    <string name="start_screen_picker_subtitle">సాధారణ యాప్ ప్రారంభంలో తెరుచుకునే ఫీచర్ స్క్రీన్‌ను ఎంచుకోండి</string>
+    <string name="start_screen_target_desc">షాట్ సమూహాల విశ్లేషణ, లక్ష్య క్యాలిబ్రేషన్ మరియు వ్యాప్తి కొలత</string>
+    <string name="start_screen_ballistics_desc">ట్రాజెక్టరీ డ్రాప్, గాలి మార్పు మరియు టరెట్ సర్దుబాట్లను లెక్కించండి</string>
+    <string name="start_screen_timer_desc">ధ్వని షాట్ గుర్తింపు, స్ప్లిట్ సమయాలు మరియు షూటింగ్ డ్రిల్స్</string>
+    <string name="start_screen_hit_factor_desc">USPSA మరియు IPSC హిట్ ఫ్యాక్టర్ స్కోరింగ్ మరియు వివరాలు</string>
+    <string name="start_screen_sniper_desc">లైవ్ వాతావరణం, రెటికిల్ మరియు స్టేజ్ కార్డులతో వ్యూహాత్మక HUD</string>
+    <string name="start_screen_match_desc">మ్యాచ్ దశలు, DOPE కార్డులు మరియు QR షేరింగ్ నిర్వహించండి</string>
+    <string name="start_screen_favorites_desc">సేవ్ చేసిన తుపాకీ మరియు మందుగుండు బాలిస్టిక్ ప్రొఫైళ్లు</string>
+    <string name="cd_customize_top_bar">టాప్ బార్ సత్వరమార్గాలను అనుకూలీకరించండి</string>
+    <string name="settings_units_advanced_label">పర్యావరణ, బాలిస్టిక్ &amp; HUD యూనిట్లు</string>
+    <string name="settings_units_advanced_desc">బుల్లెట్ బరువు, వాతావరణం, గాలి, శక్తి మరియు HUD హోల్డ్ ప్రదర్శన</string>
+    <string name="settings_canvas_markers_label">మార్కర్ శైలులు &amp; రంగులు</string>
+    <string name="settings_canvas_markers_desc">క్యాలిబ్రేషన్, లక్ష్య బిందువు, ఇంపాక్ట్ మరియు MOA కేంద్ర రూపం</string>
+    <string name="settings_reset_desc">థీమ్, భాష, స్క్రీన్ ఆన్, ప్రారంభ స్క్రీన్, యూనిట్లు, సత్వరమార్గాలు మరియు కాన్వాస్ ప్రాధాన్యతలను ఫ్యాక్టరీ డిఫాల్ట్‌కు పునరుద్ధరించండి.</string>
+    <string name="cd_expand_section">విభాగాన్ని విస్తరించండి</string>
+    <string name="cd_collapse_section">విభాగాన్ని కుదించండి</string>
 </resources>

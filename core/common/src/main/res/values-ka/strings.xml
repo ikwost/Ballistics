@@ -376,7 +376,6 @@
     <string name="settings_title">პარამეტრები</string>
     <string name="settings_category_appearance">გარეგნობა და ენა</string>
     <string name="settings_category_units">საზომი ერთეულის სისტემა</string>
-    <string name="settings_category_top_bar">ზედა ზოლის მალსახმობები</string>
     <string name="settings_category_canvas">სამიზნე ტილო და ვიზუალური სტილი</string>
     <string name="settings_category_export">ექსპორტი და გაზიარება</string>
     <string name="settings_category_system">სისტემა და მონაცემები</string>
@@ -1230,4 +1229,27 @@
     <string name="action_dismiss">დახურვა</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">გაშვება და ნავიგაცია</string>
+    <string name="keep_screen_on_label">ეკრანის მუდმივად ჩართულად დატოვება</string>
+    <string name="keep_screen_on_desc">ეკრანის ჩაქრობის თავიდან აცილება, სანამ აპლიკაცია წინა პლანზეა</string>
+    <string name="start_screen_label">მთავარი საწყისი ეკრანი</string>
+    <string name="start_screen_desc">აირჩიეთ, რომელი ფუნქცია გაიხსნას აპლიკაციის გაშვებისას</string>
+    <string name="cd_select_start_screen">მთავარი საწყისი ეკრანის არჩევა</string>
+    <string name="start_screen_picker_title">მთავარი საწყისი ეკრანი</string>
+    <string name="start_screen_picker_subtitle">აირჩიეთ ეკრანი, რომელიც ჩვეულებრივი გაშვებისას გაიხსნება</string>
+    <string name="start_screen_target_desc">ნასროლი ჯგუფების ანალიზი, სამიზნის კალიბრაცია და გაფანტვის გაზომვა</string>
+    <string name="start_screen_ballistics_desc">ტრაექტორიის ვარდნის, ქარის გადახრისა და კლიკების გამოთვლა</string>
+    <string name="start_screen_timer_desc">გასროლის აკუსტიკური ამოცნობა, სპლიტ-დროები და ვარჯიშები</string>
+    <string name="start_screen_hit_factor_desc">USPSA და IPSC ჰიტ-ფაქტორის დათვლა და დეტალები</string>
+    <string name="start_screen_sniper_desc">ტაქტიკური HUD ცოცხალი ამინდით, ბადითა და ეტაპის ბარათებით</string>
+    <string name="start_screen_match_desc">მატჩის ეტაპების, DOPE ბარათებისა და QR გაზიარების მართვა</string>
+    <string name="start_screen_favorites_desc">შენახული იარაღისა და საბრძოლო მასალის ბალისტიკური პროფილები</string>
+    <string name="cd_customize_top_bar">ზედა პანელის მალსახმობების მორგება</string>
+    <string name="settings_units_advanced_label">გარემოს, ბალისტიკური და HUD ერთეულები</string>
+    <string name="settings_units_advanced_desc">ტყვიის წონა, ატმოსფერო, ქარი, ენერგია და HUD შესწორების ჩვენება</string>
+    <string name="settings_canvas_markers_label">მარკერების სტილი და ფერები</string>
+    <string name="settings_canvas_markers_desc">კალიბრაციის, დამიზნების, მოხვედრისა და MOA ცენტრის იერსახე</string>
+    <string name="settings_reset_desc">თემის, ენის, ეკრანის ჩართულობის, საწყისი ეკრანის, ერთეულების, მალსახმობებისა და ტილოს პარამეტრების ქარხნულზე დაბრუნება.</string>
+    <string name="cd_expand_section">სექციის გაშლა</string>
+    <string name="cd_collapse_section">სექციის ჩაკეცვა</string>
 </resources>

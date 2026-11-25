@@ -541,7 +541,6 @@
     <string name="settings_title">Ajustes</string>
     <string name="settings_category_appearance">Apariencia e Idioma</string>
     <string name="settings_category_units">Sistema de Unidades de Medida</string>
-    <string name="settings_category_top_bar">Accesos Directos de la Barra Superior</string>
     <string name="settings_category_canvas">Estilo Visual del Lienzo</string>
     <string name="settings_category_export">Exportar y Compartir</string>
     <string name="settings_category_system">Sistema y Datos</string>
@@ -1235,4 +1234,27 @@
     <string name="action_dismiss">Descartar</string>
     <string name="theme_night_vision">Visión nocturna</string>
     <string name="night_vision_color_title">Color de visión nocturna</string>
+    <string name="settings_category_navigation">Inicio y navegación</string>
+    <string name="keep_screen_on_label">Mantener pantalla siempre encendida</string>
+    <string name="keep_screen_on_desc">Evita que la pantalla se apague mientras la aplicación está en primer plano</string>
+    <string name="start_screen_label">Pantalla de inicio principal</string>
+    <string name="start_screen_desc">Elige qué función se abre al iniciar la aplicación</string>
+    <string name="cd_select_start_screen">Seleccionar pantalla de inicio principal</string>
+    <string name="start_screen_picker_title">Pantalla de inicio principal</string>
+    <string name="start_screen_picker_subtitle">Selecciona la pantalla que se abre en un inicio normal</string>
+    <string name="start_screen_target_desc">Analiza agrupaciones, calibra blancos y mide la dispersión</string>
+    <string name="start_screen_ballistics_desc">Calcula caída de trayectoria, deriva del viento y clics de torreta</string>
+    <string name="start_screen_timer_desc">Detección acústica de disparos, tiempos parciales y ejercicios</string>
+    <string name="start_screen_hit_factor_desc">Puntuación y desglose de Hit Factor USPSA e IPSC</string>
+    <string name="start_screen_sniper_desc">HUD táctico con clima en vivo, retícula y tarjetas de etapa</string>
+    <string name="start_screen_match_desc">Gestiona etapas de competición, tarjetas DOPE y códigos QR</string>
+    <string name="start_screen_favorites_desc">Perfiles balísticos guardados de armas y munición</string>
+    <string name="cd_customize_top_bar">Personalizar accesos de la barra superior</string>
+    <string name="settings_units_advanced_label">Unidades ambientales, balísticas y HUD</string>
+    <string name="settings_units_advanced_desc">Peso del proyectil, atmósfera, viento, energía y visualización HUD</string>
+    <string name="settings_canvas_markers_label">Estilos y colores de marcadores</string>
+    <string name="settings_canvas_markers_desc">Apariencia de calibración, punto de mira, impacto y centro MOA</string>
+    <string name="settings_reset_desc">Restaura el tema, idioma, pantalla encendida, pantalla inicial, unidades, barra superior y lienzo a valores de fábrica.</string>
+    <string name="cd_expand_section">Expandir sección</string>
+    <string name="cd_collapse_section">Contraer sección</string>
 </resources>

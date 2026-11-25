@@ -367,7 +367,6 @@
     <string name="settings_title">सेटिंग्ज</string>
     <string name="settings_category_appearance">स्वरूप आणि भाषा</string>
     <string name="settings_category_units">मापन युनिट प्रणाली</string>
-    <string name="settings_category_top_bar">शीर्ष बार शॉर्टकट</string>
     <string name="settings_category_canvas">लक्ष्य कॅनव्हास आणि व्हिज्युअल शैली</string>
     <string name="settings_category_export">निर्यात आणि सामायिकरण</string>
     <string name="settings_category_system">सिस्टम आणि डेटा</string>
@@ -1213,4 +1212,27 @@
     <string name="action_dismiss">बंद करा</string>
     <string name="theme_night_vision">Night Vision</string>
     <string name="night_vision_color_title">Night Vision Color</string>
+    <string name="settings_category_navigation">प्रारंभ आणि नेव्हिगेशन</string>
+    <string name="keep_screen_on_label">स्क्रीन नेहमी चालू ठेवा</string>
+    <string name="keep_screen_on_desc">अॅप फोरग्राउंडमध्ये असताना स्क्रीन बंद होण्यापासून रोखा</string>
+    <string name="start_screen_label">मुख्य लाँच स्क्रीन</string>
+    <string name="start_screen_desc">अॅप उघडताना कोणते वैशिष्ट्य उघडावे ते निवडा</string>
+    <string name="cd_select_start_screen">मुख्य लाँच स्क्रीन निवडा</string>
+    <string name="start_screen_picker_title">मुख्य लाँच स्क्रीन</string>
+    <string name="start_screen_picker_subtitle">सामान्य अॅप लाँचवर उघडणारी वैशिष्ट्य स्क्रीन निवडा</string>
+    <string name="start_screen_target_desc">शॉट ग्रुप्सचे विश्लेषण, लक्ष्य कॅलिब्रेशन आणि विखुरणे मोजा</string>
+    <string name="start_screen_ballistics_desc">ट्रॅजेक्टरी ड्रॉप, वाऱ्याचा प्रवाह आणि टरेट समायोजन मोजा</string>
+    <string name="start_screen_timer_desc">ध्वनी शॉट शोध, स्प्लिट वेळ आणि नेमबाजी सराव</string>
+    <string name="start_screen_hit_factor_desc">USPSA आणि IPSC हिट फॅक्टर स्कोअरिंग आणि तपशील</string>
+    <string name="start_screen_sniper_desc">लाइव्ह हवामान, रेटिकल आणि स्टेज कार्ड्ससह रणनीतिक HUD</string>
+    <string name="start_screen_match_desc">मॅच स्टेज, DOPE कार्ड आणि QR शेअरिंग व्यवस्थापित करा</string>
+    <string name="start_screen_favorites_desc">जतन केलेले बंदूक आणि दारूगोळा बॅलिस्टिक प्रोफाइल</string>
+    <string name="cd_customize_top_bar">वरच्या बारचे शॉर्टकट सानुकूलित करा</string>
+    <string name="settings_units_advanced_label">पर्यावरण, बॅलिस्टिक आणि HUD एकके</string>
+    <string name="settings_units_advanced_desc">गोळीचे वजन, वातावरण, वारा, ऊर्जा आणि HUD होल्ड प्रदर्शन</string>
+    <string name="settings_canvas_markers_label">मार्कर शैली आणि रंग</string>
+    <string name="settings_canvas_markers_desc">कॅलिब्रेशन, लक्ष्य बिंदू, आघात आणि MOA केंद्राचे स्वरूप</string>
+    <string name="settings_reset_desc">थीम, भाषा, स्क्रीन चालू ठेवणे, लाँच स्क्रीन, एकके, शॉर्टकट आणि कॅनव्हास प्राधान्ये मूळ सेटिंग्जवर पुनर्संचयित करा.</string>
+    <string name="cd_expand_section">विभाग विस्तृत करा</string>
+    <string name="cd_collapse_section">विभाग संकुचित करा</string>
 </resources>
