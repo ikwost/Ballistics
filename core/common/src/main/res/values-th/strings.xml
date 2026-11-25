@@ -367,7 +367,6 @@
     <string name="settings_title">การตั้งค่า</string>
     <string name="settings_category_appearance">รูปลักษณ์ &amp; ภาษา</string>
     <string name="settings_category_units">ระบบหน่วยวัด</string>
-    <string name="settings_category_top_bar">ทางลัดแถบด้านบน</string>
     <string name="settings_category_canvas">ผืนผ้าใบเป้า &amp; สไตล์การแสดงผล</string>
     <string name="settings_category_export">ส่งออก &amp; การแชร์</string>
     <string name="settings_category_system">ระบบ &amp; ข้อมูล</string>
@@ -1220,4 +1219,27 @@
     <string name="sniper_empty_solution_hint">เลือกโปรไฟล์หรือกรอกระยะทางที่ถูกต้องเพื่อคำนวณ</string>
     <string name="action_retry">ลองอีกครั้ง</string>
     <string name="action_dismiss">ปิด</string>
+    <string name="settings_category_navigation">การเริ่มต้นและการนำทาง</string>
+    <string name="keep_screen_on_label">เปิดหน้าจอค้างไว้เสมอ</string>
+    <string name="keep_screen_on_desc">ป้องกันไม่ให้หน้าจอดับขณะแอปทำงานอยู่เบื้องหน้า</string>
+    <string name="start_screen_label">หน้าจอเริ่มต้นหลัก</string>
+    <string name="start_screen_desc">เลือกฟีเจอร์ที่ต้องการให้เปิดเมื่อเริ่มใช้งานแอป</string>
+    <string name="cd_select_start_screen">เลือกหน้าจอเริ่มต้นหลัก</string>
+    <string name="start_screen_picker_title">หน้าจอเริ่มต้นหลัก</string>
+    <string name="start_screen_picker_subtitle">เลือกหน้าจอฟีเจอร์ที่จะเปิดเมื่อเปิดแอปตามปกติ</string>
+    <string name="start_screen_target_desc">วิเคราะห์กลุ่มกระสุน ปรับเทียบเป้า และวัดการกระจาย</string>
+    <string name="start_screen_ballistics_desc">คำนวณวิถีกระสุนตก แรงลม และการปรับป้อมกล้อง</string>
+    <string name="start_screen_timer_desc">ตรวจจับเสียงยิง จับเวลาแยกช็อต และแบบฝึกซ้อมยิง</string>
+    <string name="start_screen_hit_factor_desc">การคำนวณคะแนน Hit Factor ของ USPSA และ IPSC</string>
+    <string name="start_screen_sniper_desc">HUD ยุทธวิธีพร้อมสภาพอากาศสด เส้นเล็ง และการ์ดสเตจ</string>
+    <string name="start_screen_match_desc">จัดการสเตจแข่งขัน การ์ด DOPE และการแชร์ QR</string>
+    <string name="start_screen_favorites_desc">โปรไฟล์ปืนและกระสุนที่บันทึกไว้</string>
+    <string name="cd_customize_top_bar">ปรับแต่งทางลัดแถบด้านบน</string>
+    <string name="settings_units_advanced_label">หน่วยสภาพแวดล้อม ขีปนวิถี และ HUD</string>
+    <string name="settings_units_advanced_desc">น้ำหนักหัวกระสุน บรรยากาศ ลม พลังงาน และการแสดงค่า HUD</string>
+    <string name="settings_canvas_markers_label">รูปแบบและสีของจุดมาร์ก</string>
+    <string name="settings_canvas_markers_desc">ลักษณะจุดปรับเทียบ จุดเล็ง จุดกระทบ และศูนย์กลาง MOA</string>
+    <string name="settings_reset_desc">คืนค่าธีม ภาษา การเปิดจอค้าง หน้าจอเริ่มต้น หน่วย ทางลัด และผืนผ้าใบเป็นค่าเริ่มต้นจากโรงงาน</string>
+    <string name="cd_expand_section">ขยายส่วน</string>
+    <string name="cd_collapse_section">ยุบส่วน</string>
 </resources>

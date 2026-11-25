@@ -367,7 +367,6 @@
     <string name="settings_title">ക്രമീകരണങ്ങൾ</string>
     <string name="settings_category_appearance">രൂപവും ഭാഷയും</string>
     <string name="settings_category_units">മെഷർമെൻ്റ് യൂണിറ്റ് സിസ്റ്റം</string>
-    <string name="settings_category_top_bar">ടോപ്പ് ബാർ കുറുക്കുവഴികൾ</string>
     <string name="settings_category_canvas">ടാർഗെറ്റ് ക്യാൻവാസും വിഷ്വൽ ശൈലിയും</string>
     <string name="settings_category_export">കയറ്റുമതി &amp; പങ്കിടൽ</string>
     <string name="settings_category_system">സിസ്റ്റവും ഡാറ്റയും</string>
@@ -1212,4 +1211,27 @@
     <string name="sniper_empty_solution_hint">ഡാറ്റ കണക്കാക്കാൻ പ്രൊഫൈൽ തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ സാധുവായ ദൂരം നൽകുക.</string>
     <string name="action_retry">വീണ്ടും ശ്രമിക്കുക</string>
     <string name="action_dismiss">അടയ്ക്കുക</string>
+    <string name="settings_category_navigation">ആരംഭവും നാവിഗേഷനും</string>
+    <string name="keep_screen_on_label">സ്ക്രീൻ എപ്പോഴും ഓൺ ആക്കി വയ്ക്കുക</string>
+    <string name="keep_screen_on_desc">ആപ്പ് മുൻവശത്തായിരിക്കുമ്പോൾ സ്ക്രീൻ അണയുന്നത് തടയുക</string>
+    <string name="start_screen_label">പ്രധാന ലോഞ്ച് സ്ക്രീൻ</string>
+    <string name="start_screen_desc">ആപ്പ് തുറക്കുമ്പോൾ ഏത് ഫീച്ചർ തുറക്കണമെന്ന് തിരഞ്ഞെടുക്കുക</string>
+    <string name="cd_select_start_screen">പ്രധാന ലോഞ്ച് സ്ക്രീൻ തിരഞ്ഞെടുക്കുക</string>
+    <string name="start_screen_picker_title">പ്രധാന ലോഞ്ച് സ്ക്രീൻ</string>
+    <string name="start_screen_picker_subtitle">സാധാരണ ആപ്പ് ലോഞ്ചിൽ തുറക്കുന്ന ഫീച്ചർ സ്ക്രീൻ തിരഞ്ഞെടുക്കുക</string>
+    <string name="start_screen_target_desc">ഷോട്ട് ഗ്രൂപ്പുകൾ വിശകലനം, ടാർഗെറ്റ് കാലിബ്രേഷൻ, ചിതറൽ അളക്കൽ</string>
+    <string name="start_screen_ballistics_desc">ട്രാജക്ടറി ഡ്രോപ്പ്, കാറ്റിന്റെ വ്യതിയാനം, ടററ്റ് ക്രമീകരണം കണക്കാക്കൽ</string>
+    <string name="start_screen_timer_desc">ശബ്ദ ഷോട്ട് കണ്ടെത്തൽ, സ്പ്ലിറ്റ് സമയം, ഷൂട്ടിംഗ് ഡ്രില്ലുകൾ</string>
+    <string name="start_screen_hit_factor_desc">USPSA, IPSC ഹിറ്റ് ഫാക്ടർ സ്കോറിംഗും വിശകലനവും</string>
+    <string name="start_screen_sniper_desc">തത്സമയ കാലാവസ്ഥ, റെറ്റിക്കിൾ, സ്റ്റേജ് കാർഡുകൾ ഉള്ള ടാക്റ്റിക്കൽ HUD</string>
+    <string name="start_screen_match_desc">മാച്ച് സ്റ്റേജുകൾ, DOPE കാർഡുകൾ, QR പങ്കിടൽ നിയന്ത്രിക്കുക</string>
+    <string name="start_screen_favorites_desc">സേവ് ചെയ്ത തോക്ക്, വെടിയുണ്ട ബാലിസ്റ്റിക് പ്രൊഫൈലുകൾ</string>
+    <string name="cd_customize_top_bar">ടോപ്പ് ബാർ ഷോർട്ട്കട്ടുകൾ ഇഷ്ടാനുസൃതമാക്കുക</string>
+    <string name="settings_units_advanced_label">പരിസ്ഥിതി, ബാലിസ്റ്റിക്, HUD യൂണിറ്റുകൾ</string>
+    <string name="settings_units_advanced_desc">ബുള്ളറ്റ് ഭാരം, അന്തരീക്ഷം, കാറ്റ്, ഊർജ്ജം, HUD ഹോൾഡ് പ്രദർശനം</string>
+    <string name="settings_canvas_markers_label">മാർക്കർ ശൈലികളും നിറങ്ങളും</string>
+    <string name="settings_canvas_markers_desc">കാലിബ്രേഷൻ, ലക്ഷ്യബിന്ദു, ഇംപാക്ട്, MOA കേന്ദ്ര രൂപം</string>
+    <string name="settings_reset_desc">തീം, ഭാഷ, സ്ക്രീൻ ഓൺ, ലോഞ്ച് സ്ക്രീൻ, യൂണിറ്റുകൾ, ഷോർട്ട്കട്ടുകൾ, കാൻവാസ് മുൻഗണനകൾ എന്നിവ ഡിഫോൾട്ടിലേക്ക് പുനഃസ്ഥാപിക്കുക.</string>
+    <string name="cd_expand_section">വിഭാഗം വികസിപ്പിക്കുക</string>
+    <string name="cd_collapse_section">വിഭാഗം ചുരുക്കുക</string>
 </resources>

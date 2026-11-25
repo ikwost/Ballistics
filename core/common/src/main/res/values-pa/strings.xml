@@ -367,7 +367,6 @@
     <string name="settings_title">ਸੈਟਿੰਗਾਂ</string>
     <string name="settings_category_appearance">ਦਿੱਖ ਅਤੇ ਭਾਸ਼ਾ</string>
     <string name="settings_category_units">ਮਾਪ ਯੂਨਿਟ ਸਿਸਟਮ</string>
-    <string name="settings_category_top_bar">ਸਿਖਰ ਬਾਰ ਸ਼ਾਰਟਕੱਟ</string>
     <string name="settings_category_canvas">ਟਾਰਗੇਟ ਕੈਨਵਸ ਅਤੇ ਵਿਜ਼ੂਅਲ ਸਟਾਈਲ</string>
     <string name="settings_category_export">ਨਿਰਯਾਤ ਅਤੇ ਸਾਂਝਾਕਰਨ</string>
     <string name="settings_category_system">ਸਿਸਟਮ ਅਤੇ ਡਾਟਾ</string>
@@ -1212,4 +1211,27 @@
     <string name="sniper_empty_solution_hint">ਗਣਨਾ ਲਈ ਪ੍ਰੋਫਾਈਲ ਚੁਣੋ ਜਾਂ ਸਹੀ ਦੂਰੀ ਦਰਜ ਕਰੋ।</string>
     <string name="action_retry">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
     <string name="action_dismiss">ਬੰਦ ਕਰੋ</string>
+    <string name="settings_category_navigation">ਸ਼ੁਰੂਆਤ ਅਤੇ ਨੈਵੀਗੇਸ਼ਨ</string>
+    <string name="keep_screen_on_label">ਸਕ੍ਰੀਨ ਹਮੇਸ਼ਾ ਚਾਲੂ ਰੱਖੋ</string>
+    <string name="keep_screen_on_desc">ਐਪ ਅੱਗੇ ਹੋਣ ਤੇ ਸਕ੍ਰੀਨ ਨੂੰ ਬੰਦ ਹੋਣ ਤੋਂ ਰੋਕੋ</string>
+    <string name="start_screen_label">ਮੁੱਖ ਲਾਂਚ ਸਕ੍ਰੀਨ</string>
+    <string name="start_screen_desc">ਚੁਣੋ ਕਿ ਐਪ ਖੋਲ੍ਹਣ ਤੇ ਕਿਹੜੀ ਵਿਸ਼ੇਸ਼ਤਾ ਖੁੱਲ੍ਹੇ</string>
+    <string name="cd_select_start_screen">ਮੁੱਖ ਲਾਂਚ ਸਕ੍ਰੀਨ ਚੁਣੋ</string>
+    <string name="start_screen_picker_title">ਮੁੱਖ ਲਾਂਚ ਸਕ੍ਰੀਨ</string>
+    <string name="start_screen_picker_subtitle">ਆਮ ਐਪ ਲਾਂਚ ਤੇ ਖੁੱਲ੍ਹਣ ਵਾਲੀ ਵਿਸ਼ੇਸ਼ਤਾ ਸਕ੍ਰੀਨ ਚੁਣੋ</string>
+    <string name="start_screen_target_desc">ਸ਼ਾਟ ਸਮੂਹਾਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ, ਟੀਚਾ ਕੈਲੀਬ੍ਰੇਸ਼ਨ ਅਤੇ ਫੈਲਾਅ ਮਾਪੋ</string>
+    <string name="start_screen_ballistics_desc">ਟ੍ਰੈਜੈਕਟਰੀ ਗਿਰਾਵਟ, ਹਵਾ ਦਾ ਵਹਾਅ ਅਤੇ ਟਰੇਟ ਕਲਿੱਕ ਗਿਣੋ</string>
+    <string name="start_screen_timer_desc">ਧੁਨੀ ਸ਼ਾਟ ਪਛਾਣ, ਸਪਲਿਟ ਸਮਾਂ ਅਤੇ ਸ਼ੂਟਿੰਗ ਅਭਿਆਸ</string>
+    <string name="start_screen_hit_factor_desc">USPSA ਅਤੇ IPSC ਹਿੱਟ ਫੈਕਟਰ ਸਕੋਰਿੰਗ ਅਤੇ ਵੇਰਵਾ</string>
+    <string name="start_screen_sniper_desc">ਲਾਈਵ ਮੌਸਮ, ਰੈਟੀਕਲ ਅਤੇ ਸਟੇਜ ਕਾਰਡਾਂ ਨਾਲ ਰਣਨੀਤਕ HUD</string>
+    <string name="start_screen_match_desc">ਮੈਚ ਸਟੇਜ, DOPE ਕਾਰਡ ਅਤੇ QR ਸਾਂਝਾਕਰਨ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</string>
+    <string name="start_screen_favorites_desc">ਸੰਭਾਲੇ ਗਏ ਹਥਿਆਰ ਅਤੇ ਗੋਲਾ-ਬਾਰੂਦ ਬੈਲਿਸਟਿਕ ਪ੍ਰੋਫਾਈਲ</string>
+    <string name="cd_customize_top_bar">ਉੱਪਰਲੀ ਬਾਰ ਸ਼ਾਰਟਕੱਟ ਕਸਟਮਾਈਜ਼ ਕਰੋ</string>
+    <string name="settings_units_advanced_label">ਵਾਤਾਵਰਣ, ਬੈਲਿਸਟਿਕ ਅਤੇ HUD ਇਕਾਈਆਂ</string>
+    <string name="settings_units_advanced_desc">ਗੋਲੀ ਦਾ ਭਾਰ, ਵਾਯੂਮੰਡਲ, ਹਵਾ, ਊਰਜਾ ਅਤੇ HUD ਹੋਲਡ ਦਿਖਾਓ</string>
+    <string name="settings_canvas_markers_label">ਮਾਰਕਰ ਸ਼ੈਲੀਆਂ ਅਤੇ ਰੰਗ</string>
+    <string name="settings_canvas_markers_desc">ਕੈਲੀਬ੍ਰੇਸ਼ਨ, ਨਿਸ਼ਾਨਾ ਬਿੰਦੂ, ਪ੍ਰਭਾਵ ਅਤੇ MOA ਕੇਂਦਰ ਦੀ ਦਿੱਖ</string>
+    <string name="settings_reset_desc">ਥੀਮ, ਭਾਸ਼ਾ, ਸਕ੍ਰੀਨ ਚਾਲੂ ਰੱਖਣਾ, ਲਾਂਚ ਸਕ੍ਰੀਨ, ਇਕਾਈਆਂ, ਸ਼ਾਰਟਕੱਟ ਅਤੇ ਕੈਨਵਸ ਤਰਜੀਹਾਂ ਨੂੰ ਮੂਲ ਤੇ ਬਹਾਲ ਕਰੋ।</string>
+    <string name="cd_expand_section">ਭਾਗ ਫੈਲਾਓ</string>
+    <string name="cd_collapse_section">ਭਾਗ ਸਮੇਟੋ</string>
 </resources>

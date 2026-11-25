@@ -367,7 +367,6 @@
     <string name="settings_title">Iestatījumi</string>
     <string name="settings_category_appearance">Izskats un valoda</string>
     <string name="settings_category_units">Mērvienību sistēma</string>
-    <string name="settings_category_top_bar">Augšējās joslas saīsnes</string>
     <string name="settings_category_canvas">Mērķa audekls un vizuālais stils</string>
     <string name="settings_category_export">Eksportēt un koplietot</string>
     <string name="settings_category_system">Sistēma un dati</string>
@@ -1212,4 +1211,27 @@
     <string name="sniper_empty_solution_hint">Izvēlieties profilu vai ievadiet derīgu attālumu aprēķinam.</string>
     <string name="action_retry">Mēģināt vēlreiz</string>
     <string name="action_dismiss">Aizvērt</string>
+    <string name="settings_category_navigation">Palaišana un navigācija</string>
+    <string name="keep_screen_on_label">Turēt ekrānu vienmēr ieslēgtu</string>
+    <string name="keep_screen_on_desc">Novērš ekrāna izslēgšanos, kamēr lietotne ir priekšplānā</string>
+    <string name="start_screen_label">Galvenais sākuma ekrāns</string>
+    <string name="start_screen_desc">Izvēlieties, kura funkcija tiek atvērta, palaižot lietotni</string>
+    <string name="cd_select_start_screen">Izvēlēties galveno sākuma ekrānu</string>
+    <string name="start_screen_picker_title">Galvenais sākuma ekrāns</string>
+    <string name="start_screen_picker_subtitle">Izvēlieties ekrānu, kas atveras parastā lietotnes palaišanas reizē</string>
+    <string name="start_screen_target_desc">Analizējiet trāpījumu grupas, kalibrējiet mērķus un mēriet izkliedi</string>
+    <string name="start_screen_ballistics_desc">Aprēķiniet trajektorijas kritumu, vēja novirzi un klikšķus</string>
+    <string name="start_screen_timer_desc">Akustiska šāvienu noteikšana, starplaiki un šaušanas vingrinājumi</string>
+    <string name="start_screen_hit_factor_desc">USPSA un IPSC trāpījumu faktora aprēķins un sadalījums</string>
+    <string name="start_screen_sniper_desc">Taktiskais HUD ar laikapstākļiem, tīkliņu un posmu kartēm</string>
+    <string name="start_screen_match_desc">Pārvaldiet sacensību posmus, DOPE kartes un QR koplietošanu</string>
+    <string name="start_screen_favorites_desc">Saglabātie ieroču un munīcijas ballistiskie profili</string>
+    <string name="cd_customize_top_bar">Pielāgot augšējās joslas saīsnes</string>
+    <string name="settings_units_advanced_label">Vides, ballistikas un HUD vienības</string>
+    <string name="settings_units_advanced_desc">Lodes svars, atmosfēra, vējš, enerģija un HUD korekciju attēlojums</string>
+    <string name="settings_canvas_markers_label">Marķieru stili un krāsas</string>
+    <string name="settings_canvas_markers_desc">Kalibrēšanas, tēmēšanas, trāpījuma un MOA centra punktu izskats</string>
+    <string name="settings_reset_desc">Atjauno motīvu, valodu, ekrāna ieslēgšanu, sākuma ekrānu, vienības, saīsnes un audekla iestatījumus uz noklusējumu.</string>
+    <string name="cd_expand_section">Izvērst sadaļu</string>
+    <string name="cd_collapse_section">Sakļaut sadaļu</string>
 </resources>

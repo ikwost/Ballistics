@@ -367,7 +367,6 @@
     <string name="settings_title">Indstillinger</string>
     <string name="settings_category_appearance">Udseende &amp; Sprog</string>
     <string name="settings_category_units">Måleenhedssystem</string>
-    <string name="settings_category_top_bar">Genveje på øverste linje</string>
     <string name="settings_category_canvas">Skivevisning &amp; Visuel stil</string>
     <string name="settings_category_export">Eksport &amp; Deling</string>
     <string name="settings_category_system">System &amp; Data</string>
@@ -1220,4 +1219,27 @@
     <string name="sniper_empty_solution_hint">Vælg en profil eller indtast en gyldig afstand for at beregne skuddata.</string>
     <string name="action_retry">Prøv igen</string>
     <string name="action_dismiss">Afvis</string>
+    <string name="settings_category_navigation">Opstart og navigation</string>
+    <string name="keep_screen_on_label">Hold skærmen altid tændt</string>
+    <string name="keep_screen_on_desc">Forhindrer skærmen i at slukke, mens appen er i forgrunden</string>
+    <string name="start_screen_label">Primær startskærm</string>
+    <string name="start_screen_desc">Vælg hvilken funktion der åbnes ved start af appen</string>
+    <string name="cd_select_start_screen">Vælg primær startskærm</string>
+    <string name="start_screen_picker_title">Primær startskærm</string>
+    <string name="start_screen_picker_subtitle">Vælg den skærm, der åbnes ved almindelig app-start</string>
+    <string name="start_screen_target_desc">Analysér skudgrupper, kalibrer mål og mål spredning</string>
+    <string name="start_screen_ballistics_desc">Beregn kuglefald, vindafdrift og klikjusteringer</string>
+    <string name="start_screen_timer_desc">Akustisk skudregistrering, splittider og skydeøvelser</string>
+    <string name="start_screen_hit_factor_desc">USPSA- og IPSC-hitfaktor og pointoversigt</string>
+    <string name="start_screen_sniper_desc">Taktisk HUD med live vejr, sigte og stage-kort</string>
+    <string name="start_screen_match_desc">Administrer match-stages, DOPE-kort og QR-deling</string>
+    <string name="start_screen_favorites_desc">Gemte våben- og ammunitionsprofiler</string>
+    <string name="cd_customize_top_bar">Tilpas genveje i topbjælken</string>
+    <string name="settings_units_advanced_label">Miljø-, ballistik- og HUD-enheder</string>
+    <string name="settings_units_advanced_desc">Kuglevægt, atmosfære, vind, energi og HUD-visning</string>
+    <string name="settings_canvas_markers_label">Markørstile og farver</string>
+    <string name="settings_canvas_markers_desc">Udseende for kalibrering, sigtepunkt, træfpunkt og MOA-center</string>
+    <string name="settings_reset_desc">Gendan tema, sprog, skærm altid tændt, startskærm, enheder, genveje og lærredindstillinger til fabriksstandard.</string>
+    <string name="cd_expand_section">Udvid sektion</string>
+    <string name="cd_collapse_section">Skjul sektion</string>
 </resources>

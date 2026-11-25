@@ -29,6 +29,12 @@ fun SettingsSystemCard(
         icon = BallisticIcons.Refresh,
         modifier = modifier
     ) {
+        Text(
+            text = stringResource(R.string.settings_reset_desc),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
         OutlinedButton(
             onClick = onShowResetConfirmation,
             colors = ButtonDefaults.outlinedButtonColors(
@@ -52,4 +58,3 @@ fun SettingsSystemCard(
         }
     }
 }
-

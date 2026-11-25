@@ -331,7 +331,6 @@
     <string name="settings_title">सेटिंग्स</string>
     <string name="settings_category_appearance">Appearance &amp; Language</string>
     <string name="settings_category_units">Measurement Unit System</string>
-    <string name="settings_category_top_bar">Top Bar Shortcuts</string>
     <string name="settings_category_canvas">लक्ष्य Canvas &amp; Visual Style</string>
     <string name="settings_category_export">Export &amp; Sharing</string>
     <string name="settings_category_system">System &amp; Data</string>
@@ -1220,4 +1219,27 @@
     <string name="sniper_empty_solution_hint">फायरिंग डेटा गणना के लिए प्रोफ़ाइल चुनें या मान्य दूरी दर्ज करें।</string>
     <string name="action_retry">पुनः प्रयास करें</string>
     <string name="action_dismiss">बंद करें</string>
+    <string name="settings_category_navigation">स्टार्टअप और नेविगेशन</string>
+    <string name="keep_screen_on_label">स्क्रीन हमेशा चालू रखें</string>
+    <string name="keep_screen_on_desc">ऐप अग्रभाग में होने पर स्क्रीन को बंद होने से रोकें</string>
+    <string name="start_screen_label">मुख्य लॉन्च स्क्रीन</string>
+    <string name="start_screen_desc">चुनें कि ऐप खोलने पर कौन-सी सुविधा खुले</string>
+    <string name="cd_select_start_screen">मुख्य लॉन्च स्क्रीन चुनें</string>
+    <string name="start_screen_picker_title">मुख्य लॉन्च स्क्रीन</string>
+    <string name="start_screen_picker_subtitle">सामान्य ऐप लॉन्च पर खुलने वाली सुविधा स्क्रीन चुनें</string>
+    <string name="start_screen_target_desc">शॉट समूहों का विश्लेषण, लक्ष्य कैलिब्रेशन और फैलाव मापें</string>
+    <string name="start_screen_ballistics_desc">प्रक्षेपवक्र गिरावट, हवा का बहाव और बुर्ज समायोजन की गणना करें</string>
+    <string name="start_screen_timer_desc">ध्वनि शॉट पहचान, स्प्लिट समय और शूटिंग अभ्यास</string>
+    <string name="start_screen_hit_factor_desc">USPSA और IPSC हिट फैक्टर स्कोरिंग व विवरण</string>
+    <string name="start_screen_sniper_desc">लाइव मौसम, रेटिकल और स्टेज कार्ड के साथ टैक्टिकल HUD</string>
+    <string name="start_screen_match_desc">मैच स्टेज, DOPE कार्ड और QR साझाकरण प्रबंधित करें</string>
+    <string name="start_screen_favorites_desc">सहेजे गए आग्नेयास्त्र और गोला-बारूद बैलिस्टिक प्रोफ़ाइल</string>
+    <string name="cd_customize_top_bar">शीर्ष बार शॉर्टकट कस्टमाइज़ करें</string>
+    <string name="settings_units_advanced_label">पर्यावरण, बैलिस्टिक और HUD इकाइयाँ</string>
+    <string name="settings_units_advanced_desc">गोली का भार, वातावरण, हवा, ऊर्जा और HUD होल्ड प्रदर्शन</string>
+    <string name="settings_canvas_markers_label">मार्कर शैलियाँ और रंग</string>
+    <string name="settings_canvas_markers_desc">कैलिब्रेशन, लक्ष्य बिंदु, प्रभाव और MOA केंद्र का स्वरूप</string>
+    <string name="settings_reset_desc">थीम, भाषा, स्क्रीन चालू रखें, लॉन्च स्क्रीन, इकाइयाँ, शॉर्टकट और कैनवास प्राथमिकताओं को फ़ैक्टरी डिफ़ॉल्ट पर रीसेट करें।</string>
+    <string name="cd_expand_section">अनुभाग विस्तृत करें</string>
+    <string name="cd_collapse_section">अनुभाग संक्षिप्त करें</string>
 </resources>

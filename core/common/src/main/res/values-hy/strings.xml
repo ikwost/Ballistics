@@ -376,7 +376,6 @@
     <string name="settings_title">Կարգավորումներ</string>
     <string name="settings_category_appearance">Արտաքին տեսք և լեզու</string>
     <string name="settings_category_units">Չափման միավորի համակարգ</string>
-    <string name="settings_category_top_bar">Լավագույն տողերի դյուրանցումներ</string>
     <string name="settings_category_canvas">Թիրախային կտավ և վիզուալ ոճ</string>
     <string name="settings_category_export">Արտահանում և համօգտագործում</string>
     <string name="settings_category_system">Համակարգ և տվյալներ</string>
@@ -1229,4 +1228,27 @@
     <string name="sniper_empty_solution_hint">Ընտրեք պրոֆիլ կամ մուտքագրեք վավեր հեռավորություն։</string>
     <string name="action_retry">Կրկնել</string>
     <string name="action_dismiss">Փակել</string>
+    <string name="settings_category_navigation">Մեկնարկ և նավիգացիա</string>
+    <string name="keep_screen_on_label">Պահել էկրանը միշտ միացված</string>
+    <string name="keep_screen_on_desc">Կանխում է էկրանի անջատումը, երբ հավելվածը առաջին պլանում է</string>
+    <string name="start_screen_label">Հիմնական մեկնարկային էկրան</string>
+    <string name="start_screen_desc">Ընտրեք, թե որ բաժինը բացվի հավելվածը գործարկելիս</string>
+    <string name="cd_select_start_screen">Ընտրել հիմնական մեկնարկային էկրանը</string>
+    <string name="start_screen_picker_title">Հիմնական մեկնարկային էկրան</string>
+    <string name="start_screen_picker_subtitle">Ընտրեք սովորական գործարկման ժամանակ բացվող էկրանը</string>
+    <string name="start_screen_target_desc">Վերլուծել խմբավորումները, չափաբերել թիրախները և չափել ցրումը</string>
+    <string name="start_screen_ballistics_desc">Հաշվարկել հետագծի անկումը, քամու շեղումը և կլիկների ուղղումը</string>
+    <string name="start_screen_timer_desc">Ձայնային կրակոցների որսում, միջակայքեր և վարժություններ</string>
+    <string name="start_screen_hit_factor_desc">USPSA և IPSC հիթ-ֆակտորի հաշվարկ և վերլուծություն</string>
+    <string name="start_screen_sniper_desc">Մարտավարական HUD՝ եղանակով, ցանցով և փուլերի քարտերով</string>
+    <string name="start_screen_match_desc">Կառավարեք մրցումների փուլերը, DOPE քարտերը և QR փոխանակումը</string>
+    <string name="start_screen_favorites_desc">Պահպանված զենքի և զինամթերքի բալիստիկ պրոֆիլներ</string>
+    <string name="cd_customize_top_bar">Կարգավորել վերին վահանակի դյուրանցումները</string>
+    <string name="settings_units_advanced_label">Միջավայրի, բալիստիկ և HUD միավորներ</string>
+    <string name="settings_units_advanced_desc">Փամփուշտի քաշ, մթնոլորտ, քամի, էներգիա և HUD ուղղումներ</string>
+    <string name="settings_canvas_markers_label">Նշիչների ոճեր և գույներ</string>
+    <string name="settings_canvas_markers_desc">Չափաբերման, նշանառության, հարվածի և MOA կենտրոնի տեսքը</string>
+    <string name="settings_reset_desc">Վերականգնել թեման, լեզուն, էկրանի ռեժիմը, մեկնարկային էկրանը, միավորները, դյուրանցումները և կտավի կարգավորումները։</string>
+    <string name="cd_expand_section">Բացել բաժինը</string>
+    <string name="cd_collapse_section">Փակել բաժինը</string>
 </resources>

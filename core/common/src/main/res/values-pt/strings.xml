@@ -339,7 +339,6 @@
     <string name="settings_title">Configurações</string>
     <string name="settings_category_appearance">Aparência &amp; Idioma</string>
     <string name="settings_category_units">Sistema de Unidades de Medida</string>
-    <string name="settings_category_top_bar">Atalhos da Barra Superior</string>
     <string name="settings_category_canvas">Tela do Alvo &amp; Estilo Visual</string>
     <string name="settings_category_export">Exportação &amp; Compartilhamento</string>
     <string name="settings_category_system">Sistema &amp; Dados</string>
@@ -1228,4 +1227,27 @@
     <string name="sniper_empty_solution_hint">Selecione um perfil ou insira uma distância válida para calcular.</string>
     <string name="action_retry">Tentar novamente</string>
     <string name="action_dismiss">Dispensar</string>
+    <string name="settings_category_navigation">Inicialização e navegação</string>
+    <string name="keep_screen_on_label">Manter tela sempre ligada</string>
+    <string name="keep_screen_on_desc">Impede que a tela desligue enquanto o app estiver em primeiro plano</string>
+    <string name="start_screen_label">Tela inicial principal</string>
+    <string name="start_screen_desc">Escolha qual recurso abre ao iniciar o aplicativo</string>
+    <string name="cd_select_start_screen">Selecionar tela inicial principal</string>
+    <string name="start_screen_picker_title">Tela inicial principal</string>
+    <string name="start_screen_picker_subtitle">Selecione a tela que abre na inicialização normal do aplicativo</string>
+    <string name="start_screen_target_desc">Analise agrupamentos, calibre alvos e meça a dispersão</string>
+    <string name="start_screen_ballistics_desc">Calcule queda de trajetória, deriva do vento e cliques</string>
+    <string name="start_screen_timer_desc">Detecção acústica de disparos, parciais e treinos de tiro</string>
+    <string name="start_screen_hit_factor_desc">Pontuação e detalhamento de Hit Factor USPSA e IPSC</string>
+    <string name="start_screen_sniper_desc">HUD tático com clima ao vivo, retículo e cartões de pista</string>
+    <string name="start_screen_match_desc">Gerencie pistas de prova, cartões DOPE e compartilhamento QR</string>
+    <string name="start_screen_favorites_desc">Perfis balísticos salvos de armas e munições</string>
+    <string name="cd_customize_top_bar">Personalizar atalhos da barra superior</string>
+    <string name="settings_units_advanced_label">Unidades ambientais, balísticas e HUD</string>
+    <string name="settings_units_advanced_desc">Peso do projétil, atmosfera, vento, energia e exibição HUD</string>
+    <string name="settings_canvas_markers_label">Estilos e cores dos marcadores</string>
+    <string name="settings_canvas_markers_desc">Aparência dos pontos de calibração, mira, impacto e centro MOA</string>
+    <string name="settings_reset_desc">Restaura tema, idioma, tela ligada, tela inicial, unidades, atalhos e preferências de tela para os padrões de fábrica.</string>
+    <string name="cd_expand_section">Expandir seção</string>
+    <string name="cd_collapse_section">Recolher seção</string>
 </resources>

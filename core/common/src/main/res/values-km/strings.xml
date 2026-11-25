@@ -376,7 +376,6 @@
     <string name="settings_title">ការកំណត់</string>
     <string name="settings_category_appearance">រូបរាង និងភាសា</string>
     <string name="settings_category_units">ប្រព័ន្ធឯកតារង្វាស់</string>
-    <string name="settings_category_top_bar">ផ្លូវកាត់របារកំពូល</string>
     <string name="settings_category_canvas">គោលដៅផ្ទាំងក្រណាត់ និងរចនាប័ទ្មដែលមើលឃើញ</string>
     <string name="settings_category_export">នាំចេញ និងចែករំលែក</string>
     <string name="settings_category_system">ប្រព័ន្ធ &amp; ទិន្នន័យ</string>
@@ -1229,4 +1228,27 @@
     <string name="sniper_empty_solution_hint">ជ្រើសរើសប្រវត្តិរូប ឬបញ្ចូលចម្ងាយត្រឹមត្រូវដើម្បីគណនា។</string>
     <string name="action_retry">ព្យាយាមម្តងទៀត</string>
     <string name="action_dismiss">បិទ</string>
+    <string name="settings_category_navigation">ការចាប់ផ្តើម និងការរុករក</string>
+    <string name="keep_screen_on_label">រក្សាអេក្រង់ឱ្យបើកជានិច្ច</string>
+    <string name="keep_screen_on_desc">ការពារអេក្រង់ពីការរលត់ ខណៈពេលកម្មវិធីស្ថិតនៅផ្ទៃខាងមុខ</string>
+    <string name="start_screen_label">អេក្រង់ចាប់ផ្តើមមេ</string>
+    <string name="start_screen_desc">ជ្រើសរើសមុខងារដែលត្រូវបើកពេលចាប់ផ្តើមកម្មវិធី</string>
+    <string name="cd_select_start_screen">ជ្រើសរើសអេក្រង់ចាប់ផ្តើមមេ</string>
+    <string name="start_screen_picker_title">អេក្រង់ចាប់ផ្តើមមេ</string>
+    <string name="start_screen_picker_subtitle">ជ្រើសរើសអេក្រង់មុខងារដែលបើកនៅពេលចាប់ផ្តើមកម្មវិធីធម្មតា</string>
+    <string name="start_screen_target_desc">វិភាគក្រុមគ្រាប់ កំណត់ខ្នាតគោលដៅ និងវាស់ការខ្ចាត់ខ្ចាយ</string>
+    <string name="start_screen_ballistics_desc">គណនាការធ្លាក់គ្រាប់ កម្លាំងខ្យល់ និងការកែតម្រូវកាំភ្លើង</string>
+    <string name="start_screen_timer_desc">ការចាប់សំឡេងបាញ់ ពេលវេលាបំបែក និងលំហាត់បាញ់</string>
+    <string name="start_screen_hit_factor_desc">ការគណនាពិន្ទុ Hit Factor របស់ USPSA និង IPSC</string>
+    <string name="start_screen_sniper_desc">HUD យុទ្ធសាស្ត្រជាមួយអាកាសធាតុផ្ទាល់ កែវ និងកាតដំណាក់កាល</string>
+    <string name="start_screen_match_desc">គ្រប់គ្រងដំណាក់កាលប្រកួត កាត DOPE និងការចែករំលែក QR</string>
+    <string name="start_screen_favorites_desc">ប្រវត្តិរូបកាំភ្លើង និងគ្រាប់រំសេវដែលបានរក្សាទុក</string>
+    <string name="cd_customize_top_bar">ប្ដូរផ្លូវកាត់របារខាងលើតាមបំណង</string>
+    <string name="settings_units_advanced_label">ឯកតាបរិស្ថាន បាលីស្ទិក និង HUD</string>
+    <string name="settings_units_advanced_desc">ទម្ងន់គ្រាប់ បរិយាកាស ខ្យល់ ថាមពល និងការបង្ហាញ HUD</string>
+    <string name="settings_canvas_markers_label">រចនាប័ទ្ម និងពណ៌សញ្ញាសម្គាល់</string>
+    <string name="settings_canvas_markers_desc">រូបរាងចំណុចក្រិត ចំណុចតម្រង់ ចំណុចប៉ះ និងមជ្ឈមណ្ឌល MOA</string>
+    <string name="settings_reset_desc">ស្តារស្បែក ភាសា ការបើកអេក្រង់ អេក្រង់ចាប់ផ្តើម ឯកតា ផ្លូវកាត់ និងការកំណត់ផ្ទាំងគំនូរទៅលំនាំដើម។</string>
+    <string name="cd_expand_section">ពង្រីកផ្នែក</string>
+    <string name="cd_collapse_section">បង្រួមផ្នែក</string>
 </resources>

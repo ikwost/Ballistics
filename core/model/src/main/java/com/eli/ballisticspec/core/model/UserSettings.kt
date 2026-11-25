@@ -256,9 +256,22 @@ enum class TopBarAction(val id: String) {
 }
 
 @Serializable
+enum class AppStartScreen {
+    TARGET_ANALYSIS,
+    BALLISTIC_TABLE,
+    SHOT_TIMER,
+    HIT_FACTOR,
+    SNIPER_MODE,
+    MATCH_MANAGEMENT,
+    FAVORITES
+}
+
+@Serializable
 data class UserSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val language: AppLanguage = AppLanguage.SYSTEM,
+    val keepScreenOn: Boolean = false,
+    val startScreen: AppStartScreen = AppStartScreen.TARGET_ANALYSIS,
     val unitSystem: MeasurementUnitSystem = MeasurementUnitSystem.IMPERIAL,
     val scaleUnit: MeasurementUnit = MeasurementUnit.INCHES,
     val distanceUnit: DistanceUnit = DistanceUnit.YARDS,

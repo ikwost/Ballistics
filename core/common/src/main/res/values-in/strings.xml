@@ -331,7 +331,6 @@
     <string name="settings_title">Pengaturan</string>
     <string name="settings_category_appearance">Appearance &amp; Language</string>
     <string name="settings_category_units">Measurement Unit System</string>
-    <string name="settings_category_top_bar">Top Bar Shortcuts</string>
     <string name="settings_category_canvas">Sasaran Canvas &amp; Visual Style</string>
     <string name="settings_category_export">Export &amp; Sharing</string>
     <string name="settings_category_system">System &amp; Data</string>
@@ -1220,4 +1219,27 @@
     <string name="sniper_empty_solution_hint">Pilih profil atau masukkan jarak yang valid untuk menghitung data tembak.</string>
     <string name="action_retry">Coba lagi</string>
     <string name="action_dismiss">Tutup</string>
+    <string name="settings_category_navigation">Peluncuran &amp; Navigasi</string>
+    <string name="keep_screen_on_label">Biarkan Layar Selalu Menyala</string>
+    <string name="keep_screen_on_desc">Mencegah layar mati saat aplikasi berada di latar depan</string>
+    <string name="start_screen_label">Layar Peluncuran Utama</string>
+    <string name="start_screen_desc">Pilih fitur yang terbuka saat aplikasi dijalankan</string>
+    <string name="cd_select_start_screen">Pilih layar peluncuran utama</string>
+    <string name="start_screen_picker_title">Layar Peluncuran Utama</string>
+    <string name="start_screen_picker_subtitle">Pilih layar fitur yang dibuka saat peluncuran normal aplikasi</string>
+    <string name="start_screen_target_desc">Analisis grup tembakan, kalibrasi target, dan ukur sebaran</string>
+    <string name="start_screen_ballistics_desc">Hitung penurunan lintasan, deviasi angin, dan klik turet</string>
+    <string name="start_screen_timer_desc">Deteksi tembakan akustik, waktu split, dan latihan menembak</string>
+    <string name="start_screen_hit_factor_desc">Penilaian dan rincian hit factor USPSA dan IPSC</string>
+    <string name="start_screen_sniper_desc">HUD taktis dengan cuaca langsung, retikel, dan kartu stage</string>
+    <string name="start_screen_match_desc">Kelola stage pertandingan, kartu DOPE, dan berbagi QR</string>
+    <string name="start_screen_favorites_desc">Profil balistik senjata api dan amunisi tersimpan</string>
+    <string name="cd_customize_top_bar">Sesuaikan pintasan bilah atas</string>
+    <string name="settings_units_advanced_label">Unit Lingkungan, Balistik &amp; HUD</string>
+    <string name="settings_units_advanced_desc">Berat peluru, atmosfer, angin, energi, dan tampilan hold HUD</string>
+    <string name="settings_canvas_markers_label">Gaya &amp; Warna Penanda</string>
+    <string name="settings_canvas_markers_desc">Tampilan titik kalibrasi, titik bidik, tumbukan, dan pusat MOA</string>
+    <string name="settings_reset_desc">Pulihkan tema, bahasa, layar tetap menyala, layar awal, unit, pintasan, dan preferensi kanvas ke setelan pabrik.</string>
+    <string name="cd_expand_section">Perluas bagian</string>
+    <string name="cd_collapse_section">Ciutkan bagian</string>
 </resources>

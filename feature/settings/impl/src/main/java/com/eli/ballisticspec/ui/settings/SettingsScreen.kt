@@ -6,9 +6,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
@@ -32,14 +34,16 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTopApp
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticBackground
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
+import com.eli.ballisticspec.core.designsystem.ui.theme.LocalSpacing
 import com.eli.ballisticspec.core.model.UserSettings
 import com.eli.ballisticspec.core.ui.ObserveUserMessages
 import com.eli.ballisticspec.ui.settings.components.LanguagePickerBottomSheet
 import com.eli.ballisticspec.ui.settings.components.SettingsAppearanceCard
 import com.eli.ballisticspec.ui.settings.components.SettingsCanvasCard
+import com.eli.ballisticspec.ui.settings.components.SettingsNavigationCard
 import com.eli.ballisticspec.ui.settings.components.SettingsSystemCard
-import com.eli.ballisticspec.ui.settings.components.SettingsTopBarCard
 import com.eli.ballisticspec.ui.settings.components.SettingsUnitsCard
+import com.eli.ballisticspec.ui.settings.components.StartScreenPickerBottomSheet
 import com.eli.ballisticspec.ui.settings.components.TopBarCustomizationBottomSheet
 import org.koin.androidx.compose.koinViewModel
 
@@ -58,6 +62,8 @@ fun SettingsRoute(
         modifier = modifier
     )
 }
+
+internal typealias UnitCallback = () -> Unit
 
 @Composable
 fun SettingsStateContent(
@@ -100,7 +106,7 @@ fun SettingsStateContent(
                             icon = BallisticIcons.Warning,
                             primaryActionText = stringResource(R.string.btn_reset_defaults),
                             onPrimaryAction = {
-                                    onAction(SettingsUiAction.ConfirmResetToDefaults)
+                                onAction(SettingsUiAction.ConfirmResetToDefaults)
                             }
                         )
                     }
@@ -118,8 +124,6 @@ fun SettingsStateContent(
     }
 }
 
-typealias UnitCallback = () -> Unit
-
 @Composable
 fun SettingsScreen(
     uiState: SettingsUiState.Success,
@@ -129,6 +133,7 @@ fun SettingsScreen(
 ) {
     val settings = uiState.userSettings
     val snackbarHostState = remember { SnackbarHostState() }
+    val spacing = LocalSpacing.current
 
     ObserveUserMessages(
         messages = uiState.userMessages,
@@ -147,88 +152,102 @@ fun SettingsScreen(
                 )
             }
         ) { innerPadding ->
-            Column(
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
                     .consumeWindowInsets(innerPadding)
                     .imePadding()
-                    .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                    .verticalScroll(rememberScrollState()),
+                contentAlignment = Alignment.TopCenter
             ) {
-                // Section 1: Appearance & Language
-                SettingsAppearanceCard(
-                    themeMode = settings.themeMode,
-                    language = settings.language,
-                    onSelectThemeMode = { onAction(SettingsUiAction.SelectThemeMode(it)) },
-                    onOpenLanguagePicker = { onAction(SettingsUiAction.ShowLanguagePicker) }
-                )
+                Column(
+                    modifier = Modifier
+                        .widthIn(max = 720.dp)
+                        .fillMaxWidth()
+                        .padding(spacing.regular),
+                    verticalArrangement = Arrangement.spacedBy(spacing.regular)
+                ) {
+                    // Section 1: Appearance & Display
+                    SettingsAppearanceCard(
+                        themeMode = settings.themeMode,
+                        language = settings.language,
+                        keepScreenOn = settings.keepScreenOn,
+                        onSelectThemeMode = { onAction(SettingsUiAction.SelectThemeMode(it)) },
+                        onOpenLanguagePicker = { onAction(SettingsUiAction.ShowLanguagePicker) },
+                        onToggleKeepScreenOn = { onAction(SettingsUiAction.ToggleKeepScreenOn(it)) }
+                    )
 
-                // Section 2: Measurement Unit System
-                SettingsUnitsCard(
-                    unitSystem = settings.unitSystem,
-                    scaleUnit = settings.scaleUnit,
-                    distanceUnit = settings.distanceUnit,
-                    turretIncrement = settings.turretIncrement,
-                    velocityUnit = settings.velocityUnit,
-                    bulletWeightUnit = settings.bulletWeightUnit,
-                    temperatureUnit = settings.temperatureUnit,
-                    pressureUnit = settings.pressureUnit,
-                    altitudeUnit = settings.altitudeUnit,
-                    windSpeedUnit = settings.windSpeedUnit,
-                    energyUnit = settings.energyUnit,
-                    bulletDimensionUnit = settings.bulletDimensionUnit,
-                    windReference = settings.windReference,
-                    holdIndicatorStyle = settings.holdIndicatorStyle,
-                    holdPrecision = settings.holdPrecision,
-                    hideInlineMetricButtons = settings.hideInlineMetricButtons,
-                    onSelectUnitSystem = { onAction(SettingsUiAction.SelectUnitSystem(it)) },
-                    onSelectScaleUnit = { onAction(SettingsUiAction.SelectScaleUnit(it)) },
-                    onSelectDistanceUnit = { onAction(SettingsUiAction.SelectDistanceUnit(it)) },
-                    onSelectTurretIncrement = { onAction(SettingsUiAction.SelectTurretIncrement(it)) },
-                    onSelectVelocityUnit = { onAction(SettingsUiAction.SelectVelocityUnit(it)) },
-                    onSelectBulletWeightUnit = { onAction(SettingsUiAction.SelectBulletWeightUnit(it)) },
-                    onSelectTemperatureUnit = { onAction(SettingsUiAction.SelectTemperatureUnit(it)) },
-                    onSelectPressureUnit = { onAction(SettingsUiAction.SelectPressureUnit(it)) },
-                    onSelectAltitudeUnit = { onAction(SettingsUiAction.SelectAltitudeUnit(it)) },
-                    onSelectWindSpeedUnit = { onAction(SettingsUiAction.SelectWindSpeedUnit(it)) },
-                    onSelectEnergyUnit = { onAction(SettingsUiAction.SelectEnergyUnit(it)) },
-                    onSelectBulletDimensionUnit = { onAction(SettingsUiAction.SelectBulletDimensionUnit(it)) },
-                    onSelectWindReferenceMode = { onAction(SettingsUiAction.SelectWindReferenceMode(it)) },
-                    onSelectHoldIndicatorStyle = { onAction(SettingsUiAction.SelectHoldIndicatorStyle(it)) },
-                    onSelectHoldPrecision = { onAction(SettingsUiAction.SelectHoldPrecision(it)) },
-                    onToggleHideInlineMetric = { onAction(SettingsUiAction.ToggleHideInlineMetricButtons(it)) }
-                )
+                    // Section 2: Startup & Navigation
+                    SettingsNavigationCard(
+                        startScreen = settings.startScreen,
+                        visibleActions = settings.visibleTopBarActions,
+                        hideInlineMetricButtons = settings.hideInlineMetricButtons,
+                        onOpenStartScreenPicker = { onAction(SettingsUiAction.ShowStartScreenPicker) },
+                        onOpenTopBarCustomization = { onAction(SettingsUiAction.ShowTopBarCustomization) },
+                        onToggleHideInlineMetric = { onAction(SettingsUiAction.ToggleHideInlineMetricButtons(it)) }
+                    )
 
-                // Section 3: Top Bar Shortcuts
-                SettingsTopBarCard(
-                    visibleActions = settings.visibleTopBarActions,
-                    onOpenCustomization = { onAction(SettingsUiAction.ShowTopBarCustomization) }
-                )
+                    // Section 3: Measurement Units & Ballistic Display
+                    SettingsUnitsCard(
+                        unitSystem = settings.unitSystem,
+                        scaleUnit = settings.scaleUnit,
+                        distanceUnit = settings.distanceUnit,
+                        turretIncrement = settings.turretIncrement,
+                        velocityUnit = settings.velocityUnit,
+                        bulletWeightUnit = settings.bulletWeightUnit,
+                        temperatureUnit = settings.temperatureUnit,
+                        pressureUnit = settings.pressureUnit,
+                        altitudeUnit = settings.altitudeUnit,
+                        windSpeedUnit = settings.windSpeedUnit,
+                        energyUnit = settings.energyUnit,
+                        bulletDimensionUnit = settings.bulletDimensionUnit,
+                        windReference = settings.windReference,
+                        holdIndicatorStyle = settings.holdIndicatorStyle,
+                        holdPrecision = settings.holdPrecision,
+                        hideInlineMetricButtons = settings.hideInlineMetricButtons,
+                        onSelectUnitSystem = { onAction(SettingsUiAction.SelectUnitSystem(it)) },
+                        onSelectScaleUnit = { onAction(SettingsUiAction.SelectScaleUnit(it)) },
+                        onSelectDistanceUnit = { onAction(SettingsUiAction.SelectDistanceUnit(it)) },
+                        onSelectTurretIncrement = { onAction(SettingsUiAction.SelectTurretIncrement(it)) },
+                        onSelectVelocityUnit = { onAction(SettingsUiAction.SelectVelocityUnit(it)) },
+                        onSelectBulletWeightUnit = { onAction(SettingsUiAction.SelectBulletWeightUnit(it)) },
+                        onSelectTemperatureUnit = { onAction(SettingsUiAction.SelectTemperatureUnit(it)) },
+                        onSelectPressureUnit = { onAction(SettingsUiAction.SelectPressureUnit(it)) },
+                        onSelectAltitudeUnit = { onAction(SettingsUiAction.SelectAltitudeUnit(it)) },
+                        onSelectWindSpeedUnit = { onAction(SettingsUiAction.SelectWindSpeedUnit(it)) },
+                        onSelectEnergyUnit = { onAction(SettingsUiAction.SelectEnergyUnit(it)) },
+                        onSelectBulletDimensionUnit = { onAction(SettingsUiAction.SelectBulletDimensionUnit(it)) },
+                        onSelectWindReferenceMode = { onAction(SettingsUiAction.SelectWindReferenceMode(it)) },
+                        onSelectHoldIndicatorStyle = { onAction(SettingsUiAction.SelectHoldIndicatorStyle(it)) },
+                        onSelectHoldPrecision = { onAction(SettingsUiAction.SelectHoldPrecision(it)) },
+                        onToggleHideInlineMetric = { onAction(SettingsUiAction.ToggleHideInlineMetricButtons(it)) },
+                        showHideInlineMetricToggle = false
+                    )
 
-                // Section 4: Target Canvas & Visual Style
-                SettingsCanvasCard(
-                    settings = settings,
-                    onSelectCalibrationDotStyle = { onAction(SettingsUiAction.SelectCalibrationDotStyle(it)) },
-                    onSelectCalibrationDotColor = { onAction(SettingsUiAction.SelectCalibrationDotColor(it)) },
-                    onSelectAimDotStyle = { onAction(SettingsUiAction.SelectAimDotStyle(it)) },
-                    onSelectAimDotColor = { onAction(SettingsUiAction.SelectAimDotColor(it)) },
-                    onSelectShotDotStyle = { onAction(SettingsUiAction.SelectShotDotStyle(it)) },
-                    onSelectShotDotColor = { onAction(SettingsUiAction.SelectShotDotColor(it)) },
-                    onSelectMoaDotStyle = { onAction(SettingsUiAction.SelectMoaDotStyle(it)) },
-                    onSelectMoaDotColor = { onAction(SettingsUiAction.SelectMoaDotColor(it)) },
-                    onToggleShowImpactNumbers = { onAction(SettingsUiAction.ToggleShowImpactNumbers(it)) },
-                    onToggleHapticFeedback = { onAction(SettingsUiAction.ToggleHapticFeedback(it)) },
-                    onToggleAutoMagnifier = { onAction(SettingsUiAction.ToggleAutoMagnifier(it)) }
-                )
+                    // Section 4: Target Canvas & Visual Style
+                    SettingsCanvasCard(
+                        settings = settings,
+                        onSelectCalibrationDotStyle = { onAction(SettingsUiAction.SelectCalibrationDotStyle(it)) },
+                        onSelectCalibrationDotColor = { onAction(SettingsUiAction.SelectCalibrationDotColor(it)) },
+                        onSelectAimDotStyle = { onAction(SettingsUiAction.SelectAimDotStyle(it)) },
+                        onSelectAimDotColor = { onAction(SettingsUiAction.SelectAimDotColor(it)) },
+                        onSelectShotDotStyle = { onAction(SettingsUiAction.SelectShotDotStyle(it)) },
+                        onSelectShotDotColor = { onAction(SettingsUiAction.SelectShotDotColor(it)) },
+                        onSelectMoaDotStyle = { onAction(SettingsUiAction.SelectMoaDotStyle(it)) },
+                        onSelectMoaDotColor = { onAction(SettingsUiAction.SelectMoaDotColor(it)) },
+                        onToggleShowImpactNumbers = { onAction(SettingsUiAction.ToggleShowImpactNumbers(it)) },
+                        onToggleHapticFeedback = { onAction(SettingsUiAction.ToggleHapticFeedback(it)) },
+                        onToggleAutoMagnifier = { onAction(SettingsUiAction.ToggleAutoMagnifier(it)) }
+                    )
 
-                // Section 5: System & Data Reset
-                SettingsSystemCard(
-                    onShowResetConfirmation = { onAction(SettingsUiAction.ShowResetConfirmation) }
-                )
+                    // Section 5: System & Data Reset
+                    SettingsSystemCard(
+                        onShowResetConfirmation = { onAction(SettingsUiAction.ShowResetConfirmation) }
+                    )
 
-                Spacer(modifier = Modifier.height(24.dp))
+                    Spacer(modifier = Modifier.height(spacing.large))
+                }
             }
         }
 
@@ -238,6 +257,14 @@ fun SettingsScreen(
                 currentLanguage = settings.language,
                 onSelectLanguage = { onAction(SettingsUiAction.SelectLanguage(it)) },
                 onDismiss = { onAction(SettingsUiAction.DismissLanguagePicker) }
+            )
+        }
+
+        if (uiState.showStartScreenPickerDialog) {
+            StartScreenPickerBottomSheet(
+                currentStartScreen = settings.startScreen,
+                onSelectStartScreen = { onAction(SettingsUiAction.SelectStartScreen(it)) },
+                onDismiss = { onAction(SettingsUiAction.DismissStartScreenPicker) }
             )
         }
 
@@ -264,7 +291,7 @@ fun SettingsScreen(
     }
 }
 
-@Preview(name = "Settings Screen Light Mode", showBackground = true)
+@Preview(showBackground = true)
 @Composable
 private fun SettingsScreenLightPreview() {
     BallisticSpecTheme(darkTheme = false) {
@@ -276,7 +303,7 @@ private fun SettingsScreenLightPreview() {
     }
 }
 
-@Preview(name = "Settings Screen Dark Mode", showBackground = true)
+@Preview(showBackground = true)
 @Composable
 private fun SettingsScreenDarkPreview() {
     BallisticSpecTheme(darkTheme = true) {

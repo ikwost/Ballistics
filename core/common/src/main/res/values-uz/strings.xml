@@ -376,7 +376,6 @@
     <string name="settings_title">Sozlamalar</string>
     <string name="settings_category_appearance">Tashqi ko\'rinish va til</string>
     <string name="settings_category_units">O\'lchov birligi tizimi</string>
-    <string name="settings_category_top_bar">Yuqori panel yorliqlari</string>
     <string name="settings_category_canvas">Maqsadli kanvas va vizual uslub</string>
     <string name="settings_category_export">Eksport va almashish</string>
     <string name="settings_category_system">Tizim va ma\'lumotlar</string>
@@ -1229,4 +1228,27 @@
     <string name="sniper_empty_solution_hint">Hisoblash uchun profilni tanlang yoki to‘g‘ri masofani kiriting.</string>
     <string name="action_retry">Qayta urinish</string>
     <string name="action_dismiss">Yopish</string>
+    <string name="settings_category_navigation">Ishga tushirish va navigatsiya</string>
+    <string name="keep_screen_on_label">Ekranni doim yoniq saqlash</string>
+    <string name="keep_screen_on_desc">Ilova old fonda bo‘lganda ekran o‘chishining oldini oladi</string>
+    <string name="start_screen_label">Asosiy boshlash ekrani</string>
+    <string name="start_screen_desc">Ilova ochilganda qaysi bo‘lim ochilishini tanlang</string>
+    <string name="cd_select_start_screen">Asosiy boshlash ekranini tanlash</string>
+    <string name="start_screen_picker_title">Asosiy boshlash ekrani</string>
+    <string name="start_screen_picker_subtitle">Odatiy ishga tushirishda ochiladigan funksiyani tanlang</string>
+    <string name="start_screen_target_desc">O‘q guruhlarini tahlil qilish, nishonni kalibrlash va yoyilishni o‘lchash</string>
+    <string name="start_screen_ballistics_desc">Trayektoriya pasayishi, shamol og‘ishi va baraban kliklarini hisoblash</string>
+    <string name="start_screen_timer_desc">Akustik o‘q aniqlash, split vaqtlar va otish mashqlari</string>
+    <string name="start_screen_hit_factor_desc">USPSA va IPSC hit-faktor baholash va tafsilotlar</string>
+    <string name="start_screen_sniper_desc">Jonli ob-havo, to‘r va bosqich kartalari bilan taktik HUD</string>
+    <string name="start_screen_match_desc">Musobaqa bosqichlari, DOPE kartalari va QR almashishni boshqarish</string>
+    <string name="start_screen_favorites_desc">Saqlangan qurol va o‘q-dori ballistik profillari</string>
+    <string name="cd_customize_top_bar">Yuqori panel yorliqlarini moslash</string>
+    <string name="settings_units_advanced_label">Muhit, ballistika va HUD birliklari</string>
+    <string name="settings_units_advanced_desc">O‘q og‘irligi, atmosfera, shamol, energiya va HUD tuzatish ko‘rinishi</string>
+    <string name="settings_canvas_markers_label">Marker uslublari va ranglari</string>
+    <string name="settings_canvas_markers_desc">Kalibrlash, mo‘ljal, tegish va MOA markazi ko‘rinishi</string>
+    <string name="settings_reset_desc">Mavzu, til, ekran yoniqligi, boshlash ekrani, birliklar, yorliqlar va kanvas sozlamalarini zavod holatiga qaytaradi.</string>
+    <string name="cd_expand_section">Bo‘limni yoyish</string>
+    <string name="cd_collapse_section">Bo‘limni yig‘ish</string>
 </resources>

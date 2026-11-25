@@ -76,8 +76,9 @@ fun HitFactorScreen(
     initialTimeSeconds: Double = 0.0,
     initialShotsCount: Int = 0,
     sessionId: String? = null,
-    onNavigateBack: () -> Unit,
+    onNavigateBack: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    onOpenDrawer: (() -> Unit)? = null,
     viewModel: HitFactorViewModel = koinViewModel(
         key = hitFactorTransferKey(sessionId, initialTimeSeconds, initialShotsCount)
     )
@@ -105,7 +106,8 @@ fun HitFactorScreen(
             val shareIntent = Intent.createChooser(sendIntent, shareChooserTitle)
             context.startActivity(shareIntent)
         },
-        modifier = modifier
+        modifier = modifier,
+        onOpenDrawer = onOpenDrawer
     )
 }
 
@@ -113,9 +115,10 @@ fun HitFactorScreen(
 fun HitFactorContent(
     state: HitFactorUiState,
     onAction: (HitFactorUiAction) -> Unit,
-    onNavigateBack: () -> Unit,
+    onNavigateBack: (() -> Unit)?,
     onShare: (HitFactorScore) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenDrawer: (() -> Unit)? = null
 ) {
     BallisticBackground(modifier = modifier) {
         when (val readyState = state) {
@@ -144,6 +147,7 @@ fun HitFactorContent(
                         BallisticSpecTopAppBar(
                             title = stringResource(R.string.hit_factor_title),
                             onBackClick = onNavigateBack,
+                            onOpenDrawer = onOpenDrawer,
                             actions = {
                                 BallisticSpecIconButton(
                                     icon = BallisticIcons.Share,
@@ -244,11 +248,13 @@ fun HitFactorContent(
                             ) {
                                 Text(stringResource(R.string.shot_timer_hf_reset_btn))
                             }
-                            Button(
-                                onClick = onNavigateBack,
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text(stringResource(R.string.shot_timer_done))
+                            if (onNavigateBack != null) {
+                                Button(
+                                    onClick = onNavigateBack,
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text(stringResource(R.string.shot_timer_done))
+                                }
                             }
                         }
 

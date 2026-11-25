@@ -367,7 +367,6 @@
     <string name="settings_title">Seaded</string>
     <string name="settings_category_appearance">Välimus ja keel</string>
     <string name="settings_category_units">Mõõtühikute süsteem</string>
-    <string name="settings_category_top_bar">Ülemise riba otseteed</string>
     <string name="settings_category_canvas">Sihtlõuend ja visuaalne stiil</string>
     <string name="settings_category_export">Eksport ja jagamine</string>
     <string name="settings_category_system">Süsteem ja andmed</string>
@@ -1212,4 +1211,27 @@
     <string name="sniper_empty_solution_hint">Valige profiil või sisestage kehtiv kaugus laskeandmete arvutamiseks.</string>
     <string name="action_retry">Proovi uuesti</string>
     <string name="action_dismiss">Sule</string>
+    <string name="settings_category_navigation">Käivitus ja navigeerimine</string>
+    <string name="keep_screen_on_label">Hoia ekraan alati sees</string>
+    <string name="keep_screen_on_desc">Takistab ekraani väljalülitumist, kui rakendus on esiplaanil</string>
+    <string name="start_screen_label">Peamine avakuva</string>
+    <string name="start_screen_desc">Valige, milline funktsioon avaneb rakenduse käivitamisel</string>
+    <string name="cd_select_start_screen">Vali peamine avakuva</string>
+    <string name="start_screen_picker_title">Peamine avakuva</string>
+    <string name="start_screen_picker_subtitle">Valige ekraan, mis avaneb rakenduse tavapärasel käivitamisel</string>
+    <string name="start_screen_target_desc">Analüüsige tabamusgruppe, kalibreerige sihtmärke ja mõõtke hajuvust</string>
+    <string name="start_screen_ballistics_desc">Arvutage trajektoori langus, tuuletriiv ja trumliklikid</string>
+    <string name="start_screen_timer_desc">Akustiline lasutuvastus, vaheajad ja laskeharjutused</string>
+    <string name="start_screen_hit_factor_desc">USPSA ja IPSC tabamusteguri arvestus ja jaotus</string>
+    <string name="start_screen_sniper_desc">Taktikaline HUD ilmaennustuse, sihtimisristi ja etappidega</string>
+    <string name="start_screen_match_desc">Halda võistlusetappe, DOPE-kaarte ja QR-jagamist</string>
+    <string name="start_screen_favorites_desc">Salvestatud relva- ja laskemoonaprofiilid</string>
+    <string name="cd_customize_top_bar">Kohanda ülariba otseteid</string>
+    <string name="settings_units_advanced_label">Keskkonna-, ballistika- ja HUD-ühikud</string>
+    <string name="settings_units_advanced_desc">Kuuli kaal, atmosfäär, tuul, energia ja HUD-paranduste kuva</string>
+    <string name="settings_canvas_markers_label">Markerite stiilid ja värvid</string>
+    <string name="settings_canvas_markers_desc">Kalibreerimis-, sihtimis-, tabamus- ja MOA-keskpunkti välimus</string>
+    <string name="settings_reset_desc">Taastab teema, keele, aktiivse ekraani, avakuva, ühikud, otseteed ja lõuendi eelistused tehaseseadetele.</string>
+    <string name="cd_expand_section">Laienda jaotis</string>
+    <string name="cd_collapse_section">Ahenda jaotis</string>
 </resources>

@@ -69,10 +69,17 @@ class SettingsViewModel(
             SettingsUiAction.DismissTopBarCustomization -> updateDialogState(SettingsDialogState.None)
             SettingsUiAction.ShowLanguagePicker -> updateDialogState(SettingsDialogState.LanguagePicker)
             SettingsUiAction.DismissLanguagePicker -> updateDialogState(SettingsDialogState.None)
+            SettingsUiAction.ShowStartScreenPicker -> updateDialogState(SettingsDialogState.StartScreenPicker)
+            SettingsUiAction.DismissStartScreenPicker -> updateDialogState(SettingsDialogState.None)
             is SettingsUiAction.MessageConsumed -> messageManager.onMessageConsumed(action.messageId)
             is SettingsUiAction.SelectThemeMode -> updateSettings { it.copy(themeMode = action.themeMode) }
             is SettingsUiAction.SelectLanguage -> {
                 updateSettings { it.copy(language = action.language) }
+                updateDialogState(SettingsDialogState.None)
+            }
+            is SettingsUiAction.ToggleKeepScreenOn -> updateSettings { it.copy(keepScreenOn = action.enabled) }
+            is SettingsUiAction.SelectStartScreen -> {
+                updateSettings { it.copy(startScreen = action.startScreen) }
                 updateDialogState(SettingsDialogState.None)
             }
             is SettingsUiAction.SelectUnitSystem -> {

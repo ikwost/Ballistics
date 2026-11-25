@@ -1,12 +1,17 @@
 package com.eli.ballisticspec.core.ui.mapper
 
 import androidx.annotation.StringRes
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.eli.ballisticspec.core.common.R
+import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.model.AimDotStyle
 import com.eli.ballisticspec.core.model.AmmoTrajectoryPreset
 import com.eli.ballisticspec.core.model.AngularCorrectionUnit
+import com.eli.ballisticspec.core.model.AppStartScreen
 import com.eli.ballisticspec.core.model.BallisticColumn
 import com.eli.ballisticspec.core.model.CaliberPreset
 import com.eli.ballisticspec.core.model.CalibrationDotStyle
@@ -288,3 +293,42 @@ val AngularCorrectionUnit.displayName: String @Composable get() = stringResource
 val BallisticColumn.title: String @Composable get() = stringResource(titleRes)
 
 val RiserPreset.label: String @Composable get() = stringResource(labelRes)
+
+val AppStartScreen.titleRes: Int
+    @StringRes get() = when (this) {
+        AppStartScreen.TARGET_ANALYSIS -> R.string.menu_target_analysis
+        AppStartScreen.BALLISTIC_TABLE -> R.string.ballistic_table_title
+        AppStartScreen.SHOT_TIMER -> R.string.menu_shot_timer
+        AppStartScreen.HIT_FACTOR -> R.string.menu_hit_factor
+        AppStartScreen.SNIPER_MODE -> R.string.menu_sniper_mode
+        AppStartScreen.MATCH_MANAGEMENT -> R.string.menu_match_management
+        AppStartScreen.FAVORITES -> R.string.favorites_title
+    }
+
+val AppStartScreen.title: String
+    @Composable get() = stringResource(titleRes)
+
+val AppStartScreen.descriptionRes: Int
+    @StringRes get() = when (this) {
+        AppStartScreen.TARGET_ANALYSIS -> R.string.start_screen_target_desc
+        AppStartScreen.BALLISTIC_TABLE -> R.string.start_screen_ballistics_desc
+        AppStartScreen.SHOT_TIMER -> R.string.start_screen_timer_desc
+        AppStartScreen.HIT_FACTOR -> R.string.start_screen_hit_factor_desc
+        AppStartScreen.SNIPER_MODE -> R.string.start_screen_sniper_desc
+        AppStartScreen.MATCH_MANAGEMENT -> R.string.start_screen_match_desc
+        AppStartScreen.FAVORITES -> R.string.start_screen_favorites_desc
+    }
+
+val AppStartScreen.description: String
+    @Composable get() = stringResource(descriptionRes)
+
+val AppStartScreen.icon: ImageVector
+    get() = when (this) {
+        AppStartScreen.TARGET_ANALYSIS -> BallisticIcons.Analytics
+        AppStartScreen.BALLISTIC_TABLE -> BallisticIcons.TableChart
+        AppStartScreen.SHOT_TIMER -> Icons.Default.Timer
+        AppStartScreen.HIT_FACTOR -> BallisticIcons.Balance
+        AppStartScreen.SNIPER_MODE -> BallisticIcons.Adjust
+        AppStartScreen.MATCH_MANAGEMENT -> BallisticIcons.Layers
+        AppStartScreen.FAVORITES -> BallisticIcons.Favorite
+    }

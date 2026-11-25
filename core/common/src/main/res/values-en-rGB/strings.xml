@@ -376,7 +376,6 @@
     <string name="settings_title">Settings</string>
     <string name="settings_category_appearance">Appearance &amp; Language</string>
     <string name="settings_category_units">Measurement Unit System</string>
-    <string name="settings_category_top_bar">Top Bar Shortcuts</string>
     <string name="settings_category_canvas">Target Canvas &amp; Visual Style</string>
     <string name="settings_category_export">Export &amp; Sharing</string>
     <string name="settings_category_system">System &amp; Data</string>
@@ -1229,4 +1228,27 @@
     <string name="sniper_empty_solution_hint">Select a profile or enter a valid distance to compute firing data.</string>
     <string name="action_retry">Retry</string>
     <string name="action_dismiss">Dismiss</string>
+    <string name="settings_category_navigation">Startup &amp; Navigation</string>
+    <string name="keep_screen_on_label">Keep Screen Always On</string>
+    <string name="keep_screen_on_desc">Prevent the screen from sleeping while the app is in the foreground</string>
+    <string name="start_screen_label">Main Launch Screen</string>
+    <string name="start_screen_desc">Choose which feature opens when launching the app</string>
+    <string name="cd_select_start_screen">Select main launch screen</string>
+    <string name="start_screen_picker_title">Main Launch Screen</string>
+    <string name="start_screen_picker_subtitle">Select the feature screen that opens on a normal app launch</string>
+    <string name="start_screen_target_desc">Analyze shot groups, calibrate targets, and measure dispersion</string>
+    <string name="start_screen_ballistics_desc">Calculate trajectory drop, wind drift, and turret adjustments</string>
+    <string name="start_screen_timer_desc">Acoustic shot detection, split timing, and shooting drills</string>
+    <string name="start_screen_hit_factor_desc">USPSA and IPSC hit factor scoring and breakdown</string>
+    <string name="start_screen_sniper_desc">Tactical HUD with live weather, reticle, and stage cards</string>
+    <string name="start_screen_match_desc">Manage match stages, dope cards, and QR sharing</string>
+    <string name="start_screen_favorites_desc">Saved firearm and ammunition ballistic profiles</string>
+    <string name="cd_customize_top_bar">Customize top bar shortcuts</string>
+    <string name="settings_units_advanced_label">Environmental, Ballistic &amp; HUD Units</string>
+    <string name="settings_units_advanced_desc">Bullet weight, atmosphere, wind, energy, and HUD hold display</string>
+    <string name="settings_canvas_markers_label">Marker Styles &amp; Colours</string>
+    <string name="settings_canvas_markers_desc">Calibration, aim point, impact, and MOA centre appearance</string>
+    <string name="settings_reset_desc">Restore theme, language, keep screen on, launch screen, units, top bar shortcuts, and canvas preferences to factory defaults.</string>
+    <string name="cd_expand_section">Expand section</string>
+    <string name="cd_collapse_section">Collapse section</string>
 </resources>

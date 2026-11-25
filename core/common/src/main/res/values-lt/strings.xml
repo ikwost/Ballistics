@@ -367,7 +367,6 @@
     <string name="settings_title">Nustatymai</string>
     <string name="settings_category_appearance">Išvaizda ir kalba</string>
     <string name="settings_category_units">Matavimo vienetų sistema</string>
-    <string name="settings_category_top_bar">Viršutinės juostos spartieji klavišai</string>
     <string name="settings_category_canvas">Tikslinė drobė ir vizualinis stilius</string>
     <string name="settings_category_export">Eksportas ir bendrinimas</string>
     <string name="settings_category_system">Sistema ir duomenys</string>
@@ -1212,4 +1211,27 @@
     <string name="sniper_empty_solution_hint">Pasirinkite profilį arba įveskite tinkamą atstumą skaičiavimui.</string>
     <string name="action_retry">Bandyti dar kartą</string>
     <string name="action_dismiss">Uždaryti</string>
+    <string name="settings_category_navigation">Paleidimas ir naršymas</string>
+    <string name="keep_screen_on_label">Visada įjungtas ekranas</string>
+    <string name="keep_screen_on_desc">Neleidžia ekranui užmigti, kol programa yra priekiniame plane</string>
+    <string name="start_screen_label">Pagrindinis paleidimo ekranas</string>
+    <string name="start_screen_desc">Pasirinkite, kuri funkcija atidaroma paleidus programą</string>
+    <string name="cd_select_start_screen">Pasirinkti pagrindinį paleidimo ekraną</string>
+    <string name="start_screen_picker_title">Pagrindinis paleidimo ekranas</string>
+    <string name="start_screen_picker_subtitle">Pasirinkite funkcijos ekraną, atidaromą įprastai paleidus programą</string>
+    <string name="start_screen_target_desc">Analizuokite šūvių grupes, kalibruokite taikinius ir matuokite sklaidą</string>
+    <string name="start_screen_ballistics_desc">Skaičiuokite trajektorijos kritimą, vėjo nuokrypį ir bokštelio pasukimus</string>
+    <string name="start_screen_timer_desc">Akustinis šūvių aptikimas, tarpiniai laikai ir šaudymo pratimai</string>
+    <string name="start_screen_hit_factor_desc">USPSA ir IPSC taiklumo koeficiento skaičiavimas ir analizė</string>
+    <string name="start_screen_sniper_desc">Taktinis HUD su tiesioginiais orais, tinkleliu ir etapų kortelėmis</string>
+    <string name="start_screen_match_desc">Tvarkykite varžybų etapus, DOPE korteles ir QR bendrinimą</string>
+    <string name="start_screen_favorites_desc">Išsaugoti ginklų ir šaudmenų balistiniai profiliai</string>
+    <string name="cd_customize_top_bar">Tinkinti viršutinės juostos nuorodas</string>
+    <string name="settings_units_advanced_label">Aplinkos, balistikos ir HUD vienetai</string>
+    <string name="settings_units_advanced_desc">Kulkos svoris, atmosfera, vėjas, energija ir HUD pataisų rodymas</string>
+    <string name="settings_canvas_markers_label">Žymeklių stiliai ir spalvos</string>
+    <string name="settings_canvas_markers_desc">Kalibravimo, taikymosi, pataikymo ir MOA centro taškų išvaizda</string>
+    <string name="settings_reset_desc">Atkuria temą, kalbą, aktyvų ekraną, paleidimo ekraną, vienetus, nuorodas ir drobės nustatymus į gamyklinius.</string>
+    <string name="cd_expand_section">Išskleisti skyrių</string>
+    <string name="cd_collapse_section">Sutraukti skyrių</string>
 </resources>

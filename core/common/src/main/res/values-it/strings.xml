@@ -339,7 +339,6 @@
     <string name="settings_title">Impostazioni</string>
     <string name="settings_category_appearance">Aspetto e Lingua</string>
     <string name="settings_category_units">Sistema di Unità di Misura</string>
-    <string name="settings_category_top_bar">Scorciatoie Barra Superiore</string>
     <string name="settings_category_canvas">Tela Bersaglio e Stile Visivo</string>
     <string name="settings_category_export">Esportazione e Condivisione</string>
     <string name="settings_category_system">Sistema e Dati</string>
@@ -1228,4 +1227,27 @@
     <string name="sniper_empty_solution_hint">Seleziona un profilo o inserisci una distanza valida per il calcolo.</string>
     <string name="action_retry">Riprova</string>
     <string name="action_dismiss">Chiudi</string>
+    <string name="settings_category_navigation">Avvio e navigazione</string>
+    <string name="keep_screen_on_label">Mantieni schermo sempre acceso</string>
+    <string name="keep_screen_on_desc">Impedisce lo spegnimento dello schermo mentre l’app è in primo piano</string>
+    <string name="start_screen_label">Schermata di avvio principale</string>
+    <string name="start_screen_desc">Scegli quale funzione aprire all’avvio dell’app</string>
+    <string name="cd_select_start_screen">Seleziona schermata di avvio principale</string>
+    <string name="start_screen_picker_title">Schermata di avvio principale</string>
+    <string name="start_screen_picker_subtitle">Seleziona la schermata da aprire all’avvio normale dell’app</string>
+    <string name="start_screen_target_desc">Analizza rosate, calibra bersagli e misura la dispersione</string>
+    <string name="start_screen_ballistics_desc">Calcola caduta, deriva del vento e clic delle torrette</string>
+    <string name="start_screen_timer_desc">Rilevamento acustico dei colpi, tempi parziali ed esercizi</string>
+    <string name="start_screen_hit_factor_desc">Punteggio e dettaglio Hit Factor USPSA e IPSC</string>
+    <string name="start_screen_sniper_desc">HUD tattico con meteo live, reticolo e schede stage</string>
+    <string name="start_screen_match_desc">Gestisci stage di gara, schede DOPE e condivisione QR</string>
+    <string name="start_screen_favorites_desc">Profili balistici salvati per armi e munizioni</string>
+    <string name="cd_customize_top_bar">Personalizza scorciatoie barra superiore</string>
+    <string name="settings_units_advanced_label">Unità ambientali, balistiche e HUD</string>
+    <string name="settings_units_advanced_desc">Peso proiettile, atmosfera, vento, energia e visualizzazione HUD</string>
+    <string name="settings_canvas_markers_label">Stili e colori dei marcatori</string>
+    <string name="settings_canvas_markers_desc">Aspetto dei punti di calibrazione, mira, impatto e centro MOA</string>
+    <string name="settings_reset_desc">Ripristina tema, lingua, schermo acceso, schermata iniziale, unità, scorciatoie e preferenze grafiche predefinite.</string>
+    <string name="cd_expand_section">Espandi sezione</string>
+    <string name="cd_collapse_section">Comprimi sezione</string>
 </resources>
