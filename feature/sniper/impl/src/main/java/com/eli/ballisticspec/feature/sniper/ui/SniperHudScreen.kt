@@ -40,9 +40,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.ballisticspec.core.model.ReticleIlluminationMode
 import com.eli.ballisticspec.core.model.TurretIncrement
+import com.eli.ballisticspec.core.ui.LocalKeepScreenOnEnabled
 import com.eli.ballisticspec.core.model.WindReferenceMode
 import com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingUseCase
 import com.eli.ballisticspec.domain.util.UnitConverterUtil
@@ -67,7 +71,7 @@ import kotlin.math.roundToInt
 
 @Composable
 fun SniperHudRoute(
-    onNavigateBack: () -> Unit,
+    onNavigateBack: (() -> Unit)?,
     onOpenDrawer: (() -> Unit)? = null,
     isDrawerOpen: Boolean = false,
     onNightVisionChanged: (Boolean) -> Unit = {},
@@ -94,13 +98,24 @@ fun SniperHudRoute(
         onDispose { onNightVisionChanged(false) }
     }
 
-    // Field Wakelock: Keep screen awake while sniper HUD is active
+    // Field Wakelock: Keep screen awake while sniper HUD is active; preserve flag when global keepScreenOn is active
+    val globalKeepScreenOn = LocalKeepScreenOnEnabled.current
     val context = LocalContext.current
-    DisposableEffect(Unit) {
-        val window = (context as? Activity)?.window
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, globalKeepScreenOn) {
+        val window = context.findSniperHostActivity()?.window
         window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
-            window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            if (!globalKeepScreenOn) {
+                window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            }
         }
     }
 
@@ -163,7 +178,7 @@ fun SniperHudRoute(
 fun SniperHudScreen(
     uiState: SniperUiState,
     onAction: (SniperUiAction) -> Unit,
-    onNavigateBack: () -> Unit,
+    onNavigateBack: (() -> Unit)?,
     onOpenDrawer: (() -> Unit)? = null,
     validateTrajectoryTruingUseCase: ValidateTrajectoryTruingUseCase? = null,
     modifier: Modifier = Modifier,
@@ -607,4 +622,10 @@ fun SniperHudScreen(
             }
         }
     }
+}
+
+private tailrec fun android.content.Context.findSniperHostActivity(): Activity? = when (this) {
+    is Activity -> this
+    is android.content.ContextWrapper -> baseContext.findSniperHostActivity()
+    else -> null
 }

@@ -339,7 +339,6 @@
     <string name="settings_title">Settings</string>
     <string name="settings_category_appearance">Appearance &amp; Language</string>
     <string name="settings_category_units">Measurement Unit System</string>
-    <string name="settings_category_top_bar">Top Bar Shortcuts</string>
     <string name="settings_category_canvas">Target Canvas &amp; Visual Style</string>
     <string name="settings_category_export">Export &amp; Sharing</string>
     <string name="settings_category_system">System &amp; Data</string>
@@ -1228,4 +1227,27 @@
     <string name="sniper_empty_solution_hint">프로필을 선택하거나 유효한 거리를 입력하여 탄도 데이터를 계산하세요.</string>
     <string name="action_retry">다시 시도</string>
     <string name="action_dismiss">닫기</string>
+    <string name="settings_category_navigation">시작 및 탐색</string>
+    <string name="keep_screen_on_label">화면 항상 켜기</string>
+    <string name="keep_screen_on_desc">앱이 포그라운드에 있는 동안 화면이 꺼지지 않도록 유지합니다</string>
+    <string name="start_screen_label">기본 시작 화면</string>
+    <string name="start_screen_desc">앱을 실행할 때 열릴 기능을 선택하세요</string>
+    <string name="cd_select_start_screen">기본 시작 화면 선택</string>
+    <string name="start_screen_picker_title">기본 시작 화면</string>
+    <string name="start_screen_picker_subtitle">일반 앱 실행 시 열릴 기능 화면을 선택하세요</string>
+    <string name="start_screen_target_desc">탄착군 분석, 표적 보정 및 분산도 측정</string>
+    <string name="start_screen_ballistics_desc">탄도 낙차, 풍편차 및 터렛 클릭 보정 계산</string>
+    <string name="start_screen_timer_desc">음향 격발 감지, 스플릿 타임 및 사격 드릴</string>
+    <string name="start_screen_hit_factor_desc">USPSA 및 IPSC 히트 팩터 점수 계산 및 분석</string>
+    <string name="start_screen_sniper_desc">실시간 기상, 레티클 및 스테이지 카드가 포함된 전술 HUD</string>
+    <string name="start_screen_match_desc">경기 스테이지, DOPE 카드 및 QR 공유 관리</string>
+    <string name="start_screen_favorites_desc">저장된 총기 및 탄약 탄도 프로필</string>
+    <string name="cd_customize_top_bar">상단 바 바로가기 사용자 지정</string>
+    <string name="settings_units_advanced_label">환경, 탄도 및 HUD 단위</string>
+    <string name="settings_units_advanced_desc">탄두 중량, 대기, 풍속, 에너지 및 HUD 수정량 표시</string>
+    <string name="settings_canvas_markers_label">마커 스타일 및 색상</string>
+    <string name="settings_canvas_markers_desc">보정점, 조준점, 탄착점 및 MOA 중심 표시 모양</string>
+    <string name="settings_reset_desc">테마, 언어, 화면 항상 켜기, 시작 화면, 단위, 상단 바 바로가기 및 캔버스 설정을 기본값으로 복원합니다.</string>
+    <string name="cd_expand_section">섹션 펼치기</string>
+    <string name="cd_collapse_section">섹션 접기</string>
 </resources>

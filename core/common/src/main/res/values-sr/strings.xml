@@ -367,7 +367,6 @@
     <string name="settings_title">Подешавања</string>
     <string name="settings_category_appearance">Изглед и језик</string>
     <string name="settings_category_units">Систем мерних јединица</string>
-    <string name="settings_category_top_bar">Пречице на горњој траци</string>
     <string name="settings_category_canvas">Циљно платно и визуелни стил</string>
     <string name="settings_category_export">Извоз и дељење</string>
     <string name="settings_category_system">Систем и подаци</string>
@@ -1212,4 +1211,27 @@
     <string name="sniper_empty_solution_hint">Изаберите профил или унесите исправну удаљеност.</string>
     <string name="action_retry">Покушај поново</string>
     <string name="action_dismiss">Затвори</string>
+    <string name="settings_category_navigation">Покретање и навигација</string>
+    <string name="keep_screen_on_label">Екран увек укључен</string>
+    <string name="keep_screen_on_desc">Спречава гашење екрана док је апликација у првом плану</string>
+    <string name="start_screen_label">Главни почетни екран</string>
+    <string name="start_screen_desc">Изаберите која се функција отвара при покретању апликације</string>
+    <string name="cd_select_start_screen">Изаберите главни почетни екран</string>
+    <string name="start_screen_picker_title">Главни почетни екран</string>
+    <string name="start_screen_picker_subtitle">Изаберите екран функције који се отвара при уобичајеном покретању</string>
+    <string name="start_screen_target_desc">Анализирајте групе погодака, калибришите мете и мерите расипање</string>
+    <string name="start_screen_ballistics_desc">Израчунајте пад путање, занос ветра и кликове турете</string>
+    <string name="start_screen_timer_desc">Акустична детекција хитаца, пролазна времена и вежбе</string>
+    <string name="start_screen_hit_factor_desc">USPSA и IPSC бодовање фактора поготка и преглед</string>
+    <string name="start_screen_sniper_desc">Тактички HUD са временом уживо, кончаницом и картицама стаза</string>
+    <string name="start_screen_match_desc">Управљајте такмичарским стазама, DOPE картицама и QR дељењем</string>
+    <string name="start_screen_favorites_desc">Сачувани балистички профили оружја и муниције</string>
+    <string name="cd_customize_top_bar">Прилагоди пречице горње траке</string>
+    <string name="settings_units_advanced_label">Јединице окружења, балистике и HUD-а</string>
+    <string name="settings_units_advanced_desc">Тежина зрна, атмосфера, ветар, енергија и приказ HUD корекција</string>
+    <string name="settings_canvas_markers_label">Стилови и боје ознака</string>
+    <string name="settings_canvas_markers_desc">Изглед тачака калибрације, нишањења, поготка и MOA центра</string>
+    <string name="settings_reset_desc">Враћа тему, језик, увек укључен екран, почетни екран, јединице, пречице и подешавања платна на фабричке вредности.</string>
+    <string name="cd_expand_section">Прошири одељак</string>
+    <string name="cd_collapse_section">Скупи одељак</string>
 </resources>

@@ -339,7 +339,6 @@
     <string name="settings_title">设置</string>
     <string name="settings_category_appearance">外观与语言</string>
     <string name="settings_category_units">度量衡单位系统</string>
-    <string name="settings_category_top_bar">顶栏快捷方式</string>
     <string name="settings_category_canvas">靶纸画布与视觉样式</string>
     <string name="settings_category_export">导出与分享</string>
     <string name="settings_category_system">系统与数据</string>
@@ -1228,4 +1227,27 @@
     <string name="sniper_empty_solution_hint">请选择配置文件或输入有效距离以计算弹道数据。</string>
     <string name="action_retry">重试</string>
     <string name="action_dismiss">关闭</string>
+    <string name="settings_category_navigation">启动与导航</string>
+    <string name="keep_screen_on_label">保持屏幕常亮</string>
+    <string name="keep_screen_on_desc">应用处于前台时防止屏幕自动熄灭</string>
+    <string name="start_screen_label">主启动界面</string>
+    <string name="start_screen_desc">选择启动应用时默认打开的功能界面</string>
+    <string name="cd_select_start_screen">选择主启动界面</string>
+    <string name="start_screen_picker_title">主启动界面</string>
+    <string name="start_screen_picker_subtitle">选择正常启动应用时打开的功能界面</string>
+    <string name="start_screen_target_desc">分析弹着群、校准靶标并测量散布</string>
+    <string name="start_screen_ballistics_desc">计算弹道下坠、风偏和调节手轮修正量</string>
+    <string name="start_screen_timer_desc">声学枪声检测、分段时间与射击训练</string>
+    <string name="start_screen_hit_factor_desc">USPSA 与 IPSC 命中系数计分及明细</string>
+    <string name="start_screen_sniper_desc">含实时气象、分划板与阶段卡的战术 HUD</string>
+    <string name="start_screen_match_desc">管理比赛阶段、DOPE 弹道卡与 QR 分享</string>
+    <string name="start_screen_favorites_desc">已保存的枪械与弹药弹道配置</string>
+    <string name="cd_customize_top_bar">自定义顶栏快捷方式</string>
+    <string name="settings_units_advanced_label">环境、弹道与 HUD 单位</string>
+    <string name="settings_units_advanced_desc">弹头重量、大气、风速、动能及 HUD 修正量显示</string>
+    <string name="settings_canvas_markers_label">标记样式与颜色</string>
+    <string name="settings_canvas_markers_desc">校准点、瞄准点、弹着点与 MOA 中心的外观</string>
+    <string name="settings_reset_desc">将主题、语言、屏幕常亮、启动界面、单位、快捷方式与画布偏好恢复为出厂默认设置。</string>
+    <string name="cd_expand_section">展开部分</string>
+    <string name="cd_collapse_section">折叠部分</string>
 </resources>

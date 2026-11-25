@@ -40,7 +40,7 @@ fun SniperHudTopAppBar(
     activeProfileTitle: String,
     isNightVisionMode: Boolean,
     isSensorLocked: Boolean,
-    onNavigateBack: () -> Unit,
+    onNavigateBack: (() -> Unit)?,
     onOpenDrawer: (() -> Unit)?,
     onToggleNightVision: () -> Unit,
     onOpenAtmosphereSheet: () -> Unit,
@@ -74,7 +74,7 @@ fun SniperHudTopAppBar(
                 IconButton(onClick = onOpenDrawer) {
                     Icon(imageVector = Icons.Default.Menu, contentDescription = stringResource(R.string.sniper_navigation_menu_cd))
                 }
-            } else {
+            } else if (onNavigateBack != null) {
                 IconButton(onClick = onNavigateBack) {
                     Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                 }

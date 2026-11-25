@@ -71,11 +71,12 @@ import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun FavoritesRoute(
-    onNavigateBack: () -> Unit,
+    onNavigateBack: (() -> Unit)?,
     onNavigateToAddProfile: () -> Unit,
     onNavigateToEditProfile: (ShootingProfile) -> Unit,
     onProfileApplied: (ShootingProfile) -> Unit,
     modifier: Modifier = Modifier,
+    onOpenDrawer: (() -> Unit)? = null,
     viewModel: FavoritesViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -96,6 +97,7 @@ fun FavoritesRoute(
             viewModel.onAction(FavoritesUiAction.SelectProfile(profile))
         },
         onAction = viewModel::onAction,
+        onOpenDrawer = onOpenDrawer,
         modifier = modifier
     )
 }
@@ -104,12 +106,13 @@ fun FavoritesRoute(
 @Composable
 fun FavoritesScreen(
     uiState: FavoritesUiState,
-    onNavigateBack: () -> Unit,
+    onNavigateBack: (() -> Unit)?,
     onNavigateToAddProfile: () -> Unit,
     onNavigateToEditProfile: (ShootingProfile) -> Unit,
     onSelectProfile: (ShootingProfile) -> Unit,
     onAction: (FavoritesUiAction) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenDrawer: (() -> Unit)? = null
 ) {
     var profileToDeleteId by rememberSaveable { mutableStateOf<String?>(null) }
     val profileToDelete = (uiState as? FavoritesUiState.Loaded)?.profiles?.find { it.id == profileToDeleteId }
@@ -130,7 +133,8 @@ fun FavoritesScreen(
             topBar = {
                 BallisticSpecTopAppBar(
                     title = stringResource(R.string.favorites_title),
-                    onBackClick = onNavigateBack
+                    onBackClick = onNavigateBack,
+                    onOpenDrawer = onOpenDrawer
                 )
             },
             snackbarHost = { BallisticSnackbarHost(hostState = snackbarHostState) },

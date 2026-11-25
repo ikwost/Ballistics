@@ -1,14 +1,32 @@
 package com.eli.ballisticspec.ui.settings.components
 
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eli.ballisticspec.core.common.R
@@ -17,6 +35,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSegmen
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSegmentedControlRow
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecSwitchRow
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
+import com.eli.ballisticspec.core.designsystem.ui.theme.LocalSpacing
 import com.eli.ballisticspec.core.model.AltitudeUnit
 import com.eli.ballisticspec.core.model.BulletDimensionUnit
 import com.eli.ballisticspec.core.model.BulletWeightUnit
@@ -27,7 +46,6 @@ import com.eli.ballisticspec.core.model.HoldPrecision
 import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
 import com.eli.ballisticspec.core.model.PressureUnit
-import com.eli.ballisticspec.core.model.TargetDesignationMode
 import com.eli.ballisticspec.core.model.TemperatureUnit
 import com.eli.ballisticspec.core.model.TurretIncrement
 import com.eli.ballisticspec.core.model.VelocityUnit
@@ -70,6 +88,12 @@ fun SettingsUnitsCard(
     distanceUnit: DistanceUnit,
     turretIncrement: TurretIncrement,
     velocityUnit: VelocityUnit,
+    onSelectUnitSystem: (MeasurementUnitSystem) -> Unit,
+    onSelectScaleUnit: (MeasurementUnit) -> Unit,
+    onSelectDistanceUnit: (DistanceUnit) -> Unit,
+    onSelectTurretIncrement: (TurretIncrement) -> Unit,
+    onSelectVelocityUnit: (VelocityUnit) -> Unit,
+    modifier: Modifier = Modifier,
     bulletWeightUnit: BulletWeightUnit = BulletWeightUnit.GRAINS,
     temperatureUnit: TemperatureUnit = TemperatureUnit.FAHRENHEIT,
     pressureUnit: PressureUnit = PressureUnit.INCHES_OF_MERCURY,
@@ -80,12 +104,7 @@ fun SettingsUnitsCard(
     windReference: WindReferenceMode = WindReferenceMode.DIRECTION_OF_FIRE,
     holdIndicatorStyle: HoldIndicatorStyle = HoldIndicatorStyle.ARROWS,
     holdPrecision: HoldPrecision = HoldPrecision.PRECISE,
-    hideInlineMetricButtons: Boolean,
-    onSelectUnitSystem: (MeasurementUnitSystem) -> Unit,
-    onSelectScaleUnit: (MeasurementUnit) -> Unit,
-    onSelectDistanceUnit: (DistanceUnit) -> Unit,
-    onSelectTurretIncrement: (TurretIncrement) -> Unit,
-    onSelectVelocityUnit: (VelocityUnit) -> Unit,
+    hideInlineMetricButtons: Boolean = true,
     onSelectBulletWeightUnit: (BulletWeightUnit) -> Unit = {},
     onSelectTemperatureUnit: (TemperatureUnit) -> Unit = {},
     onSelectPressureUnit: (PressureUnit) -> Unit = {},
@@ -96,49 +115,54 @@ fun SettingsUnitsCard(
     onSelectWindReferenceMode: (WindReferenceMode) -> Unit = {},
     onSelectHoldIndicatorStyle: (HoldIndicatorStyle) -> Unit = {},
     onSelectHoldPrecision: (HoldPrecision) -> Unit = {},
-    onToggleHideInlineMetric: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    onToggleHideInlineMetric: (Boolean) -> Unit = {},
+    showHideInlineMetricToggle: Boolean = false,
+    initiallyAdvancedExpanded: Boolean = false
 ) {
+    val spacing = LocalSpacing.current
+    var isAdvancedExpanded by rememberSaveable { mutableStateOf(initiallyAdvancedExpanded) }
+
     BallisticSpecSection(
         title = stringResource(R.string.settings_category_units),
         icon = BallisticIcons.Straighten,
         modifier = modifier
     ) {
-        Text(
-            text = stringResource(R.string.unit_system_global_label),
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-        Spacer(modifier = Modifier.height(2.dp))
-        Text(
-            text = stringResource(R.string.unit_system_global_desc),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(modifier = Modifier.height(10.dp))
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(spacing.small)
+        ) {
+            Text(
+                text = stringResource(R.string.unit_system_global_label),
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = stringResource(R.string.unit_system_global_desc),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
 
-        val unitSystemSelectedIndex = if (unitSystem == MeasurementUnitSystem.IMPERIAL) 0 else 1
+            val unitSystemSelectedIndex = if (unitSystem == MeasurementUnitSystem.IMPERIAL) 0 else 1
 
-        BallisticSpecSegmentedControl(
-            items = UnitSystems,
-            selectedIndex = unitSystemSelectedIndex,
-            itemLabel = { system ->
-                if (system == MeasurementUnitSystem.IMPERIAL) {
-                    stringResource(R.string.unit_system_imperial_full)
-                } else {
-                    stringResource(R.string.unit_system_metric_full)
-                }
-            },
-            onItemSelected = { idx ->
-                onSelectUnitSystem(UnitSystems[idx])
-            },
-            modifier = Modifier.fillMaxWidth()
-        )
+            BallisticSpecSegmentedControl(
+                items = UnitSystems,
+                selectedIndex = unitSystemSelectedIndex,
+                itemLabel = { system ->
+                    if (system == MeasurementUnitSystem.IMPERIAL) {
+                        stringResource(R.string.unit_system_imperial_full)
+                    } else {
+                        stringResource(R.string.unit_system_metric_full)
+                    }
+                },
+                onItemSelected = { idx ->
+                    onSelectUnitSystem(UnitSystems[idx])
+                },
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
 
-        Spacer(modifier = Modifier.height(12.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(8.dp))
 
         val inchesLabel = stringResource(R.string.unit_inches_with_symbol)
         val cmLabel = stringResource(R.string.unit_cm_with_symbol)
@@ -150,9 +174,7 @@ fun SettingsUnitsCard(
             onOptionSelected = onSelectScaleUnit
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(8.dp))
 
         val yardsLabel = stringResource(R.string.unit_yards_with_symbol)
         val metersLabel = stringResource(R.string.unit_meters_with_symbol)
@@ -164,9 +186,7 @@ fun SettingsUnitsCard(
             onOptionSelected = onSelectDistanceUnit
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(8.dp))
 
         BallisticSpecSegmentedControlRow(
             label = stringResource(R.string.turret_unit_override_label),
@@ -176,9 +196,7 @@ fun SettingsUnitsCard(
             onOptionSelected = onSelectTurretIncrement
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(8.dp))
 
         val fpsLabel = stringResource(R.string.unit_fps_with_symbol)
         val mpsLabel = stringResource(R.string.unit_mps_with_symbol)
@@ -190,164 +208,198 @@ fun SettingsUnitsCard(
             onOptionSelected = onSelectVelocityUnit
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(8.dp))
 
-        // Bullet Weight
-        BallisticSpecSegmentedControlRow(
-            label = stringResource(R.string.unit_bullet_weight),
-            selectedOption = bulletWeightUnit,
-            options = BulletWeightUnits,
-            optionLabel = { it.symbol },
-            onOptionSelected = onSelectBulletWeightUnit
-        )
+        // Expandable Environmental, Ballistic & HUD Units group
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(spacing.medium),
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(MaterialTheme.shapes.medium)
+                .clickable(
+                    role = Role.Button,
+                    onClickLabel = stringResource(
+                        if (isAdvancedExpanded) R.string.cd_collapse_section else R.string.cd_expand_section
+                    ),
+                    onClick = { isAdvancedExpanded = !isAdvancedExpanded }
+                )
+                .heightIn(min = 56.dp)
+                .padding(horizontal = spacing.extraSmall, vertical = spacing.small)
+        ) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(spacing.extraSmall)
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_units_advanced_label),
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = stringResource(R.string.settings_units_advanced_desc),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Surface(
+                shape = MaterialTheme.shapes.small,
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Text(
+                    text = "${bulletWeightUnit.symbol} · ${temperatureUnit.symbol} · ${windSpeedUnit.symbol}",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(horizontal = spacing.small, vertical = spacing.extraSmall)
+                )
+            }
+            Icon(
+                imageVector = if (isAdvancedExpanded) BallisticIcons.ExpandUp else BallisticIcons.ExpandDown,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(20.dp)
+            )
+        }
 
-        Spacer(modifier = Modifier.height(8.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(8.dp))
+        AnimatedVisibility(
+            visible = isAdvancedExpanded,
+            enter = expandVertically(),
+            exit = shrinkVertically()
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(spacing.medium)
+            ) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-        // Temperature
-        BallisticSpecSegmentedControlRow(
-            label = stringResource(R.string.unit_temperature),
-            selectedOption = temperatureUnit,
-            options = TemperatureUnits,
-            optionLabel = { it.symbol },
-            onOptionSelected = onSelectTemperatureUnit
-        )
+                BallisticSpecSegmentedControlRow(
+                    label = stringResource(R.string.unit_bullet_weight),
+                    selectedOption = bulletWeightUnit,
+                    options = BulletWeightUnits,
+                    optionLabel = { it.symbol },
+                    onOptionSelected = onSelectBulletWeightUnit
+                )
 
-        Spacer(modifier = Modifier.height(8.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(8.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-        // Station Pressure
-        BallisticSpecSegmentedControlRow(
-            label = stringResource(R.string.unit_pressure),
-            selectedOption = pressureUnit,
-            options = PressureUnits,
-            optionLabel = { it.symbol },
-            onOptionSelected = onSelectPressureUnit
-        )
+                BallisticSpecSegmentedControlRow(
+                    label = stringResource(R.string.unit_temperature),
+                    selectedOption = temperatureUnit,
+                    options = TemperatureUnits,
+                    optionLabel = { it.symbol },
+                    onOptionSelected = onSelectTemperatureUnit
+                )
 
-        Spacer(modifier = Modifier.height(8.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(8.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-        // Altitude
-        BallisticSpecSegmentedControlRow(
-            label = stringResource(R.string.unit_altitude),
-            selectedOption = altitudeUnit,
-            options = AltitudeUnits,
-            optionLabel = { it.symbol },
-            onOptionSelected = onSelectAltitudeUnit
-        )
+                BallisticSpecSegmentedControlRow(
+                    label = stringResource(R.string.unit_pressure),
+                    selectedOption = pressureUnit,
+                    options = PressureUnits,
+                    optionLabel = { it.symbol },
+                    onOptionSelected = onSelectPressureUnit
+                )
 
-        Spacer(modifier = Modifier.height(8.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(8.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-        // Wind Speed
-        BallisticSpecSegmentedControlRow(
-            label = stringResource(R.string.unit_wind_speed),
-            selectedOption = windSpeedUnit,
-            options = WindSpeedUnits,
-            optionLabel = { it.symbol },
-            onOptionSelected = onSelectWindSpeedUnit
-        )
+                BallisticSpecSegmentedControlRow(
+                    label = stringResource(R.string.unit_altitude),
+                    selectedOption = altitudeUnit,
+                    options = AltitudeUnits,
+                    optionLabel = { it.symbol },
+                    onOptionSelected = onSelectAltitudeUnit
+                )
 
-        Spacer(modifier = Modifier.height(8.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(8.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-        // Kinetic Energy
-        BallisticSpecSegmentedControlRow(
-            label = stringResource(R.string.unit_energy),
-            selectedOption = energyUnit,
-            options = EnergyUnits,
-            optionLabel = { it.symbol },
-            onOptionSelected = onSelectEnergyUnit
-        )
+                BallisticSpecSegmentedControlRow(
+                    label = stringResource(R.string.unit_wind_speed),
+                    selectedOption = windSpeedUnit,
+                    options = WindSpeedUnits,
+                    optionLabel = { it.symbol },
+                    onOptionSelected = onSelectWindSpeedUnit
+                )
 
-        Spacer(modifier = Modifier.height(8.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(8.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-        // Bullet Dimensions
-        BallisticSpecSegmentedControlRow(
-            label = stringResource(R.string.unit_bullet_dimension),
-            selectedOption = bulletDimensionUnit,
-            options = BulletDimensionUnits,
-            optionLabel = { it.symbol },
-            onOptionSelected = onSelectBulletDimensionUnit
-        )
+                BallisticSpecSegmentedControlRow(
+                    label = stringResource(R.string.unit_energy),
+                    selectedOption = energyUnit,
+                    options = EnergyUnits,
+                    optionLabel = { it.symbol },
+                    onOptionSelected = onSelectEnergyUnit
+                )
 
-        Spacer(modifier = Modifier.height(8.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(8.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-        val windRefClock = stringResource(R.string.unit_wind_ref_clock)
-        val windRefDof = stringResource(R.string.unit_wind_ref_dof)
-        // Wind Reference
-        BallisticSpecSegmentedControlRow(
-            label = stringResource(R.string.unit_wind_reference),
-            selectedOption = windReference,
-            options = WindReferenceModes,
-            optionLabel = { mode ->
-                if (mode == WindReferenceMode.CLOCK_FACE) windRefClock
-                else windRefDof
-            },
-            onOptionSelected = onSelectWindReferenceMode
-        )
+                BallisticSpecSegmentedControlRow(
+                    label = stringResource(R.string.unit_bullet_dimension),
+                    selectedOption = bulletDimensionUnit,
+                    options = BulletDimensionUnits,
+                    optionLabel = { it.symbol },
+                    onOptionSelected = onSelectBulletDimensionUnit
+                )
 
-        Spacer(modifier = Modifier.height(8.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(8.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-        val holdArrows = stringResource(R.string.hud_hold_style_arrows)
-        val holdLetters = stringResource(R.string.hud_hold_style_letters)
-        val holdPlusMinus = stringResource(R.string.hud_hold_style_plus_minus)
-        // Hold Direction Style
-        BallisticSpecSegmentedControlRow(
-            label = stringResource(R.string.hud_hold_style_label),
-            selectedOption = holdIndicatorStyle,
-            options = HoldIndicatorStyles,
-            optionLabel = { style ->
-                when (style) {
-                    HoldIndicatorStyle.ARROWS -> holdArrows
-                    HoldIndicatorStyle.LETTERS -> holdLetters
-                    HoldIndicatorStyle.PLUS_MINUS -> holdPlusMinus
-                }
-            },
-            onOptionSelected = onSelectHoldIndicatorStyle
-        )
+                val windRefClock = stringResource(R.string.unit_wind_ref_clock)
+                val windRefDof = stringResource(R.string.unit_wind_ref_dof)
+                BallisticSpecSegmentedControlRow(
+                    label = stringResource(R.string.unit_wind_reference),
+                    selectedOption = windReference,
+                    options = WindReferenceModes,
+                    optionLabel = { mode ->
+                        if (mode == WindReferenceMode.CLOCK_FACE) windRefClock else windRefDof
+                    },
+                    onOptionSelected = onSelectWindReferenceMode
+                )
 
-        Spacer(modifier = Modifier.height(8.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(8.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-        val holdRounded = stringResource(R.string.hud_hold_precision_rounded)
-        val holdPrecise = stringResource(R.string.hud_hold_precision_precise)
-        // Hold Precision
-        BallisticSpecSegmentedControlRow(
-            label = stringResource(R.string.hud_hold_precision_label),
-            selectedOption = holdPrecision,
-            options = HoldPrecisions,
-            optionLabel = { precision ->
-                if (precision == HoldPrecision.ROUNDED) holdRounded
-                else holdPrecise
-            },
-            onOptionSelected = onSelectHoldPrecision
-        )
+                val holdArrows = stringResource(R.string.hud_hold_style_arrows)
+                val holdLetters = stringResource(R.string.hud_hold_style_letters)
+                val holdPlusMinus = stringResource(R.string.hud_hold_style_plus_minus)
+                BallisticSpecSegmentedControlRow(
+                    label = stringResource(R.string.hud_hold_style_label),
+                    selectedOption = holdIndicatorStyle,
+                    options = HoldIndicatorStyles,
+                    optionLabel = { style ->
+                        when (style) {
+                            HoldIndicatorStyle.ARROWS -> holdArrows
+                            HoldIndicatorStyle.LETTERS -> holdLetters
+                            HoldIndicatorStyle.PLUS_MINUS -> holdPlusMinus
+                        }
+                    },
+                    onOptionSelected = onSelectHoldIndicatorStyle
+                )
 
-        Spacer(modifier = Modifier.height(8.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Spacer(modifier = Modifier.height(4.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-        BallisticSpecSwitchRow(
-            label = stringResource(R.string.hide_inline_metric_buttons_label),
-            description = stringResource(R.string.hide_inline_metric_buttons_desc),
-            checked = hideInlineMetricButtons,
-            onCheckedChange = onToggleHideInlineMetric
-        )
+                val holdRounded = stringResource(R.string.hud_hold_precision_rounded)
+                val holdPrecise = stringResource(R.string.hud_hold_precision_precise)
+                BallisticSpecSegmentedControlRow(
+                    label = stringResource(R.string.hud_hold_precision_label),
+                    selectedOption = holdPrecision,
+                    options = HoldPrecisions,
+                    optionLabel = { precision ->
+                        if (precision == HoldPrecision.ROUNDED) holdRounded else holdPrecise
+                    },
+                    onOptionSelected = onSelectHoldPrecision
+                )
+            }
+        }
+
+        if (showHideInlineMetricToggle) {
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            BallisticSpecSwitchRow(
+                label = stringResource(R.string.hide_inline_metric_buttons_label),
+                description = stringResource(R.string.hide_inline_metric_buttons_desc),
+                checked = hideInlineMetricButtons,
+                onCheckedChange = onToggleHideInlineMetric
+            )
+        }
     }
 }

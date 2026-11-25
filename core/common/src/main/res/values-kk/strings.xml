@@ -367,7 +367,6 @@
     <string name="settings_title">Параметрлер</string>
     <string name="settings_category_appearance">Сыртқы түрі және тілі</string>
     <string name="settings_category_units">Өлшем бірліктері жүйесі</string>
-    <string name="settings_category_top_bar">Жоғарғы жолақ пернелер тіркесімдері</string>
     <string name="settings_category_canvas">Мақсатты кенеп және визуалды стиль</string>
     <string name="settings_category_export">Экспорттау және ортақ пайдалану</string>
     <string name="settings_category_system">Жүйе және деректер</string>
@@ -1212,4 +1211,27 @@
     <string name="sniper_empty_solution_hint">Ату деректерін есептеу үшін профильді таңдаңыз немесе дұрыс қашықтық енгізіңіз.</string>
     <string name="action_retry">Қайталау</string>
     <string name="action_dismiss">Жабу</string>
+    <string name="settings_category_navigation">Іске қосу және навигация</string>
+    <string name="keep_screen_on_label">Экранды үнемі қосулы ұстау</string>
+    <string name="keep_screen_on_desc">Қолданба алдыңғы планда тұрғанда экранның өшуін болдырмайды</string>
+    <string name="start_screen_label">Негізгі бастапқы экран</string>
+    <string name="start_screen_desc">Қолданбаны ашқанда қай бөлім ашылатынын таңдаңыз</string>
+    <string name="cd_select_start_screen">Негізгі бастапқы экранды таңдау</string>
+    <string name="start_screen_picker_title">Негізгі бастапқы экран</string>
+    <string name="start_screen_picker_subtitle">Қалыпты іске қосу кезінде ашылатын экранды таңдаңыз</string>
+    <string name="start_screen_target_desc">Ату топтарын талдау, нысананы калибрлеу және шашырауды өлшеу</string>
+    <string name="start_screen_ballistics_desc">Траектория төмендеуін, жел ығысуын және барабан шертулерін есептеу</string>
+    <string name="start_screen_timer_desc">Акустикалық атуды анықтау, сплит уақыттары және жаттығулар</string>
+    <string name="start_screen_hit_factor_desc">USPSA және IPSC хит-факторын есептеу және талдау</string>
+    <string name="start_screen_sniper_desc">Тікелей ауа райы, тор және кезең карталары бар тактикалық HUD</string>
+    <string name="start_screen_match_desc">Жарыс кезеңдерін, DOPE карталарын және QR бөлісуді басқару</string>
+    <string name="start_screen_favorites_desc">Сақталған қару мен оқ-дәрінің баллистикалық профильдері</string>
+    <string name="cd_customize_top_bar">Жоғарғы жолақ таңбашаларын баптау</string>
+    <string name="settings_units_advanced_label">Орта, баллистика және HUD бірліктері</string>
+    <string name="settings_units_advanced_desc">Оқ салмағы, атмосфера, жел, энергия және HUD түзету көрінісі</string>
+    <string name="settings_canvas_markers_label">Маркер стильдері мен түстері</string>
+    <string name="settings_canvas_markers_desc">Калибрлеу, көздеу, тию және MOA ортасы нүктелерінің көрінісі</string>
+    <string name="settings_reset_desc">Тақырыпты, тілді, экранды қосулы ұстауды, бастапқы экранды, бірліктерді, таңбашаларды және кенеп баптауларын зауыттық күйге қайтару.</string>
+    <string name="cd_expand_section">Бөлімді жаю</string>
+    <string name="cd_collapse_section">Бөлімді жию</string>
 </resources>

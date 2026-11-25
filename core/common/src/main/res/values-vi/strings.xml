@@ -339,7 +339,6 @@
     <string name="settings_title">Settings</string>
     <string name="settings_category_appearance">Appearance &amp; Language</string>
     <string name="settings_category_units">Measurement Unit System</string>
-    <string name="settings_category_top_bar">Top Bar Shortcuts</string>
     <string name="settings_category_canvas">Target Canvas &amp; Visual Style</string>
     <string name="settings_category_export">Export &amp; Sharing</string>
     <string name="settings_category_system">System &amp; Data</string>
@@ -1228,4 +1227,27 @@
     <string name="sniper_empty_solution_hint">Chọn hồ sơ hoặc nhập khoảng cách hợp lệ để tính dữ liệu bắn.</string>
     <string name="action_retry">Thử lại</string>
     <string name="action_dismiss">Đóng</string>
+    <string name="settings_category_navigation">Khởi động &amp; Điều hướng</string>
+    <string name="keep_screen_on_label">Luôn bật màn hình</string>
+    <string name="keep_screen_on_desc">Ngăn màn hình tự tắt khi ứng dụng đang mở ở tiền cảnh</string>
+    <string name="start_screen_label">Màn hình khởi động chính</string>
+    <string name="start_screen_desc">Chọn tính năng mở ra khi khởi chạy ứng dụng</string>
+    <string name="cd_select_start_screen">Chọn màn hình khởi động chính</string>
+    <string name="start_screen_picker_title">Màn hình khởi động chính</string>
+    <string name="start_screen_picker_subtitle">Chọn màn hình tính năng mở khi khởi chạy bình thường</string>
+    <string name="start_screen_target_desc">Phân tích nhóm đạn, hiệu chuẩn bia và đo độ tản</string>
+    <string name="start_screen_ballistics_desc">Tính độ rơi đường đạn, độ lệch gió và chỉnh núm vặn</string>
+    <string name="start_screen_timer_desc">Nhận diện tiếng súng, thời gian tách phát và bài tập bắn</string>
+    <string name="start_screen_hit_factor_desc">Tính điểm và phân tích Hit Factor USPSA và IPSC</string>
+    <string name="start_screen_sniper_desc">HUD chiến thuật với thời tiết trực tiếp, tâm ngắm và thẻ bài bắn</string>
+    <string name="start_screen_match_desc">Quản lý bài bắn giải đấu, thẻ DOPE và chia sẻ QR</string>
+    <string name="start_screen_favorites_desc">Hồ sơ đạn đạo súng và đạn đã lưu</string>
+    <string name="cd_customize_top_bar">Tùy chỉnh lối tắt thanh trên cùng</string>
+    <string name="settings_units_advanced_label">Đơn vị Môi trường, Đạn đạo &amp; HUD</string>
+    <string name="settings_units_advanced_desc">Trọng lượng đầu đạn, khí quyển, gió, năng lượng và hiển thị HUD</string>
+    <string name="settings_canvas_markers_label">Kiểu &amp; Màu điểm đánh dấu</string>
+    <string name="settings_canvas_markers_desc">Giao diện điểm hiệu chuẩn, điểm ngắm, điểm chạm và tâm MOA</string>
+    <string name="settings_reset_desc">Khôi phục giao diện, ngôn ngữ, luôn bật màn hình, màn hình khởi động, đơn vị, lối tắt và tùy chọn khung vẽ về mặc định.</string>
+    <string name="cd_expand_section">Mở rộng mục</string>
+    <string name="cd_collapse_section">Thu gọn mục</string>
 </resources>

@@ -1,25 +1,16 @@
 {
   "schema": 1,
-  "comparison_base": "f23d32268e0dd75bc6cb3bbb8b31c7360d9a1b42",
-  "review": "Phase 3 release-grade CI: configure Android Lint baseline in app/build.gradle.kts, generate portable app/lint-baseline.xml, add .github/workflows/release_nightly.yml (lint-and-r8 + weekly/tag/manual full-unit-suite), and sync docs/agent-workflows.md.",
+  "comparison_base": "5e0dc98479eb0cdf48c95948ff66d99d6c275bce",
+  "review": "Reorganize Settings into 5 sections without divider bloat, add foreground Keep Screen Always On (UserSettings.keepScreenOn + MainActivity/SniperHudRoute lifecycle coordination), add Main Launch Screen selector across all 7 main features (UserSettings.startScreen + AppScreenNavigation root anchoring + deep-link precedence), localize 23 new keys (and remove unused settings_category_top_bar) across all 75 strings.xml files, sync OKF contracts, and add unit/Robolectric UI verification (on-device androidTest and hardware screen-timeout NOT_RUN due to no attached device).",
   "groups": [
     {
       "paths": [
-        ".github/workflows/release_nightly.yml"
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsPersistenceTest.kt",
+        "core/ui/src/main/java/com/eli/ballisticspec/core/ui/KeepScreenOn.kt",
+        "core/ui/src/main/java/com/eli/ballisticspec/core/ui/mapper/UnitAndSettingsMappers.kt"
       ],
-      "reason": "Add Release & Deep Verification workflow (lint-and-r8 for :app:lintDebug + zero-secret :app:assembleRelease R8 smoke build, plus scheduled/tag/manual full-unit-suite).",
-      "checks": [
-        "docs",
-        "manual-review"
-      ],
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        "app/build.gradle.kts",
-        "app/lint-baseline.xml"
-      ],
-      "reason": "Enable lint baseline and checkDependencies in app/build.gradle.kts and record the 1,561 pre-existing baselined lint findings across :app and dependencies in app/lint-baseline.xml.",
+      "reason": "Add keepScreenOn (default false) and AppStartScreen (7 features, default TARGET_ANALYSIS) to UserSettings, expose LocalKeepScreenOnEnabled and start-screen display mappers in core/ui, and verify DataStore JSON persistence/reset compatibility.",
       "checks": [
         "contract-review",
         "docs",
@@ -27,24 +18,134 @@
         "manual-review"
       ],
       "application": {
-        "rationale": "Verified locally and in CI via :app:lintDebug and :app:assembleRelease (R8 minification + lintVitalRelease) plus Android CI android-gate.",
+        "rationale": "Verified via real DataStore JSON persistence/recreation/reset Robolectric tests, SettingsViewModelTest, MainActivityLaunchRoutingTest, :core:model:lintDebug, :core:data:lintDebug, and verify_module_boundaries.ps1. Note: :core:ui:lintDebug has only a pre-existing NonObservableLocale finding in BallisticTrajectoryChart.kt:172 (0 issues in KeepScreenOn.kt and UnitAndSettingsMappers.kt); on-device hardware screen-timeout verification is NOT_RUN (no device attached).",
         "named_tests": [
-          "AllLanguagesStringParityTest",
-          "AppModuleKoinTest",
-          "AppModuleRuntimeGraphTest"
+          "OfflineFirstUserSettingsPersistenceTest",
+          "OfflineFirstUserSettingsRepositoryTest",
+          "SettingsViewModelTest",
+          "MainActivityViewModelTest",
+          "MainActivityLaunchRoutingTest",
+          "SniperHudRuntimeEffectsTest"
         ],
         "scenarios": [
-          "./gradlew :app:lintDebug :app:assembleRelease",
-          "Live Release & Deep Verification lint-and-r8 job"
+          "DataStore round-trip, legacy sparse JSON fallback, and locale-dependent resetToDefaults()",
+          "./gradlew :core:model:lintDebug :core:data:lintDebug",
+          "verify_module_boundaries.ps1 (202 production files; 28 production classpaths exclude core:data)",
+          "NOT_RUN: On-device hardware display-timeout suppression (no Android device/emulator attached)"
         ]
       },
       "deadline": "merge"
     },
     {
       "paths": [
-        "docs/agent-workflows.md"
+        "core/common/src/main/res/values*/strings.xml"
       ],
-      "reason": "Document Release & Deep Verification workflow (release_nightly.yml) alongside Verify Documentation and Android CI.",
+      "reason": "Add 23 localized strings for reorganized Settings categories/subgroups, Keep Screen Always On, and Main Launch Screen picker (and remove unused settings_category_top_bar) across all 75 locale resource directories (preserving en-rGB spelling and he/iw, id/in, nb/no, fil/tl aliases).",
+      "checks": [
+        "contract-review",
+        "docs",
+        "application-selection",
+        "strings",
+        "manual-review"
+      ],
+      "application": {
+        "rationale": "Verified across all 75 resource files (1,232 keys) via verify_strings.ps1, AllLanguagesStringParityTest, NavigationLabelsLocalizationTest, SettingsScreenTest, and visual inspection of SettingsGermanPreview (1.3x font scale) and SettingsArabicPreview (RTL dark).",
+        "named_tests": [
+          "AllLanguagesStringParityTest",
+          "NavigationLabelsLocalizationTest",
+          "SettingsScreenTest",
+          "MainActivityLaunchRoutingTest"
+        ],
+        "scenarios": [
+          "verify_strings.ps1 (75 resource files, 1232 keys, argument signatures and required aliases)",
+          "75-locale parity and alias equivalence (he/iw, id/in, nb/no, fil/tl)",
+          "Visual preview inspection in SettingsGermanPreview and SettingsArabicPreview",
+          "NOT_RUN: On-device per-app locale switching verification (no Android device/emulator attached)"
+        ]
+      },
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/**",
+        "feature/settings/impl/src/debug/java/com/eli/ballisticspec/ui/settings/preview/**",
+        "feature/settings/impl/src/test/java/com/eli/ballisticspec/ui/settings/**"
+      ],
+      "reason": "Reorganize Settings into 5 sections (removing divider spacer bloat and deleted SettingsTopBarCard.kt), integrate Keep Screen Always On switch and StartScreenPickerBottomSheet, refine Compose previews, and expand ViewModel/Compose UI tests.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "application-selection",
+        "manual-review"
+      ],
+      "application": {
+        "rationale": "Verified via SettingsViewModelTest (27 tests), SettingsScreenTest (7 Robolectric Compose UI tests covering 5 sections, keep-screen-on toggle, and all 7 start-screen options), ParameterExplanationDistanceCallerTest, :feature:settings:impl:lintDebug, :feature:settings:impl:compileDebugAndroidTestKotlin, and visual inspection of 7 rendered Settings PNG previews. On-device androidTest execution is NOT_RUN (no device attached).",
+        "named_tests": [
+          "SettingsViewModelTest",
+          "SettingsScreenTest",
+          "ParameterExplanationDistanceCallerTest"
+        ],
+        "scenarios": [
+          "SettingsViewModelTest (27 tests) and SettingsScreenTest (7 Robolectric Compose UI tests)",
+          "./gradlew :feature:settings:impl:lintDebug :feature:settings:impl:compileDebugAndroidTestKotlin",
+          "Visual inspection of 7 rendered Settings previews (compact, tablet, German 1.3x, Arabic RTL, picker, expanded cards)",
+          "NOT_RUN: On-device SettingsAppearanceCardTest instrumentation run (no Android device/emulator attached)"
+        ]
+      },
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "app/src/main/java/com/eli/ballisticspec/MainActivity.kt",
+        "app/src/main/java/com/eli/ballisticspec/MainActivityViewModel.kt",
+        "app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt",
+        "app/src/test/java/com/eli/ballisticspec/MainActivityViewModelTest.kt",
+        "app/src/test/java/com/eli/ballisticspec/MainActivityLaunchRoutingTest.kt",
+        "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableScreen.kt",
+        "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/components/BallisticTableHeader.kt",
+        "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/FavoritesScreen.kt",
+        "feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorScreen.kt",
+        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerScreen.kt",
+        "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperHudScreen.kt",
+        "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperHudTopAppBar.kt",
+        "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/match/MatchManagementScreen.kt"
+      ],
+      "reason": "Implement ownership-tracked foreground FLAG_KEEP_SCREEN_ON lifecycle coordination in MainActivity and SniperHudRoute, route cold launches to the configured start screen while preserving explicit deep-link precedence, and anchor rootDestination/drawer navigation across all 7 main feature screens.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "application-selection",
+        "manual-review"
+      ],
+      "application": {
+        "rationale": "Verified via MainActivityViewModelTest (14 tests), MainActivityLaunchRoutingTest (9 Robolectric activity/Compose tests covering all 7 root screens, deep-link overrides, FLAG_KEEP_SCREEN_ON pause/resume ownership, and SniperHudRoute transitions), SniperHudRuntimeEffectsTest (3 tests), HitFactorRouteReentryTest (12 tests), AppModuleKoinTest, AppModuleRuntimeGraphTest, SniperViewModelTest, MatchManagementViewModelTest, :app:lintDebug, :feature:sniper:impl:lintDebug, :app:compileDebugAndroidTestKotlin, and verify_module_boundaries.ps1. On-device androidTest and OS intent/wake-lock behavior remain NOT_RUN (no device attached).",
+        "named_tests": [
+          "MainActivityViewModelTest",
+          "MainActivityLaunchRoutingTest",
+          "SniperHudRuntimeEffectsTest",
+          "HitFactorRouteReentryTest",
+          "AppModuleKoinTest",
+          "AppModuleRuntimeGraphTest",
+          "SniperViewModelTest",
+          "MatchManagementViewModelTest"
+        ],
+        "scenarios": [
+          "MainActivityLaunchRoutingTest (9 Robolectric tests: 7 root destinations, delayed DataStore load, deep-link precedence, FLAG_KEEP_SCREEN_ON + SniperHudRoute pause/resume/back)",
+          "MainActivityViewModelTest (14 tests) and SniperHudRuntimeEffectsTest (3 tests)",
+          "./gradlew :app:lintDebug :feature:sniper:impl:lintDebug :app:compileDebugAndroidTestKotlin",
+          "verify_module_boundaries.ps1 and AppModuleKoinTest / AppModuleRuntimeGraphTest",
+          "NOT_RUN: On-device androidTest instrumentation, OS adb am start deep-link delivery, and hardware screen-timeout suppression (no Android device/emulator attached)"
+        ]
+      },
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "docs/features/settings-prefs.md",
+        "docs/architecture/ui-navigation.md",
+        "docs/architecture/mvi-architecture.md"
+      ],
+      "reason": "Sync OKF feature and architecture contracts for 5-section Settings organization, foreground keepScreenOn coordination, and AppStartScreen cold-launch routing / rootDestination anchoring.",
       "checks": [
         "contract-review",
         "docs",
@@ -56,7 +157,7 @@
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Update comparison_base to merged master (f23d3226) and classify all Phase 3 task-owned files across disjoint groups.",
+      "reason": "Set comparison_base to origin/master (5e0dc98479eb0cdf48c95948ff66d99d6c275bce) and classify all 110 worktree candidate paths across disjoint groups.",
       "checks": [
         "manual-review"
       ],

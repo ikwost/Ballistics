@@ -376,7 +376,6 @@
     <string name="settings_title">සැකසීම්</string>
     <string name="settings_category_appearance">පෙනුම සහ භාෂාව</string>
     <string name="settings_category_units">මිනුම් ඒකක පද්ධතිය</string>
-    <string name="settings_category_top_bar">ඉහළ තීරු කෙටිමං</string>
     <string name="settings_category_canvas">ඉලක්ක කැන්වස් සහ දෘශ්‍ය විලාසය</string>
     <string name="settings_category_export">අපනයනය සහ බෙදාගැනීම</string>
     <string name="settings_category_system">පද්ධතිය සහ දත්ත</string>
@@ -1229,4 +1228,27 @@
     <string name="sniper_empty_solution_hint">දත්ත ගණනයට පැතිකඩක් තෝරන්න හෝ වලංගු දුරක් ඇතුළත් කරන්න.</string>
     <string name="action_retry">නැවත උත්සාහ කරන්න</string>
     <string name="action_dismiss">වසන්න</string>
+    <string name="settings_category_navigation">ආරම්භය සහ සංචාලනය</string>
+    <string name="keep_screen_on_label">තිරය සැමවිටම සක්‍රීයව තබන්න</string>
+    <string name="keep_screen_on_desc">යෙදුම පෙරබිමේ ඇති විට තිරය නිවී යාම වළක්වයි</string>
+    <string name="start_screen_label">ප්‍රධාන ආරම්භක තිරය</string>
+    <string name="start_screen_desc">යෙදුම විවෘත කරන විට විවෘත විය යුතු විශේෂාංගය තෝරන්න</string>
+    <string name="cd_select_start_screen">ප්‍රධාන ආරම්භක තිරය තෝරන්න</string>
+    <string name="start_screen_picker_title">ප්‍රධාන ආරම්භක තිරය</string>
+    <string name="start_screen_picker_subtitle">සාමාන්‍ය යෙදුම් ආරම්භයේදී විවෘත වන විශේෂාංග තිරය තෝරන්න</string>
+    <string name="start_screen_target_desc">වෙඩි කණ්ඩායම් විශ්ලේෂණය, ඉලක්ක ක්‍රමාංකනය සහ විසරණය මැනීම</string>
+    <string name="start_screen_ballistics_desc">ගමන් මඟ පහළ වැටීම, සුළං වෙනස සහ ටරට් සැකසුම් ගණනය</string>
+    <string name="start_screen_timer_desc">ධ්වනි වෙඩි හඳුනාගැනීම, බෙදීම් කාලය සහ පුහුණු අභ්‍යාස</string>
+    <string name="start_screen_hit_factor_desc">USPSA සහ IPSC හිට් ෆැක්ටර් ලකුණු සහ විස්තර</string>
+    <string name="start_screen_sniper_desc">සජීවී කාලගුණය, රෙටිකලය සහ අදියර කාඩ්පත් සහිත උපක්‍රමික HUD</string>
+    <string name="start_screen_match_desc">තරඟ අදියර, DOPE කාඩ්පත් සහ QR බෙදාගැනීම කළමනාකරණය කරන්න</string>
+    <string name="start_screen_favorites_desc">සුරකින ලද ගිනිඅවි සහ උණ්ඩ බැලිස්ටික් පැතිකඩ</string>
+    <string name="cd_customize_top_bar">ඉහළ තීරු කෙටිමං අභිරුචිකරණය කරන්න</string>
+    <string name="settings_units_advanced_label">පාරිසරික, බැලිස්ටික් සහ HUD ඒකක</string>
+    <string name="settings_units_advanced_desc">උණ්ඩ බර, වායුගෝලය, සුළඟ, ශක්තිය සහ HUD දර්ශනය</string>
+    <string name="settings_canvas_markers_label">සලකුණු විලාස සහ වර්ණ</string>
+    <string name="settings_canvas_markers_desc">ක්‍රමාංකන, ඉලක්ක, පහර සහ MOA මධ්‍ය ලක්ෂ්‍ය පෙනුම</string>
+    <string name="settings_reset_desc">තේමාව, භාෂාව, තිරය සක්‍රීයව තැබීම, ආරම්භක තිරය, ඒකක, කෙටිමං සහ කැන්වස් මනාප පෙරනිමි වෙත ප්‍රතිසාධනය කරන්න.</string>
+    <string name="cd_expand_section">කොටස දිගහරින්න</string>
+    <string name="cd_collapse_section">කොටස හකුළන්න</string>
 </resources>

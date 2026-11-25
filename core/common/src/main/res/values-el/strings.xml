@@ -367,7 +367,6 @@
     <string name="settings_title">Ρυθμίσεις</string>
     <string name="settings_category_appearance">Εμφάνιση &amp; Γλώσσα</string>
     <string name="settings_category_units">Σύστημα Μονάδων Μέτρησης</string>
-    <string name="settings_category_top_bar">Συντομεύσεις Άνω Γραμμής</string>
     <string name="settings_category_canvas">Καμβάς Στόχου &amp; Οπτικό Στυλ</string>
     <string name="settings_category_export">Εξαγωγή &amp; Κοινοποίηση</string>
     <string name="settings_category_system">Σύστημα &amp; Δεδομένα</string>
@@ -1220,4 +1219,27 @@
     <string name="sniper_empty_solution_hint">Επιλέξτε προφίλ ή εισαγάγετε έγκυρη απόσταση για υπολογισμό.</string>
     <string name="action_retry">Επανάληψη</string>
     <string name="action_dismiss">Απόρριψη</string>
+    <string name="settings_category_navigation">Εκκίνηση &amp; Πλοήγηση</string>
+    <string name="keep_screen_on_label">Διατήρηση οθόνης πάντα ενεργής</string>
+    <string name="keep_screen_on_desc">Αποτρέπει το σβήσιμο της οθόνης όσο η εφαρμογή είναι στο προσκήνιο</string>
+    <string name="start_screen_label">Κύρια οθόνη εκκίνησης</string>
+    <string name="start_screen_desc">Επιλέξτε ποια λειτουργία ανοίγει κατά την εκκίνηση της εφαρμογής</string>
+    <string name="cd_select_start_screen">Επιλογή κύριας οθόνης εκκίνησης</string>
+    <string name="start_screen_picker_title">Κύρια οθόνη εκκίνησης</string>
+    <string name="start_screen_picker_subtitle">Επιλέξτε την οθόνη που ανοίγει στην κανονική εκκίνηση</string>
+    <string name="start_screen_target_desc">Ανάλυση ομάδων βολών, βαθμονόμηση στόχων και μέτρηση διασποράς</string>
+    <string name="start_screen_ballistics_desc">Υπολογισμός πτώσης τροχιάς, εκτροπής ανέμου και κλικ</string>
+    <string name="start_screen_timer_desc">Ακουστική ανίχνευση βολών, χρόνοι split και ασκήσεις</string>
+    <string name="start_screen_hit_factor_desc">Βαθμολογία και ανάλυση Hit Factor USPSA και IPSC</string>
+    <string name="start_screen_sniper_desc">Τακτικό HUD με ζωντανό καιρό, σταυρόνημα και κάρτες σταδίων</string>
+    <string name="start_screen_match_desc">Διαχείριση σταδίων αγώνα, καρτών DOPE και κοινής χρήσης QR</string>
+    <string name="start_screen_favorites_desc">Αποθηκευμένα βαλλιστικά προφίλ όπλων και πυρομαχικών</string>
+    <string name="cd_customize_top_bar">Προσαρμογή συντομεύσεων άνω μπάρας</string>
+    <string name="settings_units_advanced_label">Μονάδες περιβάλλοντος, βαλλιστικής &amp; HUD</string>
+    <string name="settings_units_advanced_desc">Βάρος βλήματος, ατμόσφαιρα, άνεμος, ενέργεια και προβολή HUD</string>
+    <string name="settings_canvas_markers_label">Στυλ &amp; χρώματα δεικτών</string>
+    <string name="settings_canvas_markers_desc">Εμφάνιση δεικτών βαθμονόμησης, σκόπευσης, πρόσκρουσης και MOA</string>
+    <string name="settings_reset_desc">Επαναφέρει θέμα, γλώσσα, ενεργή οθόνη, οθόνη εκκίνησης, μονάδες, συντομεύσεις και προτιμήσεις καμβά στις εργοστασιακές τιμές.</string>
+    <string name="cd_expand_section">Ανάπτυξη ενότητας</string>
+    <string name="cd_collapse_section">Σύμπτυξη ενότητας</string>
 </resources>

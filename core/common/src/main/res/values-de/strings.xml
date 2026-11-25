@@ -339,7 +339,6 @@
     <string name="settings_title">Einstellungen</string>
     <string name="settings_category_appearance">Erscheinungsbild &amp; Sprache</string>
     <string name="settings_category_units">Maßeinheitensystem</string>
-    <string name="settings_category_top_bar">Symbole der oberen Leiste</string>
     <string name="settings_category_canvas">Zielscheiben-Ansicht &amp; Stil</string>
     <string name="settings_category_export">Export &amp; Teilen</string>
     <string name="settings_category_system">System &amp; Daten</string>
@@ -1228,4 +1227,27 @@
     <string name="sniper_empty_solution_hint">Wählen Sie ein Profil oder geben Sie eine gültige Distanz ein.</string>
     <string name="action_retry">Erneut versuchen</string>
     <string name="action_dismiss">Schließen</string>
+    <string name="settings_category_navigation">Start &amp; Navigation</string>
+    <string name="keep_screen_on_label">Bildschirm immer eingeschaltet lassen</string>
+    <string name="keep_screen_on_desc">Verhindert das Ausschalten des Bildschirms im Vordergrund</string>
+    <string name="start_screen_label">Haupt-Startbildschirm</string>
+    <string name="start_screen_desc">Festlegen, welche Funktion beim App-Start geöffnet wird</string>
+    <string name="cd_select_start_screen">Haupt-Startbildschirm auswählen</string>
+    <string name="start_screen_picker_title">Haupt-Startbildschirm</string>
+    <string name="start_screen_picker_subtitle">Wählen Sie den Bildschirm für den normalen App-Start</string>
+    <string name="start_screen_target_desc">Schussgruppen analysieren, Ziele kalibrieren und Streukreis messen</string>
+    <string name="start_screen_ballistics_desc">Geschossabfall, Winddrift und Turmklicks berechnen</string>
+    <string name="start_screen_timer_desc">Akustische Schusserkennung, Split-Zeiten und Schießübungen</string>
+    <string name="start_screen_hit_factor_desc">USPSA- und IPSC-Hit-Faktor-Auswertung</string>
+    <string name="start_screen_sniper_desc">Taktisches HUD mit Live-Wetter, Absehen und Stage-Karten</string>
+    <string name="start_screen_match_desc">Match-Stages, DOPE-Karten und QR-Freigabe verwalten</string>
+    <string name="start_screen_favorites_desc">Gespeicherte Waffen- und Munitionsprofile</string>
+    <string name="cd_customize_top_bar">Verknüpfungen der oberen Leiste anpassen</string>
+    <string name="settings_units_advanced_label">Umwelt-, Ballistik- &amp; HUD-Einheiten</string>
+    <string name="settings_units_advanced_desc">Geschossgewicht, Atmosphäre, Wind, Energie und HUD-Haltepunkte</string>
+    <string name="settings_canvas_markers_label">Markierungsstile &amp; Farben</string>
+    <string name="settings_canvas_markers_desc">Darstellung von Kalibrierung, Haltepunkt, Treffer und MOA-Zentrum</string>
+    <string name="settings_reset_desc">Stellt Design, Sprache, Dauer-Display, Startbildschirm, Einheiten, Leisten-Verknüpfungen und Leinwand-Optionen zurück.</string>
+    <string name="cd_expand_section">Bereich ausklappen</string>
+    <string name="cd_collapse_section">Bereich einklappen</string>
 </resources>

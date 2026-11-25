@@ -367,7 +367,6 @@
     <string name="settings_title">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
     <string name="settings_category_appearance">ಗೋಚರತೆ ಮತ್ತು ಭಾಷೆ</string>
     <string name="settings_category_units">ಮಾಪನ ಘಟಕ ವ್ಯವಸ್ಥೆ</string>
-    <string name="settings_category_top_bar">ಟಾಪ್ ಬಾರ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು</string>
     <string name="settings_category_canvas">ಟಾರ್ಗೆಟ್ ಕ್ಯಾನ್ವಾಸ್ ಮತ್ತು ದೃಶ್ಯ ಶೈಲಿ</string>
     <string name="settings_category_export">ರಫ್ತು ಮತ್ತು ಹಂಚಿಕೆ</string>
     <string name="settings_category_system">ಸಿಸ್ಟಮ್ ಮತ್ತು ಡೇಟಾ</string>
@@ -1212,4 +1211,27 @@
     <string name="sniper_empty_solution_hint">ಡೇಟಾ ಲೆಕ್ಕಹಾಕಲು ಪ್ರೊಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಮಾನ್ಯ ದೂರವನ್ನು ನಮೂದಿಸಿ.</string>
     <string name="action_retry">ಮರುಪ್ರಯತ್ನಿಸಿ</string>
     <string name="action_dismiss">ವಜಾಗೊಳಿಸಿ</string>
+    <string name="settings_category_navigation">ಪ್ರಾರಂಭ ಮತ್ತು ನ್ಯಾವಿಗೇಷನ್</string>
+    <string name="keep_screen_on_label">ಪರದೆಯನ್ನು ಯಾವಾಗಲೂ ಆನ್ ಆಗಿ ಇರಿಸಿ</string>
+    <string name="keep_screen_on_desc">ಆ್ಯಪ್ ಮುನ್ನೆಲೆಯಲ್ಲಿರುವಾಗ ಪರದೆ ಆಫ್ ಆಗುವುದನ್ನು ತಡೆಯಿರಿ</string>
+    <string name="start_screen_label">ಮುಖ್ಯ ಪ್ರಾರಂಭ ಪರದೆ</string>
+    <string name="start_screen_desc">ಆ್ಯಪ್ ತೆರೆದಾಗ ಯಾವ ವೈಶಿಷ್ಟ್ಯ ತೆರೆಯಬೇಕು ಎಂಬುದನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="cd_select_start_screen">ಮುಖ್ಯ ಪ್ರಾರಂಭ ಪರದೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="start_screen_picker_title">ಮುಖ್ಯ ಪ್ರಾರಂಭ ಪರದೆ</string>
+    <string name="start_screen_picker_subtitle">ಸಾಮಾನ್ಯ ಆ್ಯಪ್ ಪ್ರಾರಂಭದಲ್ಲಿ ತೆರೆಯುವ ವೈಶಿಷ್ಟ್ಯ ಪರದೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="start_screen_target_desc">ಶಾಟ್ ಗುಂಪುಗಳ ವಿಶ್ಲೇಷಣೆ, ಗುರಿ ಕ್ಯಾಲಿಬ್ರೇಶನ್ ಮತ್ತು ಪ್ರಸರಣ ಅಳತೆ</string>
+    <string name="start_screen_ballistics_desc">ಪಥದ ಇಳಿಕೆ, ಗಾಳಿಯ ವಿಚಲನೆ ಮತ್ತು ಟರೆಟ್ ಹೊಂದಾಣಿಕೆ ಲೆಕ್ಕಾಚಾರ</string>
+    <string name="start_screen_timer_desc">ಧ್ವನಿ ಶಾಟ್ ಪತ್ತೆ, ಸ್ಪ್ಲಿಟ್ ಸಮಯ ಮತ್ತು ಶೂಟಿಂಗ್ ಅಭ್ಯಾಸಗಳು</string>
+    <string name="start_screen_hit_factor_desc">USPSA ಮತ್ತು IPSC ಹಿಟ್ ಫ್ಯಾಕ್ಟರ್ ಅಂಕ ಮತ್ತು ವಿವರ</string>
+    <string name="start_screen_sniper_desc">ನೇರ ಹವಾಮಾನ, ರೆಟಿಕಲ್ ಮತ್ತು ಸ್ಟೇಜ್ ಕಾರ್ಡ್‌ಗಳೊಂದಿಗೆ ಯುದ್ಧತಾಂತ್ರಿಕ HUD</string>
+    <string name="start_screen_match_desc">ಪಂದ್ಯದ ಹಂತಗಳು, DOPE ಕಾರ್ಡ್‌ಗಳು ಮತ್ತು QR ಹಂಚಿಕೆಯನ್ನು ನಿರ್ವಹಿಸಿ</string>
+    <string name="start_screen_favorites_desc">ಉಳಿಸಿದ ಬಂದೂಕು ಮತ್ತು ಮದ್ದುಗುಂಡು ಬ್ಯಾಲಿಸ್ಟಿಕ್ ಪ್ರೊಫೈಲ್‌ಗಳು</string>
+    <string name="cd_customize_top_bar">ಮೇಲಿನ ಬಾರ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ಕಸ್ಟಮೈಸ್ ಮಾಡಿ</string>
+    <string name="settings_units_advanced_label">ಪರಿಸರ, ಬ್ಯಾಲಿಸ್ಟಿಕ್ ಮತ್ತು HUD ಘಟಕಗಳು</string>
+    <string name="settings_units_advanced_desc">ಗುಂಡಿನ ತೂಕ, ವಾತಾವರಣ, ಗಾಳಿ, ಶಕ್ತಿ ಮತ್ತು HUD ಹೋಲ್ಡ್ ಪ್ರದರ್ಶನ</string>
+    <string name="settings_canvas_markers_label">ಗುರುತು ಶೈಲಿಗಳು ಮತ್ತು ಬಣ್ಣಗಳು</string>
+    <string name="settings_canvas_markers_desc">ಕ್ಯಾಲಿಬ್ರೇಶನ್, ಗುರಿ ಬಿಂದು, ಪರಿಣಾಮ ಮತ್ತು MOA ಕೇಂದ್ರದ ನೋಟ</string>
+    <string name="settings_reset_desc">ಥೀಮ್, ಭಾಷೆ, ಪರದೆ ಆನ್, ಪ್ರಾರಂಭ ಪರದೆ, ಘಟಕಗಳು, ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು ಮತ್ತು ಕ್ಯಾನ್ವಾಸ್ ಆಯ್ಕೆಗಳನ್ನು ಡೀಫಾಲ್ಟ್‌ಗೆ ಮರುಹೊಂದಿಸಿ.</string>
+    <string name="cd_expand_section">ವಿಭಾಗವನ್ನು ವಿಸ್ತರಿಸಿ</string>
+    <string name="cd_collapse_section">ವಿಭಾಗವನ್ನು ಕುಗ್ಗಿಸಿ</string>
 </resources>

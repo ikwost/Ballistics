@@ -367,7 +367,6 @@
     <string name="settings_title">Inställningar</string>
     <string name="settings_category_appearance">Utseende &amp; Språk</string>
     <string name="settings_category_units">Måttenhetssystem</string>
-    <string name="settings_category_top_bar">Genvägar i övre fältet</string>
     <string name="settings_category_canvas">Måltavlevy &amp; Visuell stil</string>
     <string name="settings_category_export">Exportera &amp; Dela</string>
     <string name="settings_category_system">System &amp; Data</string>
@@ -1220,4 +1219,27 @@
     <string name="sniper_empty_solution_hint">Välj en profil eller ange ett giltigt avstånd för beräkning.</string>
     <string name="action_retry">Försök igen</string>
     <string name="action_dismiss">Avfärda</string>
+    <string name="settings_category_navigation">Start och navigering</string>
+    <string name="keep_screen_on_label">Håll skärmen alltid på</string>
+    <string name="keep_screen_on_desc">Förhindrar att skärmen släcks medan appen är i förgrunden</string>
+    <string name="start_screen_label">Huvudstartskärm</string>
+    <string name="start_screen_desc">Välj vilken funktion som öppnas när appen startas</string>
+    <string name="cd_select_start_screen">Välj huvudstartskärm</string>
+    <string name="start_screen_picker_title">Huvudstartskärm</string>
+    <string name="start_screen_picker_subtitle">Välj den funktionsskärm som öppnas vid vanlig appstart</string>
+    <string name="start_screen_target_desc">Analysera träffbilder, kalibrera mål och mät spridning</string>
+    <string name="start_screen_ballistics_desc">Beräkna kulbana, vindavdrift och klickjusteringar</string>
+    <string name="start_screen_timer_desc">Akustisk skottdetektering, mellantider och skjutövningar</string>
+    <string name="start_screen_hit_factor_desc">USPSA- och IPSC-träffaktor och poängöversikt</string>
+    <string name="start_screen_sniper_desc">Taktisk HUD med liveväder, riktmedel och stagekort</string>
+    <string name="start_screen_match_desc">Hantera tävlingsstager, DOPE-kort och QR-delning</string>
+    <string name="start_screen_favorites_desc">Sparade vapen- och ammunitionsprofiler</string>
+    <string name="cd_customize_top_bar">Anpassa genvägar i toppraden</string>
+    <string name="settings_units_advanced_label">Miljö-, ballistik- och HUD-enheter</string>
+    <string name="settings_units_advanced_desc">Kulvikt, atmosfär, vind, energi och HUD-visning</string>
+    <string name="settings_canvas_markers_label">Markörstilar och färger</string>
+    <string name="settings_canvas_markers_desc">Utseende för kalibrering, riktpunkt, träff och MOA-centrum</string>
+    <string name="settings_reset_desc">Återställ tema, språk, skärm alltid på, startskärm, enheter, genvägar och arbetsyta till fabriksinställningar.</string>
+    <string name="cd_expand_section">Expandera avsnitt</string>
+    <string name="cd_collapse_section">Fäll ihop avsnitt</string>
 </resources>

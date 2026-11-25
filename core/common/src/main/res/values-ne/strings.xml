@@ -376,7 +376,6 @@
     <string name="settings_title">सेटिङहरू</string>
     <string name="settings_category_appearance">रूप र भाषा</string>
     <string name="settings_category_units">मापन एकाइ प्रणाली</string>
-    <string name="settings_category_top_bar">शीर्ष पट्टी सर्टकटहरू</string>
     <string name="settings_category_canvas">लक्षित क्यानभास र भिजुअल शैली</string>
     <string name="settings_category_export">निर्यात र साझेदारी</string>
     <string name="settings_category_system">प्रणाली र डाटा</string>
@@ -1229,4 +1228,27 @@
     <string name="sniper_empty_solution_hint">गणना गर्न प्रोफाइल छान्नुहोस् वा मान्य दूरी प्रविष्ट गर्नुहोस्।</string>
     <string name="action_retry">पुन: प्रयास गर्नुहोस्</string>
     <string name="action_dismiss">बन्द गर्नुहोस्</string>
+    <string name="settings_category_navigation">सुरुवात र नेभिगेसन</string>
+    <string name="keep_screen_on_label">स्क्रिन सधैँ अन राख्नुहोस्</string>
+    <string name="keep_screen_on_desc">एप अग्रभागमा हुँदा स्क्रिन निभ्नबाट रोक्नुहोस्</string>
+    <string name="start_screen_label">मुख्य सुरुवात स्क्रिन</string>
+    <string name="start_screen_desc">एप खोल्दा कुन सुविधा खुल्ने छनोट गर्नुहोस्</string>
+    <string name="cd_select_start_screen">मुख्य सुरुवात स्क्रिन छनोट गर्नुहोस्</string>
+    <string name="start_screen_picker_title">मुख्य सुरुवात स्क्रिन</string>
+    <string name="start_screen_picker_subtitle">सामान्य एप सुरुवातमा खुल्ने सुविधा स्क्रिन छान्नुहोस्</string>
+    <string name="start_screen_target_desc">शट समूह विश्लेषण, लक्ष्य क्यालिब्रेसन र फैलावट मापन</string>
+    <string name="start_screen_ballistics_desc">ट्र्याजेक्टोरी ड्रप, हावाको बहाव र टरेट समायोजन गणना</string>
+    <string name="start_screen_timer_desc">ध्वनि शट पहिचान, स्प्लिट समय र सुटिङ अभ्यास</string>
+    <string name="start_screen_hit_factor_desc">USPSA र IPSC हिट फ्याक्टर स्कोर र विवरण</string>
+    <string name="start_screen_sniper_desc">प्रत्यक्ष मौसम, रेटिकल र स्टेज कार्डसहितको रणनीतिक HUD</string>
+    <string name="start_screen_match_desc">म्याच स्टेज, DOPE कार्ड र QR साझेदारी व्यवस्थापन गर्नुहोस्</string>
+    <string name="start_screen_favorites_desc">सुरक्षित गरिएका हतियार र गोलीगठ्ठा प्रोफाइलहरू</string>
+    <string name="cd_customize_top_bar">शीर्ष बार सर्टकट अनुकूलन गर्नुहोस्</string>
+    <string name="settings_units_advanced_label">वातावरण, ब्यालिस्टिक र HUD एकाइहरू</string>
+    <string name="settings_units_advanced_desc">गोलीको तौल, वायुमण्डल, हावा, ऊर्जा र HUD होल्ड प्रदर्शन</string>
+    <string name="settings_canvas_markers_label">मार्कर शैली र रङहरू</string>
+    <string name="settings_canvas_markers_desc">क्यालिब्रेसन, लक्ष्य बिन्दु, प्रहार र MOA केन्द्रको रूप</string>
+    <string name="settings_reset_desc">थिम, भाषा, स्क्रिन अन राख्ने, सुरुवात स्क्रिन, एकाइ, सर्टकट र क्यानभास सेटिङहरू पूर्वनिर्धारितमा फर्काउनुहोस्।</string>
+    <string name="cd_expand_section">खण्ड विस्तार गर्नुहोस्</string>
+    <string name="cd_collapse_section">खण्ड संकुचन गर्नुहोस्</string>
 </resources>

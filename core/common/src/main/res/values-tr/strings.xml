@@ -339,7 +339,6 @@
     <string name="settings_title">Ayarlar</string>
     <string name="settings_category_appearance">Görünüm ve Dil</string>
     <string name="settings_category_units">Ölçüm Birimi Sistemi</string>
-    <string name="settings_category_top_bar">Üst Çubuk Kısayolları</string>
     <string name="settings_category_canvas">Hedef Tuvali ve Görsel Stil</string>
     <string name="settings_category_export">Dışa Aktarma ve Paylaşma</string>
     <string name="settings_category_system">Sistem ve Veri</string>
@@ -1228,4 +1227,27 @@
     <string name="sniper_empty_solution_hint">Hesaplama için bir profil seçin veya geçerli bir mesafe girin.</string>
     <string name="action_retry">Tekrar dene</string>
     <string name="action_dismiss">Kapat</string>
+    <string name="settings_category_navigation">Başlangıç ve Gezinme</string>
+    <string name="keep_screen_on_label">Ekranı Her Zaman Açık Tut</string>
+    <string name="keep_screen_on_desc">Uygulama ön plandayken ekranın kapanmasını önler</string>
+    <string name="start_screen_label">Ana Başlangıç Ekranı</string>
+    <string name="start_screen_desc">Uygulama açıldığında hangi özelliğin açılacağını seçin</string>
+    <string name="cd_select_start_screen">Ana başlangıç ekranını seç</string>
+    <string name="start_screen_picker_title">Ana Başlangıç Ekranı</string>
+    <string name="start_screen_picker_subtitle">Normal uygulama başlatmada açılacak özellik ekranını seçin</string>
+    <string name="start_screen_target_desc">Atış gruplarını analiz edin, hedefleri kalibre edin ve dağılımı ölçün</string>
+    <string name="start_screen_ballistics_desc">Yörünge düşüşünü, rüzgar sapmasını ve taret kliklerini hesaplayın</string>
+    <string name="start_screen_timer_desc">Akustik atış algılama, ara süreler ve atış antrenmanları</string>
+    <string name="start_screen_hit_factor_desc">USPSA ve IPSC isabet faktörü puanlama ve dökümü</string>
+    <string name="start_screen_sniper_desc">Canlı hava durumu, artı kıl ve etap kartlarıyla taktik HUD</string>
+    <string name="start_screen_match_desc">Yarışma etaplarını, DOPE kartlarını ve QR paylaşımını yönetin</string>
+    <string name="start_screen_favorites_desc">Kayıtlı silah ve mühimmat balistik profilleri</string>
+    <string name="cd_customize_top_bar">Üst çubuk kısayollarını özelleştir</string>
+    <string name="settings_units_advanced_label">Çevre, Balistik ve HUD Birimleri</string>
+    <string name="settings_units_advanced_desc">Mermi ağırlığı, atmosfer, rüzgar, enerji ve HUD düzeltme görünümü</string>
+    <string name="settings_canvas_markers_label">İşaretçi Stilleri ve Renkler</string>
+    <string name="settings_canvas_markers_desc">Kalibrasyon, nişan noktası, vuruş ve MOA merkezi görünümü</string>
+    <string name="settings_reset_desc">Temayı, dili, ekranı açık tutmayı, başlangıç ekranını, birimleri, kısayolları ve tuval tercihlerini fabrika ayarlarına döndürür.</string>
+    <string name="cd_expand_section">Bölümü genişlet</string>
+    <string name="cd_collapse_section">Bölümü daralt</string>
 </resources>

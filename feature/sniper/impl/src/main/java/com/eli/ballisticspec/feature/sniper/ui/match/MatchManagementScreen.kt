@@ -39,9 +39,10 @@ import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun MatchManagementScreen(
-    onNavigateBack: () -> Unit,
+    onNavigateBack: (() -> Unit)?,
     onLoadStageIntoSniperHud: (List<TargetEntry>) -> Unit,
     modifier: Modifier = Modifier,
+    onOpenDrawer: (() -> Unit)? = null,
     viewModel: MatchManagementViewModel = koinViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -59,7 +60,8 @@ fun MatchManagementScreen(
                 ClipData.newPlainText(clipboardLabel, payload)
             )
         },
-        modifier = modifier
+        modifier = modifier,
+        onOpenDrawer = onOpenDrawer
     )
 }
 
@@ -67,16 +69,18 @@ fun MatchManagementScreen(
 internal fun MatchManagementContent(
     state: MatchManagementUiState,
     onAction: (MatchManagementUiAction) -> Unit,
-    onNavigateBack: () -> Unit,
+    onNavigateBack: (() -> Unit)?,
     onLoadStageIntoSniperHud: (List<TargetEntry>) -> Unit,
     onCopyExportPayload: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenDrawer: (() -> Unit)? = null
 ) {
     BallisticBackground(modifier = modifier) {
         Column(modifier = Modifier.fillMaxSize()) {
             BallisticSpecTopAppBar(
                 title = stringResource(R.string.match_management_title),
                 onBackClick = onNavigateBack,
+                onOpenDrawer = onOpenDrawer,
                 actions = {
                     BallisticSpecIconButton(
                         icon = Icons.Default.QrCodeScanner,
