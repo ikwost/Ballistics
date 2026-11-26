@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">ገጽታን፣ ቋንቋን፣ ማያ ገጽ ክፍት ማቆየትን፣ መነሻ ማያ ገጽን፣ መለኪያዎችን እና የሸራ ምርጫዎችን ወደ ፋብሪካ ነባሪ ይመልሱ።</string>
     <string name="cd_expand_section">ክፍሉን ዘርጋ</string>
     <string name="cd_collapse_section">ክፍሉን ሰብስብ</string>
+    <string name="shot_timer_alarm_volume_warning">የማንቂያ ድምጽ ድምጸ-ከል ተደርጓል ወይም ዝቅተኛ ነው። የመጀመሪያው ድምጽ እንዲሰማ የማንቂያ ድምጽን ከፍ ያድርጉ።</string>
+    <string name="shot_timer_speaker_routing_fallback">ድምጹን ወደ ስልኩ ድምጽ ማጉያ ማስተላለፍ አልተቻለም፤ ነባሪ የድምጽ ውጤት ጥቅም ላይ ውሏል።</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">የልምምድ ሰዓት</string>
+    <string name="shot_timer_timing_desc">የተካተተ የልምምድ ሰዓት ይምረጡ ወይም የፓር ድምፅ እና ራስ-ሰር ማቆሚያ ገደብ ያብጁ።</string>
+    <string name="shot_timer_timing_mode_builtin">የተካተተ</string>
+    <string name="shot_timer_timing_mode_custom">ብጁ</string>
+    <string name="shot_timer_time_limit_label">ራስ-ሰር ማቆሚያ ገደብ (ሰከንድ)</string>
+    <string name="shot_timer_time_limit_presets">ፈጣን የጊዜ ገደቦች</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sሰ ገደብ</string>
+    <string name="shot_timer_timing_builtin_par_format">የፓር ድምፅ፦ %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">ራስ-ሰር ማቆሚያ ገደብ፦ %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">ራስ-ሰር ማቆሚያ ገደብ የ+0.30ሰ ፓር እፎይታ/ትርፍ ጊዜ መስኮትን ይቆርጣል።</string>
+    <string name="shot_timer_timing_conflict_fix">ገደብን ወደ Par + 1.0s አዘጋጅ</string>
+    <string name="shot_timer_par_limit_summary_format"> • ፓር፦ %1$s (%2$s ገደብ)</string>
 </resources>

@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">Restaura el tema, idioma, pantalla encesa, pantalla d’inici, unitats, dreceres i preferències del llenç als valors de fàbrica.</string>
     <string name="cd_expand_section">Desplega la secció</string>
     <string name="cd_collapse_section">Replega la secció</string>
+    <string name="shot_timer_alarm_volume_warning">El volum de l\'alarma està silenciat o baix. Puja el volum de l\'alarma perquè el xiulet d\'inici sigui audible.</string>
+    <string name="shot_timer_speaker_routing_fallback">No s\'ha pogut dirigir el xiulet a l\'altaveu del telèfon; s\'utilitza la sortida d\'àudio predeterminada.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Temporització de l\'exercici</string>
+    <string name="shot_timer_timing_desc">Tria la temporització integrada o personalitza el xiulet par i el límit d\'aturada automàtica.</string>
+    <string name="shot_timer_timing_mode_builtin">Integrada</string>
+    <string name="shot_timer_timing_mode_custom">Personalitzada</string>
+    <string name="shot_timer_time_limit_label">Límit d\'aturada automàtica (s)</string>
+    <string name="shot_timer_time_limit_presets">Límits ràpids</string>
+    <string name="shot_timer_time_limit_chip_format">límit %1$ss</string>
+    <string name="shot_timer_timing_builtin_par_format">Xiulet Par: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Límit automàtic: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">El límit automàtic talla la finestra de gràcia/temps extra de +0.30s.</string>
+    <string name="shot_timer_timing_conflict_fix">Fixa el límit a Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (límit %2$s)</string>
 </resources>

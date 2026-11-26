@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">Mavzu, til, ekran yoniqligi, boshlash ekrani, birliklar, yorliqlar va kanvas sozlamalarini zavod holatiga qaytaradi.</string>
     <string name="cd_expand_section">Bo‘limni yoyish</string>
     <string name="cd_collapse_section">Bo‘limni yig‘ish</string>
+    <string name="shot_timer_alarm_volume_warning">Budilnik ovozi o‘chirilgan yoki past. Boshlash signali eshitilishi uchun budilnik ovozini ko‘taring.</string>
+    <string name="shot_timer_speaker_routing_fallback">Signalni telefon karnayiga yo‘naltirib bo‘lmadi; standart audio chiqish ishlatilmoqda.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Mashq vaqti</string>
+    <string name="shot_timer_timing_desc">Oʻrnatilgan mashq vaqtini tanlang yoki par signalini va avtomatik toʻxtash chegarasini sozlang.</string>
+    <string name="shot_timer_timing_mode_builtin">Oʻrnatilgan</string>
+    <string name="shot_timer_timing_mode_custom">Maxsus</string>
+    <string name="shot_timer_time_limit_label">Avtomatik toʻxtash chegarasi (son)</string>
+    <string name="shot_timer_time_limit_presets">Tezkor vaqt chegaralari</string>
+    <string name="shot_timer_time_limit_chip_format">%1$ss chegara</string>
+    <string name="shot_timer_timing_builtin_par_format">Par signali: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Avto-toʻxtash chegarasi: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Avto-toʻxtash chegarasi +0.30s par imtiyoz/ortiqcha vaqt oynasini kesadi.</string>
+    <string name="shot_timer_timing_conflict_fix">Chegarani Par + 1.0s qilish</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (%2$s chegara)</string>
 </resources>

@@ -19,7 +19,8 @@ class FormatShotTimerReportUseCase {
         bestSplitMs: Long = 0L,
         avgSplitMs: Long = 0L,
         parTimeMillis: Long? = null,
-        splits: List<ShotRecord> = emptyList()
+        splits: List<ShotRecord> = emptyList(),
+        stageTimeLimitMillis: Long? = null
     ): String {
         val sb = StringBuilder()
         sb.appendLine("ðŸŽ¯ BallisticSpec Shot Timer Report")
@@ -42,6 +43,10 @@ class FormatShotTimerReportUseCase {
         if (parTimeMillis != null) {
             val parSec = String.format(Locale.US, "%.2fs", parTimeMillis / 1000.0)
             sb.appendLine("Par Time: $parSec")
+        }
+        if (stageTimeLimitMillis != null) {
+            val limitSec = String.format(Locale.US, "%.2fs", stageTimeLimitMillis / 1000.0)
+            sb.appendLine("Time Limit: $limitSec")
         }
         sb.appendLine("\nSplits Breakdown:")
         splits.forEach { shot ->

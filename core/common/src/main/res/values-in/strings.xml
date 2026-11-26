@@ -1243,4 +1243,19 @@
     <string name="settings_reset_desc">Pulihkan tema, bahasa, layar tetap menyala, layar awal, unit, pintasan, dan preferensi kanvas ke setelan pabrik.</string>
     <string name="cd_expand_section">Perluas bagian</string>
     <string name="cd_collapse_section">Ciutkan bagian</string>
+    <string name="shot_timer_alarm_volume_warning">Volume alarm dibisukan atau rendah. Naikkan volume alarm agar bunyi bip mulai terdengar jelas.</string>
+    <string name="shot_timer_speaker_routing_fallback">Tidak dapat mengarahkan buzzer ke speaker ponsel; menggunakan output audio bawaan.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Waktu Latihan</string>
+    <string name="shot_timer_timing_desc">Pilih waktu latihan bawaan atau sesuaikan bunyi par dan batas waktu berhenti otomatis.</string>
+    <string name="shot_timer_timing_mode_builtin">Bawaan</string>
+    <string name="shot_timer_timing_mode_custom">Kustom</string>
+    <string name="shot_timer_time_limit_label">Batas Waktu Berhenti Otomatis (dtk)</string>
+    <string name="shot_timer_time_limit_presets">Batas Waktu Cepat</string>
+    <string name="shot_timer_time_limit_chip_format">batas %1$ss</string>
+    <string name="shot_timer_timing_builtin_par_format">Bunyi Par: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Batas Berhenti Otomatis: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Batas berhenti otomatis memotong jendela tenggang/lembur +0.30dtk.</string>
+    <string name="shot_timer_timing_conflict_fix">Atur Batas ke Par + 1.0dtk</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (batas %2$s)</string>
 </resources>

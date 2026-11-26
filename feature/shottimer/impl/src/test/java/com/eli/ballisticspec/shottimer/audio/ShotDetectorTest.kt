@@ -27,9 +27,44 @@ class ShotDetectorTest {
         }
     }
 
-    private fun createGunshotChunk(): FloatArray {
-        return FloatArray(256) { i ->
-            if (i % 2 == 0) 1.0f else -1.0f
+    private fun nWaveSample(
+        k: Int,
+        baseline: Float = 0f,
+        positiveSamples: Int = 12,
+        rarefactionSamples: Int = 20,
+        peakAmplitude: Float = 1.0f,
+        rarefactionRatio: Float = 0.65f
+    ): Float = when {
+        k < 0 -> baseline
+        k < positiveSamples ->
+            (peakAmplitude * kotlin.math.cos((kotlin.math.PI / 2.0) * (k.toDouble() / positiveSamples))).toFloat()
+        k < positiveSamples + rarefactionSamples -> {
+            val rIdx = k - positiveSamples + 1
+            (-rarefactionRatio * peakAmplitude *
+                kotlin.math.sin(kotlin.math.PI * (rIdx.toDouble() / (rarefactionSamples + 1)))).toFloat()
+        }
+        else -> baseline
+    }
+
+    private fun createGunshotChunk(
+        onsetIndex: Int = 0,
+        baseline: Float = 0f,
+        tailBaseline: Float = baseline,
+        positiveSamples: Int = 12,
+        rarefactionSamples: Int = 20,
+        peakAmplitude: Float = 1.0f
+    ): FloatArray = FloatArray(256) { i ->
+        when {
+            i < onsetIndex -> baseline
+            i < onsetIndex + positiveSamples + rarefactionSamples ->
+                nWaveSample(
+                    k = i - onsetIndex,
+                    baseline = baseline,
+                    positiveSamples = positiveSamples,
+                    rarefactionSamples = rarefactionSamples,
+                    peakAmplitude = peakAmplitude
+                )
+            else -> tailBaseline
         }
     }
 
@@ -50,9 +85,7 @@ class ShotDetectorTest {
         val events = mutableListOf<ShotDetectionEvent>()
         val job = launch { detector.shotEvents.collect { events += it } }
         try {
-            val chunk = FloatArray(256) { index ->
-                if (index < 96) 0f else if (index % 2 == 0) 1f else -1f
-            }
+            val chunk = createGunshotChunk(onsetIndex = 96)
             detector.processChunk(chunk, chunk.size, chunkStart, 48_000)
             assertEquals(1, events.size)
             assertEquals(chunkStart + 96L * 1_000_000_000L / 48_000L, events.single().timestampNanos)
@@ -69,16 +102,12 @@ class ShotDetectorTest {
         val job = launch { detector.shotEvents.collect { events += it } }
         try {
             detector.armDetection(gate)
-            val earlyOnly = FloatArray(256) { index ->
-                if (index in 0..31) { if (index % 2 == 0) 1f else -1f } else 0f
-            }
+            val earlyOnly = createGunshotChunk(onsetIndex = 0)
             detector.processChunk(earlyOnly, earlyOnly.size, chunkStart, 48_000)
             assertEquals(0, events.size)
 
             detector.armDetection(gate)
-            val atBoundary = FloatArray(256) { index ->
-                if (index < 48) 0f else if (index % 2 == 0) 1f else -1f
-            }
+            val atBoundary = createGunshotChunk(onsetIndex = 48)
             detector.processChunk(atBoundary, atBoundary.size, chunkStart, 48_000)
             assertEquals(1, events.size)
             assertEquals(gate, events.single().timestampNanos)
@@ -166,9 +195,7 @@ class ShotDetectorTest {
         val events = mutableListOf<ShotDetectionEvent>()
         val job = launch { detector.shotEvents.collect { events += it } }
         try {
-            val chunk = FloatArray(256) { index ->
-                if (index < 96) 0f else if (index % 2 == 0) 1f else -1f
-            }
+            val chunk = createGunshotChunk(onsetIndex = 96)
             detector.processChunk(chunk, chunk.size, chunkStart, 48_000)
             assertEquals(1, events.size)
             assertEquals(chunkStart + 2_000_000L, events.single().timestampNanos)
@@ -184,9 +211,7 @@ class ShotDetectorTest {
         val events = mutableListOf<ShotDetectionEvent>()
         val job = launch { detector.shotEvents.collect { events += it } }
         try {
-            val straddlingBurst = FloatArray(256) { index ->
-                if (index < 24) 0f else if (index % 2 == 0) 1f else -1f
-            }
+            val straddlingBurst = createGunshotChunk(onsetIndex = 24, positiveSamples = 16, rarefactionSamples = 24)
             detector.processChunk(straddlingBurst, straddlingBurst.size, chunkStart, 48_000)
             assertEquals(0, events.size)
         } finally {
@@ -202,9 +227,7 @@ class ShotDetectorTest {
         val events = mutableListOf<ShotDetectionEvent>()
         val job = launch { detector.shotEvents.collect { events += it } }
         try {
-            val straddlingBurst = FloatArray(256) { index ->
-                if (index < 24) 0f else if (index % 2 == 0) 1f else -1f
-            }
+            val straddlingBurst = createGunshotChunk(onsetIndex = 24, positiveSamples = 16, rarefactionSamples = 24)
             detector.processChunk(straddlingBurst, straddlingBurst.size, chunkStart, 48_000)
             assertEquals(0, events.size)
         } finally {
@@ -219,9 +242,7 @@ class ShotDetectorTest {
         val events = mutableListOf<ShotDetectionEvent>()
         val job = launch { detector.shotEvents.collect { events += it } }
         try {
-            val burst = FloatArray(256) { index ->
-                if (index < 24) 0f else if (index % 2 == 0) 1f else -1f
-            }
+            val burst = createGunshotChunk(onsetIndex = 24, positiveSamples = 16, rarefactionSamples = 24)
             val beforeGate = burst.copyOfRange(0, 48)
             val afterGate = burst.copyOfRange(48, 256)
             detector.processChunk(beforeGate, beforeGate.size, chunkStart, 48_000)
@@ -240,9 +261,7 @@ class ShotDetectorTest {
         val events = mutableListOf<ShotDetectionEvent>()
         val job = launch { detector.shotEvents.collect { events += it } }
         try {
-            val burst = FloatArray(256) { index ->
-                if (index < 24) 0f else if (index % 2 == 0) 1f else -1f
-            }
+            val burst = createGunshotChunk(onsetIndex = 24, positiveSamples = 16, rarefactionSamples = 24)
             val beforeGate = burst.copyOfRange(0, 48)
             val afterGate = burst.copyOfRange(48, 256)
             detector.processChunk(beforeGate, beforeGate.size, chunkStart, 48_000)
@@ -257,9 +276,7 @@ class ShotDetectorTest {
     fun liveCandidateSpanningChunksMatchesUnsplitSampleTimestamp() = runTest(UnconfinedTestDispatcher()) {
         val chunkStart = 1_000_000_000L
         val gate = chunkStart + 1_000_000L
-        val waveform = FloatArray(256) { index ->
-            if (index < 96) 0f else if (index % 2 == 0) 1f else -1f
-        }
+        val waveform = createGunshotChunk(onsetIndex = 96)
         detector.armDetection(gate)
         val split = ShotDetector().apply {
             sensitivityThreshold = .8f
@@ -335,15 +352,11 @@ class ShotDetectorTest {
         val events = mutableListOf<ShotDetectionEvent>()
         val job = launch { detector.shotEvents.collect { events += it } }
         try {
-            val first = FloatArray(256) { index ->
-                if (index < 240) 0f else if (index % 2 == 0) 1f else -1f
-            }
+            val first = createGunshotChunk(onsetIndex = 240)
             detector.processChunk(first, first.size, chunkStart, 48_000)
             assertEquals(0, events.size)
             detector.pauseDetectionUntil(nextStart + 1_000_000L)
-            val next = FloatArray(256) { index ->
-                if (index < 48) { if (index % 2 == 0) 1f else -1f } else 0f
-            }
+            val next = FloatArray(256) { index -> if (index < 16) nWaveSample(index + 16) else 0f }
             detector.processChunk(next, next.size, nextStart, 48_000)
             assertEquals(0, events.size)
         } finally {
@@ -359,12 +372,8 @@ class ShotDetectorTest {
         val events = mutableListOf<ShotDetectionEvent>()
         val job = launch { detector.shotEvents.collect { events += it } }
         try {
-            val first = FloatArray(256) { index ->
-                if (index < 240) 0f else if (index % 2 == 0) 1f else -1f
-            }
-            val continuing = FloatArray(256) { index ->
-                if (index < 32) { if (index % 2 == 0) 1f else -1f } else 0f
-            }
+            val first = createGunshotChunk(onsetIndex = 240)
+            val continuing = FloatArray(256) { index -> if (index < 16) nWaveSample(index + 16) else 0f }
             detector.processChunk(first, first.size, chunkStart, 48_000)
             assertEquals(0, events.size)
             detector.pauseDetectionUntil(nextStart)
@@ -494,12 +503,18 @@ class ShotDetectorTest {
 
         val baseNanoTime = 1_000_000_000L
         val shotChunk = createGunshotChunk()
+        val quietChunk = FloatArray(256)
 
         // Shot 1 at t = 0ms
         detector.processChunk(shotChunk, shotChunk.size, baseNanoTime, 48000)
         assertEquals(1, events.size)
 
-        // Shot 2 at t = 120ms (after 100ms lockout)
+        // Continuous quiet PCM after 100ms lockout settles DECAYING -> ARMED before Shot 2
+        for (stepMs in listOf(100L, 106L, 112L)) {
+            detector.processChunk(quietChunk, quietChunk.size, baseNanoTime + stepMs * 1_000_000L, 48000)
+        }
+
+        // Shot 2 at t = 120ms (after 100ms lockout + envelope decay)
         val shot2NanoTime = baseNanoTime + 120_000_000L
         detector.processChunk(shotChunk, shotChunk.size, shot2NanoTime, 48000)
 
@@ -636,13 +651,13 @@ class ShotDetectorTest {
 
         // Now a real gunshot fires during the 0.30s USPSA grace window
         // Realistic gunshot waveform with pre-shockwave silence jumping to peak shockwave
-        val gunshotChunk = FloatArray(256) { i ->
-            when (i) {
-                in 0..9 -> 0.01f
-                in 10..30 -> if (i % 2 == 0) 1.0f else -1.0f
-                else -> 0.05f
-            }
-        }
+        val gunshotChunk = createGunshotChunk(
+            onsetIndex = 10,
+            baseline = 0.01f,
+            tailBaseline = 0.05f,
+            positiveSamples = 9,
+            rarefactionSamples = 12
+        )
         val shotNanoTime = baseNanoTime + 100_000_000L
         detector.processChunk(gunshotChunk, gunshotChunk.size, shotNanoTime, sampleRate)
 
@@ -661,11 +676,7 @@ class ShotDetectorTest {
         }
 
         // Create chunk where the shockwave peak is located at sample index 128
-        val chunkWithPeakAtIndex128 = FloatArray(256) { i ->
-            if (i >= 128 && (i - 128) % 2 == 0) 1.0f
-            else if (i >= 128) -1.0f
-            else 0.01f
-        }
+        val chunkWithPeakAtIndex128 = createGunshotChunk(onsetIndex = 128, baseline = 0.01f)
 
         val baseNanoTime = 2_000_000_000L
         val sampleRate = 48000
@@ -826,7 +837,9 @@ class ShotDetectorTest {
             detector.liveRmsFlow.collect { rmsList.add(it) }
         }
 
-        val chunk = createGunshotChunk()
+        val chunk = FloatArray(256) { i ->
+            (2.5 * kotlin.math.sin(2.0 * Math.PI * 1000.0 * i / 48_000.0)).toFloat().coerceIn(-1.0f, 1.0f)
+        }
         detector.processChunk(chunk, chunk.size, 1_000_000_000L, 48000)
 
         assertEquals(1, rmsList.size)

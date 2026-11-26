@@ -55,7 +55,8 @@ internal fun ShotTimerActiveContent(
     onOpenLockoutDialog: () -> Unit,
     onOpenParDialog: () -> Unit,
     onOpenSaveDialog: () -> Unit,
-    liveRmsFlow: StateFlow<Float>? = null
+    liveRmsFlow: StateFlow<Float>? = null,
+    elapsedMillisFlow: StateFlow<Long>? = null
 ) {
     if (state.timerState is TimerState.Stopped) {
         ShotTimerStoppedReview(
@@ -80,6 +81,7 @@ internal fun ShotTimerActiveContent(
                     sensitivityThreshold = state.sensitivityThreshold,
                     echoLockoutMs = state.echoLockoutMs,
                     parTimeMillis = state.parTimeMillis,
+                    stageTimeLimitMillis = state.stageTimeLimitMillis,
                     onOpenDrillDialog = onOpenDrillDialog,
                     onOpenModeDialog = onOpenModeDialog,
                     onOpenDelayDialog = onOpenDelayDialog,
@@ -127,7 +129,8 @@ internal fun ShotTimerActiveContent(
                     metrics = state.metrics,
                     shotCount = state.splits.size,
                     parTimeMillis = state.parTimeMillis,
-                    highVisHud = state.highVisHud
+                    highVisHud = state.highVisHud,
+                    elapsedMillisFlow = elapsedMillisFlow
                 )
 
                 Spacer(modifier = Modifier.weight(1f))
@@ -166,6 +169,7 @@ internal fun ShotTimerActiveContent(
                         sensitivityThreshold = state.sensitivityThreshold,
                         echoLockoutMs = state.echoLockoutMs,
                         parTimeMillis = state.parTimeMillis,
+                        stageTimeLimitMillis = state.stageTimeLimitMillis,
                         onOpenDrillDialog = onOpenDrillDialog,
                         onOpenModeDialog = onOpenModeDialog,
                         onOpenDelayDialog = onOpenDelayDialog,
@@ -220,6 +224,7 @@ internal fun ShotTimerActiveContent(
                         sensitivityThreshold = state.sensitivityThreshold,
                         echoLockoutMs = state.echoLockoutMs,
                         parTimeMillis = state.parTimeMillis,
+                        stageTimeLimitMillis = state.stageTimeLimitMillis,
                         onOpenDrillDialog = onOpenDrillDialog,
                         onOpenModeDialog = onOpenModeDialog,
                         onOpenDelayDialog = onOpenDelayDialog,
@@ -238,7 +243,8 @@ internal fun ShotTimerActiveContent(
                 metrics = state.metrics,
                 shotCount = state.splits.size,
                 parTimeMillis = state.parTimeMillis,
-                highVisHud = state.highVisHud
+                highVisHud = state.highVisHud,
+                elapsedMillisFlow = elapsedMillisFlow
             )
 
             Spacer(modifier = Modifier.height(12.dp))

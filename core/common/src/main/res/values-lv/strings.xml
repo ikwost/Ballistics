@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">Atjauno motīvu, valodu, ekrāna ieslēgšanu, sākuma ekrānu, vienības, saīsnes un audekla iestatījumus uz noklusējumu.</string>
     <string name="cd_expand_section">Izvērst sadaļu</string>
     <string name="cd_collapse_section">Sakļaut sadaļu</string>
+    <string name="shot_timer_alarm_volume_warning">Modinātāja skaļums ir izslēgts vai zems. Palieliniet modinātāja skaļumu, lai starta signāls būtu dzirdams.</string>
+    <string name="shot_timer_speaker_routing_fallback">Neizdevās novirzīt signālu uz tālruņa skaļruni; tiek izmantota noklusējuma audio izvade.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Vingrinājuma laiks</string>
+    <string name="shot_timer_timing_desc">Izvēlieties iebūvēto vingrinājuma laiku vai pielāgojiet par signālu un automātiskās apturēšanas limitu.</string>
+    <string name="shot_timer_timing_mode_builtin">Iebūvēts</string>
+    <string name="shot_timer_timing_mode_custom">Pielāgots</string>
+    <string name="shot_timer_time_limit_label">Automātiskās apturēšanas limits (s)</string>
+    <string name="shot_timer_time_limit_presets">Ātrie laika limiti</string>
+    <string name="shot_timer_time_limit_chip_format">%1$ss limits</string>
+    <string name="shot_timer_timing_builtin_par_format">Par signāls: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Automātiskais limits: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Automātiskās apturēšanas limits nogriež +0.30s par pielaides/pārsnieguma logu.</string>
+    <string name="shot_timer_timing_conflict_fix">Iestatīt limitu uz Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (%2$s limits)</string>
 </resources>

@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">Възстановете темата, езика, активния екран, началния екран, единиците, преките пътища и платното към фабричните настройки.</string>
     <string name="cd_expand_section">Разгъване на раздела</string>
     <string name="cd_collapse_section">Свиване на раздела</string>
+    <string name="shot_timer_alarm_volume_warning">Силата на звука на алармата е заглушена или ниска. Увеличете звука на алармата, за да се чува стартовият сигнал.</string>
+    <string name="shot_timer_speaker_routing_fallback">Неуспешно насочване на сигнала към високоговорителя на телефона; използва се аудио изходът по подразбиране.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Време на упражнението</string>
+    <string name="shot_timer_timing_desc">Изберете вграденото време или персонализирайте пар сигнала и лимита за автостоп.</string>
+    <string name="shot_timer_timing_mode_builtin">Вградено</string>
+    <string name="shot_timer_timing_mode_custom">По избор</string>
+    <string name="shot_timer_time_limit_label">Лимит за автостоп (сек)</string>
+    <string name="shot_timer_time_limit_presets">Бързи времеви лимити</string>
+    <string name="shot_timer_time_limit_chip_format">лимит %1$ss</string>
+    <string name="shot_timer_timing_builtin_par_format">Пар сигнал: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Лимит за автостоп: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Лимитът за автостоп отрязва прозореца +0.30s за толеранс/закъснение.</string>
+    <string name="shot_timer_timing_conflict_fix">Задай лимит Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Пар: %1$s (лимит %2$s)</string>
 </resources>

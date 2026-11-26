@@ -316,6 +316,46 @@ class ShotTimerPermissionRouteTest {
         compose.runOnIdle { assertEquals(0, context.foregroundStarts); assertTrue(actions.isEmpty()) }
     }
 
+    @Test fun onStopStopsActiveSensitivityMonitoringAndDismissesDialog() {
+        compose.onNodeWithText(text(R.string.shot_timer_chip_sens), substring = true).performClick()
+        compose.onNodeWithText(text(R.string.shot_timer_dialog_mic_title)).assertIsDisplayed()
+        compose.runOnIdle {
+            assertTrue(ShotTimerUiAction.StartSensitivityTest in actions)
+            owner.lifecycle.handleLifecycleEvent(Lifecycle.Event.ON_STOP)
+        }
+        compose.onNodeWithText(text(R.string.shot_timer_dialog_mic_title)).assertDoesNotExist()
+        compose.runOnIdle {
+            assertTrue(ShotTimerUiAction.StopSensitivityTest in actions)
+        }
+    }
+
+    @Test fun delayedBinderDispatchesPendingSensitivityTest() {
+        compose.runOnIdle { bound = false }
+        compose.onNodeWithText(text(R.string.shot_timer_chip_sens), substring = true).performClick()
+        compose.runOnIdle {
+            assertTrue(ShotTimerUiAction.StartSensitivityTest !in actions)
+            bound = true
+            connect()
+        }
+        compose.runOnIdle {
+            assertTrue(ShotTimerUiAction.StartSensitivityTest in actions)
+        }
+    }
+
+    @Test fun nonControllerBinderClearsPendingStart() {
+        compose.runOnIdle { bound = false; context.notifications = true }
+        start()
+        compose.runOnIdle {
+            context.connection?.onServiceConnected(ComponentName(context.packageName, "Timer"), android.os.Binder())
+            bound = true
+            connect()
+        }
+        compose.runOnIdle {
+            assertTrue(actions.isEmpty())
+            assertEquals(0, context.foregroundStarts)
+        }
+    }
+
     private fun remountWithFailedBinding(throws: Boolean) {
         compose.runOnIdle { mounted = false }
         compose.runOnIdle {

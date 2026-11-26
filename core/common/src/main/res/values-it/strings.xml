@@ -1251,4 +1251,19 @@
     <string name="settings_reset_desc">Ripristina tema, lingua, schermo acceso, schermata iniziale, unità, scorciatoie e preferenze grafiche predefinite.</string>
     <string name="cd_expand_section">Espandi sezione</string>
     <string name="cd_collapse_section">Comprimi sezione</string>
+    <string name="shot_timer_alarm_volume_warning">Il volume della sveglia è disattivato o basso. Alza il volume della sveglia affinché il segnale di avvio sia udibile.</string>
+    <string name="shot_timer_speaker_routing_fallback">Impossibile indirizzare il segnale acustico all\'altoparlante del telefono; utilizzo dell\'uscita audio predefinita.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Tempistica esercizio</string>
+    <string name="shot_timer_timing_desc">Scegli la tempistica predefinita o personalizza il segnale par e il limite di arresto automatico.</string>
+    <string name="shot_timer_timing_mode_builtin">Predefinito</string>
+    <string name="shot_timer_timing_mode_custom">Personalizzato</string>
+    <string name="shot_timer_time_limit_label">Limite arresto automatico (s)</string>
+    <string name="shot_timer_time_limit_presets">Limiti rapidi</string>
+    <string name="shot_timer_time_limit_chip_format">limite %1$ss</string>
+    <string name="shot_timer_timing_builtin_par_format">Segnale Par: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Limite arresto automatico: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Il limite taglia la finestra di tolleranza/penalità +0.30s.</string>
+    <string name="shot_timer_timing_conflict_fix">Imposta limite a Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (limite %2$s)</string>
 </resources>

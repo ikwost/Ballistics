@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">Herstel tema, taal, hou-skerm-aan, opstartskerm, eenhede, kortpaaie en doekvoorkeure na fabrieksverstellings.</string>
     <string name="cd_expand_section">Vou afdeling oop</string>
     <string name="cd_collapse_section">Vou afdeling toe</string>
+    <string name="shot_timer_alarm_volume_warning">Alarmvolume is gedemp of laag. Verhoog die alarmvolume sodat die begin-gonser hoorbaar is.</string>
+    <string name="shot_timer_speaker_routing_fallback">Kon nie die gonser na die foonluidspreker herlei nie; gebruik verstek klankuitset.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Oefening-tydsberekening</string>
+    <string name="shot_timer_timing_desc">Kies ingeboude oefeningtyd of pas par-biep en outo-stop tydsbeperking aan.</string>
+    <string name="shot_timer_timing_mode_builtin">Ingebou</string>
+    <string name="shot_timer_timing_mode_custom">Pasgemaak</string>
+    <string name="shot_timer_time_limit_label">Outo-stop tydsbeperking (sek)</string>
+    <string name="shot_timer_time_limit_presets">Vinnige tydsbeperkings</string>
+    <string name="shot_timer_time_limit_chip_format">%1$ss beperking</string>
+    <string name="shot_timer_timing_builtin_par_format">Par-biep: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Outo-stop beperking: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Outo-stop beperking sny die +0.30s par-grasie/oortydvenster af.</string>
+    <string name="shot_timer_timing_conflict_fix">Stel beperking op Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (%2$s beperk)</string>
 </resources>

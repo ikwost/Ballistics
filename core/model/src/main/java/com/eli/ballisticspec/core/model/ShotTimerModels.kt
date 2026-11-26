@@ -30,16 +30,17 @@ enum class DrillPreset(
     val displayName: String,
     val description: String,
     val targetShots: Int?,
-    val defaultParMs: Long?
+    val defaultParMs: Long?,
+    val defaultStageTimeLimitMs: Long? = null
 ) {
-    FREE_PRACTICE("Free Practice", "Unrestricted shot recording", null, null),
-    BILL_DRILL("Bill Drill", "6 shots rapid fire at 7 yards", 6, 3000L),
-    EL_PRESIDENTE("El Presidente", "12 shots (6 shots, reload, 6 shots)", 12, 10000L),
-    MOZAMBIQUE("Mozambique Drill", "3 shots (2 body, 1 head failure drill)", 3, 2500L),
-    FAST_DRILL("FAST Drill", "6 shots (2 head, slide-lock reload, 4 body)", 6, 5000L),
-    STEEL_CHALLENGE("Steel Challenge", "5 shots string on steel plates (30s cap)", 5, 3500L),
-    DRAW_FIRST_SHOT("Draw & 1st Shot", "1 shot from holster reaction test", 1, 1500L),
-    CUSTOM("Custom Drill", "User-defined target drills", null, null)
+    FREE_PRACTICE("Free Practice", "Unrestricted shot recording", null, null, null),
+    BILL_DRILL("Bill Drill", "6 shots rapid fire at 7 yards", 6, 3000L, null),
+    EL_PRESIDENTE("El Presidente", "12 shots (6 shots, reload, 6 shots)", 12, 10000L, null),
+    MOZAMBIQUE("Mozambique Drill", "3 shots (2 body, 1 head failure drill)", 3, 2500L, null),
+    FAST_DRILL("FAST Drill", "6 shots (2 head, slide-lock reload, 4 body)", 6, 5000L, null),
+    STEEL_CHALLENGE("Steel Challenge", "Steel plates with stop plate (30s cap)", null, 3500L, 30_000L),
+    DRAW_FIRST_SHOT("Draw & 1st Shot", "1 shot from holster reaction test", 1, 1500L, null),
+    CUSTOM("Custom Drill", "User-defined target drills", null, null, null)
 }
 
 @Serializable
@@ -65,11 +66,15 @@ sealed interface TimerState {
         val totalTimeMillis: Long,
         val shotCount: Int,
         val splits: List<ShotRecord>,
-        val isParExceeded: Boolean = false
+        val isParExceeded: Boolean = false,
+        val parTimeMillis: Long? = null,
+        val stageTimeLimitMillis: Long? = null,
+        val drillPreset: DrillPreset = DrillPreset.CUSTOM,
+        val operatingMode: TimerOperatingMode = TimerOperatingMode.LIVE_FIRE,
+        val rangeEnvironment: RangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
+        val sensitivityThreshold: Float = 0.80f,
+        val echoLockoutMs: Int = 100
     ) : TimerState
-
-    @Serializable
-    data class Interrupted(val reason: String) : TimerState
 }
 
 @Serializable
@@ -113,5 +118,6 @@ data class ShotTimerSession(
     val fkTargetAnalysisId: String? = null,
     val isDraft: Boolean = false,
     val notes: String = "",
-    val shots: List<ShotRecord> = emptyList()
+    val shots: List<ShotRecord> = emptyList(),
+    val stageTimeLimitMillis: Long? = null
 )

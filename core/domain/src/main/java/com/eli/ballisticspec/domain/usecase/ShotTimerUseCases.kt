@@ -6,6 +6,7 @@ import com.eli.ballisticspec.core.model.ShotRecord
 import com.eli.ballisticspec.core.model.ShotTimerSession
 import com.eli.ballisticspec.domain.repository.ShotTimerRepository
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 class ObserveShotTimerSessionsUseCase(private val repository: ShotTimerRepository) {
     operator fun invoke(): Flow<List<ShotTimerSession>> = repository.getSessionsStream()
@@ -37,7 +38,9 @@ class SaveShotTimerDraftUseCase(private val repository: ShotTimerRepository) {
 
 class ObserveLatestShotTimerDraftUseCase(private val repository: ShotTimerRepository) {
     val ownership = ShotTimerDraftOwnership.forRepository(repository)
-    operator fun invoke(): Flow<ShotTimerSession?> = ownership.observeRestorable(repository.getLatestDraftStream())
+    operator fun invoke(): Flow<ShotTimerSession?> =
+        ownership.observeRestorable(repository.getLatestDraftStream())
+            .map { draft -> draft?.takeIf { it.shots.isNotEmpty() } }
 }
 
 class ClearShotTimerDraftUseCase(private val repository: ShotTimerRepository) {

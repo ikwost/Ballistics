@@ -1251,4 +1251,19 @@
     <string name="settings_reset_desc">Temayı, dili, ekranı açık tutmayı, başlangıç ekranını, birimleri, kısayolları ve tuval tercihlerini fabrika ayarlarına döndürür.</string>
     <string name="cd_expand_section">Bölümü genişlet</string>
     <string name="cd_collapse_section">Bölümü daralt</string>
+    <string name="shot_timer_alarm_volume_warning">Alarm sesi kapalı veya düşük. Başlangıç sinyalinin duyulabilmesi için alarm sesini yükseltin.</string>
+    <string name="shot_timer_speaker_routing_fallback">Sinyal telefon hoparlörüne yönlendirilemedi; varsayılan ses çıkışı kullanılıyor.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Egzersiz Zamanlaması</string>
+    <string name="shot_timer_timing_desc">Yerleşik egzersiz zamanlamasını seçin veya par sinyalini ve otomatik durdurma süresini özelleştirin.</string>
+    <string name="shot_timer_timing_mode_builtin">Yerleşik</string>
+    <string name="shot_timer_timing_mode_custom">Özel</string>
+    <string name="shot_timer_time_limit_label">Otomatik Durdurma Süresi (sn)</string>
+    <string name="shot_timer_time_limit_presets">Hızlı Süre Sınırları</string>
+    <string name="shot_timer_time_limit_chip_format">%1$ssn sınır</string>
+    <string name="shot_timer_timing_builtin_par_format">Par Sinyali: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Otomatik Durdurma Sınırı: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Otomatik durdurma sınırı +0.30sn par tolerans/aşım penceresini keser.</string>
+    <string name="shot_timer_timing_conflict_fix">Sınırı Par + 1.0sn yap</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (%2$s sınır)</string>
 </resources>

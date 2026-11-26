@@ -66,7 +66,7 @@ class ShotTimerServiceInputBoundaryTest {
     }
     private fun begin(par: Long? = 3000L, sensitivity: Float = .42f, lockout: Int = 123) {
         service.startTimerStage(0L, sensitivity, lockout, par)
-        scheduler.runCurrent(); tick(400L)
+        scheduler.runCurrent(); tick(detector.recommendedStartBlankingMs())
         assertTrue(service.timerState.value is TimerState.Recording)
         assertTrue((read("stageJob") as Job).isActive)
         assertTrue((read("wakeLock") as PowerManager.WakeLock).isHeld)
@@ -151,9 +151,26 @@ class ShotTimerServiceInputBoundaryTest {
         assertFalse((read("stageJob") as Job).isActive)
         assertEquals(0, scheduler.runCurrent().let { (service.timerState.value as TimerState.Stopped).shotCount })
     }
-    @Test fun directZeroParRemainsValidWithoutParBuzzer() {
-        begin(0L); tick(1000); assertEquals(0L, read("currentParTimeMs"))
+    @Test fun zeroParNormalizesToNullWithoutParBuzzerOrLatePenalty() {
+        begin(0L); tick(1000)
+        assertNull(read("currentParTimeMs"))
         coVerify(exactly = 0) { buzzer.playParBuzzer(any()) }
+        emit(1200L)
+        val shot = (service.timerState.value as TimerState.Recording).currentSplits.single()
+        assertFalse(shot.isLate)
+        assertNull(shot.deltaToParMillis)
+    }
+    @Test fun zeroAndNegativeStageTimeLimitBoundariesHandledCleanly() {
+        begin(); emit(500L)
+        val beforeJob = read("stageJob")
+        service.startTimerStage(0L, .8f, 100, 3000L, stageTimeLimitMs = -1L)
+        assertSame(beforeJob, read("stageJob"))
+        service.stopTimerStage(); scheduler.runCurrent()
+
+        service.startTimerStage(0L, .8f, 100, null, stageTimeLimitMs = 0L)
+        scheduler.runCurrent(); tick(400L)
+        assertNull(read("currentStageTimeLimitMs"))
+        assertTrue(service.timerState.value is TimerState.Recording)
     }
     @Test fun extremeFiniteSensitivityAndMaximumLockoutAccepted() {
         begin(null, -Float.MAX_VALUE, Int.MAX_VALUE)

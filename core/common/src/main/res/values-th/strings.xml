@@ -1243,4 +1243,19 @@
     <string name="settings_reset_desc">คืนค่าธีม ภาษา การเปิดจอค้าง หน้าจอเริ่มต้น หน่วย ทางลัด และผืนผ้าใบเป็นค่าเริ่มต้นจากโรงงาน</string>
     <string name="cd_expand_section">ขยายส่วน</string>
     <string name="cd_collapse_section">ยุบส่วน</string>
+    <string name="shot_timer_alarm_volume_warning">ระดับเสียงนาฬิกาปลุกปิดอยู่หรือเบาเกินไป เพิ่มระดับเสียงนาฬิกาปลุกเพื่อให้ได้ยินเสียงสัญญาณเริ่ม</string>
+    <string name="shot_timer_speaker_routing_fallback">ไม่สามารถส่งเสียงไปยังลำโพงโทรศัพท์ได้ กำลังใช้เอาต์พุตเสียงเริ่มต้น</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">การจับเวลาฝึกซ้อม</string>
+    <string name="shot_timer_timing_desc">เลือกการจับเวลาในตัวหรือปรับแต่งเสียง Par และเวลาหยุดอัตโนมัติ</string>
+    <string name="shot_timer_timing_mode_builtin">ในตัว</string>
+    <string name="shot_timer_timing_mode_custom">กำหนดเอง</string>
+    <string name="shot_timer_time_limit_label">จำกัดเวลาหยุดอัตโนมัติ (วินาที)</string>
+    <string name="shot_timer_time_limit_presets">ขีดจำกัดเวลาด่วน</string>
+    <string name="shot_timer_time_limit_chip_format">จำกัด %1$sวิ</string>
+    <string name="shot_timer_timing_builtin_par_format">เสียง Par: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">เวลาหยุดอัตโนมัติ: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">เวลาหยุดอัตโนมัติจะตัดช่วงผ่อนผัน/เกินเวลา +0.30 วิ</string>
+    <string name="shot_timer_timing_conflict_fix">ตั้งค่าเป็น Par + 1.0วิ</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (จำกัด %2$s)</string>
 </resources>

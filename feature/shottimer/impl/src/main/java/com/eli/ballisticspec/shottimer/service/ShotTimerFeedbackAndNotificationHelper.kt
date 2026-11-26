@@ -29,7 +29,11 @@ internal fun ShotTimerService.createShotRecord(
     lastAbsoluteTimeMs: Long?,
     shotNumber: Int
 ): ShotRecord {
-    val splitTimeMs = if (lastAbsoluteTimeMs == null) absoluteTimeMs else absoluteTimeMs - lastAbsoluteTimeMs
+    val splitTimeMs = if (lastAbsoluteTimeMs == null) {
+        absoluteTimeMs
+    } else {
+        maxOf(0L, absoluteTimeMs - lastAbsoluteTimeMs)
+    }
     val parLimit = currentParTimeMs
     val isLate = parLimit != null && absoluteTimeMs > parLimit
     val deltaToPar = if (parLimit != null) absoluteTimeMs - parLimit else null
@@ -69,6 +73,7 @@ internal fun ShotTimerService.handleStartStageIntent(intent: Intent) {
     val sensitivity = intent.getFloatExtra(ShotTimerService.EXTRA_SENSITIVITY, 0.80f)
     val lockoutMs = intent.getIntExtra(ShotTimerService.EXTRA_LOCKOUT_MS, 100)
     val parTimeMs = if (intent.hasExtra(ShotTimerService.EXTRA_PAR_TIME_MS)) intent.getLongExtra(ShotTimerService.EXTRA_PAR_TIME_MS, 0L) else null
+    val stageTimeLimitMs = if (intent.hasExtra(ShotTimerService.EXTRA_STAGE_TIME_LIMIT_MS)) intent.getLongExtra(ShotTimerService.EXTRA_STAGE_TIME_LIMIT_MS, 0L) else null
     val envName = intent.getStringExtra(ShotTimerService.EXTRA_RANGE_ENV) ?: RangeEnvironment.OUTDOOR_FAST.name
     val modeName = intent.getStringExtra(ShotTimerService.EXTRA_OPERATING_MODE) ?: TimerOperatingMode.LIVE_FIRE.name
     val targetShots = if (intent.hasExtra(ShotTimerService.EXTRA_TARGET_SHOTS)) intent.getIntExtra(ShotTimerService.EXTRA_TARGET_SHOTS, 0).takeIf { it > 0 } else null
@@ -85,7 +90,8 @@ internal fun ShotTimerService.handleStartStageIntent(intent: Intent) {
         rangeEnvironment = rangeEnvironment,
         operatingMode = operatingMode,
         targetShots = targetShots,
-        drillPreset = drillPreset
+        drillPreset = drillPreset,
+        stageTimeLimitMs = stageTimeLimitMs
     )
 }
 
@@ -113,7 +119,8 @@ internal fun ShotTimerService.buildDraftSession(
         operatingMode = shotDetector.operatingMode,
         drillPreset = currentDrillPreset,
         isDraft = true,
-        shots = stoppedShots
+        shots = stoppedShots,
+        stageTimeLimitMillis = currentStageTimeLimitMs
     )
 }
 
@@ -130,12 +137,11 @@ internal fun ShotTimerService.removeForegroundNotification() {
 }
 
 internal fun ShotTimerService.acquireWakeLock() {
-    if (wakeLock == null) {
-        val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
-        wakeLock = pm?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "BallisticSpec:ShotTimerWakeLock")?.apply {
-            acquire(30 * 60 * 1000L) // 30 minutes max
-        }
-    }
+    val lock = wakeLock ?: (getSystemService(Context.POWER_SERVICE) as? PowerManager)
+        ?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "BallisticSpec:ShotTimerWakeLock")
+        ?.apply { setReferenceCounted(false) }
+        ?.also { wakeLock = it }
+    lock?.acquire(30 * 60 * 1000L) // Refresh 30 minutes max lease
 }
 
 internal fun ShotTimerService.releaseWakeLock() {
@@ -170,7 +176,12 @@ internal fun ShotTimerService.startForegroundServiceNotification() {
     }
 }
 
-internal fun ShotTimerService.updateNotification(shotCount: Int, elapsedMs: Long) {
+internal fun ShotTimerService.updateNotification(shotCount: Int, elapsedMs: Long, force: Boolean = false) {
+    val nowMs = android.os.SystemClock.elapsedRealtime()
+    if (!force && lastNotificationUpdateMs > 0L && (nowMs - lastNotificationUpdateMs) < 350L) {
+        return
+    }
+    lastNotificationUpdateMs = nowMs
     val manager = getSystemService(NotificationManager::class.java)
     manager?.notify(ShotTimerService.NOTIFICATION_ID, buildNotification(shotCount, elapsedMs))
 }

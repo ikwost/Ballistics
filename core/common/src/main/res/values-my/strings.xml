@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">အပြင်အဆင်၊ ဘာသာစကား၊ ဖန်သားပြင် အမြဲဖွင့်ထားမှု၊ စတင်မျက်နှာပြင်၊ ယူနစ်များနှင့် ပုံဆွဲပြင် ဆက်တင်များကို မူလအတိုင်း ပြန်ထားပါ။</string>
     <string name="cd_expand_section">အပိုင်း ချဲ့ရန်</string>
     <string name="cd_collapse_section">အပိုင်း ခေါက်သိမ်းရန်</string>
+    <string name="shot_timer_alarm_volume_warning">နှိုးစက်အသံ ပိတ်ထားသည် သို့မဟုတ် တိုးနေပါသည်။ စတင်အချက်ပေးသံ ကြားရစေရန် နှိုးစက်အသံကို မြှင့်တင်ပါ။</string>
+    <string name="shot_timer_speaker_routing_fallback">ဖုန်းစပီကာသို့ အချက်ပေးသံ မပို့နိုင်ပါ။ မူလအသံထွက်ကို အသုံးပြုနေပါသည်။</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">လေ့ကျင့်ချိန်သတ်မှတ်မှု</string>
+    <string name="shot_timer_timing_desc">ပါဝင်ပြီး လေ့ကျင့်ချိန်ကို ရွေးပါ သို့မဟုတ် Par အသံနှင့် အလိုအလျောက်ရပ်ချိန်ကန့်သတ်ချက်ကို စိတ်ကြိုက်ပြင်ပါ။</string>
+    <string name="shot_timer_timing_mode_builtin">ပါဝင်ပြီး</string>
+    <string name="shot_timer_timing_mode_custom">စိတ်ကြိုက်</string>
+    <string name="shot_timer_time_limit_label">အလိုအလျောက်ရပ်ချိန် ကန့်သတ်ချက် (စက္ကန့်)</string>
+    <string name="shot_timer_time_limit_presets">အမြန်အချိန်ကန့်သတ်ချက်များ</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sစက္ကန့် ကန့်သတ်</string>
+    <string name="shot_timer_timing_builtin_par_format">Par အသံ: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">အလိုအလျောက်ရပ်ချိန်: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">အလိုအလျောက်ရပ်ချိန်သည် +0.30စက္ကန့် Par အချိန်ပိုကာလကို ဖြတ်တောက်သည်။</string>
+    <string name="shot_timer_timing_conflict_fix">Par + 1.0s သို့ သတ်မှတ်မည်</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (%2$s ကန့်သတ်)</string>
 </resources>

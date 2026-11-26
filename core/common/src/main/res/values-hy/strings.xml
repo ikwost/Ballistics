@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">Վերականգնել թեման, լեզուն, էկրանի ռեժիմը, մեկնարկային էկրանը, միավորները, դյուրանցումները և կտավի կարգավորումները։</string>
     <string name="cd_expand_section">Բացել բաժինը</string>
     <string name="cd_collapse_section">Փակել բաժինը</string>
+    <string name="shot_timer_alarm_volume_warning">Զարթուցիչի ձայնը անջատված է կամ ցածր է։ Բարձրացրեք զարթուցիչի ձայնը, որպեսզի մեկնարկային ազդանշանը լսելի լինի։</string>
+    <string name="shot_timer_speaker_routing_fallback">Հնարավոր չեղավ ուղղորդել ազդանշանը հեռախոսի բարձրախոսին. օգտագործվում է լռելյայն աուդիո ելքը։</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Վարժության ժամաչափ</string>
+    <string name="shot_timer_timing_desc">Ընտրեք ներկառուցված ժամաչափը կամ կարգավորեք պար ազդանշանն ու ավտոմատ կանգառի սահմանը:</string>
+    <string name="shot_timer_timing_mode_builtin">Ներկառուցված</string>
+    <string name="shot_timer_timing_mode_custom">Հատուկ</string>
+    <string name="shot_timer_time_limit_label">Ավտոմատ կանգառի սահման (վրկ)</string>
+    <string name="shot_timer_time_limit_presets">Արագ ժամանակային սահմաններ</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sվ սահման</string>
+    <string name="shot_timer_timing_builtin_par_format">Պար ազդանշան՝ %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Ավտոմատ կանգառի սահման՝ %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Ավտոմատ սահմանը կտրում է +0.30վ պար թույլատրելի/գերազանցման պատուհանը:</string>
+    <string name="shot_timer_timing_conflict_fix">Սահմանել Պար + 1.0վ</string>
+    <string name="shot_timer_par_limit_summary_format"> • Պար՝ %1$s (%2$s սահման)</string>
 </resources>

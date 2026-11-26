@@ -1243,4 +1243,19 @@
     <string name="settings_reset_desc">Herstel thema, taal, scherm aan, startscherm, eenheden, snelkoppelingen en canvasvoorkeuren naar fabrieksinstellingen.</string>
     <string name="cd_expand_section">Sectie uitvouwen</string>
     <string name="cd_collapse_section">Sectie samenvouwen</string>
+    <string name="shot_timer_alarm_volume_warning">Het alarmvolume staat gedempt of laag. Verhoog het alarmvolume zodat het startsignaal hoorbaar is.</string>
+    <string name="shot_timer_speaker_routing_fallback">Kan het signaal niet naar de telefoonluidspreker sturen; standaard audio-uitvoer wordt gebruikt.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Oefening-timing</string>
+    <string name="shot_timer_timing_desc">Kies ingebouwde oefening-timing of pas het par-signaal en de auto-stop tijdslimiet aan.</string>
+    <string name="shot_timer_timing_mode_builtin">Ingebouwd</string>
+    <string name="shot_timer_timing_mode_custom">Aangepast</string>
+    <string name="shot_timer_time_limit_label">Auto-stop tijdslimiet (sec)</string>
+    <string name="shot_timer_time_limit_presets">Snelle tijdslimieten</string>
+    <string name="shot_timer_time_limit_chip_format">%1$ss limiet</string>
+    <string name="shot_timer_timing_builtin_par_format">Par-signaal: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Auto-stop limiet: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">De auto-stop limiet snijdt het +0.30s par-marge/overtimevenster af.</string>
+    <string name="shot_timer_timing_conflict_fix">Limiet op Par + 1.0s zetten</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (%2$s limiet)</string>
 </resources>

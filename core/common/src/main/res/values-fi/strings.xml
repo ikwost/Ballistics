@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">Palauttaa teeman, kielen, näytön päälläpidon, aloitusnäytön, yksiköt, pikavalinnat ja piirtoalueen tehdasasetuksiin.</string>
     <string name="cd_expand_section">Laajenna osio</string>
     <string name="cd_collapse_section">Tiivistä osio</string>
+    <string name="shot_timer_alarm_volume_warning">Herätyksen äänenvoimakkuus on mykistetty tai matala. Nosta herätyksen äänenvoimakkuutta, jotta lähtömerkkiääni kuuluu.</string>
+    <string name="shot_timer_speaker_routing_fallback">Merkkiääntä ei voitu ohjata puhelimen kaiuttimeen; käytetään oletusäänilähtöä.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Harjoituksen ajastus</string>
+    <string name="shot_timer_timing_desc">Valitse sisäänrakennettu ajastus tai mukauta par-äänimerkkiä ja automaattisen pysäytyksen rajaa.</string>
+    <string name="shot_timer_timing_mode_builtin">Sisäänrakennettu</string>
+    <string name="shot_timer_timing_mode_custom">Mukautettu</string>
+    <string name="shot_timer_time_limit_label">Automaattisen pysäytyksen raja (s)</string>
+    <string name="shot_timer_time_limit_presets">Pika-aikarajat</string>
+    <string name="shot_timer_time_limit_chip_format">%1$ss raja</string>
+    <string name="shot_timer_timing_builtin_par_format">Par-ääni: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Automaattinen raja: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Automaattinen pysäytysraja katkaisee +0.30s par-lisäaikaikkunan.</string>
+    <string name="shot_timer_timing_conflict_fix">Aseta rajaksi Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (%2$s raja)</string>
 </resources>

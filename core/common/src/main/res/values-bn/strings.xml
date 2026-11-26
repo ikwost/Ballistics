@@ -1243,4 +1243,19 @@
     <string name="settings_reset_desc">থিম, ভাষা, স্ক্রিন চালু রাখা, লঞ্চ স্ক্রিন, একক, টপ বার ও ক্যানভাস সেটিংস ডিফল্টে ফিরিয়ে নিন।</string>
     <string name="cd_expand_section">বিভাগ প্রসারিত করুন</string>
     <string name="cd_collapse_section">বিভাগ সঙ্কুচিত করুন</string>
+    <string name="shot_timer_alarm_volume_warning">অ্যালার্মের ভলিউম মিউট বা কম আছে। স্টার্ট বাজার শোনা যাওয়ার জন্য অ্যালার্মের ভলিউম বাড়ান।</string>
+    <string name="shot_timer_speaker_routing_fallback">ফোনের স্পিকারে বাজার রুট করা যায়নি; ডিফল্ট অডিও আউটপুট ব্যবহার করা হচ্ছে।</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">ড্রিল টাইমিং</string>
+    <string name="shot_timer_timing_desc">বিল্ট-ইন ড্রিল টাইমিং বেছে নিন অথবা পার বিপ ও অটো-স্টপ সময়সীমা কাস্টমাইজ করুন।</string>
+    <string name="shot_timer_timing_mode_builtin">বিল্ট-ইন</string>
+    <string name="shot_timer_timing_mode_custom">কাস্টম</string>
+    <string name="shot_timer_time_limit_label">অটো-স্টপ সময়সীমা (সেকেন্ড)</string>
+    <string name="shot_timer_time_limit_presets">দ্রুত সময়সীমা</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sসে সীমা</string>
+    <string name="shot_timer_timing_builtin_par_format">পার বিপ: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">অটো-স্টপ সীমা: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">অটো-স্টপ সীমা +0.30সে পার গ্রেস/ওভারটাইম উইন্ডো কেটে দেয়।</string>
+    <string name="shot_timer_timing_conflict_fix">সীমা Par + 1.0s সেট করুন</string>
+    <string name="shot_timer_par_limit_summary_format"> • পার: %1$s (%2$s সীমা)</string>
 </resources>

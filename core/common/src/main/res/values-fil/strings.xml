@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">Ibalik ang tema, wika, screen always on, launch screen, yunit, mga shortcut, at kagustuhan sa canvas sa default.</string>
     <string name="cd_expand_section">Palawakin ang seksyon</string>
     <string name="cd_collapse_section">Tiklupin ang seksyon</string>
+    <string name="shot_timer_alarm_volume_warning">Naka-mute o mahina ang volume ng alarm. Lakasan ang volume ng alarm upang marinig ang panimulang buzzer.</string>
+    <string name="shot_timer_speaker_routing_fallback">Hindi maipadala ang buzzer sa speaker ng telepono; ginagamit ang default na output ng audio.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Oras ng Pagsasanay</string>
+    <string name="shot_timer_timing_desc">Piliin ang built-in na oras ng drill o i-customize ang par beep at auto-stop na limitasyon sa oras.</string>
+    <string name="shot_timer_timing_mode_builtin">Built-in</string>
+    <string name="shot_timer_timing_mode_custom">Custom</string>
+    <string name="shot_timer_time_limit_label">Auto-Stop Time Limit (seg)</string>
+    <string name="shot_timer_time_limit_presets">Mabibilis na Limitasyon sa Oras</string>
+    <string name="shot_timer_time_limit_chip_format">%1$ss hangganan</string>
+    <string name="shot_timer_timing_builtin_par_format">Par Beep: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Limitasyon ng Auto-Stop: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Pinupuputol ng limitasyon ng auto-stop ang +0.30s par grace/overtime window.</string>
+    <string name="shot_timer_timing_conflict_fix">Itakda ang Limit sa Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (%2$s hangganan)</string>
 </resources>

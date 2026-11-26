@@ -1251,4 +1251,19 @@
     <string name="settings_reset_desc">Stellt Design, Sprache, Dauer-Display, Startbildschirm, Einheiten, Leisten-Verknüpfungen und Leinwand-Optionen zurück.</string>
     <string name="cd_expand_section">Bereich ausklappen</string>
     <string name="cd_collapse_section">Bereich einklappen</string>
+    <string name="shot_timer_alarm_volume_warning">Die Weckerlautstärke ist stummgeschaltet oder niedrig. Erhöhen Sie die Weckerlautstärke, damit das Startsignal hörbar ist.</string>
+    <string name="shot_timer_speaker_routing_fallback">Signalton konnte nicht auf den Telefonlautsprecher geleitet werden; Standard-Audioausgang wird verwendet.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Übungs-Timing</string>
+    <string name="shot_timer_timing_desc">Integriertes Drill-Timing wählen oder Par-Ton und Auto-Stopp-Limit anpassen.</string>
+    <string name="shot_timer_timing_mode_builtin">Integriert</string>
+    <string name="shot_timer_timing_mode_custom">Benutzerdefiniert</string>
+    <string name="shot_timer_time_limit_label">Auto-Stopp-Zeitlimit (Sek.)</string>
+    <string name="shot_timer_time_limit_presets">Schnelle Zeitlimits</string>
+    <string name="shot_timer_time_limit_chip_format">%1$ss Limit</string>
+    <string name="shot_timer_timing_builtin_par_format">Par-Ton: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Auto-Stopp-Limit: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Das Auto-Stopp-Limit schneidet das +0.30s Par-Toleranzfenster ab.</string>
+    <string name="shot_timer_timing_conflict_fix">Limit auf Par + 1.0s setzen</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (%2$s Limit)</string>
 </resources>

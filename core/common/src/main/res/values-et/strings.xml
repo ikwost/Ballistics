@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">Taastab teema, keele, aktiivse ekraani, avakuva, ühikud, otseteed ja lõuendi eelistused tehaseseadetele.</string>
     <string name="cd_expand_section">Laienda jaotis</string>
     <string name="cd_collapse_section">Ahenda jaotis</string>
+    <string name="shot_timer_alarm_volume_warning">Äratuse helitugevus on vaigistatud või madal. Tõsta äratuse helitugevust, et stardisignaal oleks kuuldav.</string>
+    <string name="shot_timer_speaker_routing_fallback">Signaali ei õnnestunud telefoni kõlarisse suunata; kasutatakse vaikeheliväljundit.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Harjutuse ajastus</string>
+    <string name="shot_timer_timing_desc">Vali sisseehitatud harjutuse ajastus või kohanda par-piiksu ja automaatse peatamise limiiti.</string>
+    <string name="shot_timer_timing_mode_builtin">Sisseehitatud</string>
+    <string name="shot_timer_timing_mode_custom">Kohandatud</string>
+    <string name="shot_timer_time_limit_label">Automaatse peatamise limiit (s)</string>
+    <string name="shot_timer_time_limit_presets">Kiired ajapiirangud</string>
+    <string name="shot_timer_time_limit_chip_format">%1$ss piir</string>
+    <string name="shot_timer_timing_builtin_par_format">Par-piiks: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Automaatne piirang: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Automaatne ajapiirang lõikab ära +0.30s par-varu/ületuse akna.</string>
+    <string name="shot_timer_timing_conflict_fix">Määra piiriks Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (%2$s piir)</string>
 </resources>

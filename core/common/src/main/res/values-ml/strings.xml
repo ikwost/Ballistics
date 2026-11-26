@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">തീം, ഭാഷ, സ്ക്രീൻ ഓൺ, ലോഞ്ച് സ്ക്രീൻ, യൂണിറ്റുകൾ, ഷോർട്ട്കട്ടുകൾ, കാൻവാസ് മുൻഗണനകൾ എന്നിവ ഡിഫോൾട്ടിലേക്ക് പുനഃസ്ഥാപിക്കുക.</string>
     <string name="cd_expand_section">വിഭാഗം വികസിപ്പിക്കുക</string>
     <string name="cd_collapse_section">വിഭാഗം ചുരുക്കുക</string>
+    <string name="shot_timer_alarm_volume_warning">അലാം ശബ്ദം മ്യൂട്ട് ചെയ്തിരിക്കുകയോ കുറഞ്ഞിരിക്കുകയോ ആണ്. സ്റ്റാർട്ട് ബസർ കേൾക്കാൻ അലാം ശബ്ദം കൂട്ടുക.</string>
+    <string name="shot_timer_speaker_routing_fallback">ഫോൺ സ്പീക്കറിലേക്ക് ബസർ റൂട്ട് ചെയ്യാനായില്ല; ഡിഫോൾട്ട് ഓഡിയോ ഔട്ട്പുട്ട് ഉപയോഗിക്കുന്നു.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">ഡ്രിൽ ടൈമിംഗ്</string>
+    <string name="shot_timer_timing_desc">ബിൽറ്റ്-ഇൻ ഡ്രിൽ സമയം തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ പാർ ബീപ്പും ഓട്ടോ-സ്റ്റോപ്പ് സമയപരിധിയും ഇഷ്ടാനുസൃതമാക്കുക.</string>
+    <string name="shot_timer_timing_mode_builtin">ബിൽറ്റ്-ഇൻ</string>
+    <string name="shot_timer_timing_mode_custom">കസ്റ്റം</string>
+    <string name="shot_timer_time_limit_label">ഓട്ടോ-സ്റ്റോപ്പ് സമയപരിധി (സെക്കൻഡ്)</string>
+    <string name="shot_timer_time_limit_presets">വേഗത്തിലുള്ള സമയപരിധികൾ</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sസെ പരിധി</string>
+    <string name="shot_timer_timing_builtin_par_format">പാർ ബീപ്പ്: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">ഓട്ടോ-സ്റ്റോപ്പ് പരിധി: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">ഓട്ടോ-സ്റ്റോപ്പ് പരിധി +0.30സെ പാർ ഗ്രേസ്/ഓവർടൈം വിൻഡോ മുറിക്കുന്നു.</string>
+    <string name="shot_timer_timing_conflict_fix">പരിധി Par + 1.0s ആക്കുക</string>
+    <string name="shot_timer_par_limit_summary_format"> • പാർ: %1$s (%2$s പരിധി)</string>
 </resources>

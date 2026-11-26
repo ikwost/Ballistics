@@ -1,5 +1,6 @@
 package com.eli.ballisticspec.data.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -54,7 +55,9 @@ data class ShotTimerSessionEntity(
     val profileName: String?,
     val fkTargetAnalysisId: String?,
     val isDraft: Boolean = false,
-    val notes: String
+    val notes: String,
+    @ColumnInfo(defaultValue = "NULL")
+    val stageTimeLimitMillis: Long? = null
 )
 
 @Entity(
@@ -147,7 +150,8 @@ fun ShotTimerSessionWithShots.toShotTimerSession(): ShotTimerSession = ShotTimer
     fkTargetAnalysisId = session.fkTargetAnalysisId,
     isDraft = session.isDraft,
     notes = session.notes,
-    shots = shots.sortedBy { it.shotNumber }.map { it.toShotRecord() }
+    shots = shots.sortedBy { it.shotNumber }.map { it.toShotRecord() },
+    stageTimeLimitMillis = session.stageTimeLimitMillis
 )
 
 fun ShotTimerSession.toEntity(): ShotTimerSessionEntity = ShotTimerSessionEntity(
@@ -170,5 +174,6 @@ fun ShotTimerSession.toEntity(): ShotTimerSessionEntity = ShotTimerSessionEntity
     profileName = profileName,
     fkTargetAnalysisId = fkTargetAnalysisId,
     isDraft = isDraft,
-    notes = notes
+    notes = notes,
+    stageTimeLimitMillis = stageTimeLimitMillis
 )

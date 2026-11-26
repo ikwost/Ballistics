@@ -17,6 +17,7 @@ import com.eli.ballisticspec.domain.usecase.SaveShotTimerDraftUseCase
 import com.eli.ballisticspec.domain.usecase.ShotTimerDraftOwnership
 import com.eli.ballisticspec.core.ui.AppSnackbar
 import com.eli.ballisticspec.core.ui.AppSnackbarManager
+import com.eli.ballisticspec.shottimer.audio.AlarmVolumeStatus
 import com.eli.ballisticspec.shottimer.audio.AudioCaptureFailure
 import com.eli.ballisticspec.shottimer.audio.AudioCaptureManager
 import com.eli.ballisticspec.shottimer.audio.BuzzerPlayer
@@ -37,14 +38,18 @@ import java.util.UUID
 
 class ShotTimerService : Service(), KoinComponent {
 
+    private enum class CaptureRole { NONE, SENSITIVITY, STAGE }
+
     private val binder = LocalBinder()
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     internal var wakeLock: PowerManager.WakeLock? = null
     private var stageJob: Job? = null
+    private var completionBuzzerJob: Job? = null
 
     internal val shotDetector = ShotDetector()
     private val audioCaptureManager by lazy { AudioCaptureManager(this, shotDetector) }
     private var captureOwner: Any? = null
+    private var captureRole = CaptureRole.NONE
     private var destroyed = false
     internal var snackbarManagerProvider: (() -> AppSnackbarManager)? = null
     private val snackbarManager by lazy { snackbarManagerProvider?.invoke() ?: getKoin().get<AppSnackbarManager>() }
@@ -70,22 +75,36 @@ class ShotTimerService : Service(), KoinComponent {
     private var startBeepNanoTime = 0L
     internal var currentSessionId = UUID.randomUUID().toString()
     internal var currentParTimeMs: Long? = null
+    internal var currentStageTimeLimitMs: Long? = null
     private var currentTargetShots: Int? = null
     internal var currentDrillPreset: DrillPreset = DrillPreset.FREE_PRACTICE
+    internal var lastNotificationUpdateMs: Long = 0L
+
+    fun updateSensitivityThreshold(sensitivity: Float) {
+        if (!sensitivity.isFinite() || destroyed) return
+        shotDetector.sensitivityThreshold = sensitivity
+    }
 
     fun startSensitivityMonitoring(sensitivity: Float) {
-        if (!sensitivity.isFinite()) return
+        if (!sensitivity.isFinite() || destroyed) return
         shotDetector.sensitivityThreshold = sensitivity
-        if (timerState.value is TimerState.Recording || timerState.value is TimerState.Delay || timerState.value is TimerState.Beep) return
+        if (captureRole == CaptureRole.STAGE ||
+            timerState.value is TimerState.Recording ||
+            timerState.value is TimerState.Delay ||
+            timerState.value is TimerState.Beep
+        ) return
+        captureRole = CaptureRole.SENSITIVITY
         val owner = Any().also { captureOwner = it }
         if (!startOwnedCapture(owner)) handleCaptureFailure(owner, AudioCaptureFailure.START_FAILED)
     }
 
     fun stopSensitivityMonitoring() {
-        if (timerState.value !is TimerState.Recording &&
+        if (captureRole == CaptureRole.SENSITIVITY &&
+            timerState.value !is TimerState.Recording &&
             timerState.value !is TimerState.Delay &&
             timerState.value !is TimerState.Beep
         ) {
+            captureRole = CaptureRole.NONE
             captureOwner = null
             audioCaptureManager.stopCapture()
         }
@@ -102,6 +121,7 @@ class ShotTimerService : Service(), KoinComponent {
     private fun handleCaptureFailure(owner: Any, failure: AudioCaptureFailure) {
         if (destroyed || captureOwner !== owner) return
         captureOwner = null
+        captureRole = CaptureRole.NONE
         // Existing stop snapshot/draft rules retain valid shots and return to an actionable UI.
         stopTimerStage()
         snackbarManager.showMessage(when (failure) {
@@ -116,12 +136,13 @@ class ShotTimerService : Service(), KoinComponent {
         override fun startTimerStage(
             delayMs: Long, sensitivity: Float, lockoutMs: Int, parTimeMs: Long?,
             rangeEnvironment: RangeEnvironment, operatingMode: TimerOperatingMode,
-            targetShots: Int?, drillPreset: DrillPreset
+            targetShots: Int?, drillPreset: DrillPreset, stageTimeLimitMs: Long?
         ) = this@ShotTimerService.startTimerStage(
-            delayMs, sensitivity, lockoutMs, parTimeMs, rangeEnvironment, operatingMode, targetShots, drillPreset
+            delayMs, sensitivity, lockoutMs, parTimeMs, rangeEnvironment, operatingMode, targetShots, drillPreset, stageTimeLimitMs
         )
         override fun stopTimerStage() = this@ShotTimerService.stopTimerStage()
         override fun resetTimerStage() = this@ShotTimerService.resetTimerStage()
+        override fun updateSensitivityThreshold(sensitivity: Float) = this@ShotTimerService.updateSensitivityThreshold(sensitivity)
         override fun startSensitivityMonitoring(sensitivity: Float) = this@ShotTimerService.startSensitivityMonitoring(sensitivity)
         override fun stopSensitivityMonitoring() = this@ShotTimerService.stopSensitivityMonitoring()
         fun getService(): ShotTimerService = this@ShotTimerService
@@ -132,6 +153,7 @@ class ShotTimerService : Service(), KoinComponent {
     override fun onCreate() {
         super.onCreate()
         createNotificationChannel()
+        serviceScope.launch { buzzerPlayer.warmUp() }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -148,32 +170,76 @@ class ShotTimerService : Service(), KoinComponent {
                         } else AudioCaptureFailure.START_FAILED)
                     }
                 }
-                if (captureOwner == null || stageJob?.isActive != true) removeForegroundNotification()
+                if (captureOwner == null || stageJob?.isActive != true) {
+                    removeForegroundNotification()
+                    stopSelf()
+                }
             }
-            ACTION_START_STAGE -> handleStartStageIntent(intent)
+            ACTION_START_STAGE -> {
+                handleStartStageIntent(intent)
+                if (captureRole != CaptureRole.STAGE) {
+                    try {
+                        startForegroundServiceNotification()
+                    } catch (_: Exception) {}
+                    removeForegroundNotification()
+                    stopSelf()
+                }
+            }
+            else -> if (captureRole != CaptureRole.STAGE && stageJob?.isActive != true) {
+                stopSelf()
+            }
         }
-        return START_STICKY
+        return START_NOT_STICKY
+    }
+
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        super.onTaskRemoved(rootIntent)
+        val state = timerState.value
+        if (captureRole != CaptureRole.STAGE &&
+            state !is TimerState.Delay &&
+            state !is TimerState.Beep &&
+            state !is TimerState.Recording
+        ) {
+            stopSensitivityMonitoring()
+            removeForegroundNotification()
+            stopSelf()
+        }
     }
 
     fun startTimerStage(
         delayMs: Long, sensitivity: Float, lockoutMs: Int, parTimeMs: Long?,
         rangeEnvironment: RangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
         operatingMode: TimerOperatingMode = TimerOperatingMode.LIVE_FIRE,
-        targetShots: Int? = null, drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE
+        targetShots: Int? = null, drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE,
+        stageTimeLimitMs: Long? = null
     ) {
-        if (!sensitivity.isFinite() || lockoutMs < 0 || (parTimeMs != null && parTimeMs < 0L)) return
+        if (!sensitivity.isFinite() || lockoutMs < 0 ||
+            (parTimeMs != null && parTimeMs < 0L) ||
+            (stageTimeLimitMs != null && stageTimeLimitMs < 0L)
+        ) return
         if (destroyed) return
+        val normalizedParTimeMs = parTimeMs?.takeIf { it > 0L }
+        val normalizedStageTimeLimitMs = stageTimeLimitMs?.takeIf { it > 0L }
+
+        completionBuzzerJob?.cancel()
+        completionBuzzerJob = null
+        stageJob?.cancel()
+        captureRole = CaptureRole.STAGE
         val owner = Any().also { captureOwner = it }
         currentDraftOwner = draftOwnership.invalidate()
-        stageJob?.cancel()
         shotsList.clear()
         cachedSplitsSnapshot = emptyList()
         startBeepNanoTime = 0L
+        lastNotificationUpdateMs = 0L
         currentSessionId = UUID.randomUUID().toString()
-        currentParTimeMs = parTimeMs
+        currentParTimeMs = normalizedParTimeMs
+        currentStageTimeLimitMs = normalizedStageTimeLimitMs
         currentTargetShots = targetShots
         currentDrillPreset = drillPreset
+        // Synchronously move out of Idle/Stopped before capture setup so stopSensitivityMonitoring() cannot race.
+        timerState.update { if (delayMs > 0L) TimerState.Delay(delayMs, delayMs) else TimerState.Beep }
         try {
+            buzzerPlayer.requestStageAudioFocus()
             acquireWakeLock()
             startForegroundServiceNotification()
             shotDetector.sensitivityThreshold = sensitivity
@@ -181,16 +247,21 @@ class ShotTimerService : Service(), KoinComponent {
             shotDetector.rangeEnvironment = rangeEnvironment
             shotDetector.operatingMode = operatingMode
             if (!startOwnedCapture(owner)) {
+                buzzerPlayer.abandonStageAudioFocus()
                 handleCaptureFailure(owner, AudioCaptureFailure.START_FAILED)
                 return
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (_: Exception) {
+            buzzerPlayer.abandonStageAudioFocus()
             handleCaptureFailure(owner, AudioCaptureFailure.START_FAILED)
             return
         }
-        if (destroyed || captureOwner !== owner) return
+        if (destroyed || captureOwner !== owner) {
+            buzzerPlayer.abandonStageAudioFocus()
+            return
+        }
 
         stageJob = serviceScope.launch {
             // Standby Delay
@@ -199,47 +270,102 @@ class ShotTimerService : Service(), KoinComponent {
             // Buzzer Sound & Start Timestamp Baseline
             timerState.update { TimerState.Beep }
             val buzzerDurationMs = 200
-            val startBlankingMs = 400L
+            val startBlankingMs = shotDetector.recommendedStartBlankingMs(rangeEnvironment)
 
-            startBeepNanoTime = SystemClock.elapsedRealtimeNanos()
             shotDetector.reset()
-            shotDetector.minShotNanoTime = startBeepNanoTime + (startBlankingMs * 1_000_000L)
-            shotDetector.pauseDetectionUntil(shotDetector.minShotNanoTime)
+            shotDetector.freezeAmbientFloor(true)
+            val preBeepNano = SystemClock.elapsedRealtimeNanos()
+            val preBlankEndNano = preBeepNano + (startBlankingMs * 1_000_000L)
+            shotDetector.minShotNanoTime = preBlankEndNano
+            shotDetector.pauseDetectionUntil(preBlankEndNano)
 
-            buzzerPlayer.playStartBuzzer(buzzerDurationMs)
+            val playResult = buzzerPlayer.playStartBuzzer(buzzerDurationMs)
+            startBeepNanoTime = playResult.startBeepNanoTime.takeIf { it > 0L }
+                ?: SystemClock.elapsedRealtimeNanos()
 
-            val elapsedAfterBeepMs = (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
-            val remainingBlanking = maxOf(0L, startBlankingMs - elapsedAfterBeepMs)
-            if (remainingBlanking > 0) {
-                delay(remainingBlanking)
+            if (playResult.alarmVolumeStatus == AlarmVolumeStatus.MUTED ||
+                playResult.alarmVolumeStatus == AlarmVolumeStatus.VERY_LOW
+            ) {
+                snackbarManager.showMessage(AppSnackbar.ShotTimer.AlarmVolumeWarning)
+            }
+            if (playResult.speakerRoutingRejected) {
+                snackbarManager.showMessage(AppSnackbar.ShotTimer.SpeakerRoutingFallback)
             }
 
-            shotDetector.armDetection(startBeepNanoTime + (startBlankingMs * 1_000_000L))
-            timerState.update { TimerState.Recording(0L, 0, emptyList()) }
-            updateNotification(0, 0L)
+            val blankEndNano = startBeepNanoTime + (startBlankingMs * 1_000_000L)
+            shotDetector.minShotNanoTime = blankEndNano
+            shotDetector.pauseDetectionUntil(blankEndNano)
+
+            // Inactivity Watchdog tracking last recorded activity with monotonic time
+            var lastActivityTime = SystemClock.elapsedRealtime()
+
+            // Subscribe shot collector BEFORE arming so no early post-arm shot can be missed.
+            val shotCollectorJob = launch(start = CoroutineStart.UNDISPATCHED) {
+                shotDetector.shotEvents.collect { event ->
+                    val rawAbsoluteMs = (event.timestampNanos - startBeepNanoTime) / 1_000_000L
+                    if (rawAbsoluteMs < startBlankingMs) {
+                        return@collect
+                    }
+                    val lastMs = shotsList.lastOrNull()?.absoluteTimeMillis
+                    val absoluteTimeMs = if (lastMs != null) maxOf(rawAbsoluteMs, lastMs) else rawAbsoluteMs
+                    val record = createShotRecord(
+                        peakRms = event.peakRms,
+                        absoluteTimeMs = absoluteTimeMs,
+                        lastAbsoluteTimeMs = lastMs,
+                        shotNumber = shotsList.size + 1
+                    )
+                    shotsList.add(record)
+                    cachedSplitsSnapshot = shotsList.toList()
+                    lastActivityTime = SystemClock.elapsedRealtime()
+                    val currentElapsed = maxOf(0L, (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L)
+                    timerState.update { TimerState.Recording(currentElapsed, shotsList.size, cachedSplitsSnapshot) }
+                    updateNotification(shotsList.size, absoluteTimeMs, force = false)
+
+                    // Target Shots Auto-Stop for Fixed-Round Drills (e.g., Bill Drill = 6 shots)
+                    val targetShots = currentTargetShots
+                    if (targetShots != null && shotsList.size >= targetShots) {
+                        stopTimerStageAndPlayBuzzer { buzzerPlayer.playCompletionBuzzer() }
+                    }
+                }
+            }
+
+            val initialElapsedMs = maxOf(0L, (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L)
+            timerState.update { TimerState.Recording(initialElapsedMs, 0, emptyList()) }
+            updateNotification(0, initialElapsedMs, force = true)
+
+            val armJob = launch(start = CoroutineStart.UNDISPATCHED) {
+                val elapsedAfterBeepMs = (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
+                val remainingBlanking = maxOf(0L, startBlankingMs - elapsedAfterBeepMs)
+                if (remainingBlanking > 0L) {
+                    delay(remainingBlanking)
+                }
+                shotDetector.freezeAmbientFloor(false)
+                shotDetector.armDetection(blankEndNano)
+                if (shotsList.isEmpty()) {
+                    lastActivityTime = SystemClock.elapsedRealtime()
+                }
+            }
 
             // Schedule Audible Par Beep (Stop Tone)
-            val parJob = if (parTimeMs != null && parTimeMs > 0) {
+            val parJob = if (normalizedParTimeMs != null) {
                 launch {
-                    val delayToPar = parTimeMs - ((SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L)
+                    val delayToPar = normalizedParTimeMs - ((SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L)
                     if (delayToPar > 0) {
                         delay(delayToPar)
                     }
                     if (timerState.value is TimerState.Recording) {
                         // USPSA 9.2.4 & IPSC 10.2.1: Do NOT engage temporal mic muting gate.
-                        // Gunshot Friedlander gradient (Delta > 0.70) discriminates from 2.2 kHz buzzer,
-                        // capturing shots during par buzzer and within the 0.30s grace window.
                         buzzerPlayer.playParBuzzer(150)
                     }
                 }
             } else null
 
-            // Live Time Ticker Coroutine
+            // Live Time Ticker & Optional Drill Time Cap Watchdog
             val tickerJob = launch {
                 while (true) {
                     delay(40)
                     if (timerState.value !is TimerState.Recording) break
-                    val currentElapsed = (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
+                    val currentElapsed = maxOf(0L, (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L)
                     timerState.update {
                         TimerState.Recording(
                             elapsedMillis = currentElapsed,
@@ -248,52 +374,15 @@ class ShotTimerService : Service(), KoinComponent {
                         )
                     }
 
-                    // Steel Challenge SCSA Rule 9.4: Strict 30.00s Stage Cap
-                    if (currentDrillPreset == DrillPreset.STEEL_CHALLENGE && currentElapsed >= 30_000L) {
-                        launch {
-                            buzzerPlayer.playParBuzzer(150)
-                        }
-                        stopTimerStage()
+                    if (normalizedStageTimeLimitMs != null && currentElapsed >= normalizedStageTimeLimitMs) {
+                        stopTimerStageAndPlayBuzzer { buzzerPlayer.playParBuzzer(150) }
                         break
                     }
                 }
             }
 
-            // Inactivity Watchdog tracking last recorded activity with monotonic time
-            var lastActivityTime = SystemClock.elapsedRealtime()
-
-            // Collect Shot Events
-            val shotCollectorJob = launch {
-                shotDetector.shotEvents.collect { event ->
-                    val absoluteTimeMs = (event.timestampNanos - startBeepNanoTime) / 1_000_000L
-                    if (absoluteTimeMs < startBlankingMs) {
-                        return@collect
-                    }
-                    val record = createShotRecord(
-                        peakRms = event.peakRms,
-                        absoluteTimeMs = absoluteTimeMs,
-                        lastAbsoluteTimeMs = shotsList.lastOrNull()?.absoluteTimeMillis,
-                        shotNumber = shotsList.size + 1
-                    )
-                    shotsList.add(record)
-                    cachedSplitsSnapshot = shotsList.toList()
-                    lastActivityTime = SystemClock.elapsedRealtime()
-                    val currentElapsed = (SystemClock.elapsedRealtimeNanos() - startBeepNanoTime) / 1_000_000L
-                    timerState.update { TimerState.Recording(currentElapsed, shotsList.size, cachedSplitsSnapshot) }
-                    updateNotification(shotsList.size, absoluteTimeMs)
-
-                    // Target Shots Auto-Stop for Fixed-Round Drills (e.g., Bill Drill = 6 shots)
-                    val targetShots = currentTargetShots
-                    if (targetShots != null && shotsList.size >= targetShots) {
-                        launch {
-                            buzzerPlayer.playCompletionBuzzer()
-                        }
-                        stopTimerStage()
-                    }
-                }
-            }
-
-            // Inactivity Watchdog (auto-stops after 3 minutes without shots)
+            // Wait until acoustic arming finishes before starting the 180s inactivity window.
+            armJob.join()
             while (timerState.value is TimerState.Recording) {
                 delay(1000)
                 if (SystemClock.elapsedRealtime() - lastActivityTime > 180_000L) {
@@ -301,22 +390,42 @@ class ShotTimerService : Service(), KoinComponent {
                     break
                 }
             }
+            armJob.cancel()
             parJob?.cancel()
             tickerJob.cancel()
             shotCollectorJob.cancel()
         }
     }
 
-    fun stopTimerStage() = stopTimerStage(persistDraft = true)
+    private fun stopTimerStageAndPlayBuzzer(play: suspend () -> Unit) {
+        stopTimerStage(persistDraft = true, stopServiceImmediately = false)
+        if (destroyed) return
+        completionBuzzerJob?.cancel()
+        completionBuzzerJob = serviceScope.launch {
+            try {
+                play()
+            } finally {
+                if (captureRole == CaptureRole.NONE && !destroyed) {
+                    stopSelf()
+                }
+            }
+        }
+    }
 
-    private fun stopTimerStage(persistDraft: Boolean) {
+    fun stopTimerStage() = stopTimerStage(persistDraft = true, stopServiceImmediately = true)
+
+    private fun stopTimerStage(persistDraft: Boolean, stopServiceImmediately: Boolean = true) {
+        captureRole = CaptureRole.NONE
         captureOwner = null
         val currentState = timerState.value
         stageJob?.cancel()
+        shotDetector.freezeAmbientFloor(false)
+        buzzerPlayer.abandonStageAudioFocus()
         if (persistDraft && currentState is TimerState.Stopped) {
             audioCaptureManager.stopCapture()
             releaseWakeLock()
             removeForegroundNotification()
+            if (stopServiceImmediately) stopSelf()
             return
         }
         audioCaptureManager.stopCapture()
@@ -339,7 +448,19 @@ class ShotTimerService : Service(), KoinComponent {
             val parLimitMs = currentParTimeMs
             val isParExceeded = parLimitMs != null && totalTime > parLimitMs
             timerState.update {
-                TimerState.Stopped(totalTime, stoppedShots.size, stoppedShots, isParExceeded)
+                TimerState.Stopped(
+                    totalTimeMillis = totalTime,
+                    shotCount = stoppedShots.size,
+                    splits = stoppedShots,
+                    isParExceeded = isParExceeded,
+                    parTimeMillis = parLimitMs,
+                    stageTimeLimitMillis = currentStageTimeLimitMs,
+                    drillPreset = currentDrillPreset,
+                    operatingMode = shotDetector.operatingMode,
+                    rangeEnvironment = shotDetector.rangeEnvironment,
+                    sensitivityThreshold = shotDetector.sensitivityThreshold,
+                    echoLockoutMs = shotDetector.echoLockoutMs
+                )
             }
 
             // Auto-persist draft to Room DB so splits are never lost on process termination or background kill
@@ -353,11 +474,14 @@ class ShotTimerService : Service(), KoinComponent {
         }
 
         removeForegroundNotification()
+        if (stopServiceImmediately) stopSelf()
     }
 
     fun resetTimerStage() {
+        completionBuzzerJob?.cancel()
+        completionBuzzerJob = null
         currentDraftOwner = draftOwnership.invalidate()
-        stopTimerStage(persistDraft = false)
+        stopTimerStage(persistDraft = false, stopServiceImmediately = true)
         startBeepNanoTime = 0L
         shotsList.clear()
         cachedSplitsSnapshot = emptyList()
@@ -366,9 +490,13 @@ class ShotTimerService : Service(), KoinComponent {
 
     override fun onDestroy() {
         destroyed = true
+        captureRole = CaptureRole.NONE
         captureOwner = null
+        completionBuzzerJob?.cancel()
+        completionBuzzerJob = null
         super.onDestroy()
         serviceScope.cancel()
+        buzzerPlayer.release()
         audioCaptureManager.release()
         releaseWakeLock()
         removeForegroundNotification()
@@ -389,5 +517,6 @@ class ShotTimerService : Service(), KoinComponent {
         const val EXTRA_OPERATING_MODE = "extra_operating_mode"
         const val EXTRA_TARGET_SHOTS = "extra_target_shots"
         const val EXTRA_DRILL_PRESET = "extra_drill_preset"
+        const val EXTRA_STAGE_TIME_LIMIT_MS = "extra_stage_time_limit_ms"
     }
 }

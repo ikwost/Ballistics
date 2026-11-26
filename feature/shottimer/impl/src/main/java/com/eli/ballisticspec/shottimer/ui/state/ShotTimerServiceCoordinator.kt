@@ -36,6 +36,8 @@ class ShotTimerServiceCoordinator {
 
     private var stateCollectionJob: Job? = null
     private var rmsCollectionJob: Job? = null
+    private var hasRestoredDraft = false
+    private var controllerObservedNonIdle = false
 
     /**
      * Dedicated reactive stream for shot splits, isolated from high-frequency (25Hz) elapsed-time ticks.
@@ -54,9 +56,21 @@ class ShotTimerServiceCoordinator {
         timerController = controller
         stateCollectionJob?.cancel()
         rmsCollectionJob?.cancel()
+        controllerObservedNonIdle = false
 
         stateCollectionJob = scope.launch {
             controller.timerState.collect { state ->
+                if (state is TimerState.Idle &&
+                    hasRestoredDraft &&
+                    !controllerObservedNonIdle &&
+                    serviceState.value.timerState is TimerState.Stopped
+                ) {
+                    return@collect
+                }
+                if (state !is TimerState.Idle) {
+                    controllerObservedNonIdle = true
+                    hasRestoredDraft = false
+                }
                 serviceState.update { it.copy(timerState = state) }
             }
         }
@@ -68,6 +82,7 @@ class ShotTimerServiceCoordinator {
     }
 
     fun restoreTimerState(restoredState: TimerState) {
+        hasRestoredDraft = restoredState is TimerState.Stopped
         serviceState.update { it.copy(timerState = restoredState) }
     }
 
@@ -88,8 +103,10 @@ class ShotTimerServiceCoordinator {
         rangeEnvironment: RangeEnvironment,
         operatingMode: TimerOperatingMode,
         targetShots: Int? = null,
-        drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE
+        drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE,
+        stageTimeLimitMs: Long? = null
     ) {
+        hasRestoredDraft = false
         timerController?.startTimerStage(
             delayMs = delayMs,
             sensitivity = sensitivity,
@@ -98,7 +115,8 @@ class ShotTimerServiceCoordinator {
             rangeEnvironment = rangeEnvironment,
             operatingMode = operatingMode,
             targetShots = targetShots,
-            drillPreset = drillPreset
+            drillPreset = drillPreset,
+            stageTimeLimitMs = stageTimeLimitMs
         )
     }
 
@@ -108,8 +126,13 @@ class ShotTimerServiceCoordinator {
     }
 
     fun resetTimerState() {
+        hasRestoredDraft = false
         timerController?.resetTimerStage()
         serviceState.update { it.copy(timerState = TimerState.Idle) }
+    }
+
+    fun updateSensitivityThreshold(sensitivity: Float) {
+        timerController?.updateSensitivityThreshold(sensitivity)
     }
 
     fun startSensitivityMonitoring(sensitivity: Float) {

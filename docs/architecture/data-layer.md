@@ -19,6 +19,7 @@ sources:
   - resource: ../../feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetDomainStateHolder.kt
   - resource: ../../core/data/schemas/com.eli.ballisticspec.data.database.TargetDatabase/12.json
   - resource: ../../core/data/schemas/com.eli.ballisticspec.data.database.TargetDatabase/13.json
+  - resource: ../../core/data/schemas/com.eli.ballisticspec.data.database.TargetDatabase/14.json
   - resource: ../../scripts/agent/verify_module_boundaries.ps1
   - resource: ../../scripts/agent/query_db.ps1
 status: stable
@@ -35,7 +36,7 @@ status: stable
   - Repository interfaces live in `core/domain` and implementations in `core/data` (verified by [verify_module_boundaries.ps1](../../scripts/agent/verify_module_boundaries.ps1)). `DataModule` binds named `IoDispatcher` and `DefaultDispatcher` (plus a legacy unqualified IO `CoroutineDispatcher`) and registers lazy singleton Android sensor, Open-Meteo weather, and BLE (`ApplicationScope`) repositories that do not start collection/scanning/network calls on resolution.[^data-module-di]
   - `ImageAcquisitionRepository` uses URI strings and nullable `CameraTempImage` (separate file and capture URI strings); `AndroidImageAcquisitionRepository` delegates `TargetImageFileHelper` (preserving stream/descriptor/asset/file fallback order, prefixes, original URI on empty/unreadable input, and nullable camera failure, distinct from `ImageFileRepository` deletion policy). POSIX path handling in AndroidX `FileProvider` prevents real provider mapping in Windows host tests.
 
-Room schema `12` is the first preserved baseline; current schema `13` adds an explicit non-destructive `12 -> 13` migration for normalized profile-name uniqueness (`TargetDao` uses explicit ID lookup plus `INSERT`/`UPDATE` with `ABORT`—never `@Upsert` or `REPLACE`—and preserves referencing timer rows) while keeping destructive recreation (`fallbackToDestructiveMigrationFrom(1..11)` with `dropAllTables = true`) strictly limited to pre-release versions `1–11` (`APP-18`).[^target-database] Future schema bumps must not auto-expand this `1–11` allowlist and require explicit migrations plus real file-backed baseline-to-next recovery tests under the zero-user pre-release policy (unknown newer versions such as `14 -> 13` are refused; no legacy `3 -> 12` chain).
+Room schema `12` is the first preserved baseline; `12 -> 13` adds normalized profile-name uniqueness (`TargetDao` uses explicit ID lookup plus `INSERT`/`UPDATE` with `ABORT`—never `@Upsert` or `REPLACE`—and preserves referencing timer rows); current schema `14` adds explicit non-destructive `13 -> 14` (`MIGRATION_13_14`) adding nullable `stageTimeLimitMillis INTEGER DEFAULT NULL` to `shot_timer_sessions` while keeping destructive recreation (`fallbackToDestructiveMigrationFrom(1..11)` with `dropAllTables = true`) strictly limited to pre-release versions `1–11` (`APP-18`).[^target-database] Future schema bumps must not auto-expand this `1–11` allowlist and require explicit migrations plus real file-backed baseline-to-next recovery tests under the zero-user pre-release policy (unknown newer versions such as `15 -> 14` are refused; no legacy `3 -> 12` chain).
 
 ## Integration and safety checkpoints (`2026-10-19` – `2026-10-20`)
 

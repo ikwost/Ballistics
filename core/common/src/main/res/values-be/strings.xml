@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">Аднавіць тэму, мову, актыўны экран, экран запуску, адзінкі, цэтлікі і налады палатна да завадскіх значэнняў.</string>
     <string name="cd_expand_section">Разгарнуць раздзел</string>
     <string name="cd_collapse_section">Згарнуць раздзел</string>
+    <string name="shot_timer_alarm_volume_warning">Гучнасць будзільніка выключана або занадта нізкая. Павялічце гучнасць будзільніка, каб быў чутны стартавы сігнал.</string>
+    <string name="shot_timer_speaker_routing_fallback">Не ўдалося накіраваць сігнал на дынамік тэлефона; выкарыстоўваецца стандартны выхад гуку.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Таймінг практыкавання</string>
+    <string name="shot_timer_timing_desc">Абярыце ўбудаваны таймінг практыкавання або наладзьце пар-сігнал і ліміт аўтастопу.</string>
+    <string name="shot_timer_timing_mode_builtin">Убудаваны</string>
+    <string name="shot_timer_timing_mode_custom">Уласны</string>
+    <string name="shot_timer_time_limit_label">Ліміт аўтастопу (сек)</string>
+    <string name="shot_timer_time_limit_presets">Хуткія ліміты часу</string>
+    <string name="shot_timer_time_limit_chip_format">ліміт %1$sс</string>
+    <string name="shot_timer_timing_builtin_par_format">Пар-сігнал: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Ліміт аўтастопу: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Ліміт аўтастопу абсякае акно допуску/перавышэння +0.30 с.</string>
+    <string name="shot_timer_timing_conflict_fix">Задаць ліміт Пар + 1.0с</string>
+    <string name="shot_timer_par_limit_summary_format"> • Пар: %1$s (ліміт %2$s)</string>
 </resources>

@@ -16,6 +16,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.flow.StateFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,9 +44,19 @@ fun ShotTimerLiveDisplay(
     shotCount: Int,
     parTimeMillis: Long?,
     highVisHud: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    elapsedMillisFlow: StateFlow<Long>? = null
 ) {
     val primaryTextColor = MaterialTheme.colorScheme.onSurface
+    val liveElapsedMillis = if (elapsedMillisFlow != null && timerState is TimerState.Recording) {
+        elapsedMillisFlow.collectAsStateWithLifecycle().value
+    } else {
+        0L
+    }
+    val effectiveElapsedMillis = when (timerState) {
+        is TimerState.Recording -> maxOf(timerState.elapsedMillis, liveElapsedMillis)
+        else -> 0L
+    }
 
     BallisticSpecCard(
         modifier = modifier.fillMaxWidth()
@@ -56,7 +68,11 @@ fun ShotTimerLiveDisplay(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Status Header Badge
-            TimerStatusBadge(timerState = timerState, parTimeMillis = parTimeMillis)
+            TimerStatusBadge(
+                timerState = timerState,
+                parTimeMillis = parTimeMillis,
+                effectiveElapsedMillis = effectiveElapsedMillis
+            )
 
             Spacer(modifier = Modifier.height(12.dp))
 
@@ -65,16 +81,15 @@ fun ShotTimerLiveDisplay(
                 is TimerState.Idle -> "0.00"
                 is TimerState.Delay -> String.format(Locale.US, "%.1f", timerState.remainingMs / 1000.0)
                 is TimerState.Beep -> "BEEP!"
-                is TimerState.Recording -> String.format(Locale.US, "%.2f", timerState.elapsedMillis / 1000.0)
+                is TimerState.Recording -> String.format(Locale.US, "%.2f", effectiveElapsedMillis / 1000.0)
                 is TimerState.Stopped -> String.format(Locale.US, "%.2f", timerState.totalTimeMillis / 1000.0)
-                is TimerState.Interrupted -> "ERR"
             }
 
             val timerColor = when (timerState) {
                 is TimerState.Delay -> MaterialTheme.colorScheme.tertiary
                 is TimerState.Beep -> MaterialTheme.colorScheme.error
                 is TimerState.Recording -> {
-                    if (parTimeMillis != null && timerState.elapsedMillis > parTimeMillis) {
+                    if (parTimeMillis != null && effectiveElapsedMillis > parTimeMillis) {
                         MaterialTheme.colorScheme.error
                     } else {
                         MaterialTheme.colorScheme.primary
@@ -94,7 +109,6 @@ fun ShotTimerLiveDisplay(
                 is TimerState.Beep -> "Start buzzer sounding"
                 is TimerState.Recording -> "$displayTimeText seconds, $shotCount shots"
                 is TimerState.Stopped -> "Finished: $displayTimeText seconds, $shotCount shots"
-                is TimerState.Interrupted -> "Timer interrupted"
             }
 
             Text(
@@ -147,7 +161,11 @@ fun ShotTimerLiveDisplay(
 }
 
 @Composable
-private fun TimerStatusBadge(timerState: TimerState, parTimeMillis: Long? = null) {
+private fun TimerStatusBadge(
+    timerState: TimerState,
+    parTimeMillis: Long? = null,
+    effectiveElapsedMillis: Long = 0L
+) {
     val readyLabel = stringResource(R.string.shot_timer_ready)
     val standbyLabel = stringResource(R.string.shot_timer_standby)
     val beepLabel = stringResource(R.string.shot_timer_beep)
@@ -155,14 +173,13 @@ private fun TimerStatusBadge(timerState: TimerState, parTimeMillis: Long? = null
     val parExceededLabel = stringResource(R.string.shot_timer_par_exceeded)
     val overParLabel = stringResource(R.string.shot_timer_over_par)
     val finishedLabel = stringResource(R.string.shot_timer_finished)
-    val stoppedLabel = stringResource(R.string.shot_timer_stopped)
 
     val (label, bgTint, textTint) = when (timerState) {
         is TimerState.Idle -> Triple(readyLabel, MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant)
         is TimerState.Delay -> Triple(standbyLabel, MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
         is TimerState.Beep -> Triple(beepLabel, MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.error)
         is TimerState.Recording -> {
-            if (parTimeMillis != null && timerState.elapsedMillis > parTimeMillis) {
+            if (parTimeMillis != null && effectiveElapsedMillis > parTimeMillis) {
                 Triple(parExceededLabel, MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.error)
             } else {
                 Triple(recordingLabel, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.primary)
@@ -175,7 +192,6 @@ private fun TimerStatusBadge(timerState: TimerState, parTimeMillis: Long? = null
                 Triple(finishedLabel, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
             }
         }
-        is TimerState.Interrupted -> Triple(stoppedLabel, MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer)
     }
 
     Surface(

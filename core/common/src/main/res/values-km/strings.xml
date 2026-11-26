@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">ស្តារស្បែក ភាសា ការបើកអេក្រង់ អេក្រង់ចាប់ផ្តើម ឯកតា ផ្លូវកាត់ និងការកំណត់ផ្ទាំងគំនូរទៅលំនាំដើម។</string>
     <string name="cd_expand_section">ពង្រីកផ្នែក</string>
     <string name="cd_collapse_section">បង្រួមផ្នែក</string>
+    <string name="shot_timer_alarm_volume_warning">កម្រិតសំឡេងម៉ោងរោទ៍ត្រូវបានបិទ ឬទាប។ សូមបង្កើនកម្រិតសំឡេងម៉ោងរោទ៍ ដើម្បីឱ្យសំឡេងចាប់ផ្តើមអាចឮបាន។</string>
+    <string name="shot_timer_speaker_routing_fallback">មិនអាចបញ្ជូនសំឡេងទៅកាន់ឧបករណ៍បំពងសំឡេងទូរសព្ទបានទេ; កំពុងប្រើច្រកចេញសំឡេងលំនាំដើម។</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">ការកំណត់ពេលហាត់</string>
+    <string name="shot_timer_timing_desc">ជ្រើសរើសម៉ោងហាត់ដែលភ្ជាប់មកជាមួយ ឬកំណត់សំឡេង par និងដែនកំណត់ឈប់ស្វ័យប្រវត្តិ។</string>
+    <string name="shot_timer_timing_mode_builtin">ភ្ជាប់មកជាមួយ</string>
+    <string name="shot_timer_timing_mode_custom">ផ្ទាល់ខ្លួន</string>
+    <string name="shot_timer_time_limit_label">ដែនកំណត់ឈប់ស្វ័យប្រវត្តិ (វិនាទី)</string>
+    <string name="shot_timer_time_limit_presets">ដែនកំណត់រហ័ស</string>
+    <string name="shot_timer_time_limit_chip_format">កំណត់ %1$sវ</string>
+    <string name="shot_timer_timing_builtin_par_format">សំឡេង Par: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">ដែនកំណត់ឈប់ស្វ័យប្រវត្តិ: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">ដែនកំណត់ឈប់ស្វ័យប្រវត្តិកាត់ផ្តាច់ចន្លោះអនុគ្រោះ/លើសម៉ោង +0.30វ។</string>
+    <string name="shot_timer_timing_conflict_fix">កំណត់ដែនកំណត់ទៅ Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (កំណត់ %2$s)</string>
 </resources>

@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">થીમ, ભાષા, સ્ક્રીન ચાલુ રાખવું, લોન્ચ સ્ક્રીન, એકમો, શોર્ટકટ અને કેનવાસ પસંદગીઓ મૂળભૂત સ્થિતિમાં પુનઃસ્થાપિત કરો.</string>
     <string name="cd_expand_section">વિભાગ વિસ્તૃત કરો</string>
     <string name="cd_collapse_section">વિભાગ સંકોચો</string>
+    <string name="shot_timer_alarm_volume_warning">અલાર્મનું વોલ્યુમ મ્યૂટ અથવા ઓછું છે. શરૂઆતનો બઝર સંભળાય તે માટે અલાર્મ વોલ્યુમ વધારો.</string>
+    <string name="shot_timer_speaker_routing_fallback">ફોનના સ્પીકર પર બઝર મોકલી શકાયું નહીં; ડિફોલ્ટ ઓડિયો આઉટપુટનો ઉપયોગ થઈ રહ્યો છે.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">ડ્રિલ ટાઇમિંગ</string>
+    <string name="shot_timer_timing_desc">બિલ્ટ-ઇન ડ્રિલ ટાઇમિંગ પસંદ કરો અથવા પાર બીપ અને ઓટો-સ્ટોપ સમય મર્યાદા કસ્ટમાઇઝ કરો.</string>
+    <string name="shot_timer_timing_mode_builtin">બિલ્ટ-ઇન</string>
+    <string name="shot_timer_timing_mode_custom">કસ્ટમ</string>
+    <string name="shot_timer_time_limit_label">ઓટો-સ્ટોપ સમય મર્યાદા (સેકન્ડ)</string>
+    <string name="shot_timer_time_limit_presets">ઝડપી સમય મર્યાદા</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sસે મર્યાદા</string>
+    <string name="shot_timer_timing_builtin_par_format">પાર બીપ: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">ઓટો-સ્ટોપ મર્યાદા: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">ઓટો-સ્ટોપ મર્યાદા +0.30સે પાર ગ્રેસ/ઓવરટાઇમ વિન્ડો કાપી નાખે છે.</string>
+    <string name="shot_timer_timing_conflict_fix">મર્યાદા Par + 1.0s સેટ કરો</string>
+    <string name="shot_timer_par_limit_summary_format"> • પાર: %1$s (%2$s મર્યાદા)</string>
 </resources>

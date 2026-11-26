@@ -18,6 +18,7 @@ import com.eli.ballisticspec.core.ui.AppSnackbar
 import com.eli.ballisticspec.core.ui.AppSnackbarManager
 import com.eli.ballisticspec.domain.usecase.CalculateShotSplitsUseCase
 import com.eli.ballisticspec.shottimer.service.ShotTimerController
+import com.eli.ballisticspec.shottimer.ui.state.DrillTimingMode
 import com.eli.ballisticspec.shottimer.ui.state.ShotTimerConfigManager
 import com.eli.ballisticspec.shottimer.ui.state.ShotTimerServiceCoordinator
 import kotlinx.collections.immutable.ImmutableList
@@ -60,7 +61,9 @@ sealed interface ShotTimerUiState {
         val highVisHud: Boolean,
         val splits: ImmutableList<ShotRecord>,
         val metrics: CalculateShotSplitsUseCase.SplitMetrics,
-        val bulletWeightUnit: BulletWeightUnit = BulletWeightUnit.GRAINS
+        val bulletWeightUnit: BulletWeightUnit = BulletWeightUnit.GRAINS,
+        val stageTimeLimitMillis: Long? = null,
+        val timingMode: DrillTimingMode = DrillTimingMode.PRESET_DEFAULT
     ) : ShotTimerUiState
 }
 
@@ -72,6 +75,12 @@ sealed interface ShotTimerUiAction {
     data class SelectSensitivity(val threshold: Float) : ShotTimerUiAction
     data class SelectLockout(val lockoutMs: Int) : ShotTimerUiAction
     data class SelectParTime(val parTimeMs: Long?) : ShotTimerUiAction
+    data class SelectStageTimeLimit(val limitMs: Long?) : ShotTimerUiAction
+    data class SelectDrillTiming(
+        val mode: DrillTimingMode,
+        val parTimeMs: Long?,
+        val stageTimeLimitMs: Long?
+    ) : ShotTimerUiAction
     data class SelectRangeEnvironment(val env: RangeEnvironment) : ShotTimerUiAction
     data class SelectOperatingMode(val mode: TimerOperatingMode) : ShotTimerUiAction
     data class SelectDrillPreset(val preset: DrillPreset) : ShotTimerUiAction
@@ -81,7 +90,12 @@ sealed interface ShotTimerUiAction {
     data object ClearRifleSelection : ShotTimerUiAction
     data object StartSensitivityTest : ShotTimerUiAction
     data object StopSensitivityTest : ShotTimerUiAction
-    data class SaveSession(val title: String, val notes: String, val linkTargetAnalysisId: String?) : ShotTimerUiAction
+    data class SaveSession(
+        val title: String,
+        val notes: String,
+        val linkTargetAnalysisId: String?,
+        val defaultTitle: String? = null
+    ) : ShotTimerUiAction
 }
 
 /**
@@ -137,7 +151,21 @@ class ShotTimerViewModel(
             }
         }
         .distinctUntilChanged()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0L)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, 0L)
+
+    /**
+     * Normalizes 25Hz [TimerState.Recording.elapsedMillis] so full-screen [uiState] only recomposes
+     * on structural state, shot-count, or split changes while [ShotTimerLiveDisplay] collects [elapsedMillisFlow].
+     */
+    private val structuralServiceStateFlow = serviceCoordinator.serviceState
+        .map { bridge ->
+            val normalized = when (val state = bridge.timerState) {
+                is TimerState.Recording -> state.copy(elapsedMillis = 0L)
+                else -> state
+            }
+            bridge.copy(timerState = normalized)
+        }
+        .distinctUntilChanged()
 
     private val settingsProfilesFlow = combine(
         profilesFlow,
@@ -147,7 +175,7 @@ class ShotTimerViewModel(
     }.distinctUntilChanged()
 
     val uiState: StateFlow<ShotTimerUiState> = combine(
-        serviceCoordinator.serviceState,
+        structuralServiceStateFlow,
         splitsMetricsFlow,
         configManager.configFlow,
         settingsProfilesFlow
@@ -178,7 +206,9 @@ class ShotTimerViewModel(
             highVisHud = settings.highVisRangeHudEnabled,
             bulletWeightUnit = settings.bulletWeightUnit,
             splits = splits,
-            metrics = metrics
+            metrics = metrics,
+            stageTimeLimitMillis = config.stageTimeLimitMillis,
+            timingMode = config.timingMode
         )
     }.stateIn(
         scope = viewModelScope,
@@ -199,7 +229,9 @@ class ShotTimerViewModel(
             drillPreset = DrillPreset.FREE_PRACTICE,
             highVisHud = false,
             splits = persistentListOf(),
-            metrics = CalculateShotSplitsUseCase.SplitMetrics(0L, 0L, 0L, 0L, 0L)
+            metrics = CalculateShotSplitsUseCase.SplitMetrics(0L, 0L, 0L, 0L, 0L),
+            stageTimeLimitMillis = null,
+            timingMode = DrillTimingMode.PRESET_DEFAULT
         )
     )
 
@@ -209,11 +241,19 @@ class ShotTimerViewModel(
                 if (draft != null && draft.shots.isNotEmpty()) {
                     draftOwnership.restoreIfAllowed(draft) {
                         if (serviceCoordinator.serviceState.value.timerState is TimerState.Idle) {
+                            val restoredPar = draft.parTimeMillis?.takeIf { it > 0L }
+                            val restoredLimit = draft.stageTimeLimitMillis?.takeIf { it > 0L }
+                            val resolvedTimingMode = if (restoredPar == draft.drillPreset.defaultParMs &&
+                                restoredLimit == draft.drillPreset.defaultStageTimeLimitMs
+                            ) {
+                                DrillTimingMode.PRESET_DEFAULT
+                            } else {
+                                DrillTimingMode.CUSTOM
+                            }
                             configManager.setDrillPreset(draft.drillPreset)
                             configManager.setSensitivity(draft.sensitivityThreshold)
                             configManager.setLockout(draft.echoLockoutMs)
-                            val restoredPar = draft.parTimeMillis?.takeIf { it >= 0L }
-                            configManager.setParTime(restoredPar)
+                            configManager.setDrillTiming(resolvedTimingMode, restoredPar, restoredLimit)
                             configManager.setRangeEnvironment(draft.rangeEnvironment)
                             configManager.setOperatingMode(draft.operatingMode)
 
@@ -223,7 +263,14 @@ class ShotTimerViewModel(
                                 totalTimeMillis = draft.totalTimeMillis,
                                 shotCount = draft.shots.size,
                                 splits = draft.shots,
-                                isParExceeded = isParExceeded
+                                isParExceeded = isParExceeded,
+                                parTimeMillis = par,
+                                stageTimeLimitMillis = configManager.config.stageTimeLimitMillis,
+                                drillPreset = draft.drillPreset,
+                                operatingMode = draft.operatingMode,
+                                rangeEnvironment = draft.rangeEnvironment,
+                                sensitivityThreshold = draft.sensitivityThreshold,
+                                echoLockoutMs = draft.echoLockoutMs
                             )
                             serviceCoordinator.restoreTimerState(restoredState)
                         }
@@ -252,7 +299,8 @@ class ShotTimerViewModel(
                     rangeEnvironment = currentConfig.rangeEnvironment,
                     operatingMode = currentConfig.operatingMode,
                     targetShots = currentConfig.drillPreset.targetShots,
-                    drillPreset = currentConfig.drillPreset
+                    drillPreset = currentConfig.drillPreset,
+                    stageTimeLimitMs = currentConfig.stageTimeLimitMillis
                 )
             }
             ShotTimerUiAction.StopTimer -> serviceCoordinator.stopTimerStage()
@@ -267,11 +315,17 @@ class ShotTimerViewModel(
             is ShotTimerUiAction.SelectSensitivity -> {
                 if (action.threshold.isFinite()) {
                     configManager.setSensitivity(action.threshold)
-                    serviceCoordinator.startSensitivityMonitoring(configManager.config.sensitivityThreshold)
+                    serviceCoordinator.updateSensitivityThreshold(configManager.config.sensitivityThreshold)
                 }
             }
             is ShotTimerUiAction.SelectLockout -> configManager.setLockout(action.lockoutMs)
             is ShotTimerUiAction.SelectParTime -> configManager.setParTime(action.parTimeMs)
+            is ShotTimerUiAction.SelectStageTimeLimit -> configManager.setStageTimeLimit(action.limitMs)
+            is ShotTimerUiAction.SelectDrillTiming -> configManager.setDrillTiming(
+                mode = action.mode,
+                parTimeMs = action.parTimeMs,
+                stageTimeLimitMs = action.stageTimeLimitMs
+            )
             is ShotTimerUiAction.SelectRangeEnvironment -> configManager.setRangeEnvironment(action.env)
             is ShotTimerUiAction.SelectOperatingMode -> configManager.setOperatingMode(action.mode)
             is ShotTimerUiAction.SelectDrillPreset -> configManager.setDrillPreset(action.preset)
@@ -297,17 +351,35 @@ class ShotTimerViewModel(
             is ShotTimerUiAction.SaveSession -> {
                 val currentState = uiState.value as? ShotTimerUiState.Ready ?: return
                 val owner = draftOwnership.currentOwner()
-                val timerState = serviceCoordinator.timerController?.timerState?.value
-                    ?: serviceCoordinator.serviceState.value.timerState
-                val shots = when (timerState) {
+                val controllerState = serviceCoordinator.timerController?.timerState?.value
+                val timerState = controllerState?.takeIf {
+                    it is TimerState.Recording || it is TimerState.Stopped
+                } ?: serviceCoordinator.serviceState.value.timerState
+                val stateShots = when (timerState) {
                     is TimerState.Recording -> timerState.currentSplits
                     is TimerState.Stopped -> timerState.splits
                     else -> emptyList()
                 }.toList()
+                val shots = stateShots.ifEmpty { currentState.splits.toList() }
+                if (shots.isEmpty() && timerState !is TimerState.Stopped && timerState !is TimerState.Recording) {
+                    if (currentState.splits.isNotEmpty()) return
+                }
+                val stoppedSnapshot = timerState as? TimerState.Stopped
+                val resolvedDrillPreset = stoppedSnapshot?.drillPreset ?: currentState.drillPreset
+                val resolvedPar = if (stoppedSnapshot != null) stoppedSnapshot.parTimeMillis else currentState.parTimeMillis
+                val resolvedLimit = if (stoppedSnapshot != null) stoppedSnapshot.stageTimeLimitMillis else currentState.stageTimeLimitMillis
+                val resolvedSensitivity = stoppedSnapshot?.sensitivityThreshold ?: currentState.sensitivityThreshold
+                val resolvedLockout = stoppedSnapshot?.echoLockoutMs ?: currentState.echoLockoutMs
+                val resolvedEnv = stoppedSnapshot?.rangeEnvironment ?: currentState.rangeEnvironment
+                val resolvedMode = stoppedSnapshot?.operatingMode ?: currentState.operatingMode
+
                 val metrics = useCases.calculateShotSplits.calculate(shots)
                 val session = ShotTimerSession(
                     id = shots.firstOrNull()?.sessionId ?: UUID.randomUUID().toString(),
-                    title = action.title.ifBlank { "${currentState.drillPreset.displayName} ${SimpleDateFormat("MMM dd HH:mm", Locale.getDefault()).format(Date())}" },
+                    title = action.title.ifBlank {
+                        action.defaultTitle
+                            ?: "${resolvedDrillPreset.displayName} ${SimpleDateFormat("MMM dd HH:mm", Locale.getDefault()).format(Date())}"
+                    },
                     timestampEpochMillis = System.currentTimeMillis(),
                     totalTimeMillis = metrics.totalTimeMs,
                     shotCount = shots.size,
@@ -315,17 +387,18 @@ class ShotTimerViewModel(
                     averageSplitMillis = metrics.avgSplitMs,
                     bestSplitMillis = metrics.bestSplitMs,
                     worstSplitMillis = metrics.worstSplitMs,
-                    parTimeMillis = currentState.parTimeMillis,
-                    sensitivityThreshold = currentState.sensitivityThreshold,
-                    echoLockoutMs = currentState.echoLockoutMs,
-                    rangeEnvironment = currentState.rangeEnvironment,
-                    operatingMode = currentState.operatingMode,
-                    drillPreset = currentState.drillPreset,
+                    parTimeMillis = resolvedPar,
+                    sensitivityThreshold = resolvedSensitivity,
+                    echoLockoutMs = resolvedLockout,
+                    rangeEnvironment = resolvedEnv,
+                    operatingMode = resolvedMode,
+                    drillPreset = resolvedDrillPreset,
                     fkProfileId = if (currentState.isCustomRifle) null else currentState.activeProfile?.id,
                     profileName = currentState.displayRifleName,
                     fkTargetAnalysisId = action.linkTargetAnalysisId,
                     notes = action.notes,
-                    shots = shots
+                    shots = shots,
+                    stageTimeLimitMillis = resolvedLimit
                 )
                 viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
                     when (useCases.saveSession(session)) {
@@ -344,9 +417,12 @@ class ShotTimerViewModel(
         }
     }
 
-    fun generateFormattedShareText(state: ShotTimerUiState.Ready): String {
+    fun generateFormattedShareText(
+        state: ShotTimerUiState.Ready,
+        localizedDrillName: String = state.drillPreset.displayName
+    ): String {
         return useCases.formatShotTimerReport(
-            drillName = state.drillPreset.displayName,
+            drillName = localizedDrillName,
             displayRifleName = state.displayRifleName,
             displayCaliberName = state.displayCaliberName,
             totalTimeMs = state.metrics.totalTimeMs,
@@ -355,7 +431,8 @@ class ShotTimerViewModel(
             bestSplitMs = state.metrics.bestSplitMs,
             avgSplitMs = state.metrics.avgSplitMs,
             parTimeMillis = state.parTimeMillis,
-            splits = state.splits
+            splits = state.splits,
+            stageTimeLimitMillis = state.stageTimeLimitMillis
         )
     }
 }

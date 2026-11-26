@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">تھیم، زبان، اسکرین آن، لانچ اسکرین، اکائیاں، شارٹ کٹس اور کینوس ترجیحات کو فیکٹری ڈیفالٹ پر بحال کریں۔</string>
     <string name="cd_expand_section">سیکشن پھیلائیں</string>
     <string name="cd_collapse_section">سیکشن سمیٹیں</string>
+    <string name="shot_timer_alarm_volume_warning">الارم کی آواز بند یا کم ہے۔ الارم کا والیوم بڑھائیں تاکہ آغاز کی بیپ سنائی دے سکے۔</string>
+    <string name="shot_timer_speaker_routing_fallback">فون کے اسپیکر پر آواز منتقل نہیں ہو سکی؛ ڈیفالٹ آڈیو آؤٹ پٹ استعمال ہو رہا ہے۔</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">مشق کا وقت</string>
+    <string name="shot_timer_timing_desc">بلٹ ان مشق کا وقت منتخب کریں یا پار بیپ اور آٹو اسٹاپ ٹائم لِمٹ حسب ضرورت بنائیں۔</string>
+    <string name="shot_timer_timing_mode_builtin">بلٹ ان</string>
+    <string name="shot_timer_timing_mode_custom">حسب ضرورت</string>
+    <string name="shot_timer_time_limit_label">آٹو اسٹاپ ٹائم لِمٹ (سیکنڈ)</string>
+    <string name="shot_timer_time_limit_presets">فوری وقت کی حدود</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sسیکنڈ حد</string>
+    <string name="shot_timer_timing_builtin_par_format">پار بیپ: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">آٹو اسٹاپ حد: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">آٹو اسٹاپ حد +0.30 سیکنڈ پار گریس/اوور ٹائم ونڈو کاٹ دیتی ہے۔</string>
+    <string name="shot_timer_timing_conflict_fix">حد Par + 1.0s مقرر کریں</string>
+    <string name="shot_timer_par_limit_summary_format"> • پار: %1$s (%2$s حد)</string>
 </resources>

@@ -22,7 +22,13 @@ class ShotDetectorLockoutBoundaryTest {
             val events = mutableListOf<ShotDetectionEvent>()
             val collector = launch { detector.shotEvents.collect { events += it } }
             try {
-                val shot = FloatArray(256) { index -> if (index % 2 == 0) 1f else -1f }
+                val shot = FloatArray(256) { index ->
+                    when {
+                        index < 12 -> kotlin.math.cos((kotlin.math.PI / 2.0) * (index.toDouble() / 12.0)).toFloat()
+                        index < 32 -> (-0.65 * kotlin.math.sin(kotlin.math.PI * ((index - 12 + 1).toDouble() / 21.0))).toFloat()
+                        else -> 0f
+                    }
+                }
                 val silence = FloatArray(256)
                 detector.processChunk(shot, shot.size, 1_000_000_000L, 48_000)
                 assertEquals(1, events.size)

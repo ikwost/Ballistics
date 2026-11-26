@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">Mövzunu, dili, ekranın açıq qalmasını, başlanğıc ekranını, vahidləri, qısayolları və kətan seçimlərini zavod ayarlarına qaytarın.</string>
     <string name="cd_expand_section">Bölməni genişləndir</string>
     <string name="cd_collapse_section">Bölməni yığ</string>
+    <string name="shot_timer_alarm_volume_warning">Zəngli saat səsi səssizdir və ya aşağıdır. Başlanğıc siqnalının eşidilməsi üçün zəng səsini artırın.</string>
+    <string name="shot_timer_speaker_routing_fallback">Siqnalı telefonun dinamikinə yönləndirmək mümkün olmadı; standart səs çıxışı istifadə olunur.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Məşq vaxtı</string>
+    <string name="shot_timer_timing_desc">Daxili məşq vaxtını seçin və ya par siqnalını və avtomatik dayanma limitini fərdiləşdirin.</string>
+    <string name="shot_timer_timing_mode_builtin">Daxili</string>
+    <string name="shot_timer_timing_mode_custom">Fərdi</string>
+    <string name="shot_timer_time_limit_label">Avtomatik dayanma limiti (san)</string>
+    <string name="shot_timer_time_limit_presets">Sürətli vaxt limitləri</string>
+    <string name="shot_timer_time_limit_chip_format">%1$ss limit</string>
+    <string name="shot_timer_timing_builtin_par_format">Par siqnalı: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Avtomatik dayanma limiti: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Avtomatik dayanma limiti +0.30s par güzəşt/əlavə vaxt pəncərəsini kəsir.</string>
+    <string name="shot_timer_timing_conflict_fix">Limiti Par + 1.0s təyin et</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (%2$s limit)</string>
 </resources>

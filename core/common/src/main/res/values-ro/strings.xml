@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">Restabilește tema, limba, ecranul aprins, ecranul de pornire, unitățile, comenzile rapide și opțiunile pânzei la valorile din fabrică.</string>
     <string name="cd_expand_section">Extinde secțiunea</string>
     <string name="cd_collapse_section">Restrânge secțiunea</string>
+    <string name="shot_timer_alarm_volume_warning">Volumul alarmei este dezactivat sau scăzut. Creșteți volumul alarmei pentru ca semnalul de start să fie auzit.</string>
+    <string name="shot_timer_speaker_routing_fallback">Nu s-a putut direcționa semnalul către difuzorul telefonului; se folosește ieșirea audio implicită.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Temporizare exercițiu</string>
+    <string name="shot_timer_timing_desc">Alege temporizarea integrată sau personalizează semnalul par și limita de oprire automată.</string>
+    <string name="shot_timer_timing_mode_builtin">Integrată</string>
+    <string name="shot_timer_timing_mode_custom">Personalizată</string>
+    <string name="shot_timer_time_limit_label">Limită oprire automată (sec)</string>
+    <string name="shot_timer_time_limit_presets">Limite rapide</string>
+    <string name="shot_timer_time_limit_chip_format">limită %1$ss</string>
+    <string name="shot_timer_timing_builtin_par_format">Semnal Par: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Limită oprire automată: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Limita de oprire automată taie fereastra de toleranță/depășire +0.30s.</string>
+    <string name="shot_timer_timing_conflict_fix">Setează limita la Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (limită %2$s)</string>
 </resources>

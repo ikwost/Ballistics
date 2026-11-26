@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">Visszaállítja a témát, nyelvet, képernyő ébrentartást, indítóképernyőt, egységeket, parancsikonokat és a vászon beállításait.</string>
     <string name="cd_expand_section">Szakasz kibontása</string>
     <string name="cd_collapse_section">Szakasz összecsukása</string>
+    <string name="shot_timer_alarm_volume_warning">Az ébresztő hangereje némítva van vagy alacsony. Növelje az ébresztő hangerejét, hogy az indító hangjelzés hallható legyen.</string>
+    <string name="shot_timer_speaker_routing_fallback">Nem sikerült a hangjelzést a telefon hangszórójára irányítani; az alapértelmezett hangkimenet használata.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Gyakorlat időzítése</string>
+    <string name="shot_timer_timing_desc">Válassza a beépített időzítést, vagy szabja testre a par hangjelzést és az automatikus leállítási korlátot.</string>
+    <string name="shot_timer_timing_mode_builtin">Beépített</string>
+    <string name="shot_timer_timing_mode_custom">Egyéni</string>
+    <string name="shot_timer_time_limit_label">Automatikus leállítási korlát (mp)</string>
+    <string name="shot_timer_time_limit_presets">Gyors időkorlátok</string>
+    <string name="shot_timer_time_limit_chip_format">%1$ss korlát</string>
+    <string name="shot_timer_timing_builtin_par_format">Par jelzés: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Automatikus leállítási korlát: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Az automatikus korlát levágja a +0.30s par türelmi/túllépési időablakot.</string>
+    <string name="shot_timer_timing_conflict_fix">Korlát beállítása: Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (%2$s korlát)</string>
 </resources>

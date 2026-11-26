@@ -88,7 +88,16 @@ class ShotTimerDraftPublicationTest {
                 assertEquals(TimerState.Idle, ready.timerState)
                 assertFalse(states.any { it is TimerState.Stopped })
             } else {
-                assertEquals(TimerState.Stopped(600L, 1, shots, false), ready.timerState)
+                assertEquals(
+                    TimerState.Stopped(
+                        totalTimeMillis = 600L,
+                        shotCount = 1,
+                        splits = shots,
+                        isParExceeded = false,
+                        drillPreset = DrillPreset.FREE_PRACTICE
+                    ),
+                    ready.timerState
+                )
                 assertEquals(shots, ready.splits)
                 assertEquals(600L, ready.metrics.totalTimeMs)
             }

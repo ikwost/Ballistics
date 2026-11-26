@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">თემის, ენის, ეკრანის ჩართულობის, საწყისი ეკრანის, ერთეულების, მალსახმობებისა და ტილოს პარამეტრების ქარხნულზე დაბრუნება.</string>
     <string name="cd_expand_section">სექციის გაშლა</string>
     <string name="cd_collapse_section">სექციის ჩაკეცვა</string>
+    <string name="shot_timer_alarm_volume_warning">მაღვიძარას ხმა დადუმებულია ან დაბალია. აუწიეთ მაღვიძარას ხმას, რათა სტარტის სიგნალი ისმოდეს.</string>
+    <string name="shot_timer_speaker_routing_fallback">სიგნალის ტელეფონის დინამიკზე გადამისამართება ვერ მოხერხდა; გამოიყენება ნაგულისხმევი აუდიო გამომავალი.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">ვარჯიშის ტაიმინგი</string>
+    <string name="shot_timer_timing_desc">აირჩიეთ ჩაშენებული ტაიმინგი ან მოარგეთ პარ-სიგნალი და ავტო-გაჩერების ლიმიტი.</string>
+    <string name="shot_timer_timing_mode_builtin">ჩაშენებული</string>
+    <string name="shot_timer_timing_mode_custom">მორგებული</string>
+    <string name="shot_timer_time_limit_label">ავტო-გაჩერების ლიმიტი (წმ)</string>
+    <string name="shot_timer_time_limit_presets">სწრაფი დროის ლიმიტები</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sწმ ლიმიტი</string>
+    <string name="shot_timer_timing_builtin_par_format">პარ-სიგნალი: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">ავტო-გაჩერების ლიმიტი: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">ავტო-გაჩერების ლიმიტი წყვეტს +0.30წმ პარ-დაშვების/გადაჭარბების ფანჯარას.</string>
+    <string name="shot_timer_timing_conflict_fix">ლიმიტი: Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • პარ: %1$s (%2$s ლიმიტი)</string>
 </resources>

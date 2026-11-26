@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">Atkuria temą, kalbą, aktyvų ekraną, paleidimo ekraną, vienetus, nuorodas ir drobės nustatymus į gamyklinius.</string>
     <string name="cd_expand_section">Išskleisti skyrių</string>
     <string name="cd_collapse_section">Sutraukti skyrių</string>
+    <string name="shot_timer_alarm_volume_warning">Žadintuvo garsas nutildytas arba per tylus. Padidinkite žadintuvo garsą, kad starto signalas būtų girdimas.</string>
+    <string name="shot_timer_speaker_routing_fallback">Nepavyko nukreipti signalo į telefono garsiakalbį; naudojama numatytoji garso išvestis.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Pratimo laikas</string>
+    <string name="shot_timer_timing_desc">Pasirinkite integruotą pratimo laiką arba pritaikykite par signalą ir automatinio sustabdymo ribą.</string>
+    <string name="shot_timer_timing_mode_builtin">Integruotas</string>
+    <string name="shot_timer_timing_mode_custom">Pasirinktinis</string>
+    <string name="shot_timer_time_limit_label">Automatinio sustabdymo riba (s)</string>
+    <string name="shot_timer_time_limit_presets">Greitos laiko ribos</string>
+    <string name="shot_timer_time_limit_chip_format">%1$ss riba</string>
+    <string name="shot_timer_timing_builtin_par_format">Par signalas: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Automatinio stabdymo riba: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Automatinė riba nukerpa +0.30s par tolerancijos/viršijimo langą.</string>
+    <string name="shot_timer_timing_conflict_fix">Nustatyti ribą Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (%2$s riba)</string>
 </resources>

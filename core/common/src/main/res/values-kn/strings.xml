@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">ಥೀಮ್, ಭಾಷೆ, ಪರದೆ ಆನ್, ಪ್ರಾರಂಭ ಪರದೆ, ಘಟಕಗಳು, ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು ಮತ್ತು ಕ್ಯಾನ್ವಾಸ್ ಆಯ್ಕೆಗಳನ್ನು ಡೀಫಾಲ್ಟ್‌ಗೆ ಮರುಹೊಂದಿಸಿ.</string>
     <string name="cd_expand_section">ವಿಭಾಗವನ್ನು ವಿಸ್ತರಿಸಿ</string>
     <string name="cd_collapse_section">ವಿಭಾಗವನ್ನು ಕುಗ್ಗಿಸಿ</string>
+    <string name="shot_timer_alarm_volume_warning">ಅಲಾರಾಂ ವಾಲ್ಯೂಮ್ ಮ್ಯೂಟ್ ಆಗಿದೆ ಅಥವಾ ಕಡಿಮೆಯಾಗಿದೆ. ಆರಂಭದ ಬಜರ್ ಕೇಳಿಸುವಂತೆ ಅಲಾರಾಂ ವಾಲ್ಯೂಮ್ ಹೆಚ್ಚಿಸಿ.</string>
+    <string name="shot_timer_speaker_routing_fallback">ಫೋನ್ ಸ್ಪೀಕರ್‌ಗೆ ಬಜರ್ ಅನ್ನು ರೂಟ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ; ಡೀಫಾಲ್ಟ್ ಆಡಿಯೊ ಔಟ್‌ಪುಟ್ ಬಳಸಲಾಗುತ್ತಿದೆ.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">ಡ್ರಿಲ್ ಟೈಮಿಂಗ್</string>
+    <string name="shot_timer_timing_desc">ಅಂತರ್ನಿರ್ಮಿತ ಡ್ರಿಲ್ ಸಮಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಪಾರ್ ಬೀಪ್ ಮತ್ತು ಸ್ವಯಂ-ನಿಲುಗಡೆ ಸಮಯ ಮಿತಿಯನ್ನು ಕಸ್ಟಮೈಸ್ ಮಾಡಿ.</string>
+    <string name="shot_timer_timing_mode_builtin">ಅಂತರ್ನಿರ್ಮಿತ</string>
+    <string name="shot_timer_timing_mode_custom">ಕಸ್ಟಮ್</string>
+    <string name="shot_timer_time_limit_label">ಸ್ವಯಂ-ನಿಲುಗಡೆ ಸಮಯ ಮಿತಿ (ಸೆ.)</string>
+    <string name="shot_timer_time_limit_presets">ತ್ವರಿತ ಸಮಯ ಮಿತಿಗಳು</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sಸೆ ಮಿತಿ</string>
+    <string name="shot_timer_timing_builtin_par_format">ಪಾರ್ ಬೀಪ್: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">ಸ್ವಯಂ-ನಿಲುಗಡೆ ಮಿತಿ: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">ಸ್ವಯಂ-ನಿಲುಗಡೆ ಮಿತಿಯು +0.30ಸೆ ಪಾರ್ ಗ್ರೇಸ್/ಓವರ್‌ಟೈಮ್ ವಿಂಡೋವನ್ನು ಕತ್ತರಿಸುತ್ತದೆ.</string>
+    <string name="shot_timer_timing_conflict_fix">ಮಿತಿಯನ್ನು Par + 1.0s ಗೆ ಹೊಂದಿಸಿ</string>
+    <string name="shot_timer_par_limit_summary_format"> • ಪಾರ್: %1$s (%2$s ಮಿತಿ)</string>
 </resources>

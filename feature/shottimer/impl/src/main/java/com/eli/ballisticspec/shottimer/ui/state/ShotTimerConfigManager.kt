@@ -14,11 +14,19 @@ import kotlinx.coroutines.flow.update
 import kotlinx.serialization.Serializable
 
 @Serializable
+enum class DrillTimingMode {
+    PRESET_DEFAULT,
+    CUSTOM
+}
+
+@Serializable
 data class ShotTimerConfig(
     val delayMode: StartDelayMode = StartDelayMode.RANDOM_1_3S,
     val sensitivityThreshold: Float = 0.80f,
     val echoLockoutMs: Int = 100,
     val parTimeMillis: Long? = null,
+    val stageTimeLimitMillis: Long? = null,
+    val timingMode: DrillTimingMode = DrillTimingMode.PRESET_DEFAULT,
     val rangeEnvironment: RangeEnvironment = RangeEnvironment.OUTDOOR_FAST,
     val operatingMode: TimerOperatingMode = TimerOperatingMode.LIVE_FIRE,
     val drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE,
@@ -41,7 +49,8 @@ class ShotTimerConfigManager(
             sensitivityThreshold = restored.sensitivityThreshold.takeIf { it.isFinite() }
                 ?: defaults.sensitivityThreshold,
             echoLockoutMs = restored.echoLockoutMs.takeIf { it >= 0 } ?: defaults.echoLockoutMs,
-            parTimeMillis = restored.parTimeMillis?.takeIf { it >= 0 }
+            parTimeMillis = restored.parTimeMillis?.takeIf { it > 0L },
+            stageTimeLimitMillis = restored.stageTimeLimitMillis?.takeIf { it > 0L }
         )
         if (normalized != restored) config = normalized
     }
@@ -71,7 +80,46 @@ class ShotTimerConfigManager(
 
     fun setParTime(parTimeMs: Long?) {
         if (parTimeMs != null && parTimeMs < 0L) return
-        updateConfig { it.copy(parTimeMillis = parTimeMs) }
+        updateConfig {
+            it.copy(
+                parTimeMillis = parTimeMs?.takeIf { ms -> ms > 0L },
+                timingMode = DrillTimingMode.CUSTOM
+            )
+        }
+    }
+
+    fun setStageTimeLimit(limitMs: Long?) {
+        if (limitMs != null && limitMs < 0L) return
+        updateConfig {
+            it.copy(
+                stageTimeLimitMillis = limitMs?.takeIf { ms -> ms > 0L },
+                timingMode = DrillTimingMode.CUSTOM
+            )
+        }
+    }
+
+    fun setDrillTiming(
+        mode: DrillTimingMode,
+        parTimeMs: Long? = null,
+        stageTimeLimitMs: Long? = null
+    ) {
+        if (mode == DrillTimingMode.CUSTOM) {
+            if ((parTimeMs != null && parTimeMs < 0L) || (stageTimeLimitMs != null && stageTimeLimitMs < 0L)) return
+        }
+        updateConfig { current ->
+            when (mode) {
+                DrillTimingMode.PRESET_DEFAULT -> current.copy(
+                    timingMode = DrillTimingMode.PRESET_DEFAULT,
+                    parTimeMillis = current.drillPreset.defaultParMs,
+                    stageTimeLimitMillis = current.drillPreset.defaultStageTimeLimitMs
+                )
+                DrillTimingMode.CUSTOM -> current.copy(
+                    timingMode = DrillTimingMode.CUSTOM,
+                    parTimeMillis = parTimeMs?.takeIf { ms -> ms > 0L },
+                    stageTimeLimitMillis = stageTimeLimitMs?.takeIf { ms -> ms > 0L }
+                )
+            }
+        }
     }
 
     fun setRangeEnvironment(env: RangeEnvironment) = updateConfig { it.copy(rangeEnvironment = env) }
@@ -79,10 +127,19 @@ class ShotTimerConfigManager(
     fun setOperatingMode(mode: TimerOperatingMode) = updateConfig { it.copy(operatingMode = mode) }
 
     fun setDrillPreset(preset: DrillPreset) = updateConfig {
-        it.copy(
-            drillPreset = preset,
-            parTimeMillis = if (preset == DrillPreset.CUSTOM) it.parTimeMillis else preset.defaultParMs
-        )
+        if (preset == DrillPreset.CUSTOM) {
+            it.copy(
+                drillPreset = preset,
+                timingMode = DrillTimingMode.CUSTOM
+            )
+        } else {
+            it.copy(
+                drillPreset = preset,
+                parTimeMillis = preset.defaultParMs,
+                stageTimeLimitMillis = preset.defaultStageTimeLimitMs,
+                timingMode = DrillTimingMode.PRESET_DEFAULT
+            )
+        }
     }
 
     fun setGunTypePreset(preset: GunTypePreset) = updateConfig {

@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">थीम, भाषा, स्क्रीन चालू ठेवणे, लाँच स्क्रीन, एकके, शॉर्टकट आणि कॅनव्हास प्राधान्ये मूळ सेटिंग्जवर पुनर्संचयित करा.</string>
     <string name="cd_expand_section">विभाग विस्तृत करा</string>
     <string name="cd_collapse_section">विभाग संकुचित करा</string>
+    <string name="shot_timer_alarm_volume_warning">अलार्मचा आवाज म्यूट किंवा कमी आहे. सुरुवातीचा बझर ऐकू येण्यासाठी अलार्मचा आवाज वाढवा.</string>
+    <string name="shot_timer_speaker_routing_fallback">फोनच्या स्पीकरवर बझर पाठवता आला नाही; डीफॉल्ट ऑडिओ आउटपुट वापरले जात आहे.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">ड्रिल टायमिंग</string>
+    <string name="shot_timer_timing_desc">अंगभूत ड्रिल टायमिंग निवडा किंवा पार बीप आणि ऑटो-स्टॉप वेळ मर्यादा सानुकूलित करा.</string>
+    <string name="shot_timer_timing_mode_builtin">अंगभूत</string>
+    <string name="shot_timer_timing_mode_custom">सानुकूल</string>
+    <string name="shot_timer_time_limit_label">ऑटो-स्टॉप वेळ मर्यादा (सेकंद)</string>
+    <string name="shot_timer_time_limit_presets">त्वरित वेळ मर्यादा</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sसे मर्यादा</string>
+    <string name="shot_timer_timing_builtin_par_format">पार बीप: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">ऑटो-स्टॉप मर्यादा: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">ऑटो-स्टॉप मर्यादा +0.30से पार सवलत/ओव्हरटाइम विंडो कापते.</string>
+    <string name="shot_timer_timing_conflict_fix">मर्यादा Par + 1.0s सेट करा</string>
+    <string name="shot_timer_par_limit_summary_format"> • पार: %1$s (%2$s मर्यादा)</string>
 </resources>
