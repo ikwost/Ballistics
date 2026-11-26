@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">थिम, भाषा, स्क्रिन अन राख्ने, सुरुवात स्क्रिन, एकाइ, सर्टकट र क्यानभास सेटिङहरू पूर्वनिर्धारितमा फर्काउनुहोस्।</string>
     <string name="cd_expand_section">खण्ड विस्तार गर्नुहोस्</string>
     <string name="cd_collapse_section">खण्ड संकुचन गर्नुहोस्</string>
+    <string name="shot_timer_alarm_volume_warning">अलार्मको भोल्युम म्युट वा कम छ। सुरु हुने बजर सुनियोस् भनी अलार्मको भोल्युम बढाउनुहोस्।</string>
+    <string name="shot_timer_speaker_routing_fallback">फोनको स्पिकरमा बजर पठाउन सकिएन; पूर्वनिर्धारित अडियो आउटपुट प्रयोग भइरहेको छ।</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">ड्रिल समय</string>
+    <string name="shot_timer_timing_desc">बिल्ट-इन ड्रिल समय छान्नुहोस् वा पार बिप र स्वत:-रोकिने समय सीमा अनुकूलन गर्नुहोस्।</string>
+    <string name="shot_timer_timing_mode_builtin">बिल्ट-इन</string>
+    <string name="shot_timer_timing_mode_custom">कस्टम</string>
+    <string name="shot_timer_time_limit_label">स्वत:-रोकिने समय सीमा (सेकेन्ड)</string>
+    <string name="shot_timer_time_limit_presets">छिटो समय सीमाहरू</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sसे सीमा</string>
+    <string name="shot_timer_timing_builtin_par_format">पार बिप: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">स्वत:-रोकिने सीमा: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">स्वत:-रोकिने सीमाले +0.30से पार ग्रेस/ओभरटाइम विन्डो काट्छ।</string>
+    <string name="shot_timer_timing_conflict_fix">सीमा Par + 1.0s मा सेट गर्नुहोस्</string>
+    <string name="shot_timer_par_limit_summary_format"> • पार: %1$s (%2$s सीमा)</string>
 </resources>

@@ -137,7 +137,8 @@ class ShotTimerViewModelTest {
         }
         coVerify(exactly = 0) { selectActiveProfileUseCase(any()) }
         io.mockk.verify(exactly = 0) {
-            controller.startTimerStage(any(), any(), any(), any(), any(), any(), any(), any())
+            controller.startTimerStage(any(), any(), any(), any(), any(), any(), any(), any(), any())
+            controller.updateSensitivityThreshold(any())
             controller.startSensitivityMonitoring(any())
             controller.stopSensitivityMonitoring()
             controller.stopTimerStage()
@@ -179,7 +180,12 @@ class ShotTimerViewModelTest {
 
             val state = awaitItem() as ShotTimerUiState.Ready
             assertTrue(state.timerState is TimerState.Recording)
-            assertEquals(1500L, (state.timerState as TimerState.Recording).elapsedMillis)
+            assertEquals(2, (state.timerState as TimerState.Recording).shotCount)
+            assertEquals(0L, (state.timerState as TimerState.Recording).elapsedMillis)
+        }
+
+        viewModel.elapsedMillisFlow.test {
+            assertEquals(1500L, awaitItem())
         }
 
         viewModel.liveRmsFlow.test {
@@ -233,9 +239,10 @@ class ShotTimerViewModelTest {
         viewModel.onAction(ShotTimerUiAction.SelectSensitivity(0.65f))
         viewModel.onAction(ShotTimerUiAction.SelectSensitivity(Float.NaN))
 
-        io.mockk.verify(exactly = 1) { controller.startSensitivityMonitoring(0.65f) }
+        io.mockk.verify(exactly = 1) { controller.updateSensitivityThreshold(0.65f) }
         io.mockk.verify(exactly = 0) {
-            controller.startSensitivityMonitoring(match { it.isNaN() })
+            controller.updateSensitivityThreshold(match { it.isNaN() })
+            controller.startSensitivityMonitoring(any())
         }
         assertEquals(0.65f, viewModel.configManager.config.sensitivityThreshold, 0f)
     }

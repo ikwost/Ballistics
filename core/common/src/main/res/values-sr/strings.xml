@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">Враћа тему, језик, увек укључен екран, почетни екран, јединице, пречице и подешавања платна на фабричке вредности.</string>
     <string name="cd_expand_section">Прошири одељак</string>
     <string name="cd_collapse_section">Скупи одељак</string>
+    <string name="shot_timer_alarm_volume_warning">Јачина аларма је искључена или ниска. Појачајте аларм да би се чуо почетни звучни сигнал.</string>
+    <string name="shot_timer_speaker_routing_fallback">Није могуће усмерити сигнал на звучник телефона; користи се подразумевани аудио излаз.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Тајминг вежбе</string>
+    <string name="shot_timer_timing_desc">Изаберите уграђени тајминг вежбе или прилагодите пар сигнал и ограничење ауто-заустављања.</string>
+    <string name="shot_timer_timing_mode_builtin">Уграђено</string>
+    <string name="shot_timer_timing_mode_custom">Прилагођено</string>
+    <string name="shot_timer_time_limit_label">Ограничење ауто-заустављања (сек)</string>
+    <string name="shot_timer_time_limit_presets">Брза временска ограничења</string>
+    <string name="shot_timer_time_limit_chip_format">лимит %1$ss</string>
+    <string name="shot_timer_timing_builtin_par_format">Пар сигнал: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Лимит ауто-заустављања: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Ограничење ауто-заустављања сече прозор толеранције/кашњења +0.30s.</string>
+    <string name="shot_timer_timing_conflict_fix">Постави лимит на Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Пар: %1$s (лимит %2$s)</string>
 </resources>

@@ -40,7 +40,9 @@ class OfflineFirstShotTimerDraftOrderingTest {
         val dao = DeferredShotTimerDaoFixture().apply { reverseRelation = true }
         val repo = OfflineFirstShotTimerRepository(dao, UnconfinedTestDispatcher(testScheduler)); val input = draftInput("A")
         assertEquals(Result.Success(Unit), repo.saveDraft(input))
-        assertEquals(input.copy(isDraft = true), repo.getLatestDraftStream().first())
+        val restored = repo.getLatestDraftStream().first()
+        assertEquals(input.copy(isDraft = true), restored)
+        assertEquals(30_000L, restored?.stageTimeLimitMillis)
         assertEquals(listOf(2, 1), dao.rows.getValue("A").shots.map { it.shotNumber })
     }
     @Test fun ordinaryClearRemovesDraftAndRetainsSavedSession() = runTest {

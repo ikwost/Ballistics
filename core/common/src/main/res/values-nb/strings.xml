@@ -1243,4 +1243,19 @@
     <string name="settings_reset_desc">Gjenopprett tema, språk, skjerm alltid på, startskjerm, enheter, snarveier og lerretsvalg til standard.</string>
     <string name="cd_expand_section">Utvid seksjon</string>
     <string name="cd_collapse_section">Skjul seksjon</string>
+    <string name="shot_timer_alarm_volume_warning">Alarmvolumet er dempet eller lavt. Skru opp alarmvolumet slik at startsignalet kan høres.</string>
+    <string name="shot_timer_speaker_routing_fallback">Kunne ikke sende lydsignalet til telefonens høyttaler; bruker standard lydutgang.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Øvelsestid</string>
+    <string name="shot_timer_timing_desc">Velg innebygd øvelsestid eller tilpass par-pip og tidsgrense for autostopp.</string>
+    <string name="shot_timer_timing_mode_builtin">Innebygd</string>
+    <string name="shot_timer_timing_mode_custom">Tilpasset</string>
+    <string name="shot_timer_time_limit_label">Tidsgrense for autostopp (sek)</string>
+    <string name="shot_timer_time_limit_presets">Raske tidsgrenser</string>
+    <string name="shot_timer_time_limit_chip_format">%1$ss grense</string>
+    <string name="shot_timer_timing_builtin_par_format">Par-pip: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Autostoppgrense: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Autostoppgrensen kutter ut +0.30s par-margin/overtidsvinduet.</string>
+    <string name="shot_timer_timing_conflict_fix">Sett grense til Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (%2$s grense)</string>
 </resources>

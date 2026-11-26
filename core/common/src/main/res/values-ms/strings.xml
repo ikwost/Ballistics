@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">Pulihkan tema, bahasa, skrin sentiasa hidup, skrin mula, unit, pintasan dan pilihan kanvas ke tetapan kilang.</string>
     <string name="cd_expand_section">Kembangkan bahagian</string>
     <string name="cd_collapse_section">Kuncupkan bahagian</string>
+    <string name="shot_timer_alarm_volume_warning">Kelantangan penggera diredamkan atau rendah. Naikkan kelantangan penggera supaya bunyi bip mula kedengaran.</string>
+    <string name="shot_timer_speaker_routing_fallback">Tidak dapat menghalakan pembunyian ke pembesar suara telefon; menggunakan output audio lalai.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Pemasaan Latihan</string>
+    <string name="shot_timer_timing_desc">Pilih pemasaan latihan terbina dalam atau sesuaikan bip par dan had masa henti automatik.</string>
+    <string name="shot_timer_timing_mode_builtin">Terbina Dalam</string>
+    <string name="shot_timer_timing_mode_custom">Tersuai</string>
+    <string name="shot_timer_time_limit_label">Had Masa Henti Automatik (saat)</string>
+    <string name="shot_timer_time_limit_presets">Had Masa Pantas</string>
+    <string name="shot_timer_time_limit_chip_format">had %1$ss</string>
+    <string name="shot_timer_timing_builtin_par_format">Bip Par: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Had Henti Automatik: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Had henti automatik memotong tetingkap tangguh/lebih masa +0.30s.</string>
+    <string name="shot_timer_timing_conflict_fix">Tetapkan Had ke Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (had %2$s)</string>
 </resources>

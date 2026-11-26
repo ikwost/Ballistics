@@ -43,7 +43,7 @@ class ProfileNameMigrationTest {
     }
     private fun insert(db: SQLiteDatabase, table: String, entity: Any) {
         val values = ContentValues()
-        entity.javaClass.declaredFields.filterNot { Modifier.isStatic(it.modifiers) || it.isSynthetic || it.name == "normalizedProfileTitle" }.forEach { field ->
+        entity.javaClass.declaredFields.filterNot { Modifier.isStatic(it.modifiers) || it.isSynthetic || it.name == "normalizedProfileTitle" || it.name == "stageTimeLimitMillis" }.forEach { field ->
             field.isAccessible = true
             when (val value = field.get(entity)) {
                 null -> values.putNull(field.name)
@@ -110,7 +110,7 @@ class ProfileNameMigrationTest {
             db.openHelper.writableDatabase.query("SELECT value FROM sentinel").use { assertTrue(it.moveToFirst()); assertEquals("keep", it.getString(0)) }
         }
         open(name) { db ->
-            assertEquals(13, db.openHelper.writableDatabase.version)
+            assertEquals(14, db.openHelper.writableDatabase.version)
             assertEquals("updated", db.targetDao().getActiveProfileStream().first()!!.notes)
             assertEquals("a", db.shotTimerDao().getSessionByIdStream("timer").first()!!.session.fkProfileId)
         }

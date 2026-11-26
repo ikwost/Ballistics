@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">තේමාව, භාෂාව, තිරය සක්‍රීයව තැබීම, ආරම්භක තිරය, ඒකක, කෙටිමං සහ කැන්වස් මනාප පෙරනිමි වෙත ප්‍රතිසාධනය කරන්න.</string>
     <string name="cd_expand_section">කොටස දිගහරින්න</string>
     <string name="cd_collapse_section">කොටස හකුළන්න</string>
+    <string name="shot_timer_alarm_volume_warning">එලාම් ශබ්දය නිහඬ කර හෝ අඩු කර ඇත. ආරම්භක සංඥාව ඇසෙන ලෙස එලාම් ශබ්දය වැඩි කරන්න.</string>
+    <string name="shot_timer_speaker_routing_fallback">දුරකථන ස්පීකරයට සංඥාව යොමු කළ නොහැකි විය; පෙරනිමි ශ්‍රව්‍ය ප්‍රතිදානය භාවිතා කරයි.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">පුහුණු කාල සැකසුම</string>
+    <string name="shot_timer_timing_desc">ගොඩනගා ඇති කාල සැකසුම තෝරන්න හෝ Par බීප් සහ ස්වයං-නැවතුම් කාල සීමාව අභිරුචිකරණය කරන්න.</string>
+    <string name="shot_timer_timing_mode_builtin">ගොඩනගා ඇති</string>
+    <string name="shot_timer_timing_mode_custom">අභිරුචි</string>
+    <string name="shot_timer_time_limit_label">ස්වයං-නැවතුම් කාල සීමාව (තත්.)</string>
+    <string name="shot_timer_time_limit_presets">ඉක්මන් කාල සීමාවන්</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sතත් සීමාව</string>
+    <string name="shot_timer_timing_builtin_par_format">Par බීප්: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">ස්වයං-නැවතුම් සීමාව: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">ස්වයං-නැවතුම් සීමාව +0.30තත් Par සහන/අතිකාල කවුළුව කපා හරියි.</string>
+    <string name="shot_timer_timing_conflict_fix">සීමාව Par + 1.0s ලෙස සකසන්න</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (%2$s සීමාව)</string>
 </resources>

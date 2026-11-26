@@ -1257,4 +1257,19 @@
     <string name="settings_reset_desc">Restaura el tema, idioma, pantalla encendida, pantalla inicial, unidades, barra superior y lienzo a valores de fábrica.</string>
     <string name="cd_expand_section">Expandir sección</string>
     <string name="cd_collapse_section">Contraer sección</string>
+    <string name="shot_timer_alarm_volume_warning">El volumen de la alarma está silenciado o bajo. Sube el volumen de la alarma para que se escuche la señal de inicio.</string>
+    <string name="shot_timer_speaker_routing_fallback">No se pudo dirigir la señal al altavoz del teléfono; se está usando la salida de audio predeterminada.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Temporización del ejercicio</string>
+    <string name="shot_timer_timing_desc">Elige la temporización integrada o personaliza el pitido par y el límite de parada automática.</string>
+    <string name="shot_timer_timing_mode_builtin">Integrada</string>
+    <string name="shot_timer_timing_mode_custom">Personalizada</string>
+    <string name="shot_timer_time_limit_label">Límite de parada automática (s)</string>
+    <string name="shot_timer_time_limit_presets">Límites rápidos</string>
+    <string name="shot_timer_time_limit_chip_format">límite %1$ss</string>
+    <string name="shot_timer_timing_builtin_par_format">Pitido par: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Límite automático: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">El límite automático recorta la ventana de gracia/tiempo extra de +0.30s.</string>
+    <string name="shot_timer_timing_conflict_fix">Ajustar límite a Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (límite %2$s)</string>
 </resources>

@@ -155,8 +155,15 @@ internal class ShotTimerDraftOwnershipWaitAwareV2Fixture : AutoCloseable {
         for (anchor in anchors) {
             tick(anchor - relative); relative = anchor
             // Finite PCM at AudioCaptureManager-to-detector ingress, not AudioRecord/device evidence.
-            detector.processChunk(FloatArray(256) { i -> if (i < 128) .01f else if ((i - 128) % 2 == 0) 1f else -1f },
-                256, beep + anchor * 1_000_000, 48000)
+            detector.processChunk(FloatArray(256) { i ->
+                val k = i - 128
+                when {
+                    k < 0 -> .01f
+                    k < 12 -> kotlin.math.cos((kotlin.math.PI / 2.0) * (k.toDouble() / 12.0)).toFloat()
+                    k < 32 -> (-0.65 * kotlin.math.sin(kotlin.math.PI * ((k - 12 + 1).toDouble() / 21.0))).toFloat()
+                    else -> .01f
+                }
+            }, 256, beep + anchor * 1_000_000, 48000)
             scheduler.runCurrent()
         }
         val shots = (service.timerState.value as TimerState.Recording).currentSplits.toList()

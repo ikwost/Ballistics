@@ -57,7 +57,8 @@ class OfflineFirstShotTimerRepositoryTest {
             profileName = null,
             fkTargetAnalysisId = null,
             isDraft = false,
-            notes = "Test Note"
+            notes = "Test Note",
+            stageTimeLimitMillis = 30_000L
         )
         val shot1 = ShotRecordEntity("r1", "s1", 1, 1500L, 1500L, 0.9f)
         val shot2 = ShotRecordEntity("r2", "s1", 2, 1000L, 2500L, 0.85f)
@@ -72,6 +73,7 @@ class OfflineFirstShotTimerRepositoryTest {
             val first = sessions[0]
             assertEquals("s1", first.id)
             assertEquals("Test Drill", first.title)
+            assertEquals(30_000L, first.stageTimeLimitMillis)
             assertEquals(2, first.shots.size)
             assertEquals(1500L, first.shots[0].splitTimeMillis)
             assertEquals(1000L, first.shots[1].splitTimeMillis)
@@ -91,14 +93,15 @@ class OfflineFirstShotTimerRepositoryTest {
             averageSplitMillis = 0L,
             bestSplitMillis = 0L,
             worstSplitMillis = 0L,
-            shots = listOf(ShotRecord(id = "r1", sessionId = "s1", shotNumber = 1, splitTimeMillis = 1000L, absoluteTimeMillis = 1000L))
+            shots = listOf(ShotRecord(id = "r1", sessionId = "s1", shotNumber = 1, splitTimeMillis = 1000L, absoluteTimeMillis = 1000L)),
+            stageTimeLimitMillis = 45_000L
         )
 
         coEvery { dao.upsertSessionWithShots(any(), any()) } returns Unit
 
         val result = repository.saveSession(session)
         assertEquals(com.eli.ballisticspec.core.model.Result.Success(Unit), result)
-        coVerify { dao.upsertSessionWithShots(match { it.id == "s1" && !it.isDraft }, match { it.size == 1 }) }
+        coVerify { dao.upsertSessionWithShots(match { it.id == "s1" && !it.isDraft && it.stageTimeLimitMillis == 45_000L }, match { it.size == 1 }) }
     }
 
     @Test

@@ -39,6 +39,7 @@ fun ShotTimerSetupBar(
     sensitivityThreshold: Float,
     echoLockoutMs: Int,
     parTimeMillis: Long?,
+    stageTimeLimitMillis: Long? = null,
     onOpenDrillDialog: () -> Unit,
     onOpenModeDialog: () -> Unit,
     onOpenDelayDialog: () -> Unit,
@@ -68,10 +69,15 @@ fun ShotTimerSetupBar(
     }
     val sensValue = String.format(Locale.US, "%.2f", sensitivityThreshold)
     val lockoutValue = stringResource(R.string.unit_time_ms_format, echoLockoutMs)
-    val parValue = if (parTimeMillis != null) {
-        String.format(Locale.US, "%.2fs", parTimeMillis / 1000.0)
-    } else {
-        stringResource(R.string.shot_timer_chip_off)
+    val parValue = when {
+        parTimeMillis != null && stageTimeLimitMillis != null ->
+            "${String.format(Locale.US, "%.2fs", parTimeMillis / 1000.0)} / ${formatParSeconds(stageTimeLimitMillis)}s"
+        parTimeMillis != null ->
+            String.format(Locale.US, "%.2fs", parTimeMillis / 1000.0)
+        stageTimeLimitMillis != null ->
+            stringResource(R.string.shot_timer_time_limit_chip_format, formatParSeconds(stageTimeLimitMillis))
+        else ->
+            stringResource(R.string.shot_timer_chip_off)
     }
 
     val scrollState = rememberScrollState()

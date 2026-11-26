@@ -1251,4 +1251,19 @@
     <string name="settings_reset_desc">Réinitialise le thème, la langue, l’écran actif, l’écran de démarrage, les unités, les raccourcis et les options du canevas.</string>
     <string name="cd_expand_section">Déplier la section</string>
     <string name="cd_collapse_section">Replier la section</string>
+    <string name="shot_timer_alarm_volume_warning">Le volume de l\'alarme est coupé ou faible. Augmentez le volume de l\'alarme pour que le signal de départ soit audible.</string>
+    <string name="shot_timer_speaker_routing_fallback">Impossible de diriger le signal vers le haut-parleur du téléphone ; utilisation de la sortie audio par défaut.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Chronométrage de l\'exercice</string>
+    <string name="shot_timer_timing_desc">Choisissez le chronométrage intégré ou personnalisez le bip par et la limite d\'arrêt auto.</string>
+    <string name="shot_timer_timing_mode_builtin">Intégré</string>
+    <string name="shot_timer_timing_mode_custom">Personnalisé</string>
+    <string name="shot_timer_time_limit_label">Limite d\'arrêt auto (s)</string>
+    <string name="shot_timer_time_limit_presets">Limites rapides</string>
+    <string name="shot_timer_time_limit_chip_format">max %1$ss</string>
+    <string name="shot_timer_timing_builtin_par_format">Bip Par : %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Limite d\'arrêt auto : %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">La limite d\'arrêt coupe la marge/pénalité de +0.30s.</string>
+    <string name="shot_timer_timing_conflict_fix">Régler sur Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par : %1$s (max %2$s)</string>
 </resources>

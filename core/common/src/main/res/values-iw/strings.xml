@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">שחזר ערכת נושא, שפה, השארת מסך דולק, מסך פתיחה, יחידות, קיצורים והעדפות קנבס לברירת המחדל.</string>
     <string name="cd_expand_section">הרחב מקטע</string>
     <string name="cd_collapse_section">כווץ מקטע</string>
+    <string name="shot_timer_alarm_volume_warning">עוצמת השעון המעורר מושתקת או נמוכה. הגבר את עוצמת השעון המעורר כדי שצליל ההזנקה יישמע.</string>
+    <string name="shot_timer_speaker_routing_fallback">לא ניתן היה לנתב את הזמזם לרמקול הטלפון; נעשה שימוש ביציאת השמע ברירת המחדל.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">תזמון תרגיל</string>
+    <string name="shot_timer_timing_desc">בחר תזמון תרגיל מובנה או התאם צפצוף יעד ומגבלת עצירה אוטומטית.</string>
+    <string name="shot_timer_timing_mode_builtin">מובנה</string>
+    <string name="shot_timer_timing_mode_custom">מותאם אישית</string>
+    <string name="shot_timer_time_limit_label">מגבלת עצירה אוטומטית (שנ׳)</string>
+    <string name="shot_timer_time_limit_presets">מגבלות זמן מהירות</string>
+    <string name="shot_timer_time_limit_chip_format">מגבלת %1$sש׳</string>
+    <string name="shot_timer_timing_builtin_par_format">צפצוף יעד (Par): %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">מגבלת עצירה אוטומטית: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">מגבלת העצירה קוטעת את חלון החסד/החריגה של +0.30 שנ׳.</string>
+    <string name="shot_timer_timing_conflict_fix">קבע מגבלה ל-Par + 1.0ש׳</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (מגבלה %2$s)</string>
 </resources>

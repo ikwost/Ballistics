@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">Ponastavi temo, jezik, vklopljen zaslon, začetni zaslon, enote, bližnjice in nastavitve platna na tovarniške vrednosti.</string>
     <string name="cd_expand_section">Razširi razdelek</string>
     <string name="cd_collapse_section">Strni razdelek</string>
+    <string name="shot_timer_alarm_volume_warning">Glasnost alarma je utišana ali nizka. Povečajte glasnost alarma, da bo začetni signal slišen.</string>
+    <string name="shot_timer_speaker_routing_fallback">Signala ni bilo mogoče usmeriti na zvočnik telefona; uporablja se privzeti zvočni izhod.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Časovnik vaje</string>
+    <string name="shot_timer_timing_desc">Izberite vgrajen čas vaje ali prilagodite par pisk in omejitev samodejne ustavitve.</string>
+    <string name="shot_timer_timing_mode_builtin">Vgrajen</string>
+    <string name="shot_timer_timing_mode_custom">Po meri</string>
+    <string name="shot_timer_time_limit_label">Omejitev samodejne ustavitve (s)</string>
+    <string name="shot_timer_time_limit_presets">Hitre časovne omejitve</string>
+    <string name="shot_timer_time_limit_chip_format">omejitev %1$ss</string>
+    <string name="shot_timer_timing_builtin_par_format">Par pisk: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Omejitev samodejne ustavitve: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Omejitev samodejne ustavitve odreže okno tolerance/prekoračitve +0.30s.</string>
+    <string name="shot_timer_timing_conflict_fix">Nastavi omejitev na Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (omejitev %2$s)</string>
 </resources>

@@ -1243,4 +1243,19 @@
     <string name="settings_reset_desc">Επαναφέρει θέμα, γλώσσα, ενεργή οθόνη, οθόνη εκκίνησης, μονάδες, συντομεύσεις και προτιμήσεις καμβά στις εργοστασιακές τιμές.</string>
     <string name="cd_expand_section">Ανάπτυξη ενότητας</string>
     <string name="cd_collapse_section">Σύμπτυξη ενότητας</string>
+    <string name="shot_timer_alarm_volume_warning">Η ένταση του ξυπνητηριού είναι σε σίγαση ή χαμηλή. Αυξήστε την ένταση του ξυπνητηριού ώστε να ακούγεται το σήμα έναρξης.</string>
+    <string name="shot_timer_speaker_routing_fallback">Αδυναμία δρομολόγησης του σήματος στο ηχείο του τηλεφώνου· γίνεται χρήση της προεπιλεγμένης εξόδου ήχου.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Χρονισμός άσκησης</string>
+    <string name="shot_timer_timing_desc">Επιλέξτε ενσωματωμένο χρονισμό ή προσαρμόστε τον ήχο Par και το όριο αυτόματης διακοπής.</string>
+    <string name="shot_timer_timing_mode_builtin">Ενσωματωμένος</string>
+    <string name="shot_timer_timing_mode_custom">Προσαρμοσμένος</string>
+    <string name="shot_timer_time_limit_label">Όριο αυτόματης διακοπής (δευτ.)</string>
+    <string name="shot_timer_time_limit_presets">Γρήγορα χρονικά όρια</string>
+    <string name="shot_timer_time_limit_chip_format">όριο %1$ss</string>
+    <string name="shot_timer_timing_builtin_par_format">Ήχος Par: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Όριο αυτόματης διακοπής: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Το όριο αυτόματης διακοπής κόβει το παράθυρο ανοχής/υπέρβασης +0.30s.</string>
+    <string name="shot_timer_timing_conflict_fix">Ορισμός ορίου σε Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (όριο %2$s)</string>
 </resources>

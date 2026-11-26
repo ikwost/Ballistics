@@ -23,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -33,8 +34,10 @@ import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticBackground
 import com.eli.ballisticspec.core.ui.AppSnackbar
 import com.eli.ballisticspec.core.ui.AppSnackbarManager
+import com.eli.ballisticspec.core.ui.mapper.displayNameRes
 import com.eli.ballisticspec.shottimer.service.ShotTimerService
 import com.eli.ballisticspec.shottimer.ui.components.ShotTimerDialogs
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
@@ -51,8 +54,10 @@ fun ShotTimerRoute(
     appSnackbarManager: AppSnackbarManager = koinInject()
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var pendingStartAction by remember { mutableStateOf(false) }
+    var pendingSensitivityTest by remember { mutableStateOf(false) }
     var bindingFailed by remember { mutableStateOf(false) }
     var showSensDialogState by remember { mutableStateOf(false) }
     val permission = rememberSaveable(saver = ShotTimerPermissionCoordinator.Saver) {
@@ -103,6 +108,15 @@ fun ShotTimerRoute(
                 if (controller != null) {
                     viewModel.bindController(controller)
                     if (pendingStartAction) dispatchStart()
+                    if (pendingSensitivityTest && showSensDialogState && foreground() && hasMicrophone()) {
+                        pendingSensitivityTest = false
+                        try { viewModel.onAction(ShotTimerUiAction.StartSensitivityTest) }
+                        catch (_: SecurityException) { showSensDialogState = false; if (!hasMicrophone()) denied() else failed() }
+                        catch (_: IllegalStateException) { showSensDialogState = false; failed() }
+                    }
+                } else {
+                    pendingStartAction = false
+                    pendingSensitivityTest = false
                 }
             }
             override fun onServiceDisconnected(name: ComponentName?) {
@@ -115,10 +129,18 @@ fun ShotTimerRoute(
         catch (_: IllegalStateException) { false }
         bindingFailed = !bound
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (event == androidx.lifecycle.Lifecycle.Event.ON_STOP) pendingStartAction = false
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_STOP) {
+                pendingStartAction = false
+                pendingSensitivityTest = false
+                if (showSensDialogState) {
+                    showSensDialogState = false
+                    viewModel.onAction(ShotTimerUiAction.StopSensitivityTest)
+                }
+            }
             if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME && returningFromSettings) {
                 returningFromSettings = false
                 pendingStartAction = false
+                pendingSensitivityTest = false
                 permission.refresh(hasMicrophone())
                 showSensDialogState = false
             }
@@ -128,6 +150,7 @@ fun ShotTimerRoute(
             connectionActive = false
             routeActive = false
             pendingStartAction = false
+            pendingSensitivityTest = false
             permission.dispose()
             lifecycleOwner.lifecycle.removeObserver(observer)
             if (bound) context.unbindService(connection)
@@ -194,26 +217,52 @@ fun ShotTimerRoute(
             ShotTimerScreen(
                 state = state,
                 liveRmsFlow = viewModel.liveRmsFlow,
+                elapsedMillisFlow = viewModel.elapsedMillisFlow,
                 onAction = { action ->
-                    if (action == ShotTimerUiAction.StartSensitivityTest) {
-                        if (foreground() && hasMicrophone()) {
-                            try { viewModel.onAction(action) }
-                            catch (_: SecurityException) { showSensDialogState = false; if (!hasMicrophone()) denied() else failed() }
-                            catch (_: IllegalStateException) { showSensDialogState = false; failed() }
-                        } else { showSensDialogState = false; if (!hasMicrophone()) denied() }
-                    } else viewModel.onAction(action)
+                    when (action) {
+                        ShotTimerUiAction.StartSensitivityTest -> {
+                            if (foreground() && hasMicrophone()) {
+                                if (viewModel.serviceCoordinator.timerController != null) {
+                                    pendingSensitivityTest = false
+                                    try { viewModel.onAction(action) }
+                                    catch (_: SecurityException) { showSensDialogState = false; if (!hasMicrophone()) denied() else failed() }
+                                    catch (_: IllegalStateException) { showSensDialogState = false; failed() }
+                                } else {
+                                    pendingSensitivityTest = true
+                                }
+                            } else {
+                                pendingSensitivityTest = false
+                                showSensDialogState = false
+                                if (!hasMicrophone()) denied()
+                            }
+                        }
+                        ShotTimerUiAction.StopSensitivityTest -> {
+                            pendingSensitivityTest = false
+                            viewModel.onAction(action)
+                        }
+                        else -> viewModel.onAction(action)
+                    }
                 },
                 onStartClick = onStartClick,
                 onOpenSensClick = onOpenSensClick,
                 showSensDialog = showSensDialogState,
-                onDismissSensDialog = { showSensDialogState = false },
+                onDismissSensDialog = {
+                    pendingSensitivityTest = false
+                    showSensDialogState = false
+                },
                 onShareClick = {
-                    val shareText = viewModel.generateFormattedShareText(state)
+                    val shareText = viewModel.generateFormattedShareText(
+                        state = state,
+                        localizedDrillName = resources.getString(state.drillPreset.displayNameRes)
+                    )
                     val sendIntent = Intent(Intent.ACTION_SEND).apply {
                         putExtra(Intent.EXTRA_TEXT, shareText)
                         type = "text/plain"
                     }
-                    val shareIntent = Intent.createChooser(sendIntent, "Share Shot Timer Drill")
+                    val shareIntent = Intent.createChooser(
+                        sendIntent,
+                        resources.getString(R.string.shot_timer_share_drill_title)
+                    )
                     context.startActivity(shareIntent)
                 },
                 onNavigateBack = onNavigateBack,
@@ -230,7 +279,7 @@ fun ShotTimerRoute(
 @Composable
 fun ShotTimerScreen(
     state: ShotTimerUiState.Ready,
-    liveRmsFlow: kotlinx.coroutines.flow.StateFlow<Float> = kotlinx.coroutines.flow.MutableStateFlow(0f),
+    liveRmsFlow: StateFlow<Float> = MutableStateFlow(0f),
     onAction: (ShotTimerUiAction) -> Unit,
     onStartClick: () -> Unit,
     onOpenSensClick: () -> Unit,
@@ -242,7 +291,8 @@ fun ShotTimerScreen(
     modifier: Modifier = Modifier,
     onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToHitFactor: ((initialTimeSeconds: Double, initialShotsCount: Int, sessionId: String?) -> Unit)? = null,
-    onOpenDrawer: (() -> Unit)? = null
+    onOpenDrawer: (() -> Unit)? = null,
+    elapsedMillisFlow: StateFlow<Long>? = null
 ) {
     var showProfileDialog by rememberSaveable { mutableStateOf(false) }
     var showDrillDialog by rememberSaveable { mutableStateOf(false) }
@@ -306,7 +356,8 @@ fun ShotTimerScreen(
                 onOpenLockoutDialog = { showLockoutDialog = true },
                 onOpenParDialog = { showParDialog = true },
                 onOpenSaveDialog = { showSaveDialog = true },
-                liveRmsFlow = liveRmsFlow
+                liveRmsFlow = liveRmsFlow,
+                elapsedMillisFlow = elapsedMillisFlow
             )
         }
     }

@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">將主題、語言、螢幕恆亮、啟動畫面、單位、捷徑與畫布偏好重設為出廠預設值。</string>
     <string name="cd_expand_section">展開區段</string>
     <string name="cd_collapse_section">摺疊區段</string>
+    <string name="shot_timer_alarm_volume_warning">鬧鐘音量已靜音或過低。請調高鬧鐘音量，以便清楚聽到開始提示音。</string>
+    <string name="shot_timer_speaker_routing_fallback">無法將提示音輸出至手機揚聲器；正在使用預設音訊輸出。</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">訓練計時</string>
+    <string name="shot_timer_timing_desc">選擇內建訓練計時，或自訂目標提示音與自動停止時限。</string>
+    <string name="shot_timer_timing_mode_builtin">內建</string>
+    <string name="shot_timer_timing_mode_custom">自訂</string>
+    <string name="shot_timer_time_limit_label">自動停止時限 (秒)</string>
+    <string name="shot_timer_time_limit_presets">快速時限</string>
+    <string name="shot_timer_time_limit_chip_format">%1$s秒上限</string>
+    <string name="shot_timer_timing_builtin_par_format">目標提示音: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">自動停止時限: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">自動停止時限會截斷 +0.30 秒的容限/超時視窗。</string>
+    <string name="shot_timer_timing_conflict_fix">將上限設為目標 + 1.0秒</string>
+    <string name="shot_timer_par_limit_summary_format"> • 目標: %1$s (上限 %2$s)</string>
 </resources>

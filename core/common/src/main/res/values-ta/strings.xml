@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">தீம், மொழி, திரை இயக்கம், தொடக்கத் திரை, அலகுகள், குறுக்குவழிகள் மற்றும் கேன்வாஸ் விருப்பங்களை இயல்புநிலைக்கு மீட்டமைக்கவும்.</string>
     <string name="cd_expand_section">பிரிவை விரிவாக்கு</string>
     <string name="cd_collapse_section">பிரிவைச் சுருக்கு</string>
+    <string name="shot_timer_alarm_volume_warning">அலாரம் ஒலி முடக்கப்பட்டுள்ளது அல்லது குறைவாக உள்ளது. தொடக்க சத்தம் கேட்க அலாரம் ஒலியை அதிகரிக்கவும்.</string>
+    <string name="shot_timer_speaker_routing_fallback">தொலைபேசி ஸ்பீக்கருக்கு ஒலியை அனுப்ப முடியவில்லை; இயல்புநிலை ஆடியோ வெளியீடு பயன்படுத்தப்படுகிறது.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">பயிற்சி நேரம்</string>
+    <string name="shot_timer_timing_desc">உள்ளமைந்த பயிற்சி நேரத்தைத் தேர்ந்தெடுக்கவும் அல்லது பார் ஒலி மற்றும் தானியங்கி நிறுத்த வரம்பை தனிப்பயனாக்கவும்.</string>
+    <string name="shot_timer_timing_mode_builtin">உள்ளமைந்த</string>
+    <string name="shot_timer_timing_mode_custom">தனிப்பயன்</string>
+    <string name="shot_timer_time_limit_label">தானியங்கி நிறுத்த நேர வரம்பு (வினாடி)</string>
+    <string name="shot_timer_time_limit_presets">விரைவு நேர வரம்புகள்</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sவி வரம்பு</string>
+    <string name="shot_timer_timing_builtin_par_format">பார் ஒலி: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">தானியங்கி நிறுத்த வரம்பு: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">தானியங்கி நிறுத்த வரம்பு +0.30வி பார் சலுகை/கூடுதல் நேரத்தை வெட்டுகிறது.</string>
+    <string name="shot_timer_timing_conflict_fix">வரம்பை Par + 1.0s ஆக அமைக்கவும்</string>
+    <string name="shot_timer_par_limit_summary_format"> • பார்: %1$s (%2$s வரம்பு)</string>
 </resources>

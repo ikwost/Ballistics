@@ -1,6 +1,7 @@
 package com.eli.ballisticspec.domain.usecase
 
 import com.eli.ballisticspec.core.model.ShotRecord
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -44,5 +45,20 @@ class FormatShotTimerReportUseCaseTest {
         assertTrue(report.contains("Shot #1: 1.50s (1st) -> Total: 1.50s"))
         assertTrue(report.contains("Shot #2: +0.35s -> Total: 1.85s"))
         assertTrue(report.contains("Shot #3: +0.40s -> Total: 2.25s [LATE]"))
+        assertFalse(report.contains("Time Limit:"))
+    }
+
+    @Test
+    fun `includes time limit line when stageTimeLimitMillis is provided`() {
+        val report = useCase(
+            drillName = "Steel Challenge",
+            totalTimeMs = 12_450L,
+            shotCount = 6,
+            parTimeMillis = 3500L,
+            stageTimeLimitMillis = 30_000L
+        )
+
+        assertTrue(report.contains("Par Time: 3.50s"))
+        assertTrue(report.contains("Time Limit: 30.00s"))
     }
 }

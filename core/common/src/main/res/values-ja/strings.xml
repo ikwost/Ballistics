@@ -1251,4 +1251,19 @@
     <string name="settings_reset_desc">テーマ、言語、画面常時点灯、起動画面、単位、ショートカット、キャンバス設定を初期値に戻します。</string>
     <string name="cd_expand_section">セクションを展開</string>
     <string name="cd_collapse_section">セクションを折りたたむ</string>
+    <string name="shot_timer_alarm_volume_warning">アラーム音量がミュートまたは低くなっています。開始ブザーが聞こえるようにアラーム音量を上げてください。</string>
+    <string name="shot_timer_speaker_routing_fallback">ブザーを端末のスピーカーに出力できませんでした。デフォルトの音声出力を使用します。</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">ドリル計時</string>
+    <string name="shot_timer_timing_desc">組み込みのドリル計時を選択するか、パー音と自動停止の上限時間をカスタマイズします。</string>
+    <string name="shot_timer_timing_mode_builtin">組み込み</string>
+    <string name="shot_timer_timing_mode_custom">カスタム</string>
+    <string name="shot_timer_time_limit_label">自動停止の上限時間 (秒)</string>
+    <string name="shot_timer_time_limit_presets">クイック上限</string>
+    <string name="shot_timer_time_limit_chip_format">上限 %1$s秒</string>
+    <string name="shot_timer_timing_builtin_par_format">パー音: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">自動停止上限: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">自動停止上限により +0.30秒の猶予/超過判定が途切れます。</string>
+    <string name="shot_timer_timing_conflict_fix">上限をパー + 1.0秒に設定</string>
+    <string name="shot_timer_par_limit_summary_format"> • パー: %1$s (上限 %2$s)</string>
 </resources>

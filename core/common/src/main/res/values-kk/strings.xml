@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">Тақырыпты, тілді, экранды қосулы ұстауды, бастапқы экранды, бірліктерді, таңбашаларды және кенеп баптауларын зауыттық күйге қайтару.</string>
     <string name="cd_expand_section">Бөлімді жаю</string>
     <string name="cd_collapse_section">Бөлімді жию</string>
+    <string name="shot_timer_alarm_volume_warning">Дабыл дыбысы өшірілген немесе төмен. Бастау сигналы естілуі үшін дабыл дыбысын көтеріңіз.</string>
+    <string name="shot_timer_speaker_routing_fallback">Сигналды телефон динамигіне бағыттау мүмкін болмады; әдепкі дыбыс шығысы пайдаланылуда.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Жаттығу уақыты</string>
+    <string name="shot_timer_timing_desc">Кірістірілген уақытты таңдаңыз немесе пар сигналын және автотоқтату шегін баптаңыз.</string>
+    <string name="shot_timer_timing_mode_builtin">Кірістірілген</string>
+    <string name="shot_timer_timing_mode_custom">Теңшелетін</string>
+    <string name="shot_timer_time_limit_label">Автотоқтату уақыт шегі (сек)</string>
+    <string name="shot_timer_time_limit_presets">Жылдам уақыт шектері</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sс шек</string>
+    <string name="shot_timer_timing_builtin_par_format">Пар сигналы: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Автотоқтату шегі: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Автотоқтату шегі +0.30с пар рұқсат/асып кету терезесін қияды.</string>
+    <string name="shot_timer_timing_conflict_fix">Шекті Par + 1.0s қою</string>
+    <string name="shot_timer_par_limit_summary_format"> • Пар: %1$s (%2$s шек)</string>
 </resources>

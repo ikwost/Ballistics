@@ -1243,4 +1243,19 @@
     <string name="settings_reset_desc">بازگرداندن پوسته، زبان، روشن ماندن صفحه، صفحه شروع، واحدها، نوار بالا و تنظیمات بوم به حالت کارخانه.</string>
     <string name="cd_expand_section">باز کردن بخش</string>
     <string name="cd_collapse_section">بستن بخش</string>
+    <string name="shot_timer_alarm_volume_warning">صدای زنگ هشدار قطع یا کم است. صدای زنگ هشدار را زیاد کنید تا بوق شروع شنیده شود.</string>
+    <string name="shot_timer_speaker_routing_fallback">هدایت بوق به بلندگوی گوشی انجام نشد؛ از خروجی صدای پیش‌فرض استفاده می‌شود.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">زمان‌بندی تمرین</string>
+    <string name="shot_timer_timing_desc">زمان‌بندی داخلی تمرین را انتخاب کنید یا بوق پار و محدودیت توقف خودکار را سفارشی کنید.</string>
+    <string name="shot_timer_timing_mode_builtin">داخلی</string>
+    <string name="shot_timer_timing_mode_custom">سفارشی</string>
+    <string name="shot_timer_time_limit_label">محدودیت توقف خودکار (ثانیه)</string>
+    <string name="shot_timer_time_limit_presets">محدودیت‌های سریع زمان</string>
+    <string name="shot_timer_time_limit_chip_format">سقف %1$sث</string>
+    <string name="shot_timer_timing_builtin_par_format">بوق پار: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">محدودیت توقف خودکار: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">محدودیت توقف خودکار پنجره ارفاق/تاخیر +0.30 ثانیه را قطع می‌کند.</string>
+    <string name="shot_timer_timing_conflict_fix">تنظیم محدودیت روی پار + 1.0ث</string>
+    <string name="shot_timer_par_limit_summary_format"> • پار: %1$s (سقف %2$s)</string>
 </resources>

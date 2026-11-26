@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">థీమ్, భాష, స్క్రీన్ ఆన్, ప్రారంభ స్క్రీన్, యూనిట్లు, సత్వరమార్గాలు మరియు కాన్వాస్ ప్రాధాన్యతలను ఫ్యాక్టరీ డిఫాల్ట్‌కు పునరుద్ధరించండి.</string>
     <string name="cd_expand_section">విభాగాన్ని విస్తరించండి</string>
     <string name="cd_collapse_section">విభాగాన్ని కుదించండి</string>
+    <string name="shot_timer_alarm_volume_warning">అలారం వాల్యూమ్ మ్యూట్ చేయబడింది లేదా తక్కువగా ఉంది. ప్రారంభ బజర్ వినిపించేలా అలారం వాల్యూమ్ పెంచండి.</string>
+    <string name="shot_timer_speaker_routing_fallback">ఫోన్ స్పీకర్‌కు బజర్‌ను రూట్ చేయడం సాధ్యం కాలేదు; డిఫాల్ట్ ఆడియో అవుట్‌పుట్ ఉపయోగించబడుతోంది.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">డ్రిల్ టైమింగ్</string>
+    <string name="shot_timer_timing_desc">అంతర్నిర్మిత డ్రిల్ టైమింగ్ ఎంచుకోండి లేదా పార్ బీప్ మరియు ఆటో-స్టాప్ సమయ పరిమితిని అనుకూలీకరించండి.</string>
+    <string name="shot_timer_timing_mode_builtin">అంతర్నిర్మిత</string>
+    <string name="shot_timer_timing_mode_custom">కస్టమ్</string>
+    <string name="shot_timer_time_limit_label">ఆటో-స్టాప్ సమయ పరిమితి (సె.)</string>
+    <string name="shot_timer_time_limit_presets">త్వరిత సమయ పరిమితులు</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sసె పరిమితి</string>
+    <string name="shot_timer_timing_builtin_par_format">పార్ బీప్: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">ఆటో-స్టాప్ పరిమితి: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">ఆటో-స్టాప్ పరిమితి +0.30సె పార్ గ్రేస్/ఓవర్‌టైమ్ విండోను కత్తిరిస్తుంది.</string>
+    <string name="shot_timer_timing_conflict_fix">పరిమితిని Par + 1.0s కు సెట్ చేయండి</string>
+    <string name="shot_timer_par_limit_summary_format"> • పార్: %1$s (%2$s పరిమితి)</string>
 </resources>

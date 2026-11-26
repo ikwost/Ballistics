@@ -23,11 +23,13 @@ interface ShotTimerController {
         rangeEnvironment: RangeEnvironment,
         operatingMode: TimerOperatingMode,
         targetShots: Int? = null,
-        drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE
+        drillPreset: DrillPreset = DrillPreset.FREE_PRACTICE,
+        stageTimeLimitMs: Long? = null
     )
 
     fun stopTimerStage()
     fun resetTimerStage()
+    fun updateSensitivityThreshold(sensitivity: Float)
     fun startSensitivityMonitoring(sensitivity: Float)
     fun stopSensitivityMonitoring()
 }

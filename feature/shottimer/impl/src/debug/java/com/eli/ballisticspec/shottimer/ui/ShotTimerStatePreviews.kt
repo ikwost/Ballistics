@@ -77,9 +77,6 @@ private fun TimerStoppedExceededParPreview() {
     )
 }
 
-@Preview(name = "Timer - interrupted", widthDp = 360, heightDp = 800, locale = "en")
-@Composable
-private fun TimerInterruptedPreview() = TimerStatePreview(ShotTimerPreviewFixtures.ready(TimerState.Interrupted("Audio capture interrupted")))
 
 @Composable
 private fun TimerHistoryPreview(state: ShotTimerHistoryUiState) {

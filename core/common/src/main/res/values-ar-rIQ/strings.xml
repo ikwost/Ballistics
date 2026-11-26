@@ -1251,4 +1251,19 @@
     <string name="settings_reset_desc">استعادة السمة واللغة وإبقاء الشاشة وشاشة البدء والوحدات واختصارات الشريط وتفضيلات اللوحة إلى إعدادات المصنع.</string>
     <string name="cd_expand_section">توسيع القسم</string>
     <string name="cd_collapse_section">طي القسم</string>
+    <string name="shot_timer_alarm_volume_warning">مستوى صوت المنبه مكتوم أو منخفض. ارفع صوت المنبه حتى يكون صوت صافرة البداية مسموعًا.</string>
+    <string name="shot_timer_speaker_routing_fallback">تعذر توجيه الصافرة إلى مكبر صوت الهاتف؛ يتم استخدام مخرج الصوت الافتراضي.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">توقيت التمرين</string>
+    <string name="shot_timer_timing_desc">اختر التوقيت المدمج للتمرين أو خصص صافرة البار وحد الإيقاف التلقائي.</string>
+    <string name="shot_timer_timing_mode_builtin">مدمج</string>
+    <string name="shot_timer_timing_mode_custom">مخصص</string>
+    <string name="shot_timer_time_limit_label">حد الإيقاف التلقائي (ثانية)</string>
+    <string name="shot_timer_time_limit_presets">حدود وقت سريعة</string>
+    <string name="shot_timer_time_limit_chip_format">حد %1$sث</string>
+    <string name="shot_timer_timing_builtin_par_format">صافرة البار: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">حد الإيقاف التلقائي: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">حد الإيقاف التلقائي يقطع نافذة السماح/الوقت الإضافي +0.30ث.</string>
+    <string name="shot_timer_timing_conflict_fix">ضبط الحد إلى بار + 1.0ث</string>
+    <string name="shot_timer_par_limit_summary_format"> • بار: %1$s (حد %2$s)</string>
 </resources>

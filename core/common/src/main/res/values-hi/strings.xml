@@ -1243,4 +1243,19 @@
     <string name="settings_reset_desc">थीम, भाषा, स्क्रीन चालू रखें, लॉन्च स्क्रीन, इकाइयाँ, शॉर्टकट और कैनवास प्राथमिकताओं को फ़ैक्टरी डिफ़ॉल्ट पर रीसेट करें।</string>
     <string name="cd_expand_section">अनुभाग विस्तृत करें</string>
     <string name="cd_collapse_section">अनुभाग संक्षिप्त करें</string>
+    <string name="shot_timer_alarm_volume_warning">अलार्म वॉल्यूम म्यूट या कम है। स्टार्ट बज़र सुनाई देने के लिए अलार्म वॉल्यूम बढ़ाएं।</string>
+    <string name="shot_timer_speaker_routing_fallback">बज़र को फ़ोन के स्पीकर पर रूट नहीं किया जा सका; डिफ़ॉल्ट ऑडियो आउटपुट का उपयोग किया जा रहा है।</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">ड्रिल टाइमिंग</string>
+    <string name="shot_timer_timing_desc">बिल्ट-इन ड्रिल टाइमिंग चुनें या पार बीप और ऑटो-स्टॉप समय सीमा कस्टमाइज़ करें।</string>
+    <string name="shot_timer_timing_mode_builtin">बिल्ट-इन</string>
+    <string name="shot_timer_timing_mode_custom">कस्टम</string>
+    <string name="shot_timer_time_limit_label">ऑटो-स्टॉप समय सीमा (सेकंड)</string>
+    <string name="shot_timer_time_limit_presets">त्वरित समय सीमाएँ</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sसे सीमा</string>
+    <string name="shot_timer_timing_builtin_par_format">पार बीप: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">ऑटो-स्टॉप सीमा: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">ऑटो-स्टॉप सीमा +0.30से पार ग्रेस/ओवरटाइम विंडो को काट देती है।</string>
+    <string name="shot_timer_timing_conflict_fix">सीमा Par + 1.0s सेट करें</string>
+    <string name="shot_timer_par_limit_summary_format"> • पार: %1$s (%2$s सीमा)</string>
 </resources>

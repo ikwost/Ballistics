@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">Vraća temu, jezik, uvijek uključen zaslon, početni zaslon, jedinice, prečace i postavke platna na tvorničke vrijednosti.</string>
     <string name="cd_expand_section">Proširi odjeljak</string>
     <string name="cd_collapse_section">Sažmi odjeljak</string>
+    <string name="shot_timer_alarm_volume_warning">Glasnoća alarma je isključena ili niska. Pojačajte glasnoću alarma kako bi se čuo početni zvučni signal.</string>
+    <string name="shot_timer_speaker_routing_fallback">Nije moguće usmjeriti signal na zvučnik telefona; koristi se zadani zvučni izlaz.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Mjerenje vremena vježbe</string>
+    <string name="shot_timer_timing_desc">Odaberite ugrađeno mjerenje vremena ili prilagodite par zvučni signal i ograničenje automatskog zaustavljanja.</string>
+    <string name="shot_timer_timing_mode_builtin">Ugrađeno</string>
+    <string name="shot_timer_timing_mode_custom">Prilagođeno</string>
+    <string name="shot_timer_time_limit_label">Ograničenje automatskog zaustavljanja (s)</string>
+    <string name="shot_timer_time_limit_presets">Brza vremenska ograničenja</string>
+    <string name="shot_timer_time_limit_chip_format">limit %1$ss</string>
+    <string name="shot_timer_timing_builtin_par_format">Par signal: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Limit auto-zaustavljanja: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Ograničenje automatskog zaustavljanja skraćuje +0.30s par toleranciju/prekoračenje.</string>
+    <string name="shot_timer_timing_conflict_fix">Postavi limit na Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (limit %2$s)</string>
 </resources>

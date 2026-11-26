@@ -91,10 +91,10 @@ fun ParTimeDialog(
     }
 }
 
-private fun formatParSeconds(millis: Long): String =
+internal fun formatParSeconds(millis: Long): String =
     BigDecimal.valueOf(millis, 3).stripTrailingZeros().toPlainString()
 
-private fun parseParMillis(raw: String): Long? = try {
+internal fun parseParMillis(raw: String): Long? = try {
     val seconds = BigDecimal(raw.trim().replace(',', '.'))
     if (seconds < BigDecimal.valueOf(1L, 3) || seconds > BigDecimal.valueOf(Long.MAX_VALUE, 3)) null
     else seconds.movePointRight(3).setScale(0, RoundingMode.DOWN).longValueExact()

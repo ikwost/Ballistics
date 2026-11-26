@@ -180,4 +180,39 @@ class ShotTimerConfigManagerTest {
         val secondRestore = ShotTimerConfigManager(handle)
         assertEquals(manager.config, secondRestore.config)
     }
+
+    @Test
+    fun zeroParAndZeroTimeLimitNormalizeToNullAndPersistTimingMode() {
+        val handle = SavedStateHandle()
+        val manager = ShotTimerConfigManager(handle)
+
+        manager.setParTime(0L)
+        assertNull(manager.config.parTimeMillis)
+        assertEquals(DrillTimingMode.CUSTOM, manager.config.timingMode)
+
+        manager.setStageTimeLimit(0L)
+        assertNull(manager.config.stageTimeLimitMillis)
+
+        manager.setStageTimeLimit(-5L)
+        assertNull(manager.config.stageTimeLimitMillis)
+
+        manager.setDrillTiming(DrillTimingMode.CUSTOM, parTimeMs = 2500L, stageTimeLimitMs = 6000L)
+        assertEquals(DrillTimingMode.CUSTOM, manager.config.timingMode)
+        assertEquals(2500L, manager.config.parTimeMillis)
+        assertEquals(6000L, manager.config.stageTimeLimitMillis)
+
+        val restored = ShotTimerConfigManager(handle)
+        assertEquals(manager.config, restored.config)
+
+        manager.setDrillPreset(DrillPreset.STEEL_CHALLENGE)
+        assertEquals(DrillTimingMode.PRESET_DEFAULT, manager.config.timingMode)
+        assertEquals(3500L, manager.config.parTimeMillis)
+        assertEquals(30_000L, manager.config.stageTimeLimitMillis)
+
+        manager.setDrillTiming(DrillTimingMode.CUSTOM, parTimeMs = 1500L, stageTimeLimitMs = 12_000L)
+        manager.setDrillTiming(DrillTimingMode.PRESET_DEFAULT)
+        assertEquals(DrillTimingMode.PRESET_DEFAULT, manager.config.timingMode)
+        assertEquals(3500L, manager.config.parTimeMillis)
+        assertEquals(30_000L, manager.config.stageTimeLimitMillis)
+    }
 }

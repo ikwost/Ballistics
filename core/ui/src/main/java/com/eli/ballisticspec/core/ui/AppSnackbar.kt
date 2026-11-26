@@ -241,6 +241,16 @@ sealed interface AppSnackbar {
             resId = R.string.shot_timer_permission_mic_required,
             visualType = SnackbarVisualType.WARNING
         ), ShotTimer
+
+        data object AlarmVolumeWarning : UiSnackbar(
+            resId = R.string.shot_timer_alarm_volume_warning,
+            visualType = SnackbarVisualType.WARNING
+        ), ShotTimer
+
+        data object SpeakerRoutingFallback : UiSnackbar(
+            resId = R.string.shot_timer_speaker_routing_fallback,
+            visualType = SnackbarVisualType.WARNING
+        ), ShotTimer
     }
 
     // ðŸŒ Common / Global App-Wide

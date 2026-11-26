@@ -1251,4 +1251,19 @@
     <string name="settings_reset_desc">테마, 언어, 화면 항상 켜기, 시작 화면, 단위, 상단 바 바로가기 및 캔버스 설정을 기본값으로 복원합니다.</string>
     <string name="cd_expand_section">섹션 펼치기</string>
     <string name="cd_collapse_section">섹션 접기</string>
+    <string name="shot_timer_alarm_volume_warning">알람 음량이 음소거되어 있거나 낮습니다. 시작 버저가 들리도록 알람 음량을 높이세요.</string>
+    <string name="shot_timer_speaker_routing_fallback">버저를 휴대전화 스피커로 출력하지 못해 기본 오디오 출력을 사용합니다.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">훈련 타이밍</string>
+    <string name="shot_timer_timing_desc">기본 훈련 타이밍을 선택하거나 파(Par) 신호음 및 자동 정지 제한 시간을 설정하세요.</string>
+    <string name="shot_timer_timing_mode_builtin">기본 제공</string>
+    <string name="shot_timer_timing_mode_custom">사용자 지정</string>
+    <string name="shot_timer_time_limit_label">자동 정지 제한 시간 (초)</string>
+    <string name="shot_timer_time_limit_presets">빠른 시간 제한</string>
+    <string name="shot_timer_time_limit_chip_format">%1$s초 제한</string>
+    <string name="shot_timer_timing_builtin_par_format">파(Par) 신호음: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">자동 정지 제한: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">자동 정지 제한이 +0.30초 허용/초과 구간을 자릅니다.</string>
+    <string name="shot_timer_timing_conflict_fix">제한을 파 + 1.0초로 설정</string>
+    <string name="shot_timer_par_limit_summary_format"> • 파: %1$s (제한 %2$s)</string>
 </resources>

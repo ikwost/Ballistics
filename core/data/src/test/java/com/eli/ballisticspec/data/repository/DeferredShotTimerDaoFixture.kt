@@ -57,5 +57,6 @@ internal fun draftInput(id: String, timestamp: Long = 1000L): ShotTimerSession =
     rangeEnvironment = RangeEnvironment.OUTDOOR_FAST, operatingMode = TimerOperatingMode.LIVE_FIRE,
     drillPreset = DrillPreset.FREE_PRACTICE, notes = "raw-$id", profileName = "profile label",
     shots = listOf(ShotRecord("$id-1", id, 1, 602, 602, .99f, false, -198),
-        ShotRecord("$id-2", id, 2, 300, 902, .98f, true, 102))
+        ShotRecord("$id-2", id, 2, 300, 902, .98f, true, 102)),
+    stageTimeLimitMillis = 30_000L
 )

@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">Obnoví motiv, jazyk, trvalé podsvícení, úvodní obrazovku, jednotky, zkratky a předvolby plátna na tovární hodnoty.</string>
     <string name="cd_expand_section">Rozbalit sekci</string>
     <string name="cd_collapse_section">Sbalit sekci</string>
+    <string name="shot_timer_alarm_volume_warning">Hlasitost budíku je ztlumená nebo nízká. Zvyšte hlasitost budíku, aby byl startovní signál slyšet.</string>
+    <string name="shot_timer_speaker_routing_fallback">Nepodařilo se směrovat signál do reproduktoru telefonu; používá se výchozí zvukový výstup.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Časování cvičení</string>
+    <string name="shot_timer_timing_desc">Vyberte vestavěné časování nebo upravte par tón a limit automatického zastavení.</string>
+    <string name="shot_timer_timing_mode_builtin">Vestavěné</string>
+    <string name="shot_timer_timing_mode_custom">Vlastní</string>
+    <string name="shot_timer_time_limit_label">Limit automatického zastavení (s)</string>
+    <string name="shot_timer_time_limit_presets">Rychlé časové limity</string>
+    <string name="shot_timer_time_limit_chip_format">limit %1$ss</string>
+    <string name="shot_timer_timing_builtin_par_format">Par tón: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Limit auto-stopu: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Limit automatického zastavení ořízne toleranční/přesčasové okno +0.30s.</string>
+    <string name="shot_timer_timing_conflict_fix">Nastavit limit na Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (limit %2$s)</string>
 </resources>

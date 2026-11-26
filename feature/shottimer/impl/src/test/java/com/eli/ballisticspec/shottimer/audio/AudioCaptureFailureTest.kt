@@ -39,7 +39,7 @@ class AudioCaptureFailureTest {
     @After fun cleanup() { manager.release(); scope.cancel(); scheduler.runCurrent(); unmockkAll() }
     @Test fun failedStartReleases() {
         every { record.startRecording() } throws IllegalStateException("start unavailable")
-        manager.startCapture(scope)
+        manager.startCapture(scope); scheduler.runCurrent()
         assertEquals(1, errors.size); verify(exactly = 1) { record.release() }
     }
     @Test fun negativeReadReleases() {
@@ -59,13 +59,18 @@ class AudioCaptureFailureTest {
         assertEquals(1, errors.size); verify(exactly = 1) { record.release() }
     }
     @Test fun stopThrowReleases() {
-        manager.startCapture(scope)
         every { record.stop() } throws IllegalStateException("stop failed")
-        manager.stopCapture(); scheduler.runCurrent()
+        every { record.read(any<FloatArray>(), any(), any(), any()) } answers {
+            manager.stopCapture(); 0
+        }
+        manager.startCapture(scope); scheduler.runCurrent()
         verify(exactly = 1) { record.release() }; assertTrue(errors.isEmpty())
     }
     @Test fun intentionalStopSilent() {
-        manager.startCapture(scope); manager.stopCapture(); scheduler.runCurrent()
+        every { record.read(any<FloatArray>(), any(), any(), any()) } answers {
+            manager.stopCapture(); 0
+        }
+        manager.startCapture(scope); scheduler.runCurrent()
         verify(exactly = 1) { record.release() }; assertTrue(errors.isEmpty()); assertTrue(uncaught.isEmpty())
     }
     @Test fun noCandidates() {
@@ -76,8 +81,18 @@ class AudioCaptureFailureTest {
 
     @Test fun parentCancellationBeforeWorkerStartsReleasesSilently() {
         assertTrue(manager.startCapture(scope)); scope.cancel(); scheduler.runCurrent()
-        verify(exactly = 1) { record.release() }
+        verify(exactly = 0) { record.startRecording() }
+        verify(exactly = 0) { record.release() }
         verify(exactly = 0) { record.read(any<FloatArray>(), any(), any(), any()) }
+        assertTrue(errors.isEmpty())
+    }
+
+    @Test fun parentCancellationAfterWorkerStartsReleasesSilently() {
+        every { record.read(any<FloatArray>(), any(), any(), any()) } answers {
+            scope.cancel(); 0
+        }
+        assertTrue(manager.startCapture(scope)); scheduler.runCurrent()
+        verify(exactly = 1) { record.release() }
         assertTrue(errors.isEmpty())
     }
     @Test fun reusedCaptureHandsFailureToLatestCallback() {

@@ -1251,4 +1251,19 @@
     <string name="settings_reset_desc">Khôi phục giao diện, ngôn ngữ, luôn bật màn hình, màn hình khởi động, đơn vị, lối tắt và tùy chọn khung vẽ về mặc định.</string>
     <string name="cd_expand_section">Mở rộng mục</string>
     <string name="cd_collapse_section">Thu gọn mục</string>
+    <string name="shot_timer_alarm_volume_warning">Âm lượng báo thức đang tắt hoặc thấp. Hãy tăng âm lượng báo thức để nghe rõ còi bắt đầu.</string>
+    <string name="shot_timer_speaker_routing_fallback">Không thể chuyển âm thanh còi sang loa điện thoại; đang dùng đầu ra âm thanh mặc định.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Thời gian bài tập</string>
+    <string name="shot_timer_timing_desc">Chọn thời gian mặc định hoặc tùy chỉnh tiếng bíp Par và giới hạn tự động dừng.</string>
+    <string name="shot_timer_timing_mode_builtin">Mặc định</string>
+    <string name="shot_timer_timing_mode_custom">Tùy chỉnh</string>
+    <string name="shot_timer_time_limit_label">Giới hạn tự động dừng (giây)</string>
+    <string name="shot_timer_time_limit_presets">Giới hạn nhanh</string>
+    <string name="shot_timer_time_limit_chip_format">tối đa %1$ss</string>
+    <string name="shot_timer_timing_builtin_par_format">Bíp Par: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Giới hạn tự động dừng: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Giới hạn tự động dừng cắt bớt khoảng +0.30s gia hạn/quá giờ.</string>
+    <string name="shot_timer_timing_conflict_fix">Đặt giới hạn Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (tối đa %2$s)</string>
 </resources>

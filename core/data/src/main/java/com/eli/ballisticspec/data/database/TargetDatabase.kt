@@ -28,7 +28,7 @@ import com.eli.ballisticspec.data.entity.TargetEntryEntity
         TargetCardEntity::class,
         TargetEntryEntity::class
     ],
-    version = 13,
+    version = 14,
     exportSchema = true
 )
 abstract class TargetDatabase : RoomDatabase() {
@@ -72,6 +72,12 @@ abstract class TargetDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_13_14 = object : Migration(13, 14) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE shot_timer_sessions ADD COLUMN stageTimeLimitMillis INTEGER DEFAULT NULL")
+            }
+        }
+
         @Volatile
         private var INSTANCE: TargetDatabase? = null
 
@@ -89,7 +95,7 @@ abstract class TargetDatabase : RoomDatabase() {
                     TargetDatabase::class.java,
                     name
                 )
-                .addMigrations(MIGRATION_12_13)
+                .addMigrations(MIGRATION_12_13, MIGRATION_13_14)
                 .addCallback(object : RoomDatabase.Callback() {
                     override fun onOpen(db: SupportSQLiteDatabase) {
                         super.onOpen(db)

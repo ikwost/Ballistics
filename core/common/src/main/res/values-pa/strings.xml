@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">ਥੀਮ, ਭਾਸ਼ਾ, ਸਕ੍ਰੀਨ ਚਾਲੂ ਰੱਖਣਾ, ਲਾਂਚ ਸਕ੍ਰੀਨ, ਇਕਾਈਆਂ, ਸ਼ਾਰਟਕੱਟ ਅਤੇ ਕੈਨਵਸ ਤਰਜੀਹਾਂ ਨੂੰ ਮੂਲ ਤੇ ਬਹਾਲ ਕਰੋ।</string>
     <string name="cd_expand_section">ਭਾਗ ਫੈਲਾਓ</string>
     <string name="cd_collapse_section">ਭਾਗ ਸਮੇਟੋ</string>
+    <string name="shot_timer_alarm_volume_warning">ਅਲਾਰਮ ਵਾਲੀਅਮ ਮਿਊਟ ਜਾਂ ਘੱਟ ਹੈ। ਸਟਾਰਟ ਬਜ਼ਰ ਸੁਣਾਈ ਦੇਣ ਲਈ ਅਲਾਰਮ ਵਾਲੀਅਮ ਵਧਾਓ।</string>
+    <string name="shot_timer_speaker_routing_fallback">ਫ਼ੋਨ ਦੇ ਸਪੀਕਰ \'ਤੇ ਬਜ਼ਰ ਰੂਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ; ਡਿਫੌਲਟ ਆਡੀਓ ਆਉਟਪੁੱਟ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ।</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">ਡ੍ਰਿਲ ਟਾਈਮਿੰਗ</string>
+    <string name="shot_timer_timing_desc">ਬਿਲਟ-ਇਨ ਡ੍ਰਿਲ ਟਾਈਮਿੰਗ ਚੁਣੋ ਜਾਂ ਪਾਰ ਬੀਪ ਅਤੇ ਆਟੋ-ਸਟਾਪ ਸਮਾਂ ਸੀਮਾ ਕਸਟਮਾਈਜ਼ ਕਰੋ।</string>
+    <string name="shot_timer_timing_mode_builtin">ਬਿਲਟ-ਇਨ</string>
+    <string name="shot_timer_timing_mode_custom">ਕਸਟਮ</string>
+    <string name="shot_timer_time_limit_label">ਆਟੋ-ਸਟਾਪ ਸਮਾਂ ਸੀਮਾ (ਸਕਿੰਟ)</string>
+    <string name="shot_timer_time_limit_presets">ਤੇਜ਼ ਸਮਾਂ ਸੀਮਾਵਾਂ</string>
+    <string name="shot_timer_time_limit_chip_format">%1$sਸੈ ਸੀਮਾ</string>
+    <string name="shot_timer_timing_builtin_par_format">ਪਾਰ ਬੀਪ: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">ਆਟੋ-ਸਟਾਪ ਸੀਮਾ: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">ਆਟੋ-ਸਟਾਪ ਸੀਮਾ +0.30ਸੈ ਪਾਰ ਗ੍ਰੇਸ/ਓਵਰਟਾਈਮ ਵਿੰਡੋ ਨੂੰ ਕੱਟਦੀ ਹੈ।</string>
+    <string name="shot_timer_timing_conflict_fix">ਸੀਮਾ Par + 1.0s ਸੈੱਟ ਕਰੋ</string>
+    <string name="shot_timer_par_limit_summary_format"> • ਪਾਰ: %1$s (%2$s ਸੀਮਾ)</string>
 </resources>

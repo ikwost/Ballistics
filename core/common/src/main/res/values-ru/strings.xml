@@ -1251,4 +1251,19 @@
     <string name="settings_reset_desc">Сбрасывает тему, язык, активный экран, экран запуска, единицы, ярлыки и параметры холста к заводским настройкам.</string>
     <string name="cd_expand_section">Развернуть раздел</string>
     <string name="cd_collapse_section">Свернуть раздел</string>
+    <string name="shot_timer_alarm_volume_warning">Громкость будильника отключена или слишком низкая. Увеличьте громкость будильника, чтобы стартовый сигнал был слышен.</string>
+    <string name="shot_timer_speaker_routing_fallback">Не удалось направить сигнал на динамик телефона; используется стандартный аудиовыход.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Тайминг упражнения</string>
+    <string name="shot_timer_timing_desc">Выберите встроенный тайминг упражнения или настройте пар-сигнал и лимит автостопа.</string>
+    <string name="shot_timer_timing_mode_builtin">Встроенный</string>
+    <string name="shot_timer_timing_mode_custom">Свой</string>
+    <string name="shot_timer_time_limit_label">Лимит автостопа (сек)</string>
+    <string name="shot_timer_time_limit_presets">Быстрые лимиты времени</string>
+    <string name="shot_timer_time_limit_chip_format">лимит %1$sс</string>
+    <string name="shot_timer_timing_builtin_par_format">Пар-сигнал: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Лимит автостопа: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Лимит автостопа обрезает окно допуска/штрафа +0.30 с.</string>
+    <string name="shot_timer_timing_conflict_fix">Задать лимит Пар + 1.0с</string>
+    <string name="shot_timer_par_limit_summary_format"> • Пар: %1$s (лимит %2$s)</string>
 </resources>

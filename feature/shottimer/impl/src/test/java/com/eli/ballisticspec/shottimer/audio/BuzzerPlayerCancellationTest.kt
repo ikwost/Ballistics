@@ -40,7 +40,7 @@ class BuzzerPlayerCancellationTest {
         val job = launch { player.playParBuzzer() }
         runCurrent()
         assertEquals(1, boundary.count("track.play"))
-        assertEquals(1, boundary.count("haptic"))
+        assertEquals(0, boundary.count("haptic"))
         val before = boundary.events.size
         job.cancel()
         runCurrent()
@@ -86,7 +86,7 @@ class BuzzerPlayerCancellationTest {
         player.playParBuzzer()
         boundary.capture("ordinary-build-failure")
         assertEquals(1, boundary.count("track.build"))
-        assertEquals(1, boundary.count("haptic"))
+        assertEquals(0, boundary.count("haptic"))
         assertEquals(1, boundary.count("fallback.construct"))
         assertEquals(1, boundary.count("fallback.start"))
         assertEquals(1, boundary.count("fallback.release"))

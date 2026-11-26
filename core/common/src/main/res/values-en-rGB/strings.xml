@@ -1252,4 +1252,19 @@
     <string name="settings_reset_desc">Restore theme, language, keep screen on, launch screen, units, top bar shortcuts, and canvas preferences to factory defaults.</string>
     <string name="cd_expand_section">Expand section</string>
     <string name="cd_collapse_section">Collapse section</string>
+    <string name="shot_timer_alarm_volume_warning">Alarm volume is muted or low. Raise Alarm volume so the start buzzer is audible.</string>
+    <string name="shot_timer_speaker_routing_fallback">Could not route buzzer to phone speaker; using default audio output.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Drill Timing</string>
+    <string name="shot_timer_timing_desc">Choose built-in drill timing or customize par beep and auto-stop time limit.</string>
+    <string name="shot_timer_timing_mode_builtin">Built-in</string>
+    <string name="shot_timer_timing_mode_custom">Custom</string>
+    <string name="shot_timer_time_limit_label">Auto-Stop Time Limit (sec)</string>
+    <string name="shot_timer_time_limit_presets">Quick Time Limits</string>
+    <string name="shot_timer_time_limit_chip_format">%1$ss cap</string>
+    <string name="shot_timer_timing_builtin_par_format">Par Beep: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Auto-Stop Limit: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Auto-stop limit cuts off the +0.30s par grace/overtime window.</string>
+    <string name="shot_timer_timing_conflict_fix">Set Limit to Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (%2$s cap)</string>
 </resources>

@@ -15,6 +15,13 @@ class ShotDetectorContinuityTest {
         operatingMode = TimerOperatingMode.DRY_FIRE
         armDetection(base)
     }
+
+    private fun nWaveSample(k: Int): Float = when {
+        k < 0 -> 0f
+        k < 12 -> kotlin.math.cos((kotlin.math.PI / 2.0) * (k.toDouble() / 12.0)).toFloat()
+        k < 32 -> (-0.65 * kotlin.math.sin(kotlin.math.PI * ((k - 12 + 1).toDouble() / 21.0))).toFloat()
+        else -> 0f
+    }
     private fun first() = FloatArray(256).also { it[255] = .35f }
     private fun second() = FloatArray(256) { i ->
         if (i <= 20) { if (i % 2 == 0) -.35f else .35f } else 0f
@@ -73,7 +80,7 @@ class ShotDetectorContinuityTest {
         val job = launch { detector.shotEvents.collect { events += it } }
         try {
             val epoch = PcmCaptureEpoch()
-            val onset = FloatArray(256) { if (it < 240) 0f else if (it % 2 == 0) 1f else -1f }
+            val onset = FloatArray(256) { if (it < 240) 0f else nWaveSample(it - 240) }
             detector.processChunk(onset, 256, base, 48000, epoch, 0L)
             assertTrue(events.isEmpty())
             // Decaying continuation can confirm the old burst, but has no fresh onset.
@@ -88,7 +95,7 @@ class ShotDetectorContinuityTest {
         val events = mutableListOf<ShotDetectionEvent>()
         val job = launch { detector.shotEvents.collect { events += it } }
         try {
-            val shot = FloatArray(256) { if (it % 2 == 0) 1f else -1f }
+            val shot = FloatArray(256) { nWaveSample(it) }
             detector.processChunk(shot, 256, base, 48000, PcmCaptureEpoch(), 0L)
             assertEquals(1, events.size)
             detector.processChunk(shot, 256, base + 10_000_000L, 48000, PcmCaptureEpoch(), 0L)

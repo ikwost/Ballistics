@@ -6,7 +6,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -27,7 +27,7 @@ fun DrillPresetsDialog(
     onDismiss: () -> Unit
 ) {
     val presets = remember { DrillPreset.entries.toImmutableList() }
-    val context = LocalContext.current
+    val resources = LocalResources.current
 
     BallisticSpecSelectionListBottomSheet(
         title = stringResource(R.string.shot_timer_competitive_drills),
@@ -37,17 +37,29 @@ fun DrillPresetsDialog(
             onSelectPreset(it)
             onDismiss()
         },
-        itemLabel = { context.getString(it.displayNameRes) },
+        itemLabel = { resources.getString(it.displayNameRes) },
         itemSupportingText = { preset ->
             val defaultPar = preset.defaultParMs
-            val parInfo = if (defaultPar != null) {
-                context.getString(
+            val defaultLimit = preset.defaultStageTimeLimitMs
+            val parInfo = when {
+                defaultPar != null && preset.targetShots != null -> resources.getString(
                     R.string.shot_timer_par_summary_format,
                     String.format(Locale.US, "%.1fs", defaultPar / 1000.0),
-                    preset.targetShots ?: 0
+                    preset.targetShots!!
                 )
-            } else ""
-            "${context.getString(preset.descriptionRes)}$parInfo"
+                defaultPar != null && defaultLimit != null -> resources.getString(
+                    R.string.shot_timer_par_limit_summary_format,
+                    String.format(Locale.US, "%.1fs", defaultPar / 1000.0),
+                    String.format(Locale.US, "%.0fs", defaultLimit / 1000.0)
+                )
+                defaultPar != null -> resources.getString(
+                    R.string.shot_timer_par_summary_format,
+                    String.format(Locale.US, "%.1fs", defaultPar / 1000.0),
+                    0
+                )
+                else -> ""
+            }
+            "${resources.getString(preset.descriptionRes)}$parInfo"
         },
         itemLeadingIcon = {
             Icon(

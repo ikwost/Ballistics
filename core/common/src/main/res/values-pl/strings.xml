@@ -1251,4 +1251,19 @@
     <string name="settings_reset_desc">Przywraca motyw, język, podtrzymanie ekranu, ekran startowy, jednostki, skróty i ustawienia płótna do domyślnych.</string>
     <string name="cd_expand_section">Rozwiń sekcję</string>
     <string name="cd_collapse_section">Zwiń sekcję</string>
+    <string name="shot_timer_alarm_volume_warning">Głośność alarmu jest wyciszona lub niska. Zwiększ głośność alarmu, aby sygnał startowy był słyszalny.</string>
+    <string name="shot_timer_speaker_routing_fallback">Nie udało się skierować sygnału na głośnik telefonu; używane jest domyślne wyjście audio.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Czas ćwiczenia</string>
+    <string name="shot_timer_timing_desc">Wybierz wbudowany czas ćwiczenia lub dostosuj sygnał par i limit auto-stopu.</string>
+    <string name="shot_timer_timing_mode_builtin">Wbudowany</string>
+    <string name="shot_timer_timing_mode_custom">Własny</string>
+    <string name="shot_timer_time_limit_label">Limit auto-stopu (sek.)</string>
+    <string name="shot_timer_time_limit_presets">Szybkie limity czasu</string>
+    <string name="shot_timer_time_limit_chip_format">limit %1$ss</string>
+    <string name="shot_timer_timing_builtin_par_format">Sygnał Par: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Limit auto-stopu: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Limit auto-stopu ucina okno tolerancji/kary +0.30s.</string>
+    <string name="shot_timer_timing_conflict_fix">Ustaw limit na Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (limit %2$s)</string>
 </resources>

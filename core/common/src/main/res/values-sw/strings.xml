@@ -1235,4 +1235,19 @@
     <string name="settings_reset_desc">Rejesha mandhari, lugha, skrini kuwaka, skrini ya kuanzia, vipimo, njia za mkato na mapendeleo ya turubai.</string>
     <string name="cd_expand_section">Panua sehemu</string>
     <string name="cd_collapse_section">Kunja sehemu</string>
+    <string name="shot_timer_alarm_volume_warning">Sauti ya kengele imezimwa au iko chini. Ongeza sauti ya kengele ili mlio wa kuanza usikike.</string>
+    <string name="shot_timer_speaker_routing_fallback">Haikuweza kuelekeza mlio kwenye spika ya simu; inatumia sauti chaguo-msingi.</string>
+    <string name="shot_timer_default_session_title_format">%1$s - %2$s</string>
+    <string name="shot_timer_timing_title">Muda wa Zoezi</string>
+    <string name="shot_timer_timing_desc">Chagua muda uliojengwa au badilisha mlio wa par na kikomo cha kusimamisha kiotomatiki.</string>
+    <string name="shot_timer_timing_mode_builtin">Iliojengwa</string>
+    <string name="shot_timer_timing_mode_custom">Maalum</string>
+    <string name="shot_timer_time_limit_label">Kikomo cha Kusimamisha Kiotomatiki (sek)</string>
+    <string name="shot_timer_time_limit_presets">Vikomo vya Haraka</string>
+    <string name="shot_timer_time_limit_chip_format">kikomo %1$ss</string>
+    <string name="shot_timer_timing_builtin_par_format">Mlio wa Par: %1$s</string>
+    <string name="shot_timer_timing_builtin_limit_format">Kikomo cha Kiotomatiki: %1$s</string>
+    <string name="shot_timer_timing_conflict_warning">Kikomo cha kusimamisha hukata dirisha la +0.30s la nyongeza/muda wa ziada.</string>
+    <string name="shot_timer_timing_conflict_fix">Weka Kikomo kuwa Par + 1.0s</string>
+    <string name="shot_timer_par_limit_summary_format"> • Par: %1$s (kikomo %2$s)</string>
 </resources>
