@@ -5,7 +5,11 @@ plugins {
 
 android {
     namespace = "com.eli.ballisticspec.feature.shottimer.api"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         minSdk = 26
