@@ -19,12 +19,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -77,12 +76,16 @@ fun BallisticDotColorGradientSlider(
     val targetIndex = remember(selectedColor) {
         orderedPresets.indexOf(selectedColor).coerceAtLeast(0).toFloat()
     }
-    var sliderPosition by remember { mutableFloatStateOf(targetIndex) }
+    val maxIndex = (orderedPresets.size - 1).toFloat()
+    val sliderState = rememberSliderState(
+        value = targetIndex,
+        trackRange = 0f..maxIndex
+    )
 
     LaunchedEffect(selectedColor) {
-        val currentNearestIndex = sliderPosition.roundToInt().coerceIn(0, orderedPresets.lastIndex)
+        val currentNearestIndex = sliderState.value.roundToInt().coerceIn(0, orderedPresets.lastIndex)
         if (orderedPresets[currentNearestIndex] != selectedColor) {
-            sliderPosition = targetIndex
+            sliderState.value = targetIndex
         }
     }
 
@@ -93,8 +96,7 @@ fun BallisticDotColorGradientSlider(
         if (isRtl) gradientColors.reversed() else gradientColors
     }
 
-    val maxIndex = (orderedPresets.size - 1).toFloat()
-    val clampedPos = sliderPosition.coerceIn(0f, maxIndex)
+    val clampedPos = sliderState.value.coerceIn(0f, maxIndex)
     val lowerIndex = clampedPos.toInt().coerceIn(0, orderedPresets.lastIndex)
     val upperIndex = (lowerIndex + 1).coerceAtMost(orderedPresets.lastIndex)
     val fraction = clampedPos - lowerIndex
@@ -152,9 +154,9 @@ fun BallisticDotColorGradientSlider(
 
             // Transparent M3 Slider for Touch Handling & Thumb Rendering
             Slider(
-                value = sliderPosition,
+                state = sliderState,
                 onValueChange = { newPos ->
-                    sliderPosition = newPos
+                    sliderState.value = newPos
                     val newNearestIndex = newPos.roundToInt().coerceIn(0, orderedPresets.lastIndex)
                     val newPreset = orderedPresets[newNearestIndex]
                     if (newPreset != selectedColor) {
@@ -162,7 +164,6 @@ fun BallisticDotColorGradientSlider(
                         onColorSelected(newPreset)
                     }
                 },
-                valueRange = 0f..maxIndex,
                 colors = SliderDefaults.colors(
                     thumbColor = animatedColor,
                     activeTrackColor = Color.Transparent,
@@ -170,7 +171,7 @@ fun BallisticDotColorGradientSlider(
                     activeTickColor = Color.Transparent,
                     inactiveTickColor = Color.Transparent
                 ),
-                thumb = {
+                thumb = { _ ->
                     Box(
                         modifier = Modifier
                             .size(26.dp)

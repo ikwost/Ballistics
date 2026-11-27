@@ -1,178 +1,117 @@
 {
   "schema": 1,
-  "comparison_base": "063b52dfbc8061c0338c83dbeaf7b56bb437090a",
-  "review": "Harden Shot Timer audio capture, buzzer routing/focus, DSP detector, foreground service lifecycle, ViewModel recomposition isolation, and draft restore protection; add single-source manual drill timing across all DrillPresets (STEEL_CHALLENGE 30s default limit without 5-shot cutoff, <= 0L normalization, TimerState.Interrupted removal); migrate Room TargetDatabase v13->v14; localize 12 keys across 75 locales (1,248 keys); sync OKF docs.",
+  "comparison_base": "66f76cf510b819ae662ad170652a4cc53b2bafb0",
+  "review": "Upgrade Gradle wrapper to 9.9.2 (with distributionSha256Sum), AGP 9.5.3, KSP 2.3.14, Compose BOM 2026.11.01, Lifecycle 2.11.1, Navigation3 1.2.2, kotlinx-serialization 1.13.0, Robolectric 4.18.1, and MockK 1.14.12; bump compileSdk to 37.1 across all 22 modules and CI workflows; migrate BallisticDotColorGradientSlider and BallisticNightVisionColorSlider to Material3 SliderState.",
   "groups": [
     {
       "paths": [
-        "core/model/src/main/java/com/eli/ballisticspec/core/model/ShotTimerModels.kt",
-        "core/model/src/test/java/com/eli/ballisticspec/core/model/ShotTimerModelsTest.kt",
-        "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/FormatShotTimerReportUseCase.kt",
-        "core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ShotTimerUseCases.kt",
-        "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/FormatShotTimerReportUseCaseTest.kt",
-        "core/domain/src/test/java/com/eli/ballisticspec/domain/usecase/ShotTimerUseCasesTest.kt",
-        "core/ui/src/main/java/com/eli/ballisticspec/core/ui/AppSnackbar.kt"
+        "gradle/libs.versions.toml",
+        "gradle/wrapper/gradle-wrapper.jar",
+        "gradle/wrapper/gradle-wrapper.properties",
+        "gradlew",
+        "gradlew.bat"
       ],
-      "reason": "Add DrillPreset.defaultStageTimeLimitMs and ShotTimerSession.stageTimeLimitMillis, remove TimerState.Interrupted, extend TimerState.Stopped immutable metadata, filter empty drafts in ObserveLatestShotTimerDraftUseCase, support stage limits in share report formatting, and add audio warning snackbar events.",
+      "reason": "Upgrade Gradle wrapper to 9.9.2 with verified distributionSha256Sum and bump version catalog dependencies (AGP 9.5.3, Compose BOM 2026.11.01, KSP 2.3.14, Lifecycle 2.11.1, Navigation3 1.2.2, kotlinx-serialization 1.13.0, Robolectric 4.18.1, MockK 1.14.12).",
       "checks": [
-        "contract-review",
         "docs",
         "application-selection",
         "manual-review"
       ],
       "application": {
-        "rationale": "Verified drill preset defaults, immutable Stopped snapshots, empty-draft filtering, and stage limit report formatting in core model/domain suites.",
+        "rationale": "Verified upgraded Gradle 9.9.2 wrapper, AGP 9.5.3, KSP 2.3.14, Compose BOM 2026.11.01, and test dependencies across debug/test compilation, Tier-1 unit tests, lintDebug, and release R8 assembleRelease.",
         "named_tests": [
-          "ShotTimerModelsTest",
-          "FormatShotTimerReportUseCaseTest",
-          "ShotTimerUseCasesTest"
-        ],
-        "scenarios": [
-          "STEEL_CHALLENGE defaults to 30s stage limit with null targetShots; TimerState.Stopped snapshots stage metadata; empty drafts are ignored."
-        ]
-      },
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        "core/data/schemas/com.eli.ballisticspec.data.database.TargetDatabase/14.json",
-        "core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt",
-        "core/data/src/main/java/com/eli/ballisticspec/data/entity/ShotTimerEntities.kt",
-        "core/data/src/test/java/com/eli/ballisticspec/data/database/ProfileNameMigrationTest.kt",
-        "core/data/src/test/java/com/eli/ballisticspec/data/database/TargetDatabaseMigrationTest.kt",
-        "core/data/src/test/java/com/eli/ballisticspec/data/repository/DeferredShotTimerDaoFixture.kt",
-        "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerDraftOrderingTest.kt",
-        "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerRepositoryTest.kt",
-        "core/data/src/test/resources/target-schema-13.json"
-      ],
-      "reason": "Bump TargetDatabase to Room schema v14 with MIGRATION_13_14 adding nullable stageTimeLimitMillis on shot_timer_sessions, export v14 schema, preserve v1..11 destructive boundary, and verify file-backed v12->13->14 migration and repository tests.",
-      "checks": [
-        "contract-review",
-        "docs",
-        "application-selection",
-        "manual-review"
-      ],
-      "application": {
-        "rationale": "Verified schema v12/13->14 migration, version 15->14 downgrade refusal, and ShotTimerSessionEntity roundtrips.",
-        "named_tests": [
-          "TargetDatabaseMigrationTest",
-          "ProfileNameMigrationTest",
-          "OfflineFirstShotTimerRepositoryTest",
-          "OfflineFirstShotTimerAtomicDraftRoomTest"
-        ],
-        "scenarios": [
-          "MIGRATION_13_14 preserves existing rows with stageTimeLimitMillis=NULL while persisting custom limits on new rows."
-        ]
-      },
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        "core/common/src/main/res/values*/strings.xml"
-      ],
-      "reason": "Localize 12 new Drill Timing dialog, alarm volume warning, speaker routing fallback, default session title, and share chooser strings across all 75 locale files (1,248 total keys).",
-      "checks": [
-        "contract-review",
-        "docs",
-        "strings",
-        "application-selection",
-        "manual-review"
-      ],
-      "application": {
-        "rationale": "Verified all 75 strings.xml files, 1,248 keys, argument signatures, and required Android locale aliases.",
-        "named_tests": [
-          "AllLanguagesStringParityTest"
-        ],
-        "scenarios": [
-          "verify_strings.ps1"
-        ]
-      },
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/AudioCaptureManager.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayer.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotSpectralFeatures.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerController.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerFeedbackAndNotificationHelper.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerService.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerActiveContent.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerScreen.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerViewModel.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/DrillPresetsDialog.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/DrillTimingDialog.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ParTimeDialog.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerDialogs.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerLiveDisplay.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotTimerSetupBar.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/state/ShotTimerConfigManager.kt",
-        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/state/ShotTimerServiceCoordinator.kt",
-        "feature/shottimer/impl/src/debug/java/com/eli/ballisticspec/shottimer/ui/ShotTimerStatePreviews.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/AudioCaptureFailureTest.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/AudioCaptureManagerPolicyTest.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayerCancellationTest.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayerPolicyTest.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/ShotDetectorContinuityTest.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/ShotDetectorDspImprovementTest.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/ShotDetectorLockoutBoundaryTest.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/ShotDetectorTest.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/service/ShotTimerDraftOwnershipFixture.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/service/ShotTimerDraftOwnershipWaitAwareFixture.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/service/ShotTimerDraftOwnershipWaitAwareV2Fixture.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/service/ShotTimerDraftPublicationTest.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/service/ShotTimerServiceInputBoundaryTest.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/service/ShotTimerServiceLifecycleAndFocusTest.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/ui/ShotTimerDraftRestoreAndSaveTest.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/ui/ShotTimerViewModelTest.kt",
-        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/ui/state/ShotTimerConfigManagerTest.kt",
-        "app/src/test/java/com/eli/ballisticspec/shottimer/service/ShotTimerDraftOwnershipRoomIntegrationFixture.kt",
-        "app/src/test/java/com/eli/ballisticspec/ui/shottimer/DrillTimingDialogTest.kt",
-        "app/src/test/java/com/eli/ballisticspec/ui/shottimer/ShotTimerPermissionRouteTest.kt"
-      ],
-      "reason": "Harden single-thread AudioCaptureManager & UNPROCESSED probing, TYPE_BUILTIN_SPEAKER & AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE in BuzzerPlayer, sample-rate-invariant ShotDetector DSP, START_NOT_STICKY & frozen-buzzer ShotTimerService lifecycle, coordinator draft restore protection, 25Hz elapsedMillisFlow isolation, and unified DrillTimingDialog UI.",
-      "checks": [
-        "contract-review",
-        "docs",
-        "application-selection",
-        "manual-review"
-      ],
-      "application": {
-        "rationale": "Verified 41/41 active host suites (including ShotDetectorDspImprovementTest, AudioCaptureManagerPolicyTest, BuzzerPlayerPolicyTest, ShotTimerServiceLifecycleAndFocusTest, ShotTimerDraftRestoreAndSaveTest, DrillTimingDialogTest, ShotTimerPermissionRouteTest, ShotTimerDraftOwnershipWaitAwareTest/V2, ShotTimerDraftRoomIntegrationTest, AppModuleKoinTest, AppModuleRuntimeGraphTest) plus emulator ShotTimerStoppedReviewDeviceTest.",
-        "named_tests": [
-          "ShotDetectorDspImprovementTest",
-          "AudioCaptureManagerPolicyTest",
-          "BuzzerPlayerPolicyTest",
-          "ShotTimerServiceLifecycleAndFocusTest",
-          "ShotTimerDraftRestoreAndSaveTest",
-          "DrillTimingDialogTest",
-          "ShotTimerPermissionRouteTest",
-          "ShotTimerDraftOwnershipWaitAwareTest",
-          "ShotTimerDraftOwnershipWaitAwareV2Test",
-          "ShotTimerDraftRoomIntegrationTest",
           "AppModuleKoinTest",
           "AppModuleRuntimeGraphTest",
-          "ShotTimerStoppedReviewDeviceTest"
+          "TargetDatabaseMigrationTest",
+          "ProfileNameMigrationTest",
+          "AllLanguagesStringParityTest",
+          "WezTranslatedSummaryRenderingTest",
+          "SharedCompositesContractTest"
         ],
         "scenarios": [
-          "Every DrillPreset supports custom stageTimeLimitMillis alongside separated parTimeMillis; start buzzer keeps ambient floor frozen until arming; restored drafts survive bind/rebind and immutable saves."
+          "compileDebugKotlin, compileDebugUnitTestKotlin, lintDebug, and assembleRelease succeed on Gradle 9.9.2 and AGP 9.5.3."
         ]
       },
       "deadline": "merge"
     },
     {
       "paths": [
-        "docs/architecture/ADR-008-shot-timer-dsp.md",
-        "docs/architecture/data-layer.md",
-        "docs/architecture/design-system.md",
-        "docs/architecture/implementation-status.md",
-        "docs/features/match-management.md",
-        "docs/features/shot-timer.md"
+        "app/build.gradle.kts",
+        "core/common/build.gradle.kts",
+        "core/data/build.gradle.kts",
+        "core/designsystem/build.gradle.kts",
+        "core/domain/build.gradle.kts",
+        "core/model/build.gradle.kts",
+        "core/navigation/build.gradle.kts",
+        "core/ui/build.gradle.kts",
+        "feature/ballistics/api/build.gradle.kts",
+        "feature/ballistics/impl/build.gradle.kts",
+        "feature/favorites/api/build.gradle.kts",
+        "feature/favorites/impl/build.gradle.kts",
+        "feature/hitfactor/api/build.gradle.kts",
+        "feature/hitfactor/impl/build.gradle.kts",
+        "feature/settings/api/build.gradle.kts",
+        "feature/settings/impl/build.gradle.kts",
+        "feature/shottimer/api/build.gradle.kts",
+        "feature/shottimer/impl/build.gradle.kts",
+        "feature/sniper/api/build.gradle.kts",
+        "feature/sniper/impl/build.gradle.kts",
+        "feature/target/api/build.gradle.kts",
+        "feature/target/impl/build.gradle.kts"
       ],
-      "reason": "Sync permanent OKF feature, architecture, data-layer, design-system, and implementation-status contracts with hardened Shot Timer DSP/service/UI behavior, Room v14 migration, and 1,248 localized keys.",
+      "reason": "Bump compileSdk to Android API 37.1 (release(37) { minorApiLevel = 1 }) across all 22 Gradle modules as required by Compose 1.13.0 AAR metadata from Compose BOM 2026.11.01.",
       "checks": [
         "contract-review",
+        "docs",
+        "application-selection",
+        "manual-review"
+      ],
+      "application": {
+        "rationale": "Verified checkDebugAarMetadata, module boundaries, Tier-1 unit tests, lintDebug, and assembleRelease across all 22 modules on compileSdk 37.1.",
+        "named_tests": [
+          "AppModuleKoinTest",
+          "AppModuleRuntimeGraphTest",
+          "TargetDatabaseMigrationTest",
+          "ProfileNameMigrationTest",
+          "AllLanguagesStringParityTest",
+          "WezTranslatedSummaryRenderingTest"
+        ],
+        "scenarios": [
+          "verify_module_boundaries.ps1 and :app:assembleRelease succeed with compileSdk 37.1."
+        ]
+      },
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/BallisticDotColorGradientSlider.kt",
+        "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/BallisticNightVisionColorSlider.kt"
+      ],
+      "reason": "Migrate custom gradient color sliders from the removed Material3 Slider(value, ..., thumb = ...) overload to rememberSliderState + Slider(state = ..., onValueChange = ..., thumb = ...) for Compose BOM 2026.11.01 compatibility without changing UI behavior.",
+      "checks": [
+        "contract-review",
+        "docs",
+        "application-selection",
+        "manual-review"
+      ],
+      "application": {
+        "rationale": "Verified both custom color gradient sliders compile and pass Compose UI contract semantics tests (including full 22-color sweep via SemanticsActions.SetProgress).",
+        "named_tests": [
+          "SharedCompositesContractTest"
+        ],
+        "scenarios": [
+          "c09_dotColorGradientSlider_rendersTitleAndInitialPreset and c10_nightVisionColorSlider_rendersAndSelectsAllPresets pass."
+        ]
+      },
+      "deadline": "merge"
+    },
+    {
+      "paths": [
+        ".github/workflows/android_ci.yml",
+        ".github/workflows/release_nightly.yml"
+      ],
+      "reason": "Install Android SDK platform android-37.1 in CI workflows to match module compileSdk 37.1.",
+      "checks": [
         "docs",
         "manual-review"
       ],
@@ -182,8 +121,9 @@
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Update comparison_base to origin/master (063b52df) and classify all Shot Timer, Room v14, localization, and OKF doc changes.",
+      "reason": "Update comparison_base to origin/master (66f76cf5) and classify all toolchain, compileSdk 37.1, Material3 slider migration, and CI workflow changes.",
       "checks": [
+        "docs",
         "manual-review"
       ],
       "deadline": "merge"

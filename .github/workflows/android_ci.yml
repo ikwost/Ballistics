@@ -69,7 +69,7 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Prepare Android SDK API 37
+      - name: Prepare Android SDK API 37.1
         if: steps.scope.outputs.run_android == 'true'
         shell: bash
         run: |
@@ -87,11 +87,8 @@ jobs:
           set +o pipefail
           yes | "$SDKMANAGER" --licenses >/dev/null || true
           set -o pipefail
-          if [ ! -d "$SDK_ROOT/platforms/android-37" ] && [ ! -d "$SDK_ROOT/platforms/android-37.0" ]; then
-            "$SDKMANAGER" --install "platforms;android-37.0" || "$SDKMANAGER" --install "platforms;android-37"
-          fi
-          if [ -d "$SDK_ROOT/platforms/android-37.0" ] && [ ! -e "$SDK_ROOT/platforms/android-37" ]; then
-            ln -s "$SDK_ROOT/platforms/android-37.0" "$SDK_ROOT/platforms/android-37"
+          if [ ! -d "$SDK_ROOT/platforms/android-37.1" ]; then
+            "$SDKMANAGER" --install "platforms;android-37.1"
           fi
           ls -la "$SDK_ROOT/platforms" | grep -E 'android-3[67]' || true
 
