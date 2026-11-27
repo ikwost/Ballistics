@@ -1,117 +1,25 @@
 {
   "schema": 1,
-  "comparison_base": "66f76cf510b819ae662ad170652a4cc53b2bafb0",
-  "review": "Upgrade Gradle wrapper to 9.9.2 (with distributionSha256Sum), AGP 9.5.3, KSP 2.3.14, Compose BOM 2026.11.01, Lifecycle 2.11.1, Navigation3 1.2.2, kotlinx-serialization 1.13.0, Robolectric 4.18.1, and MockK 1.14.12; bump compileSdk to 37.1 across all 22 modules and CI workflows; migrate BallisticDotColorGradientSlider and BallisticNightVisionColorSlider to Material3 SliderState.",
+  "comparison_base": "b3dd7cbfd6adea2e8df0bb660c796d24deae3378",
+  "review": "Record four architecture review iterations and publish the draft KMP master plan plus nine phase plans. Application, Gradle, resources, and schemas are outside the change.",
   "groups": [
     {
       "paths": [
-        "gradle/libs.versions.toml",
-        "gradle/wrapper/gradle-wrapper.jar",
-        "gradle/wrapper/gradle-wrapper.properties",
-        "gradlew",
-        "gradlew.bat"
+        "docs/architecture/index.md",
+        "docs/architecture/kmp-migration-plan.md",
+        "docs/architecture/kmp-migration-phase-00-qualification.md",
+        "docs/architecture/kmp-migration-phase-01-model.md",
+        "docs/architecture/kmp-migration-phase-02-localization.md",
+        "docs/architecture/kmp-migration-phase-03-domain.md",
+        "docs/architecture/kmp-migration-phase-04-data.md",
+        "docs/architecture/kmp-migration-phase-05-navigation.md",
+        "docs/architecture/kmp-migration-phase-06-presentation.md",
+        "docs/architecture/kmp-migration-phase-07-framework.md",
+        "docs/architecture/kmp-migration-phase-08-ios-host.md"
       ],
-      "reason": "Upgrade Gradle wrapper to 9.9.2 with verified distributionSha256Sum and bump version catalog dependencies (AGP 9.5.3, Compose BOM 2026.11.01, KSP 2.3.14, Lifecycle 2.11.1, Navigation3 1.2.2, kotlinx-serialization 1.13.0, Robolectric 4.18.1, MockK 1.14.12).",
-      "checks": [
-        "docs",
-        "application-selection",
-        "manual-review"
-      ],
-      "application": {
-        "rationale": "Verified upgraded Gradle 9.9.2 wrapper, AGP 9.5.3, KSP 2.3.14, Compose BOM 2026.11.01, and test dependencies across debug/test compilation, Tier-1 unit tests, lintDebug, and release R8 assembleRelease.",
-        "named_tests": [
-          "AppModuleKoinTest",
-          "AppModuleRuntimeGraphTest",
-          "TargetDatabaseMigrationTest",
-          "ProfileNameMigrationTest",
-          "AllLanguagesStringParityTest",
-          "WezTranslatedSummaryRenderingTest",
-          "SharedCompositesContractTest"
-        ],
-        "scenarios": [
-          "compileDebugKotlin, compileDebugUnitTestKotlin, lintDebug, and assembleRelease succeed on Gradle 9.9.2 and AGP 9.5.3."
-        ]
-      },
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        "app/build.gradle.kts",
-        "core/common/build.gradle.kts",
-        "core/data/build.gradle.kts",
-        "core/designsystem/build.gradle.kts",
-        "core/domain/build.gradle.kts",
-        "core/model/build.gradle.kts",
-        "core/navigation/build.gradle.kts",
-        "core/ui/build.gradle.kts",
-        "feature/ballistics/api/build.gradle.kts",
-        "feature/ballistics/impl/build.gradle.kts",
-        "feature/favorites/api/build.gradle.kts",
-        "feature/favorites/impl/build.gradle.kts",
-        "feature/hitfactor/api/build.gradle.kts",
-        "feature/hitfactor/impl/build.gradle.kts",
-        "feature/settings/api/build.gradle.kts",
-        "feature/settings/impl/build.gradle.kts",
-        "feature/shottimer/api/build.gradle.kts",
-        "feature/shottimer/impl/build.gradle.kts",
-        "feature/sniper/api/build.gradle.kts",
-        "feature/sniper/impl/build.gradle.kts",
-        "feature/target/api/build.gradle.kts",
-        "feature/target/impl/build.gradle.kts"
-      ],
-      "reason": "Bump compileSdk to Android API 37.1 (release(37) { minorApiLevel = 1 }) across all 22 Gradle modules as required by Compose 1.13.0 AAR metadata from Compose BOM 2026.11.01.",
+      "reason": "Add an indexed draft migration plan grounded in the pinned local archive and repository, with per-phase work, evidence, and rollback criteria.",
       "checks": [
         "contract-review",
-        "docs",
-        "application-selection",
-        "manual-review"
-      ],
-      "application": {
-        "rationale": "Verified checkDebugAarMetadata, module boundaries, Tier-1 unit tests, lintDebug, and assembleRelease across all 22 modules on compileSdk 37.1.",
-        "named_tests": [
-          "AppModuleKoinTest",
-          "AppModuleRuntimeGraphTest",
-          "TargetDatabaseMigrationTest",
-          "ProfileNameMigrationTest",
-          "AllLanguagesStringParityTest",
-          "WezTranslatedSummaryRenderingTest"
-        ],
-        "scenarios": [
-          "verify_module_boundaries.ps1 and :app:assembleRelease succeed with compileSdk 37.1."
-        ]
-      },
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/BallisticDotColorGradientSlider.kt",
-        "core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/BallisticNightVisionColorSlider.kt"
-      ],
-      "reason": "Migrate custom gradient color sliders from the removed Material3 Slider(value, ..., thumb = ...) overload to rememberSliderState + Slider(state = ..., onValueChange = ..., thumb = ...) for Compose BOM 2026.11.01 compatibility without changing UI behavior.",
-      "checks": [
-        "contract-review",
-        "docs",
-        "application-selection",
-        "manual-review"
-      ],
-      "application": {
-        "rationale": "Verified both custom color gradient sliders compile and pass Compose UI contract semantics tests (including full 22-color sweep via SemanticsActions.SetProgress).",
-        "named_tests": [
-          "SharedCompositesContractTest"
-        ],
-        "scenarios": [
-          "c09_dotColorGradientSlider_rendersTitleAndInitialPreset and c10_nightVisionColorSlider_rendersAndSelectsAllPresets pass."
-        ]
-      },
-      "deadline": "merge"
-    },
-    {
-      "paths": [
-        ".github/workflows/android_ci.yml",
-        ".github/workflows/release_nightly.yml"
-      ],
-      "reason": "Install Android SDK platform android-37.1 in CI workflows to match module compileSdk 37.1.",
-      "checks": [
         "docs",
         "manual-review"
       ],
@@ -121,7 +29,7 @@
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Update comparison_base to origin/master (66f76cf5) and classify all toolchain, compileSdk 37.1, Material3 slider migration, and CI workflow changes.",
+      "reason": "Pin the comparison base and classify the documentation-only candidate paths.",
       "checks": [
         "docs",
         "manual-review"

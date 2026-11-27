@@ -22,6 +22,22 @@
 * [UI navigation](ui-navigation.md) - Describes Navigation3 destinations, deep links, back behavior, and feature handoffs.
 * [Current unit-system contract](unit-system.md) - Defines shipped unit dimensions, synchronization order, and storage meanings.
 
+## Migration Phase
+
+* [KMP phase 0 — Qualify the toolchain and Android baseline](kmp-migration-phase-00-qualification.md) - Establishes the documented toolchain decision and tests the exact combination with an Android consumer and both Apple targets.
+* [KMP phase 1 — Extract language identity and qualify test routing](kmp-migration-phase-01-model.md) - Moves the portable language model with its serialized identity and makes candidate test execution visible on both platforms.
+* [KMP phase 2 — Share string identity and retain Android resources](kmp-migration-phase-02-localization.md) - Adds a portable settings text contract with exhaustive Android resolution and specified native localization coverage.
+* [KMP phase 3 — Define the portable preferences domain](kmp-migration-phase-03-domain.md) - Separates shared appearance commands and their atomic mutation contract from Android reset, navigation, and persistence logic.
+* [KMP phase 4 — Bridge Android preferences and add portable storage](kmp-migration-phase-04-data.md) - Connects the shared preferences domain to the original Android writer and an independently owned portable DataStore file.
+* [KMP phase 5 — Separate route contracts from Android navigation](kmp-migration-phase-05-navigation.md) - Moves portable navigation declarations while keeping the Android back stack, intents, and saved-state registry stable.
+* [KMP phase 6 — Share appearance actions and presentation state](kmp-migration-phase-06-presentation.md) - Wires shared theme and language actions through Android Settings and builds a portable presenter for a separately owned SwiftUI session.
+* [KMP phase 7 — Assemble the iOS graph and umbrella framework](kmp-migration-phase-07-framework.md) - Builds an isolated Koin graph and a single static Swift-facing framework with a tested minimal public interface.
+* [KMP phase 8 — Verify the SwiftUI host and release handoff](kmp-migration-phase-08-ios-host.md) - Proves a native settings consumer can compile, persist, localize, and shut down through the packaged framework while Android retains baseline behavior.
+
+## Migration Plan
+
+* [BallisticSpec Kotlin Multiplatform migration plan](kmp-migration-plan.md) - Defines the reviewed sequence for sharing appearance settings with a native SwiftUI host while preserving the Android application.
+
 ## Requirements Register
 
 * [Implemented contracts and open application requirements](implementation-status.md) - Tracks implemented contracts and open application requirements.
