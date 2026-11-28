@@ -778,7 +778,7 @@
     <string name="sniper_da_error_unsupported_combination">See kombinatsioon jääb toetatud rõhuvahemikust välja. Reguleerige tiheduskõrgust või temperatuuri.</string>
     <string name="sniper_da_error_invalid_humidity">Praegune õhuniiskus on vigane. Tiheduskõrgust ei saanud rakendada.</string>
     <string name="menu_sniper_mode">"Snaiprirežiim"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Eelseadistus: %1$s"</string>
     <string name="export_system_format">"Süsteem: %1$s"</string>
     <string name="export_zero_velocity_format">"Sisselaskekaugus: %1$s  ·  V0: %2$s | BC: %3$s"</string>

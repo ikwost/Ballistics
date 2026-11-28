@@ -794,7 +794,7 @@
     <string name="sniper_da_error_unsupported_combination">Esta combinação está fora do intervalo de pressão suportado. Ajuste a altitude de densidade ou a temperatura.</string>
     <string name="sniper_da_error_invalid_humidity">A umidade atual é inválida. Não foi possível aplicar a altitude de densidade.</string>
     <string name="menu_sniper_mode">"Modo atirador de precisão"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Predefinição: %1$s"</string>
     <string name="export_system_format">"Sistema: %1$s"</string>
     <string name="export_zero_velocity_format">"Distância de zeragem: %1$s  ·  V0: %2$s | BC: %3$s"</string>

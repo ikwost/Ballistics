@@ -778,7 +778,7 @@
     <string name="sniper_da_error_unsupported_combination">આ સંયોજન સમર્થિત દબાણની શ્રેણીની બહાર છે. ઘનતા ઊંચાઈ અથવા તાપમાન ગોઠવો.</string>
     <string name="sniper_da_error_invalid_humidity">હાલની ભેજ અમાન્ય છે. ઘનતા ઊંચાઈ લાગુ કરી શકાઈ નથી.</string>
     <string name="menu_sniper_mode">"સ્નાઇપર મોડ"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"પૂર્વનિર્ધારિત ગોઠવણી: %1$s"</string>
     <string name="export_system_format">"પદ્ધતિ: %1$s"</string>
     <string name="export_zero_velocity_format">"ઝીરો અંતર: %1$s  ·  V0: %2$s | BC: %3$s"</string>

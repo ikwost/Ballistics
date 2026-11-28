@@ -794,7 +794,7 @@
     <string name="sniper_da_error_unsupported_combination">Это сочетание выходит за пределы поддерживаемого диапазона давления. Измените высоту по плотности или температуру.</string>
     <string name="sniper_da_error_invalid_humidity">Текущая влажность недопустима. Не удалось применить высоту по плотности.</string>
     <string name="menu_sniper_mode">"Режим снайпера"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Предустановка: %1$s"</string>
     <string name="export_system_format">"Система: %1$s"</string>
     <string name="export_zero_velocity_format">"Дистанция пристрелки: %1$s  ·  V0: %2$s | BC: %3$s"</string>

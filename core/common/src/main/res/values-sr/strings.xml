@@ -778,7 +778,7 @@
     <string name="sniper_da_error_unsupported_combination">Ова комбинација је изван подржаног опсега притиска. Подесите висину по густини или температуру.</string>
     <string name="sniper_da_error_invalid_humidity">Тренутна влажност није важећа. Висина по густини није могла да се примени.</string>
     <string name="menu_sniper_mode">"Снајперски режим"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Унапред подешено: %1$s"</string>
     <string name="export_system_format">"Систем: %1$s"</string>
     <string name="export_zero_velocity_format">"Даљина упуцавања: %1$s  ·  V0: %2$s | BC: %3$s"</string>

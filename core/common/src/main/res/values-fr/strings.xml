@@ -794,7 +794,7 @@
     <string name="sniper_da_error_unsupported_combination">Cette combinaison se situe hors de la plage de pression prise en charge. Réglez l\'altitude-densité ou la température.</string>
     <string name="sniper_da_error_invalid_humidity">L\'humidité actuelle n\'est pas valide. L\'altitude-densité n\'a pas pu être appliquée.</string>
     <string name="menu_sniper_mode">"Mode tireur d\'élite"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Préréglage: %1$s"</string>
     <string name="export_system_format">"Système: %1$s"</string>
     <string name="export_zero_velocity_format">"Distance de zérotage: %1$s  ·  V0: %2$s | BC: %3$s"</string>

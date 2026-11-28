@@ -778,7 +778,7 @@
     <string name="sniper_da_error_unsupported_combination">ਇਹ ਸੁਮੇਲ ਸਮਰਥਿਤ ਦਬਾਅ ਸੀਮਾ ਤੋਂ ਬਾਹਰ ਹੈ। ਘਣਤਾ ਉਚਾਈ ਜਾਂ ਤਾਪਮਾਨ ਠੀਕ ਕਰੋ।</string>
     <string name="sniper_da_error_invalid_humidity">ਮੌਜੂਦਾ ਨਮੀ ਅਵੈਧ ਹੈ। ਘਣਤਾ ਉਚਾਈ ਲਾਗੂ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ।</string>
     <string name="menu_sniper_mode">"ਸਨਾਈਪਰ ਮੋਡ"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"ਪਹਿਲਾਂ ਤੋਂ ਨਿਰਧਾਰਤ ਸੈਟਿੰਗ: %1$s"</string>
     <string name="export_system_format">"ਪ੍ਰਣਾਲੀ: %1$s"</string>
     <string name="export_zero_velocity_format">"ਜ਼ੀਰੋ ਦੂਰੀ: %1$s  ·  V0: %2$s | BC: %3$s"</string>

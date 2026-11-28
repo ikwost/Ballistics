@@ -795,7 +795,7 @@
     <string name="sniper_da_error_unsupported_combination">ይህ ጥምረት ከሚደገፈው የግፊት ክልል ውጭ ነው። የጥግግት ከፍታውን ወይም ሙቀቱን ያስተካክሉ።</string>
     <string name="sniper_da_error_invalid_humidity">የአሁኑ እርጥበት ልክ ያልሆነ ነው። የጥግግት ከፍታውን መተግበር አልተቻለም።</string>
     <string name="menu_sniper_mode">"የተኳሽ ሁነታ"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"ቅድመ ቅንብር: %1$s"</string>
     <string name="export_system_format">"ስርዓት: %1$s"</string>
     <string name="export_zero_velocity_format">"የዜሮ ርቀት: %1$s  ·  V0: %2$s | BC: %3$s"</string>

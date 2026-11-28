@@ -794,7 +794,7 @@
     <string name="sniper_da_error_unsupported_combination">Tổ hợp này nằm ngoài phạm vi áp suất được hỗ trợ. Hãy điều chỉnh độ cao mật độ hoặc nhiệt độ.</string>
     <string name="sniper_da_error_invalid_humidity">Độ ẩm hiện tại không hợp lệ. Không thể áp dụng độ cao mật độ.</string>
     <string name="menu_sniper_mode">"Chế độ bắn tỉa"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Thiết lập sẵn: %1$s"</string>
     <string name="export_system_format">"Hệ đơn vị: %1$s"</string>
     <string name="export_zero_velocity_format">"Cự ly chỉnh tâm: %1$s  ·  V0: %2$s | BC: %3$s"</string>

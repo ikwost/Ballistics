@@ -794,7 +794,7 @@
     <string name="sniper_da_error_unsupported_combination">Diese Kombination liegt außerhalb des unterstützten Druckbereichs. Passen Sie die Dichtehöhe oder Temperatur an.</string>
     <string name="sniper_da_error_invalid_humidity">Die aktuelle Luftfeuchtigkeit ist ungültig. Die Dichtehöhe konnte nicht angewendet werden.</string>
     <string name="menu_sniper_mode">"Scharfschützenmodus"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Voreinstellung: %1$s"</string>
     <string name="export_system_format">"System: %1$s"</string>
     <string name="export_zero_velocity_format">"Einschießentfernung: %1$s  ·  V0: %2$s | BC: %3$s"</string>

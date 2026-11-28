@@ -795,7 +795,7 @@
     <string name="sniper_da_error_unsupported_combination">השילוב הזה נמצא מחוץ לטווח הלחץ הנתמך. יש להתאים את גובה הצפיפות או את הטמפרטורה.</string>
     <string name="sniper_da_error_invalid_humidity">הלחות הנוכחית אינה תקינה. לא ניתן היה להחיל את גובה הצפיפות.</string>
     <string name="menu_sniper_mode">"מצב צלף"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"הגדרה קבועה מראש: %1$s"</string>
     <string name="export_system_format">"מערכת: %1$s"</string>
     <string name="export_zero_velocity_format">"טווח איפוס: %1$s  ·  V0: %2$s | BC: %3$s"</string>

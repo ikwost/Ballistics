@@ -795,7 +795,7 @@
     <string name="sniper_da_error_unsupported_combination">Այս համադրությունը դուրս է աջակցվող ճնշման տիրույթից։ Կարգավորեք խտության բարձրությունը կամ ջերմաստիճանը։</string>
     <string name="sniper_da_error_invalid_humidity">Ընթացիկ խոնավությունն անվավեր է։ Չհաջողվեց կիրառել խտության բարձրությունը։</string>
     <string name="menu_sniper_mode">"Դիպուկահարի ռեժիմ"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Նախադրված կարգավորում: %1$s"</string>
     <string name="export_system_format">"Համակարգ: %1$s"</string>
     <string name="export_zero_velocity_format">"Զրոյացման հեռավորություն: %1$s  ·  V0: %2$s | BC: %3$s"</string>

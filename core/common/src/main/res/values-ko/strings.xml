@@ -794,7 +794,7 @@
     <string name="sniper_da_error_unsupported_combination">이 조합은 지원되는 기압 범위를 벗어납니다. 밀도 고도 또는 온도를 조정하세요.</string>
     <string name="sniper_da_error_invalid_humidity">현재 습도가 유효하지 않습니다. 밀도 고도를 적용할 수 없습니다.</string>
     <string name="menu_sniper_mode">"저격 모드"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"사전 설정: %1$s"</string>
     <string name="export_system_format">"단위계: %1$s"</string>
     <string name="export_zero_velocity_format">"영점 거리: %1$s  ·  V0: %2$s | BC: %3$s"</string>

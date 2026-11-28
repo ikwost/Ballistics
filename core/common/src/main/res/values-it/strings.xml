@@ -794,7 +794,7 @@
     <string name="sniper_da_error_unsupported_combination">Questa combinazione è al di fuori dell\'intervallo di pressione supportato. Regola la quota di densità o la temperatura.</string>
     <string name="sniper_da_error_invalid_humidity">L\'umidità attuale non è valida. Impossibile applicare la quota di densità.</string>
     <string name="menu_sniper_mode">"Modalità cecchino"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Preimpostazione: %1$s"</string>
     <string name="export_system_format">"Sistema: %1$s"</string>
     <string name="export_zero_velocity_format">"Distanza di azzeramento: %1$s  ·  V0: %2$s | BC: %3$s"</string>

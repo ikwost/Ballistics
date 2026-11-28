@@ -794,7 +794,7 @@
     <string name="sniper_da_error_unsupported_combination">هذه التركيبة خارج نطاق الضغط المدعوم. اضبط ارتفاع الكثافة أو درجة الحرارة.</string>
     <string name="sniper_da_error_invalid_humidity">الرطوبة الحالية غير صالحة. تعذّر تطبيق ارتفاع الكثافة.</string>
     <string name="menu_sniper_mode">"وضع القنّاص"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"الإعداد المسبق: %1$s"</string>
     <string name="export_system_format">"النظام: %1$s"</string>
     <string name="export_zero_velocity_format">"مسافة التصفير: %1$s  ·  V0: %2$s | BC: %3$s"</string>
