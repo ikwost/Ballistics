@@ -778,7 +778,7 @@
     <string name="sniper_da_error_unsupported_combination">Бұл тіркес қолдау көрсетілетін қысым ауқымынан тыс. Тығыздық биіктігін немесе температураны реттеңіз.</string>
     <string name="sniper_da_error_invalid_humidity">Ағымдағы ылғалдылық жарамсыз. Тығыздық биіктігін қолдану мүмкін болмады.</string>
     <string name="menu_sniper_mode">"Мерген режимі"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Алдын ала баптау: %1$s"</string>
     <string name="export_system_format">"Жүйе: %1$s"</string>
     <string name="export_zero_velocity_format">"Нөлдеу қашықтығы: %1$s  ·  V0: %2$s | BC: %3$s"</string>

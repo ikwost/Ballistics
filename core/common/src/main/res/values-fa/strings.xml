@@ -786,7 +786,7 @@
     <string name="sniper_da_error_unsupported_combination">این ترکیب خارج از محدودهٔ فشار پشتیبانی‌شده است. ارتفاع چگالی یا دما را تنظیم کنید.</string>
     <string name="sniper_da_error_invalid_humidity">رطوبت فعلی نامعتبر است. ارتفاع چگالی اعمال نشد.</string>
     <string name="menu_sniper_mode">"حالت تک‌تیرانداز"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"پیش‌تنظیم: %1$s"</string>
     <string name="export_system_format">"سامانه: %1$s"</string>
     <string name="export_zero_velocity_format">"فاصله صفر: %1$s  ·  V0: %2$s | BC: %3$s"</string>

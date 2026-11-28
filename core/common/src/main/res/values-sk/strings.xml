@@ -778,7 +778,7 @@
     <string name="sniper_da_error_unsupported_combination">Táto kombinácia je mimo podporovaného rozsahu tlaku. Upravte hustotnú výšku alebo teplotu.</string>
     <string name="sniper_da_error_invalid_humidity">Aktuálna vlhkosť je neplatná. Hustotnú výšku sa nepodarilo použiť.</string>
     <string name="menu_sniper_mode">"Režim ostreľovača"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Predvoľba: %1$s"</string>
     <string name="export_system_format">"Systém: %1$s"</string>
     <string name="export_zero_velocity_format">"Nástrelná vzdialenosť: %1$s  ·  V0: %2$s | BC: %3$s"</string>

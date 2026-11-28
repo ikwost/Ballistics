@@ -786,7 +786,7 @@
     <string name="sniper_da_error_unsupported_combination">Denne kombination ligger uden for det understøttede trykområde. Juster tæthedshøjden eller temperaturen.</string>
     <string name="sniper_da_error_invalid_humidity">Den aktuelle luftfugtighed er ugyldig. Tæthedshøjden kunne ikke anvendes.</string>
     <string name="menu_sniper_mode">"Snigskyttetilstand"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Forudindstilling: %1$s"</string>
     <string name="export_system_format">"System: %1$s"</string>
     <string name="export_zero_velocity_format">"Indskydningsafstand: %1$s  ·  V0: %2$s | BC: %3$s"</string>

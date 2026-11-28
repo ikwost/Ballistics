@@ -795,7 +795,7 @@
     <string name="sniper_da_error_unsupported_combination">ეს კომბინაცია მხარდაჭერილი წნევის დიაპაზონს სცდება. დაარეგულირეთ სიმკვრივითი სიმაღლე ან ტემპერატურა.</string>
     <string name="sniper_da_error_invalid_humidity">მიმდინარე ტენიანობა არასწორია. სიმკვრივითი სიმაღლის გამოყენება ვერ მოხერხდა.</string>
     <string name="menu_sniper_mode">"სნაიპერის რეჟიმი"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"წინასწარი პარამეტრი: %1$s"</string>
     <string name="export_system_format">"სისტემა: %1$s"</string>
     <string name="export_zero_velocity_format">"განულების მანძილი: %1$s  ·  V0: %2$s | BC: %3$s"</string>

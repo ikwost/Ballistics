@@ -786,7 +786,7 @@
     <string name="sniper_da_error_unsupported_combination">এই সমন্বয়টি সমর্থিত চাপের সীমার বাইরে। ঘনত্ব উচ্চতা বা তাপমাত্রা সমন্বয় করুন।</string>
     <string name="sniper_da_error_invalid_humidity">বর্তমান আর্দ্রতা অবৈধ। ঘনত্ব উচ্চতা প্রয়োগ করা যায়নি।</string>
     <string name="menu_sniper_mode">"স্নাইপার মোড"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"পূর্বনির্ধারিত সেটিং: %1$s"</string>
     <string name="export_system_format">"পদ্ধতি: %1$s"</string>
     <string name="export_zero_velocity_format">"জিরো দূরত্ব: %1$s  ·  V0: %2$s | BC: %3$s"</string>

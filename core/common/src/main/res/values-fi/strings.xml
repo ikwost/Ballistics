@@ -795,7 +795,7 @@
     <string name="sniper_da_error_unsupported_combination">Tämä yhdistelmä on tuetun painealueen ulkopuolella. Säädä tiheyskorkeutta tai lämpötilaa.</string>
     <string name="sniper_da_error_invalid_humidity">Nykyinen ilmankosteus on virheellinen. Tiheyskorkeutta ei voitu käyttää.</string>
     <string name="menu_sniper_mode">"Tarkka-ampujatila"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Esiasetus: %1$s"</string>
     <string name="export_system_format">"Järjestelmä: %1$s"</string>
     <string name="export_zero_velocity_format">"Kohdistusetäisyys: %1$s  ·  V0: %2$s | BC: %3$s"</string>

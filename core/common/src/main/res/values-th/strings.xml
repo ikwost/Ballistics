@@ -786,7 +786,7 @@
     <string name="sniper_da_error_unsupported_combination">ค่าผสมนี้อยู่นอกช่วงความดันที่รองรับ โปรดปรับความสูงความหนาแน่นหรืออุณหภูมิ</string>
     <string name="sniper_da_error_invalid_humidity">ค่าความชื้นปัจจุบันไม่ถูกต้อง ไม่สามารถนำความสูงความหนาแน่นไปใช้ได้</string>
     <string name="menu_sniper_mode">"โหมดพลซุ่มยิง"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"ค่าที่ตั้งไว้: %1$s"</string>
     <string name="export_system_format">"ระบบ: %1$s"</string>
     <string name="export_zero_velocity_format">"ระยะปรับศูนย์: %1$s  ·  V0: %2$s | BC: %3$s"</string>

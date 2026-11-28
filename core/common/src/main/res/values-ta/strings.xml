@@ -778,7 +778,7 @@
     <string name="sniper_da_error_unsupported_combination">இந்தச் சேர்க்கை ஆதரிக்கப்படும் அழுத்த வரம்பிற்கு வெளியே உள்ளது. அடர்த்தி உயரம் அல்லது வெப்பநிலையைச் சரிசெய்யவும்.</string>
     <string name="sniper_da_error_invalid_humidity">தற்போதைய ஈரப்பதம் செல்லாது. அடர்த்தி உயரத்தைப் பயன்படுத்த முடியவில்லை.</string>
     <string name="menu_sniper_mode">"துப்பாக்கிச் சுடுநர் பயன்முறை"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"முன்னமைவு: %1$s"</string>
     <string name="export_system_format">"அமைப்பு: %1$s"</string>
     <string name="export_zero_velocity_format">"ஜீரோ தூரம்: %1$s  ·  V0: %2$s | BC: %3$s"</string>

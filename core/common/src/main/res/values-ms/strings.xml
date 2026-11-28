@@ -795,7 +795,7 @@
     <string name="sniper_da_error_unsupported_combination">Gabungan ini berada di luar julat tekanan yang disokong. Laraskan altitud ketumpatan atau suhu.</string>
     <string name="sniper_da_error_invalid_humidity">Kelembapan semasa tidak sah. Altitud ketumpatan tidak dapat digunakan.</string>
     <string name="menu_sniper_mode">"Mod Penembak Tepat"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Pratetap: %1$s"</string>
     <string name="export_system_format">"Sistem: %1$s"</string>
     <string name="export_zero_velocity_format">"Jarak sifar: %1$s  ·  V0: %2$s | BC: %3$s"</string>

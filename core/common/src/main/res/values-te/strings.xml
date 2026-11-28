@@ -778,7 +778,7 @@
     <string name="sniper_da_error_unsupported_combination">ఈ కలయిక మద్దతు ఉన్న పీడన పరిధికి వెలుపల ఉంది. సాంద్రత ఎత్తు లేదా ఉష్ణోగ్రతను సర్దుబాటు చేయండి.</string>
     <string name="sniper_da_error_invalid_humidity">ప్రస్తుత తేమ చెల్లదు. సాంద్రత ఎత్తును వర్తింపజేయడం సాధ్యపడలేదు.</string>
     <string name="menu_sniper_mode">"స్నైపర్ మోడ్"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"ముందస్తు అమరిక: %1$s"</string>
     <string name="export_system_format">"వ్యవస్థ: %1$s"</string>
     <string name="export_zero_velocity_format">"జీరో దూరం: %1$s  ·  V0: %2$s | BC: %3$s"</string>

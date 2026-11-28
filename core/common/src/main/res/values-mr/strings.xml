@@ -778,7 +778,7 @@
     <string name="sniper_da_error_unsupported_combination">हे संयोजन समर्थित दाब मर्यादेबाहेर आहे. घनता उंची किंवा तापमान समायोजित करा.</string>
     <string name="sniper_da_error_invalid_humidity">सध्याची आर्द्रता अवैध आहे. घनता उंची लागू करता आली नाही.</string>
     <string name="menu_sniper_mode">"स्नायपर मोड"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"पूर्वनिर्धारित सेटिंग: %1$s"</string>
     <string name="export_system_format">"प्रणाली: %1$s"</string>
     <string name="export_zero_velocity_format">"झिरो अंतर: %1$s  ·  V0: %2$s | BC: %3$s"</string>

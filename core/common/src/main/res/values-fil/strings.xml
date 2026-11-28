@@ -795,7 +795,7 @@
     <string name="sniper_da_error_unsupported_combination">Ang kombinasyong ito ay labas sa sinusuportahang saklaw ng presyon. Ayusin ang altitude batay sa densidad o ang temperatura.</string>
     <string name="sniper_da_error_invalid_humidity">Hindi wasto ang kasalukuyang halumigmig. Hindi mailapat ang altitude batay sa densidad.</string>
     <string name="menu_sniper_mode">"Mode ng Sniper"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Preset: %1$s"</string>
     <string name="export_system_format">"Sistema: %1$s"</string>
     <string name="export_zero_velocity_format">"Distansya ng pag-zero: %1$s  ·  V0: %2$s | BC: %3$s"</string>

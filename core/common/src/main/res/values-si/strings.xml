@@ -795,7 +795,7 @@
     <string name="sniper_da_error_unsupported_combination">මෙම සංයෝජනය සහාය දක්වන පීඩන පරාසයෙන් පිටත පවතී. ඝනත්ව උන්නතාංශය හෝ උෂ්ණත්වය සකසන්න.</string>
     <string name="sniper_da_error_invalid_humidity">වත්මන් ආර්ද්‍රතාව වලංගු නොවේ. ඝනත්ව උන්නතාංශය යෙදිය නොහැකි විය.</string>
     <string name="menu_sniper_mode">"ස්නයිපර් මාදිලිය"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"පෙර සැකසුම: %1$s"</string>
     <string name="export_system_format">"පද්ධතිය: %1$s"</string>
     <string name="export_zero_velocity_format">"ශූන්‍ය කිරීමේ දුර: %1$s  ·  V0: %2$s | BC: %3$s"</string>

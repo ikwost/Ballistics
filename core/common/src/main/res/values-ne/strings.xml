@@ -795,7 +795,7 @@
     <string name="sniper_da_error_unsupported_combination">यो संयोजन समर्थित चाप सीमाभन्दा बाहिर छ। घनत्व उचाइ वा तापक्रम मिलाउनुहोस्।</string>
     <string name="sniper_da_error_invalid_humidity">हालको आर्द्रता अमान्य छ। घनत्व उचाइ लागू गर्न सकिएन।</string>
     <string name="menu_sniper_mode">"स्नाइपर मोड"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"पूर्वनिर्धारित सेटिङ: %1$s"</string>
     <string name="export_system_format">"प्रणाली: %1$s"</string>
     <string name="export_zero_velocity_format">"जिरो दूरी: %1$s  ·  V0: %2$s | BC: %3$s"</string>

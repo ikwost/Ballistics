@@ -786,7 +786,7 @@
     <string name="sniper_da_error_unsupported_combination">Kombinasi ini berada di luar rentang tekanan yang didukung. Sesuaikan ketinggian densitas atau suhu.</string>
     <string name="sniper_da_error_invalid_humidity">Kelembapan saat ini tidak valid. Ketinggian densitas tidak dapat diterapkan.</string>
     <string name="menu_sniper_mode">"Mode Penembak Jitu"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Prasetel: %1$s"</string>
     <string name="export_system_format">"Sistem: %1$s"</string>
     <string name="export_zero_velocity_format">"Jarak zero: %1$s  ·  V0: %2$s | BC: %3$s"</string>

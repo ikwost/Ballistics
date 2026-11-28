@@ -786,7 +786,7 @@
     <string name="sniper_da_error_unsupported_combination">Αυτός ο συνδυασμός είναι εκτός του υποστηριζόμενου εύρους πίεσης. Ρυθμίστε το υψόμετρο πυκνότητας ή τη θερμοκρασία.</string>
     <string name="sniper_da_error_invalid_humidity">Η τρέχουσα υγρασία δεν είναι έγκυρη. Δεν ήταν δυνατή η εφαρμογή του υψομέτρου πυκνότητας.</string>
     <string name="menu_sniper_mode">"Λειτουργία ελεύθερου σκοπευτή"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"Προεπιλογή: %1$s"</string>
     <string name="export_system_format">"Σύστημα: %1$s"</string>
     <string name="export_zero_velocity_format">"Απόσταση μηδενισμού: %1$s  ·  V0: %2$s | BC: %3$s"</string>

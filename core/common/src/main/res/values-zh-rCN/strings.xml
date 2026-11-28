@@ -794,7 +794,7 @@
     <string name="sniper_da_error_unsupported_combination">此组合超出支持的气压范围。请调整密度高度或温度。</string>
     <string name="sniper_da_error_invalid_humidity">当前湿度无效，无法应用密度高度。</string>
     <string name="menu_sniper_mode">"狙击模式"</string>
-    <string name="drawer_footer_format">"v%1$s · Test AI Ballistics"</string>
+    <string name="drawer_footer_format">"v%1$s · Ballistics"</string>
     <string name="export_preset_format">"预设: %1$s"</string>
     <string name="export_system_format">"单位制: %1$s"</string>
     <string name="export_zero_velocity_format">"归零距离: %1$s  ·  V0: %2$s | BC: %3$s"</string>
