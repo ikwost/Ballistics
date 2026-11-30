@@ -37,6 +37,12 @@ VERIFY_DOCS_PARTIAL_TRIGGERS = (
     'app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt',
 )
 CODE_EXTENSIONS = ('.kt', '.java', '.cpp', '.c', '.h', '.hpp')
+KOTLIN_MODULE_ROOTS = ('app/', 'core/', 'feature/', 'shared/')
+TEST_SOURCE_SETS = (
+    '/src/test/', '/src/androidTest/', '/src/commonTest/',
+    '/src/androidHostTest/', '/src/androidDeviceTest/',
+    '/src/iosTest/', '/src/iosSimulatorArm64Test/', '/src/swiftTest/',
+)
 CORE_MODULE_FALLBACKS = frozenset({'core/designsystem', 'core/navigation', 'core/common'})
 PATCH_CHUNK_MAX_LINES = 700
 PATCH_CHUNK_MAX_BYTES = 40000
@@ -333,6 +339,15 @@ def collect_diff_metadata(
     return entries, worktree_meta
 
 
+def is_production_kotlin(path: str) -> bool:
+    return (
+        path.startswith(KOTLIN_MODULE_ROOTS)
+        and path.endswith('.kt')
+        and not any(source_set in path for source_set in TEST_SOURCE_SETS)
+        and '/src/debug/' not in path
+    )
+
+
 def classify_path_tier(entry: dict, direct_docs: set[str]) -> int:
     """Classify changed file into Tier 1 (behavioral), Tier 2 (low-priority), or Tier 3 (excluded)."""
     path = entry['path']
@@ -342,15 +357,17 @@ def classify_path_tier(entry: dict, direct_docs: set[str]) -> int:
         return 3
     if '/' not in path and path.endswith(('.md', '.txt', '.rst', '.adoc')):
         return 3
-    if '/src/test/' in path or '/src/androidTest/' in path:
+    if any(source_set in path for source_set in TEST_SOURCE_SETS):
         return 1 if direct_docs else 3
     if '/res/values-' in path and path.endswith('/strings.xml'):
         return 1 if direct_docs else 3
-    if path.startswith(('app/', 'core/', 'feature/')) and '/src/debug/' in path:
+    if path.startswith(KOTLIN_MODULE_ROOTS) and '/src/debug/' in path:
         return 1 if direct_docs else 2
     if path == 'core/common/src/main/res/values/strings.xml':
         return 2
-    if path.startswith(('app/', 'core/', 'feature/')) and path.endswith(CODE_EXTENSIONS):
+    if path.startswith(KOTLIN_MODULE_ROOTS) and path.endswith(CODE_EXTENSIONS):
+        return 1
+    if path.startswith('iosApp/') and path.endswith(('.swift', '.xcstrings')):
         return 1
     if (
         path == 'app/src/main/AndroidManifest.xml'
@@ -953,14 +970,7 @@ def evaluate_prefilter(
     specific_dirs, mod_all, mod_features = build_directory_and_module_affinities(living_docs, base_index, cand_index, modules)
 
     # Index Kotlin production reference graph for candidate main .kt files
-    cand_kt_files = sorted(
-        p for p in cand_paths
-        if p.startswith(('app/', 'core/', 'feature/'))
-        and p.endswith('.kt')
-        and '/src/test/' not in p
-        and '/src/androidTest/' not in p
-        and '/src/debug/' not in p
-    )
+    cand_kt_files = sorted(p for p in cand_paths if is_production_kotlin(p))
     kt_graph = KotlinReferenceIndex(cand_reader, cand_kt_files)
     living_set = set(living_docs.keys())
 
@@ -997,9 +1007,7 @@ def evaluate_prefilter(
 
     deleted_kt_paths = [
         e['path'] for e in diff_entries
-        if e['status'] == 'D' and e['path'].endswith('.kt')
-        and e['path'].startswith(('app/', 'core/', 'feature/'))
-        and '/src/test/' not in e['path'] and '/src/androidTest/' not in e['path'] and '/src/debug/' not in e['path']
+        if e['status'] == 'D' and is_production_kotlin(e['path'])
     ]
     deleted_reverse = _deleted_kt_symbols(base_reader, deleted_kt_paths, kt_graph)
 

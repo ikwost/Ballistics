@@ -16,6 +16,7 @@ gradle.projectsEvaluated {
                     def result = configuration.incoming.resolutionResult
                     def unresolved = result.allDependencies.findAll { it instanceof UnresolvedDependencyResult }
                     unresolved.each { problems.add("Unresolved ${owner.path}:${name}: ${it.attempted}: ${it.failure.message}") }
+                    if (unresolved) return
                     def projects = result.allComponents.collect { it.id }
                         .findAll { it instanceof ProjectComponentIdentifier }
                         .collect { it.projectPath }.unique().sort()
@@ -34,13 +35,85 @@ gradle.projectsEvaluated {
             }
         }
     }
+    def kmpRecords = java.util.Collections.synchronizedList([])
+    def requireAppleGraphs = gradle.rootProject.findProperty('requireAppleGraphs') == 'true'
+    def inspectKmp = { owner, configuration, String requiredProject ->
+        if (!configuration.canBeResolved) {
+            throw new GradleException("Not resolvable: ${owner.path}:${configuration.name}")
+        }
+        def result = configuration.incoming.resolutionResult
+        def unresolved = result.allDependencies.findAll { it instanceof UnresolvedDependencyResult }
+        if (unresolved) {
+            throw new GradleException("Unresolved ${owner.path}:${configuration.name}: " +
+                unresolved.collect { "${it.attempted}: ${it.failure.message}" }.join('; '))
+        }
+        def components = result.allComponents.findAll { it.id instanceof ProjectComponentIdentifier }
+        if (requiredProject) {
+            def selected = components.find { it.id.projectPath == requiredProject }
+            def androidVariant = selected?.variants?.any { variant ->
+                def attributes = variant.attributes
+                def platform = attributes.keySet().find { it.name == 'org.jetbrains.kotlin.platform.type' }
+                platform && attributes.getAttribute(platform)?.toString() == 'androidJvm'
+            }
+            if (!androidVariant) {
+                throw new GradleException("Missing Android variant of $requiredProject on ${owner.path}:${configuration.name}")
+            }
+        }
+        kmpRecords.add([module: owner.path, configuration: configuration.name,
+            projects: components.collect { it.id.projectPath }.unique().sort()])
+    }
+    def kmpOwnedChecks = [':core:model', ':app'].collect { path ->
+        def consumer = gradle.rootProject.project(path)
+        consumer.tasks.register('verifyKmpAndroidVariants') {
+            group = 'verification'
+            doLast {
+                ['debug', 'release'].each { variant ->
+                    ['CompileClasspath', 'RuntimeClasspath'].each { suffix ->
+                        inspectKmp(consumer, consumer.configurations.getByName("${variant}${suffix}"), ':core:preferences-model')
+                    }
+                }
+            }
+        }
+    }
+    if (requireAppleGraphs) {
+        def producer = gradle.rootProject.project(':core:preferences-model')
+        kmpOwnedChecks.add(producer.tasks.register('verifyKmpAppleVariants') {
+            group = 'verification'
+            doLast {
+                ['iosArm64', 'iosSimulatorArm64'].each { target ->
+                    def configurations = producer.configurations.findAll {
+                        it.canBeResolved && it.name.startsWith(target) && it.name.endsWith('CompileKlibraries')
+                    }
+                    if (configurations.empty) throw new GradleException("No resolvable Apple configurations for ${producer.path}:$target")
+                    configurations.each { inspectKmp(producer, it, null) }
+                }
+            }
+        })
+    }
+    def kmpCheck = gradle.rootProject.tasks.register('verifyKmpModuleBoundaries') {
+        group = 'verification'
+        description = 'Check the selected Android variants and, when required, Apple target dependency graphs.'
+        dependsOn(kmpOwnedChecks)
+        doLast {
+            def androidRecords = kmpRecords.findAll { it.module in [':core:model', ':app'] }
+            if (androidRecords.size() != 8) throw new GradleException("Expected eight Android KMP consumer classpaths, got ${androidRecords.size()}")
+            println('PASS: eight Android consumer classpaths select the preferences-model Android variant')
+            if (requireAppleGraphs) {
+                println('PASS: both Apple target dependency graphs resolved')
+            } else {
+                println('NOT_RUN: Apple dependency graphs (-RequireAppleGraphs not requested)')
+            }
+        }
+    }
     gradle.rootProject.tasks.register('verifyFeatureModuleBoundaries') {
         group = 'verification'
         description = 'Reject data implementations on all seven production feature variant classpaths.'
         dependsOn(ownedChecks)
+        dependsOn(kmpCheck)
         doLast {
             records.sort { a, b -> (a.module + a.configuration) <=> (b.module + b.configuration) }
-            def evidence = [utc: java.time.Instant.now().toString(), records: records, problems: problems]
+            kmpRecords.sort { a, b -> (a.module + a.configuration) <=> (b.module + b.configuration) }
+            def evidence = [utc: java.time.Instant.now().toString(), records: records, kmpRecords: kmpRecords, problems: problems]
             def json = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(evidence))
             def output = System.getenv('BOUNDARY_GRAPH_OUTPUT')
             if (output) {

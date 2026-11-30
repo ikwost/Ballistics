@@ -11,8 +11,7 @@ foreach ($helper in $helperFiles) {
     $null=[System.Management.Automation.Language.Parser]::ParseFile($helper.FullName,[ref]$tokens,[ref]$parseErrors)
     foreach ($problem in @($parseErrors)) { $errors.Add("$($helper.Name) : PowerShell syntax: $($problem.Message)") }
 }
-$sourceFiles = @()
-foreach ($dir in @('app','core','feature')) { $sourceFiles += @(Get-AgentFiles (Join-Path $Root $dir) @('.kt')) }
+$testFiles = Get-AgentTestFileIndex $Root
 $resourceMap = Get-ResourceMap (Join-Path $Root 'core/common/src/main/res/values/strings.xml')
 $linkCount = 0; $resourceCount = 0; $testCount = 0
 foreach ($doc in $documents) {
@@ -37,7 +36,12 @@ foreach ($doc in $documents) {
     if ($relative -match '^docs/architecture/ADR-') {
         foreach ($match in [regex]::Matches($body, '-Class\s+["\x27]([\w.]+)["\x27]')) {
             $class = $match.Groups[1].Value; $short = ($class -split '\.')[-1]
-            if (-not @($sourceFiles | Where-Object { $_.BaseName -eq $short -and $_.FullName -match '[/\\]src[/\\](test|androidTest)[/\\]' }).Count) {
+            $matchesClass = @($testFiles[$short] | Where-Object {
+                if ($null -eq $_) { return $false }
+                $package = [regex]::Match((Read-AgentText $_.File.FullName), '(?m)^\s*package\s+([\w.]+)')
+                $class -eq $short -or ($package.Success -and "$($package.Groups[1].Value).$short" -eq $class)
+            })
+            if (-not $matchesClass.Count) {
                 $errors.Add("$relative : missing test class $class")
             }
             $testCount++
@@ -88,8 +92,8 @@ foreach ($skill in $manifest.Skills) {
 }
 $settings = Read-AgentText (Join-Path $Root 'settings.gradle.kts')
 $llms = Read-AgentText (Join-Path $Root 'llms.txt')
-$modules = @([regex]::Matches($settings, 'include\("(:[^"]+)"\)') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
-$documented = @([regex]::Matches($llms, ':app\b|:core:[a-z]+\b|:feature:[a-z]+:(?:api|impl)\b') | ForEach-Object Value | Sort-Object -Unique)
+$modules = @(Get-AgentGradleModuleNames $settings | Sort-Object -Unique)
+$documented = @([regex]::Matches($llms, '\x60(:(?:app|shared|(?:core|feature)(?::[\w-]+)+))\x60') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
 foreach ($difference in @(Compare-Object $modules $documented)) { $errors.Add("Module registry mismatch: $($difference.InputObject)") }
 $agents = Read-AgentText (Join-Path $Root 'AGENTS.md')
 $agentsMaxBytes = if ($manifest.ContainsKey('AgentsMdMaxBytes')) { [int]$manifest.AgentsMdMaxBytes } else { 22000 }

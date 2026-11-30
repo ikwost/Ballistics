@@ -1,8 +1,14 @@
 param(
     [string]$Root = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..')),
-    [switch]$SourceOnly
+    [switch]$SourceOnly,
+    [switch]$RequireAppleGraphs
 )
 $ErrorActionPreference = 'Stop'
+$mac = [bool](Get-Variable -Name IsMacOS -ValueOnly -ErrorAction SilentlyContinue)
+if ($RequireAppleGraphs -and ($SourceOnly -or -not $mac)) {
+    Write-Host 'FAIL: -RequireAppleGraphs needs resolved graphs on a macOS host'
+    exit 1
+}
 $features = @('target','ballistics','favorites','settings','shottimer','hitfactor','sniper')
 $problems = [System.Collections.Generic.List[string]]::new()
 $filesChecked = 0
@@ -29,11 +35,14 @@ if ($problems.Count -gt 0) {
 Write-Host "PASS: seven feature production source boundaries ($filesChecked Kotlin/Java files)"
 if ($SourceOnly) {
     Write-Host 'NOT_RUN: resolved variant graphs (-SourceOnly selected)'
+    Write-Host 'NOT_RUN: Apple graphs (-SourceOnly selected)'
     exit 0
 }
 . (Join-Path $PSScriptRoot 'common.ps1')
 $init = Join-Path $PSScriptRoot 'module_boundaries.init.gradle'
-$launch = Get-AgentGradleInvocation $Root @('verifyFeatureModuleBoundaries','--init-script',$init,'--no-configuration-cache')
+$argsForGradle = @('verifyFeatureModuleBoundaries','--init-script',$init,'--no-configuration-cache','--console=plain')
+if ($RequireAppleGraphs) { $argsForGradle += '-PrequireAppleGraphs=true' }
+$launch = Get-AgentGradleInvocation $Root $argsForGradle
 Push-Location $Root
 try {
     $ErrorActionPreference = 'Continue'

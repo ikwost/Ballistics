@@ -90,7 +90,7 @@ def required_checks(path, consumers):
         checks.update(('docs', 'okf-tests'))
     # These inputs are consumed by verify_docs/common.ps1, not just cited by concepts.
     if (
-        path.startswith(('app/', 'core/', 'feature/', 'gradle/wrapper/'))
+        path.startswith(('app/', 'core/', 'feature/', 'shared/', 'iosApp/', 'gradle/wrapper/'))
         or path in (
             'settings.gradle.kts',
             'gradle/libs.versions.toml',

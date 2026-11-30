@@ -143,6 +143,14 @@ jobs:
         shell: bash
         run: ./gradlew -PciExcludeQuarantined=true testDebugUnitTest --continue --console=plain
 
+      - name: Run and verify the shared settings model host tests
+        if: always()
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:preferences-model
+          -Class com.eli.ballisticspec.core.model.AppLanguageContractTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
       - name: Upload JUnit test reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -151,5 +159,7 @@ jobs:
           path: |
             **/build/test-results/testDebugUnitTest/*.xml
             **/build/reports/tests/testDebugUnitTest/
+            **/build/test-results/testAndroidHostTest/*.xml
+            build/agent-evidence/kmp-host-tests/
           retention-days: 14
-          if-no-files-found: ignore
+          if-no-files-found: error

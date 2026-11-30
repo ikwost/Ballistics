@@ -27,6 +27,7 @@ All 7 `:feature:<name>:api` modules use `com.eli.ballisticspec.feature.<name>.ap
 - `:app`: Android application entry point, Navigation3 root host, and Koin dependency injection graph assembler — pkg `com.eli.ballisticspec`; previews `app/src/debug/.../ui/preview`; tests `app/src/test/...`, `app/src/androidTest/...`.
 - **Core Modules**:
   - `:core:model`: Fundamental domain entities, enums, value objects, and Result monads — pkg `com.eli.ballisticspec.core.model` *(grouped `*Models.kt`)*; tests `core/model/src/test/...`.
+  - `:core:preferences-model`: Portable appearance and language models, including the persisted `AppLanguage` enum. Common tests run on the Android host and are shared with the declared iOS targets.
   - `:core:common`: Shared utilities, math functions, extensions, dispatchers, and centralized resources (`strings.xml`, `file_paths.xml`) — parity tested via `app/src/test/...` (`AllLanguagesStringParityTest`).
   - `:core:domain`: Pure business logic, exterior ballistics solvers, and domain use cases — pkg `com.eli.ballisticspec.domain` (`.usecase`, `.util`, `.repository`); tests `core/domain/src/test/...`, `app/src/test/.../domain/usecase/`.
   - `:core:data`: Room entities/DAOs, typed JSON DataStore, and repository implementations — pkg `com.eli.ballisticspec.data` (`.repository`, `.dao`, `.entity`, `.database`, `.scanner`); tests `core/data/src/test/...`, `app/src/test/.../data/repository/`, `app/src/androidTest/.../data/`.

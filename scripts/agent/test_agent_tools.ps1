@@ -153,34 +153,44 @@ try {
     Assert-AgentCheck ((Get-FormatSignature 'plain text') -ceq '') 'Plain text without percent returns empty format signature'
     $unit=Get-AgentTestPlan $root '' 'AllLanguagesStringParityTest' 'unit'
     Assert-AgentCheck ($unit.Module -eq ':app' -and $unit.Task -eq ':app:testDebugUnitTest') 'Actual unit test routes to app'
-    $instrument=Get-AgentTestPlan $root ':app' 'com.example.ScreenTest' 'instrumentation'
-    Assert-AgentCheck ($instrument.Arguments -contains '-Pandroid.testInstrumentationRunnerArguments.class=com.example.ScreenTest') 'Instrumentation selects runner class'
+    $instrumentClass = 'com.eli.ballisticspec.ui.settings.components.LanguagePickerBottomSheetTest'
+    $instrument=Get-AgentTestPlan $root ':app' $instrumentClass 'instrumentation'
+    Assert-AgentCheck ($instrument.Arguments -contains "-Pandroid.testInstrumentationRunnerArguments.class=$instrumentClass") 'Instrumentation selects runner class'
+    $sameShortName=Get-AgentTestPlan $root '' 'LanguagePickerBottomSheetTest' 'unit'
+    Assert-AgentCheck ($sameShortName.Module -eq ':feature:settings:impl') 'Unit discovery excludes the same simple name in instrumentation'
     foreach ($selector in @('*','???','com.eli.*','com.eli.???','*#someMethod','com.eli.*#someMethod','*Test*')) {
         $rejected=$false
         try { $null=Get-AgentTestPlan $root ':app' $selector 'unit' } catch { $rejected=$true }
         Assert-AgentCheck $rejected "Untargeted class selector is rejected: $selector"
     }
-    foreach ($selector in @('ExampleTest','com.example.ExampleTest','com.example.ExampleTest*','com.example.ExampleTest.someMethod','com.example.ExampleTest.*')) {
+    foreach ($selector in @('AllLanguagesStringParityTest','com.eli.ballisticspec.util.AllLanguagesStringParityTest','com.eli.ballisticspec.util.AllLanguagesStringParityTest*','com.eli.ballisticspec.util.AllLanguagesStringParityTest.someMethod','com.eli.ballisticspec.util.AllLanguagesStringParityTest.*')) {
         $selected=Get-AgentTestPlan $root ':app' $selector 'unit'
         Assert-AgentCheck ($selected.Arguments -contains $selector) "Named class/method selection is preserved: $selector"
     }
-    $null=New-Item -ItemType Directory -Path (Join-Path $scratch 'app/src/test/a') -Force
-    $null=New-Item -ItemType Directory -Path (Join-Path $scratch 'core/demo/src/test/b') -Force
-    Write-AgentText (Join-Path $scratch 'app/src/test/a/SameTest.kt') 'class SameTest'
-    Write-AgentText (Join-Path $scratch 'core/demo/src/test/b/SameTest.kt') 'class SameTest'
+    $null=New-Item -ItemType Directory -Path (Join-Path $scratch 'app/src/test/kotlin/a') -Force
+    $null=New-Item -ItemType Directory -Path (Join-Path $scratch 'core/demo/src/test/kotlin/b') -Force
+    Write-AgentText (Join-Path $scratch 'settings.gradle.kts') 'include(":app", ":core:demo")'
+    Write-AgentText (Join-Path $scratch 'app/src/test/kotlin/a/SameTest.kt') ("package a`nclass SameTest")
+    Write-AgentText (Join-Path $scratch 'core/demo/src/test/kotlin/b/SameTest.kt') ("package b`nclass SameTest")
+    Write-AgentText (Join-Path $scratch 'app/build.gradle.kts') '// hermetic module'
+    Write-AgentText (Join-Path $scratch 'core/demo/build.gradle.kts') '// hermetic module'
     $ambiguous=$false
     try { $null=Get-AgentTestPlan $scratch '' 'SameTest' 'unit' } catch { $ambiguous=$true }
     Assert-AgentCheck $ambiguous 'Ambiguous test discovery fails instead of selecting first file'
+    $qualified=Get-AgentTestPlan $scratch '' 'a.SameTest' 'unit'
+    Assert-AgentCheck ($qualified.Module -eq ':app') 'Exact declared package disambiguates owners'
     $harnessRoot=Join-Path $scratch 'harness workspace'
-    $null=New-Item -ItemType Directory -Path (Join-Path $harnessRoot 'app') -Force
+    $null=New-Item -ItemType Directory -Path (Join-Path $harnessRoot 'app/src/test/kotlin') -Force
     $null=New-Item -ItemType Directory -Path (Join-Path $harnessRoot 'fixtures') -Force
+    Write-AgentText (Join-Path $harnessRoot 'settings.gradle.kts') 'include(":app")'
     Write-AgentText (Join-Path $harnessRoot 'app/build.gradle.kts') '// hermetic module'
+    Write-AgentText (Join-Path $harnessRoot 'app/src/test/kotlin/ExampleTest.kt') 'class ExampleTest'
     $init=Join-Path $harnessRoot 'fixtures/DI harness.init.gradle'
     Write-AgentText $init '// hermetic existing init script'
-    $base=@(':app:testDebugUnitTest','--tests','ExampleTest','-q')
+    $base=@(':app:testDebugUnitTest','--tests','ExampleTest','--rerun','--no-build-cache','--console=plain')
     $same={ param($actual,$expected) (ConvertTo-Json -Compress -InputObject @($actual)) -ceq (ConvertTo-Json -Compress -InputObject @($expected)) }
     $defaultPlan=Get-AgentTestPlan $harnessRoot ':app' 'ExampleTest' 'unit'
-    Assert-AgentCheck (& $same $defaultPlan.Arguments $base) 'Default named-test argument array is unchanged'
+    Assert-AgentCheck (& $same $defaultPlan.Arguments $base) 'Default named-test args require fresh execution and visible output'
     $initPlan=Get-AgentTestPlan $harnessRoot ':app' 'ExampleTest' 'unit' $init
     Assert-AgentCheck (& $same $initPlan.Arguments ($base+@('--init-script',$init))) 'Init script appends exactly two arguments; space remains in one argument'
     $relativePlan=Get-AgentTestPlan $harnessRoot ':app' 'ExampleTest' 'unit' 'fixtures/DI harness.init.gradle'
@@ -200,17 +210,52 @@ try {
     try { $null=Get-AgentTestPlan $harnessRoot ':app' '*' 'unit' $init $true } catch { $rejected=$true }
     Assert-AgentCheck $rejected 'Harness switches cannot bypass wildcard-only selector rejection'
     $runner=Join-Path $PSScriptRoot 'run_test.ps1'
-    $actualPlan=@(& $runner -Module ':app' -Class 'ExampleTest' -Plan) -join "`n"
+    $actualBase=@(':app:testDebugUnitTest','--tests','AllLanguagesStringParityTest','--rerun','--no-build-cache','--console=plain')
+    $actualPlan=@(& $runner -Module ':app' -Class 'AllLanguagesStringParityTest' -Plan -q) -join "`n"
     $defaultExit=$LASTEXITCODE; $actualPlan=$actualPlan | ConvertFrom-Json
-    Assert-AgentCheck ($defaultExit -eq 0 -and (& $same $actualPlan.Arguments $base)) 'Actual runner default -Plan uses unchanged builder without Gradle'
+    Assert-AgentCheck ($defaultExit -eq 0 -and (& $same $actualPlan.Arguments $actualBase)) 'Actual run plan remains bounded and ignores legacy -q'
     $workspaceInit=Join-Path $root 'scripts/agent/common.ps1'
-    $actualPlan=@(& $runner -Module ':app' -Class 'ExampleTest' -InitScript $workspaceInit -NoConfigurationCache -Plan) -join "`n"
+    $actualPlan=@(& $runner -Module ':app' -Class 'AllLanguagesStringParityTest' -InitScript $workspaceInit -NoConfigurationCache -Plan) -join "`n"
     $planExit=$LASTEXITCODE; $actualPlan=$actualPlan | ConvertFrom-Json
-    Assert-AgentCheck ($planExit -eq 0 -and (& $same $actualPlan.Arguments ($base+@('--init-script',$workspaceInit,'--no-configuration-cache')))) 'Actual runner combined -Plan exposes exact bounded invocation without Gradle'
+    Assert-AgentCheck ($planExit -eq 0 -and (& $same $actualPlan.Arguments ($actualBase+@('--init-script',$workspaceInit,'--no-configuration-cache')))) 'Actual runner combined -Plan exposes exact bounded invocation without Gradle'
     Assert-AgentCheck ($actualPlan.Arguments -notcontains 'clean' -and $actualPlan.Arguments -notcontains '--refresh-dependencies') 'Harness introduces no clean or cache mutation arguments'
     $batchPlans=@(& $runner -Classes @('AllLanguagesStringParityTest','AppModuleKoinTest') -Plan) -join "`n"
     $batchExit=$LASTEXITCODE; $batchPlans=$batchPlans | ConvertFrom-Json
     Assert-AgentCheck ($batchExit -eq 0 -and @($batchPlans).Count -eq 2 -and $batchPlans[0].Module -eq ':app' -and $batchPlans[1].Module -eq ':app') 'Batch -Classes -Plan resolves multiple selectors in one invocation'
+    $commonTest = 'com.eli.ballisticspec.core.model.AppLanguageContractTest'
+    $hostPlan=Get-AgentTestPlan $root ':core:preferences-model' $commonTest 'unit'
+    Assert-AgentCheck ($hostPlan.Task -eq ':core:preferences-model:testAndroidHostTest') 'Declared common test routes to the opted-in Android host'
+    $applePlan=Get-AgentTestPlan $root ':core:preferences-model' $commonTest 'apple' -Device '11111111-2222-3333-4444-555555555555'
+    Assert-AgentCheck ($applePlan.Task -eq ':core:preferences-model:iosSimulatorArm64Test' -and $applePlan.Arguments -contains '--device') 'Apple plan names the simulator target and device'
+    foreach ($negative in @(
+        @{Module=':core:preferences-model'; Class='com.eli.ballisticspec.core.model.MissingTest'; Kind='unit'}
+        @{Module=':core:preferences-model'; Class=$commonTest; Kind='instrumentation'}
+        @{Module=':core:preferences-model'; Class='com.elsewhere.AppLanguageContractTest'; Kind='unit'}
+    )) {
+        $rejected=$false
+        try { $null=Get-AgentTestPlan $root $negative.Module $negative.Class $negative.Kind } catch { $rejected=$true }
+        Assert-AgentCheck $rejected "Wrong class/package/category rejects before Gradle: $($negative.Class) $($negative.Kind)"
+    }
+    $junit=Join-Path $harnessRoot 'junit'
+    $null=New-Item -ItemType Directory -Path $junit
+    $report=Join-Path $junit 'TEST-example.xml'
+    $started=[datetime]::UtcNow.AddSeconds(-2)
+    $leaf="$commonTest.legacyEnglishReadsAndReencodesCanonicalName"
+    $skipXml="<testsuite><testcase classname='$commonTest' name='legacyEnglishReadsAndReencodesCanonicalName'><skipped/></testcase></testsuite>"
+    $passXml="<testsuite><testcase classname='$commonTest' name='legacyEnglishReadsAndReencodesCanonicalName'/></testsuite>"
+    foreach ($control in @(
+        @{Name='stale reports'; Xml=$passXml; Modified=$started.AddSeconds(-2); Expected=$leaf}
+        @{Name='all-skipped reports'; Xml=$skipXml; Modified=$started.AddSeconds(1); Expected=$leaf}
+        @{Name='missing expected cases'; Xml=$passXml; Modified=$started.AddSeconds(1); Expected="$commonTest.otherCase"}
+    )) {
+        Write-AgentText $report $control.Xml
+        [IO.File]::SetLastWriteTimeUtc($report,$control.Modified)
+        $rejected=$false
+        try { $null=Get-AgentTestReport $junit $started $hostPlan @($control.Expected) } catch { $rejected=$true }
+        Assert-AgentCheck $rejected ("JUnit evidence rejects " + $control.Name)
+    }
+    $found=Get-AgentTestReport $junit $started $hostPlan @($leaf)
+    Assert-AgentCheck ($found.Executed.Count -eq 1 -and $found.Executed[0] -ceq $leaf) 'Fresh matching JUnit leaf is accepted and counted'
     $artemis=@(Get-AgentArtemisArguments 'Task' 'Inspect target' 'flash' 'fixture-device')
     Assert-AgentCheck ($artemis[-2] -eq '--device-serial' -and $artemis[-1] -eq 'fixture-device' -and $artemis[3] -eq 'Inspect target') 'ARTEMIS device flag and task argument match CLI contract'
     Assert-AgentCheck ((@(Get-AgentArtemisArguments 'Doctor' '' '' '') -join ' ') -eq '-m artemis doctor') 'ARTEMIS doctor arguments invoke existing interpreter directly'

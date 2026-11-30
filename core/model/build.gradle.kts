@@ -28,6 +28,7 @@ kotlin {
 
 
 dependencies {
+    api(project(":core:preferences-model"))
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.collections.immutable)
 

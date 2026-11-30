@@ -49,6 +49,13 @@ class SelectionTests(unittest.TestCase):
             with self.subTest(path=path):
                 r=self.evaluate([path],['manual-review','application-selection','strings'])
                 self.assertEqual(r['gate'],'FAIL'); self.assertIn('docs',str(r['errors']))
+    def test_shared_and_ios_sources_require_application_selection(self):
+        for path in ['shared/src/commonMain/kotlin/Api.kt', 'iosApp/Settings/View.swift', 'iosApp/Settings/Localizable.xcstrings']:
+            with self.subTest(path=path):
+                result = self.evaluate([path], ['manual-review'])
+                self.assertEqual(result['gate'], 'FAIL')
+                self.assertIn('docs', str(result['errors']))
+                self.assertIn('application-selection', str(result['errors']))
     def test_reviewed_disposition_path_is_usable_but_not_approval(self):
         self.doc('real.md','../core/source.kt')
         r=self.evaluate(['core/source.kt'],['manual-review','docs','application-selection','contract-review'])

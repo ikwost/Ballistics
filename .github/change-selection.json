@@ -1,40 +1,122 @@
 {
   "schema": 1,
-  "comparison_base": "b3dd7cbfd6adea2e8df0bb660c796d24deae3378",
-  "review": "Replace the old branding in the navigation drawer footer with Ballistics in every supported locale.",
+  "comparison_base": "ee3472fa3e7d1fd210585428e0d73356d694676a",
+  "review": "Phase 01 portable settings model, named test execution evidence, and Gradle graph checks.",
   "groups": [
     {
       "paths": [
-        "core/common/src/main/res/values*/strings.xml"
+        "build.gradle.kts",
+        "settings.gradle.kts",
+        "gradle/libs.versions.toml",
+        "core/model/build.gradle.kts",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt",
+        "core/model/src/test/java/com/eli/ballisticspec/core/model/AppearanceThemeModelTest.kt",
+        "core/preferences-model/**",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsPersistenceTest.kt",
+        "core/data/src/test/resources/fixtures/english-us-reference-settings.json"
       ],
-      "reason": "Update the drawer footer in the default and localized resources while preserving the version placeholder.",
+      "reason": "Extract the portable language and appearance model while retaining the persisted Android settings record, canonical JSON names, and legacy language aliases.",
       "checks": [
-        "contract-review",
+        "manual-review",
         "docs",
         "application-selection",
-        "strings",
-        "manual-review"
+        "contract-review"
       ],
       "application": {
-        "rationale": "Check resource parity across supported locales and inspect the drawer footer for readability.",
+        "rationale": "Exercise the live Android consumer and the common API with full and sparse baseline fixtures.",
         "named_tests": [
+          "AppLanguageContractTest",
+          "AppLanguageModelTest",
+          "AppearanceThemeModelTest",
+          "LanguageSearchMapperTest",
+          "ModelMappersLanguageTest",
+          "OfflineFirstUserSettingsPersistenceTest",
+          "TargetDatabaseMigrationTest",
+          "ProfileNameMigrationTest",
+          "AppModuleKoinTest",
+          "AppModuleRuntimeGraphTest",
           "AllLanguagesStringParityTest"
         ],
         "scenarios": [
-          "The navigation drawer footer shows the version followed by Ballistics across the relevant preview configurations."
+          "Compile common metadata and Android main sources, and resolve debug and release compile and runtime classpaths."
         ]
       },
-      "deadline": "merge"
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "scripts/agent/common.ps1",
+        "scripts/agent/module_boundaries.init.gradle",
+        "scripts/agent/run_test.ps1",
+        "scripts/agent/test_agent_tools.ps1",
+        "scripts/agent/test_module_boundaries.ps1",
+        "scripts/agent/test_reports.init.gradle",
+        "scripts/agent/verify_docs.ps1",
+        "scripts/agent/verify_module_boundaries.ps1",
+        "scripts/agent/verify_strings.ps1"
+      ],
+      "reason": "Route named tests by declared module, source set, and test kind, and reject missing, stale, or zero-case execution evidence.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "helpers",
+        "contract-review"
+      ],
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "scripts/okf/check_change_selection.py",
+        "scripts/okf/doc_drift_prefilter.py",
+        "scripts/okf/test_change_selection.py",
+        "scripts/okf/test_doc_drift_prefilter.py"
+      ],
+      "reason": "Keep future KMP host and test paths classified in the selection and source-drift checks with focused regression fixtures.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "okf-tests",
+        "contract-review"
+      ],
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        ".github/workflows/android_ci.yml",
+        ".github/workflows/release_nightly.yml"
+      ],
+      "reason": "Add a named common settings test and require its fresh host-test evidence in Android and nightly CI.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "contract-review"
+      ],
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "llms.txt",
+        "docs/agent-workflows.md",
+        "docs/features/settings-prefs.md",
+        ".agents/skills/settings-prefs/SKILL.md"
+      ],
+      "reason": "Record the new module, route callers to the extracted language source, and document the verified runner and graph checks.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "contract-review"
+      ],
+      "deadline": "local"
     },
     {
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Record the comparison base and the verification selected for this branding change.",
+      "reason": "Record the local Phase 01 candidate scope and verification against the pinned comparison base.",
       "checks": [
         "manual-review"
       ],
-      "deadline": "merge"
+      "deadline": "local"
     }
   ]
 }

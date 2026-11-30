@@ -3,8 +3,9 @@ param(
     [string]$Module,
     [Parameter(Mandatory=$true,Position=0,ParameterSetName='Single')][Alias('Class')][string]$TestClass,
     [Parameter(Mandatory=$true,ParameterSetName='BatchPlan')][string[]]$Classes,
-    [ValidateSet('unit','instrumentation')][string]$Kind='unit',
+    [ValidateSet('unit','instrumentation','apple')][string]$Kind='unit',
     [string]$InitScript, [switch]$NoConfigurationCache,
+    [string]$Device, [string]$EvidenceDirectory, [string[]]$ExpectedCase = @(),
     [switch]$Plan, [switch]$q
 )
 $ErrorActionPreference='Stop'
@@ -14,23 +15,77 @@ try {
     if ($PSCmdlet.ParameterSetName -eq 'BatchPlan') {
         if (-not $Plan) { throw '-Classes requires -Plan' }
         $index=Get-AgentTestFileIndex $root
-        $specs=@(foreach ($selector in $Classes) { Get-AgentTestPlan $root $Module $selector $Kind $InitScript ([bool]$NoConfigurationCache) $index })
+        $specs=@(foreach ($selector in $Classes) { Get-AgentTestPlan $root $Module $selector $Kind $InitScript ([bool]$NoConfigurationCache) $index $Device })
         ConvertTo-Json -InputObject @($specs) -Depth 4
         exit 0
     }
-    $spec=Get-AgentTestPlan $root $Module $TestClass $Kind $InitScript ([bool]$NoConfigurationCache)
+    $spec=Get-AgentTestPlan $root $Module $TestClass $Kind $InitScript ([bool]$NoConfigurationCache) -Device $Device
     if ($Plan) { $spec | ConvertTo-Json -Depth 4; exit 0 }
-    $launch=Get-AgentGradleInvocation $root @($spec.Arguments)
+    if ($Kind -eq 'apple' -and -not (Get-Variable -Name IsMacOS -ValueOnly -ErrorAction SilentlyContinue)) {
+        throw 'Apple simulator test NOT_RUN: a macOS worker is required'
+    }
+    $evidenceRoot = if ($EvidenceDirectory) {
+        if ([IO.Path]::IsPathRooted($EvidenceDirectory)) { $EvidenceDirectory }
+        else { Join-Path $root $EvidenceDirectory }
+    } else { Join-Path $root 'build/agent-evidence/test-runs' }
+    $evidenceRoot = [IO.Path]::GetFullPath($evidenceRoot)
+    $null = Get-AgentRelativePath $root $evidenceRoot
+    $attempt = Join-Path $evidenceRoot ('test-' + [guid]::NewGuid().ToString('n'))
+    $null = New-Item -ItemType Directory -Path $attempt -Force
+    $junit = Join-Path $attempt 'junit'
+    $arguments = @($spec.Arguments)
+    $reportPath = $spec.ReportPath
+    if ($Kind -eq 'unit') {
+        # A unique XML destination prevents another Test invocation from replacing this report.
+        $arguments += @('--init-script',(Join-Path $PSScriptRoot 'test_reports.init.gradle'),
+            "-PagentTestTask=$($spec.Task)", "-PagentTestXmlDirectory=$junit")
+        $reportPath = $junit
+    }
+    $launch=Get-AgentGradleInvocation $root $arguments
     $arguments=@($launch.Arguments)
+    $serialBefore = $env:ANDROID_SERIAL
+    $serial = if ($Kind -eq 'instrumentation') { Resolve-AgentDevice $Device } else { $null }
+    $invocation = [pscustomobject]@{
+        Executable=$launch.Executable; Arguments=$arguments; Device=$serial; ReportPath=$reportPath
+    }
+    Write-AgentText (Join-Path $attempt 'invocation.json') ($invocation | ConvertTo-Json -Depth 4)
     Push-Location $root
     try {
+        if ($serial) { $env:ANDROID_SERIAL = $serial }
         $ErrorActionPreference='Continue'
         $global:LASTEXITCODE=$null
-        $output=& $launch.Executable @arguments 2>&1
+        $started = [datetime]::UtcNow
+        $output=@(& $launch.Executable @arguments 2>&1 | ForEach-Object { $_.ToString() })
         $code=$LASTEXITCODE
-    } finally { Pop-Location; $ErrorActionPreference='Stop' }
+    } finally {
+        $env:ANDROID_SERIAL = $serialBefore
+        Pop-Location
+        $ErrorActionPreference='Stop'
+    }
+    Write-AgentText (Join-Path $attempt 'gradle.log') ($output -join [Environment]::NewLine)
+    Write-AgentText (Join-Path $attempt 'exit.txt') ([string]$code)
+    $output | Write-Host
+    Write-Host "Evidence: $attempt"
     if ($null -eq $code) { throw 'Gradle did not return an exit code' }
-    if ($code -ne 0) { $output | Select-Object -Last 35; Write-Host "FAIL: $TestClass ($Kind)"; exit $code }
-    Write-Host "PASS: $TestClass ($Kind, $($spec.Module))"
+    if ($code -ne 0) { Write-Host "FAIL: $TestClass ($Kind)"; exit $code }
+    $taskPattern = '(?m)^> Task ' + [regex]::Escape($spec.Task) + '\s*$'
+    if (($output -join [Environment]::NewLine) -notmatch $taskPattern) { throw "Fresh Gradle task execution not observed: $($spec.Task)" }
+    if ($ExpectedCase.Count -eq 0 -and $spec.Module -eq ':core:preferences-model' -and
+        $spec.ClassPattern -in @('AppLanguageContractTest','com.eli.ballisticspec.core.model.AppLanguageContractTest') -and
+        -not $spec.MethodPattern) {
+        $contract = 'com.eli.ballisticspec.core.model.AppLanguageContractTest'
+        $ExpectedCase = @("$contract.legacyEnglishReadsAndReencodesCanonicalName",
+            "$contract.defaultsAndAllSupportedLanguagesRoundTrip", "$contract.regionScriptAndFormerPlatformAliasesRemainDistinct")
+    }
+    $report = Get-AgentTestReport $reportPath $started $spec $ExpectedCase
+    if ($Kind -ne 'unit') {
+        foreach ($file in $report.Files) {
+            $destination = Join-Path $junit (Get-AgentRelativePath $reportPath $file.FullName)
+            $null = New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force
+            Copy-Item -LiteralPath $file.FullName -Destination $destination
+        }
+    }
+    Write-AgentText (Join-Path $attempt 'executed-cases.txt') ($report.Executed -join [Environment]::NewLine)
+    Write-Host "PASS: $TestClass ($Kind, $($spec.Module), $($report.Executed.Count) executed cases)"
     exit 0
 } catch { Write-Host "FAIL: $_"; exit 1 }

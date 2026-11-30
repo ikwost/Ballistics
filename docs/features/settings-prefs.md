@@ -8,6 +8,8 @@ sources:
   - resource: ../../feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsScreen.kt
   - resource: ../../feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsViewModel.kt
   - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt
+  - id: app-language
+    resource: ../../core/preferences-model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/AppLanguage.kt
   - id: unit-preference-write-order
     resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt
   - id: settings-reset

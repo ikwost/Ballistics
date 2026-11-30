@@ -8,10 +8,22 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from doc_drift_prefilter import evaluate_prefilter, main as prefilter_main
+from doc_drift_prefilter import classify_path_tier, evaluate_prefilter, is_production_kotlin, main as prefilter_main
 
 
 class DocDriftPrefilterTests(unittest.TestCase):
+    def test_kmp_source_sets_preserve_test_only_classification(self) -> None:
+        for source_set in ('commonTest', 'androidHostTest', 'androidDeviceTest', 'iosTest', 'swiftTest'):
+            with self.subTest(source_set=source_set):
+                path = f'shared/src/{source_set}/kotlin/SettingsTest.kt'
+                self.assertFalse(is_production_kotlin(path))
+                entry = {'path': path, 'isBinary': False}
+                self.assertEqual(classify_path_tier(entry, set()), 3)
+                self.assertEqual(classify_path_tier(entry, {'docs/cited.md'}), 1)
+        self.assertTrue(is_production_kotlin('shared/src/commonMain/kotlin/Settings.kt'))
+        for path in ('shared/src/iosMain/kotlin/Settings.kt', 'iosApp/Settings/View.swift', 'iosApp/Settings/Localizable.xcstrings'):
+            self.assertEqual(classify_path_tier({'path': path, 'isBinary': False}, set()), 1)
+
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
