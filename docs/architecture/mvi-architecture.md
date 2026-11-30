@@ -5,6 +5,9 @@ description: Describes observable UI state, use-case orchestration, and module o
 tags: [architecture, mvi, modules]
 sources:
   - resource: ../../settings.gradle.kts
+  - resource: ../../core/model/build.gradle.kts
+  - resource: ../../core/domain/build.gradle.kts
+  - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/UnitSynchronizationError.kt
   - id: core-ui-domain-edge
     resource: ../../core/ui/build.gradle.kts
   - resource: ../../app/src/main/java/com/eli/ballisticspec/AppModule.kt
@@ -39,6 +42,7 @@ status: stable
   - Android domain use cases use `core.model.Result<D,E>` with contract-specific errors where applicable. Global unit changes coordinate repositories sequentially ([settings](../features/settings-prefs.md), [unit contract](unit-system.md), `APP-01`/`APP-02` in [implementation status](implementation-status.md)).
 - **Module Architecture & Boundary Enforcement ([ADR-002](ADR-002-multi-module.md), [settings.gradle.kts](../../settings.gradle.kts)):**
   - Separates `:app` Koin assembly (`AppModule.kt`), core modules (`:core:domain` owns Android application repository interfaces and `:core:data` owns implementations), and seven feature API/implementation pairs. Gradle modules define ownership. Feature implementations depend on feature APIs for cross-feature calls. See [UI navigation](ui-navigation.md) and [Data layer](data-layer.md).
+  - `:core:model` and `:core:domain` declare Android and iOS targets. Their existing `src/main/java` Kotlin roots belong to `androidMain`. The `androidHostTest` source sets retain `src/test/java` and the domain test resources in `src/test/resources`. `UnitSynchronizationError` lives in model `commonMain`. Domain `commonMain` currently contains no production sources.
   - The shared settings modules own language and appearance models (`:core:preferences-model`), stable message identities (`:core:localization`), and single-field appearance updates (`:core:preferences-domain`). The preferences repository contract exposes a flow of committed values and applies each change to the current record in one store transaction. The portable use case reports applied or failed writes and propagates cancellation. The passive Android appearance binding delegates to the existing full-record writer. Android reset keeps its existing repository and use cases.
   - `:feature:settings:presentation` supplies the shared appearance action handler consumed by the existing Android `SettingsViewModel`. The portable presenter has a screen-owned scope, observes committed values, and serializes writes. Closing a session cancels its work, and read retry restarts observation. Native hosting is deferred.
   - All seven production `:feature:*:impl` modules exclude `:core:data`, `:core:database`, `:core:network`, and `:core:preferences-data` (`APP-17`). Target and Favorites acquire images via the shared `ImageAcquisitionRepository` contract. Android owns the adapter and the lazy singleton sensor, weather, and BLE bindings. Only Ballistics, Target, and Favorites retain `testImplementation(project(":core:data"))` for real implementation fixtures.

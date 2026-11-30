@@ -141,7 +141,10 @@ jobs:
 
       - name: Run full unit test suite across all modules (quarantined excluded)
         shell: bash
-        run: ./gradlew -PciExcludeQuarantined=true testDebugUnitTest --continue --console=plain
+        run: >-
+          ./gradlew -PciExcludeQuarantined=true testDebugUnitTest
+          :core:model:testAndroidHostTest :core:domain:testAndroidHostTest
+          --continue --console=plain
 
       - name: Run and verify portable hold formatter host tests
         if: always()
@@ -251,6 +254,7 @@ jobs:
             **/build/test-results/testDebugUnitTest/*.xml
             **/build/reports/tests/testDebugUnitTest/
             **/build/test-results/testAndroidHostTest/*.xml
+            **/build/reports/tests/testAndroidHostTest/
             build/agent-evidence/kmp-host-tests/
           retention-days: 14
           if-no-files-found: error

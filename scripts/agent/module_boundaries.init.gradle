@@ -45,13 +45,15 @@ gradle.projectsEvaluated {
     def kmpRecords = java.util.Collections.synchronizedList([])
     def requireAppleGraphs = gradle.rootProject.findProperty('requireAppleGraphs') == 'true'
     def androidKmpConsumers = [
-        ':core:model': [':core:preferences-model', ':core:units', ':core:ballistics-math', ':feature:hitfactor:domain'],
-        ':core:domain': [':core:ballistics-math', ':core:hardware-ports'],
-        ':app': ':core:preferences-model',
+        ':app': [':core:preferences-model', ':core:model', ':core:domain'],
         ':core:data': ':core:preferences-domain',
         ':feature:settings:impl': ':feature:settings:presentation'
     ]
     def kmpAndroidLibraries = [
+        ':core:model': [required: [':core:preferences-model', ':core:units', ':core:ballistics-math', ':feature:hitfactor:domain'],
+            allowed: [':core:model', ':core:preferences-model', ':core:units', ':core:ballistics-math', ':feature:hitfactor:domain']],
+        ':core:domain': [required: [':core:model', ':core:ballistics-math', ':core:hardware-ports'],
+            allowed: [':core:domain', ':core:model', ':core:ballistics-math', ':core:hardware-ports', ':core:preferences-model', ':core:units', ':feature:hitfactor:domain']],
         ':core:database': [required: null, allowed: [':core:database']],
         ':core:network': [required: null, allowed: [':core:network']],
         ':core:hardware-ports': [required: null, allowed: [':core:hardware-ports']],

@@ -108,6 +108,11 @@ jobs:
         shell: bash
         run: >-
           ./gradlew :app:compileDebugKotlin compileDebugUnitTestKotlin
+          :core:model:compileCommonMainKotlinMetadata
+          :core:model:compileAndroidMain
+          :core:model:compileAndroidHostTest
+          :core:domain:compileAndroidMain
+          :core:domain:compileAndroidHostTest
           :core:units:compileCommonMainKotlinMetadata
           :core:units:compileAndroidMain
           :core:units:compileAndroidHostTest
@@ -147,9 +152,9 @@ jobs:
         shell: bash
         run: |
           ./gradlew -PciExcludeQuarantined=true \
-            :core:model:testDebugUnitTest \
+            :core:model:testAndroidHostTest \
             :feature:hitfactor:impl:testDebugUnitTest \
-            :core:domain:testDebugUnitTest \
+            :core:domain:testAndroidHostTest \
             :core:data:testDebugUnitTest \
               --tests com.eli.ballisticspec.data.database.TargetDatabaseMigrationTest \
               --tests com.eli.ballisticspec.data.database.ProfileNameMigrationTest \
@@ -270,6 +275,7 @@ jobs:
             **/build/test-results/testDebugUnitTest/*.xml
             **/build/reports/tests/testDebugUnitTest/
             **/build/test-results/testAndroidHostTest/*.xml
+            **/build/reports/tests/testAndroidHostTest/
             build/agent-evidence/kmp-host-tests/
           retention-days: 7
           if-no-files-found: error

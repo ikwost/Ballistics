@@ -241,6 +241,14 @@ try {
         $infrastructurePlan = Get-AgentTestPlan $root $suite.Module $suite.Class 'unit'
         Assert-AgentCheck ($infrastructurePlan.Task -eq "$($suite.Module):testAndroidHostTest" -and $infrastructurePlan.Arguments -contains $suite.Class) "Host plan routes $($suite.Class) to its declared module"
     }
+    $mappedTestIndex = Get-AgentTestFileIndex $root
+    foreach ($suite in @(
+        @{Module=':core:model'; Class='com.eli.ballisticspec.core.model.AppLanguageModelTest'}
+        @{Module=':core:domain'; Class='com.eli.ballisticspec.domain.util.ImageTransformUtilTest'}
+    )) {
+        $mappedHostPlan = Get-AgentTestPlan $root $suite.Module $suite.Class 'unit' -TestFileIndex $mappedTestIndex
+        Assert-AgentCheck ($mappedHostPlan.Task -eq "$($suite.Module):testAndroidHostTest" -and $mappedHostPlan.Arguments -contains $suite.Class) "Legacy source path routes $($suite.Class) to the Android host"
+    }
     foreach ($negative in @(
         @{Module=':core:preferences-model'; Class='com.eli.ballisticspec.core.model.MissingTest'; Kind='unit'}
         @{Module=':core:preferences-model'; Class=$commonTest; Kind='instrumentation'}

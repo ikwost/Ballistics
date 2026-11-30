@@ -26,7 +26,7 @@ system-invariants: Immutable observable UI state and explicit domain actions; lo
 All 7 `:feature:<name>:api` modules use `com.eli.ballisticspec.feature.<name>.api`; feature `:impl` modules span 3 package patterns shown below:
 - `:app`: Android application entry point, Navigation3 root host, and Koin dependency injection graph assembler — pkg `com.eli.ballisticspec`; previews `app/src/debug/.../ui/preview`; tests `app/src/test/...`, `app/src/androidTest/...`.
 - **Core Modules**:
-  - `:core:model`: Fundamental domain entities, enums, and value objects — pkg `com.eli.ballisticspec.core.model` *(grouped `*Models.kt`)*; tests `core/model/src/test/...`.
+  - `:core:model`: KMP library with the shared `UnitSynchronizationError` type. Existing Android models and host tests retain `core/model/src/main/java` and `core/model/src/test/java`.
   - `:core:units`: Portable hold formatting models and `BallisticFormatter` in `commonMain`. Common tests run on the Android host and are shared with the declared iOS targets.
     Also owns shared physical units and conversions, decimal formatting, profile-title keys, and generic result and data-error types.
   - `:core:ballistics-math`: KMP module with Android and iOS targets, shared `PointF` 2D geometry (`com.eli.ballisticspec.core.model`), and portable test resource/cancellation utilities (`commonTest`); exterior ballistics solvers and WEZ engines remain in `:core:domain`/`:core:model`.
@@ -35,7 +35,7 @@ All 7 `:feature:<name>:api` modules use `com.eli.ballisticspec.feature.<name>.ap
 - `:core:preferences-data`: Portable typed JSON appearance store built on DataStore and Okio.
   - `:core:localization`: Stable settings string keys and unresolved text for platform-specific localization.
   - `:core:common`: Shared utilities, math functions, extensions, dispatchers, and centralized resources (`strings.xml`, `file_paths.xml`) — parity tested via `app/src/test/...` (`AllLanguagesStringParityTest`).
-  - `:core:domain`: Pure business logic, exterior ballistics solvers, and domain use cases — pkg `com.eli.ballisticspec.domain` (`.usecase`, `.util`, `.repository`); tests `core/domain/src/test/...`, `app/src/test/.../domain/usecase/`.
+  - `:core:domain`: KMP targets with existing production Kotlin attached to `androidMain` from `core/domain/src/main/java`. The Android host target uses `core/domain/src/test/java` and `core/domain/src/test/resources`.
   - `:core:data`: Room entities/DAOs, typed JSON DataStore, and repository implementations — pkg `com.eli.ballisticspec.data` (`.repository`, `.dao`, `.entity`, `.database`, `.scanner`); tests `core/data/src/test/...`, `app/src/test/.../data/repository/`, `app/src/androidTest/.../data/`.
   - `:core:database`: Shared SQLite driver that enables foreign keys on each connection. The production Room database remains in `:core:data`.
   - `:core:network`: Independent Ktor transport and bounded GZIP decoding. Android weather and match exchange retain their current implementations.
