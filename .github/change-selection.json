@@ -1,8 +1,48 @@
 {
   "schema": 1,
   "comparison_base": "ee3472fa3e7d1fd210585428e0d73356d694676a",
-  "review": "Phases 01 through 05 share appearance models, localization, mutations and portable persistence, with host coverage for Android Settings navigation.",
+  "review": "Phases 01 through 06 share appearance models, localization, mutations, portable persistence and presentation, with host coverage for Android Settings navigation and Koin wiring.",
   "groups": [
+    {
+      "paths": [
+        "feature/settings/presentation/**",
+        "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsViewModel.kt",
+        "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/di/SettingsFeatureModule.kt",
+        "feature/settings/impl/src/test/java/com/eli/ballisticspec/ui/settings/SettingsAppearanceTestAdapter.kt",
+        "feature/settings/impl/src/test/java/com/eli/ballisticspec/ui/settings/SettingsGlobalVelocityFailurePolicyTest.kt",
+        "feature/settings/impl/src/test/java/com/eli/ballisticspec/ui/settings/SettingsUnitFailurePolicyTest.kt",
+        "feature/settings/impl/src/test/java/com/eli/ballisticspec/ui/settings/SettingsViewModelTest.kt",
+        "app/src/test/java/com/eli/ballisticspec/SettingsKoinWiringTest.kt"
+      ],
+      "reason": "Share appearance actions and settings presentation without changing Android state ownership, night-vision preferences or reset.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection",
+        "contract-review"
+      ],
+      "application": {
+        "rationale": "Exercise the portable screen session and the live Android Settings route over the same repository used by other settings.",
+        "named_tests": [
+          "AppearanceSettingsPresenterTest",
+          "SettingsViewModelTest",
+          "SettingsUnitFailurePolicyTest",
+          "SettingsGlobalVelocityFailurePolicyTest",
+          "SettingsScreenTest",
+          "LanguagePickerBottomSheetTest",
+          "SettingsKoinWiringTest",
+          "AppModuleKoinTest",
+          "AppModuleRuntimeGraphTest"
+        ],
+        "scenarios": [
+          "Compile common metadata and Android host sources and resolve the portable model, domain, and localization edges.",
+          "Verify serialized writes, committed values, retry, stale acknowledgements and cancellation in the portable screen session.",
+          "Open the Android Settings route and verify atomic theme and locale writes, picker dismissal, and local error acknowledgement.",
+          "Render the same Settings previews at the previous phase and candidate and compare compact, expanded, localized and theme states."
+        ]
+      },
+      "deadline": "local"
+    },
     {
       "paths": [
         "app/src/test/java/com/eli/ballisticspec/MainActivityLaunchRoutingTest.kt"

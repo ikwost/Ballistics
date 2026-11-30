@@ -16,6 +16,8 @@ sources:
   - resource: ../../core/preferences-domain/build.gradle.kts
   - resource: ../../core/preferences-domain/src/commonMain/kotlin/com/eli/ballisticspec/core/preferences/domain/AppearancePreferencesRepository.kt
   - resource: ../../core/preferences-domain/src/commonMain/kotlin/com/eli/ballisticspec/core/preferences/domain/SetAppearancePreferenceUseCase.kt
+  - resource: ../../feature/settings/presentation/src/commonMain/kotlin/com/eli/ballisticspec/feature/settings/presentation/AppearanceActionHandler.kt
+  - resource: ../../feature/settings/presentation/src/commonMain/kotlin/com/eli/ballisticspec/feature/settings/presentation/AppearanceSettingsPresenter.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/AndroidImageAcquisitionRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/AndroidAppearancePreferencesRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/util/TargetImageFileHelper.kt
@@ -38,6 +40,7 @@ status: stable
 - **Module Architecture & Boundary Enforcement ([ADR-002](ADR-002-multi-module.md), [settings.gradle.kts](../../settings.gradle.kts)):**
   - Separates `:app` Koin assembly (`AppModule.kt`), core modules (`:core:domain` owns Android application repository interfaces and `:core:data` owns implementations), and seven feature API/implementation pairs. Gradle modules define ownership. Feature implementations depend on feature APIs for cross-feature calls. See [UI navigation](ui-navigation.md) and [Data layer](data-layer.md).
   - The shared settings modules own language and appearance models (`:core:preferences-model`), stable message identities (`:core:localization`), and single-field appearance updates (`:core:preferences-domain`). The preferences repository contract exposes a flow of committed values and applies each change to the current record in one store transaction. The portable use case reports applied or failed writes and propagates cancellation. The passive Android appearance binding delegates to the existing full-record writer. Android reset keeps its existing repository and use cases.
+  - `:feature:settings:presentation` supplies the shared appearance action handler consumed by the existing Android `SettingsViewModel`. The portable presenter has a screen-owned scope, observes committed values, and serializes writes. Closing a session cancels its work, and read retry restarts observation. Native hosting is deferred.
   - All 7 production `:feature:*:impl` modules exclude `:core:data` (`APP-17`): Target and Favorites acquire images via `ImageAcquisitionRepository` (`AndroidImageAcquisitionRepository` -> `TargetImageFileHelper`), and sensor/weather/BLE use lazy singleton `:core:data` bindings. Only Ballistics, Target, and Favorites retain `testImplementation(project(":core:data"))` for real implementation fixtures.
 
 `:core:ui` encapsulates `:core:domain` with `implementation(project(":core:domain"))` rather than leaking domain types via `api(...)`.[^core-ui-domain-edge]

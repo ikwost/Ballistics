@@ -48,10 +48,13 @@ dependencies {
     implementation(project(":core:navigation"))
     implementation(project(":core:common"))
     implementation(project(":core:localization"))
+    implementation(project(":core:preferences-model"))
+    implementation(project(":core:preferences-domain"))
     implementation(project(":core:model"))
     implementation(project(":core:domain"))
     implementation(project(":core:ui"))
     implementation(project(":feature:settings:api"))
+    implementation(project(":feature:settings:presentation"))
 
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)

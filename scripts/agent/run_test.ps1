@@ -99,6 +99,13 @@ try {
                     'readFailureIsRetryableWithoutChangingOriginalBytes',
                     'serializerPropagatesCancellationFromReading')
             }
+            ':feature:settings:presentation' = @{
+                Class = 'com.eli.ballisticspec.feature.settings.presentation.AppearanceSettingsPresenterTest'
+                Methods = @('writeFailureKeepsCommittedSelection', 'retryReadDoesNotRepeatWrite',
+                    'staleAcknowledgementKeepsNextMessage', 'equalAndRapidSelectionsRunInAcceptedOrderWithoutOptimisticState',
+                    'closeCancelsInFlightAndQueuedWritesAndReopenReadsTheStore',
+                    'cancellationBeforeCommitDoesNotQueueAnErrorOrBlockTheNextWrite')
+            }
         }
         $contract = $contracts[$spec.Module]
         if ($contract -and $spec.ClassPattern -in @($contract.Class, ($contract.Class.Split('.')[-1]))) {

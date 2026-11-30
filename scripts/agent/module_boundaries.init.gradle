@@ -41,16 +41,18 @@ gradle.projectsEvaluated {
         ':core:model': ':core:preferences-model',
         ':app': ':core:preferences-model',
         ':core:data': ':core:preferences-domain',
-        ':feature:settings:impl': ':core:localization'
+        ':feature:settings:impl': ':feature:settings:presentation'
     ]
     def kmpAndroidLibraries = [
         ':core:preferences-model': [required: null, allowed: [':core:preferences-model']],
         ':core:preferences-domain': [required: ':core:preferences-model',
             allowed: [':core:preferences-domain', ':core:preferences-model']],
         ':core:preferences-data': [required: ':core:preferences-domain',
-            allowed: [':core:preferences-data', ':core:preferences-domain', ':core:preferences-model']]
+            allowed: [':core:preferences-data', ':core:preferences-domain', ':core:preferences-model']],
+        ':feature:settings:presentation': [required: [':core:preferences-domain', ':core:preferences-model', ':core:localization'],
+            allowed: [':feature:settings:presentation', ':core:preferences-domain', ':core:preferences-model', ':core:localization']]
     ]
-    def inspectKmp = { owner, configuration, String target, String requiredProject, List allowedProjects ->
+    def inspectKmp = { owner, configuration, String target, requiredProject, List allowedProjects ->
         if (!configuration.canBeResolved) {
             throw new GradleException("Not resolvable: ${owner.path}:${configuration.name}")
         }
@@ -61,15 +63,16 @@ gradle.projectsEvaluated {
                 unresolved.collect { "${it.attempted}: ${it.failure.message}" }.join('; '))
         }
         def components = result.allComponents.findAll { it.id instanceof ProjectComponentIdentifier }
-        if (requiredProject) {
-            def selected = components.find { it.id.projectPath == requiredProject }
+        def requiredProjects = requiredProject instanceof List ? requiredProject : [requiredProject].findAll()
+        requiredProjects.each { path ->
+            def selected = components.find { it.id.projectPath == path }
             def androidVariant = selected?.variants?.any { variant ->
                 def attributes = variant.attributes
                 def platform = attributes.keySet().find { it.name == 'org.jetbrains.kotlin.platform.type' }
                 platform && attributes.getAttribute(platform)?.toString() == 'androidJvm'
             }
             if (!androidVariant) {
-                throw new GradleException("Missing Android variant of $requiredProject on ${owner.path}:${configuration.name}")
+                throw new GradleException("Missing Android variant of $path on ${owner.path}:${configuration.name}")
             }
         }
         def projects = components.collect { it.id.projectPath }.unique().sort()
