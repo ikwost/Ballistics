@@ -13,6 +13,9 @@ sources:
   - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt
   - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/Result.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/repository/ImageAcquisitionRepository.kt
+  - resource: ../../core/preferences-domain/build.gradle.kts
+  - resource: ../../core/preferences-domain/src/commonMain/kotlin/com/eli/ballisticspec/core/preferences/domain/AppearancePreferencesRepository.kt
+  - resource: ../../core/preferences-domain/src/commonMain/kotlin/com/eli/ballisticspec/core/preferences/domain/SetAppearancePreferenceUseCase.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/AndroidImageAcquisitionRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/util/TargetImageFileHelper.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/ble/AndroidBlePeripheralDataSource.kt
@@ -30,9 +33,10 @@ status: stable
 - **Observable State & Action Boundaries ([ADR-001](ADR-001-mvi-architecture.md)):**
   - Features expose immutable observable state and route discrete actions through feature action/use-case boundaries, while continuous Canvas pan/zoom can remain local UI state.
   - ViewModels expose state via `combine`/`stateIn` (`WhileSubscribed`), `MutableStateFlow`/`asStateFlow`, or explicit backing fields (`field =`). `MainActivityViewModel.deepLinkEvents` uses `SharedFlow<NavKey>` for navigation events; app-wide transient messages use state-based `UiMessageManager`/`AppSnackbarManager`.
-  - Domain use cases return `core.model.Result<D,E>` with contract-specific errors (`AppResult`/`AppError` are not used in repository APIs). Global unit changes coordinate repositories sequentially ([settings](../features/settings-prefs.md), [unit contract](unit-system.md), `APP-01`/`APP-02` in [implementation status](implementation-status.md)).
-- **22-Module Architecture & Boundary Enforcement ([ADR-002](ADR-002-multi-module.md), [settings.gradle.kts](../../settings.gradle.kts)):**
-  - Separates `:app` Koin assembly (`AppModule.kt`), 7 `:core:*` modules (`:core:domain` holds repository interfaces; `:core:data` holds implementations), and 7 `:feature:*:api` / `:feature:*:impl` pairs (no cross-feature `:impl` dependencies; Kotlin package names do not define Gradle boundaries; see [UI navigation](ui-navigation.md) and [Data layer](data-layer.md)).
+  - Android domain use cases use `core.model.Result<D,E>` with contract-specific errors where applicable. Global unit changes coordinate repositories sequentially ([settings](../features/settings-prefs.md), [unit contract](unit-system.md), `APP-01`/`APP-02` in [implementation status](implementation-status.md)).
+- **Module Architecture & Boundary Enforcement ([ADR-002](ADR-002-multi-module.md), [settings.gradle.kts](../../settings.gradle.kts)):**
+  - Separates `:app` Koin assembly (`AppModule.kt`), core modules (`:core:domain` owns Android application repository interfaces and `:core:data` owns implementations), and seven feature API/implementation pairs. Gradle modules define ownership. Feature implementations depend on feature APIs for cross-feature calls. See [UI navigation](ui-navigation.md) and [Data layer](data-layer.md).
+  - The shared settings modules own language and appearance models (`:core:preferences-model`), stable message identities (`:core:localization`), and single-field appearance updates (`:core:preferences-domain`). The preferences repository contract exposes a flow of committed values and applies each change to the current record in one store transaction. The portable use case reports applied or failed writes and propagates cancellation. Android full-record settings and reset still use their existing repository and use cases.
   - All 7 production `:feature:*:impl` modules exclude `:core:data` (`APP-17`): Target and Favorites acquire images via `ImageAcquisitionRepository` (`AndroidImageAcquisitionRepository` -> `TargetImageFileHelper`), and sensor/weather/BLE use lazy singleton `:core:data` bindings. Only Ballistics, Target, and Favorites retain `testImplementation(project(":core:data"))` for real implementation fixtures.
 
 `:core:ui` encapsulates `:core:domain` with `implementation(project(":core:domain"))` rather than leaking domain types via `api(...)`.[^core-ui-domain-edge]

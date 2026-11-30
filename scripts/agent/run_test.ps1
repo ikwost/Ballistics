@@ -81,6 +81,14 @@ try {
                 Class = 'com.eli.ballisticspec.core.localization.StringKeyContractTest'
                 Methods = @('stableCodesAreUnique', 'keyedTextRetainsTheUnresolvedKey')
             }
+            ':core:preferences-domain' = @{
+                Class = 'com.eli.ballisticspec.core.preferences.domain.SetAppearancePreferenceUseCaseTest'
+                Methods = @('languageChangeIsDispatchedOnceAndPreservesPlatformTheme',
+                    'independentFieldChangesSurviveBothTransactions', 'failedMutationKeepsCommittedStateAndAllowsRetry',
+                    'cancellationEscapesWithoutASecondDispatch', 'cancellationWhileSuspendedBeforeCommitLeavesStoredValueUntouched',
+                    'equalChoiceCompletesWithoutAnotherEmission', 'observerFailureDoesNotParticipateInMutation',
+                    'fatalErrorEscapesWithoutChangingTheRecord')
+            }
         }
         $contract = $contracts[$spec.Module]
         if ($contract -and $spec.ClassPattern -in @($contract.Class, ($contract.Class.Split('.')[-1]))) {

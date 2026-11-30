@@ -1,8 +1,35 @@
 {
   "schema": 1,
   "comparison_base": "ee3472fa3e7d1fd210585428e0d73356d694676a",
-  "review": "Phases 01 and 02 portable settings models and localization, named test execution evidence, and Gradle graph checks.",
+  "review": "Phases 01 through 03 portable settings models, localization and appearance mutations, with named test execution and Gradle graph checks.",
   "groups": [
+    {
+      "paths": [
+        "core/preferences-domain/**"
+      ],
+      "reason": "Define the portable appearance repository contract and apply one theme or language choice per transaction, preserving cancellation and the existing Android settings use cases.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection",
+        "contract-review"
+      ],
+      "application": {
+        "rationale": "Exercise exact dispatch, independent updates, cancellation, failed writes and retries without changing the Android settings record.",
+        "named_tests": [
+          "SetAppearancePreferenceUseCaseTest",
+          "ObserveUserSettingsUseCaseTest",
+          "UpdateUserSettingsUseCaseTest",
+          "ResetUserSettingsUseCaseTest"
+        ],
+        "scenarios": [
+          "Compile common metadata, Android main and Android host tests.",
+          "Compile a disposable consumer that depends only on the preferences domain and uses its exposed model and Flow types.",
+          "Verify the preferences domain only resolves the preferences model project and the model has no return edge."
+        ]
+      },
+      "deadline": "local"
+    },
     {
       "paths": [
         "build.gradle.kts",
@@ -115,7 +142,7 @@
         ".github/workflows/android_ci.yml",
         ".github/workflows/release_nightly.yml"
       ],
-      "reason": "Run the named shared settings model and localization tests and require fresh host-test evidence in Android and nightly CI.",
+      "reason": "Run the named shared settings model, localization and domain tests and require fresh host-test evidence in Android and nightly CI.",
       "checks": [
         "manual-review",
         "docs",
@@ -127,7 +154,9 @@
       "paths": [
         "llms.txt",
         "docs/agent-workflows.md",
+        "docs/architecture/mvi-architecture.md",
         "docs/features/settings-prefs.md",
+        ".agents/skills/mvi-architecture/SKILL.md",
         ".agents/skills/settings-prefs/SKILL.md"
       ],
       "reason": "Record settings module ownership, the extracted language source, the Android string mappings, and the runner and graph checks.",

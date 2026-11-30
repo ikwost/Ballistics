@@ -113,7 +113,10 @@ jobs:
           :core:preferences-model:compileAndroidHostTest
           :core:localization:compileCommonMainKotlinMetadata
           :core:localization:compileAndroidMain
-          :core:localization:compileAndroidHostTest --console=plain
+          :core:localization:compileAndroidHostTest
+          :core:preferences-domain:compileCommonMainKotlinMetadata
+          :core:preferences-domain:compileAndroidMain
+          :core:preferences-domain:compileAndroidHostTest --console=plain
 
       - name: Run Tier-1 pure-JVM and guardrail unit tests
         if: steps.scope.outputs.run_android == 'true'
@@ -148,6 +151,14 @@ jobs:
         run: >-
           ./scripts/agent/run_test.ps1 -Module :core:localization
           -Class com.eli.ballisticspec.core.localization.StringKeyContractTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify preferences domain host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:preferences-domain
+          -Class com.eli.ballisticspec.core.preferences.domain.SetAppearancePreferenceUseCaseTest
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
       - name: Upload JUnit test reports

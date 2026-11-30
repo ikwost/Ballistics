@@ -42,7 +42,12 @@ gradle.projectsEvaluated {
         ':app': ':core:preferences-model',
         ':feature:settings:impl': ':core:localization'
     ]
-    def inspectKmp = { owner, configuration, String requiredProject ->
+    def kmpAndroidLibraries = [
+        ':core:preferences-model': [required: null, allowed: [':core:preferences-model']],
+        ':core:preferences-domain': [required: ':core:preferences-model',
+            allowed: [':core:preferences-domain', ':core:preferences-model']]
+    ]
+    def inspectKmp = { owner, configuration, String target, String requiredProject, List allowedProjects ->
         if (!configuration.canBeResolved) {
             throw new GradleException("Not resolvable: ${owner.path}:${configuration.name}")
         }
@@ -64,9 +69,15 @@ gradle.projectsEvaluated {
                 throw new GradleException("Missing Android variant of $requiredProject on ${owner.path}:${configuration.name}")
             }
         }
-        kmpRecords.add([module: owner.path, configuration: configuration.name,
-            requiredProject: requiredProject,
-            projects: components.collect { it.id.projectPath }.unique().sort()])
+        def projects = components.collect { it.id.projectPath }.unique().sort()
+        if (allowedProjects != null) {
+            def forbiddenProjects = projects - allowedProjects
+            if (forbiddenProjects) {
+                throw new GradleException("Unexpected project dependencies on ${owner.path}:${configuration.name}: $forbiddenProjects")
+            }
+        }
+        kmpRecords.add([module: owner.path, configuration: configuration.name, target: target,
+            requiredProject: requiredProject, projects: projects])
     }
     def kmpOwnedChecks = androidKmpConsumers.collect { path, requiredProject ->
         def consumer = gradle.rootProject.project(path)
@@ -75,14 +86,26 @@ gradle.projectsEvaluated {
             doLast {
                 ['debug', 'release'].each { variant ->
                     ['CompileClasspath', 'RuntimeClasspath'].each { suffix ->
-                        inspectKmp(consumer, consumer.configurations.getByName("${variant}${suffix}"), requiredProject)
+                        inspectKmp(consumer, consumer.configurations.getByName("${variant}${suffix}"),
+                            'android', requiredProject, null)
                     }
                 }
             }
         }
     }
+    kmpAndroidLibraries.each { path, rule ->
+        def library = gradle.rootProject.project(path)
+        kmpOwnedChecks.add(library.tasks.register('verifyKmpAndroidVariants') {
+            group = 'verification'
+            doLast {
+                ['androidCompileClasspath', 'androidRuntimeClasspath'].each { name ->
+                    inspectKmp(library, library.configurations.getByName(name), 'android', rule.required, rule.allowed)
+                }
+            }
+        })
+    }
     if (requireAppleGraphs) {
-        androidKmpConsumers.values().unique().each { path ->
+        (androidKmpConsumers.values() + kmpAndroidLibraries.keySet()).unique().each { path ->
             def producer = gradle.rootProject.project(path)
             kmpOwnedChecks.add(producer.tasks.register('verifyKmpAppleVariants') {
                 group = 'verification'
@@ -92,7 +115,7 @@ gradle.projectsEvaluated {
                             it.canBeResolved && it.name.startsWith(target) && it.name.endsWith('CompileKlibraries')
                         }
                         if (configurations.empty) throw new GradleException("No resolvable Apple configurations for ${producer.path}:$target")
-                        configurations.each { inspectKmp(producer, it, null) }
+                        configurations.each { inspectKmp(producer, it, 'apple', null, null) }
                     }
                 }
             })
@@ -103,10 +126,10 @@ gradle.projectsEvaluated {
         description = 'Check the selected Android variants and, when required, Apple target dependency graphs.'
         dependsOn(kmpOwnedChecks)
         doLast {
-            def androidRecords = kmpRecords.findAll { it.requiredProject }
-            def expected = androidKmpConsumers.size() * 4
+            def androidRecords = kmpRecords.findAll { it.target == 'android' }
+            def expected = androidKmpConsumers.size() * 4 + kmpAndroidLibraries.size() * 2
             if (androidRecords.size() != expected) throw new GradleException("Expected $expected Android KMP consumer classpaths, got ${androidRecords.size()}")
-            println("PASS: $expected Android consumer classpaths select their required KMP Android variants")
+            println("PASS: $expected Android classpaths meet KMP project and variant boundaries")
             if (requireAppleGraphs) {
                 println('PASS: both Apple target dependency graphs resolved')
             } else {
