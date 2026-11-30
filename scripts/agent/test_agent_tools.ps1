@@ -227,6 +227,11 @@ try {
     Assert-AgentCheck ($hostPlan.Task -eq ':core:preferences-model:testAndroidHostTest') 'Declared common test routes to the opted-in Android host'
     $applePlan=Get-AgentTestPlan $root ':core:preferences-model' $commonTest 'apple' -Device '11111111-2222-3333-4444-555555555555'
     Assert-AgentCheck ($applePlan.Task -eq ':core:preferences-model:iosSimulatorArm64Test' -and $applePlan.Arguments -contains '--device') 'Apple plan names the simulator target and device'
+    $ballisticsTest = 'com.eli.ballisticspec.domain.test.TestResourceReaderContractTest'
+    $ballisticsHostPlan=Get-AgentTestPlan $root ':core:ballistics-math' $ballisticsTest 'unit'
+    Assert-AgentCheck ($ballisticsHostPlan.Task -eq ':core:ballistics-math:testAndroidHostTest') 'Declared ballistics-math common test routes to the Android host'
+    $ballisticsApplePlan=Get-AgentTestPlan $root ':core:ballistics-math' $ballisticsTest 'apple' -Device '11111111-2222-3333-4444-555555555555'
+    Assert-AgentCheck ($ballisticsApplePlan.Task -eq ':core:ballistics-math:iosSimulatorArm64Test' -and $ballisticsApplePlan.Arguments -contains '--device') 'Apple plan names the ballistics-math simulator target and device'
     foreach ($negative in @(
         @{Module=':core:preferences-model'; Class='com.eli.ballisticspec.core.model.MissingTest'; Kind='unit'}
         @{Module=':core:preferences-model'; Class=$commonTest; Kind='instrumentation'}

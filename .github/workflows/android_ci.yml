@@ -111,6 +111,9 @@ jobs:
           :core:units:compileCommonMainKotlinMetadata
           :core:units:compileAndroidMain
           :core:units:compileAndroidHostTest
+          :core:ballistics-math:compileCommonMainKotlinMetadata
+          :core:ballistics-math:compileAndroidMain
+          :core:ballistics-math:compileAndroidHostTest
           :feature:hitfactor:domain:compileCommonMainKotlinMetadata
           :feature:hitfactor:domain:compileAndroidMain
           :feature:hitfactor:domain:compileAndroidHostTest
@@ -176,6 +179,21 @@ jobs:
           ./scripts/agent/run_test.ps1 -Module :feature:hitfactor:domain
           -Class com.eli.ballisticspec.domain.usecase.HitFactorEngineContractTest
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify portable ballistics-math geometry and test-infra host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: |
+          $suites = @(
+            'com.eli.ballisticspec.core.model.PointFContractTest',
+            'com.eli.ballisticspec.domain.test.TestResourceReaderContractTest',
+            'com.eli.ballisticspec.domain.test.CooperativeCancellationProbeTest'
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module :core:ballistics-math -Class $suite `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
 
       - name: Run and verify the shared settings model host tests
         id: kmp_host_tests

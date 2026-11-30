@@ -171,6 +171,21 @@ jobs:
           -Class com.eli.ballisticspec.domain.usecase.HitFactorEngineContractTest
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
+      - name: Run and verify portable ballistics-math geometry and test-infra host tests
+        if: always()
+        shell: pwsh
+        run: |
+          $suites = @(
+            'com.eli.ballisticspec.core.model.PointFContractTest',
+            'com.eli.ballisticspec.domain.test.TestResourceReaderContractTest',
+            'com.eli.ballisticspec.domain.test.CooperativeCancellationProbeTest'
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module :core:ballistics-math -Class $suite `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
       - name: Run and verify the shared settings model host tests
         if: always()
         shell: pwsh

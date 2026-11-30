@@ -1,8 +1,43 @@
 {
   "schema": 1,
   "comparison_base": "ee3472fa3e7d1fd210585428e0d73356d694676a",
-  "review": "Phases 01 through 06 share appearance models, localization, mutations, portable persistence and presentation, with host coverage for Android Settings navigation and Koin wiring. Phase 09 includes the existing formatter extraction, general-purpose units and decimal formatting, normalized profile keys and recorded scoring totals.",
+  "review": "Phases 01 through 06 share appearance models, localization, mutations, portable persistence and presentation, with host coverage for Android Settings navigation and Koin wiring. Phase 09 includes the existing formatter extraction, general-purpose units and decimal formatting, normalized profile keys and recorded scoring totals. Phase 10 adds :core:ballistics-math Gradle tooling, generic KMP test resource/cancellation utilities, and standalone PointF geometry while keeping solver and WEZ engines in their current modules.",
   "groups": [
+    {
+      "paths": [
+        "core/ballistics-math/**",
+        "core/domain/build.gradle.kts",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/PointF.kt",
+        "core/model/src/test/java/com/eli/ballisticspec/core/model/PointFAndroidCompatibilityTest.kt"
+      ],
+      "reason": "Configure :core:ballistics-math KMP dependencies, native test resource wiring, consumer edges, generic KMP test infrastructure, and standalone PointF geometry.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection",
+        "contract-review"
+      ],
+      "application": {
+        "rationale": "Compile :core:ballistics-math common metadata and Android host/main sources, verify KMP/Android consumer boundaries, and exercise PointF, test resource reading, and cooperative cancellation without migrating solver or WEZ code.",
+        "named_tests": [
+          "PointFContractTest",
+          "TestResourceReaderContractTest",
+          "CooperativeCancellationProbeTest",
+          "PointFAndroidCompatibilityTest",
+          "PortableFoundationsAndroidCompatibilityTest",
+          "ImageTransformUtilTest",
+          "PlaceCalibrationPointUseCaseTest",
+          "AppModuleKoinTest",
+          "AppModuleRuntimeGraphTest"
+        ],
+        "scenarios": [
+          "Compile :core:ballistics-math commonMain metadata, Android main, Android host test, :core:model, :core:domain, and :app debug Kotlin.",
+          "Resolve :core:ballistics-math Android variants from :core:model and :core:domain and :core:units from :core:ballistics-math.",
+          "Verify PointF equality/JSON wire compatibility, UTF-8 test resource loading and traversal rejection, and pure-Kotlin cooperative cancellation."
+        ]
+      },
+      "deadline": "local"
+    },
     {
       "paths": [
         "core/units/**",
@@ -342,7 +377,8 @@
         ".agents/skills/data-layer/SKILL.md",
         ".agents/skills/hit-factor/SKILL.md",
         ".agents/skills/mvi-architecture/SKILL.md",
-        ".agents/skills/settings-prefs/SKILL.md"
+        ".agents/skills/settings-prefs/SKILL.md",
+        ".agents/skills/target-analysis/SKILL.md"
       ],
       "reason": "Record settings and portable module ownership, current source locations, Android string mappings, and verification routes.",
       "checks": [

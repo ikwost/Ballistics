@@ -83,6 +83,14 @@ try {
                     'holdEnumsRoundTripJsonAndParseCaseInsensitively'
                 )
             }
+            ':core:ballistics-math' = @{
+                Class = 'com.eli.ballisticspec.domain.test.TestResourceReaderContractTest'
+                Methods = @(
+                    'readsUtf8JsonFixtureWithOrWithoutLeadingSlash',
+                    'failsWhenResourceIsMissing',
+                    'rejectsInvalidOrTraversalResourcePaths'
+                )
+            }
             ':core:preferences-model' = @{
                 Class = 'com.eli.ballisticspec.core.model.AppLanguageContractTest'
                 Methods = @('legacyEnglishReadsAndReencodesCanonicalName',

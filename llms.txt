@@ -29,6 +29,7 @@ All 7 `:feature:<name>:api` modules use `com.eli.ballisticspec.feature.<name>.ap
   - `:core:model`: Fundamental domain entities, enums, and value objects — pkg `com.eli.ballisticspec.core.model` *(grouped `*Models.kt`)*; tests `core/model/src/test/...`.
   - `:core:units`: Portable hold formatting models and `BallisticFormatter` in `commonMain`. Common tests run on the Android host and are shared with the declared iOS targets.
     Also owns shared physical units and conversions, decimal formatting, profile-title keys, and generic result and data-error types.
+  - `:core:ballistics-math`: KMP module with Android and iOS targets, shared `PointF` 2D geometry (`com.eli.ballisticspec.core.model`), and portable test resource/cancellation utilities (`commonTest`); exterior ballistics solvers and WEZ engines remain in `:core:domain`/`:core:model`.
   - `:core:preferences-model`: Portable appearance and language models, including the persisted `AppLanguage` enum. Common tests run on the Android host and are shared with the declared iOS targets.
   - `:core:preferences-domain`: Portable appearance repository contract and single-field theme and language commands.
 - `:core:preferences-data`: Portable typed JSON appearance store built on DataStore and Okio.

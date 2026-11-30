@@ -38,13 +38,15 @@ gradle.projectsEvaluated {
     def kmpRecords = java.util.Collections.synchronizedList([])
     def requireAppleGraphs = gradle.rootProject.findProperty('requireAppleGraphs') == 'true'
     def androidKmpConsumers = [
-        ':core:model': [':core:preferences-model', ':core:units', ':feature:hitfactor:domain'],
+        ':core:model': [':core:preferences-model', ':core:units', ':core:ballistics-math', ':feature:hitfactor:domain'],
+        ':core:domain': ':core:ballistics-math',
         ':app': ':core:preferences-model',
         ':core:data': ':core:preferences-domain',
         ':feature:settings:impl': ':feature:settings:presentation'
     ]
     def kmpAndroidLibraries = [
         ':core:units': [required: null, allowed: [':core:units']],
+        ':core:ballistics-math': [required: ':core:units', allowed: [':core:ballistics-math', ':core:units']],
         ':feature:hitfactor:domain': [required: null, allowed: [':feature:hitfactor:domain']],
         ':core:preferences-model': [required: null, allowed: [':core:preferences-model']],
         ':core:preferences-domain': [required: ':core:preferences-model',
