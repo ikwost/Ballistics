@@ -70,12 +70,22 @@ try {
     if ($code -ne 0) { Write-Host "FAIL: $TestClass ($Kind)"; exit $code }
     $taskPattern = '(?m)^> Task ' + [regex]::Escape($spec.Task) + '\s*$'
     if (($output -join [Environment]::NewLine) -notmatch $taskPattern) { throw "Fresh Gradle task execution not observed: $($spec.Task)" }
-    if ($ExpectedCase.Count -eq 0 -and $spec.Module -eq ':core:preferences-model' -and
-        $spec.ClassPattern -in @('AppLanguageContractTest','com.eli.ballisticspec.core.model.AppLanguageContractTest') -and
-        -not $spec.MethodPattern) {
-        $contract = 'com.eli.ballisticspec.core.model.AppLanguageContractTest'
-        $ExpectedCase = @("$contract.legacyEnglishReadsAndReencodesCanonicalName",
-            "$contract.defaultsAndAllSupportedLanguagesRoundTrip", "$contract.regionScriptAndFormerPlatformAliasesRemainDistinct")
+    if ($ExpectedCase.Count -eq 0 -and -not $spec.MethodPattern) {
+        $contracts = @{
+            ':core:preferences-model' = @{
+                Class = 'com.eli.ballisticspec.core.model.AppLanguageContractTest'
+                Methods = @('legacyEnglishReadsAndReencodesCanonicalName',
+                    'defaultsAndAllSupportedLanguagesRoundTrip', 'regionScriptAndFormerPlatformAliasesRemainDistinct')
+            }
+            ':core:localization' = @{
+                Class = 'com.eli.ballisticspec.core.localization.StringKeyContractTest'
+                Methods = @('stableCodesAreUnique', 'keyedTextRetainsTheUnresolvedKey')
+            }
+        }
+        $contract = $contracts[$spec.Module]
+        if ($contract -and $spec.ClassPattern -in @($contract.Class, ($contract.Class.Split('.')[-1]))) {
+            $ExpectedCase = @($contract.Methods | ForEach-Object { "$($contract.Class).$_" })
+        }
     }
     $report = Get-AgentTestReport $reportPath $started $spec $ExpectedCase
     if ($Kind -ne 'unit') {

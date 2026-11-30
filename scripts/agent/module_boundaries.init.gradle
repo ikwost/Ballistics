@@ -37,6 +37,11 @@ gradle.projectsEvaluated {
     }
     def kmpRecords = java.util.Collections.synchronizedList([])
     def requireAppleGraphs = gradle.rootProject.findProperty('requireAppleGraphs') == 'true'
+    def androidKmpConsumers = [
+        ':core:model': ':core:preferences-model',
+        ':app': ':core:preferences-model',
+        ':feature:settings:impl': ':core:localization'
+    ]
     def inspectKmp = { owner, configuration, String requiredProject ->
         if (!configuration.canBeResolved) {
             throw new GradleException("Not resolvable: ${owner.path}:${configuration.name}")
@@ -60,44 +65,48 @@ gradle.projectsEvaluated {
             }
         }
         kmpRecords.add([module: owner.path, configuration: configuration.name,
+            requiredProject: requiredProject,
             projects: components.collect { it.id.projectPath }.unique().sort()])
     }
-    def kmpOwnedChecks = [':core:model', ':app'].collect { path ->
+    def kmpOwnedChecks = androidKmpConsumers.collect { path, requiredProject ->
         def consumer = gradle.rootProject.project(path)
         consumer.tasks.register('verifyKmpAndroidVariants') {
             group = 'verification'
             doLast {
                 ['debug', 'release'].each { variant ->
                     ['CompileClasspath', 'RuntimeClasspath'].each { suffix ->
-                        inspectKmp(consumer, consumer.configurations.getByName("${variant}${suffix}"), ':core:preferences-model')
+                        inspectKmp(consumer, consumer.configurations.getByName("${variant}${suffix}"), requiredProject)
                     }
                 }
             }
         }
     }
     if (requireAppleGraphs) {
-        def producer = gradle.rootProject.project(':core:preferences-model')
-        kmpOwnedChecks.add(producer.tasks.register('verifyKmpAppleVariants') {
-            group = 'verification'
-            doLast {
-                ['iosArm64', 'iosSimulatorArm64'].each { target ->
-                    def configurations = producer.configurations.findAll {
-                        it.canBeResolved && it.name.startsWith(target) && it.name.endsWith('CompileKlibraries')
+        androidKmpConsumers.values().unique().each { path ->
+            def producer = gradle.rootProject.project(path)
+            kmpOwnedChecks.add(producer.tasks.register('verifyKmpAppleVariants') {
+                group = 'verification'
+                doLast {
+                    ['iosArm64', 'iosSimulatorArm64'].each { target ->
+                        def configurations = producer.configurations.findAll {
+                            it.canBeResolved && it.name.startsWith(target) && it.name.endsWith('CompileKlibraries')
+                        }
+                        if (configurations.empty) throw new GradleException("No resolvable Apple configurations for ${producer.path}:$target")
+                        configurations.each { inspectKmp(producer, it, null) }
                     }
-                    if (configurations.empty) throw new GradleException("No resolvable Apple configurations for ${producer.path}:$target")
-                    configurations.each { inspectKmp(producer, it, null) }
                 }
-            }
-        })
+            })
+        }
     }
     def kmpCheck = gradle.rootProject.tasks.register('verifyKmpModuleBoundaries') {
         group = 'verification'
         description = 'Check the selected Android variants and, when required, Apple target dependency graphs.'
         dependsOn(kmpOwnedChecks)
         doLast {
-            def androidRecords = kmpRecords.findAll { it.module in [':core:model', ':app'] }
-            if (androidRecords.size() != 8) throw new GradleException("Expected eight Android KMP consumer classpaths, got ${androidRecords.size()}")
-            println('PASS: eight Android consumer classpaths select the preferences-model Android variant')
+            def androidRecords = kmpRecords.findAll { it.requiredProject }
+            def expected = androidKmpConsumers.size() * 4
+            if (androidRecords.size() != expected) throw new GradleException("Expected $expected Android KMP consumer classpaths, got ${androidRecords.size()}")
+            println("PASS: $expected Android consumer classpaths select their required KMP Android variants")
             if (requireAppleGraphs) {
                 println('PASS: both Apple target dependency graphs resolved')
             } else {

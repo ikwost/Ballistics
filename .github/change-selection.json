@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "comparison_base": "ee3472fa3e7d1fd210585428e0d73356d694676a",
-  "review": "Phase 01 portable settings model, named test execution evidence, and Gradle graph checks.",
+  "review": "Phases 01 and 02 portable settings models and localization, named test execution evidence, and Gradle graph checks.",
   "groups": [
     {
       "paths": [
@@ -39,6 +39,36 @@
         ],
         "scenarios": [
           "Compile common metadata and Android main sources, and resolve debug and release compile and runtime classpaths."
+        ]
+      },
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "core/localization/**",
+        "feature/settings/impl/build.gradle.kts",
+        "feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/localization/AppearanceStringResolver.kt",
+        "feature/settings/impl/src/test/java/com/eli/ballisticspec/ui/settings/localization/AppearanceStringResolverTest.kt"
+      ],
+      "reason": "Share stable settings text keys and map them to the existing Android translations and error snackbars.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection",
+        "contract-review"
+      ],
+      "application": {
+        "rationale": "Verify the common key contract and Android resource resolution in the existing settings implementation.",
+        "named_tests": [
+          "StringKeyContractTest",
+          "AppearanceStringResolverTest",
+          "AppLanguageManagerTest",
+          "NavigationLabelsLocalizationTest",
+          "AllLanguagesStringParityTest"
+        ],
+        "scenarios": [
+          "Resolve the KMP Android variant from the settings implementation in debug and release compile and runtime classpaths.",
+          "Compare the full Android string corpus path and byte identity with the pinned reference."
         ]
       },
       "deadline": "local"
@@ -85,7 +115,7 @@
         ".github/workflows/android_ci.yml",
         ".github/workflows/release_nightly.yml"
       ],
-      "reason": "Add a named common settings test and require its fresh host-test evidence in Android and nightly CI.",
+      "reason": "Run the named shared settings model and localization tests and require fresh host-test evidence in Android and nightly CI.",
       "checks": [
         "manual-review",
         "docs",
@@ -100,7 +130,7 @@
         "docs/features/settings-prefs.md",
         ".agents/skills/settings-prefs/SKILL.md"
       ],
-      "reason": "Record the new module, route callers to the extracted language source, and document the verified runner and graph checks.",
+      "reason": "Record settings module ownership, the extracted language source, the Android string mappings, and the runner and graph checks.",
       "checks": [
         "manual-review",
         "docs",
@@ -112,7 +142,7 @@
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Record the local Phase 01 candidate scope and verification against the pinned comparison base.",
+      "reason": "Record the accumulated local candidate scope and verification against the pinned comparison base.",
       "checks": [
         "manual-review"
       ],
