@@ -42,22 +42,6 @@ enum class NightVisionColor(val hex: Long) {
 }
 
 @Serializable
-enum class VelocityUnit(val symbol: String) {
-    FEET_PER_SECOND("fps"),
-    METERS_PER_SECOND("m/s");
-
-    companion object {
-        fun fromValue(value: String): VelocityUnit {
-            val normalized = value.trim().uppercase()
-            return when {
-                normalized.contains("M/S") || normalized.contains("MPS") || normalized.contains("MET") -> METERS_PER_SECOND
-                else -> FEET_PER_SECOND
-            }
-        }
-    }
-}
-
-@Serializable
 data class UnitPreferences(
     val scaleUnit: MeasurementUnit = MeasurementUnit.INCHES,
     val distanceUnit: DistanceUnit = DistanceUnit.YARDS,

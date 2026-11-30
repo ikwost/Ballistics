@@ -72,6 +72,17 @@ try {
     if (($output -join [Environment]::NewLine) -notmatch $taskPattern) { throw "Fresh Gradle task execution not observed: $($spec.Task)" }
     if ($ExpectedCase.Count -eq 0 -and -not $spec.MethodPattern) {
         $contracts = @{
+            ':core:units' = @{
+                Class = 'com.eli.ballisticspec.core.model.BallisticFormatterCommonTest'
+                Methods = @(
+                    'formatsElevationAndWindageAcrossAllStylesAndPrecisions',
+                    'roundedPrecisionDerivesDecimalPlacesFromStepIncludingScientificNotation',
+                    'preservesHalfUpDisplayRoundingAndFloatQuantizationTies',
+                    'handlesSignedZeroTinyNegativeAndLargeFiniteHolds',
+                    'rejectsNonFiniteHoldsInvalidStepsAndQuantizationOverflow',
+                    'holdEnumsRoundTripJsonAndParseCaseInsensitively'
+                )
+            }
             ':core:preferences-model' = @{
                 Class = 'com.eli.ballisticspec.core.model.AppLanguageContractTest'
                 Methods = @('legacyEnglishReadsAndReencodesCanonicalName',

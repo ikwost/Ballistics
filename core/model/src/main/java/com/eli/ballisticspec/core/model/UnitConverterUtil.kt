@@ -1,6 +1,5 @@
 package com.eli.ballisticspec.core.model
 
-import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.round
 import kotlin.math.roundToInt
@@ -10,12 +9,12 @@ import kotlin.math.roundToInt
  */
 object UnitConverterUtil {
 
-    const val METERS_PER_YARD = 0.9144f
-    const val YARDS_PER_METER = 1.0936133f
-    const val CM_PER_INCH = 2.54f
-    const val INCHES_PER_CM = 0.393700787f
-    const val MPS_PER_FPS = 0.3048f
-    const val FPS_PER_MPS = 3.2808399f
+    const val METERS_PER_YARD = PhysicalUnitConversions.METERS_PER_YARD
+    const val YARDS_PER_METER = PhysicalUnitConversions.YARDS_PER_METER
+    const val CM_PER_INCH = PhysicalUnitConversions.CM_PER_INCH
+    const val INCHES_PER_CM = PhysicalUnitConversions.INCHES_PER_CM
+    const val MPS_PER_FPS = PhysicalUnitConversions.MPS_PER_FPS
+    const val FPS_PER_MPS = PhysicalUnitConversions.FPS_PER_MPS
     const val MOA_FACTOR_AT_100_YARDS = 1.04719755f
     const val MIL_FACTOR_AT_100_YARDS = 3.6f
     const val MOA_PER_MIL = 3.4377468f
@@ -38,25 +37,25 @@ object UnitConverterUtil {
         return if (isDefaultHundredDistance(meters)) DEFAULT_DISTANCE_VALUE else convertMetersToYards(meters)
     }
 
-    fun convertYardsToMeters(yards: Float): Float = yards * METERS_PER_YARD
+    fun convertYardsToMeters(yards: Float): Float = PhysicalUnitConversions.convertYardsToMeters(yards)
 
-    fun convertMetersToYards(meters: Float): Float = meters / METERS_PER_YARD
+    fun convertMetersToYards(meters: Float): Float = PhysicalUnitConversions.convertMetersToYards(meters)
 
     fun yardsToMeters(yards: Float): Float = convertYardsToMeters(yards)
 
     fun metersToYards(meters: Float): Float = convertMetersToYards(meters)
 
-    fun inchesToCm(inches: Float): Float = inches * CM_PER_INCH
+    fun inchesToCm(inches: Float): Float = PhysicalUnitConversions.inchesToCm(inches)
 
-    fun cmToInches(cm: Float): Float = cm / CM_PER_INCH
+    fun cmToInches(cm: Float): Float = PhysicalUnitConversions.cmToInches(cm)
 
-    fun inchesToMeters(inches: Float): Float = (inches * CM_PER_INCH) / 100f
+    fun inchesToMeters(inches: Float): Float = PhysicalUnitConversions.inchesToMeters(inches)
 
-    fun metersToInches(meters: Float): Float = (meters * 100f) / CM_PER_INCH
+    fun metersToInches(meters: Float): Float = PhysicalUnitConversions.metersToInches(meters)
 
-    fun fpsToMps(fps: Float): Float = fps * MPS_PER_FPS
+    fun fpsToMps(fps: Float): Float = PhysicalUnitConversions.fpsToMps(fps)
 
-    fun mpsToFps(mps: Float): Float = mps * FPS_PER_MPS
+    fun mpsToFps(mps: Float): Float = PhysicalUnitConversions.mpsToFps(mps)
 
     fun moaToMil(moa: Float): Float = moa * MIL_PER_MOA
 
@@ -69,7 +68,7 @@ object UnitConverterUtil {
         return if (abs(meters - round(meters)) < 0.05f) {
             round(meters).toInt().toString()
         } else {
-            String.format(Locale.US, "%.1f", meters)
+            formatOneDecimal(meters)
         }
     }
 
@@ -79,7 +78,7 @@ object UnitConverterUtil {
         return if (abs(yards - roundedYards) < 0.05f) {
             roundedYards.toInt().toString()
         } else {
-            String.format(Locale.US, "%.1f", yards)
+            formatOneDecimal(yards)
         }
     }
 
@@ -129,63 +128,66 @@ object UnitConverterUtil {
         return if (abs(value - round(value)) < 0.05f) {
             round(value).toInt().toString()
         } else {
-            String.format(Locale.US, "%.1f", value)
+            formatOneDecimal(value)
         }
     }
 
-    // Bullet Weight
-    const val GRAINS_PER_GRAM = 15.4323584f
-    const val GRAMS_PER_GRAIN = 0.06479891f
+    private fun formatOneDecimal(value: Float): String =
+        if (value.isFinite()) PortableDecimalFormatter.formatFixedUs(value.toDouble(), 1) else value.toString()
 
-    fun grainsToGrams(grains: Float): Float = grains * GRAMS_PER_GRAIN
-    fun gramsToGrains(grams: Float): Float = grams * GRAINS_PER_GRAM
+    // Bullet Weight
+    const val GRAINS_PER_GRAM = PhysicalUnitConversions.GRAINS_PER_GRAM
+    const val GRAMS_PER_GRAIN = PhysicalUnitConversions.GRAMS_PER_GRAIN
+
+    fun grainsToGrams(grains: Float): Float = PhysicalUnitConversions.grainsToGrams(grains)
+    fun gramsToGrains(grams: Float): Float = PhysicalUnitConversions.gramsToGrains(grams)
 
     // Temperature
-    fun celsiusToFahrenheit(celsius: Float): Float = (celsius * 9f / 5f) + 32f
-    fun fahrenheitToCelsius(fahrenheit: Float): Float = (fahrenheit - 32f) * 5f / 9f
+    fun celsiusToFahrenheit(celsius: Float): Float = PhysicalUnitConversions.celsiusToFahrenheit(celsius)
+    fun fahrenheitToCelsius(fahrenheit: Float): Float = PhysicalUnitConversions.fahrenheitToCelsius(fahrenheit)
 
     // Atmospheric Pressure
-    const val HPA_PER_INHG = 33.86389f
-    const val INHG_PER_HPA = 0.02952998f
-    const val MMHG_PER_INHG = 25.4f
-    const val INHG_PER_MMHG = 0.03937008f
-    const val PSI_PER_INHG = 0.491154f
-    const val INHG_PER_PSI = 2.036021f
+    const val HPA_PER_INHG = PhysicalUnitConversions.HPA_PER_INHG
+    const val INHG_PER_HPA = PhysicalUnitConversions.INHG_PER_HPA
+    const val MMHG_PER_INHG = PhysicalUnitConversions.MMHG_PER_INHG
+    const val INHG_PER_MMHG = PhysicalUnitConversions.INHG_PER_MMHG
+    const val PSI_PER_INHG = PhysicalUnitConversions.PSI_PER_INHG
+    const val INHG_PER_PSI = PhysicalUnitConversions.INHG_PER_PSI
 
-    fun inHgToHpa(inHg: Float): Float = inHg * HPA_PER_INHG
-    fun hpaToInHg(hpa: Float): Float = hpa * INHG_PER_HPA
-    fun inHgToMmHg(inHg: Float): Float = inHg * MMHG_PER_INHG
-    fun mmHgToInHg(mmHg: Float): Float = mmHg * INHG_PER_MMHG
-    fun inHgToPsi(inHg: Float): Float = inHg * PSI_PER_INHG
-    fun psiToInHg(psi: Float): Float = psi * INHG_PER_PSI
+    fun inHgToHpa(inHg: Float): Float = PhysicalUnitConversions.inHgToHpa(inHg)
+    fun hpaToInHg(hpa: Float): Float = PhysicalUnitConversions.hpaToInHg(hpa)
+    fun inHgToMmHg(inHg: Float): Float = PhysicalUnitConversions.inHgToMmHg(inHg)
+    fun mmHgToInHg(mmHg: Float): Float = PhysicalUnitConversions.mmHgToInHg(mmHg)
+    fun inHgToPsi(inHg: Float): Float = PhysicalUnitConversions.inHgToPsi(inHg)
+    fun psiToInHg(psi: Float): Float = PhysicalUnitConversions.psiToInHg(psi)
 
     // Altitude
-    const val FEET_PER_METER = 3.2808399f
-    const val METERS_PER_FOOT = 0.3048f
+    const val FEET_PER_METER = PhysicalUnitConversions.FEET_PER_METER
+    const val METERS_PER_FOOT = PhysicalUnitConversions.METERS_PER_FOOT
 
-    fun feetToMeters(feet: Float): Float = feet * METERS_PER_FOOT
-    fun metersToFeet(meters: Float): Float = meters * FEET_PER_METER
+    fun feetToMeters(feet: Float): Float = PhysicalUnitConversions.feetToMeters(feet)
+    fun metersToFeet(meters: Float): Float = PhysicalUnitConversions.metersToFeet(meters)
 
     // Wind Speed
-    const val MPS_PER_MPH = 0.44704f
-    const val MPH_PER_MPS = 2.2369363f
-    const val KNOTS_PER_MPH = 0.868976f
-    const val MPH_PER_KNOT = 1.150779f
-    const val KMH_PER_MPH = 1.609344f
-    const val MPH_PER_KMH = 0.621371f
+    const val MPS_PER_MPH = PhysicalUnitConversions.MPS_PER_MPH
+    const val MPH_PER_MPS = PhysicalUnitConversions.MPH_PER_MPS
+    const val KNOTS_PER_MPH = PhysicalUnitConversions.KNOTS_PER_MPH
+    const val MPH_PER_KNOT = PhysicalUnitConversions.MPH_PER_KNOT
+    const val KMH_PER_MPH = PhysicalUnitConversions.KMH_PER_MPH
+    const val MPH_PER_KMH = PhysicalUnitConversions.MPH_PER_KMH
 
-    fun mphToMps(mph: Float): Float = mph * MPS_PER_MPH
-    fun mpsToMph(mps: Float): Float = mps * MPH_PER_MPS
-    fun mphToKnots(mph: Float): Float = mph * KNOTS_PER_MPH
-    fun knotsToMph(knots: Float): Float = knots * MPH_PER_KNOT
-    fun mphToKmh(mph: Float): Float = mph * KMH_PER_MPH
-    fun kmhToMph(kmh: Float): Float = kmh * MPH_PER_KMH
+    fun mphToMps(mph: Float): Float = PhysicalUnitConversions.mphToMps(mph)
+    fun mpsToMph(mps: Float): Float = PhysicalUnitConversions.mpsToMph(mps)
+    fun mphToKnots(mph: Float): Float = PhysicalUnitConversions.mphToKnots(mph)
+    fun knotsToMph(knots: Float): Float = PhysicalUnitConversions.knotsToMph(knots)
+    fun mphToKmh(mph: Float): Float = PhysicalUnitConversions.mphToKmh(mph)
+    fun kmhToMph(kmh: Float): Float = PhysicalUnitConversions.kmhToMph(kmh)
 
     // Energy
-    const val JOULES_PER_FT_LB = 1.355818f
-    const val FT_LBS_PER_JOULE = 0.737562f
+    const val JOULES_PER_FT_LB = PhysicalUnitConversions.JOULES_PER_FT_LB
+    const val FT_LBS_PER_JOULE = PhysicalUnitConversions.FT_LBS_PER_JOULE
 
-    fun ftLbsToJoules(ftLbs: Float): Float = ftLbs * JOULES_PER_FT_LB
-    fun joulesToFtLbs(joules: Float): Float = joules * FT_LBS_PER_JOULE
+    fun ftLbsToJoules(ftLbs: Float): Float = PhysicalUnitConversions.ftLbsToJoules(ftLbs)
+    fun joulesToFtLbs(joules: Float): Float = PhysicalUnitConversions.joulesToFtLbs(joules)
 }
 

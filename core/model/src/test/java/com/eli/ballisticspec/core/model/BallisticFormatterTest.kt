@@ -122,4 +122,84 @@ class BallisticFormatterTest {
             }
         } finally { java.util.Locale.setDefault(original) }
     }
+
+    @Test fun matchesJvmStringFormatAndBigDecimalAcrossFiniteEdgeCases() {
+        val values = listOf(
+            0f, -0.0f,
+            0.001f, -0.001f,
+            0.005f, -0.005f,
+            0.015f, -0.015f,
+            0.025f, -0.025f,
+            0.125f, -0.125f,
+            0.375f, -0.375f,
+            0.625f, -0.625f,
+            0.875f, -0.875f,
+            0.099f, -0.099f,
+            0.995f, -0.995f,
+            5.23f, -5.23f,
+            Float.MAX_VALUE, -Float.MAX_VALUE,
+            Float.MIN_VALUE, -Float.MIN_VALUE
+        )
+        val steps = listOf(0.1f, 0.05f, 0.125f, 0.5f, 1.0f, 10.0f, 1.0E-4f, 1.25E-4f, 1.0E7f)
+        val originalLocale = java.util.Locale.getDefault()
+        try {
+            for (locale in listOf(java.util.Locale.US, java.util.Locale.GERMANY)) {
+                java.util.Locale.setDefault(locale)
+                for (value in values) {
+                    for (step in steps) {
+                        for (precision in HoldPrecision.entries) {
+                            val expectedRounded = if (precision == HoldPrecision.ROUNDED) {
+                                val clicks = value / step
+                                val quantized = if (clicks.isFinite()) kotlin.math.round(clicks) * step else Float.NaN
+                                if (quantized.isFinite()) quantized else null
+                            } else {
+                                value
+                            }
+                            if (expectedRounded == null) {
+                                for (style in HoldIndicatorStyle.entries) {
+                                    rejected { BallisticFormatter.formatElevation(value, style, precision, step) }
+                                    rejected { BallisticFormatter.formatWindage(value, style, precision, step) }
+                                }
+                                continue
+                            }
+                            val decimals = if (precision == HoldPrecision.ROUNDED) {
+                                java.math.BigDecimal(step.toString()).stripTrailingZeros().scale().coerceAtLeast(0)
+                            } else {
+                                2
+                            }
+                            val formatted = java.lang.String.format(
+                                java.util.Locale.US,
+                                "%.${decimals}f",
+                                kotlin.math.abs(expectedRounded)
+                            )
+                            for (style in HoldIndicatorStyle.entries) {
+                                val expectedElevation = when (style) {
+                                    HoldIndicatorStyle.ARROWS -> if (expectedRounded >= 0) "▲ $formatted" else "▼ $formatted"
+                                    HoldIndicatorStyle.LETTERS -> if (expectedRounded >= 0) "$formatted U" else "$formatted D"
+                                    HoldIndicatorStyle.PLUS_MINUS -> if (expectedRounded >= 0) "+$formatted" else "-$formatted"
+                                }
+                                val expectedWindage = when (style) {
+                                    HoldIndicatorStyle.ARROWS -> if (expectedRounded >= 0) "◄ $formatted" else "► $formatted"
+                                    HoldIndicatorStyle.LETTERS -> if (expectedRounded >= 0) "$formatted L" else "$formatted R"
+                                    HoldIndicatorStyle.PLUS_MINUS -> if (expectedRounded >= 0) "+$formatted" else "-$formatted"
+                                }
+                                assertEquals(
+                                    "elevation value=$value step=$step precision=$precision style=$style locale=$locale",
+                                    expectedElevation,
+                                    BallisticFormatter.formatElevation(value, style, precision, step)
+                                )
+                                assertEquals(
+                                    "windage value=$value step=$step precision=$precision style=$style locale=$locale",
+                                    expectedWindage,
+                                    BallisticFormatter.formatWindage(value, style, precision, step)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        } finally {
+            java.util.Locale.setDefault(originalLocale)
+        }
+    }
 }

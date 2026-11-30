@@ -1,8 +1,80 @@
 {
   "schema": 1,
   "comparison_base": "ee3472fa3e7d1fd210585428e0d73356d694676a",
-  "review": "Phases 01 through 06 share appearance models, localization, mutations, portable persistence and presentation, with host coverage for Android Settings navigation and Koin wiring.",
+  "review": "Phases 01 through 06 share appearance models, localization, mutations, portable persistence and presentation, with host coverage for Android Settings navigation and Koin wiring. Phase 09 includes the existing formatter extraction, general-purpose units and decimal formatting, normalized profile keys and recorded scoring totals.",
   "groups": [
+    {
+      "paths": [
+        "core/units/**",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticFormatter.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt",
+        "core/model/src/test/java/com/eli/ballisticspec/core/model/BallisticFormatterTest.kt"
+      ],
+      "reason": "Preserve Android and JVM callers of the existing formatter extraction and the portable physical units, decimals and profile title keys added to :core:units.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection",
+        "contract-review"
+      ],
+      "application": {
+        "rationale": "Retain the existing formatter's verification selection and verify physical unit values, fixed decimals and Unicode title-key parity independently.",
+        "named_tests": [
+          "BallisticFormatterCommonTest",
+          "BallisticFormatterTest",
+          "BallisticsEnumParsersTest",
+          "PhysicalUnitsContractTest",
+          "PortableDecimalFormatterParityTest",
+          "PortableDecimalFormatterJvmParityTest",
+          "UnicodeNfcParityTest",
+          "OfflineFirstUserSettingsPersistenceTest",
+          "SettingsViewModelTest",
+          "AppModuleKoinTest",
+          "AppModuleRuntimeGraphTest"
+        ],
+        "scenarios": [
+          "Compile :core:units commonMain metadata, Android main, Android host test, :core:model debug/test, and :app debug APK.",
+          "Resolve :core:units Android variants from :core:model and verify production and test module boundaries.",
+          "Verify exact JVM String.format(Locale.US, ...) and BigDecimal step-scale parity across finite edge cases and Locale.GERMANY."
+        ]
+      },
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticsModels.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/DataError.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/HitFactorModels.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/ProfileTitlePolicy.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/Result.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
+        "core/model/src/test/java/com/eli/ballisticspec/core/model/PortableFoundationsAndroidCompatibilityTest.kt",
+        "feature/hitfactor/domain/**"
+      ],
+      "reason": "Share basic physical conversions, generic result and data-error types, profile title keys, and recorded scoring totals while preserving Android entry points and persisted values.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection",
+        "contract-review"
+      ],
+      "application": {
+        "rationale": "Verify common and Android compatibility for portable numeric, scoring and profile normalization behavior.",
+        "named_tests": [
+          "HitFactorEngineContractTest",
+          "PortableFoundationsAndroidCompatibilityTest",
+          "ProfileTitlePolicyTest",
+          "ProfileNameUniquenessTest",
+          "ProfileNameMigrationTest"
+        ],
+        "scenarios": [
+          "Compile common metadata, Android main, and Android host tests with the pinned toolchain.",
+          "Check rounded decimals, existing score serialization, normalized title uniqueness and Room migrations.",
+          "Resolve the Android variant classpaths consumed by core:model."
+        ]
+      },
+      "deadline": "local"
+    },
     {
       "paths": [
         "feature/settings/presentation/**",
@@ -260,14 +332,19 @@
       "paths": [
         "llms.txt",
         "docs/agent-workflows.md",
+        "docs/architecture/ADR-001-mvi-architecture.md",
         "docs/architecture/mvi-architecture.md",
         "docs/architecture/data-layer.md",
+        "docs/architecture/unit-system.md",
+        "docs/features/favorites-profiles.md",
+        "docs/features/hit-factor.md",
         "docs/features/settings-prefs.md",
         ".agents/skills/data-layer/SKILL.md",
+        ".agents/skills/hit-factor/SKILL.md",
         ".agents/skills/mvi-architecture/SKILL.md",
         ".agents/skills/settings-prefs/SKILL.md"
       ],
-      "reason": "Record settings module ownership, the extracted language source, the Android string mappings, and the runner and graph checks.",
+      "reason": "Record settings and portable module ownership, current source locations, Android string mappings, and verification routes.",
       "checks": [
         "manual-review",
         "docs",

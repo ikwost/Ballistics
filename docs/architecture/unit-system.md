@@ -17,6 +17,9 @@ sources:
   - resource: ../../feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsViewModel.kt
   - id: unit-converter-util
     resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt
+  - resource: ../../core/units/src/commonMain/kotlin/com/eli/ballisticspec/core/model/PhysicalUnits.kt
+  - resource: ../../core/units/src/commonMain/kotlin/com/eli/ballisticspec/core/model/PhysicalUnitConversions.kt
+  - resource: ../../core/units/src/commonMain/kotlin/com/eli/ballisticspec/core/model/PortableDecimalFormatter.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/UnitConverterUtil.kt
 status: stable
 ---
@@ -28,6 +31,8 @@ Original four-dimension review: Git `7290a9d` (`2026-09-16`); added preferences 
 ## Physical unit preferences
 
 `UnitPreferences` defines 11 physical unit dimensions plus 4 reference/presentation preferences (wind reference, target designation, hold style, hold precision).[^unit-preferences-model] `APP-04` tracks compatibility and conversion acceptance across consumers.
+
+`:core:units` owns the shared distance, measurement, velocity, temperature, pressure, wind-speed, and energy models. The Android `UnitConverterUtil` delegates basic physical conversions and fixed-point decimal formatting to the shared code. Existing Android callers keep their APIs and unit tags.[^unit-converter-util]
 
 | Dimension / Field | Type & Options | Canonical Storage & Consumer Contract |
 | :--- | :--- | :--- |

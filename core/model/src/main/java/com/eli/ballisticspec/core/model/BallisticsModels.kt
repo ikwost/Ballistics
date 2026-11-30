@@ -15,25 +15,6 @@ enum class AnalysisMode {
 }
 
 /**
- * Supported measurement units for scale reference length
- */
-@Serializable
-enum class MeasurementUnit(val symbol: String) {
-    INCHES("in"),
-    CENTIMETERS("cm");
-
-    companion object {
-        fun fromValue(value: String): MeasurementUnit {
-            val normalized = value.trim().uppercase()
-            return when {
-                normalized == "CM" || normalized == "CENTIMETERS" || normalized.contains("CENTI") -> CENTIMETERS
-                else -> INCHES
-            }
-        }
-    }
-}
-
-/**
  * Optic Turret Increment for Alteration To Zero (ATZ) calculations
  */
 @Serializable
@@ -190,22 +171,6 @@ data class ShotGroup(
     val impacts: ImmutableList<BulletImpact> = persistentListOf(),
     val result: ShotGroupResult? = null
 )
-
-@Serializable
-enum class DistanceUnit(val symbol: String) {
-    YARDS("yd"),
-    METERS("m");
-
-    companion object {
-        fun fromValue(value: String): DistanceUnit {
-            val normalized = value.trim().uppercase()
-            return when {
-                normalized == "M" || normalized == "METERS" || normalized.contains("METER") -> METERS
-                else -> YARDS
-            }
-        }
-    }
-}
 
 /**
  * Target scale calibration metadata

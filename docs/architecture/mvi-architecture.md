@@ -11,7 +11,7 @@ sources:
   - resource: ../../app/src/main/java/com/eli/ballisticspec/MainActivityViewModel.kt
   - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperHudScreen.kt
   - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt
-  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/Result.kt
+  - resource: ../../core/units/src/commonMain/kotlin/com/eli/ballisticspec/core/model/Result.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/repository/ImageAcquisitionRepository.kt
   - resource: ../../core/preferences-domain/build.gradle.kts
   - resource: ../../core/preferences-domain/src/commonMain/kotlin/com/eli/ballisticspec/core/preferences/domain/AppearancePreferencesRepository.kt

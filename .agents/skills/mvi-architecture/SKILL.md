@@ -5,7 +5,7 @@ description: Use when creating or changing a ViewModel, UiState/UiAction contrac
 
 # mvi-architecture
 
-Modules: :feature:*:impl (ViewModels, feature Koin modules), :core:domain (use cases, repository interfaces), :core:model (`Result<D,E>`), :core:ui (shared state helpers), :app (Koin assembly)
+Modules: :feature:*:impl (ViewModels, feature Koin modules), :core:domain (use cases, repository interfaces), :core:model (Android models), :core:units (`Result<D,E>`), :core:ui (shared state helpers), :app (Koin assembly)
 Implementation package: com.eli.ballisticspec. API package names may differ; module ownership defines boundaries.
 
 Portable appearance commands, results and the repository port belong to `:core:preferences-domain`. Android owns Koin registration when it consumes those contracts.
@@ -16,7 +16,7 @@ Read the [OKF contract](../../../docs/architecture/mvi-architecture.md) and [age
 
 - Koin assembly: [AppModule.kt](../../../app/src/main/java/com/eli/ballisticspec/AppModule.kt) includes data, domain ([DomainModule.kt](../../../app/src/main/java/com/eli/ballisticspec/di/DomainModule.kt)), and seven feature modules (`feature/*/impl/.../di/*FeatureModule.kt`). Koin DSL plus Koin compiler plugin.
 - Compact reference ViewModel: [BallisticTableViewModel.kt](../../../feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableViewModel.kt).
-- Result type: [Result.kt](../../../core/model/src/main/java/com/eli/ballisticspec/core/model/Result.kt). Consumable UI messages: [UiMessageManager.kt](../../../core/ui/src/main/java/com/eli/ballisticspec/core/ui/UiMessageManager.kt).
+- Result type: [Result.kt](../../../core/units/src/commonMain/kotlin/com/eli/ballisticspec/core/model/Result.kt). Consumable UI messages: [UiMessageManager.kt](../../../core/ui/src/main/java/com/eli/ballisticspec/core/ui/UiMessageManager.kt).
 
 ## Action constraints
 

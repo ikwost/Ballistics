@@ -1,16 +1,7 @@
 package com.eli.ballisticspec.core.model
 
 import kotlinx.serialization.Serializable
-
-@Serializable
-enum class ScoringPowerFactor {
-    MAJOR,
-    MINOR
-}
-
-// The existing score API exposes Int totals. Cap only their presentation values;
-// calculate points and ratios from Long intermediates before narrowing.
-private fun Long.toScoreInt(): Int = coerceIn(0L, Int.MAX_VALUE.toLong()).toInt()
+import kotlinx.serialization.Transient
 
 @Serializable
 data class HitFactorScore(
@@ -23,68 +14,55 @@ data class HitFactorScore(
     val procedurals: Int = 0,
     val stageTimeSeconds: Double = 0.0
 ) {
+    @Transient
+    private val totals = HitFactorTotals(
+        powerFactor, aHits, cHits, dHits, misses, noShoots, procedurals, stageTimeSeconds
+    )
+
     val aPointsLong: Long
-        get() = aHits.toLong().coerceAtLeast(0L) * 5L
+        get() = totals.aPointsLong
 
     val cPointsLong: Long
-        get() = cHits.toLong().coerceAtLeast(0L) * (if (powerFactor == ScoringPowerFactor.MAJOR) 4L else 3L)
+        get() = totals.cPointsLong
 
     val dPointsLong: Long
-        get() = dHits.toLong().coerceAtLeast(0L) * (if (powerFactor == ScoringPowerFactor.MAJOR) 2L else 1L)
+        get() = totals.dPointsLong
 
     val missPenaltiesLong: Long
-        get() = misses.toLong().coerceAtLeast(0L) * 10L
+        get() = totals.missPenaltiesLong
 
     val noShootPenaltiesLong: Long
-        get() = noShoots.toLong().coerceAtLeast(0L) * 10L
+        get() = totals.noShootPenaltiesLong
 
     val proceduralPenaltiesLong: Long
-        get() = procedurals.toLong().coerceAtLeast(0L) * 10L
-
-    private val totalHitsLong: Long
-        get() = aHits.toLong().coerceAtLeast(0L) + cHits.toLong().coerceAtLeast(0L) + dHits.toLong().coerceAtLeast(0L)
-
-    private val totalShotsLong: Long
-        get() = totalHitsLong + misses.toLong().coerceAtLeast(0L)
-
-    private val grossPointsLong: Long
-        get() = aPointsLong + cPointsLong + dPointsLong
-
-    private val totalPenaltiesLong: Long
-        get() = missPenaltiesLong + noShootPenaltiesLong + proceduralPenaltiesLong
-
-    private val rawPointsLong: Long
-        get() = maxOf(0L, grossPointsLong - totalPenaltiesLong)
-
-    private val maxPossiblePointsLong: Long
-        get() = totalShotsLong * 5L
+        get() = totals.proceduralPenaltiesLong
 
     val totalHits: Int
-        get() = totalHitsLong.toScoreInt()
+        get() = totals.totalHits
 
     val totalShots: Int
-        get() = totalShotsLong.toScoreInt()
+        get() = totals.totalShots
 
     val grossPoints: Int
-        get() = grossPointsLong.toScoreInt()
+        get() = totals.grossPoints
 
     val totalPenalties: Int
-        get() = totalPenaltiesLong.toScoreInt()
+        get() = totals.totalPenalties
 
     val rawPoints: Int
-        get() = rawPointsLong.toScoreInt()
+        get() = totals.rawPoints
 
     val maxPossiblePoints: Int
-        get() = maxPossiblePointsLong.toScoreInt()
+        get() = totals.maxPossiblePoints
 
     val hitFactor: Double
-        get() = if (stageTimeSeconds.isFinite() && stageTimeSeconds >= 0.01) rawPointsLong / stageTimeSeconds else 0.0
+        get() = totals.hitFactor
 
     val accuracyPercentage: Double
-        get() = if (totalShotsLong > 0L) (totalHitsLong.toDouble() / totalShotsLong) * 100.0 else 0.0
+        get() = totals.accuracyPercentage
 
     val pointsPercentage: Double
-        get() = if (maxPossiblePointsLong > 0L) (rawPointsLong.toDouble() / maxPossiblePointsLong) * 100.0 else 0.0
+        get() = totals.pointsPercentage
 
     val cToABreakEvenTimeSeconds: Double
         get() {

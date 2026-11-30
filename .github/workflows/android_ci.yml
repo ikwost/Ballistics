@@ -108,6 +108,12 @@ jobs:
         shell: bash
         run: >-
           ./gradlew :app:compileDebugKotlin compileDebugUnitTestKotlin
+          :core:units:compileCommonMainKotlinMetadata
+          :core:units:compileAndroidMain
+          :core:units:compileAndroidHostTest
+          :feature:hitfactor:domain:compileCommonMainKotlinMetadata
+          :feature:hitfactor:domain:compileAndroidMain
+          :feature:hitfactor:domain:compileAndroidHostTest
           :core:preferences-model:compileCommonMainKotlinMetadata
           :core:preferences-model:compileAndroidMain
           :core:preferences-model:compileAndroidHostTest
@@ -142,6 +148,34 @@ jobs:
               --tests com.eli.ballisticspec.util.AllLanguagesStringParityTest \
               --tests com.eli.ballisticspec.ui.sniper.WezTranslatedSummaryRenderingTest \
             --console=plain
+
+      - name: Run and verify portable hold formatter host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:units
+          -Class com.eli.ballisticspec.core.model.BallisticFormatterCommonTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify portable numeric and profile-key host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: |
+          $suites = @('PortableDecimalFormatterParityTest', 'PortableDecimalFormatterJvmParityTest',
+            'UnicodeNfcParityTest', 'PhysicalUnitsContractTest')
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module :core:units -Class "com.eli.ballisticspec.core.model.$suite" `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Run and verify the recorded scoring host test
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :feature:hitfactor:domain
+          -Class com.eli.ballisticspec.domain.usecase.HitFactorEngineContractTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
       - name: Run and verify the shared settings model host tests
         id: kmp_host_tests

@@ -38,12 +38,14 @@ gradle.projectsEvaluated {
     def kmpRecords = java.util.Collections.synchronizedList([])
     def requireAppleGraphs = gradle.rootProject.findProperty('requireAppleGraphs') == 'true'
     def androidKmpConsumers = [
-        ':core:model': ':core:preferences-model',
+        ':core:model': [':core:preferences-model', ':core:units', ':feature:hitfactor:domain'],
         ':app': ':core:preferences-model',
         ':core:data': ':core:preferences-domain',
         ':feature:settings:impl': ':feature:settings:presentation'
     ]
     def kmpAndroidLibraries = [
+        ':core:units': [required: null, allowed: [':core:units']],
+        ':feature:hitfactor:domain': [required: null, allowed: [':feature:hitfactor:domain']],
         ':core:preferences-model': [required: null, allowed: [':core:preferences-model']],
         ':core:preferences-domain': [required: ':core:preferences-model',
             allowed: [':core:preferences-domain', ':core:preferences-model']],
@@ -111,7 +113,7 @@ gradle.projectsEvaluated {
         })
     }
     if (requireAppleGraphs) {
-        (androidKmpConsumers.values() + kmpAndroidLibraries.keySet()).unique().each { path ->
+        (androidKmpConsumers.values().flatten() + kmpAndroidLibraries.keySet()).unique().each { path ->
             def producer = gradle.rootProject.project(path)
             kmpOwnedChecks.add(producer.tasks.register('verifyKmpAppleVariants') {
                 group = 'verification'

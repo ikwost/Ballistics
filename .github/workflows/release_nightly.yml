@@ -143,6 +143,34 @@ jobs:
         shell: bash
         run: ./gradlew -PciExcludeQuarantined=true testDebugUnitTest --continue --console=plain
 
+      - name: Run and verify portable hold formatter host tests
+        if: always()
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:units
+          -Class com.eli.ballisticspec.core.model.BallisticFormatterCommonTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify portable numeric and profile-key host tests
+        if: always()
+        shell: pwsh
+        run: |
+          $suites = @('PortableDecimalFormatterParityTest', 'PortableDecimalFormatterJvmParityTest',
+            'UnicodeNfcParityTest', 'PhysicalUnitsContractTest')
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module :core:units -Class "com.eli.ballisticspec.core.model.$suite" `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Run and verify the recorded scoring host test
+        if: always()
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :feature:hitfactor:domain
+          -Class com.eli.ballisticspec.domain.usecase.HitFactorEngineContractTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
       - name: Run and verify the shared settings model host tests
         if: always()
         shell: pwsh
