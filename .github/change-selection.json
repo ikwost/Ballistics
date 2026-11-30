@@ -1,8 +1,44 @@
 {
   "schema": 1,
   "comparison_base": "ee3472fa3e7d1fd210585428e0d73356d694676a",
-  "review": "Phases 01 through 06 share appearance models, localization, mutations, portable persistence and presentation, with host coverage for Android Settings navigation and Koin wiring. Phase 09 includes the existing formatter extraction, general-purpose units and decimal formatting, normalized profile keys and recorded scoring totals. Phase 10 adds :core:ballistics-math Gradle tooling, generic KMP test resource/cancellation utilities, and standalone PointF geometry while keeping solver and WEZ engines in their current modules.",
+  "review": "Phases 01 through 06 share appearance models, localization, mutations, portable persistence and presentation, with host coverage for Android Settings navigation and Koin wiring. Phase 09 includes the existing formatter extraction, general-purpose units and decimal formatting, normalized profile keys and recorded scoring totals. The owner-approved Phase 10 checkpoint records shared PointF and generic KMP test tooling, with the original gates still open. Phase 11 adds independent SQLite, HTTP and compression infrastructure and the shared image acquisition port.",
   "groups": [
+    {
+      "paths": [
+        "core/database/**",
+        "core/network/**",
+        "core/hardware-ports/**",
+        "core/domain/src/main/java/com/eli/ballisticspec/domain/repository/ImageAcquisitionRepository.kt"
+      ],
+      "reason": "Share generic SQLite foreign-key enforcement, HTTP transport and bounded GZIP decoding, and retain the image-acquisition contract across source sets.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection",
+        "contract-review"
+      ],
+      "application": {
+        "rationale": "Verify independent shared infrastructure on Android host targets and preserve the existing Android bindings, database exports and localization.",
+        "named_tests": [
+          "ForeignKeysEnforcingDriverTest",
+          "GzipCodecTest",
+          "TransportClientTest",
+          "ImageAcquisitionRepositoryTest",
+          "AppModuleKoinTest",
+          "AppModuleRuntimeGraphTest",
+          "AllLanguagesStringParityTest",
+          "TargetDatabaseMigrationTest",
+          "ProfileNameMigrationTest"
+        ],
+        "scenarios": [
+          "Compile common metadata and Android source sets for the three infrastructure modules.",
+          "Verify per-connection SQLite foreign-key enforcement against a temporary synthetic database.",
+          "Verify request timeout and cancellation on Ktor MockEngine and GZIP output limits with synthetic bytes.",
+          "Inspect resolved Android variants and exclude all four data modules from production feature classpaths."
+        ]
+      },
+      "deadline": "local"
+    },
     {
       "paths": [
         "core/ballistics-math/**",

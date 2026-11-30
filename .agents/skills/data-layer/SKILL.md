@@ -20,6 +20,8 @@ Read the [OKF contract](../../../docs/architecture/data-layer.md) and [agent wor
 ## Action constraints
 
 - Keep conventional Android repository interfaces in `:core:domain` and their implementations in `:core:data`. The shared appearance contract belongs to `:core:preferences-domain`.
+- The shared [image acquisition port](../../../core/hardware-ports/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/ImageAcquisitionRepository.kt) owns URI-string contracts. Android retains the URI and file implementation.
+- Verify that production feature classpaths exclude `:core:data`, `:core:database`, `:core:network`, and `:core:preferences-data` with `verify_module_boundaries.ps1`.
 - Inject `named("IoDispatcher")` / `named("DefaultDispatcher")`; do not consume unqualified `CoroutineDispatcher` binding in new code.
 - Schema 12 is the first preserved baseline. Zero-user development databases 1-11 are disposable; only those source versions permit destructive recreation. Do not extend allowlist automatically when bumping schema. New versions require explicit migrations and baseline-to-next recovery tests.
 - `TargetDao` keeps explicit ID lookup plus `INSERT` and `UPDATE` with `OnConflictStrategy.ABORT`; never use `@Upsert` or `REPLACE` (`REPLACE` cascade-deletes referencing timer rows, and `@Upsert` can swallow secondary `normalizedProfileTitle` uniqueness collisions).

@@ -29,6 +29,7 @@ kotlin {
 dependencies {
     implementation(project(":core:model"))
     api(project(":core:ballistics-math"))
+    api(project(":core:hardware-ports"))
     implementation(libs.kotlinx.collections.immutable)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.core)

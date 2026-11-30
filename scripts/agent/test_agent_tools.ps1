@@ -232,6 +232,15 @@ try {
     Assert-AgentCheck ($ballisticsHostPlan.Task -eq ':core:ballistics-math:testAndroidHostTest') 'Declared ballistics-math common test routes to the Android host'
     $ballisticsApplePlan=Get-AgentTestPlan $root ':core:ballistics-math' $ballisticsTest 'apple' -Device '11111111-2222-3333-4444-555555555555'
     Assert-AgentCheck ($ballisticsApplePlan.Task -eq ':core:ballistics-math:iosSimulatorArm64Test' -and $ballisticsApplePlan.Arguments -contains '--device') 'Apple plan names the ballistics-math simulator target and device'
+    foreach ($suite in @(
+        @{Module=':core:database'; Class='com.eli.ballisticspec.core.database.ForeignKeysEnforcingDriverTest'}
+        @{Module=':core:network'; Class='com.eli.ballisticspec.core.network.GzipCodecTest'}
+        @{Module=':core:network'; Class='com.eli.ballisticspec.core.network.TransportClientTest'}
+        @{Module=':core:hardware-ports'; Class='com.eli.ballisticspec.domain.repository.ImageAcquisitionRepositoryTest'}
+    )) {
+        $infrastructurePlan = Get-AgentTestPlan $root $suite.Module $suite.Class 'unit'
+        Assert-AgentCheck ($infrastructurePlan.Task -eq "$($suite.Module):testAndroidHostTest" -and $infrastructurePlan.Arguments -contains $suite.Class) "Host plan routes $($suite.Class) to its declared module"
+    }
     foreach ($negative in @(
         @{Module=':core:preferences-model'; Class='com.eli.ballisticspec.core.model.MissingTest'; Kind='unit'}
         @{Module=':core:preferences-model'; Class=$commonTest; Kind='instrumentation'}

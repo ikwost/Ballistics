@@ -72,6 +72,24 @@ try {
     if (($output -join [Environment]::NewLine) -notmatch $taskPattern) { throw "Fresh Gradle task execution not observed: $($spec.Task)" }
     if ($ExpectedCase.Count -eq 0 -and -not $spec.MethodPattern) {
         $contracts = @{
+            ':core:database' = @{
+                Class = 'com.eli.ballisticspec.core.database.ForeignKeysEnforcingDriverTest'
+                Methods = @('cascadeDeleteWorksAcrossIndependentConnections', 'closesConnectionAndPreservesInitializationFailure')
+            }
+            ':core:network' = @(
+                @{
+                    Class = 'com.eli.ballisticspec.core.network.GzipCodecTest'
+                    Methods = @('roundTripsEmptyAndMultiChunkDataAtTheExactLimit', 'rejectsTruncatedDataAndEnforcesTheLimit')
+                }
+                @{
+                    Class = 'com.eli.ballisticspec.core.network.TransportClientTest'
+                    Methods = @('propagatesCallerCancellationToTheMockRequest', 'boundsMockRequestsWithTheSharedRequestTimeoutPlugin')
+                }
+            )
+            ':core:hardware-ports' = @{
+                Class = 'com.eli.ballisticspec.domain.repository.ImageAcquisitionRepositoryTest'
+                Methods = @('cameraTempImageKeepsFileAndCaptureIdentitiesSeparate', 'portAllowsUnavailableCameraCapture')
+            }
             ':core:units' = @{
                 Class = 'com.eli.ballisticspec.core.model.BallisticFormatterCommonTest'
                 Methods = @(
@@ -126,9 +144,11 @@ try {
                     'cancellationBeforeCommitDoesNotQueueAnErrorOrBlockTheNextWrite')
             }
         }
-        $contract = $contracts[$spec.Module]
-        if ($contract -and $spec.ClassPattern -in @($contract.Class, ($contract.Class.Split('.')[-1]))) {
-            $ExpectedCase = @($contract.Methods | ForEach-Object { "$($contract.Class).$_" })
+        foreach ($contract in $contracts[$spec.Module]) {
+            if ($spec.ClassPattern -in @($contract.Class, ($contract.Class.Split('.')[-1]))) {
+                $ExpectedCase = @($contract.Methods | ForEach-Object { "$($contract.Class).$_" })
+                break
+            }
         }
     }
     $report = Get-AgentTestReport $reportPath $started $spec $ExpectedCase

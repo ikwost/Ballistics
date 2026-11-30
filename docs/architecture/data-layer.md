@@ -13,7 +13,10 @@ sources:
   - resource: ../../core/preferences-data/src/commonMain/kotlin/com/eli/ballisticspec/core/preferences/data/AppearancePreferencesSerializer.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/DefaultActiveSessionRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/entity/SectorEntities.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/repository/ImageAcquisitionRepository.kt
+  - resource: ../../core/hardware-ports/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/ImageAcquisitionRepository.kt
+  - resource: ../../core/database/src/commonMain/kotlin/com/eli/ballisticspec/core/database/ForeignKeysEnforcingDriver.kt
+  - resource: ../../core/network/src/commonMain/kotlin/com/eli/ballisticspec/core/network/TransportClient.kt
+  - resource: ../../core/network/src/commonMain/kotlin/com/eli/ballisticspec/core/network/GzipCodec.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/repository/ImageFileRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/AndroidImageAcquisitionRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/util/TargetImageFileHelper.kt
@@ -37,6 +40,7 @@ status: stable
   - **Stored Units & Inspection:** Entities retain yards, inches, grains, and legacy velocity metadata—never reinterpret old records as SI ([unit contract](unit-system.md), [settings](../features/settings-prefs.md), `APP-02`/`APP-03`). Always inspect device DBs via consistent snapshots (`query_db.ps1`), as copying a live main SQLite file alone omits journal/WAL state.
 - **Active Session Lifetime (`APP-01`):** `DefaultActiveSessionRepository` is a Koin singleton holding process-local calibration in `MutableStateFlow`, while `TargetDomainStateHolder` owns groups/image state in the [Target Analysis](../features/target-analysis.md) ViewModel (only a transient UI subset uses `SavedStateHandle`). ViewModel retention, recreation, and OS process death have distinct recovery outcomes, and saving a target summary does not reset the active session ([requirements register](implementation-status.md)).
 - **Domain Interfaces, Hardware Bindings & Image Acquisition (`APP-17`):**
+  - Independent KMP infrastructure provides per-connection SQLite foreign-key enforcement in `:core:database`, caller-owned HTTP clients and bounded GZIP decoding in `:core:network`, and the image acquisition port in `:core:hardware-ports`. The Android `:core:data` database and network bindings retain their existing implementations.
   - Conventional Android repository interfaces live in `core/domain` and implementations in `core/data` (verified by [verify_module_boundaries.ps1](../../scripts/agent/verify_module_boundaries.ps1)). `DataModule` binds named `IoDispatcher` and `DefaultDispatcher` (plus a legacy unqualified IO `CoroutineDispatcher`) and registers lazy singleton Android sensor, Open-Meteo weather, and BLE (`ApplicationScope`) repositories that do not start collection/scanning/network calls on resolution.[^data-module-di]
   - `ImageAcquisitionRepository` uses URI strings and nullable `CameraTempImage` (separate file and capture URI strings); `AndroidImageAcquisitionRepository` delegates `TargetImageFileHelper` (preserving stream/descriptor/asset/file fallback order, prefixes, original URI on empty/unreadable input, and nullable camera failure, distinct from `ImageFileRepository` deletion policy). POSIX path handling in AndroidX `FileProvider` prevents real provider mapping in Windows host tests.
 

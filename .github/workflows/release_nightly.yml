@@ -186,6 +186,22 @@ jobs:
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
 
+      - name: Run and verify independent infrastructure host tests
+        if: always()
+        shell: pwsh
+        run: |
+          $suites = @(
+            @{ Module = ':core:database'; Class = 'com.eli.ballisticspec.core.database.ForeignKeysEnforcingDriverTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.GzipCodecTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.TransportClientTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.repository.ImageAcquisitionRepositoryTest' }
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module $suite.Module -Class $suite.Class `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
       - name: Run and verify the shared settings model host tests
         if: always()
         shell: pwsh
