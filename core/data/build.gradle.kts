@@ -32,8 +32,22 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
+val migrationFixtureDir = providers.environmentVariable("KMP_MIGRATION_FIXTURE_DIR")
+    .orElse(providers.systemProperty("kmp.migration.fixtureDir"))
+tasks.withType<Test>().configureEach {
+    val fixtureDir = migrationFixtureDir.orNull
+    if (fixtureDir.isNullOrBlank()) {
+        // The process-global production DataStore delegate requires a fresh, explicitly selected worker.
+        exclude("**/ProductionSettingsMigration*Test.class")
+    } else {
+        systemProperty("kmp.migration.fixtureDir", fixtureDir)
+    }
+}
+
 dependencies {
     implementation(project(":core:model"))
+    implementation(project(":core:preferences-model"))
+    implementation(project(":core:preferences-domain"))
     implementation(project(":core:common"))
     implementation(project(":core:domain"))
 

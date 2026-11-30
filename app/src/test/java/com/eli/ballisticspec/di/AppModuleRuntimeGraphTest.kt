@@ -1,5 +1,7 @@
 package com.eli.ballisticspec.di
 
+import com.eli.ballisticspec.core.preferences.domain.AppearancePreferencesRepository
+
 import org.koin.android.ext.koin.androidContext
 import io.mockk.*
 import android.content.Context
@@ -220,6 +222,10 @@ class AppModuleRuntimeGraphTest {
             scope = graph.koin.get(named("ApplicationScope"))
             val scopeJob = requireNotNull(scope.coroutineContext[Job])
             assertTrue(scopeJob.children.none())
+            val appearance = graph.koin.get<AppearancePreferencesRepository>()
+            assertSame(appearance, graph.koin.get<AppearancePreferencesRepository>())
+            assertEquals("com.eli.ballisticspec.data.repository.AndroidAppearancePreferencesRepository",
+                appearance.javaClass.name)
             graph.koin.get<com.eli.ballisticspec.domain.sensor.DeviceSensorRepository>()
             graph.koin.get<com.eli.ballisticspec.domain.repository.WeatherRepository>()
             val ble = graph.koin.get<com.eli.ballisticspec.domain.ble.BlePeripheralRepository>()

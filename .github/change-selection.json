@@ -1,8 +1,50 @@
 {
   "schema": 1,
   "comparison_base": "ee3472fa3e7d1fd210585428e0d73356d694676a",
-  "review": "Phases 01 through 03 portable settings models, localization and appearance mutations, with named test execution and Gradle graph checks.",
+  "review": "Phases 01 through 04 share appearance models, localization, mutations and portable persistence, with named tests and Gradle graph checks.",
   "groups": [
+    {
+      "paths": [
+        "core/preferences-data/**",
+        "core/data/build.gradle.kts",
+        "core/data/src/main/java/com/eli/ballisticspec/data/di/DataModule.kt",
+        "core/data/src/main/java/com/eli/ballisticspec/data/repository/AndroidAppearancePreferencesRepository.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/AndroidAppearancePreferencesRepositoryTest.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/ProductionSettingsMigration*.kt",
+        "app/build.gradle.kts",
+        "app/src/test/java/com/eli/ballisticspec/di/AppModuleRuntimeGraphTest.kt"
+      ],
+      "reason": "Keep the Android full-record writer and add a passive appearance adapter and independent portable DataStore file.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection",
+        "contract-review"
+      ],
+      "application": {
+        "rationale": "Verify field-level updates, preserved record bytes, reopen, read and write failures, cancellation, and unchanged Android Room schemas.",
+        "named_tests": [
+          "AppearancePreferencesPersistenceTest",
+          "AndroidAppearancePreferencesRepositoryTest",
+          "ProductionSettingsMigrationLegacyOnlyTest",
+          "ProductionSettingsMigrationLegacyUninitializedTest",
+          "ProductionSettingsMigrationLegacyUnorderedTest",
+          "ProductionSettingsMigrationFirstOpenTest",
+          "ProductionSettingsMigrationSecondOpenTest",
+          "OfflineFirstUserSettingsPersistenceTest",
+          "OfflineFirstUserSettingsRepositoryTest",
+          "TargetDatabaseMigrationTest",
+          "ProfileNameMigrationTest",
+          "AppModuleRuntimeGraphTest"
+        ],
+        "scenarios": [
+          "Compile common metadata and Android main and host test sources, and resolve Android DataStore and Okio variants.",
+          "Run initialized and uninitialized legacy migration sequences in distinct JVMs on the reference and candidate with hash-verified snapshots.",
+          "Compare all exported Room schema paths and bytes with the pinned reference."
+        ]
+      },
+      "deadline": "local"
+    },
     {
       "paths": [
         "core/preferences-domain/**"
@@ -155,7 +197,9 @@
         "llms.txt",
         "docs/agent-workflows.md",
         "docs/architecture/mvi-architecture.md",
+        "docs/architecture/data-layer.md",
         "docs/features/settings-prefs.md",
+        ".agents/skills/data-layer/SKILL.md",
         ".agents/skills/mvi-architecture/SKILL.md",
         ".agents/skills/settings-prefs/SKILL.md"
       ],

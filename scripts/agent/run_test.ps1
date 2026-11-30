@@ -89,6 +89,16 @@ try {
                     'equalChoiceCompletesWithoutAnotherEmission', 'observerFailureDoesNotParticipateInMutation',
                     'fatalErrorEscapesWithoutChangingTheRecord')
             }
+            ':core:preferences-data' = @{
+                Class = 'com.eli.ballisticspec.core.preferences.data.AppearancePreferencesPersistenceTest'
+                Methods = @(
+                    'missingFileDefaultsAndIndependentUpdatesSurviveReopen',
+                    'successfulV1MutationPreservesAdditiveMembersAfterReopen',
+                    'futureVersionRejectsWriteAndPreservesBytes',
+                    'malformedFilesRejectReadsAndWritesWithoutReplacingBytes',
+                    'readFailureIsRetryableWithoutChangingOriginalBytes',
+                    'serializerPropagatesCancellationFromReading')
+            }
         }
         $contract = $contracts[$spec.Module]
         if ($contract -and $spec.ClassPattern -in @($contract.Class, ($contract.Class.Split('.')[-1]))) {

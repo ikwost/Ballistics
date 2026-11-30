@@ -40,12 +40,15 @@ gradle.projectsEvaluated {
     def androidKmpConsumers = [
         ':core:model': ':core:preferences-model',
         ':app': ':core:preferences-model',
+        ':core:data': ':core:preferences-domain',
         ':feature:settings:impl': ':core:localization'
     ]
     def kmpAndroidLibraries = [
         ':core:preferences-model': [required: null, allowed: [':core:preferences-model']],
         ':core:preferences-domain': [required: ':core:preferences-model',
-            allowed: [':core:preferences-domain', ':core:preferences-model']]
+            allowed: [':core:preferences-domain', ':core:preferences-model']],
+        ':core:preferences-data': [required: ':core:preferences-domain',
+            allowed: [':core:preferences-data', ':core:preferences-domain', ':core:preferences-model']]
     ]
     def inspectKmp = { owner, configuration, String target, String requiredProject, List allowedProjects ->
         if (!configuration.canBeResolved) {
