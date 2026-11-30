@@ -1,8 +1,32 @@
 {
   "schema": 1,
   "comparison_base": "ee3472fa3e7d1fd210585428e0d73356d694676a",
-  "review": "Phases 01 through 04 share appearance models, localization, mutations and portable persistence, with named tests and Gradle graph checks.",
+  "review": "Phases 01 through 05 share appearance models, localization, mutations and portable persistence, with host coverage for Android Settings navigation.",
   "groups": [
+    {
+      "paths": [
+        "app/src/test/java/com/eli/ballisticspec/MainActivityLaunchRoutingTest.kt"
+      ],
+      "reason": "Cover existing Android Settings deep links and saved back-stack behavior on the host.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection"
+      ],
+      "application": {
+        "rationale": "Verify the ready Settings screen, configured root fallback, and back navigation across cold and warm entry.",
+        "named_tests": [
+          "MainActivityLaunchRoutingTest",
+          "MainActivityViewModelTest"
+        ],
+        "scenarios": [
+          "Open the Settings link cold and distinguish app bar Back from System Back.",
+          "Open an unknown link cold and verify the configured Favorites root.",
+          "Deliver warm Settings, unknown and repeated links, recreate the activity and press Back once to return to Favorites."
+        ]
+      },
+      "deadline": "local"
+    },
     {
       "paths": [
         "core/preferences-data/**",

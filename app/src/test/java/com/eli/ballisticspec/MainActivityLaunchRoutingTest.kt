@@ -238,6 +238,89 @@ class MainActivityLaunchRoutingTest {
     }
 
     @Test
+    fun coldSettingsLinkStartsWithSingleSettingsEntry() {
+        fakeRepo.emit(UserSettings(startScreen = AppStartScreen.FAVORITES))
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("app://settings"))
+        val controller = Robolectric.buildActivity(MainActivity::class.java, intent).setup()
+        try {
+            settle()
+            assertSettingsReady()
+
+            composeRule.onNodeWithContentDescription(context.getString(R.string.cd_navigate_back))
+                .assertIsDisplayed()
+                .performClick()
+            settle()
+            assertSettingsReady()
+            assertFalse(controller.get().isFinishing)
+
+            controller.get().onBackPressedDispatcher.onBackPressed()
+            settle()
+            assertTrue("System Back should finish Settings opened as the only entry", controller.get().isFinishing)
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
+    @Test
+    fun unknownColdLinkUsesConfiguredRoot() {
+        fakeRepo.emit(UserSettings(startScreen = AppStartScreen.FAVORITES))
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("app://unknown"))
+        val controller = Robolectric.buildActivity(MainActivity::class.java, intent).setup()
+        try {
+            settle()
+            assertScreenDisplayed(R.string.favorites_title)
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
+    @Test
+    fun warmSettingsLinkThenBackReturnsToConfiguredRoot() {
+        fakeRepo.emit(UserSettings(startScreen = AppStartScreen.FAVORITES))
+        val launcherIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        val controller = Robolectric.buildActivity(MainActivity::class.java, launcherIntent).setup()
+        try {
+            settle()
+            assertScreenDisplayed(R.string.favorites_title)
+            val initialActivity = controller.get()
+
+            val settingsUri = Uri.parse("app://settings/")
+            controller.newIntent(Intent(Intent.ACTION_VIEW, settingsUri))
+            settle()
+            assertSettingsReady()
+            assertTrue("The warm link should reuse the activity", controller.get() === initialActivity)
+
+            controller.newIntent(Intent(Intent.ACTION_VIEW, Uri.parse("app://unknown")))
+            settle()
+            assertSettingsReady()
+
+            controller.newIntent(Intent(Intent.ACTION_VIEW, settingsUri))
+            settle()
+            assertSettingsReady()
+            assertEquals(settingsUri, initialActivity.intent.data)
+
+            controller.recreate()
+            settle()
+            assertTrue("Recreation should replace the activity", controller.get() !== initialActivity)
+            assertSettingsReady()
+
+            controller.get().onBackPressedDispatcher.onBackPressed()
+            settle()
+            assertScreenDisplayed(R.string.favorites_title)
+            composeRule.onNodeWithContentDescription(context.getString(R.string.cd_open_side_menu))
+                .assertIsDisplayed()
+            assertFalse(controller.get().isFinishing)
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
+    private fun assertSettingsReady() {
+        assertScreenDisplayed(R.string.settings_title)
+        assertScreenDisplayed(R.string.theme_mode_label)
+    }
+
+    @Test
     fun keepScreenOnFlag_appliesInForeground_clearsOnPause_reappliesOnResume_andSurvivesSniperModeExit() {
         fakeRepo.emit(UserSettings(keepScreenOn = false, startScreen = AppStartScreen.TARGET_ANALYSIS))
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
