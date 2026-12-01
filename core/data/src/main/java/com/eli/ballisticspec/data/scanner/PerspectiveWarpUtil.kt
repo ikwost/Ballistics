@@ -12,7 +12,7 @@ import android.net.Uri
 import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
 import androidx.exifinterface.media.ExifInterface
-import com.eli.ballisticspec.core.model.PointF
+import com.eli.ballisticspec.domain.geometry.PerspectiveQuadMath
 import com.eli.ballisticspec.domain.scanner.PerspectiveQuad
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -33,35 +33,9 @@ internal data class PerspectiveWarpPlan(
 
 object PerspectiveWarpUtil {
 
-    private fun requireOrderedConvexQuad(quad: PerspectiveQuad) {
-        val tl = quad.topLeft
-        val tr = quad.topRight
-        val br = quad.bottomRight
-        val bl = quad.bottomLeft
-        require(
-            tl.x.isFinite() && tl.y.isFinite() &&
-                tr.x.isFinite() && tr.y.isFinite() &&
-                br.x.isFinite() && br.y.isFinite() &&
-                bl.x.isFinite() && bl.y.isFinite()
-        ) { "Crop corners must be finite" }
-
-        val tlX = tl.x.toDouble(); val tlY = tl.y.toDouble()
-        val trX = tr.x.toDouble(); val trY = tr.y.toDouble()
-        val brX = br.x.toDouble(); val brY = br.y.toDouble()
-        val blX = bl.x.toDouble(); val blY = bl.y.toDouble()
-
-        val c0 = (trX - tlX) * (brY - trY) - (trY - tlY) * (brX - trX)
-        val c1 = (brX - trX) * (blY - brY) - (brY - trY) * (blX - brX)
-        val c2 = (blX - brX) * (tlY - blY) - (blY - brY) * (tlX - blX)
-        val c3 = (tlX - blX) * (trY - tlY) - (tlY - blY) * (trX - tlX)
-
-        require((c0 > 0.0 && c1 > 0.0 && c2 > 0.0 && c3 > 0.0) || (c0 < 0.0 && c1 < 0.0 && c2 < 0.0 && c3 < 0.0)) {
-            "Crop corners must form an ordered, strictly convex quadrilateral"
-        }
-    }
 
     internal fun createWarpPlan(bitmapQuad: PerspectiveQuad): PerspectiveWarpPlan {
-        requireOrderedConvexQuad(bitmapQuad)
+        PerspectiveQuadMath.requireOrderedConvexQuad(bitmapQuad)
         val pTL = bitmapQuad.topLeft
         val pTR = bitmapQuad.topRight
         val pBR = bitmapQuad.bottomRight
@@ -93,32 +67,8 @@ object PerspectiveWarpUtil {
         canvasHeight: Float,
         bitmapWidth: Int,
         bitmapHeight: Int
-    ): PerspectiveQuad {
-        require(canvasWidth.isFinite() && canvasWidth > 0f &&
-            canvasHeight.isFinite() && canvasHeight > 0f &&
-            bitmapWidth > 0 && bitmapHeight > 0) { "Crop dimensions must be finite and positive" }
-        requireOrderedConvexQuad(quad)
-        val scale = minOf(canvasWidth / bitmapWidth.toFloat(), canvasHeight / bitmapHeight.toFloat())
-        require(scale.isFinite() && scale > 0f) { "Crop scale must be finite and positive" }
-        val drawWidth = bitmapWidth * scale
-        val left = (canvasWidth - drawWidth) / 2f
-        val top = 0f
-
-        fun mapPoint(p: PointF): PointF {
-            val bx = ((p.x - left) / scale).coerceIn(0f, bitmapWidth.toFloat())
-            val by = ((p.y - top) / scale).coerceIn(0f, bitmapHeight.toFloat())
-            return PointF(bx, by)
-        }
-
-        val mapped = PerspectiveQuad(
-            topLeft = mapPoint(quad.topLeft),
-            topRight = mapPoint(quad.topRight),
-            bottomRight = mapPoint(quad.bottomRight),
-            bottomLeft = mapPoint(quad.bottomLeft)
-        )
-        requireOrderedConvexQuad(mapped)
-        return mapped
-    }
+    ): PerspectiveQuad =
+        PerspectiveQuadMath.canvasToBitmapQuad(quad, canvasWidth, canvasHeight, bitmapWidth, bitmapHeight)
 
     /**
      * Unified CamScanner-style single pass perspective rectifying warp, crop, and optional Magic Color filter enhancement.
@@ -137,7 +87,7 @@ object PerspectiveWarpUtil {
         require(imageRotationDegrees.isFinite()) { "Crop rotation must be finite" }
         require(canvasWidth.isFinite() && canvasWidth > 0f &&
             canvasHeight.isFinite() && canvasHeight > 0f) { "Crop canvas must be finite and positive" }
-        requireOrderedConvexQuad(quad)
+        PerspectiveQuadMath.requireOrderedConvexQuad(quad)
 
         var outputFile: File? = null
         var published = false

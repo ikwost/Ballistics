@@ -103,17 +103,34 @@ try {
             }
             ':core:ballistics-math' = @{
                 Class = 'com.eli.ballisticspec.domain.test.TestResourceReaderContractTest'
-                Methods = @(
-                    'readsUtf8JsonFixtureWithOrWithoutLeadingSlash',
-                    'failsWhenResourceIsMissing',
-                    'rejectsInvalidOrTraversalResourcePaths'
-                )
+                Methods = @('readsUtf8JsonFixtureWithOrWithoutLeadingSlash',
+                    'failsWhenResourceIsMissing', 'rejectsInvalidOrTraversalResourcePaths')
             }
-            ':core:preferences-model' = @{
-                Class = 'com.eli.ballisticspec.core.model.AppLanguageContractTest'
-                Methods = @('legacyEnglishReadsAndReencodesCanonicalName',
-                    'defaultsAndAllSupportedLanguagesRoundTrip', 'regionScriptAndFormerPlatformAliasesRemainDistinct')
-            }
+            ':core:domain' = @(
+                @{
+                    Class = 'com.eli.ballisticspec.domain.geometry.PerspectiveQuadMathTest'
+                    Methods = @('cropCornersFollowHorizontallyCenteredTopAlignedPhoto',
+                        'handlesBothWindingsAndRejectsClippingThatCollapsesTheQuad',
+                        'warpValidationKeepsDoublePrecisionForPositiveSubpixelCorners')
+                }
+                @{
+                    Class = 'com.eli.ballisticspec.domain.geometry.TargetImageCoordinateMathTest'
+                    Methods = @('roundTripsTopAlignedPhotoPointsAndClampsCanvasInputOnly',
+                        'retainsUnitScaleFallbackWhenDimensionsAreNonpositive')
+                }
+            )
+            ':core:preferences-model' = @(
+                @{
+                    Class = 'com.eli.ballisticspec.core.model.AppLanguageContractTest'
+                    Methods = @('legacyEnglishReadsAndReencodesCanonicalName',
+                        'defaultsAndAllSupportedLanguagesRoundTrip', 'regionScriptAndFormerPlatformAliasesRemainDistinct')
+                }
+                @{
+                    Class = 'com.eli.ballisticspec.core.model.UnicodeNfdSearchParityTest'
+                    Methods = @('stripsCombiningMarksAndPreservesSupplementaryLettersAndSymbols',
+                        'preservesLanguageCodeNameAndKeywordRanking')
+                }
+            )
             ':core:localization' = @{
                 Class = 'com.eli.ballisticspec.core.localization.StringKeyContractTest'
                 Methods = @('stableCodesAreUnique', 'keyedTextRetainsTheUnresolvedKey')

@@ -237,6 +237,9 @@ try {
         @{Module=':core:network'; Class='com.eli.ballisticspec.core.network.GzipCodecTest'}
         @{Module=':core:network'; Class='com.eli.ballisticspec.core.network.TransportClientTest'}
         @{Module=':core:hardware-ports'; Class='com.eli.ballisticspec.domain.repository.ImageAcquisitionRepositoryTest'}
+        @{Module=':core:domain'; Class='com.eli.ballisticspec.domain.geometry.PerspectiveQuadMathTest'}
+        @{Module=':core:domain'; Class='com.eli.ballisticspec.domain.geometry.TargetImageCoordinateMathTest'}
+        @{Module=':core:preferences-model'; Class='com.eli.ballisticspec.core.model.UnicodeNfdSearchParityTest'}
     )) {
         $infrastructurePlan = Get-AgentTestPlan $root $suite.Module $suite.Class 'unit'
         Assert-AgentCheck ($infrastructurePlan.Task -eq "$($suite.Module):testAndroidHostTest" -and $infrastructurePlan.Arguments -contains $suite.Class) "Host plan routes $($suite.Class) to its declared module"

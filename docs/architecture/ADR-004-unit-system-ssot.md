@@ -6,7 +6,7 @@ tags: [architecture, decision]
 sources:
   - id: unit-sync-usecase
     resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt
-  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt
+  - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/UserSettings.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt
 status: stable
 ---

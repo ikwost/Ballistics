@@ -26,9 +26,9 @@ sources:
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/sensor/AndroidDeviceSensorDataSource.kt
   - id: ble-peripheral-ds
     resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/ble/AndroidBlePeripheralDataSource.kt
-  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/ShootingProfile.kt
-  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt
-  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt
+  - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/ShootingProfile.kt
+  - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/SniperModels.kt
+  - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt
 status: stable
 ---
 

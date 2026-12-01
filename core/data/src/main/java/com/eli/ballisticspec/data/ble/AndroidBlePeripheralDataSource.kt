@@ -12,6 +12,8 @@ import android.bluetooth.le.ScanResult
 import android.content.Context
 import com.eli.ballisticspec.domain.ble.BleConnectionState
 import com.eli.ballisticspec.domain.ble.BleDeviceScanResult
+import com.eli.ballisticspec.domain.ble.BleGattPacketParser
+import com.eli.ballisticspec.domain.ble.BleGattUuids
 import com.eli.ballisticspec.domain.ble.BlePeripheralData
 import com.eli.ballisticspec.domain.ble.BlePeripheralRepository
 import kotlinx.coroutines.CoroutineScope
@@ -22,8 +24,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.callbackFlow
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
 import java.util.UUID
 
 /**
@@ -47,12 +47,12 @@ class AndroidBlePeripheralDataSource(
 
     companion object {
         // Standard Bluetooth SIG Environmental Sensing UUIDs
-        val ENVIRONMENTAL_SENSING_SERVICE: UUID = UUID.fromString("0000181a-0000-1000-8000-00805f9b34fb")
-        val PRESSURE_CHARACTERISTIC: UUID = UUID.fromString("00002a6d-0000-1000-8000-00805f9b34fb")
-        val TEMPERATURE_CHARACTERISTIC: UUID = UUID.fromString("00002a6e-0000-1000-8000-00805f9b34fb")
-        val HUMIDITY_CHARACTERISTIC: UUID = UUID.fromString("00002a6f-0000-1000-8000-00805f9b34fb")
-        val WIND_SPEED_CHARACTERISTIC: UUID = UUID.fromString("00002a70-0000-1000-8000-00805f9b34fb")
-        val TARGET_RANGE_CHARACTERISTIC: UUID = UUID.fromString("00002a6c-0000-1000-8000-00805f9b34fb")
+        val ENVIRONMENTAL_SENSING_SERVICE: UUID = UUID.fromString(BleGattUuids.ENVIRONMENTAL_SENSING_SERVICE)
+        val PRESSURE_CHARACTERISTIC: UUID = UUID.fromString(BleGattUuids.PRESSURE_CHARACTERISTIC)
+        val TEMPERATURE_CHARACTERISTIC: UUID = UUID.fromString(BleGattUuids.TEMPERATURE_CHARACTERISTIC)
+        val HUMIDITY_CHARACTERISTIC: UUID = UUID.fromString(BleGattUuids.HUMIDITY_CHARACTERISTIC)
+        val WIND_SPEED_CHARACTERISTIC: UUID = UUID.fromString(BleGattUuids.WIND_SPEED_CHARACTERISTIC)
+        val TARGET_RANGE_CHARACTERISTIC: UUID = UUID.fromString(BleGattUuids.TARGET_RANGE_CHARACTERISTIC)
     }
 
     @SuppressLint("MissingPermission")
@@ -176,58 +176,15 @@ class AndroidBlePeripheralDataSource(
         } catch (_: SecurityException) { }
     }
 
+    @Suppress("DEPRECATION")
     private fun parseCharacteristic(characteristic: BluetoothGattCharacteristic, deviceName: String) {
         val data = characteristic.value ?: return
-        val current = _liveData.value ?: BlePeripheralData(deviceName = deviceName)
-
-        when (characteristic.uuid) {
-            PRESSURE_CHARACTERISTIC -> {
-                // Pressure in 0.1 Pa -> hPa = val / 1000
-                if (data.size >= 4) {
-                    val raw = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).int.toLong() and 0xffffffffL
-                    val hpa = (raw / 1000.0).toFloat()
-                    _liveData.value = current.copy(stationPressureHpa = hpa)
-                }
-            }
-            TEMPERATURE_CHARACTERISTIC -> {
-                // Temp in 0.01 deg C
-                if (data.size >= 2) {
-                    val raw = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).short.toInt()
-                    if (raw != Short.MIN_VALUE.toInt()) {
-                        val celsius = raw / 100f
-                        _liveData.value = current.copy(temperatureCelsius = celsius)
-                    }
-                }
-            }
-            HUMIDITY_CHARACTERISTIC -> {
-                // Humidity in 0.01 %
-                if (data.size >= 2) {
-                    val raw = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).short.toInt() and 0xffff
-                    if (raw != 0xffff) {
-                        val humidity = raw / 100f
-                        _liveData.value = current.copy(humidityPercent = humidity)
-                    }
-                }
-            }
-            WIND_SPEED_CHARACTERISTIC -> {
-                // Wind speed in 0.01 m/s
-                if (data.size >= 2) {
-                    val raw = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).short.toInt() and 0xffff
-                    val windMps = raw / 100f
-                    _liveData.value = current.copy(windSpeedMps = windMps)
-                }
-            }
-            TARGET_RANGE_CHARACTERISTIC -> {
-                // Range in 0.1 m
-                val raw = when {
-                    data.size >= 4 -> ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).int.toLong() and 0xffffffffL
-                    data.size >= 2 -> (ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).short.toInt() and 0xffff).toLong()
-                    else -> return
-                }
-                val rangeMeters = (raw / 10.0).toFloat()
-                _liveData.value = current.copy(targetRangeMeters = rangeMeters)
-            }
-        }
+        _liveData.value = BleGattPacketParser.parse(
+            previous = _liveData.value,
+            deviceName = deviceName,
+            characteristicUuid = characteristic.uuid.toString(),
+            data = data
+        )
     }
 
     @SuppressLint("MissingPermission")

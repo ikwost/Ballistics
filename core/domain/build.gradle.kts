@@ -21,15 +21,22 @@ kotlin {
     iosSimulatorArm64()
 
     sourceSets {
+        commonMain {
+            dependencies {
+                api(project(":core:model"))
+                api(project(":core:ballistics-math"))
+                api(project(":core:hardware-ports"))
+                implementation(libs.kotlinx.serialization.json)
+                implementation(libs.kotlinx.coroutines.core)
+            }
+        }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+        }
         androidMain {
             kotlin.srcDir("src/main/java")
             dependencies {
-                implementation(project(":core:model"))
-                api(project(":core:ballistics-math"))
-                api(project(":core:hardware-ports"))
                 implementation(libs.kotlinx.collections.immutable)
-                implementation(libs.kotlinx.serialization.json)
-                implementation(libs.kotlinx.coroutines.core)
             }
         }
         getByName("androidHostTest") {

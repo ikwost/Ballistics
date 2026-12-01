@@ -24,9 +24,9 @@ sources:
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/MvTempInterpolator.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/StabilityCalculator.kt
-  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/ShootingProfile.kt
-  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt
-  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt
+  - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/ShootingProfile.kt
+  - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/SniperModels.kt
+  - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt
 status: stable
 ---
 

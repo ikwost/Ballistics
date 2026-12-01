@@ -48,6 +48,7 @@ dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:preferences-model"))
     implementation(project(":core:preferences-domain"))
+    implementation(project(":core:preferences-data"))
     implementation(project(":core:common"))
     implementation(project(":core:domain"))
 

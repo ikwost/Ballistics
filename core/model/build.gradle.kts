@@ -21,8 +21,7 @@ kotlin {
     iosSimulatorArm64()
 
     sourceSets {
-        androidMain {
-            kotlin.srcDir("src/main/java")
+        commonMain {
             dependencies {
                 api(project(":core:preferences-model"))
                 api(project(":core:units"))

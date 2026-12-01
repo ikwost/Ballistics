@@ -262,31 +262,17 @@ object VectorBallisticsEngine {
         tempCelsius: Float,
         relativeHumidityPercent: Float
     ): AtmosphericConditions {
-        val p = pressureHpa.coerceIn(300f, 1200f)
-        val tC = tempCelsius.coerceIn(-50f, 60f)
-        val rh = relativeHumidityPercent.coerceIn(0f, 100f)
-        val tK = tC + 273.15f
-
-        // Saturation vapor pressure via a Tetens-style approximation.
-        val pSat = 6.1078f * 10f.pow((7.5f * tC) / (tC + 237.3f))
-        val pVapor = (rh / 100f) * pSat
-        val pDry = p - pVapor
-
-        // Moist Air Density: rho = (pDry * 100) / (Rd * T) + (pVapor * 100) / (Rv * T)
-        val rho = (pDry * 100f) / (287.058f * tK) + (pVapor * 100f) / (461.495f * tK)
-
-        // Humid Speed of Sound: vs = 20.047 * sqrt(T) * sqrt(1 + 0.3192 * (pVapor / p))
-        val vs = 20.047f * sqrt(tK) * sqrt(1f + 0.3192f * (pVapor / p))
-
-        // Density Altitude relative to standard sea level (rho0 = 1.225 kg/m^3)
-        val da = 44330.0f * (1.0f - (rho / AIR_DENSITY_STANDARD).pow(0.234969f))
-
+        val values = DensityAltitudeResolver.computeMoistAtmosphereValues(
+            pressureHpa = pressureHpa,
+            tempCelsius = tempCelsius,
+            relativeHumidityPercent = relativeHumidityPercent
+        )
         return AtmosphericConditions(
-            stationPressureHpa = p,
-            temperatureCelsius = tC,
-            relativeHumidityPercent = rh,
-            densityAltitudeMeters = da,
-            speedOfSoundMps = vs
+            stationPressureHpa = values.stationPressureHpa,
+            temperatureCelsius = values.temperatureCelsius,
+            relativeHumidityPercent = values.relativeHumidityPercent,
+            densityAltitudeMeters = values.densityAltitudeMeters,
+            speedOfSoundMps = values.speedOfSoundMps
         )
     }
 

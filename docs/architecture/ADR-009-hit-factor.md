@@ -5,7 +5,7 @@ description: Places Major/Minor Hit Factor scoring and break-even calculations i
 tags: [architecture, decision]
 sources:
   - id: hf-score-model
-    resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/HitFactorModels.kt
+    resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/HitFactorModels.kt
   - resource: ../../feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorViewModel.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/HitFactorUseCases.kt
 status: stable
@@ -19,4 +19,4 @@ status: stable
 - **Contracts:** [OKF contract](../features/hit-factor.md) | [Open implementation requirements](implementation-status.md).
 - **Verification (file-existence gate only; not executed on doc edits):** `& ./scripts/agent/run_test.ps1 -Class "HitFactorScoreTest" -q`; `& ./scripts/agent/run_test.ps1 -Class "HitFactorViewModelTest" -q`.
 
-[^hf-score-model]: [HitFactorModels.kt](../../core/model/src/main/java/com/eli/ballisticspec/core/model/HitFactorModels.kt).
+[^hf-score-model]: [HitFactorModels.kt](../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/HitFactorModels.kt).

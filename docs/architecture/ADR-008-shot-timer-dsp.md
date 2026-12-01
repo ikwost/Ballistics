@@ -7,7 +7,7 @@ sources:
   - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerScreen.kt
   - id: audio-pcm-fallback
     resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/AudioCaptureManager.kt
-  - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt
+  - resource: ../../feature/shottimer/domain/src/commonMain/kotlin/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt
   - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayer.kt
 status: stable
 ---

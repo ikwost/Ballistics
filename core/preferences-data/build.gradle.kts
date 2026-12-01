@@ -25,6 +25,8 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":core:preferences-domain"))
+            api(project(":core:model"))
+            api(project(":core:domain"))
             api(libs.kotlinx.coroutines.core)
             implementation(project(":core:preferences-model"))
             implementation(libs.androidx.datastore.core)

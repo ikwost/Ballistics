@@ -174,7 +174,7 @@ jobs:
           -Class com.eli.ballisticspec.domain.usecase.HitFactorEngineContractTest
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
-      - name: Run and verify portable ballistics-math geometry and test-infra host tests
+      - name: Run and verify portable point and test infrastructure host tests
         if: always()
         shell: pwsh
         run: |
@@ -185,6 +185,20 @@ jobs:
           )
           foreach ($suite in $suites) {
             ./scripts/agent/run_test.ps1 -Module :core:ballistics-math -Class $suite `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Run and verify shared photo geometry host tests
+        if: always()
+        shell: pwsh
+        run: |
+          $suites = @(
+            'com.eli.ballisticspec.domain.geometry.PerspectiveQuadMathTest',
+            'com.eli.ballisticspec.domain.geometry.TargetImageCoordinateMathTest'
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module :core:domain -Class $suite `
               -EvidenceDirectory build/agent-evidence/kmp-host-tests
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
@@ -211,6 +225,14 @@ jobs:
         run: >-
           ./scripts/agent/run_test.ps1 -Module :core:preferences-model
           -Class com.eli.ballisticspec.core.model.AppLanguageContractTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify portable language search host tests
+        if: always()
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:preferences-model
+          -Class com.eli.ballisticspec.core.model.UnicodeNfdSearchParityTest
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
       - name: Run and verify localization host tests

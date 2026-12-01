@@ -118,3 +118,16 @@ enum class VelocityUnit(val symbol: String) {
         }
     }
 }
+
+@Serializable
+enum class AltitudeUnit(val symbol: String) {
+    FEET("ft"),
+    METERS("m");
+
+    companion object {
+        fun fromValue(value: String): AltitudeUnit {
+            val normalized = value.trim().uppercase()
+            return if (normalized.contains("M") || normalized.contains("METER")) METERS else FEET
+        }
+    }
+}

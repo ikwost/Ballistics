@@ -41,7 +41,7 @@ enum class DataProvenance {
 
 typealias WindReferenceMode = com.eli.ballisticspec.core.model.WindReferenceMode
 
-enum class DensityAltitudeRejection { InvalidInput, InvalidHumidity, UnsupportedCombination }
+typealias DensityAltitudeRejection = com.eli.ballisticspec.domain.util.DensityAltitudeRejection
 
 @Immutable
 data class SniperUiState(

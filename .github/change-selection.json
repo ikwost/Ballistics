@@ -77,9 +77,18 @@
       "paths": [
         "core/ballistics-math/**",
         "core/model/src/main/java/com/eli/ballisticspec/core/model/PointF.kt",
-        "core/model/src/test/java/com/eli/ballisticspec/core/model/PointFAndroidCompatibilityTest.kt"
+        "core/model/src/test/java/com/eli/ballisticspec/core/model/PointFAndroidCompatibilityTest.kt",
+        "core/domain/src/main/java/com/eli/ballisticspec/domain/scanner/PerspectiveQuad.kt",
+        "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/geometry/PerspectiveQuadMath.kt",
+        "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/geometry/TargetImageCoordinateMath.kt",
+        "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/ui/target/util/TargetImageDrawBounds.kt",
+        "core/domain/src/commonTest/kotlin/com/eli/ballisticspec/domain/geometry/PerspectiveQuadMathTest.kt",
+        "core/domain/src/commonTest/kotlin/com/eli/ballisticspec/domain/geometry/TargetImageCoordinateMathTest.kt",
+        "core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt",
+        "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetImageCoordinateUtil.kt",
+        "feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetScannerQuadUtil.kt"
       ],
-      "reason": "Configure :core:ballistics-math KMP dependencies, native test resource wiring, consumer edges, generic KMP test infrastructure, and standalone PointF geometry.",
+      "reason": "Configure :core:ballistics-math KMP dependencies, native test resource wiring, consumer edges, generic KMP test infrastructure, and standalone PointF geometry. Share photo coordinate and crop corner arithmetic while preserving the Android adapters.",
       "checks": [
         "manual-review",
         "docs",
@@ -97,12 +106,18 @@
           "ImageTransformUtilTest",
           "PlaceCalibrationPointUseCaseTest",
           "AppModuleKoinTest",
-          "AppModuleRuntimeGraphTest"
+          "AppModuleRuntimeGraphTest",
+          "PerspectiveQuadMathTest",
+          "TargetImageCoordinateMathTest",
+          "PerspectiveWarpUtilTest",
+          "TargetScannerManagerTest",
+          "TargetImageCoordinateUtilTest"
         ],
         "scenarios": [
           "Compile :core:ballistics-math commonMain metadata, Android main, Android host test, :core:model, :core:domain, and :app debug Kotlin.",
           "Resolve :core:ballistics-math Android variants from :core:model and :core:domain and :core:units from :core:ballistics-math.",
-          "Verify PointF equality/JSON wire compatibility, UTF-8 test resource loading and traversal rejection, and pure-Kotlin cooperative cancellation."
+          "Verify PointF equality/JSON wire compatibility, UTF-8 test resource loading and traversal rejection, and pure-Kotlin cooperative cancellation.",
+          "Verify top-aligned photo coordinates, corner winding and clipping, and existing Android crop and Compose adapters."
         ]
       },
       "deadline": "local"
@@ -124,6 +139,7 @@
       "application": {
         "rationale": "Retain the existing formatter's verification selection and verify physical unit values, fixed decimals and Unicode title-key parity independently.",
         "named_tests": [
+          "AtmosphereUnitPresentationTest",
           "BallisticFormatterCommonTest",
           "BallisticFormatterTest",
           "BallisticsEnumParsersTest",
@@ -252,9 +268,14 @@
         "core/data/src/test/java/com/eli/ballisticspec/data/repository/AndroidAppearancePreferencesRepositoryTest.kt",
         "core/data/src/test/java/com/eli/ballisticspec/data/repository/ProductionSettingsMigration*.kt",
         "app/build.gradle.kts",
-        "app/src/test/java/com/eli/ballisticspec/di/AppModuleRuntimeGraphTest.kt"
+        "app/src/test/java/com/eli/ballisticspec/di/AppModuleRuntimeGraphTest.kt",
+        "core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/UserSettingsSerializerByteParityTest.kt",
+        "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/UserSettingsRepository.kt",
+        "core/domain/src/main/java/com/eli/ballisticspec/domain/repository/UserSettingsRepository.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/UserSettings.kt"
       ],
-      "reason": "Keep the Android full-record writer and add a passive appearance adapter and independent portable DataStore file.",
+      "reason": "Keep the Android full-record writer and add a passive appearance adapter and independent portable DataStore file. The candidate connects the existing common settings codec to the Android writer through an explicit module dependency.",
       "checks": [
         "manual-review",
         "docs",
@@ -275,12 +296,15 @@
           "OfflineFirstUserSettingsRepositoryTest",
           "TargetDatabaseMigrationTest",
           "ProfileNameMigrationTest",
-          "AppModuleRuntimeGraphTest"
+          "AppModuleRuntimeGraphTest",
+          "UserSettingsSerializerByteParityTest",
+          "UserSettingsPortableParityTest"
         ],
         "scenarios": [
           "Compile common metadata and Android main and host test sources, and resolve Android DataStore and Okio variants.",
           "Run initialized and uninitialized legacy migration sequences in distinct JVMs on the reference and candidate with hash-verified snapshots.",
-          "Compare all exported Room schema paths and bytes with the pinned reference."
+          "Compare all exported Room schema paths and bytes with the pinned reference.",
+          "Check the Android serializer's byte parity with the common settings codec and preserve existing persistence and migration behavior."
         ]
       },
       "deadline": "local"
@@ -321,9 +345,11 @@
         "core/model/src/test/java/com/eli/ballisticspec/core/model/AppearanceThemeModelTest.kt",
         "core/preferences-model/**",
         "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsPersistenceTest.kt",
-        "core/data/src/test/resources/fixtures/english-us-reference-settings.json"
+        "core/data/src/test/resources/fixtures/english-us-reference-settings.json",
+        "core/ui/src/main/java/com/eli/ballisticspec/core/ui/mapper/LanguageSearchMapper.kt",
+        "core/ui/src/main/java/com/eli/ballisticspec/core/ui/mapper/ModelMappers.kt"
       ],
-      "reason": "Extract the portable language and appearance model while retaining the persisted Android settings record, canonical JSON names, and legacy language aliases.",
+      "reason": "Extract the portable language and appearance model while retaining the persisted Android settings record, canonical JSON names, and legacy language aliases. Share existing labels, alias search, and NFD accent matching through the Android forwarding functions.",
       "checks": [
         "manual-review",
         "docs",
@@ -343,10 +369,12 @@
           "ProfileNameMigrationTest",
           "AppModuleKoinTest",
           "AppModuleRuntimeGraphTest",
-          "AllLanguagesStringParityTest"
+          "AllLanguagesStringParityTest",
+          "UnicodeNfdSearchParityTest"
         ],
         "scenarios": [
-          "Compile common metadata and Android main sources, and resolve debug and release compile and runtime classpaths."
+          "Compile common metadata and Android main sources, and resolve debug and release compile and runtime classpaths.",
+          "Verify canonical decomposition, preserved supplementary symbols, and the existing language code, label and keyword ranking."
         ]
       },
       "deadline": "local"
@@ -405,11 +433,13 @@
     {
       "paths": [
         "scripts/okf/check_change_selection.py",
+        "scripts/okf/check_html_guides.py",
         "scripts/okf/doc_drift_prefilter.py",
         "scripts/okf/test_change_selection.py",
-        "scripts/okf/test_doc_drift_prefilter.py"
+        "scripts/okf/test_doc_drift_prefilter.py",
+        "scripts/okf/test_html_guides.py"
       ],
-      "reason": "Keep future KMP host and test paths classified in the selection and source-drift checks with focused regression fixtures.",
+      "reason": "Recognize KMP test source sets in change selection, source drift, and HTML guide validation with focused regression fixtures.",
       "checks": [
         "manual-review",
         "docs",
@@ -423,7 +453,7 @@
         ".github/workflows/android_ci.yml",
         ".github/workflows/release_nightly.yml"
       ],
-      "reason": "Run the named shared settings model, localization and domain tests and require fresh host-test evidence in Android and nightly CI.",
+      "reason": "Run the named shared settings model, localization and domain tests and require fresh host-test evidence in Android and nightly CI. Run the named photo geometry and language search contracts.",
       "checks": [
         "manual-review",
         "docs",
@@ -446,7 +476,15 @@
         ".agents/skills/hit-factor/SKILL.md",
         ".agents/skills/mvi-architecture/SKILL.md",
         ".agents/skills/settings-prefs/SKILL.md",
-        ".agents/skills/target-analysis/SKILL.md"
+        ".agents/skills/target-analysis/SKILL.md",
+        "docs/features/target-analysis.md",
+        ".agents/skills/shot-timer/SKILL.md",
+        "docs/architecture/ADR-009-hit-factor.md",
+        "docs/architecture/implementation-status.md",
+        "docs/features/shot-timer.md",
+        "docs/architecture/ADR-004-unit-system-ssot.md",
+        "docs/architecture/ADR-008-shot-timer-dsp.md",
+        "docs/features/sniper-mode.md"
       ],
       "reason": "Record settings and portable module ownership, current source locations, Android string mappings, and verification routes.",
       "checks": [
@@ -464,6 +502,170 @@
       "checks": [
         "manual-review"
       ],
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/BallisticError.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/BallisticTrajectoryModels.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/BallisticsModels.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/HitFactorModels.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/ProfileDeleteFailure.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/ProfileInput.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/ProfileSaveError.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/ProfileValidationError.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/SectorModels.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/ShootingProfile.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/ShotTimerModels.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/SniperModels.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/TargetContour.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/TargetDotStyles.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/UnitConverterUtil.kt",
+        "core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/WezModels.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticError.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticTrajectoryModels.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/ProfileDeleteFailure.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/ProfileInput.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/ProfileSaveError.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/ProfileValidationError.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/SectorModels.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/ShootingProfile.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/ShotTimerModels.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/SniperModels.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/TargetContour.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/TargetDotStyles.kt",
+        "core/model/src/main/java/com/eli/ballisticspec/core/model/WezModels.kt"
+      ],
+      "reason": "Account for the owner-authored model and converter relocations in the Phase 11C worktree.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection",
+        "contract-review"
+      ],
+      "application": {
+        "rationale": "Verify shared model compilation and existing model, database, and Koin tests on Windows; APK/device checks are owner-waived and Apple checks are deferred under the Windows-only no-Mac exception.",
+        "named_tests": [
+          "AppModuleKoinTest",
+          "AppModuleRuntimeGraphTest",
+          "TargetDatabaseMigrationTest",
+          "ProfileNameMigrationTest",
+          "OfflineFirstUserSettingsPersistenceTest",
+          "UserSettingsPortableParityTest",
+          "UserSettingsSerializerByteParityTest"
+        ],
+        "scenarios": [
+          "Compile all 14 KMP commonMain metadata modules and Android consumer sources cleanly.",
+          "Execute shared model, persistence parity, Room migration, and DI graph suites on Windows host."
+        ]
+      },
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "feature/shottimer/domain/build.gradle.kts",
+        "feature/shottimer/domain/src/androidHostTest/kotlin/com/eli/ballisticspec/shottimer/audio/ShotDetectorContinuityTest.kt",
+        "feature/shottimer/domain/src/androidHostTest/kotlin/com/eli/ballisticspec/shottimer/audio/ShotDetectorDspImprovementTest.kt",
+        "feature/shottimer/domain/src/androidHostTest/kotlin/com/eli/ballisticspec/shottimer/audio/ShotDetectorGatedPerformanceProbeTest.kt",
+        "feature/shottimer/domain/src/androidHostTest/kotlin/com/eli/ballisticspec/shottimer/audio/ShotDetectorInputBoundaryTest.kt",
+        "feature/shottimer/domain/src/androidHostTest/kotlin/com/eli/ballisticspec/shottimer/audio/ShotDetectorLockoutBoundaryTest.kt",
+        "feature/shottimer/domain/src/androidHostTest/kotlin/com/eli/ballisticspec/shottimer/audio/ShotDetectorPerformanceProbeTest.kt",
+        "feature/shottimer/domain/src/androidHostTest/kotlin/com/eli/ballisticspec/shottimer/audio/ShotDetectorTest.kt",
+        "feature/shottimer/domain/src/androidMain/kotlin/com/eli/ballisticspec/shottimer/audio/DspLock.android.kt",
+        "feature/shottimer/domain/src/commonMain/kotlin/com/eli/ballisticspec/shottimer/audio/DspLock.kt",
+        "feature/shottimer/domain/src/commonMain/kotlin/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt",
+        "feature/shottimer/domain/src/commonMain/kotlin/com/eli/ballisticspec/shottimer/audio/ShotSpectralFeatures.kt",
+        "feature/shottimer/domain/src/commonTest/kotlin/com/eli/ballisticspec/shottimer/audio/ShotDetectorPortableContractTest.kt",
+        "feature/shottimer/domain/src/iosMain/kotlin/com/eli/ballisticspec/shottimer/audio/DspLock.ios.kt",
+        "feature/shottimer/impl/build.gradle.kts",
+        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt",
+        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotSpectralFeatures.kt",
+        "feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerController.kt",
+        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/ShotDetectorContinuityTest.kt",
+        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/ShotDetectorDspImprovementTest.kt",
+        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/ShotDetectorGatedPerformanceProbeTest.kt",
+        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/ShotDetectorInputBoundaryTest.kt",
+        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/ShotDetectorLockoutBoundaryTest.kt",
+        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/ShotDetectorPerformanceProbeTest.kt",
+        "feature/shottimer/impl/src/test/java/com/eli/ballisticspec/shottimer/audio/ShotDetectorTest.kt"
+      ],
+      "reason": "Account for the owner-authored timer module, inline zero-allocation DspReentrantLock.withLock, and relocated source and test files.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection",
+        "contract-review"
+      ],
+      "application": {
+        "rationale": "Verify all 8 :feature:shottimer:domain DSP suites, both :feature:shottimer:impl service/ViewModel suites, and zero-allocation throughput parity vs the cab96314 baseline on Windows; APK/device checks are owner-waived and Apple checks remain deferred under the Windows-only no-Mac exception.",
+        "named_tests": [
+          "ShotDetectorTest",
+          "ShotDetectorDspImprovementTest",
+          "ShotDetectorContinuityTest",
+          "ShotDetectorInputBoundaryTest",
+          "ShotDetectorLockoutBoundaryTest",
+          "ShotDetectorPerformanceProbeTest",
+          "ShotDetectorGatedPerformanceProbeTest",
+          "ShotDetectorPortableContractTest",
+          "ShotTimerServiceLifecycleAndFocusTest",
+          "ShotTimerViewModelTest"
+        ],
+        "scenarios": [
+          "Compile :feature:shottimer:domain commonMain metadata, Android main, and Android host test targets with inline DspReentrantLock.withLock.",
+          "Execute all 7 relocated DSP suites, ShotDetectorPortableContractTest, ShotTimerServiceLifecycleAndFocusTest, and ShotTimerViewModelTest with zero failures or skips.",
+          "Compare armed and blanked 48 kHz 1024-sample throughput and heap allocations against cab96314 baseline on the same host JDK."
+        ]
+      },
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "core/data/src/main/java/com/eli/ballisticspec/data/ble/AndroidBlePeripheralDataSource.kt",
+        "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/export/BallisticCsvEncoder.kt",
+        "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/geometry/ReticleGeometryMath.kt",
+        "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/MvTempValidation.kt",
+        "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/WindClockMath.kt",
+        "core/domain/src/commonTest/kotlin/com/eli/ballisticspec/domain/export/BallisticCsvEncoderParityTest.kt",
+        "core/domain/src/main/java/com/eli/ballisticspec/domain/ble/BlePeripheralRepository.kt",
+        "core/domain/src/main/java/com/eli/ballisticspec/domain/util/MvTempInterpolator.kt",
+        "core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt",
+        "feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableExporter.kt",
+        "feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileFormMapper.kt",
+        "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/DensityAltitudeCoordinator.kt",
+        "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperUiState.kt",
+        "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/WindClockMath.kt",
+        "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/AtmosphereUnitPresentation.kt",
+        "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/ReticleCanvasGeometry.kt"
+      ],
+      "reason": "Account for the owner-authored domain, feature, and hardware adapter changes in the Phase 11C worktree.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection",
+        "contract-review"
+      ],
+      "application": {
+        "rationale": "Verify BLE GATT parsing, RFC-4180 CSV parity, density-altitude, wind clock, reticle geometry, atmosphere unit presentation, and MV-temperature validation suites on Windows; APK/device checks are owner-waived and Apple checks remain deferred under the Windows-only no-Mac exception.",
+        "named_tests": [
+          "AndroidBlePeripheralDataSourceTest",
+          "BleGattPacketParserTest",
+          "BallisticCsvEncoderParityTest",
+          "BallisticTableExporterTest",
+          "DensityAltitudeCoordinatorTest",
+          "WindClockMathTest",
+          "WindClockBoundaryTest",
+          "ReticleCanvasGeometryTest",
+          "ReticleTargetSizeBoundaryTest",
+          "AtmosphereUnitPresentationTest",
+          "MvTempInterpolatorTest",
+          "MvTemperatureDormancyBoundaryTest"
+        ],
+        "scenarios": [
+          "Execute shared and Android host suites covering BLE parsing, CSV export, density-altitude resolution, wind clock math, reticle geometry, atmosphere unit labels, and MV-temp validation.",
+          "Preserve Android adapter entry points, Room v14 schemas, and module boundaries across all feature and core variants."
+        ]
+      },
       "deadline": "local"
     }
   ]
