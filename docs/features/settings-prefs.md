@@ -21,10 +21,10 @@ sources:
   - id: appearance-action-handler
     resource: ../../feature/settings/presentation/src/commonMain/kotlin/com/eli/ballisticspec/feature/settings/presentation/AppearanceActionHandler.kt
   - id: unit-preference-write-order
-    resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt
+    resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt
   - id: settings-reset
-    resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResetUserSettingsUseCase.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUserSettingsUseCase.kt
+    resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/ResetUserSettingsUseCase.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/UpdateUserSettingsUseCase.kt
   - id: settings-json-store
     resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt
 status: stable
@@ -41,8 +41,8 @@ status: stable
 - **Granular 7-unit updates & reactive consumers:** Bullet-weight, temperature, pressure, altitude, wind-speed, energy, and bullet-dimension actions update DataStore directly (and propagate on preset changes via `UpdateUnitPreferencesUseCase`) without mutating profile or calibration fields. Reactive consumers preserve canonical storage and solver/CSV contracts across the Favorites weight editor, Favorites bullet-dimension inputs, Favorites environment inputs, MV-temperature and saved-profile/timer mass readouts, Sniper HUD wind speed, Sniper HUD atmosphere, Match wind inputs, and table/HUD/PNG energy displays. DataStore-only authority for the original 4 units and SI-only persistence remain proposed (`APP-02`–`APP-04` in [implementation status](../architecture/implementation-status.md)).
 - **Partial-save boundary (`2026-10-19`):** Sequential multi-store writes across Settings, Target, Shot Timer, and Favorites report partial completion with safe retry identity and velocity representability preflight before writes; cross-store atomicity and physical file deletion remain open.
 
-[^unit-preference-write-order]: [UpdateUnitPreferencesUseCase.invoke](../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt).
-[^settings-reset]: [ResetUserSettingsUseCase](../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResetUserSettingsUseCase.kt).
+[^unit-preference-write-order]: [UpdateUnitPreferencesUseCase.invoke](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt).
+[^settings-reset]: [ResetUserSettingsUseCase](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/ResetUserSettingsUseCase.kt).
 [^settings-json-store]: [OfflineFirstUserSettingsRepository](../../core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt).
 [^appearance-action-handler]: [AppearanceActionHandler](../../feature/settings/presentation/src/commonMain/kotlin/com/eli/ballisticspec/feature/settings/presentation/AppearanceActionHandler.kt).
 [^language-search]: [LanguageSearchMapper](../../core/preferences-model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/LanguageSearchMapper.kt).

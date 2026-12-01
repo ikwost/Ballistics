@@ -6,7 +6,7 @@ description: Use when changing persistence, Room entities, DAOs, database versio
 # data-layer
 
 Modules: :core:data, :core:domain, :core:model, :core:preferences-data
-Implementation package: com.eli.ballisticspec.data. API package names may differ; module ownership defines boundaries.
+Implementation packages: com.eli.ballisticspec.data (:core:data persistence/hardware implementations) and com.eli.ballisticspec.domain.repository (DefaultActiveSessionRepository in :core:domain commonMain). API package names may differ; module ownership defines boundaries.
 
 Read the [OKF contract](../../../docs/architecture/data-layer.md) and [agent workflow](../../../docs/agent-workflows.md) before editing. The contract records current shipped behavior; open APP requirements remain in the central register.
 
@@ -15,11 +15,12 @@ Read the [OKF contract](../../../docs/architecture/data-layer.md) and [agent wor
 - Database, migrations, and builder: [TargetDatabase.kt](../../../core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt), [SectorEntities.kt](../../../core/data/src/main/java/com/eli/ballisticspec/data/entity/SectorEntities.kt); exported schemas in `core/data/schemas/`.
 - Settings store and serializer: [OfflineFirstUserSettingsRepository.kt](../../../core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt).
 - Android appearance adapter: [AndroidAppearancePreferencesRepository.kt](../../../core/data/src/main/java/com/eli/ballisticspec/data/repository/AndroidAppearancePreferencesRepository.kt). Portable appearance store: [AppearancePreferencesStore.kt](../../../core/preferences-data/src/commonMain/kotlin/com/eli/ballisticspec/core/preferences/data/AppearancePreferencesStore.kt) and [AppearancePreferencesSerializer.kt](../../../core/preferences-data/src/commonMain/kotlin/com/eli/ballisticspec/core/preferences/data/AppearancePreferencesSerializer.kt).
+- In-memory active session repository: [DefaultActiveSessionRepository.kt](../../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/DefaultActiveSessionRepository.kt).
 - Bindings, dispatchers, and application scope: [DataModule.kt](../../../core/data/src/main/java/com/eli/ballisticspec/data/di/DataModule.kt).
 
 ## Action constraints
 
-- Keep conventional Android repository interfaces in `:core:domain` and their implementations in `:core:data`. The shared appearance contract belongs to `:core:preferences-domain`.
+- Keep application repository interfaces and the in-memory `DefaultActiveSessionRepository` in `:core:domain` (`commonMain`), and keep Android persistence and hardware repository implementations in `:core:data`. The shared appearance contract belongs to `:core:preferences-domain`.
 - The shared [image acquisition port](../../../core/hardware-ports/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/ImageAcquisitionRepository.kt) owns URI-string contracts. Android retains the URI and file implementation.
 - Verify that production feature classpaths exclude `:core:data`, `:core:database`, `:core:network`, and `:core:preferences-data` with `verify_module_boundaries.ps1`.
 - Inject `named("IoDispatcher")` / `named("DefaultDispatcher")`; do not consume unqualified `CoroutineDispatcher` binding in new code.

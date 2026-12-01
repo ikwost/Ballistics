@@ -1,5 +1,6 @@
 package com.eli.ballisticspec.data.repository
 
+import com.eli.ballisticspec.domain.repository.DefaultActiveSessionRepository
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.eli.ballisticspec.core.model.*

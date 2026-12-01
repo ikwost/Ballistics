@@ -5,7 +5,7 @@ description: Use when creating or changing a ViewModel, UiState/UiAction contrac
 
 # mvi-architecture
 
-Modules: :feature:*:impl (ViewModels, feature Koin modules), :core:domain (use cases, repository interfaces), :core:model (Android models), :core:units (`Result<D,E>`), :core:ui (shared state helpers), :app (Koin assembly)
+Modules: :feature:*:impl (ViewModels, feature Koin modules), :core:domain (use cases, repository interfaces, DefaultActiveSessionRepository), :core:model (KMP models), :core:units (`Result<D,E>`), :core:ui (shared state helpers), :app (Koin assembly)
 Implementation package: com.eli.ballisticspec. API package names may differ; module ownership defines boundaries.
 
 Portable appearance commands, results and the repository port belong to `:core:preferences-domain`. Android owns Koin registration when it consumes those contracts.

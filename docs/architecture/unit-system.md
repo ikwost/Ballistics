@@ -7,9 +7,9 @@ sources:
   - id: unit-preferences-model
     resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/UserSettings.kt
   - id: unit-sync-order
-    resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResetUserSettingsUseCase.kt
+    resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/ResetUserSettingsUseCase.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/entity/TargetAnalysisEntity.kt
   - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/ShootingProfile.kt
@@ -20,7 +20,7 @@ sources:
   - resource: ../../core/units/src/commonMain/kotlin/com/eli/ballisticspec/core/model/PhysicalUnits.kt
   - resource: ../../core/units/src/commonMain/kotlin/com/eli/ballisticspec/core/model/PhysicalUnitConversions.kt
   - resource: ../../core/units/src/commonMain/kotlin/com/eli/ballisticspec/core/model/PortableDecimalFormatter.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/UnitConverterUtil.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/UnitConverterUtil.kt
 status: stable
 ---
 
@@ -75,5 +75,5 @@ Use `ShootingProfile.zeroParameters` and `velocityMps`/`velocityInFps` accessors
 Test initial locale defaults, explicit Imperial reset, independent granular changes, transient table overrides, saved profile selection, unit/value round trips, and each sequential write-failure point (`UnitSystemInvariantsIntegrationTest` covers current multi-repository flows, not cross-store atomicity). See [ADR-004](ADR-004-unit-system-ssot.md), [profiles](../features/favorites-profiles.md), [data lifetime](data-layer.md), and `APP-02`–`APP-04` in [implementation status](implementation-status.md).
 
 [^unit-preferences-model]: [UserSettings.kt](../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/UserSettings.kt).
-[^unit-sync-order]: [UpdateUnitPreferencesUseCase.kt](../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt).
+[^unit-sync-order]: [UpdateUnitPreferencesUseCase.kt](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt).
 [^unit-converter-util]: [UnitConverterUtil.kt](../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/UnitConverterUtil.kt).

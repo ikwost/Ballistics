@@ -5,7 +5,6 @@ import com.eli.ballisticspec.core.model.DataError
 import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.domain.repository.WeatherRepository
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
@@ -13,7 +12,7 @@ import kotlinx.coroutines.withContext
  */
 class FetchOnlineAtmosphericDataUseCase(
     private val weatherRepository: WeatherRepository,
-    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val ioDispatcher: CoroutineDispatcher = portableIoDispatcher
 ) {
     suspend operator fun invoke(
         latitude: Double,

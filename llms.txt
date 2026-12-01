@@ -35,7 +35,7 @@ All 7 `:feature:<name>:api` modules use `com.eli.ballisticspec.feature.<name>.ap
 - `:core:preferences-data`: Portable typed JSON appearance store built on DataStore and Okio.
   - `:core:localization`: Stable settings string keys and unresolved text for platform-specific localization.
   - `:core:common`: Shared utilities, math functions, extensions, dispatchers, and centralized resources (`strings.xml`, `file_paths.xml`) — parity tested via `app/src/test/...` (`AllLanguagesStringParityTest`).
-  - `:core:domain`: KMP module with shared photo coordinate and crop geometry. The existing Android source paths are `core/domain/src/main/java`, `core/domain/src/test/java`, and `core/domain/src/test/resources`.
+  - `:core:domain`: KMP module owning shared repositories (including `DefaultActiveSessionRepository`), non-solver domain use cases, CSV/photo/wind/reticle geometry helpers in `core/domain/src/commonMain/kotlin`, while remaining solver and match-exchange sources stay in `core/domain/src/main/java` with Android tests in `core/domain/src/test/java` and `core/domain/src/test/resources`.
   - `:core:data`: Room entities/DAOs, typed JSON DataStore, and repository implementations — pkg `com.eli.ballisticspec.data` (`.repository`, `.dao`, `.entity`, `.database`, `.scanner`); tests `core/data/src/test/...`, `app/src/test/.../data/repository/`, `app/src/androidTest/.../data/`.
   - `:core:database`: Shared SQLite driver that enables foreign keys on each connection. The production Room database remains in `:core:data`.
   - `:core:network`: Independent Ktor transport and bounded GZIP decoding. Android weather and match exchange retain their current implementations.

@@ -1,7 +1,6 @@
-package com.eli.ballisticspec.data.repository
+package com.eli.ballisticspec.domain.repository
 
 import com.eli.ballisticspec.core.model.TargetCalibration
-import com.eli.ballisticspec.domain.repository.ActiveSessionRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

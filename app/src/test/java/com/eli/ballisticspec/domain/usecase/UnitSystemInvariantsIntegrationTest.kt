@@ -16,7 +16,7 @@ import com.eli.ballisticspec.core.model.UnitPreferences
 import com.eli.ballisticspec.core.model.UserSettings
 import com.eli.ballisticspec.core.model.VelocityUnit
 import com.eli.ballisticspec.core.model.unitPreferences
-import com.eli.ballisticspec.data.repository.DefaultActiveSessionRepository
+import com.eli.ballisticspec.domain.repository.DefaultActiveSessionRepository
 import com.eli.ballisticspec.domain.repository.ActiveSessionRepository
 import com.eli.ballisticspec.domain.repository.TargetRepository
 import com.eli.ballisticspec.domain.repository.UserSettingsRepository

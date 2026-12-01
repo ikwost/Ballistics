@@ -28,6 +28,7 @@ kotlin {
                 api(project(":core:hardware-ports"))
                 implementation(libs.kotlinx.serialization.json)
                 implementation(libs.kotlinx.coroutines.core)
+                implementation(libs.kotlinx.collections.immutable)
             }
         }
         commonTest.dependencies {
@@ -35,9 +36,6 @@ kotlin {
         }
         androidMain {
             kotlin.srcDir("src/main/java")
-            dependencies {
-                implementation(libs.kotlinx.collections.immutable)
-            }
         }
         getByName("androidHostTest") {
             kotlin.srcDir("src/test/java")

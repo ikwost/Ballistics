@@ -14,12 +14,12 @@ sources:
   - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/geometry/PerspectiveQuadMath.kt
   - resource: ../../core/ballistics-math/src/commonMain/kotlin/com/eli/ballisticspec/domain/scanner/PerspectiveQuad.kt
   - id: target-active-session
-    resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/DefaultActiveSessionRepository.kt
+    resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/DefaultActiveSessionRepository.kt
   - id: perspective-warp
     resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/util/TargetImageFileHelper.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticMath.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/PlaceCalibrationPointUseCase.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/PlaceCalibrationPointUseCase.kt
   - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/BallisticsModels.kt
 status: stable
 ---
@@ -45,5 +45,5 @@ status: stable
 - **Stringing diagnostic & open async image leads (`T19`, `2026-10-13`):** `DigitalCoachBanner` / `TargetGroupStatsCard` hide below `3` shots or when both extents are `<= 0.01 in`, and classify vertical/horizontal above `1.6 * max(other, 0.01)` else balanced (`cm` multiplies by `2.54`; empirical thresholds and invalid-input policies stay open). Two async image race leads remain open: late gallery/cache import or perspective-crop completion racing clear, discard, or image replacement.
 
 [^target-state-holder]: [TargetDomainStateHolder](../../feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetDomainStateHolder.kt).
-[^target-active-session]: [DefaultActiveSessionRepository](../../core/data/src/main/java/com/eli/ballisticspec/data/repository/DefaultActiveSessionRepository.kt).
+[^target-active-session]: [DefaultActiveSessionRepository](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/DefaultActiveSessionRepository.kt).
 [^perspective-warp]: [PerspectiveWarpUtil](../../core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt).

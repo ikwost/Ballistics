@@ -7,7 +7,7 @@ sources:
   - id: room-target-db
     resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt
-  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/DefaultActiveSessionRepository.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/DefaultActiveSessionRepository.kt
 status: stable
 ---
 

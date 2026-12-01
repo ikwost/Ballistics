@@ -1,5 +1,6 @@
 package com.eli.ballisticspec.domain.usecase.calibration
 
+import kotlin.math.PI
 import kotlin.math.tan
 
 data class TallTargetTestInput(
@@ -23,7 +24,7 @@ class CalculateSightScaleFactorUseCase {
     operator fun invoke(input: TallTargetTestInput): SightScaleFactorResult {
         require(input.targetDistanceMeters.isFinite() && input.targetDistanceMeters > 0.0) { "Target distance must be positive" }
         require(input.measuredShiftMeters.isFinite() && input.measuredShiftMeters > 0.0) { "Measured shift must be positive" }
-        require(input.dialedAngleRad.isFinite() && input.dialedAngleRad > 0.0 && input.dialedAngleRad < Math.PI / 2.0) { "Dialed angle must be within the positive principal branch" }
+        require(input.dialedAngleRad.isFinite() && input.dialedAngleRad > 0.0 && input.dialedAngleRad < PI / 2.0) { "Dialed angle must be within the positive principal branch" }
 
         val expected = input.targetDistanceMeters * tan(input.dialedAngleRad)
         require(expected.isFinite() && expected > 0.0) { "Expected shift must be finite and positive" }

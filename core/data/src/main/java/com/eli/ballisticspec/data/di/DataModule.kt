@@ -15,7 +15,7 @@ import com.eli.ballisticspec.data.repository.AndroidAppearancePreferencesReposit
 import com.eli.ballisticspec.core.preferences.domain.AppearancePreferencesRepository
 import com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository
 import com.eli.ballisticspec.data.repository.AndroidImageFileRepository
-import com.eli.ballisticspec.data.repository.DefaultActiveSessionRepository
+import com.eli.ballisticspec.domain.repository.DefaultActiveSessionRepository
 import com.eli.ballisticspec.data.repository.OfflineFirstSectorRepository
 import com.eli.ballisticspec.data.repository.OfflineFirstShotTimerRepository
 import com.eli.ballisticspec.data.repository.OfflineFirstTargetRepository

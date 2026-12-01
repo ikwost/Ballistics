@@ -9,7 +9,7 @@ sources:
     resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/HitFactorModels.kt
   - id: hitfactor-totals
     resource: ../../feature/hitfactor/domain/src/commonMain/kotlin/com/eli/ballisticspec/core/model/HitFactorTotals.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/HitFactorUseCases.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/HitFactorUseCases.kt
   - id: hitfactor-vm
     resource: ../../feature/hitfactor/impl/src/main/java/com/eli/ballisticspec/feature/hitfactor/ui/HitFactorViewModel.kt
   - id: hitfactor-share

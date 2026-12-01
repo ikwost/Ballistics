@@ -1,4 +1,4 @@
-package com.eli.ballisticspec.data.repository
+package com.eli.ballisticspec.domain.repository
 
 import app.cash.turbine.test
 import com.eli.ballisticspec.core.model.CaliberPreset

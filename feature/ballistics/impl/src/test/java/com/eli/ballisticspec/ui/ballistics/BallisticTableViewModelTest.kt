@@ -109,7 +109,7 @@ class BallisticTableViewModelTest {
         useCase = CalculateBallisticTrajectoryUseCase(testDispatcher)
         repository = FakeTargetRepository()
         settingsRepository = FakeUserSettingsRepository()
-        activeSessionRepository = com.eli.ballisticspec.data.repository.DefaultActiveSessionRepository()
+        activeSessionRepository = com.eli.ballisticspec.domain.repository.DefaultActiveSessionRepository()
         val observeActiveProfile = ObserveActiveProfileUseCase(repository)
         val observeUserSettings = ObserveUserSettingsUseCase(settingsRepository)
         val observeActiveCalibration = ObserveActiveCalibrationUseCase(activeSessionRepository)

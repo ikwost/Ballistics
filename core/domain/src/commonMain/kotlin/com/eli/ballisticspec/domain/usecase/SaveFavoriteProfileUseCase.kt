@@ -8,10 +8,11 @@ import com.eli.ballisticspec.core.model.ProfileSaveError
 import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.VelocityUnit
+import com.eli.ballisticspec.core.model.portableCurrentTimeMillis
+import com.eli.ballisticspec.core.model.portableRandomUuid
 import com.eli.ballisticspec.domain.repository.TargetRepository
 import com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCase
 import kotlinx.coroutines.flow.first
-import java.util.UUID
 
 /**
  * Domain Use Case encapsulating strict tagged-input validation,
@@ -92,7 +93,7 @@ class SaveFavoriteProfileUseCase(
 
         val existingProfile = input.id?.let { id -> existingProfiles.firstOrNull { it.id == id } }
         val profile = ShootingProfile(
-            id = input.id ?: UUID.randomUUID().toString(),
+            id = input.id ?: portableRandomUuid(),
             title = trimmedTitle,
             distanceYards = input.distanceYards,
             caliberName = input.caliberName,
@@ -110,7 +111,7 @@ class SaveFavoriteProfileUseCase(
             notes = input.notes,
             imageUri = input.imageUri,
             isActive = true,
-            timestampEpochMillis = System.currentTimeMillis(),
+            timestampEpochMillis = portableCurrentTimeMillis(),
             zeroRelativeHumidityPercent = input.zeroRelativeHumidityPercent,
             zeroPowderTempCelsius = input.zeroPowderTempCelsius,
             zeroLookAngleDegrees = input.zeroLookAngleDegrees,

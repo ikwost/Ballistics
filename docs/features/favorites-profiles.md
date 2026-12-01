@@ -7,14 +7,14 @@ sources:
   - resource: ../../feature/favorites/api/src/main/java/com/eli/ballisticspec/feature/favorites/api/FavoritesRoute.kt
   - resource: ../../feature/favorites/api/src/main/java/com/eli/ballisticspec/feature/favorites/api/AddEditProfileRoute.kt
   - id: profile-save-validation
-    resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCase.kt
+    resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCase.kt
   - id: profile-title-policy
     resource: ../../core/units/src/commonMain/kotlin/com/eli/ballisticspec/core/model/ProfileTitlePolicy.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCase.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/validation/ValidateProfileInputUseCase.kt
   - id: active-profile-sync
-    resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/PrepareProfileDraftUseCase.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/DeleteFavoriteProfileUseCase.kt
+    resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/PrepareProfileDraftUseCase.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/DeleteFavoriteProfileUseCase.kt
   - resource: ../../feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileViewModel.kt
   - id: draft-stability-mapper
     resource: ../../feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileFormMapper.kt
@@ -22,7 +22,7 @@ sources:
   - resource: ../../feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/MvTemperatureNodeDefaults.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/MvTempInterpolator.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/MvTempInterpolator.kt
   - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/StabilityCalculator.kt
   - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/ShootingProfile.kt
   - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/SniperModels.kt
@@ -51,7 +51,7 @@ status: stable
 - **Restored draft stability & async source leads:** `AddEditProfileFormMapper` prioritizes restored `savedDraft` twist/length over `editingProfile` when computing initial Miller stability (`StabilityCalculator` remains distinct from `SniperBallisticsSolver`).[^draft-stability-mapper] Two async source races remain open from source review: suspended initialization or save completion racing a newer/reset form.
 - **Partial save, image retention & storage reopen (`2026-10-19/20`):** Sequential multi-store writes remain non-atomic with preflight validation and safe retry identity (cross-store atomicity and physical file deletion remain open). Favorites Save, Discard, and Reset retain form image URIs without destructive cleanup, and file-backed Room and DataStore close/reopen preserve tagged profiles, active selection, edits, deletion fallback, and settings.
 
-[^profile-save-validation]: [SaveFavoriteProfileUseCase](../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCase.kt).
+[^profile-save-validation]: [SaveFavoriteProfileUseCase](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/SaveFavoriteProfileUseCase.kt).
 [^profile-title-policy]: [ProfileTitlePolicy.kt](../../core/units/src/commonMain/kotlin/com/eli/ballisticspec/core/model/ProfileTitlePolicy.kt).
-[^active-profile-sync]: [SelectActiveProfileUseCase](../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt).
+[^active-profile-sync]: [SelectActiveProfileUseCase](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt).
 [^draft-stability-mapper]: [AddEditProfileFormMapper](../../feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileFormMapper.kt).
