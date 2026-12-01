@@ -43,7 +43,7 @@ jobs:
             echo "Skipping heavy Android CI on draft PR; runs automatically when marked ready for review."
             exit 0
           fi
-          PATTERN='^(app/|core/|feature/|build\.gradle\.kts$|settings\.gradle\.kts$|gradle\.properties$|gradle/|gradlew$|scripts/agent/(common|run_test|verify_module_boundaries)\.ps1$|scripts/agent/(module_boundaries|test_reports)\.init\.gradle$|\.github/workflows/android_ci\.yml$)'
+          PATTERN='^(app/|core/|feature/|shared/|packages/|build\.gradle\.kts$|settings\.gradle\.kts$|gradle\.properties$|gradle/|gradlew$|scripts/agent/(common|run_test|verify_module_boundaries)\.ps1$|scripts/agent/(module_boundaries|test_reports)\.init\.gradle$|\.github/workflows/android_ci\.yml$)'
           if [ "$EVENT_NAME" = "pull_request" ]; then
             DIFF_BASE="HEAD^1"
           elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
@@ -152,6 +152,7 @@ jobs:
           :feature:settings:presentation:compileAndroidHostTest --console=plain
 
       - name: Run Tier-1 pure-JVM and guardrail unit tests
+        id: tier1_tests
         if: steps.scope.outputs.run_android == 'true'
         shell: bash
         run: |
@@ -186,7 +187,7 @@ jobs:
         shell: pwsh
         run: |
           $suites = @('PortableDecimalFormatterParityTest', 'PortableDecimalFormatterJvmParityTest',
-            'UnicodeNfcParityTest', 'PhysicalUnitsContractTest')
+            'UnicodeNfcParityTest', 'PhysicalUnitsContractTest', 'AtmosphereUnitPresentationTest')
           foreach ($suite in $suites) {
             ./scripts/agent/run_test.ps1 -Module :core:units -Class "com.eli.ballisticspec.core.model.$suite" `
               -EvidenceDirectory build/agent-evidence/kmp-host-tests
@@ -295,8 +296,24 @@ jobs:
           -Class com.eli.ballisticspec.feature.settings.presentation.AppearanceSettingsPresenterTest
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
+      - name: Run and verify Phase 11C portable parity host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: |
+          $suites = @(
+            @{ Module = ':feature:shottimer:domain'; Class = 'com.eli.ballisticspec.shottimer.audio.ShotDetectorPortableContractTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.ble.BleGattPacketParserTest' },
+            @{ Module = ':core:preferences-data'; Class = 'com.eli.ballisticspec.core.preferences.data.UserSettingsPortableParityTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.export.BallisticCsvEncoderParityTest' }
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module $suite.Module -Class $suite.Class `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
       - name: Upload JUnit test reports
-        if: always() && steps.scope.outputs.run_android == 'true' && steps.kmp_host_tests.outcome != 'skipped'
+        if: always() && steps.scope.outputs.run_android == 'true' && (steps.tier1_tests.outcome != 'skipped' || steps.kmp_host_tests.outcome != 'skipped')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android-test-reports-ubuntu-latest

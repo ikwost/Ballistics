@@ -46,8 +46,9 @@ gradle.projectsEvaluated {
     def requireAppleGraphs = gradle.rootProject.findProperty('requireAppleGraphs') == 'true'
     def androidKmpConsumers = [
         ':app': [':core:preferences-model', ':core:model', ':core:domain'],
-        ':core:data': ':core:preferences-domain',
-        ':feature:settings:impl': ':feature:settings:presentation'
+        ':core:data': [':core:preferences-domain', ':core:preferences-data'],
+        ':feature:settings:impl': ':feature:settings:presentation',
+        ':feature:shottimer:impl': ':feature:shottimer:domain'
     ]
     def kmpAndroidLibraries = [
         ':core:model': [required: [':core:preferences-model', ':core:units', ':core:ballistics-math', ':feature:hitfactor:domain'],
@@ -63,6 +64,7 @@ gradle.projectsEvaluated {
         ':feature:hitfactor:domain': [required: null, allowed: [':feature:hitfactor:domain']],
         ':feature:shottimer:domain': [required: ':core:model',
             allowed: [':feature:shottimer:domain', ':core:model', ':core:preferences-model', ':core:units', ':core:ballistics-math', ':feature:hitfactor:domain']],
+        ':core:localization': [required: null, allowed: [':core:localization']],
         ':core:preferences-model': [required: null, allowed: [':core:preferences-model']],
         ':core:preferences-domain': [required: ':core:preferences-model',
             allowed: [':core:preferences-domain', ':core:preferences-model']],

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "comparison_base": "ee3472fa3e7d1fd210585428e0d73356d694676a",
-  "review": "Phases 01 through 06 share appearance models, localization, mutations, portable persistence and presentation, with host coverage for Android Settings navigation and Koin wiring. Phase 09 includes the existing formatter extraction, general-purpose units and decimal formatting, normalized profile keys and recorded scoring totals. The owner-approved Phase 10 checkpoint records shared PointF and generic KMP test tooling. The owner-approved Phase 11 checkpoint adds independent SQLite, HTTP and compression infrastructure and the shared image acquisition port. Phase 11B changes the model and domain plugin setup and Android host test routes. The original Phase 10, 11 and 11B gates remain open.",
+  "review": "Phases 01 through 06 share appearance models, localization, mutations, portable persistence and presentation, with host coverage for Android Settings navigation and Koin wiring. Phase 09 includes the existing formatter extraction, general-purpose units and decimal formatting, normalized profile keys and recorded scoring totals. The owner-approved Phase 10 checkpoint records shared PointF and generic KMP test tooling. The owner-approved Phase 11 checkpoint adds independent SQLite, HTTP and compression infrastructure and the shared image acquisition port. Phase 11B changes the model and domain plugin setup and Android host test routes. Phase 11C lands at 6f7dbce0 with a throughput waiver strictly scoped to that recorded candidate and its closure-03 worktree. Scoped Phase 13A updates android_ci.yml and release_nightly.yml, extends module_boundaries.init.gradle across all 14 KMP modules and 4 Android KMP consumers, and verifies :app:lintDebug, module inventory, boundaries, docs, strings, helpers, OKF tests, and named host suites on Windows. Original Phase 10, 11, and 11B gates remain open; APK/device checks are owner-waived; Apple checks remain deferred under the Windows-only no-Mac exception.",
   "groups": [
     {
       "paths": [
@@ -421,7 +421,7 @@
         "scripts/agent/verify_module_boundaries.ps1",
         "scripts/agent/verify_strings.ps1"
       ],
-      "reason": "Route named tests by declared module, source set, and test kind, and reject missing, stale, or zero-case execution evidence.",
+      "reason": "Route named tests by declared module, source set, and test kind, reject missing, stale, or zero-case execution evidence, and enforce resolved KMP Android boundaries across all 14 KMP modules and four Android KMP consumers while preserving the four-module data exclusion and six real-data test-fixture allowances.",
       "checks": [
         "manual-review",
         "docs",
@@ -453,7 +453,7 @@
         ".github/workflows/android_ci.yml",
         ".github/workflows/release_nightly.yml"
       ],
-      "reason": "Run the named shared settings model, localization and domain tests and require fresh host-test evidence in Android and nightly CI. Run the named photo geometry and language search contracts.",
+      "reason": "Update android_ci.yml and release_nightly.yml to cover all 14 KMP Android-host compile and testAndroidHostTest targets, execute Phase 11C portable parity suites, gate failure artifact uploads correctly, and run full testDebugUnitTest alongside testAndroidHostTest.",
       "checks": [
         "manual-review",
         "docs",

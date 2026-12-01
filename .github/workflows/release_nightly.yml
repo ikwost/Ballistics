@@ -26,7 +26,7 @@ on:
         type: boolean
         default: true
       run_full_unit_tests:
-        description: 'Run full unit test suite across all 12 test modules (-PciExcludeQuarantined=true)'
+        description: 'Run full unit test suite across all Android and KMP host test modules (-PciExcludeQuarantined=true)'
         type: boolean
         default: true
 
@@ -142,8 +142,7 @@ jobs:
       - name: Run full unit test suite across all modules (quarantined excluded)
         shell: bash
         run: >-
-          ./gradlew -PciExcludeQuarantined=true testDebugUnitTest
-          :core:model:testAndroidHostTest :core:domain:testAndroidHostTest
+          ./gradlew -PciExcludeQuarantined=true testDebugUnitTest testAndroidHostTest
           --continue --console=plain
 
       - name: Run and verify portable hold formatter host tests
@@ -159,7 +158,7 @@ jobs:
         shell: pwsh
         run: |
           $suites = @('PortableDecimalFormatterParityTest', 'PortableDecimalFormatterJvmParityTest',
-            'UnicodeNfcParityTest', 'PhysicalUnitsContractTest')
+            'UnicodeNfcParityTest', 'PhysicalUnitsContractTest', 'AtmosphereUnitPresentationTest')
           foreach ($suite in $suites) {
             ./scripts/agent/run_test.ps1 -Module :core:units -Class "com.eli.ballisticspec.core.model.$suite" `
               -EvidenceDirectory build/agent-evidence/kmp-host-tests
@@ -266,6 +265,22 @@ jobs:
           ./scripts/agent/run_test.ps1 -Module :feature:settings:presentation
           -Class com.eli.ballisticspec.feature.settings.presentation.AppearanceSettingsPresenterTest
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify Phase 11C portable parity host tests
+        if: always()
+        shell: pwsh
+        run: |
+          $suites = @(
+            @{ Module = ':feature:shottimer:domain'; Class = 'com.eli.ballisticspec.shottimer.audio.ShotDetectorPortableContractTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.ble.BleGattPacketParserTest' },
+            @{ Module = ':core:preferences-data'; Class = 'com.eli.ballisticspec.core.preferences.data.UserSettingsPortableParityTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.export.BallisticCsvEncoderParityTest' }
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module $suite.Module -Class $suite.Class `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
 
       - name: Upload JUnit test reports
         if: always()
