@@ -26,13 +26,13 @@ system-invariants: Immutable observable UI state and explicit domain actions; lo
 All 7 `:feature:<name>:api` modules use `com.eli.ballisticspec.feature.<name>.api`; feature `:impl` modules span 3 package patterns shown below:
 - `:app`: Android application entry point, Navigation3 root host, and Koin dependency injection graph assembler — pkg `com.eli.ballisticspec`; previews `app/src/debug/.../ui/preview`; tests `app/src/test/...`, `app/src/androidTest/...`.
 - **Core Modules**:
-  - `:core:model`: KMP library with the shared `UnitSynchronizationError` type. Existing Android models and host tests retain `core/model/src/main/java` and `core/model/src/test/java`.
+  - `:core:model`: KMP library with shared models in `core/model/src/commonMain/kotlin`. The existing tests in `core/model/src/test/java` run as Android host tests.
   - `:core:units`: Portable hold formatting models and `BallisticFormatter` in `commonMain`. Common tests run on the Android host and are shared with the declared iOS targets.
     Also owns shared physical units and conversions, decimal formatting, profile-title keys, and generic result and data-error types.
   - `:core:ballistics-math`: KMP module with Android and iOS targets owning shared `PointF`, `PerspectiveQuad`, `DensityAltitudeResolver`, `JavaCompatibleRandom`, and portable test resource/cancellation utilities.
   - `:core:preferences-model`: Portable appearance and language models, including the persisted `AppLanguage` enum, labels, aliases, and search relevance. Common tests run on the Android host and are shared with the declared iOS targets.
   - `:core:preferences-domain`: Portable appearance repository contract and single-field theme and language commands.
-- `:core:preferences-data`: Portable typed JSON appearance store built on DataStore and Okio.
+  - `:core:preferences-data`: Portable appearance storage and the user settings codec and repository, built on DataStore and Okio.
   - `:core:localization`: Stable settings string keys and unresolved text for platform-specific localization.
   - `:core:common`: Shared utilities, math functions, extensions, dispatchers, and centralized resources (`strings.xml`, `file_paths.xml`) — parity tested via `app/src/test/...` (`AllLanguagesStringParityTest`).
   - `:core:domain`: KMP module owning shared repositories (including `DefaultActiveSessionRepository`), all domain use cases, ballistic/WEZ/target-math engines, `BSPEC1:` match exchange, and CSV/photo/wind/reticle geometry helpers in `core/domain/src/commonMain/kotlin` (plus `androidMain`/`iosMain` concurrency and GZIP actuals, `commonTest` parity suites, and Android tests in `core/domain/src/test/java` and `core/domain/src/test/resources`).

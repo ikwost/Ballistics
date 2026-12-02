@@ -190,4 +190,3 @@ object UnitConverterUtil {
     fun ftLbsToJoules(ftLbs: Float): Float = PhysicalUnitConversions.ftLbsToJoules(ftLbs)
     fun joulesToFtLbs(joules: Float): Float = PhysicalUnitConversions.joulesToFtLbs(joules)
 }
-
