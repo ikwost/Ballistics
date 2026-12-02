@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "comparison_base": "7becd900a23fd4f339ae7228a42acd4f9bdae96d",
-  "review": "Phases 01 through 06 share appearance models, localization, mutations, portable persistence and presentation. Phase 09 shares physical units, formatting, profile keys and Hit Factor totals. Unblocked Phase 11B and Phase 10/11 domain completion move 100% of :core:domain production sources (all 80 files including DefaultActiveSessionRepository, ballistic/WEZ/target-math solvers, and BSPEC1: MatchExchangeManager) into core/domain/commonMain (with PortableConcurrency, MatchExchangeGzipCodec, and JavaCompatibleRandom in :core:ballistics-math), leaving zero files in core/domain/src/main/java. Stage II production data/network/ports completion migrates production Room KMP 2.8.5 TargetDatabase v14 (schemas 9-14, 7 entities, DAOs, mapper, OfflineFirst*Repository, SqliteNormalizedMigration) into :core:database, migrates Ktor 3.5.2 OpenMeteoWeatherDataSource (with CancellationException rethrow), WeatherHttpClient, TransportErrorClassifier, and CompressedTextEnvelope into :core:network, consolidates DeviceSensorRepository, DocumentScannerEngine, and ImageFileRepository into :core:hardware-ports, integrates preserved Phase 11 tests, and retains 10 Android hardware/sensor/scanner/image/DataStore/DI files in :core:data while keeping build/agent-wt/phase11-photo untouched. Phase 11C controlled interleaved n=10 DSP throughput benchmark vs ee3472fa confirms exact 208 B allocation parity across all 40 runs and armed median-of-medians 0.104000 vs 0.103900 ms (+0.10%, pooled median -0.48%) well inside the 21.333333 ms budget and proposed <=5%/<=0.01 ms tolerance (literal <=0.0% DSP zero-regression without tolerance remains open as an owner decision). Phase 13A hardens android_ci.yml, release_nightly.yml, and 14-module boundaries. APK/device checks are owner-waived; Apple checks remain deferred on Windows.",
+  "review": "Phases 01 through 06 share appearance models, localization, mutations, portable persistence and presentation. Phase 09 shares physical units, formatting, profile keys and Hit Factor totals. Unblocked Phase 11B and Phase 10/11 domain completion move 100% of :core:domain production sources (all 80 files including DefaultActiveSessionRepository, ballistic/WEZ/target-math solvers, and BSPEC1: MatchExchangeManager) into core/domain/commonMain (with PortableConcurrency, MatchExchangeGzipCodec, and JavaCompatibleRandom in :core:ballistics-math), leaving zero files in core/domain/src/main/java. Stage II production data/network/ports completion migrates production Room KMP 2.8.5 TargetDatabase v14 (schemas 9-14, 7 entities, DAOs, mapper, OfflineFirst*Repository, SqliteNormalizedMigration) into :core:database, migrates Ktor 3.5.2 OpenMeteoWeatherDataSource (with CancellationException rethrow), WeatherHttpClient, TransportErrorClassifier, and CompressedTextEnvelope into :core:network, consolidates DeviceSensorRepository, DocumentScannerEngine, and ImageFileRepository into :core:hardware-ports, integrates preserved Phase 11 tests, and retains 10 Android hardware/sensor/scanner/image/DataStore/DI files in :core:data. Phase 11C controlled interleaved n=10 DSP throughput benchmark vs ee3472fa confirms exact 208 B allocation parity across all 40 runs and armed median-of-medians 0.104000 vs 0.103900 ms (+0.0962%, pooled median -0.4794%) and blanked median-of-medians 0.079450 vs 0.078700 ms (+0.9530%), well inside the 21.333333 ms budget and owner-approved <=5%/<=0.01 ms tolerance band. Phase 13A hardens android_ci.yml, release_nightly.yml, and 14-module boundaries, sets kotlin.native.ignoreDisabledTargets=true in gradle.properties to silence disabled native target warnings on Windows/Linux hosts, and merges PR #15 (7becd900) at 02e1eabd with all 8 repaired Sniper/Favorites suites verified 8/8 (120/120 cases) PASS on the integrated tree. APK/device checks are owner-waived; Apple checks remain deferred on Windows.",
   "groups": [
     {
       "paths": [
@@ -702,13 +702,10 @@
         "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/mapper/VelocityDisplayConversion.kt",
         "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/ActiveSessionRepository.kt",
         "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/DefaultActiveSessionRepository.kt",
-        "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/ImageFileRepository.kt",
         "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/SectorRepository.kt",
         "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/ShotTimerRepository.kt",
         "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/TargetRepository.kt",
         "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/WeatherRepository.kt",
-        "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/scanner/DocumentScannerEngine.kt",
-        "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/sensor/DeviceSensorRepository.kt",
         "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/ApplyUnitSystemPresetUseCase.kt",
         "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/CalculateRiserSightHeightUseCase.kt",
         "core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/ChangeTargetDistanceUnitUseCase.kt",
@@ -852,7 +849,7 @@
           "ShotDetectorGatedPerformanceProbeTest"
         ],
         "scenarios": [
-          "Move non-solver domain use cases, repository interfaces, mappers, and DefaultActiveSessionRepository into core/domain/commonMain while keeping the 18 Phase 10/11-blocked solver and exchange files in core/domain/src/main/java.",
+          "Move non-solver domain use cases, repository interfaces, mappers, and DefaultActiveSessionRepository into core/domain/commonMain (with the remaining 18 solver and exchange files subsequently migrated in group 21).",
           "Verify 26 named host suites (274 nonempty JUnit leaves) and 10+10 interleaved DSP probe runs vs ee3472fa with exact 208 B allocation parity."
         ]
       },
@@ -1097,6 +1094,28 @@
         "scenarios": [
           "Verify BallisticEnergyExportTest executes 4/4 passing cases without reflection errors against BallisticTableExporter.kt.",
           "Execute all 50 non-quarantined Phase 10 host suites and 2 active-only cooperative cancellation suites (-PciExcludeQuarantined=true) on Windows with zero failures or quarantine edits."
+        ]
+      },
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "gradle.properties"
+      ],
+      "reason": "Silence disabled iOS Kotlin Native target warnings on Windows and Linux hosts via kotlin.native.ignoreDisabledTargets=true.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection"
+      ],
+      "application": {
+        "rationale": "Verify Gradle configuration and Android host test execution succeed without disabled native target warnings after enabling kotlin.native.ignoreDisabledTargets=true; no runtime or packaging behavior change.",
+        "named_tests": [
+          "AppModuleKoinTest",
+          "ProfileInitializationSaveEligibilityTest"
+        ],
+        "scenarios": [
+          "Execute Gradle host test verification on Windows and confirm the disabled iosSimulatorArm64Test warning no longer appears."
         ]
       },
       "deadline": "local"
