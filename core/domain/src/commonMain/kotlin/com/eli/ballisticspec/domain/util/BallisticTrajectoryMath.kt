@@ -6,6 +6,7 @@ import com.eli.ballisticspec.core.model.DenseTrajectoryPoint
 import com.eli.ballisticspec.core.model.TrajectoryPoint
 import com.eli.ballisticspec.core.model.DragModel
 import com.eli.ballisticspec.core.model.isMetric
+import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -123,7 +124,7 @@ object BallisticTrajectoryMath {
         while ((x <= maxDistM + denseStepM + 1.0f) && (t < 12.0f)) {
             val mach = v / 340.29f
             val cd = VectorBallisticsEngine.getDragCoefficient(mach, DragModel.G1)
-            val dragAcc = (Math.PI * STANDARD_AIR_DENSITY_KG_M3 * cd.toDouble() *
+            val dragAcc = (PI * STANDARD_AIR_DENSITY_KG_M3 * cd.toDouble() *
                 v.toDouble() * v.toDouble() / (8.0 * BC_LB_IN2_TO_KG_M2 * bcG1)).toFloat()
 
             val ax = -dragAcc * (vx / v)
@@ -169,7 +170,7 @@ object BallisticTrajectoryMath {
                 val devIn = UnitConverterUtil.cmToInches(devCm)
 
                 val angleRad = if (targetM > 0.001f) atan2(-interpY.toDouble(), targetM.toDouble()).toFloat() else 0f
-                val elevationMOA = Math.toDegrees(angleRad.toDouble()).toFloat() * 60f
+                val elevationMOA = (angleRad.toDouble() * (180.0 / PI)).toFloat() * 60f
                 val elevationMIL = angleRad * 1000f
 
                 val clicksQuarterMOA = (elevationMOA / 0.25f).roundToInt()
@@ -183,7 +184,7 @@ object BallisticTrajectoryMath {
                 val deltaT = (interpT - (targetM / v0Mps)).coerceAtLeast(0f)
                 val windDeflectionM = 4.4704f * deltaT
                 val windageAngleRad = if (targetM > 0.001f) atan2(windDeflectionM.toDouble(), targetM.toDouble()).toFloat() else 0f
-                val windageMOA = Math.toDegrees(windageAngleRad.toDouble()).toFloat() * 60f
+                val windageMOA = (windageAngleRad.toDouble() * (180.0 / PI)).toFloat() * 60f
                 val windageMIL = windageAngleRad * 1000f
                 val windageGustMOA = windageMOA * 1.5f
                 val windageGustMIL = windageMIL * 1.5f
@@ -191,7 +192,7 @@ object BallisticTrajectoryMath {
                 // Moving target lead (3 mph = 1.34112 m/s perpendicular walker)
                 val leadDeflectionM = 1.34112f * interpT
                 val leadAngleRad = if (targetM > 0.001f) atan2(leadDeflectionM.toDouble(), targetM.toDouble()).toFloat() else 0f
-                val leadMOA = Math.toDegrees(leadAngleRad.toDouble()).toFloat() * 60f
+                val leadMOA = (leadAngleRad.toDouble() * (180.0 / PI)).toFloat() * 60f
                 val leadMIL = leadAngleRad * 1000f
 
                 // Danger space on 10-inch (0.254 m) target
@@ -205,7 +206,7 @@ object BallisticTrajectoryMath {
                 val maxOrdIn = UnitConverterUtil.cmToInches(maxOrdCm)
 
                 // Hit probability on 10-inch diameter circle (assuming 1 MOA standard shooter dispersion)
-                val sigmaM = ((1f / 60f) * (Math.PI.toFloat() / 180f) * targetM).coerceAtLeast(0.01f)
+                val sigmaM = ((1f / 60f) * (PI.toFloat() / 180f) * targetM).coerceAtLeast(0.01f)
                 val hitProbPercent = ((1.0f - kotlin.math.exp(-0.5f * (0.127f * 0.127f) / (sigmaM * sigmaM))) * 100f).coerceIn(0f, 100f)
 
                 discretePoints.add(
@@ -253,7 +254,7 @@ object BallisticTrajectoryMath {
                 val devIn = UnitConverterUtil.cmToInches(devCm)
 
                 val angleRad = if (nextDenseDist > 0.001f) atan2(-interpY.toDouble(), nextDenseDist.toDouble()).toFloat() else 0f
-                val moa = Math.toDegrees(angleRad.toDouble()).toFloat() * 60f
+                val moa = (angleRad.toDouble() * (180.0 / PI)).toFloat() * 60f
                 val mil = angleRad * 1000f
 
                 denseCurvePoints.add(

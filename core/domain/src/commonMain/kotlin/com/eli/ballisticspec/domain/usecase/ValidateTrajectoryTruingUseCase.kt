@@ -4,6 +4,7 @@ import com.eli.ballisticspec.core.model.AtmosphericConditions
 import com.eli.ballisticspec.core.model.CaliberPreset
 import com.eli.ballisticspec.core.model.DragModel
 import com.eli.ballisticspec.core.model.GunTypePreset
+import com.eli.ballisticspec.core.model.PortableDecimalFormatter
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.SniperTargetInput
 import com.eli.ballisticspec.core.model.TurretIncrement
@@ -167,11 +168,7 @@ class ValidateTrajectoryTruingUseCase(
 
         if (input.mode == TruingMode.MUZZLE_VELOCITY) {
             check(baselineSol.remainingVelocityMach >= 1.20f) {
-                "Muzzle Velocity Calibration must be performed at Mach >= 1.20 (currently Mach %.2f at %.0f m). Use Drop Scale Factor (DSF) for transonic/subsonic ranges.".format(
-                    java.util.Locale.US,
-                    baselineSol.remainingVelocityMach,
-                    targetDistM
-                )
+                "Muzzle Velocity Calibration must be performed at Mach >= 1.20 (currently Mach ${PortableDecimalFormatter.formatFixedUs(baselineSol.remainingVelocityMach.toDouble(), 2)} at ${PortableDecimalFormatter.formatFixedUs(targetDistM.toDouble(), 0)} m). Use Drop Scale Factor (DSF) for transonic/subsonic ranges."
             }
 
             val root = findRoot(300f, 1500f, targetElevMil, origV0Mps, baselineSol.elevationMil, ::elevationAt)

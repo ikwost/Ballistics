@@ -18,7 +18,7 @@ sources:
   - id: perspective-warp
     resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/util/TargetImageFileHelper.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticMath.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/BallisticMath.kt
   - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/PlaceCalibrationPointUseCase.kt
   - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/BallisticsModels.kt
 status: stable

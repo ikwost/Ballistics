@@ -33,9 +33,7 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
-        }
-        androidMain {
-            kotlin.srcDir("src/main/java")
+            implementation(libs.kotlinx.coroutines.test)
         }
         getByName("androidHostTest") {
             kotlin.srcDir("src/test/java")

@@ -180,7 +180,9 @@ jobs:
           $suites = @(
             'com.eli.ballisticspec.core.model.PointFContractTest',
             'com.eli.ballisticspec.domain.test.TestResourceReaderContractTest',
-            'com.eli.ballisticspec.domain.test.CooperativeCancellationProbeTest'
+            'com.eli.ballisticspec.domain.test.CooperativeCancellationProbeTest',
+            'com.eli.ballisticspec.domain.util.JavaCompatibleRandomParityTest',
+            'com.eli.ballisticspec.domain.util.JavaCompatibleRandomJvmParityTest'
           )
           foreach ($suite in $suites) {
             ./scripts/agent/run_test.ps1 -Module :core:ballistics-math -Class $suite `
@@ -276,7 +278,9 @@ jobs:
             @{ Module = ':core:preferences-data'; Class = 'com.eli.ballisticspec.core.preferences.data.UserSettingsPortableParityTest' },
             @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.export.BallisticCsvEncoderParityTest' },
             @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.usecase.ShotTimerDraftOwnershipContractTest' },
-            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.usecase.FormatShotTimerReportParityTest' }
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.usecase.FormatShotTimerReportParityTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.util.BallisticsCrossTargetParityTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.match.MatchExchangeManagerCommonTest' }
           )
           foreach ($suite in $suites) {
             ./scripts/agent/run_test.ps1 -Module $suite.Module -Class $suite.Class `

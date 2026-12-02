@@ -3,11 +3,7 @@ package com.eli.ballisticspec.domain.match
 import com.eli.ballisticspec.core.model.SectorWithStages
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
-import java.io.ByteArrayInputStream
-import java.io.ByteArrayOutputStream
-import java.util.Base64
-import java.util.zip.GZIPInputStream
-import java.util.zip.GZIPOutputStream
+import kotlin.io.encoding.Base64
 
 /**
  * High-performance compressed serialization manager for Match & Stage data exchange.
@@ -16,6 +12,7 @@ import java.util.zip.GZIPOutputStream
 object MatchExchangeManager {
 
     const val FORMAT_PREFIX = "BSPEC1:"
+    internal const val MAX_DECOMPRESSED_BYTES = 4 * 1024 * 1024
 
     private val json = Json {
         ignoreUnknownKeys = true
@@ -28,12 +25,8 @@ object MatchExchangeManager {
      */
     fun exportToCompressedBase64(match: SectorWithStages): String {
         val jsonString = json.encodeToString(match)
-        val byteStream = ByteArrayOutputStream()
-        GZIPOutputStream(byteStream).use { gzip ->
-            gzip.write(jsonString.toByteArray(Charsets.UTF_8))
-        }
-        val compressedBytes = byteStream.toByteArray()
-        val base64 = Base64.getEncoder().encodeToString(compressedBytes)
+        val compressedBytes = MatchExchangeGzipCodec.compress(jsonString.encodeToByteArray())
+        val base64 = Base64.encode(compressedBytes)
         return "$FORMAT_PREFIX$base64"
     }
 
@@ -47,10 +40,10 @@ object MatchExchangeManager {
             encoded
         }.trim()
 
-        val compressedBytes = Base64.getDecoder().decode(payload)
-        val decompressedString = GZIPInputStream(ByteArrayInputStream(compressedBytes)).bufferedReader(Charsets.UTF_8).use {
-            it.readText()
-        }
+        val compressedBytes = Base64.decode(payload)
+        val decompressedString = MatchExchangeGzipCodec
+            .decompress(compressedBytes, MAX_DECOMPRESSED_BYTES)
+            .decodeToString(throwOnInvalidSequence = true)
         return json.decodeFromString<SectorWithStages>(decompressedString)
     }
 }

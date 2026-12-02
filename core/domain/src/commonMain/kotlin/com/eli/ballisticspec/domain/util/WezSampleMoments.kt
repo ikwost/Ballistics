@@ -83,7 +83,7 @@ internal fun calculateWezEigenSystem(varX: Double, varY: Double, covXY: Double):
         "WEZ covariance eigenvalues overflow"
     }
     if (determinant < 0.0) {
-        require(-determinant <= 64.0 * Math.ulp(productScale)) { "WEZ covariance is not positive semidefinite" }
+        require(-determinant <= 64.0 * productScale.ulp) { "WEZ covariance is not positive semidefinite" }
         determinant = 0.0
     }
     var lambda2 = if (lambda1 == 0.0) {
@@ -92,10 +92,10 @@ internal fun calculateWezEigenSystem(varX: Double, varY: Double, covXY: Double):
     } else determinant / lambda1
     if (lambda2 > lambda1) {
         // Bounded positive ordering roundoff; retain every genuinely positive tiny minor.
-        require(lambda2 - lambda1 <= 4.0 * Math.ulp(lambda1)) { "WEZ eigenvalue ordering is unsupported" }
+        require(lambda2 - lambda1 <= 4.0 * lambda1.ulp) { "WEZ eigenvalue ordering is unsupported" }
         lambda2 = lambda1
     }
-    val tiltAngleDeg = 0.5 * atan2(2.0 * covXY, diff) * (180.0 / Math.PI)
+    val tiltAngleDeg = 0.5 * atan2(2.0 * covXY, diff) * (180.0 / PI)
     require(lambda2.isFinite() && lambda2 >= 0.0 && lambda2 <= lambda1 && tiltAngleDeg.isFinite()) {
         "WEZ covariance eigenvalues are unsupported"
     }

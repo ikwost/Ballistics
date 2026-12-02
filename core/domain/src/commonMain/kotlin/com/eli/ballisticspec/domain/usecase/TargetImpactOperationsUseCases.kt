@@ -6,10 +6,10 @@ import com.eli.ballisticspec.core.model.PointF
 import com.eli.ballisticspec.core.model.ShotGroup
 import com.eli.ballisticspec.core.model.TargetCalibration
 import com.eli.ballisticspec.domain.util.ShotGroupDomainFactory
+import com.eli.ballisticspec.core.model.portableRandomUuid
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import java.util.UUID
 
 /**
  * Domain Use Case to add a new BulletImpact to the active shot group.
@@ -23,7 +23,7 @@ class AddTargetImpactUseCase {
         val updated = groups.mapIndexed { idx, group ->
             if (idx == activeGroupIndex) {
                 val newImpact = BulletImpact(
-                    id = UUID.randomUUID().toString(),
+                    id = portableRandomUuid(),
                     offset = point
                 )
                 group.copy(impacts = (group.impacts + newImpact).toImmutableList())

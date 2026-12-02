@@ -10,8 +10,10 @@ import com.eli.ballisticspec.core.model.TurretIncrement
 import com.eli.ballisticspec.core.model.VerticalDirection
 import com.eli.ballisticspec.core.model.WindBracket
 import com.eli.ballisticspec.core.model.ZeroConditions
+import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
+import kotlin.math.cbrt
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.pow
@@ -43,7 +45,7 @@ object SniperBallisticsSolver {
 
     /** Clock positions denote wind-from direction; x is forward and z is right. */
     internal fun clockWindComponents(speedMps: Float, clockHour: Float): ClockWindComponents {
-        val angleRad = Math.toRadians((clockHour * 30.0) % 360.0).toFloat()
+        val angleRad = (((clockHour * 30.0) % 360.0) * (PI / 180.0)).toFloat()
         val crosswindFactor = sin(angleRad)
         val headwindMps = speedMps * cos(angleRad)
         val crosswindMps = speedMps * crosswindFactor
@@ -108,8 +110,6 @@ object SniperBallisticsSolver {
         checkActive = {}
     )
 
-    private val localRk4Buffer = ThreadLocal.withInitial { Rk4TrajectoryBuffer() }
-
     internal fun solveCancellable(
         dragModel: DragModel,
         ballisticCoefficient: Float,
@@ -128,7 +128,8 @@ object SniperBallisticsSolver {
         caliberDiameterInches: Float = 0.308f,
         twistDirectionRight: Boolean = true,
         turretIncrement: TurretIncrement = TurretIncrement.MIL_TENTH,
-        checkActive: () -> Unit
+        checkActive: () -> Unit,
+        buffer: Rk4TrajectoryBuffer = Rk4TrajectoryBuffer()
     ): SniperFiringSolution {
         checkActive()
         require(targetInput.distanceMeters.isFinite() && targetInput.distanceMeters > 0f) {
@@ -171,12 +172,12 @@ object SniperBallisticsSolver {
         val thetaBore = boreVector.elevationRad
 
         // 4. Slant Range Geometry
-        val lookAngleRad = Math.toRadians(targetInput.lookAngleDegrees.toDouble()).toFloat()
+        val lookAngleRad = (targetInput.lookAngleDegrees.toDouble() * (PI / 180.0)).toFloat()
 
         // 5. Numerical Trajectory Integration (Live Conditions via RK4)
         val targetDistM = targetInput.distanceMeters.coerceAtLeast(1.0f)
         val dt = 0.0005 // 0.5 ms step size
-        val buf = localRk4Buffer.get()
+        val buf = buffer
         buf.reset(
             0.0,
             -sightHeightMeters.toDouble(),
@@ -211,7 +212,7 @@ object SniperBallisticsSolver {
         var apexX = 0.0
         var t = 0.0
 
-        val bulletAreaM2 = Math.PI * (caliberDiameterInches * INCH_TO_METER).toDouble().pow(2.0) * 0.25
+        val bulletAreaM2 = PI * (caliberDiameterInches * INCH_TO_METER).toDouble().pow(2.0) * 0.25
 
         while (buf.state[0] < targetDistM && t < 10.0) {
             checkActive()
@@ -271,7 +272,7 @@ object SniperBallisticsSolver {
         val apexDistanceYards = apexDistanceMeters * 1.09361f
 
         val angleFallRad = abs(atan2(exactVy.toDouble(), exactVx.toDouble())).toFloat()
-        val angleFallDegrees = Math.toDegrees(angleFallRad.toDouble()).toFloat()
+        val angleFallDegrees = (angleFallRad.toDouble() * (180.0 / PI)).toFloat()
         val dangerSpaceMeters = if (angleFallRad > 0.001f) (0.50f / tan(angleFallRad)) else 500f
         val dangerSpaceYards = dangerSpaceMeters * 1.09361f
 
@@ -295,7 +296,7 @@ object SniperBallisticsSolver {
         // Angular Elevation Correction: angle = atan2(-exactY, targetDist)
         val elevationRad = atan2(linearDropMeters.toDouble(), targetDistM.toDouble()).toFloat()
         var elevationMil = elevationRad * 1000f
-        var elevationMoa = Math.toDegrees(elevationRad.toDouble()).toFloat() * 60f
+        var elevationMoa = (elevationRad.toDouble() * (180.0 / PI)).toFloat() * 60f
 
         // Didion's crosswind drift calculation: Z = W * (t - x / V0)
         val lagTime = (exactT - (targetDistM / liveV0Mps)).coerceAtLeast(0.0f)
@@ -309,7 +310,7 @@ object SniperBallisticsSolver {
         var cantElevationShiftMil = 0.0f
         var cantWindageShiftMil = 0.0f
         if (abs(targetInput.cantAngleDegrees) > 0.01f) {
-            val cantRad = Math.toRadians(targetInput.cantAngleDegrees.toDouble()).toFloat()
+            val cantRad = (targetInput.cantAngleDegrees.toDouble() * (PI / 180.0)).toFloat()
             cantElevationShiftMil = elevationMil * (cos(cantRad) - 1.0f)
             cantWindageShiftMil = elevationMil * sin(cantRad)
 
@@ -477,7 +478,7 @@ object SniperBallisticsSolver {
         val lCalibers = length / d
 
         val baseSg = (30f * m) / (tCalibers * tCalibers * (d * d * d) * lCalibers * (1f + lCalibers * lCalibers))
-        val velocityFactor = Math.cbrt((v / 2800.0)).toFloat()
+        val velocityFactor = cbrt(v / 2800.0).toFloat()
         val tempFactor = (temperatureF + 460.0f) / 519.0f
         val pressureFactor = 29.92f / stationPressureInHg.coerceAtLeast(10.0f)
 
@@ -496,7 +497,7 @@ object SniperBallisticsSolver {
     ): Float {
         if (targetDistanceMeters <= 0f) return 0f
         val dir = if (twistDirectionRight) 1.0f else -1.0f
-        val driftInches = 1.25f * (sg + 1.2f) * Math.pow(flightTimeSeconds.toDouble(), 1.83).toFloat() * dir
+        val driftInches = 1.25f * (sg + 1.2f) * flightTimeSeconds.toDouble().pow(1.83).toFloat() * dir
         return (driftInches * 25.4f) / targetDistanceMeters
     }
 
@@ -512,8 +513,8 @@ object SniperBallisticsSolver {
     ): Pair<Float, Float> {
         if (targetDistanceMeters <= 0f) return Pair(0f, 0f)
         val omega = 7.2921159e-5f
-        val latRad = Math.toRadians(latitudeDeg.toDouble()).toFloat()
-        val azRad = Math.toRadians(azimuthDeg.toDouble()).toFloat()
+        val latRad = (latitudeDeg.toDouble() * (PI / 180.0)).toFloat()
+        val azRad = (azimuthDeg.toDouble() * (PI / 180.0)).toFloat()
 
         val zCoriolisMeters = omega * sin(latRad) * avgVelocityMps * (flightTimeSeconds * flightTimeSeconds)
         val coriolisMil = (zCoriolisMeters / targetDistanceMeters) * 1000f
@@ -546,7 +547,7 @@ object SniperBallisticsSolver {
         targetDistanceMeters: Float
     ): Float {
         if (targetDistanceMeters <= 0f || targetSpeedMps <= 0f) return 0f
-        val headingRad = Math.toRadians(targetHeadingDeg.toDouble()).toFloat()
+        val headingRad = (targetHeadingDeg.toDouble() * (PI / 180.0)).toFloat()
         val crossSpeed = targetSpeedMps * sin(headingRad)
         val leadMeters = crossSpeed * flightTimeSeconds
         return (leadMeters / targetDistanceMeters) * 1000f
@@ -570,7 +571,7 @@ object SniperBallisticsSolver {
         val cd = getDragCoefficient(mach, dragModel).toDouble()
         val effectiveBc = bc.coerceAtLeast(0.01f).toDouble()
         val speed = v.toDouble()
-        val acceleration = (Math.PI * (1.225 * densityRatio.toDouble()) * cd * speed * speed /
+        val acceleration = (PI * (1.225 * densityRatio.toDouble()) * cd * speed * speed /
             (8.0 * 703.069579639159 * effectiveBc)).toFloat()
         require(acceleration.isFinite() && acceleration >= 0f) { "Drag acceleration must be finite and nonnegative" }
         return acceleration

@@ -1,8 +1,8 @@
 package com.eli.ballisticspec.domain.util
 
 import com.eli.ballisticspec.core.model.ShotGroup
+import com.eli.ballisticspec.core.model.portableRandomUuid
 import kotlinx.collections.immutable.persistentListOf
-import java.util.UUID
 
 /**
  * Domain Factory encapsulating rules for multi-group capacity, group labels, and colors.
@@ -19,7 +19,7 @@ object ShotGroupDomainFactory {
     )
 
     fun createInitialGroup(): ShotGroup = ShotGroup(
-        id = UUID.randomUUID().toString(),
+        id = portableRandomUuid(),
         name = "A",
         colorHex = GROUP_COLORS[0],
         aimPoint = null,
@@ -29,7 +29,7 @@ object ShotGroupDomainFactory {
     fun createNextGroup(existingCount: Int): ShotGroup? {
         if (existingCount >= MAX_SHOT_GROUPS) return null
         return ShotGroup(
-            id = UUID.randomUUID().toString(),
+            id = portableRandomUuid(),
             name = generateGroupLabel(existingCount),
             colorHex = GROUP_COLORS[existingCount % GROUP_COLORS.size],
             aimPoint = null,

@@ -17,11 +17,11 @@ sources:
   - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/WezSimulationSheet.kt
   - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/DensityAltitudeDialog.kt
   - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MovingTargetSpeedDialog.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt
   - id: sniper-solver
-    resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt
+    resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/weather/OpenMeteoWeatherDataSource.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/sensor/AndroidDeviceSensorDataSource.kt
   - id: ble-peripheral-ds
@@ -56,7 +56,7 @@ status: stable
   - `B13` powder temperature: Live solver transports dedicated `ZeroConditions.zeroPowderTempCelsius` alongside `liveAmbientC` and `sensitivityFpsPerF` (`liveV0Mps` clamped `100..2000 m/s`), while stored `MvTempNode` rows and `MvTempInterpolator` remain dormant ([data lifetime](../architecture/data-layer.md)).
 - **Mirage wind, countdown & cooperative cancellation (`W23`, `W24`):** Mirage wind guide maps 5 qualitative cards to `{0.5, 1.8, 2.9, 4.5, 6.7} m/s` with `gustMps = it * 1.4f`; elapsed countdown uses a `90 s` `elapsedRealtime` deadline preserving paused ms and ceiling seconds (`stage.timeLimit` unwired); cooperative coroutine cancellation checks guard zero/primary RK4, truing, and WEZ loops.
 
-[^sniper-solver]: [SniperBallisticsSolver](../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt).
+[^sniper-solver]: [SniperBallisticsSolver](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt).
 [^sniper-hud-screen]: [SniperHudScreen](../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperHudScreen.kt).
 [^sniper-env-handler]: [SniperEnvironmentActionHandler](../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperEnvironmentActionHandler.kt).
 [^ble-peripheral-ds]: [AndroidBlePeripheralDataSource](../../core/data/src/main/java/com/eli/ballisticspec/data/ble/AndroidBlePeripheralDataSource.kt).

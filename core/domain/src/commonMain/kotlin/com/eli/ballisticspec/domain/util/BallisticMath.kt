@@ -2,6 +2,7 @@ package com.eli.ballisticspec.domain.util
 
 import com.eli.ballisticspec.core.model.BulletImpact
 import com.eli.ballisticspec.core.model.PointF
+import com.eli.ballisticspec.core.model.PortableDecimalFormatter
 import com.eli.ballisticspec.core.model.UnitConverterUtil
 import kotlin.math.hypot
 import kotlin.math.roundToInt
@@ -191,6 +192,5 @@ fun Float.fpsToMps(): Float = UnitConverterUtil.fpsToMps(this)
 fun Float.mpsToFps(): Float = UnitConverterUtil.mpsToFps(this)
 
 fun Float.roundToDecimals(decimals: Int): String {
-    val pattern = "%.${decimals.coerceAtLeast(0)}f"
-    return String.format(java.util.Locale.US, pattern, this)
+    return if (isFinite()) PortableDecimalFormatter.formatFixedUs(toDouble(), decimals) else toString()
 }

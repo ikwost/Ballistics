@@ -1,7 +1,6 @@
 package com.eli.ballisticspec.domain.util
 
 import com.eli.ballisticspec.core.model.*
-import java.util.Random
 import kotlin.math.*
 
 /**
@@ -57,7 +56,7 @@ object MonteCarloWezSimulator {
             "WEZ wind uncertainty requires a positive nominal wind"
         }
         val totalRounds = 1000
-        val random = Random(randomSeed)
+        val random = JavaCompatibleRandom(randomSeed)
 
         val targetDistM = targetDistanceMeters
         val targetWidthM = (targetDimensions.widthCm / 100f).coerceAtLeast(0.05f)
@@ -80,7 +79,7 @@ object MonteCarloWezSimulator {
         // Recover the signed wind-only angle before converting angle to displacement.
         val pureWindMil = nominalSolution.windageMilAvg.toDouble() - nominalSolution.movingTargetLeadMil -
             nominalSolution.cantErrorWindageMil + nominalSolution.spinDriftMil + nominalSolution.coriolisHorizontalMil
-        require(abs(pureWindMil / 1000.0) < Math.PI / 2) { "WEZ wind angle is outside the displacement principal branch" }
+        require(abs(pureWindMil / 1000.0) < PI / 2) { "WEZ wind angle is outside the displacement principal branch" }
         val dX_dW = if (nominalWindSpeedMps == 0f) 0f else
             (targetDistM.toDouble() * tan(pureWindMil / 1000.0) / nominalWindSpeedMps).toFloat()
 

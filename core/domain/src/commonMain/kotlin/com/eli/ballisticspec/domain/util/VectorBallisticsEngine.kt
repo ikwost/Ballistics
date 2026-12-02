@@ -4,6 +4,7 @@ import com.eli.ballisticspec.core.model.AtmosphericConditions
 import com.eli.ballisticspec.core.model.DragModel
 import com.eli.ballisticspec.core.model.ZeroingLevel
 import com.eli.ballisticspec.core.model.ZeroParameters
+import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -296,9 +297,9 @@ object VectorBallisticsEngine {
         azimuthDeg: Float,
         lookAngleDeg: Float
     ): Vector3D {
-        val latRad = Math.toRadians(latitudeDeg.toDouble()).toFloat()
-        val azRad = Math.toRadians(azimuthDeg.toDouble()).toFloat()
-        val lookRad = Math.toRadians(lookAngleDeg.toDouble()).toFloat()
+        val latRad = (latitudeDeg.toDouble() * (PI / 180.0)).toFloat()
+        val azRad = (azimuthDeg.toDouble() * (PI / 180.0)).toFloat()
+        val lookRad = (lookAngleDeg.toDouble() * (PI / 180.0)).toFloat()
 
         val cosLat = cos(latRad)
         val sinLat = sin(latRad)
@@ -353,7 +354,7 @@ object VectorBallisticsEngine {
 
         val dragAccMag: Double = if (dragModel == DragModel.G1 || dragModel == DragModel.G7) {
             // BC is lb/in²; 703.069579639159 converts lb/in² to kg/m².
-            (Math.PI * rho * effectiveCd * vMagSq) / (8.0 * 703.069579639159 * bc)
+            (PI * rho * effectiveCd * vMagSq) / (8.0 * 703.069579639159 * bc)
         } else {
             // True physical aerodynamic deceleration: a = (rho * A * Cd * v^2) / (2 * m)
             val effectiveMass = bulletMassKg.coerceAtLeast(0.001)
@@ -644,8 +645,8 @@ object VectorBallisticsEngine {
         val targetDist = zeroParams.zeroDistanceMeters.toDouble()
         val sightH = zeroParams.sightHeightMeters.toDouble()
         val v0 = v0Mps.toDouble()
-        val area = Math.PI * bulletDiameterM * bulletDiameterM * 0.25
-        val lookAngleRad = Math.toRadians(zeroParams.zeroLookAngleDegrees.toDouble())
+        val area = PI * bulletDiameterM * bulletDiameterM * 0.25
+        val lookAngleRad = zeroParams.zeroLookAngleDegrees.toDouble() * (PI / 180.0)
         val atmosphere = computeMoistAtmosphere(
             zeroParams.zeroStationPressureHpa,
             zeroParams.zeroTemperatureCelsius,

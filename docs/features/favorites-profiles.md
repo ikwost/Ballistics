@@ -20,10 +20,10 @@ sources:
     resource: ../../feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddEditProfileFormMapper.kt
   - resource: ../../feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddProfileScreen.kt
   - resource: ../../feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/components/MvTemperatureNodeDefaults.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/CalculateSniperSolutionUseCase.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt
   - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/MvTempInterpolator.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/StabilityCalculator.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/StabilityCalculator.kt
   - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/ShootingProfile.kt
   - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/SniperModels.kt
   - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/AdvancedProfileModels.kt
