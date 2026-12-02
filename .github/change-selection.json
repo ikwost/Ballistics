@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "comparison_base": "ee3472fa3e7d1fd210585428e0d73356d694676a",
-  "review": "Phases 01 through 06 share appearance models, localization, mutations, portable persistence and presentation. Phase 09 shares physical units, formatting, profile keys and Hit Factor totals. Unblocked Phase 11B and Phase 10/11 domain completion move 100% of :core:domain production sources (all 80 files including DefaultActiveSessionRepository, ballistic/WEZ/target-math solvers, and BSPEC1: MatchExchangeManager) into core/domain/commonMain (with PortableConcurrency, MatchExchangeGzipCodec, and JavaCompatibleRandom in :core:ballistics-math), leaving zero files in core/domain/src/main/java. Phase 11C controlled interleaved n=10 DSP throughput benchmark vs ee3472fa confirms exact 208 B allocation parity across all 40 runs, armed median-of-medians 0.104000 vs 0.103900 ms (+0.000100 ms / +0.10%, pooled median -0.48%) well inside the 21.333333 ms budget and proposed <=5%/<=0.01 ms tolerance. Scoped Phase 13A hardens android_ci.yml, release_nightly.yml, and 14-module boundaries. Original Phase 11 production Room/Ktor/hardware migrations in :core:data (plus preserved work in build/agent-wt/phase11-photo) and literal <=0.0% DSP zero-regression without tolerance remain open; APK/device checks are owner-waived; Apple checks remain deferred on Windows.",
+  "review": "Phases 01 through 06 share appearance models, localization, mutations, portable persistence and presentation. Phase 09 shares physical units, formatting, profile keys and Hit Factor totals. Unblocked Phase 11B and Phase 10/11 domain completion move 100% of :core:domain production sources (all 80 files including DefaultActiveSessionRepository, ballistic/WEZ/target-math solvers, and BSPEC1: MatchExchangeManager) into core/domain/commonMain (with PortableConcurrency, MatchExchangeGzipCodec, and JavaCompatibleRandom in :core:ballistics-math), leaving zero files in core/domain/src/main/java. Stage II production data/network/ports completion migrates production Room KMP 2.8.5 TargetDatabase v14 (schemas 9-14, 7 entities, DAOs, mapper, OfflineFirst*Repository, SqliteNormalizedMigration) into :core:database, migrates Ktor 3.5.2 OpenMeteoWeatherDataSource (with CancellationException rethrow), WeatherHttpClient, TransportErrorClassifier, and CompressedTextEnvelope into :core:network, consolidates DeviceSensorRepository, DocumentScannerEngine, and ImageFileRepository into :core:hardware-ports, integrates preserved Phase 11 tests, and retains 10 Android hardware/sensor/scanner/image/DataStore/DI files in :core:data while keeping build/agent-wt/phase11-photo untouched. Phase 11C controlled interleaved n=10 DSP throughput benchmark vs ee3472fa confirms exact 208 B allocation parity across all 40 runs and armed median-of-medians 0.104000 vs 0.103900 ms (+0.10%, pooled median -0.48%) well inside the 21.333333 ms budget and proposed <=5%/<=0.01 ms tolerance (literal <=0.0% DSP zero-regression without tolerance remains open as an owner decision). Phase 13A hardens android_ci.yml, release_nightly.yml, and 14-module boundaries. APK/device checks are owner-waived; Apple checks remain deferred on Windows.",
   "groups": [
     {
       "paths": [
@@ -14,6 +14,7 @@
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "application-selection",
         "contract-review"
       ],
@@ -48,6 +49,7 @@
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "application-selection",
         "contract-review"
       ],
@@ -92,6 +94,7 @@
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "application-selection",
         "contract-review"
       ],
@@ -133,6 +136,7 @@
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "application-selection",
         "contract-review"
       ],
@@ -175,6 +179,7 @@
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "application-selection",
         "contract-review"
       ],
@@ -210,6 +215,7 @@
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "application-selection",
         "contract-review"
       ],
@@ -279,6 +285,7 @@
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "application-selection",
         "contract-review"
       ],
@@ -317,6 +324,7 @@
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "application-selection",
         "contract-review"
       ],
@@ -353,6 +361,7 @@
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "application-selection",
         "contract-review"
       ],
@@ -390,6 +399,7 @@
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "application-selection",
         "contract-review"
       ],
@@ -547,6 +557,7 @@
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "application-selection",
         "contract-review"
       ],
@@ -600,6 +611,7 @@
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "application-selection",
         "contract-review"
       ],
@@ -648,6 +660,7 @@
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "application-selection",
         "contract-review"
       ],
@@ -799,6 +812,7 @@
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "application-selection",
         "contract-review"
       ],
@@ -888,6 +902,7 @@
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "application-selection",
         "contract-review"
       ],
@@ -956,6 +971,98 @@
         "scenarios": [
           "Migrate remaining 17 ballistic/WEZ/target-math files and MatchExchangeManager into core/domain/commonMain with zero files remaining in core/domain/src/main/java.",
           "Verify 0-ULP parity on JavaCompatibleRandom and exact numerical/cancellation/exchange continuity across :core:ballistics-math, :core:domain, :feature:*, and :app."
+        ]
+      },
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        ".agents/skills/sniper-mode/SKILL.md",
+        "AGENTS.md",
+        "core/data/schemas/com.eli.ballisticspec.data.database.TargetDatabase/10.json",
+        "core/data/schemas/com.eli.ballisticspec.data.database.TargetDatabase/11.json",
+        "core/data/schemas/com.eli.ballisticspec.data.database.TargetDatabase/12.json",
+        "core/data/schemas/com.eli.ballisticspec.data.database.TargetDatabase/13.json",
+        "core/data/schemas/com.eli.ballisticspec.data.database.TargetDatabase/14.json",
+        "core/data/schemas/com.eli.ballisticspec.data.database.TargetDatabase/9.json",
+        "core/data/src/main/java/com/eli/ballisticspec/data/dao/SectorDao.kt",
+        "core/data/src/main/java/com/eli/ballisticspec/data/dao/ShotTimerDao.kt",
+        "core/data/src/main/java/com/eli/ballisticspec/data/dao/TargetDao.kt",
+        "core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt",
+        "core/data/src/main/java/com/eli/ballisticspec/data/entity/SectorEntities.kt",
+        "core/data/src/main/java/com/eli/ballisticspec/data/entity/ShotTimerEntities.kt",
+        "core/data/src/main/java/com/eli/ballisticspec/data/entity/TargetAnalysisEntity.kt",
+        "core/data/src/main/java/com/eli/ballisticspec/data/mapper/ShootingProfileMapper.kt",
+        "core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstSectorRepository.kt",
+        "core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerRepository.kt",
+        "core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstTargetRepository.kt",
+        "core/data/src/main/java/com/eli/ballisticspec/data/weather/OpenMeteoWeatherDataSource.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/database/ProfileNameMigrationTest.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/database/TargetDatabaseMigrationTest.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/mapper/ShootingProfileMapperTest.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/AndroidImageFileRepositoryTest.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/DeferredShotTimerDaoFixture.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstSectorRepositoryTest.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerAtomicDraftRoomTest.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerDraftOrderingTest.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerDraftOrderingWaitAwareTest.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerDraftOrderingWaitAwareV2Test.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerDraftRoomTest.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/OfflineFirstShotTimerRepositoryTest.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/PrimitiveShotTimerDaoWaitAwareFixture.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/ProfileNameUniquenessTest.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/repository/ProfileSaveCancellationPolicyTest.kt",
+        "core/data/src/test/java/com/eli/ballisticspec/data/weather/OpenMeteoWeatherDataSourceTest.kt",
+        "core/data/src/test/resources/profile-schema-12.json",
+        "core/data/src/test/resources/target-schema-13.json",
+        "docs/decision-tree-flow.html",
+        "scripts/agent/html-guide-inventory.json"
+      ],
+      "reason": "Relocate production Room v14 entities/DAOs/mapper/repositories/schemas and Ktor OpenMeteoWeatherDataSource out of :core:data into :core:database and :core:network, integrate preserved Phase 11 suites and AndroidImageFileRepositoryTest, and keep governance/HTML guide registries synchronized.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "helpers",
+        "application-selection",
+        "contract-review"
+      ],
+      "application": {
+        "rationale": "Verify KSP-generated Room KMP 2.8.5 database/migration/uniqueness/driver suites in :core:database, Ktor weather/envelope suites in :core:network, consolidated hardware-port contracts in :core:hardware-ports, 4-module boundary enforcement, Android DI runtime graph, docs, and helper suites.",
+        "named_tests": [
+          "ForeignKeysEnforcingDriverTest",
+          "SyntheticSqliteMigrationAndUniquenessTest",
+          "TargetDatabaseDriverModeTest",
+          "TargetDatabaseMigrationTest",
+          "ProfileNameMigrationTest",
+          "OfflineFirstTargetPersistenceTest",
+          "ProfileNameUniquenessTest",
+          "ProfileSaveCancellationPolicyTest",
+          "ShootingProfileMapperTest",
+          "OfflineFirstSectorRepositoryTest",
+          "OfflineFirstShotTimerRepositoryTest",
+          "OfflineFirstShotTimerAtomicDraftRoomTest",
+          "OfflineFirstShotTimerDraftOrderingWaitAwareV2Test",
+          "WeatherHttpClientMockTest",
+          "WeatherHttpClientAndroidErrorTest",
+          "CompressedTextEnvelopeTest",
+          "CompressedTextEnvelopeJvmParityTest",
+          "OpenMeteoWeatherDataSourceTest",
+          "DocumentScannerContractTest",
+          "ImageFileRepositoryContractTest",
+          "DeviceSensorRepositoryContractTest",
+          "AndroidImageFileRepositoryTest",
+          "ProfileImageRetentionTest",
+          "AppModuleKoinTest",
+          "AppModuleRuntimeGraphTest",
+          "ShotTimerDraftRoomIntegrationTest",
+          "SettingsKoinWiringTest",
+          "AllLanguagesStringParityTest",
+          "WezTranslatedSummaryRenderingTest"
+        ],
+        "scenarios": [
+          "Relocate TargetDatabase v14 and all 7 entities/3 DAOs/mapper/repositories/schemas 9-14 into :core:database with exact 14.json SHA-256 parity and ForeignKeysEnforcingDriver pool forwarding.",
+          "Relocate OpenMeteoWeatherDataSource to Ktor in :core:network with lazy client construction and CancellationException rethrow, plus WeatherHttpClient and CompressedTextEnvelope.",
+          "Consolidate DeviceSensorRepository, DocumentScannerEngine, and ImageFileRepository into :core:hardware-ports while keeping core:data limited to 10 Android platform files and excluding core:data/core:database/core:network/core:preferences-data from all 28 production feature classpaths."
         ]
       },
       "deadline": "local"

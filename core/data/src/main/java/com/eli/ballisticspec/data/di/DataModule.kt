@@ -10,6 +10,7 @@ import com.eli.ballisticspec.data.dao.SectorDao
 import com.eli.ballisticspec.data.dao.ShotTimerDao
 import com.eli.ballisticspec.data.dao.TargetDao
 import com.eli.ballisticspec.data.database.TargetDatabase
+import com.eli.ballisticspec.data.database.getDatabase
 import com.eli.ballisticspec.data.repository.AndroidImageAcquisitionRepository
 import com.eli.ballisticspec.data.repository.AndroidAppearancePreferencesRepository
 import com.eli.ballisticspec.core.preferences.domain.AppearancePreferencesRepository

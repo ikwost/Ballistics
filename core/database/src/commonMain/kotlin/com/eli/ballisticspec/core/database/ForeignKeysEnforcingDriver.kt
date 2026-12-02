@@ -6,6 +6,9 @@ import androidx.sqlite.execSQL
 
 /** Enables referential integrity before handing each new connection to its caller. */
 class ForeignKeysEnforcingDriver(private val delegate: SQLiteDriver) : SQLiteDriver {
+    override val hasConnectionPool: Boolean
+        get() = delegate.hasConnectionPool
+
     override fun open(fileName: String): SQLiteConnection {
         val connection = delegate.open(fileName)
         try {

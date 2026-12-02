@@ -46,7 +46,7 @@ gradle.projectsEvaluated {
     def requireAppleGraphs = gradle.rootProject.findProperty('requireAppleGraphs') == 'true'
     def androidKmpConsumers = [
         ':app': [':core:preferences-model', ':core:model', ':core:domain'],
-        ':core:data': [':core:preferences-domain', ':core:preferences-data'],
+        ':core:data': [':core:preferences-domain', ':core:preferences-data', ':core:database', ':core:network', ':core:hardware-ports'],
         ':feature:settings:impl': ':feature:settings:presentation',
         ':feature:shottimer:impl': ':feature:shottimer:domain'
     ]
@@ -55,8 +55,10 @@ gradle.projectsEvaluated {
             allowed: [':core:model', ':core:preferences-model', ':core:units', ':core:ballistics-math', ':feature:hitfactor:domain']],
         ':core:domain': [required: [':core:model', ':core:ballistics-math', ':core:hardware-ports'],
             allowed: [':core:domain', ':core:model', ':core:ballistics-math', ':core:hardware-ports', ':core:preferences-model', ':core:units', ':feature:hitfactor:domain']],
-        ':core:database': [required: null, allowed: [':core:database']],
-        ':core:network': [required: null, allowed: [':core:network']],
+        ':core:database': [required: [':core:domain', ':core:model', ':core:units'],
+            allowed: [':core:database', ':core:domain', ':core:model', ':core:ballistics-math', ':core:hardware-ports', ':core:preferences-model', ':core:units', ':feature:hitfactor:domain']],
+        ':core:network': [required: [':core:domain', ':core:model', ':core:units'],
+            allowed: [':core:network', ':core:domain', ':core:model', ':core:ballistics-math', ':core:hardware-ports', ':core:preferences-model', ':core:units', ':feature:hitfactor:domain']],
         ':core:hardware-ports': [required: ':core:model',
             allowed: [':core:hardware-ports', ':core:model', ':core:preferences-model', ':core:units', ':core:ballistics-math', ':feature:hitfactor:domain']],
         ':core:units': [required: null, allowed: [':core:units']],

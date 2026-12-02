@@ -6,8 +6,10 @@ import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.ShotGroup
 import com.eli.ballisticspec.core.model.ShotGroupResult
 import com.eli.ballisticspec.core.model.TargetCalibration
-import com.eli.ballisticspec.data.dao.TargetDao
+import com.eli.ballisticspec.core.model.portableCurrentTimeMillis
+import com.eli.ballisticspec.core.model.portableRandomUuid
 import com.eli.ballisticspec.data.dao.DuplicateProfileTitleException
+import com.eli.ballisticspec.data.dao.TargetDao
 import com.eli.ballisticspec.data.entity.TargetAnalysisEntity
 import com.eli.ballisticspec.data.mapper.toEntity
 import com.eli.ballisticspec.data.mapper.toShootingProfile
@@ -19,7 +21,6 @@ import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-import java.util.UUID
 
 class OfflineFirstTargetRepository(
     private val targetDao: TargetDao,
@@ -51,7 +52,7 @@ class OfflineFirstTargetRepository(
             try {
                 targetDao.replaceActiveProfile(profile.toEntity().copy(isActive = true, isSession = false))
                 Result.Success(Unit)
-            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: DuplicateProfileTitleException) {
                 Result.Error(DataError.LocalDatabase.DUPLICATE_PROFILE_TITLE)
@@ -69,7 +70,7 @@ class OfflineFirstTargetRepository(
         return withContext(ioDispatcher) {
             try {
                 val entity = TargetAnalysisEntity(
-                    id = UUID.randomUUID().toString(),
+                    id = portableRandomUuid(),
                     title = calibration.metadata.rifleName.ifBlank { "Session Analysis" },
                     distanceYards = calibration.distanceYards,
                     caliberName = calibration.caliber.name,
@@ -83,7 +84,7 @@ class OfflineFirstTargetRepository(
                     extremeSpreadInches = activeResult?.extremeSpreadInches ?: 0f,
                     extremeSpreadMOA = activeResult?.extremeSpreadMOA ?: 0f,
                     extremeSpreadMIL = activeResult?.extremeSpreadMIL ?: 0f,
-                    timestampEpochMillis = System.currentTimeMillis(),
+                    timestampEpochMillis = portableCurrentTimeMillis(),
                     gunTypeName = calibration.gunType.name,
                     riserHeightInches = calibration.riserHeightInches,
                     zeroDistanceYards = calibration.zeroDistanceYards,

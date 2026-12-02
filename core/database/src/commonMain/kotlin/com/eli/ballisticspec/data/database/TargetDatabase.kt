@@ -1,12 +1,13 @@
 package com.eli.ballisticspec.data.database
 
-import android.content.Context
+import androidx.room.ConstructedBy
 import androidx.room.Database
-import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.RoomDatabaseConstructor
 import androidx.room.migration.Migration
+import androidx.sqlite.SQLiteConnection
+import androidx.sqlite.execSQL
 import com.eli.ballisticspec.core.model.ProfileTitlePolicy
-import androidx.sqlite.db.SupportSQLiteDatabase
 import com.eli.ballisticspec.data.dao.SectorDao
 import com.eli.ballisticspec.data.dao.ShotTimerDao
 import com.eli.ballisticspec.data.dao.TargetDao
@@ -31,6 +32,7 @@ import com.eli.ballisticspec.data.entity.TargetEntryEntity
     version = 14,
     exportSchema = true
 )
+@ConstructedBy(TargetDatabaseConstructor::class)
 abstract class TargetDatabase : RoomDatabase() {
 
     abstract fun targetDao(): TargetDao
@@ -38,14 +40,16 @@ abstract class TargetDatabase : RoomDatabase() {
     abstract fun sectorDao(): SectorDao
 
     companion object {
+        const val DATABASE_NAME = "target_analysis_database"
+
         val MIGRATION_12_13 = object : Migration(12, 13) {
-            override fun migrate(db: SupportSQLiteDatabase) {
+            override fun migrate(connection: SQLiteConnection) {
                 val keys = mutableMapOf<String, String>()
                 val rows = mutableListOf<Pair<String, String>>()
-                db.query("SELECT id, title FROM target_analyses WHERE isSession = 0 ORDER BY id").use { cursor ->
-                    while (cursor.moveToNext()) {
-                        val id = cursor.getString(0)
-                        val title = cursor.getString(1)
+                connection.prepare("SELECT id, title FROM target_analyses WHERE isSession = 0 ORDER BY id").use { stmt ->
+                    while (stmt.step()) {
+                        val id = stmt.getText(0)
+                        val title = stmt.getText(1)
                         check(ProfileTitlePolicy.isValid(title)) {
                             "Invalid development profile title at ID $id; repair or reset the development database"
                         }
@@ -57,49 +61,37 @@ abstract class TargetDatabase : RoomDatabase() {
                         rows.add(id to key)
                     }
                 }
-                db.execSQL("ALTER TABLE target_analyses ADD COLUMN normalizedProfileTitle TEXT DEFAULT NULL")
+                connection.execSQL("ALTER TABLE target_analyses ADD COLUMN normalizedProfileTitle TEXT DEFAULT NULL")
                 if (rows.isNotEmpty()) {
-                    db.compileStatement("UPDATE target_analyses SET normalizedProfileTitle = ? WHERE id = ?").use { stmt ->
+                    connection.prepare("UPDATE target_analyses SET normalizedProfileTitle = ? WHERE id = ?").use { stmt ->
                         rows.forEach { (id, key) ->
+                            stmt.reset()
                             stmt.clearBindings()
-                            stmt.bindString(1, key)
-                            stmt.bindString(2, id)
-                            stmt.executeUpdateDelete()
+                            stmt.bindText(1, key)
+                            stmt.bindText(2, id)
+                            stmt.step()
                         }
                     }
                 }
-                db.execSQL("CREATE UNIQUE INDEX index_target_analyses_normalizedProfileTitle ON target_analyses(normalizedProfileTitle)")
+                connection.execSQL(
+                    "CREATE UNIQUE INDEX index_target_analyses_normalizedProfileTitle ON target_analyses(normalizedProfileTitle)"
+                )
             }
         }
 
         val MIGRATION_13_14 = object : Migration(13, 14) {
-            override fun migrate(db: SupportSQLiteDatabase) {
-                db.execSQL("ALTER TABLE shot_timer_sessions ADD COLUMN stageTimeLimitMillis INTEGER DEFAULT NULL")
+            override fun migrate(connection: SQLiteConnection) {
+                connection.execSQL("ALTER TABLE shot_timer_sessions ADD COLUMN stageTimeLimitMillis INTEGER DEFAULT NULL")
             }
         }
 
-        @Volatile
-        private var INSTANCE: TargetDatabase? = null
-
-        fun getDatabase(context: Context): TargetDatabase {
-            return INSTANCE ?: synchronized(this) {
-                val instance = createDatabase(context, "target_analysis_database")
-                INSTANCE = instance
-                instance
-            }
-        }
-
-        internal fun createDatabase(context: Context, name: String): TargetDatabase =
-            Room.databaseBuilder(
-                    context.applicationContext,
-                    TargetDatabase::class.java,
-                    name
-                )
+        fun configureBuilder(builder: Builder<TargetDatabase>): Builder<TargetDatabase> =
+            builder
                 .addMigrations(MIGRATION_12_13, MIGRATION_13_14)
-                .addCallback(object : RoomDatabase.Callback() {
-                    override fun onOpen(db: SupportSQLiteDatabase) {
-                        super.onOpen(db)
-                        db.execSQL("PRAGMA foreign_keys = ON;")
+                .addCallback(object : Callback() {
+                    override fun onOpen(connection: SQLiteConnection) {
+                        super.onOpen(connection)
+                        connection.execSQL("PRAGMA foreign_keys = ON;")
                     }
                 })
                 // Only disposable pre-release databases may be recreated. Schema 12 is
@@ -108,6 +100,10 @@ abstract class TargetDatabase : RoomDatabase() {
                     dropAllTables = true,
                     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
                 )
-                .build()
     }
+}
+
+@Suppress("KotlinNoActualForExpect")
+expect object TargetDatabaseConstructor : RoomDatabaseConstructor<TargetDatabase> {
+    override fun initialize(): TargetDatabase
 }

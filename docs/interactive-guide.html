@@ -2925,7 +2925,7 @@ NEVER run unfiltered Gradle test tasks.`
           rationale: "Matches data-layer skill. Injects SSOT rule: Room is single source of truth; schema export and explicit Migration(X, Y) required.",
           failure: "Agent forgets to export schema or misses explicit Migration(X, Y) from preserved baseline 12.",
           snippetType: "SKILL.md",
-          snippet: `name: data-layer\nConstraints: Room DB is Single Source of Truth; export schema under core/data/schemas/`
+          snippet: `name: data-layer\nConstraints: Room DB is Single Source of Truth; export schema under core/database/schemas/`
         },
         {
           index: 5,
@@ -2954,7 +2954,7 @@ NEVER run unfiltered Gradle test tasks.`
         {
           index: 7,
           title: "Two-Phase PSI Symbolic Code",
-          source: "JetBrains PSI: core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt",
+          source: "JetBrains PSI: core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/database/TargetDatabase.kt",
           timing: "Targeted Code Edit",
           tokenCost: 380,
           naiveCost: 38000,
@@ -3320,7 +3320,7 @@ Task completed with full evidence and zero regressions.`
           desc: "Reviews offline-first policy, explicit Migration(12, 13) from preserved baseline 12, and exported schema requirements.",
           actions: ["Reads docs/architecture/ADR-003-data-layer.md", "Notes schema version 12 -> 13 and disposable 1-11 recreation rules"],
           codeTitle: "data-layer.md",
-          code: `- Increment TargetDatabase version (12 -> 13)\n- Export schema under core/data/schemas/com.eli.ballisticspec.data.database.TargetDatabase/ (12.json, 13.json)\n- Write TargetDatabaseMigrationTest`
+          code: `- Increment TargetDatabase version (12 -> 13)\n- Export schema under core/database/schemas/com.eli.ballisticspec.data.database.TargetDatabase/ (12.json, 13.json)\n- Write TargetDatabaseMigrationTest`
         },
         {
           phase: "Phase 3: Role Delegation",
@@ -3336,7 +3336,7 @@ Task completed with full evidence and zero regressions.`
           badge: "File Edit",
           title: "Update Entity & Define Migration(12, 13)",
           desc: "Applies non-destructive column/index migration with explicit MIGRATION_12_13.",
-          actions: ["Updates core/data/src/main/java/com/eli/ballisticspec/data/entity/TargetAnalysisEntity.kt", "Updates core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt (version = 13, MIGRATION_12_13, disposable 1-11)"],
+          actions: ["Updates core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/entity/TargetAnalysisEntity.kt", "Updates core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/database/TargetDatabase.kt (version = 13, MIGRATION_12_13, disposable 1-11)"],
           codeTitle: "TargetDatabase.kt",
           code: `@Database(entities = [TargetAnalysisEntity::class, ...], version = 13, exportSchema = true)`
         },

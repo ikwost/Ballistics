@@ -372,7 +372,7 @@ def classify_path_tier(entry: dict, direct_docs: set[str]) -> int:
     if (
         path == 'app/src/main/AndroidManifest.xml'
         or (path.startswith('core/common/src/main/res/xml/') and path.endswith('.xml'))
-        or (path.startswith('core/data/schemas/') and path.endswith('.json'))
+        or (path.startswith(('core/data/schemas/', 'core/database/schemas/')) and path.endswith('.json'))
         or path in (
             'settings.gradle.kts',
             'build.gradle.kts',
@@ -657,7 +657,7 @@ def structural_matches_for_path(path: str) -> list[tuple[str, str, bool]]:
         hits.append(('llms.txt', 'structural:gradle_build', False))
     if path == 'gradle/libs.versions.toml':
         hits.append(('llms.txt', 'structural:version_catalog', False))
-    if path.startswith('core/data/schemas/') or re.search(r'/data/(?:dao|entity|database|mapper|repository)/', path):
+    if path.startswith(('core/data/schemas/', 'core/database/schemas/')) or re.search(r'/data/(?:dao|entity|database|mapper|repository)/', path):
         hits.append(('docs/architecture/data-layer.md', 'structural:room_or_data_layer', False))
     if path.endswith('/AppModule.kt') or ('/di/' in path and path.endswith('Module.kt')):
         hits.append(('docs/architecture/mvi-architecture.md', 'structural:koin_di', False))

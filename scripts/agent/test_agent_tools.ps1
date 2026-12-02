@@ -234,9 +234,19 @@ try {
     Assert-AgentCheck ($ballisticsApplePlan.Task -eq ':core:ballistics-math:iosSimulatorArm64Test' -and $ballisticsApplePlan.Arguments -contains '--device') 'Apple plan names the ballistics-math simulator target and device'
     foreach ($suite in @(
         @{Module=':core:database'; Class='com.eli.ballisticspec.core.database.ForeignKeysEnforcingDriverTest'}
+        @{Module=':core:database'; Class='com.eli.ballisticspec.core.database.SyntheticSqliteMigrationAndUniquenessTest'}
+        @{Module=':core:database'; Class='com.eli.ballisticspec.data.database.TargetDatabaseDriverModeTest'}
         @{Module=':core:network'; Class='com.eli.ballisticspec.core.network.GzipCodecTest'}
         @{Module=':core:network'; Class='com.eli.ballisticspec.core.network.TransportClientTest'}
+        @{Module=':core:network'; Class='com.eli.ballisticspec.core.network.WeatherHttpClientMockTest'}
+        @{Module=':core:network'; Class='com.eli.ballisticspec.core.network.WeatherHttpClientAndroidErrorTest'}
+        @{Module=':core:network'; Class='com.eli.ballisticspec.core.network.CompressedTextEnvelopeTest'}
+        @{Module=':core:network'; Class='com.eli.ballisticspec.core.network.CompressedTextEnvelopeJvmParityTest'}
+        @{Module=':core:network'; Class='com.eli.ballisticspec.data.weather.OpenMeteoWeatherDataSourceTest'}
         @{Module=':core:hardware-ports'; Class='com.eli.ballisticspec.domain.repository.ImageAcquisitionRepositoryTest'}
+        @{Module=':core:hardware-ports'; Class='com.eli.ballisticspec.domain.scanner.DocumentScannerContractTest'}
+        @{Module=':core:hardware-ports'; Class='com.eli.ballisticspec.domain.repository.ImageFileRepositoryContractTest'}
+        @{Module=':core:hardware-ports'; Class='com.eli.ballisticspec.domain.sensor.DeviceSensorRepositoryContractTest'}
         @{Module=':core:domain'; Class='com.eli.ballisticspec.domain.geometry.PerspectiveQuadMathTest'}
         @{Module=':core:domain'; Class='com.eli.ballisticspec.domain.geometry.TargetImageCoordinateMathTest'}
         @{Module=':core:preferences-model'; Class='com.eli.ballisticspec.core.model.UnicodeNfdSearchParityTest'}

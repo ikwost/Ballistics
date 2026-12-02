@@ -24,6 +24,20 @@ class ForeignKeysEnforcingDriverTest {
     val temporaryFolder = TemporaryFolder()
 
     @Test
+    fun forwardsDelegateConnectionPoolCapability() {
+        val unpooled = object : SQLiteDriver {
+            override val hasConnectionPool: Boolean = false
+            override fun open(fileName: String): SQLiteConnection = error("unused")
+        }
+        val pooled = object : SQLiteDriver {
+            override val hasConnectionPool: Boolean = true
+            override fun open(fileName: String): SQLiteConnection = error("unused")
+        }
+        assertTrue(!ForeignKeysEnforcingDriver(unpooled).hasConnectionPool)
+        assertTrue(ForeignKeysEnforcingDriver(pooled).hasConnectionPool)
+    }
+
+    @Test
     fun cascadeDeleteWorksAcrossIndependentConnections() {
         val fileName = temporaryFolder.root.resolve("fixture.db").absolutePath
         val driver = createForeignKeysEnforcingDriver()

@@ -8,10 +8,10 @@ sources:
     resource: ../../feature/sniper/api/src/main/java/com/eli/ballisticspec/feature/sniper/api/SniperNavigationContract.kt
   - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/match/MatchManagementScreen.kt
   - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/match/MatchManagementViewModel.kt
-  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/entity/SectorEntities.kt
-  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/dao/SectorDao.kt
-  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstSectorRepository.kt
-  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt
+  - resource: ../../core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/entity/SectorEntities.kt
+  - resource: ../../core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/dao/SectorDao.kt
+  - resource: ../../core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/repository/OfflineFirstSectorRepository.kt
+  - resource: ../../core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/database/TargetDatabase.kt
   - id: match-exchange
     resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/match/MatchExchangeManager.kt
   - id: match-handoff

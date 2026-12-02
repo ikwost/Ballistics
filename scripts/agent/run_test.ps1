@@ -72,10 +72,31 @@ try {
     if (($output -join [Environment]::NewLine) -notmatch $taskPattern) { throw "Fresh Gradle task execution not observed: $($spec.Task)" }
     if ($ExpectedCase.Count -eq 0 -and -not $spec.MethodPattern) {
         $contracts = @{
-            ':core:database' = @{
-                Class = 'com.eli.ballisticspec.core.database.ForeignKeysEnforcingDriverTest'
-                Methods = @('cascadeDeleteWorksAcrossIndependentConnections', 'closesConnectionAndPreservesInitializationFailure')
+            ':core:data' = @{
+                Class = 'com.eli.ballisticspec.data.repository.AndroidImageFileRepositoryTest'
+                Methods = @('copyKeepsBytesAndRequestedPrefix', 'cleanupDeletesOnlyOwnedCacheNames')
             }
+            ':core:database' = @(
+                @{
+                    Class = 'com.eli.ballisticspec.core.database.ForeignKeysEnforcingDriverTest'
+                    Methods = @('forwardsDelegateConnectionPoolCapability', 'cascadeDeleteWorksAcrossIndependentConnections', 'closesConnectionAndPreservesInitializationFailure')
+                }
+                @{
+                    Class = 'com.eli.ballisticspec.core.database.SyntheticSqliteMigrationAndUniquenessTest'
+                    Methods = @(
+                        'migratesSyntheticSchemaBackfillsNormalizedKeysAndSurvivesCloseAndReopen',
+                        'rejectsDuplicateUnicodeEquivalentBlankAndOverlongLabelsWithoutCorruptingDatabase',
+                        'preservesChildReferencesAcrossUpdatesAndEnforcesNormalizedUniquenessOnReopen'
+                    )
+                }
+                @{
+                    Class = 'com.eli.ballisticspec.data.database.TargetDatabaseDriverModeTest'
+                    Methods = @(
+                        'migratesSchema12To14OverSQLiteConnectionDriverAndReopens',
+                        'enforcesForeignKeysCascadeAndSetNullAcrossReopenInDriverMode'
+                    )
+                }
+            )
             ':core:network' = @(
                 @{
                     Class = 'com.eli.ballisticspec.core.network.GzipCodecTest'
@@ -85,11 +106,59 @@ try {
                     Class = 'com.eli.ballisticspec.core.network.TransportClientTest'
                     Methods = @('propagatesCallerCancellationToTheMockRequest', 'boundsMockRequestsWithTheSharedRequestTimeoutPlugin')
                 }
+                @{
+                    Class = 'com.eli.ballisticspec.core.network.WeatherHttpClientMockTest'
+                    Methods = @(
+                        'decodesSyntheticWeatherJsonAndIgnoresUnknownFields',
+                        'mapsInvalidCoordinatesHttpErrorsMalformedJsonMissingCurrentAndTimeouts',
+                        'rethrowsCallerCancellationWithoutMappingToNetworkError'
+                    )
+                }
+                @{
+                    Class = 'com.eli.ballisticspec.core.network.WeatherHttpClientAndroidErrorTest'
+                    Methods = @('mapsAndroidSocketTimeoutAndUnknownHostExceptions')
+                }
+                @{
+                    Class = 'com.eli.ballisticspec.core.network.CompressedTextEnvelopeTest'
+                    Methods = @(
+                        'roundTripsNeutralAsciiUnicodeAndEmptyTextWithPrefix',
+                        'enforcesMaxDecompressedByteLimitAndRejectsCorruptEnvelopes',
+                        'decodesLiteralJvmReferenceFixtureByteForByte'
+                    )
+                }
+                @{
+                    Class = 'com.eli.ballisticspec.core.network.CompressedTextEnvelopeJvmParityTest'
+                    Methods = @('interoperatesBidirectionallyWithJvmBase64AndGzipStreams')
+                }
+                @{
+                    Class = 'com.eli.ballisticspec.data.weather.OpenMeteoWeatherDataSourceTest'
+                    Methods = @(
+                        'deserializesOpenMeteoJsonPayloadAccurately',
+                        'fetchCurrentAtmosphericDataRejectsInvalidCoordinatesWithoutTouchingNetwork',
+                        'fetchCurrentAtmosphericDataComputesAtmosphereAndFallsBackToIsaDefaults',
+                        'fetchCurrentAtmosphericDataMapsServerErrorsMalformedJsonAndTimeouts',
+                        'fetchCurrentAtmosphericDataRethrowsCallerCancellation'
+                    )
+                }
             )
-            ':core:hardware-ports' = @{
-                Class = 'com.eli.ballisticspec.domain.repository.ImageAcquisitionRepositoryTest'
-                Methods = @('cameraTempImageKeepsFileAndCaptureIdentitiesSeparate', 'portAllowsUnavailableCameraCapture')
-            }
+            ':core:hardware-ports' = @(
+                @{
+                    Class = 'com.eli.ballisticspec.domain.repository.ImageAcquisitionRepositoryTest'
+                    Methods = @('cameraTempImageKeepsFileAndCaptureIdentitiesSeparate', 'portAllowsUnavailableCameraCapture')
+                }
+                @{
+                    Class = 'com.eli.ballisticspec.domain.scanner.DocumentScannerContractTest'
+                    Methods = @('passesDocumentCornersInOrderWithTheDefaultRotation')
+                }
+                @{
+                    Class = 'com.eli.ballisticspec.domain.repository.ImageFileRepositoryContractTest'
+                    Methods = @('preservesDefaultPrefixTypedResultAndNullableCleanup')
+                }
+                @{
+                    Class = 'com.eli.ballisticspec.domain.sensor.DeviceSensorRepositoryContractTest'
+                    Methods = @('emitsSensorSnapshotsWithDefaultsAndMeasurements')
+                }
+            )
             ':core:units' = @{
                 Class = 'com.eli.ballisticspec.core.model.BallisticFormatterCommonTest'
                 Methods = @(

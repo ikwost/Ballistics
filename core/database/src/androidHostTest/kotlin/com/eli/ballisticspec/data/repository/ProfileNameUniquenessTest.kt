@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.eli.ballisticspec.core.model.*
 import com.eli.ballisticspec.data.database.TargetDatabase
+import com.eli.ballisticspec.data.database.createDatabase
 import com.eli.ballisticspec.data.mapper.toEntity
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first

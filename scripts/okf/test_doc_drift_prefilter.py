@@ -363,6 +363,7 @@ class DocDriftPrefilterTests(unittest.TestCase):
         self.write('app/build.gradle.kts', 'android { namespace = "com.eli.ballisticspec" }\n')
         self.write('core/common/src/main/res/values/strings.xml', '<resources><string name="a">C</string></resources>\n')
         self.write('core/data/schemas/TargetDatabase/14.json', '{"version":14}\n')
+        self.write('core/database/schemas/TargetDatabase/14.json', '{"version":14}\n')
         self.write('AGENTS.md', '# Agents updated\n')
         self.commit('structural')
 

@@ -5,14 +5,15 @@ description: Use when changing persistence, Room entities, DAOs, database versio
 
 # data-layer
 
-Modules: :core:data, :core:domain, :core:model, :core:preferences-data
-Implementation packages: com.eli.ballisticspec.data (:core:data persistence/hardware implementations) and com.eli.ballisticspec.domain.repository (DefaultActiveSessionRepository in :core:domain commonMain). API package names may differ; module ownership defines boundaries.
+Modules: :core:database, :core:network, :core:hardware-ports, :core:data, :core:domain, :core:model, :core:preferences-data
+Implementation packages: com.eli.ballisticspec.data (:core:database Room KMP v14 & repositories; :core:network Ktor OpenMeteoWeatherDataSource; :core:data Android hardware, sensor, ML Kit/EXIF scanner, image files, DataStore settings, appearance adapter, and Koin DataModule), com.eli.ballisticspec.core.database (:core:database SQLite drivers/helpers), com.eli.ballisticspec.core.network (:core:network WeatherHttpClient & CompressedTextEnvelope), and com.eli.ballisticspec.domain.repository (DefaultActiveSessionRepository in :core:domain commonMain). API package names may differ; module ownership defines boundaries.
 
 Read the [OKF contract](../../../docs/architecture/data-layer.md) and [agent workflow](../../../docs/agent-workflows.md) before editing. The contract records current shipped behavior; open APP requirements remain in the central register.
 
 ## Entry points
 
-- Database, migrations, and builder: [TargetDatabase.kt](../../../core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt), [SectorEntities.kt](../../../core/data/src/main/java/com/eli/ballisticspec/data/entity/SectorEntities.kt); exported schemas in `core/data/schemas/`.
+- Database, migrations, and builder: [TargetDatabase.kt](../../../core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/database/TargetDatabase.kt), [SectorEntities.kt](../../../core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/entity/SectorEntities.kt); exported schemas in `core/database/schemas/`.
+- Network & weather transport: [OpenMeteoWeatherDataSource.kt](../../../core/network/src/commonMain/kotlin/com/eli/ballisticspec/data/weather/OpenMeteoWeatherDataSource.kt), [WeatherHttpClient.kt](../../../core/network/src/commonMain/kotlin/com/eli/ballisticspec/core/network/WeatherHttpClient.kt), [CompressedTextEnvelope.kt](../../../core/network/src/commonMain/kotlin/com/eli/ballisticspec/core/network/CompressedTextEnvelope.kt).
 - Settings store and serializer: [OfflineFirstUserSettingsRepository.kt](../../../core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt).
 - Android appearance adapter: [AndroidAppearancePreferencesRepository.kt](../../../core/data/src/main/java/com/eli/ballisticspec/data/repository/AndroidAppearancePreferencesRepository.kt). Portable appearance store: [AppearancePreferencesStore.kt](../../../core/preferences-data/src/commonMain/kotlin/com/eli/ballisticspec/core/preferences/data/AppearancePreferencesStore.kt) and [AppearancePreferencesSerializer.kt](../../../core/preferences-data/src/commonMain/kotlin/com/eli/ballisticspec/core/preferences/data/AppearancePreferencesSerializer.kt).
 - In-memory active session repository: [DefaultActiveSessionRepository.kt](../../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/DefaultActiveSessionRepository.kt).
@@ -20,8 +21,8 @@ Read the [OKF contract](../../../docs/architecture/data-layer.md) and [agent wor
 
 ## Action constraints
 
-- Keep application repository interfaces and the in-memory `DefaultActiveSessionRepository` in `:core:domain` (`commonMain`), and keep Android persistence and hardware repository implementations in `:core:data`. The shared appearance contract belongs to `:core:preferences-domain`.
-- The shared [image acquisition port](../../../core/hardware-ports/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/ImageAcquisitionRepository.kt) owns URI-string contracts. Android retains the URI and file implementation.
+- Keep application repository interfaces and the in-memory `DefaultActiveSessionRepository` in `:core:domain` (`commonMain`), Room KMP persistence in `:core:database`, Ktor weather/envelopes in `:core:network`, hardware ports in `:core:hardware-ports`, and Android DataStore/hardware/DI bindings in `:core:data`. The shared appearance contract belongs to `:core:preferences-domain`.
+- The shared `:core:hardware-ports` module owns [image acquisition](../../../core/hardware-ports/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/ImageAcquisitionRepository.kt), [image file](../../../core/hardware-ports/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/ImageFileRepository.kt), [document scanner](../../../core/hardware-ports/src/commonMain/kotlin/com/eli/ballisticspec/domain/scanner/DocumentScannerEngine.kt), and [device sensor](../../../core/hardware-ports/src/commonMain/kotlin/com/eli/ballisticspec/domain/sensor/DeviceSensorRepository.kt) ports. Android retains the platform implementations in `:core:data`.
 - Verify that production feature classpaths exclude `:core:data`, `:core:database`, `:core:network`, and `:core:preferences-data` with `verify_module_boundaries.ps1`.
 - Inject `named("IoDispatcher")` / `named("DefaultDispatcher")`; do not consume unqualified `CoroutineDispatcher` binding in new code.
 - Schema 12 is the first preserved baseline. Zero-user development databases 1-11 are disposable; only those source versions permit destructive recreation. Do not extend allowlist automatically when bumping schema. New versions require explicit migrations and baseline-to-next recovery tests.

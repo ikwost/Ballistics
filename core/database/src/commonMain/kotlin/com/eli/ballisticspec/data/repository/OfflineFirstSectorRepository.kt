@@ -1,5 +1,6 @@
 package com.eli.ballisticspec.data.repository
 
+import com.eli.ballisticspec.core.database.databaseIoDispatcher
 import com.eli.ballisticspec.core.model.Sector
 import com.eli.ballisticspec.core.model.SectorWithStages
 import com.eli.ballisticspec.core.model.Stage
@@ -11,14 +12,13 @@ import com.eli.ballisticspec.data.entity.toDomain
 import com.eli.ballisticspec.data.entity.toEntity
 import com.eli.ballisticspec.domain.repository.SectorRepository
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 
 class OfflineFirstSectorRepository(
     private val sectorDao: SectorDao,
-    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val ioDispatcher: CoroutineDispatcher = databaseIoDispatcher
 ) : SectorRepository {
 
     override fun getSectors(): Flow<List<Sector>> {

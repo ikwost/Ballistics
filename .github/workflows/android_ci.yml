@@ -163,9 +163,23 @@ jobs:
             :core:hardware-ports:testAndroidHostTest \
             :core:preferences-data:testAndroidHostTest \
             :core:domain:testAndroidHostTest \
-            :core:data:testDebugUnitTest \
+            :core:database:testAndroidHostTest \
+              --tests com.eli.ballisticspec.core.database.ForeignKeysEnforcingDriverTest \
+              --tests com.eli.ballisticspec.core.database.SyntheticSqliteMigrationAndUniquenessTest \
               --tests com.eli.ballisticspec.data.database.TargetDatabaseMigrationTest \
               --tests com.eli.ballisticspec.data.database.ProfileNameMigrationTest \
+              --tests com.eli.ballisticspec.data.database.TargetDatabaseDriverModeTest \
+              --tests com.eli.ballisticspec.data.mapper.ShootingProfileMapperTest \
+              --tests com.eli.ballisticspec.data.repository.OfflineFirstTargetPersistenceTest \
+              --tests com.eli.ballisticspec.data.repository.ProfileNameUniquenessTest \
+              --tests com.eli.ballisticspec.data.repository.ProfileSaveCancellationPolicyTest \
+              --tests com.eli.ballisticspec.data.repository.OfflineFirstSectorRepositoryTest \
+              --tests com.eli.ballisticspec.data.repository.OfflineFirstShotTimerRepositoryTest \
+              --tests com.eli.ballisticspec.data.repository.OfflineFirstShotTimerAtomicDraftRoomTest \
+              --tests com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test \
+            :core:network:testAndroidHostTest \
+            :core:data:testDebugUnitTest \
+              --tests com.eli.ballisticspec.data.repository.AndroidImageFileRepositoryTest \
             :app:testDebugUnitTest \
               --tests com.eli.ballisticspec.di.AppModuleKoinTest \
               --tests com.eli.ballisticspec.di.AppModuleRuntimeGraphTest \
@@ -239,9 +253,20 @@ jobs:
         run: |
           $suites = @(
             @{ Module = ':core:database'; Class = 'com.eli.ballisticspec.core.database.ForeignKeysEnforcingDriverTest' },
+            @{ Module = ':core:database'; Class = 'com.eli.ballisticspec.core.database.SyntheticSqliteMigrationAndUniquenessTest' },
+            @{ Module = ':core:database'; Class = 'com.eli.ballisticspec.data.database.TargetDatabaseDriverModeTest' },
             @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.GzipCodecTest' },
             @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.TransportClientTest' },
-            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.repository.ImageAcquisitionRepositoryTest' }
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.WeatherHttpClientMockTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.WeatherHttpClientAndroidErrorTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.CompressedTextEnvelopeTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.CompressedTextEnvelopeJvmParityTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.data.weather.OpenMeteoWeatherDataSourceTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.repository.ImageAcquisitionRepositoryTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.scanner.DocumentScannerContractTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.repository.ImageFileRepositoryContractTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.sensor.DeviceSensorRepositoryContractTest' },
+            @{ Module = ':core:data'; Class = 'com.eli.ballisticspec.data.repository.AndroidImageFileRepositoryTest' }
           )
           foreach ($suite in $suites) {
             ./scripts/agent/run_test.ps1 -Module $suite.Module -Class $suite.Class `
