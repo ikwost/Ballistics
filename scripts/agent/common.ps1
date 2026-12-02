@@ -388,6 +388,16 @@ function Get-AgentTestFileIndex([string]$Root) {
     }
     return $index
 }
+function Get-AgentAndroidUnitTestTaskName([string]$Module, [string]$Build) {
+    if ($Build -notmatch 'libs\.plugins\.kotlin\.multiplatform|org\.jetbrains\.kotlin\.multiplatform') {
+        return 'testDebugUnitTest'
+    }
+    if ($Build -notmatch 'libs\.plugins\.android\.kotlin\.multiplatform\.library|com\.android\.kotlin\.multiplatform\.library' -or
+        $Build -notmatch '\bwithHostTest\s*[\{\(]') {
+        throw "Android host tests are not enabled: $Module"
+    }
+    return 'testAndroidHostTest'
+}
 function Get-AgentTestPlan([string]$Root, [string]$Module, [string]$TestClass, [string]$Kind,
     [string]$InitScript = '', [bool]$NoConfigurationCache = $false, [hashtable]$TestFileIndex = $null,
     [string]$Device = '') {
@@ -452,10 +462,7 @@ function Get-AgentTestPlan([string]$Root, [string]$Module, [string]$TestClass, [
 
     switch ($Kind) {
         'unit' {
-            if ($kmp -and (-not $androidKmp -or $build -notmatch '\bwithHostTest\s*[\{\(]')) {
-                throw "Android host tests are not enabled: $Module"
-            }
-            $taskName = if ($kmp) { 'testAndroidHostTest' } else { 'testDebugUnitTest' }
+            $taskName = Get-AgentAndroidUnitTestTaskName $Module $build
             $selector = @('--tests',$TestClass)
             $reportFolder = "build/test-results/$taskName"
         }

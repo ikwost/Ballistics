@@ -140,10 +140,12 @@ jobs:
           cache-cleanup: on-success
 
       - name: Run full unit test suite across all modules (quarantined excluded)
-        shell: bash
-        run: >-
-          ./gradlew -PciExcludeQuarantined=true testDebugUnitTest testAndroidHostTest
-          --continue --console=plain
+        shell: pwsh
+        run: |
+          $startedUtc = [datetime]::UtcNow
+          sh ./gradlew -PciExcludeQuarantined=true testDebugUnitTest --rerun testAndroidHostTest --rerun --continue --console=plain
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./scripts/agent/verify_ci_host_reports.ps1 -Discover -StartedUtc $startedUtc
 
       - name: Run and verify portable hold formatter host tests
         if: always()

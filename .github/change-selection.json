@@ -428,10 +428,11 @@
         "scripts/agent/test_module_boundaries.ps1",
         "scripts/agent/test_reports.init.gradle",
         "scripts/agent/verify_docs.ps1",
+        "scripts/agent/verify_ci_host_reports.ps1",
         "scripts/agent/verify_module_boundaries.ps1",
         "scripts/agent/verify_strings.ps1"
       ],
-      "reason": "Route named tests by declared module, source set, and test kind, reject missing, stale, or zero-case execution evidence, and enforce resolved KMP Android boundaries across all 14 KMP modules and four Android KMP consumers while preserving the four-module data exclusion and six real-data test-fixture allowances.",
+      "reason": "Route named tests by declared module, source set, and test kind, require executed JUnit evidence for each expected CI test task, and enforce resolved KMP Android boundaries while preserving the four-module data exclusion and six real-data test-fixture allowances.",
       "checks": [
         "manual-review",
         "docs",

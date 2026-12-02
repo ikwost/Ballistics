@@ -291,6 +291,45 @@ try {
     }
     $found=Get-AgentTestReport $junit $started $hostPlan @($leaf)
     Assert-AgentCheck ($found.Executed.Count -eq 1 -and $found.Executed[0] -ceq $leaf) 'Fresh matching JUnit leaf is accepted and counted'
+    $ciRoot = Join-Path $scratch 'ci-host'
+    $ciVerifier = Join-Path $PSScriptRoot 'verify_ci_host_reports.ps1'
+    $ciTasks = @(':app:testDebugUnitTest', ':core:example:testAndroidHostTest')
+    $ciReports = @()
+    foreach ($project in @(
+        @{Path='app'; Source='test'; Task='testDebugUnitTest'; Build='plugins { }'},
+        @{Path='core/example'; Source='commonTest'; Task='testAndroidHostTest';
+            Build='plugins { alias(libs.plugins.kotlin.multiplatform); alias(libs.plugins.android.kotlin.multiplatform.library) }; kotlin { androidLibrary { withHostTest {} } }'}
+    )) {
+        $directory = Join-Path $ciRoot $project.Path
+        $sources = Join-Path $directory "src/$($project.Source)/kotlin"
+        $xmlDir = Join-Path $directory "build/test-results/$($project.Task)"
+        $null = New-Item -ItemType Directory -Path $sources, $xmlDir
+        Write-AgentText (Join-Path $directory 'build.gradle.kts') $project.Build
+        Write-AgentText (Join-Path $sources 'ExampleSpec.kt') 'package com.example'
+        $xmlFile = Join-Path $xmlDir 'TEST-example.xml'
+        Write-AgentText $xmlFile $passXml
+        $ciReports += $xmlFile
+    }
+    Write-AgentText (Join-Path $ciRoot 'settings.gradle.kts') "include(`":app`")`ninclude(`":core:example`")"
+    $ciStarted = [datetime]::UtcNow.AddSeconds(-2)
+    $explicit = @(& $ciVerifier -Root $ciRoot -Tasks $ciTasks -StartedUtc $ciStarted)
+    $discovered = @(& $ciVerifier -Root $ciRoot -Discover -StartedUtc $ciStarted)
+    Assert-AgentCheck ($explicit.Count -eq 2 -and ($explicit -join '|') -ceq ($discovered -join '|')) 'CI verifies every explicitly selected or discovered host task'
+    foreach ($control in @(
+        @{Name='missing'; Xml=$null; Modified=$null},
+        @{Name='stale'; Xml=$passXml; Modified=$ciStarted.AddSeconds(-1)},
+        @{Name='all-skipped'; Xml=$skipXml; Modified=$ciStarted.AddSeconds(1)}
+    )) {
+        if ($null -eq $control.Xml) {
+            Remove-Item -LiteralPath $ciReports[1]
+        } else {
+            Write-AgentText $ciReports[1] $control.Xml
+            [IO.File]::SetLastWriteTimeUtc($ciReports[1], $control.Modified)
+        }
+        $rejected = $false
+        try { $null = & $ciVerifier -Root $ciRoot -Tasks $ciTasks -StartedUtc $ciStarted } catch { $rejected = $true }
+        Assert-AgentCheck $rejected "Passing reports from another CI task cannot hide $($control.Name) evidence"
+    }
     $artemis=@(Get-AgentArtemisArguments 'Task' 'Inspect target' 'flash' 'fixture-device')
     Assert-AgentCheck ($artemis[-2] -eq '--device-serial' -and $artemis[-1] -eq 'fixture-device' -and $artemis[3] -eq 'Inspect target') 'ARTEMIS device flag and task argument match CLI contract'
     Assert-AgentCheck ((@(Get-AgentArtemisArguments 'Doctor' '' '' '') -join ' ') -eq '-m artemis doctor') 'ARTEMIS doctor arguments invoke existing interpreter directly'

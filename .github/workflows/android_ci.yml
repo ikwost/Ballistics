@@ -43,7 +43,7 @@ jobs:
             echo "Skipping heavy Android CI on draft PR; runs automatically when marked ready for review."
             exit 0
           fi
-          PATTERN='^(app/|core/|feature/|shared/|packages/|build\.gradle\.kts$|settings\.gradle\.kts$|gradle\.properties$|gradle/|gradlew$|scripts/agent/(common|run_test|verify_module_boundaries)\.ps1$|scripts/agent/(module_boundaries|test_reports)\.init\.gradle$|\.github/workflows/android_ci\.yml$)'
+          PATTERN='^(app/|core/|feature/|shared/|packages/|build\.gradle\.kts$|settings\.gradle\.kts$|gradle\.properties$|gradle/|gradlew$|scripts/agent/(common|run_test|verify_ci_host_reports|verify_module_boundaries)\.ps1$|scripts/agent/(module_boundaries|test_reports)\.init\.gradle$|\.github/workflows/android_ci\.yml$)'
           if [ "$EVENT_NAME" = "pull_request" ]; then
             DIFF_BASE="HEAD^1"
           elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
@@ -154,39 +154,46 @@ jobs:
       - name: Run Tier-1 pure-JVM and guardrail unit tests
         id: tier1_tests
         if: steps.scope.outputs.run_android == 'true'
-        shell: bash
+        shell: pwsh
         run: |
-          ./gradlew -PciExcludeQuarantined=true \
-            :core:model:testAndroidHostTest \
-            :feature:hitfactor:impl:testDebugUnitTest \
-            :feature:shottimer:domain:testAndroidHostTest \
-            :core:hardware-ports:testAndroidHostTest \
-            :core:preferences-data:testAndroidHostTest \
-            :core:domain:testAndroidHostTest \
-            :core:database:testAndroidHostTest \
-              --tests com.eli.ballisticspec.core.database.ForeignKeysEnforcingDriverTest \
-              --tests com.eli.ballisticspec.core.database.SyntheticSqliteMigrationAndUniquenessTest \
-              --tests com.eli.ballisticspec.data.database.TargetDatabaseMigrationTest \
-              --tests com.eli.ballisticspec.data.database.ProfileNameMigrationTest \
-              --tests com.eli.ballisticspec.data.database.TargetDatabaseDriverModeTest \
-              --tests com.eli.ballisticspec.data.mapper.ShootingProfileMapperTest \
-              --tests com.eli.ballisticspec.data.repository.OfflineFirstTargetPersistenceTest \
-              --tests com.eli.ballisticspec.data.repository.ProfileNameUniquenessTest \
-              --tests com.eli.ballisticspec.data.repository.ProfileSaveCancellationPolicyTest \
-              --tests com.eli.ballisticspec.data.repository.OfflineFirstSectorRepositoryTest \
-              --tests com.eli.ballisticspec.data.repository.OfflineFirstShotTimerRepositoryTest \
-              --tests com.eli.ballisticspec.data.repository.OfflineFirstShotTimerAtomicDraftRoomTest \
-              --tests com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test \
-            :core:network:testAndroidHostTest \
-            :core:data:testDebugUnitTest \
-              --tests com.eli.ballisticspec.data.repository.AndroidImageFileRepositoryTest \
-            :app:testDebugUnitTest \
-              --tests com.eli.ballisticspec.di.AppModuleKoinTest \
-              --tests com.eli.ballisticspec.di.AppModuleRuntimeGraphTest \
-              --tests com.eli.ballisticspec.SettingsKoinWiringTest \
-              --tests com.eli.ballisticspec.util.AllLanguagesStringParityTest \
-              --tests com.eli.ballisticspec.ui.sniper.WezTranslatedSummaryRenderingTest \
-            --console=plain
+          $gradleArgs = @(
+            '-PciExcludeQuarantined=true'
+            ':core:model:testAndroidHostTest', '--rerun'
+            ':feature:hitfactor:impl:testDebugUnitTest', '--rerun'
+            ':feature:shottimer:domain:testAndroidHostTest', '--rerun'
+            ':core:hardware-ports:testAndroidHostTest', '--rerun'
+            ':core:preferences-data:testAndroidHostTest', '--rerun'
+            ':core:domain:testAndroidHostTest', '--rerun'
+            ':core:database:testAndroidHostTest', '--rerun'
+            '--tests', 'com.eli.ballisticspec.core.database.ForeignKeysEnforcingDriverTest'
+            '--tests', 'com.eli.ballisticspec.core.database.SyntheticSqliteMigrationAndUniquenessTest'
+            '--tests', 'com.eli.ballisticspec.data.database.TargetDatabaseMigrationTest'
+            '--tests', 'com.eli.ballisticspec.data.database.ProfileNameMigrationTest'
+            '--tests', 'com.eli.ballisticspec.data.database.TargetDatabaseDriverModeTest'
+            '--tests', 'com.eli.ballisticspec.data.mapper.ShootingProfileMapperTest'
+            '--tests', 'com.eli.ballisticspec.data.repository.OfflineFirstTargetPersistenceTest'
+            '--tests', 'com.eli.ballisticspec.data.repository.ProfileNameUniquenessTest'
+            '--tests', 'com.eli.ballisticspec.data.repository.ProfileSaveCancellationPolicyTest'
+            '--tests', 'com.eli.ballisticspec.data.repository.OfflineFirstSectorRepositoryTest'
+            '--tests', 'com.eli.ballisticspec.data.repository.OfflineFirstShotTimerRepositoryTest'
+            '--tests', 'com.eli.ballisticspec.data.repository.OfflineFirstShotTimerAtomicDraftRoomTest'
+            '--tests', 'com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test'
+            ':core:network:testAndroidHostTest', '--rerun'
+            ':core:data:testDebugUnitTest', '--rerun'
+            '--tests', 'com.eli.ballisticspec.data.repository.AndroidImageFileRepositoryTest'
+            ':app:testDebugUnitTest', '--rerun'
+            '--tests', 'com.eli.ballisticspec.di.AppModuleKoinTest'
+            '--tests', 'com.eli.ballisticspec.di.AppModuleRuntimeGraphTest'
+            '--tests', 'com.eli.ballisticspec.SettingsKoinWiringTest'
+            '--tests', 'com.eli.ballisticspec.util.AllLanguagesStringParityTest'
+            '--tests', 'com.eli.ballisticspec.ui.sniper.WezTranslatedSummaryRenderingTest'
+            '--console=plain'
+          )
+          $tasks = @($gradleArgs -cmatch '^:.+:test(?:AndroidHostTest|DebugUnitTest)$')
+          $startedUtc = [datetime]::UtcNow
+          sh ./gradlew @gradleArgs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./scripts/agent/verify_ci_host_reports.ps1 -Tasks $tasks -StartedUtc $startedUtc
 
       - name: Run and verify portable hold formatter host tests
         if: steps.scope.outputs.run_android == 'true'
