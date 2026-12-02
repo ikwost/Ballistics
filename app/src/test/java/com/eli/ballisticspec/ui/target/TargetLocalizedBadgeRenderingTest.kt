@@ -30,6 +30,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
+import java.nio.file.Files
 import java.util.Locale
 
 /** Actual overlay versus localized badge paint at fixed physical anchors. */
@@ -135,7 +136,9 @@ class TargetLocalizedBadgeRenderingTest {
     private fun check(label:String):ImageBitmap {
         val actual=rule.onNodeWithTag("target-canvas-transform-state").captureToImage()
         val reference=rule.onNodeWithTag("localized-reference").captureToImage()
-        val root=File(System.getenv("LOCALIZED_EXPORT_EVIDENCE")!!,System.getenv("EXPORT_RUN")!!).apply {mkdirs()}
+        val root = System.getenv("LOCALIZED_EXPORT_EVIDENCE")?.takeIf { it.isNotBlank() }?.let { baseDir ->
+            File(baseDir, System.getenv("EXPORT_RUN")?.takeIf { it.isNotBlank() } ?: "default").apply { mkdirs() }
+        } ?: Files.createTempDirectory("ballisticspec-localized-badge-").toFile()
         for((name,image) in listOf("actual" to actual,"reference" to reference)) File(root,"target-$label-$name.png").outputStream().use {
             image.asAndroidBitmap().compress(Bitmap.CompressFormat.PNG,100,it)
         }

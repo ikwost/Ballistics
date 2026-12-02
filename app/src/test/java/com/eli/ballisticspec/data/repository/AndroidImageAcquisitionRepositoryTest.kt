@@ -13,8 +13,10 @@ import java.io.File
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
+import org.junit.After
 import org.junit.Assert.*
 import org.junit.Assume.assumeTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -28,6 +30,17 @@ class AndroidImageAcquisitionRepositoryTest {
     private val dispatcher = UnconfinedTestDispatcher()
     private fun repository(ctx: Context = context) = AndroidImageAcquisitionRepository(TargetImageFileHelper(ctx, dispatcher))
     private fun source(bytes: ByteArray) = File.createTempFile("acquisition_source_", ".jpg", context.cacheDir).apply { writeBytes(bytes) }
+
+    @Before fun clearFileProviderCache() = resetFileProviderPathCache()
+
+    @After fun resetFileProviderCache() = resetFileProviderPathCache()
+
+    private fun resetFileProviderPathCache() {
+        val field = FileProvider::class.java.getDeclaredField("sCache").apply { isAccessible = true }
+        @Suppress("UNCHECKED_CAST")
+        val cache = field.get(null) as MutableMap<*, *>
+        synchronized(cache) { cache.clear() }
+    }
 
     @Test fun fileCopyPreservesActualBytesAndRequestedPrefix() = runTest(dispatcher) {
         val bytes = byteArrayOf(0, 1, 127, -1, 42)

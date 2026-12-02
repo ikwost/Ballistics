@@ -20,6 +20,7 @@ class HitFactorLifetimeBoundaryTest {
     private lateinit var f: HitFactorLifetimeBoundaryFixture
 
     @Before fun setup() {
+        org.koin.core.context.stopKoin()
         f = HitFactorLifetimeBoundaryFixture(compose)
         f.mount()
     }

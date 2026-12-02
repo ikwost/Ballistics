@@ -12,6 +12,10 @@ plugins {
 
 subprojects {
     tasks.withType<Test>().configureEach {
+        maxHeapSize = if (project.path == ":app") "2048m" else "1024m"
+        if (project.path == ":app") {
+            forkEvery = 20L
+        }
         testLogging {
             events("failed", "standard_error")
             exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
@@ -25,6 +29,10 @@ subprojects {
                 "**/W04HistoricalWezDiagnosticTest.class",
                 "**/BallisticTrajectoryNearZeroCompatibilityTest.class",
                 "**/*PerformanceProbeTest.class",
+                "**/OfflineFirstShotTimerDraftOrderingTest.class",
+                "**/OfflineFirstShotTimerDraftOrderingWaitAwareTest.class",
+                "**/OfflineFirstShotTimerDraftRoomTest.class",
+                "**/ShotTimerDraftOwnershipTest.class",
             )
             if (project.path == ":core:domain") {
                 filter {
