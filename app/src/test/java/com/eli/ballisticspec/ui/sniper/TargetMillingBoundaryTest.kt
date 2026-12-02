@@ -1,5 +1,8 @@
 package com.eli.ballisticspec.ui.sniper
 
+import android.view.View
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -23,23 +26,34 @@ class TargetMillingBoundaryTest {
     @get:Rule val rule = createComposeRule()
     private val applied = mutableListOf<Float>()
     private var dismissed = 0
+    private var hostView: View? = null
 
     private fun start(metric: Boolean = true) {
+        rule.mainClock.autoAdvance = false
         rule.setContent {
+            val view = LocalView.current
+            SideEffect { hostView = view }
             TargetMillingDialog(onDismissRequest = { dismissed++ }, onApplyRange = { applied.add(it) }, isMetricPreferred = metric,
                 modifier = Modifier.height(720.dp).testTag("w11-fixed-dialog"))
         }
+        rule.pumpDialogFrames(hostView)
     }
     private fun edit(height: String, angle: Float = 1f, moa: Boolean = false) {
         rule.onNodeWithTag("w11-fixed-dialog").assertHeightIsEqualTo(720.dp)
         rule.onNode(hasScrollToIndexAction() and hasAnyAncestor(isDialog())).performScrollToIndex(6)
+        rule.pumpDialogFrames(hostView)
         rule.onNodeWithText("Custom").performScrollTo().performClick()
-        rule.onNode(hasSetTextAction()).performTextReplacement(height)
-        if (moa) rule.onNodeWithText("MOA").performScrollTo().performClick()
+        rule.pumpDialogFrames(hostView)
+        rule.onNode(hasSetTextAction()).setDialogText(rule, height, hostView)
+        if (moa) {
+            rule.onNodeWithText("MOA").performScrollTo().performClick()
+            rule.pumpDialogFrames(hostView)
+        }
         rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress))
             .performSemanticsAction(SemanticsActions.SetProgress) { it(angle) }
+        rule.pumpDialogFrames(hostView)
     }
-    private fun confirm() { rule.onNodeWithText("Engage Range").assertIsDisplayed().performClick(); rule.waitForIdle() }
+    private fun confirm() { rule.onNodeWithText("Engage Range").assertIsDisplayed().performClick(); rule.pumpDialogFrames(hostView) }
     private fun rejects(height: String) {
         start(); edit(height)
         rule.onNodeWithText("—m (— yd)").assertExists()
@@ -86,7 +100,7 @@ class TargetMillingBoundaryTest {
     }
     @Test fun invalidDraftRecoversWithoutReopening() {
         start(); edit("bad"); rule.onNodeWithText("—m (— yd)").assertExists()
-        rule.onNode(hasSetTextAction()).performTextReplacement("50")
+        rule.onNode(hasSetTextAction()).setDialogText(rule, "50", hostView)
         rule.onNodeWithText("500m (547 yd)").assertExists(); confirm()
         assertEquals(500f, applied.single(), .001f); assertEquals(1, dismissed)
     }
@@ -102,7 +116,7 @@ class TargetMillingBoundaryTest {
         assertEquals(508f, applied.single(), .001f); assertEquals(1, dismissed)
     }
     @Test fun cancelDismissesWithoutApplying() {
-        start(); rule.onNodeWithText("Cancel").performClick(); rule.waitForIdle()
+        start(); rule.onNodeWithText("Cancel").performClick(); rule.pumpDialogFrames(hostView)
         assertTrue(applied.isEmpty()); assertEquals(1, dismissed)
     }
 }

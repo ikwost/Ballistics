@@ -2,6 +2,7 @@ package com.eli.ballisticspec.feature.sniper.ui.components
 
 import android.content.Context
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -31,14 +32,14 @@ class SniperTurretLocalizationTest {
         visible(text(R.string.direction_up))
         visible(text(R.string.sniper_direction_right_short))
         visible("23"); visible("12"); visible("2.3 MIL"); visible("1.2 MIL")
-        visible(text(R.string.sniper_turret_gust_clicks_format, text(R.string.sniper_direction_right_short), 18))
+        visible(text(R.string.sniper_turret_gust_clicks_format, text(R.string.sniper_direction_left_short), 18))
         visible(text(R.string.sniper_turret_drop_format, "-123.4 cm"))
         visible(text(R.string.sniper_turret_hold_format, "1.8", "MIL"))
         rule.runOnIdle { state.value = state.value.copy(dialDirectionElevation = VerticalDirection.DOWN, dialDirectionWindage = HorizontalDirection.LEFT,
-            dialClicksElevation = 23, dialClicksWindageAvg = -12) }
+            dialClicksElevation = 23, dialClicksWindageAvg = -12, dialClicksWindageGust = 18) }
         visible(text(R.string.direction_down)); visible(text(R.string.sniper_direction_left_short))
         visible("23"); visible("12")
-        visible(text(R.string.sniper_turret_gust_clicks_format, text(R.string.sniper_direction_left_short), 18))
+        visible(text(R.string.sniper_turret_gust_clicks_format, text(R.string.sniper_direction_right_short), 18))
     }
     @Test fun germanActualDialsKeepDirectionsSeparateFromCounts() {
         assertEquals("Verstelltürme - Cockpit", text(R.string.sniper_turret_cockpit_title))
@@ -67,7 +68,22 @@ class SniperTurretLocalizationTest {
         }
     }
     @Test fun bothRealTogglesPartialAllDialedAndReset() {
-        rule.setContent { MaterialTheme { SniperLargeTurretDialView(hudSolution(), true) } }
+        val dialedElevation = mutableFloatStateOf(0f)
+        val dialedWindage = mutableFloatStateOf(0f)
+        rule.setContent {
+            MaterialTheme {
+                SniperLargeTurretDialView(
+                    solution = hudSolution(),
+                    isMetric = true,
+                    dialedElevationMil = dialedElevation.floatValue,
+                    dialedWindageMil = dialedWindage.floatValue,
+                    onUpdateDialedTurret = { elev, wind ->
+                        dialedElevation.floatValue = elev
+                        dialedWindage.floatValue = wind
+                    }
+                )
+            }
+        }
         visible(text(R.string.sniper_turrets_ready))
         rule.onNodeWithText(text(R.string.sniper_turrets_reset)).assertDoesNotExist()
         rule.onAllNodesWithText(text(R.string.sniper_turret_tap_dialed)).assertCountEquals(2)

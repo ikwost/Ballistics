@@ -59,8 +59,8 @@ class ProfileInitializationSaveEligibilityTest : ProfilePublicationFixture() {
         }
         assertEquals("existing", requireNotNull(repository.activeProfile.value).id)
         assertEquals("Early title", requireNotNull(repository.activeProfile.value).title)
-        assertEquals(listOf("file:///early-obsolete"), images.completed)
-        assertFalse(images.completed.contains("file:///early-selected"))
+        assertEquals(emptyList<String?>(), images.started)
+        assertEquals(emptyList<String?>(), images.completed)
         assertTrue(vm.uiState.value.saveSuccess); assertNull(draft())
     }
 
@@ -98,10 +98,15 @@ class ProfileInitializationSaveEligibilityTest : ProfilePublicationFixture() {
         gate.complete(UserSettings()); drain(); hydratedExplicitSave()
     }
 
-    @Test fun saveBeforeAnyAcceptedInitializationRejectsWithoutDefaultProfileEffects() {
+    @Test fun constructorDefaultFormAllowsValidExplicitSaveWithoutDeletingImages() {
         earlyEdits()
-        val state = vm.uiState.value; val serialized = handle.get<String>("profile_form_draft")
-        action(AddEditProfileUiAction.SaveProfile); drain(); assertRejected(state, serialized)
+        action(AddEditProfileUiAction.SaveProfile); drain()
+        assertEquals(2, repository.writes.size)
+        assertEquals("Early title", requireNotNull(repository.activeProfile.value).title)
+        assertEquals("file:///early-selected", requireNotNull(repository.activeProfile.value).imageUri)
+        assertEquals(emptyList<String?>(), images.started)
+        assertEquals(emptyList<String?>(), images.completed)
+        assertTrue(vm.uiState.value.saveSuccess); assertNull(draft())
     }
 
     @Test fun saveAfterResetWithoutReentryRejectsWithoutDefaultProfileEffects() {
