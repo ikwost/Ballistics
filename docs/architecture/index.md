@@ -12,6 +12,7 @@
 * [ADR-008: Bimodal Acoustic Shot Detection and DSP Pipeline](ADR-008-shot-timer-dsp.md) - Isolates microphone capture and live/dry-fire acoustic DSP from UI state behind foreground-service permission and lifecycle controls.
 * [ADR-009: Practical Shooting Hit Factor Scoring and Tactical Analytics Engine](ADR-009-hit-factor.md) - Places Major/Minor Hit Factor scoring and break-even calculations in shared model and domain contracts decoupled from UI entry.
 * [ADR-010: Sniper Mode Tactical HUD, Vector Reticle Engine, and Environmental Ballistics Physics](ADR-010-sniper-mode.md) - Keeps the 3DOF moist-air RK4 sniper solver and Monte Carlo WEZ simulator separate from HUD presentation and the simple trajectory table.
+* [ADR-011: Shared KMP Core with Native UI (Android Compose + iOS SwiftUI/TCA) and Metro DI](ADR-011-kmp-shared-logic-native-ui.md) - Adopts a shared KMP core with native Android Jetpack Compose and iOS SwiftUI/TCA UIs alongside a planned migration from Koin 4.x to Metro DI.
 
 ## Architecture Guide
 

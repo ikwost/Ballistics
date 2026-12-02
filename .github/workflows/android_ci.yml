@@ -18,7 +18,7 @@ concurrency:
 jobs:
   android-gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -150,6 +150,13 @@ jobs:
           :feature:settings:presentation:compileCommonMainKotlinMetadata
           :feature:settings:presentation:compileAndroidMain
           :feature:settings:presentation:compileAndroidHostTest --console=plain
+
+      - name: Cross-compile iOS klibs (no macOS link)
+        if: steps.scope.outputs.run_android == 'true'
+        shell: bash
+        run: >-
+          ./gradlew compileKotlinIosArm64 compileKotlinIosSimulatorArm64
+          compileTestKotlinIosSimulatorArm64 --console=plain
 
       - name: Run Tier-1 pure-JVM and guardrail unit tests
         id: tier1_tests

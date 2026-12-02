@@ -1,0 +1,100 @@
+---
+type: Migration Plan
+title: 'Phase 2: Koin to Metro Compile-Time DI Migration'
+description: Replaces Koin 4.2.2 across shared KMP and Android modules with Metro compile-time dependency injection graphs for AndroidAppGraph and IosAppGraph.
+tags: [migration, kmp, phase-2, metro, di, koin]
+sources:
+  - id: adr-011
+    resource: ../architecture/ADR-011-kmp-shared-logic-native-ui.md
+  - id: libs-catalog
+    resource: ../../gradle/libs.versions.toml
+  - id: app-module
+    resource: ../../app/src/main/java/com/eli/ballisticspec/AppModule.kt
+  - id: domain-module
+    resource: ../../app/src/main/java/com/eli/ballisticspec/di/DomainModule.kt
+  - id: data-module
+    resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/di/DataModule.kt
+  - id: app-class
+    resource: ../../app/src/main/java/com/eli/ballisticspec/BallisticSpecApplication.kt
+status: draft
+---
+
+# Phase 2: Koin → Metro Compile-Time DI Migration
+
+- **Parent Plan:** [Master Migration Plan](master-plan.md)
+- **Depends On:** [Phase 1](phase-1-kmp-domain-and-app-split.md)
+- **Host Requirement:** Windows / Linux (iOS graph verified via `.klib` cross-compilation; iOS framework link verified in Phase 3)
+- **Estimated Scope:** 4 PRs
+
+## 1. Objective
+
+Replace Koin `4.2.2` (`koin-compiler`, runtime reflection/service-locator modules) with **Metro** (`dev.zacsweers.metro`) compile-time DI across `:app:shared`, `:app:androidApp`, `:core:*`, and `:feature:*:impl`, following the pattern in `JetBrains/kotlinconf-app` (`AppGraph` + platform `@DependencyGraph` + `metrox-viewmodel-compose`) while preserving all 11 ViewModels, Navigation3 entry scoping, `SavedStateHandle` support, and `ShotTimerService`.
+
+## 2. Current Koin Inventory (39 Source/Test Sites)
+
+1. **Graph & Module Definitions (10 files):**
+   - Root & domain: `AppModule.kt`, `DomainModule.kt`, `DataModule.kt`, `BallisticSpecApplication.kt`.[^app-module][^domain-module][^data-module][^app-class]
+   - Feature modules (7): `BallisticsFeatureModule`, `FavoritesFeatureModule`, `HitFactorFeatureModule`, `SettingsFeatureModule`, `ShotTimerFeatureModule`, `SniperFeatureModule`, `TargetFeatureModule`.
+2. **UI & Service Consumers (14 files):**
+   - `koinViewModel`: `MainActivity`, `AppScreenNavigation`, `BallisticTableScreen`, `FavoritesScreen`, `AddProfileScreen`, `HitFactorScreen`, `SettingsScreen`, `ShotTimerScreen`, `ShotTimerHistoryScreen`, `SniperHudScreen`, `MatchManagementScreen`, `TargetAnalysisScreen` (covering all 11 ViewModels).
+   - `koinInject`: `ProfileImageLaunchers.kt`, `TargetImageLaunchers.kt`.
+   - `KoinComponent`: `ShotTimerService.kt`.
+3. **Tests & Fixtures (13 files):**
+   - DI graph tests: `AppModuleKoinTest`, `AppModuleRuntimeGraphTest`, `SettingsKoinWiringTest`, `MainActivityLaunchRoutingTest`.
+   - `startKoin` / `Koin` fixtures: `AddProfileContentTest`, `HitFactorLifetimeBoundaryFixture`, `HitFactorRouteReentryFixture`, `ShotTimerCaptureFailureTest`, `ShotTimerDraftOwnershipFixture`, `ShotTimerDraftOwnershipRoomIntegrationFixture`, `ShotTimerDraftOwnershipWaitAwareFixture`, `ShotTimerDraftOwnershipWaitAwareV2Fixture`, `ShotTimerServiceInputBoundaryTest`, `ShotTimerServiceLifecycleAndFocusTest`.
+
+## 3. Target Metro Graph Architecture
+
+### Toolchain & Dependencies ([libs.versions.toml](../../gradle/libs.versions.toml))[^libs-catalog]
+- Pin `metro = "1.6.0"` (or latest `1.6.x+` verified compatible with Kotlin `2.4.21` on a smoke branch before PR 1).
+- Add plugin `dev.zacsweers.metro` and libraries `metro-runtime`, `metrox-viewmodel-compose`, and `metrox-android`.
+- Add a convention option in `build-logic/` (`bspec.metro` or toggle inside `bspec.kmp.library` / `bspec.android.feature.impl`) so Metro compiler plugin configuration is uniform.
+
+### Scopes & Typed Qualifiers (`:core:domain` or `:core:common`)
+Replace stringly-typed `named("IoDispatcher")`, `named("DefaultDispatcher")`, `named("ApplicationScope")` and the legacy unqualified `CoroutineDispatcher` binding with compile-time `@Qualifier` annotations:
+- `@Qualifier annotation class IoDispatcher`
+- `@Qualifier annotation class DefaultDispatcher`
+- `@Qualifier annotation class ApplicationScope`
+
+### Graphs & Binding Containers
+- **`SharedAppGraph` (`:app:shared`, `commonMain`):**
+  - `@BindingContainer` providers for `Json`, `TargetDatabase` / DAOs, `OfflineFirst*Repository`, `OpenMeteoWeatherDataSource`, `DefaultActiveSessionRepository`, `UserSettingsRepository`, dispatchers, and `@Inject` constructors on all domain use cases.
+- **`AndroidAppGraph` (`:app:androidApp`):**
+  - `@DependencyGraph(AppScope::class)` created via `@DependencyGraph.Factory fun create(@Provides applicationContext: Context): AndroidAppGraph` inside `BallisticSpecApplication`.
+  - Includes `:core:data` Android hardware `@BindingContainer` (`AndroidBlePeripheralDataSource`, `AndroidDeviceSensorDataSource`, `AndroidDocumentScannerEngine`, `AndroidImageFileRepository`, `AndroidImageAcquisitionRepository`, `TargetImageFileHelper`) and feature `ViewModel` bindings.
+  - Exposes `val metroViewModelFactory: MetroViewModelFactory` (from `metrox-viewmodel-compose`) and service dependencies for `ShotTimerService`.
+- **`IosAppGraph` (`:app:shared`, `iosMain`):**
+  - `@DependencyGraph(AppScope::class)` created via `@DependencyGraph.Factory` accepting Swift/iOS implementations of `:core:hardware-ports` (`BlePeripheralRepository`, `DeviceSensorRepository`, `DocumentScannerEngine`, `ImageAcquisitionRepository`, `ImageFileRepository`, `ShotTimerController`).
+  - Exposes typed properties for all repositories, use cases, and `ActiveSessionRepository` consumed by Swift TCA `@Dependency` clients in Phase 3.
+
+### ViewModels, `SavedStateHandle`, and `ShotTimerService`
+- Register ViewModels using `@ContributesIntoMap(AppScope::class)` + `@ViewModelKey(...)` (or `@AssistedInject` / `CreationExtras` factory where `TargetAnalysisViewModel` or route-parameter ViewModels require `SavedStateHandle`).
+- Provide `LocalMetroViewModelFactory` at the Compose root in `MainActivity.kt` / `AppScreenNavigation.kt`, replacing `koinViewModel()` with `metroViewModel()` and `koinInject()` with explicit parameters or `Local*` composition locals in `ProfileImageLaunchers` / `TargetImageLaunchers`.
+- Replace `KoinComponent` in `ShotTimerService.kt` with a typed service dependency interface fetched from `application as ShotTimerServiceDependenciesProvider` (or injected via `metrox-android` `AppComponentFactory`/service members injection), keeping `ShotTimerServiceLifecycleAndFocusTest` hermetic with test fakes.
+
+## 4. 4-PR Execution Sequence
+
+1. **P2.1 — Metro Setup, Qualifiers & Domain Bindings:**
+   - Pin Metro version in `libs.versions.toml`; verify Kotlin `2.4.21` compiler plugin compatibility on `:core:domain`.
+   - Introduce `@IoDispatcher`, `@DefaultDispatcher`, `@ApplicationScope` qualifiers and `@Inject` constructors on domain use cases and `DefaultActiveSessionRepository` (keeping Koin working in parallel via dual bindings).
+2. **P2.2 — `:core:data` & `:app:shared` Metro Containers + `IosAppGraph`:**
+   - Add Metro `@BindingContainer` definitions for Room `TargetDatabase`, DAOs, `OpenMeteoWeatherDataSource`, `:core:data` Android adapters, and `IosAppGraph` (`iosMain`) + compile iOS `.klib`s.
+3. **P2.3 — Feature ViewModels, Compose Screens & `ShotTimerService`:**
+   - Convert all 7 feature `*UseCases` / 11 ViewModels (`@ContributesIntoMap` + `@ViewModelKey`), handle `TargetAnalysisViewModel` `SavedStateHandle`, switch screens from `koinViewModel()` to `metroViewModel()`, and decouple `ShotTimerService` from `KoinComponent`.
+4. **P2.4 — Cutover, Test Migration & Koin Removal:**
+   - Wire `AndroidAppGraph` in `BallisticSpecApplication` and `MainActivity`.
+   - Migrate all 13 Koin tests/fixtures (`AppModuleKoinTest` → `AndroidAppGraphTest`, `AppModuleRuntimeGraphTest`, `SettingsKoinWiringTest`, `ShotTimerService*Test`, `HitFactor*Fixture`).
+   - Delete `*FeatureModule.kt`, `AppModule.kt`, `DomainModule.kt`, `DataModule.kt`, and remove Koin entries from `libs.versions.toml` and all `build.gradle.kts` files.
+
+## 5. Verification Gates
+
+- Compile-time graph validation on `:app:androidApp:compileDebugKotlin` and `:app:shared:compileKotlinIosArm64 compileKotlinIosSimulatorArm64`.
+- Run all migrated DI & lifecycle tests via `run_test.ps1`: `AppModuleRuntimeGraphTest` replacement, `SettingsKoinWiringTest` replacement, `MainActivityLaunchRoutingTest`, `TargetAnalysisViewModelTest`, `ShotTimerServiceLifecycleAndFocusTest`, `ShotTimerServiceInputBoundaryTest`, `HitFactorLifetimeBoundaryFixture` / `HitFactorRouteReentryFixture`.
+- Run `verify_module_boundaries.ps1`, `verify_docs.ps1`, `doc-drift-audit`, and `check_change_selection.py`.
+
+[^adr-011]: [ADR-011-kmp-shared-logic-native-ui.md](../architecture/ADR-011-kmp-shared-logic-native-ui.md).
+[^libs-catalog]: [gradle/libs.versions.toml](../../gradle/libs.versions.toml).
+[^app-module]: [AppModule.kt](../../app/src/main/java/com/eli/ballisticspec/AppModule.kt).
+[^domain-module]: [DomainModule.kt](../../app/src/main/java/com/eli/ballisticspec/di/DomainModule.kt).
+[^data-module]: [DataModule.kt](../../core/data/src/main/java/com/eli/ballisticspec/data/di/DataModule.kt).
+[^app-class]: [BallisticSpecApplication.kt](../../app/src/main/java/com/eli/ballisticspec/BallisticSpecApplication.kt).
