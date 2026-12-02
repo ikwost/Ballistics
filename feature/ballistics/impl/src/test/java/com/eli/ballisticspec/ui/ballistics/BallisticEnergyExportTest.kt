@@ -39,9 +39,7 @@ class BallisticEnergyExportTest {
     }
     private fun png(distance: MeasurementUnitSystem, energy: EnergyUnit) {
         EnergyCanvasShadow.drawnText.clear()
-        val render = BallisticTableExporter::class.java.getDeclaredMethod("renderTableBitmap", Context::class.java, BallisticTableUiState.Success::class.java)
-        render.isAccessible = true
-        render.invoke(BallisticTableExporter, ApplicationProvider.getApplicationContext<Context>(), state(distance, energy))
+        renderTableBitmap(ApplicationProvider.getApplicationContext<Context>(), state(distance, energy))
         assertTrue(EnergyCanvasShadow.drawnText.toString(), EnergyCanvasShadow.drawnText.contains("ENERGY (${energy.symbol})"))
         assertTrue(EnergyCanvasShadow.drawnText.toString(), EnergyCanvasShadow.drawnText.contains(if (energy == EnergyUnit.JOULES) "1001 J" else "738 ${energy.symbol}"))
     }

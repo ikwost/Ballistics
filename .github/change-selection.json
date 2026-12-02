@@ -1069,6 +1069,37 @@
         ]
       },
       "deadline": "local"
+    },
+    {
+      "paths": [
+        "feature/ballistics/impl/src/test/java/com/eli/ballisticspec/ui/ballistics/BallisticEnergyExportTest.kt"
+      ],
+      "reason": "Replace stale pre-baseline reflection on BallisticTableExporter.renderTableBitmap with direct invocation of the current top-level renderTableBitmap function and close Windows Phase 10 host verification evidence.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection",
+        "contract-review"
+      ],
+      "application": {
+        "rationale": "Verify BallisticEnergyExportTest passes 4/4 after removing broken reflection and verify all 50 non-quarantined Phase 10 host suites plus 2 active-only cancellation suites (-PciExcludeQuarantined=true) pass on Windows; APK/device checks remain owner-waived and Apple/ARM64 checks remain deferred under the Windows-only no-Mac exception.",
+        "named_tests": [
+          "BallisticEnergyExportTest",
+          "WilsonIntervalPresentationReferenceTest",
+          "SniperViewModelTest",
+          "BallisticTableViewModelTest",
+          "JavaCompatibleRandomParityTest",
+          "JavaCompatibleRandomJvmParityTest",
+          "BallisticsCrossTargetParityTest",
+          "SniperCooperativeCancellationTest",
+          "WezCooperativeCancellationTest"
+        ],
+        "scenarios": [
+          "Verify BallisticEnergyExportTest executes 4/4 passing cases without reflection errors against BallisticTableExporter.kt.",
+          "Execute all 50 non-quarantined Phase 10 host suites and 2 active-only cooperative cancellation suites (-PciExcludeQuarantined=true) on Windows with zero failures or quarantine edits."
+        ]
+      },
+      "deadline": "local"
     }
   ]
 }
