@@ -127,7 +127,7 @@ internal fun MovingTargetSpeedDialogContent(
                         )
                     }
                     Slider(
-                        value = subtensionValue,
+                        value = if (subtensionValue.isFinite()) subtensionValue.coerceIn(0.5f, 10.0f) else 0.5f,
                         onValueChange = onSubtensionChanged,
                         valueRange = 0.5f..10.0f,
                         steps = 18,

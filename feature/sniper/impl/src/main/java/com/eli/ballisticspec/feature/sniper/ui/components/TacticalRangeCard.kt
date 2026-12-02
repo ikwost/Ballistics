@@ -125,7 +125,22 @@ fun TacticalRangeCard(
                     )
                 }
 
-                val primaryNum = targetDistDisplay.toString()
+                val metersInInt = targetDistM.isFinite() &&
+                    targetDistM.toDouble() in Int.MIN_VALUE.toDouble()..Int.MAX_VALUE.toDouble()
+                val yardsFloat = UnitConverterUtil.convertMetersToYards(targetDistM)
+                val yardsInInt = targetDistM.isFinite() && yardsFloat.isFinite() &&
+                    yardsFloat.toDouble() in Int.MIN_VALUE.toDouble()..Int.MAX_VALUE.toDouble()
+                val metersLabel = when {
+                    !targetDistM.isFinite() -> "—"
+                    metersInInt -> if (isMetric) targetDistDisplay.toString() else targetDistM.roundToInt().toString()
+                    else -> String.format(Locale.US, "%.3e", targetDistM.toDouble())
+                }
+                val yardsLabel = when {
+                    !targetDistM.isFinite() -> "—"
+                    yardsInInt -> if (!isMetric) targetDistDisplay.toString() else targetDistYards.toString()
+                    else -> String.format(Locale.US, "%.3e", targetDistM.toDouble() / 0.9144)
+                }
+                val primaryNum = if (isMetric) metersLabel else yardsLabel
                 Row(verticalAlignment = Alignment.Bottom) {
                     Text(
                         text = primaryNum,
@@ -143,12 +158,7 @@ fun TacticalRangeCard(
                     )
                 }
 
-                val secondaryDist = if (isMetric) {
-                    val yd = UnitConverterUtil.convertMetersToYards(targetDistM)
-                    if (yd.isFinite()) "${yd.roundToInt()} yd" else "—"
-                } else {
-                    if (targetDistM.isFinite()) "${targetDistM.roundToInt()} m" else "—"
-                }
+                val secondaryDist = if (isMetric) "$yardsLabel yd" else "$metersLabel m"
                 Text(
                     text = secondaryDist,
                     style = MaterialTheme.typography.labelSmall,

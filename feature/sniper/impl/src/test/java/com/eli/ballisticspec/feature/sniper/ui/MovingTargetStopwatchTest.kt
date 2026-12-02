@@ -117,7 +117,9 @@ class MovingTargetStopwatchTest {
         vm.onAction(SniperUiAction.AddRangeCardTarget("Moving", 600f, 0f))
         vm.onAction(SniperUiAction.SelectRangeCardTarget(vm.uiState.value.rangeCardTargets.single().id)); speed(.6)
         vm.onAction(SniperUiAction.LoadMatchStageTargets(listOf(TargetEntry(id="entry",cardId="card",label="Match",distanceMeters=800f))))
-        speed(.8); vm.onAction(SniperUiAction.SelectStageTarget("T3")); speed(.65)
+        speed(.8)
+        vm.onAction(SniperUiAction.AddStageTarget(StageTarget(id="T3",name="T3: 650m",distanceMeters=650f)))
+        vm.onAction(SniperUiAction.SelectStageTarget("T3")); speed(.65)
     }
     @Test fun stoppedBleCollectorRefreshesBothRangeRoutes() = observeTest {
         observeTwoSeconds(); bleData.value = BlePeripheralData(deviceName="fixture", targetRangeMeters=1000f); runCurrent(); speed(1.0)
@@ -126,8 +128,21 @@ class MovingTargetStopwatchTest {
     }
     @Test fun invalidRangeAngleAndOverflowRemainUnavailable() = observeTest {
         observeTwoSeconds()
+        val stateField = SniperViewModel::class.java.getDeclaredField("_uiState").apply { isAccessible = true }
+        @Suppress("UNCHECKED_CAST")
+        val mutableState = stateField.get(vm) as MutableStateFlow<SniperUiState>
         for (range in listOf(Float.NaN, Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY, 0f, -1f)) {
-            vm.onAction(SniperUiAction.UpdateDistance(range)); assertTrue(vm.uiState.value.estimatedTargetSpeedMps.isNaN())
+            vm.onAction(SniperUiAction.UpdateDistance(range))
+            assertEquals(500f, vm.uiState.value.targetInput.distanceMeters, 0f)
+            speed(.5)
+            mutableState.value = vm.uiState.value.copy(
+                targetInput = vm.uiState.value.targetInput.copy(distanceMeters = range)
+            )
+            vm.onAction(SniperUiAction.UpdateStopwatchSubtension(2f))
+            assertTrue(vm.uiState.value.estimatedTargetSpeedMps.isNaN())
+            vm.onAction(SniperUiAction.UpdateDistance(500f))
+            assertEquals(500f, vm.uiState.value.targetInput.distanceMeters, 0f)
+            speed(.5)
         }
         vm.onAction(SniperUiAction.UpdateDistance(500f))
         for (angle in listOf(Float.NaN, Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY, 0f, -1f)) {
