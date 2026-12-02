@@ -1,5 +1,6 @@
 package com.eli.ballisticspec.ui.sniper
 
+import android.content.Context
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
@@ -12,6 +13,8 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.test.core.app.ApplicationProvider
+import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.TurretIncrement
 import com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingUseCase
@@ -104,7 +107,9 @@ class TrajectoryTruingDialogTest {
         }
         composeRule.onNodeWithContentDescription("Converged").assertDoesNotExist()
         composeRule.onNodeWithText("CALIBRATED VELOCITY").assertDoesNotExist()
-        composeRule.onNodeWithText("Solution unavailable").assertExists()
+        val unavailableLabel = ApplicationProvider.getApplicationContext<Context>()
+            .getString(R.string.sniper_solution_unavailable)
+        composeRule.onNodeWithText(unavailableLabel).assertExists()
         assertEquals(0, composeRule.onAllNodes(hasText(" FPS (", substring = true)).fetchSemanticsNodes().size)
         composeRule.onNodeWithText("Apply to Session").assertIsNotEnabled()
         composeRule.onNodeWithText("Apply to Profile").assertIsNotEnabled()

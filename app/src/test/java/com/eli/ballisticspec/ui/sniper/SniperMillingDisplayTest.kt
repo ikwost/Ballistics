@@ -1,9 +1,12 @@
 package com.eli.ballisticspec.ui.sniper
 
+import android.view.View
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.eli.ballisticspec.feature.sniper.ui.SniperHudScreen
@@ -28,10 +31,21 @@ class SniperMillingDisplayTest {
         rule.setContent { EngagementRangeCard(meters, 0, yards, if(metric) "m" else "yd", metric, {}, {}, {}) }
         rule.onNodeWithText(expected).assertExists()
     }
-    private fun hud(meters: Float, expected: String, metric: Boolean = true) {
+    private fun hud(
+        meters: Float,
+        expectedPrimary: String,
+        expectedUnit: String,
+        expectedSecondary: String,
+        metric: Boolean = true
+    ) {
         val state = SniperUiState(isMetric = metric)
         rule.setContent { SniperHudScreen(state.copy(targetInput = state.targetInput.copy(distanceMeters = meters)), actions::add, {}) }
-        rule.onNodeWithText(expected).assertExists()
+        rule.onNodeWithText(expectedPrimary, useUnmergedTree = true).assertExists()
+        rule.onNodeWithText(" $expectedUnit", useUnmergedTree = true).assertExists()
+        rule.onNodeWithText(expectedSecondary, useUnmergedTree = true).assertExists()
+        if (!meters.isFinite() || meters >= 2e9f) {
+            rule.onAllNodesWithText("0", useUnmergedTree = true).assertCountEquals(0)
+        }
         assertTrue(actions.isEmpty())
     }
     @Test fun cardOrdinaryMetersRetainTruncation() = card(500.75f, 548, "500 m (548 yd)")
@@ -45,24 +59,35 @@ class SniperMillingDisplayTest {
     @Test fun cardIntSafeMetersWithUnsafeYardsDoesNotShowTransitZero() = card(2e9f, 0, "2000000000 m (2.187e+09 yd)")
     @Test fun cardBelowIntDoesNotShowSaturatedOrSentinelIntegers() = card(-3e9f, 0, "-3.000e+09 m (-3.281e+09 yd)")
     @Test fun cardYardFloatOverflowStillDisplaysFinitePromotedValue() = card(3.2e38f, 0, "3.200e+38 m (3.500e+38 yd)")
-    @Test fun hudPortraitNanDoesNotCrashOrFabricateRange() = hud(Float.NaN, "— m (— yd)")
-    @Test fun hudPortraitInfinityDoesNotFabricateRange() = hud(Float.POSITIVE_INFINITY, "— m (— yd)")
-    @Test fun hudPortraitLargeDoesNotShowTransitSentinel() = hud(3e9f, "3.000e+09 m (3.281e+09 yd)")
-    @Test fun hudIntSafeMetersWithUnsafeYardsDoesNotShowTransitZero() = hud(2e9f, "2000000000 m (2.187e+09 yd)")
+    @Test fun hudPortraitNanDoesNotCrashOrFabricateRange() = hud(Float.NaN, "—", "m", "— yd")
+    @Test fun hudPortraitInfinityDoesNotFabricateRange() = hud(Float.POSITIVE_INFINITY, "—", "m", "— yd")
+    @Test fun hudPortraitLargeDoesNotShowTransitSentinel() = hud(3e9f, "3.000e+09", "m", "3.281e+09 yd")
+    @Test fun hudIntSafeMetersWithUnsafeYardsDoesNotShowTransitZero() = hud(2e9f, "2000000000", "m", "2.187e+09 yd")
     @Test @Config(sdk = [34], qualifiers = "w900dp-h600dp")
-    fun hudLandscapeLargeDoesNotShowTransitSentinel() = hud(3e9f, "3.000e+09 m (3.281e+09 yd)")
+    fun hudLandscapeLargeDoesNotShowTransitSentinel() = hud(3e9f, "3.000e+09", "m", "3.281e+09 yd")
     @Test @Config(sdk = [34], qualifiers = "w900dp-h600dp")
-    fun hudLandscapeNanDoesNotCrashOrFabricateRange() = hud(Float.NaN, "— m (— yd)")
-    @Test fun hudOrdinaryYardsRetainsExistingConverter() = hud(500.75f, "548 yd (500 m)", false)
+    fun hudLandscapeNanDoesNotCrashOrFabricateRange() = hud(Float.NaN, "—", "m", "— yd")
+    @Test fun hudOrdinaryYardsRetainsExistingConverter() = hud(500.75f, "548", "yd", "501 m", false)
     @Test fun hudMillingAppliesCanonicalMetersAndDismissAction() {
-        rule.setContent { SniperHudScreen(SniperUiState(showMillingDialog = true, isMetric = true), actions::add, {}) }
+        rule.mainClock.autoAdvance = false
+        var hostView: View? = null
+        rule.setContent {
+            val view = LocalView.current
+            SideEffect { hostView = view }
+            SniperHudScreen(SniperUiState(showMillingDialog = true, isMetric = true), actions::add, {})
+        }
+        rule.pumpDialogFrames(hostView)
         rule.onNode(hasScrollToIndexAction() and hasAnyAncestor(isDialog())).performScrollToIndex(6)
+        rule.pumpDialogFrames(hostView)
         rule.onNodeWithText("Custom").performScrollTo().performClick()
-        rule.onNode(hasSetTextAction()).performTextReplacement("50")
+        rule.pumpDialogFrames(hostView)
+        rule.onNode(hasSetTextAction()).setDialogText(rule, "50", hostView)
         rule.onNode(SemanticsMatcher("milling slider") {
             it.config.getOrNull(SemanticsProperties.ProgressBarRangeInfo)?.range?.start == .2f
         }).performSemanticsAction(SemanticsActions.SetProgress) { it(1f) }
-        rule.onNodeWithText("Engage Range").performClick(); rule.waitForIdle()
+        rule.pumpDialogFrames(hostView)
+        rule.onNodeWithText("Engage Range").performClick()
+        rule.pumpDialogFrames(hostView)
         assertEquals(listOf(SniperUiAction.UpdateDistance(500f), SniperUiAction.SetMillingDialogVisible(false)), actions)
     }
     @Test fun cardDirectInputCallbacksRetainBothHeaderAndIcon() {

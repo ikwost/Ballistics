@@ -1,40 +1,90 @@
 {
   "schema": 1,
-  "comparison_base": "b3dd7cbfd6adea2e8df0bb660c796d24deae3378",
-  "review": "Replace the old branding in the navigation drawer footer with Ballistics in every supported locale.",
+  "comparison_base": "ee3472fa3e7d1fd210585428e0d73356d694676a",
+  "review": "Repair pre-baseline MovingTargetSpeedDialog nonfinite Slider NaN crash and TacticalRangeCard nonfinite/Int-overflow distance formatting, add SniperDialogTestPump Robolectric dialog synchronization, and align all 8 pre-baseline failing/timing-out Sniper and Favorites host test suites.",
   "groups": [
     {
       "paths": [
-        "core/common/src/main/res/values*/strings.xml"
+        "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/MovingTargetSpeedDialog.kt",
+        "feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/components/TacticalRangeCard.kt"
       ],
-      "reason": "Update the drawer footer in the default and localized resources while preserving the version placeholder.",
+      "reason": "Guard nonfinite MovingTargetSpeedDialog Slider inputs against Material3 ProgressBarRangeInfo NaN crashes and prevent nonfinite/Int-overflow range fabrication in TacticalRangeCard.",
       "checks": [
-        "contract-review",
+        "manual-review",
         "docs",
         "application-selection",
-        "strings",
-        "manual-review"
+        "contract-review"
       ],
       "application": {
-        "rationale": "Check resource parity across supported locales and inspect the drawer footer for readability.",
+        "rationale": "Verify MovingTargetSpeedDialog handles nonfinite subtension values cleanly and TacticalRangeCard formats nonfinite, ordinary, and scientific (>Int.MAX_VALUE) ranges without truncating to zero.",
         "named_tests": [
-          "AllLanguagesStringParityTest"
+          "MovingTargetSpeedDisplayTest",
+          "SniperMillingDisplayTest",
+          "SniperPhase3ContractTest",
+          "SniperRangeCardModalCoverageTest"
         ],
         "scenarios": [
-          "The navigation drawer footer shows the version followed by Ballistics across the relevant preview configurations."
+          "MovingTargetSpeedDisplayTest passes 7/7 including NaN subtension recovery under Compose BOM 2026.11.01.",
+          "SniperMillingDisplayTest passes all TacticalRangeCard split-node HUD assertions and SniperSolvedPreview_0.png renders cleanly."
         ]
       },
-      "deadline": "merge"
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "app/src/test/java/com/eli/ballisticspec/feature/sniper/ui/components/SniperTurretLocalizationTest.kt",
+        "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperDialogTestPump.kt",
+        "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperMillingDisplayTest.kt",
+        "app/src/test/java/com/eli/ballisticspec/ui/sniper/SniperRangeCardPresentationTest.kt",
+        "app/src/test/java/com/eli/ballisticspec/ui/sniper/TargetMillingBoundaryTest.kt",
+        "app/src/test/java/com/eli/ballisticspec/ui/sniper/TrajectoryTruingDialogTest.kt",
+        "feature/favorites/impl/src/test/java/com/eli/ballisticspec/ui/favorites/ProfileInitializationSaveEligibilityTest.kt",
+        "feature/sniper/impl/src/test/java/com/eli/ballisticspec/feature/sniper/ui/MovingTargetStopwatchTest.kt"
+      ],
+      "reason": "Align 7 stale/non-idling pre-baseline Sniper and Favorites host test suites with shipped contracts and add bounded Robolectric dialog frame pumping without weakening contracts.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection",
+        "contract-review"
+      ],
+      "application": {
+        "rationale": "Verify all 8 previously failing/timing-out suites plus 9 affected sibling suites (17 suites, 458 cases) pass cleanly with zero skips or timeouts.",
+        "named_tests": [
+          "ProfileInitializationSaveEligibilityTest",
+          "ProfileConstructorDefaultSaveCompatibilityTest",
+          "ProfileImageCleanupLivenessTest",
+          "AddEditProfileViewModelTest",
+          "MovingTargetStopwatchTest",
+          "SniperRangeCardBoundaryTest",
+          "SniperViewModelTest",
+          "SniperAsyncPublicationTest",
+          "MovingTargetSpeedDisplayTest",
+          "SniperTurretLocalizationTest",
+          "SniperCardLocalizationTest",
+          "TrajectoryTruingDialogTest",
+          "SniperMillingDisplayTest",
+          "TargetMillingBoundaryTest",
+          "SniperRangeCardPresentationTest",
+          "SniperPhase3ContractTest",
+          "SniperRangeCardModalCoverageTest"
+        ],
+        "scenarios": [
+          "All 17 targeted host suites (458 executed cases) pass with 0 failures, 0 errors, and 0 skips on fix/sniper-favorites-host-tests.",
+          "SniperTurretLocalizationTest, TrajectoryTruingDialogTest, MovingTargetStopwatchTest, ProfileInitializationSaveEligibilityTest, SniperMillingDisplayTest, TargetMillingBoundaryTest, and SniperRangeCardPresentationTest align with existing OKF contracts."
+        ]
+      },
+      "deadline": "local"
     },
     {
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Record the comparison base and the verification selected for this branding change.",
+      "reason": "Record the origin/master comparison base and proportionate verification selection for the Sniper/Favorites fixes.",
       "checks": [
         "manual-review"
       ],
-      "deadline": "merge"
+      "deadline": "local"
     }
   ]
 }
