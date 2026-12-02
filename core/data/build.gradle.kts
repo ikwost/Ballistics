@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.ksp)
     alias(libs.plugins.koin.compiler)
 }
 
@@ -28,12 +27,26 @@ kotlin {
     }
 }
 
-ksp {
-    arg("room.schemaLocation", "$projectDir/schemas")
+val migrationFixtureDir = providers.environmentVariable("KMP_MIGRATION_FIXTURE_DIR")
+    .orElse(providers.systemProperty("kmp.migration.fixtureDir"))
+tasks.withType<Test>().configureEach {
+    val fixtureDir = migrationFixtureDir.orNull
+    if (fixtureDir.isNullOrBlank()) {
+        // The process-global production DataStore delegate requires a fresh, explicitly selected worker.
+        exclude("**/ProductionSettingsMigration*Test.class")
+    } else {
+        systemProperty("kmp.migration.fixtureDir", fixtureDir)
+    }
 }
 
 dependencies {
+    api(project(":core:database"))
+    api(project(":core:network"))
+    implementation(project(":core:hardware-ports"))
     implementation(project(":core:model"))
+    implementation(project(":core:preferences-model"))
+    implementation(project(":core:preferences-domain"))
+    implementation(project(":core:preferences-data"))
     implementation(project(":core:common"))
     implementation(project(":core:domain"))
 
@@ -41,9 +54,6 @@ dependencies {
     implementation(libs.koin.core)
     implementation(libs.koin.android)
 
-    implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
-    ksp(libs.androidx.room.compiler)
     implementation(libs.play.services.mlkit.document.scanner)
     implementation(libs.androidx.exifinterface)
     implementation(libs.androidx.datastore)

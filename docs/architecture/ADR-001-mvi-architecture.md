@@ -5,7 +5,7 @@ description: Mandates immutable observable UI state, explicit action boundaries,
 tags: [architecture, decision]
 sources:
   - id: mvi-result
-    resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/Result.kt
+    resource: ../../core/units/src/commonMain/kotlin/com/eli/ballisticspec/core/model/Result.kt
   - resource: ../../feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetDomainStateHolder.kt
   - resource: ../../feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableViewModel.kt
 status: stable
@@ -19,4 +19,4 @@ status: stable
 - **Contracts:** [OKF contract](mvi-architecture.md) | [Open implementation requirements](implementation-status.md).
 - **Verification (file-existence gate only; not executed on doc edits):** `& ./scripts/agent/run_test.ps1 -Class "TargetAnalysisViewModelTest" -q`; `& ./scripts/agent/run_test.ps1 -Class "BallisticTableViewModelTest" -q`.
 
-[^mvi-result]: [Result.kt](../../core/model/src/main/java/com/eli/ballisticspec/core/model/Result.kt).
+[^mvi-result]: [Result.kt](../../core/units/src/commonMain/kotlin/com/eli/ballisticspec/core/model/Result.kt).

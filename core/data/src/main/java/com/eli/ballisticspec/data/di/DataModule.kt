@@ -10,10 +10,13 @@ import com.eli.ballisticspec.data.dao.SectorDao
 import com.eli.ballisticspec.data.dao.ShotTimerDao
 import com.eli.ballisticspec.data.dao.TargetDao
 import com.eli.ballisticspec.data.database.TargetDatabase
+import com.eli.ballisticspec.data.database.getDatabase
 import com.eli.ballisticspec.data.repository.AndroidImageAcquisitionRepository
+import com.eli.ballisticspec.data.repository.AndroidAppearancePreferencesRepository
+import com.eli.ballisticspec.core.preferences.domain.AppearancePreferencesRepository
 import com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository
 import com.eli.ballisticspec.data.repository.AndroidImageFileRepository
-import com.eli.ballisticspec.data.repository.DefaultActiveSessionRepository
+import com.eli.ballisticspec.domain.repository.DefaultActiveSessionRepository
 import com.eli.ballisticspec.data.repository.OfflineFirstSectorRepository
 import com.eli.ballisticspec.data.repository.OfflineFirstShotTimerRepository
 import com.eli.ballisticspec.data.repository.OfflineFirstTargetRepository
@@ -73,6 +76,7 @@ val dataModule = module {
             ioDispatcher = get(named("IoDispatcher"))
         )
     }
+    single<AppearancePreferencesRepository> { AndroidAppearancePreferencesRepository(get()) }
 
     single<ImageFileRepository> {
         AndroidImageFileRepository(

@@ -5,12 +5,18 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eli.ballisticspec.core.model.UserSettings
 import com.eli.ballisticspec.core.model.Result
+import com.eli.ballisticspec.core.model.ThemeMode
 import com.eli.ballisticspec.core.model.UnitSynchronizationError
-import kotlinx.coroutines.CancellationException
+import com.eli.ballisticspec.core.preferences.domain.AppearancePreferenceChange
+import com.eli.ballisticspec.core.preferences.model.ThemeChoice
 import com.eli.ballisticspec.core.ui.AppSnackbar
 import com.eli.ballisticspec.core.ui.UiMessageManager
 import com.eli.ballisticspec.core.ui.serializedState
+import com.eli.ballisticspec.feature.settings.presentation.AppearanceActionHandler
+import com.eli.ballisticspec.feature.settings.presentation.AppearanceHandleOutcome
+import com.eli.ballisticspec.ui.settings.localization.AppearanceStringResolver
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -22,6 +28,7 @@ import kotlinx.coroutines.launch
 
 class SettingsViewModel(
     private val useCases: SettingsUseCases,
+    private val appearanceActionHandler: AppearanceActionHandler,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -72,10 +79,10 @@ class SettingsViewModel(
             SettingsUiAction.ShowStartScreenPicker -> updateDialogState(SettingsDialogState.StartScreenPicker)
             SettingsUiAction.DismissStartScreenPicker -> updateDialogState(SettingsDialogState.None)
             is SettingsUiAction.MessageConsumed -> messageManager.onMessageConsumed(action.messageId)
-            is SettingsUiAction.SelectThemeMode -> updateSettings { it.copy(themeMode = action.themeMode) }
+            is SettingsUiAction.SelectThemeMode -> selectTheme(action.themeMode)
             is SettingsUiAction.SelectNightVisionColor -> updateSettings { it.copy(nightVisionColor = action.color) }
             is SettingsUiAction.SelectLanguage -> {
-                updateSettings { it.copy(language = action.language) }
+                updateAppearance(AppearancePreferenceChange.SelectLanguage(action.language))
                 updateDialogState(SettingsDialogState.None)
             }
             is SettingsUiAction.ToggleKeepScreenOn -> updateSettings { it.copy(keepScreenOn = action.enabled) }
@@ -147,6 +154,28 @@ class SettingsViewModel(
                 throw cancelled
             } catch (_: Exception) {
                 messageManager.showMessage(AppSnackbar.Settings.SaveFailed)
+            }
+        }
+    }
+
+    private fun selectTheme(themeMode: ThemeMode) {
+        val theme = when (themeMode) {
+            ThemeMode.SYSTEM -> ThemeChoice.System
+            ThemeMode.LIGHT -> ThemeChoice.Light
+            ThemeMode.DARK -> ThemeChoice.Dark
+            ThemeMode.NIGHT_VISION -> {
+                updateSettings { it.copy(themeMode = themeMode) }
+                return
+            }
+        }
+        updateAppearance(AppearancePreferenceChange.SelectTheme(theme))
+    }
+
+    private fun updateAppearance(change: AppearancePreferenceChange) {
+        viewModelScope.launch {
+            val outcome = appearanceActionHandler.handle(change)
+            if (outcome is AppearanceHandleOutcome.Failed) {
+                messageManager.showMessage(AppearanceStringResolver.toSaveErrorSnackbar(outcome.message.key))
             }
         }
     }

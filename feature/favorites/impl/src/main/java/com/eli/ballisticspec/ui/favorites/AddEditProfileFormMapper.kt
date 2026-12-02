@@ -112,15 +112,8 @@ internal fun zeroFingerprint(state: AddEditProfileUiState): List<Any> = listOf(
     state.zeroAzimuthDegrees, state.zeroCrosswindMps, state.zeroOffsetElevationCm, state.zeroOffsetWindageCm
 )
 
-// Feature-private equivalent: the domain predicate is internal to its module.
-internal fun isMvTempTableValid(table: List<com.eli.ballisticspec.core.model.MvTempNode>): Boolean {
-    val temperatures = HashSet<Float>()
-    return table.all { node ->
-        node.temperatureCelsius.isFinite() && node.velocityFps.isFinite() &&
-            node.velocityFps > 0f &&
-            temperatures.add(if (node.temperatureCelsius == 0f) 0f else node.temperatureCelsius)
-    }
-}
+internal fun isMvTempTableValid(table: List<com.eli.ballisticspec.core.model.MvTempNode>): Boolean =
+    com.eli.ballisticspec.domain.util.isMvTempTableValid(table)
 
 internal fun AddEditProfileUiState.toProfileFormDraft(profileId: String?): ProfileFormDraft = ProfileFormDraft(
     profileId = profileId,

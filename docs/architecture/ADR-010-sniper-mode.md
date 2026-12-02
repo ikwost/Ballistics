@@ -5,8 +5,8 @@ description: Keeps the 3DOF moist-air RK4 sniper solver and Monte Carlo WEZ simu
 tags: [architecture, decision]
 sources:
   - id: sniper-rk4-solver
-    resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt
+    resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/MonteCarloWezSimulator.kt
   - resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperViewModel.kt
 status: stable
 ---
@@ -19,4 +19,4 @@ status: stable
 - **Contracts:** [OKF contract](../features/sniper-mode.md) | [Open implementation requirements](implementation-status.md).
 - **Verification (file-existence gate only; not executed on doc edits):** `& ./scripts/agent/run_test.ps1 -Class "SniperBallisticsSolverTest" -q`; `& ./scripts/agent/run_test.ps1 -Class "SniperViewModelTest" -q`.
 
-[^sniper-rk4-solver]: [SniperBallisticsSolver.kt](../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt).
+[^sniper-rk4-solver]: [SniperBallisticsSolver.kt](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/SniperBallisticsSolver.kt).

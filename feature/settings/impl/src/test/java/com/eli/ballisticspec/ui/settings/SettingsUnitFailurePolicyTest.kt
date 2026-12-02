@@ -146,7 +146,7 @@ class SettingsUnitFailurePolicyTest {
             changeTargetTurretIncrement = ChangeTargetTurretIncrementUseCase(units),
             changeTargetVelocityUnit = ChangeTargetVelocityUnitUseCase(units),
             applyUnitSystemPreset = ApplyUnitSystemPresetUseCase(units)
-        ), SavedStateHandle())
+        ), appearanceHandlerFor(settings), SavedStateHandle())
     }
 
     private class SettingsStore(private val events: MutableList<String>) : UserSettingsRepository {

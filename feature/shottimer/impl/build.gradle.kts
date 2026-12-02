@@ -51,6 +51,7 @@ dependencies {
     implementation(project(":core:ui"))
     implementation(project(":core:designsystem"))
     implementation(project(":feature:shottimer:api"))
+    api(project(":feature:shottimer:domain"))
 
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)

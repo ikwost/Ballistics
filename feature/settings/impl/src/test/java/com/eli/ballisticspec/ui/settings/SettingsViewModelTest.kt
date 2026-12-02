@@ -1,7 +1,10 @@
 package com.eli.ballisticspec.ui.settings
 
+import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
+import com.eli.ballisticspec.core.designsystem.ui.components.SnackbarVisualType
 import com.eli.ballisticspec.core.model.AimDotStyle
+import com.eli.ballisticspec.core.model.AppLanguage
 import com.eli.ballisticspec.core.model.AppStartScreen
 import com.eli.ballisticspec.core.model.CalibrationDotStyle
 import com.eli.ballisticspec.core.model.DataError
@@ -9,6 +12,7 @@ import com.eli.ballisticspec.core.model.DistanceUnit
 import com.eli.ballisticspec.core.model.DotColorPreset
 import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
+import com.eli.ballisticspec.core.model.NightVisionColor
 import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.ShotDotStyle
@@ -18,6 +22,7 @@ import com.eli.ballisticspec.core.model.TargetCalibration
 import com.eli.ballisticspec.core.model.ThemeMode
 import com.eli.ballisticspec.core.model.TurretIncrement
 import com.eli.ballisticspec.core.model.UserSettings
+import com.eli.ballisticspec.core.ui.AppSnackbar
 import com.eli.ballisticspec.domain.repository.ActiveSessionRepository
 import com.eli.ballisticspec.domain.repository.TargetRepository
 import com.eli.ballisticspec.domain.repository.UserSettingsRepository
@@ -27,6 +32,7 @@ import com.eli.ballisticspec.domain.usecase.ChangeTargetTurretIncrementUseCase
 import com.eli.ballisticspec.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.ballisticspec.domain.usecase.ResetUserSettingsUseCase
 import com.eli.ballisticspec.domain.usecase.UpdateUserSettingsUseCase
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -66,7 +72,11 @@ class SettingsViewModelTest {
             targetRepository = fakeTargetRepository
         )
 
-        viewModel = SettingsViewModel(
+        viewModel = createViewModel()
+    }
+
+    private fun createViewModel(savedStateHandle: SavedStateHandle = SavedStateHandle()) =
+        SettingsViewModel(
             useCases = SettingsUseCases(
                 observeUserSettings = ObserveUserSettingsUseCase(fakeRepository),
                 updateUserSettings = UpdateUserSettingsUseCase(fakeRepository),
@@ -80,8 +90,50 @@ class SettingsViewModelTest {
                 changeTargetVelocityUnit = com.eli.ballisticspec.domain.usecase.ChangeTargetVelocityUnitUseCase(updateUnitPreferencesUseCase),
                 applyUnitSystemPreset = com.eli.ballisticspec.domain.usecase.ApplyUnitSystemPresetUseCase(updateUnitPreferencesUseCase)
             ),
-            savedStateHandle = androidx.lifecycle.SavedStateHandle()
+            appearanceActionHandler = appearanceHandlerFor(fakeRepository),
+            savedStateHandle = savedStateHandle
         )
+
+    @Test
+    fun portableLanguageDismissesPickerBeforeWriteAndPreservesAndroidTheme() = runTest {
+        val initial = UserSettings(themeMode = ThemeMode.NIGHT_VISION, nightVisionColor = NightVisionColor.AMBER)
+        fakeRepository.updateSettings { initial }
+        val allowWrite = CompletableDeferred<Unit>()
+        fakeRepository.beforeUpdate = { allowWrite.await() }
+
+        viewModel.onAction(SettingsUiAction.ShowLanguagePicker)
+        assertEquals(SettingsDialogState.LanguagePicker, viewModel.dialogState)
+        viewModel.onAction(SettingsUiAction.SelectLanguage(AppLanguage.HEBREW))
+        testDispatcher.scheduler.runCurrent()
+
+        assertEquals(SettingsDialogState.None, viewModel.dialogState)
+        assertEquals(initial, fakeRepository.userSettings.value)
+
+        allowWrite.complete(Unit)
+        testDispatcher.scheduler.runCurrent()
+        assertEquals(initial.copy(language = AppLanguage.HEBREW), fakeRepository.userSettings.value)
+    }
+
+    @Test
+    fun portableWriteFailureUsesLocalErrorAndKeepsUnrelatedDialog() = runTest {
+        val handle = SavedStateHandle()
+        val owner = createViewModel(handle)
+        owner.onAction(SettingsUiAction.ShowResetConfirmation)
+        val recreated = createViewModel(handle)
+        assertEquals(SettingsDialogState.ResetConfirmation, recreated.dialogState)
+        val initial = fakeRepository.userSettings.value
+        fakeRepository.beforeUpdate = { error("storage failure") }
+
+        recreated.onAction(SettingsUiAction.SelectThemeMode(ThemeMode.DARK))
+        testDispatcher.scheduler.runCurrent()
+        val message = recreated.messageManager.messages.value.single()
+
+        assertEquals(AppSnackbar.Settings.SaveFailed, message.snackbar)
+        assertEquals(SnackbarVisualType.ERROR, message.snackbar.visualType)
+        assertEquals(SettingsDialogState.ResetConfirmation, recreated.dialogState)
+        assertEquals(initial, fakeRepository.userSettings.value)
+        recreated.onAction(SettingsUiAction.MessageConsumed(message.id))
+        assertTrue(recreated.messageManager.messages.value.isEmpty())
     }
 
     @After
@@ -455,8 +507,10 @@ class SettingsViewModelTest {
 private class FakeUserSettingsRepository : UserSettingsRepository {
     private val _settings = MutableStateFlow(UserSettings())
     override val userSettings: StateFlow<UserSettings> = _settings.asStateFlow()
+    var beforeUpdate: suspend () -> Unit = {}
 
     override suspend fun updateSettings(transform: (UserSettings) -> UserSettings) {
+        beforeUpdate()
         val current = _settings.value
         val updated = transform(current)
         _settings.value = updated

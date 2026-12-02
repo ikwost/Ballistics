@@ -5,9 +5,9 @@ description: Separates durable Room records and typed JSON DataStore preferences
 tags: [architecture, decision]
 sources:
   - id: room-target-db
-    resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt
+    resource: ../../core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/database/TargetDatabase.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt
-  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/DefaultActiveSessionRepository.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/DefaultActiveSessionRepository.kt
 status: stable
 ---
 
@@ -19,4 +19,4 @@ status: stable
 - **Contracts:** [OKF contract](data-layer.md) | [Open implementation requirements](implementation-status.md).
 - **Verification (file-existence gate only; not executed on doc edits):** `& ./scripts/agent/run_test.ps1 -Class "TargetDomainStateHolderTest" -q`; `& ./scripts/agent/run_test.ps1 -Class "DefaultActiveSessionRepositoryTest" -q`.
 
-[^room-target-db]: [TargetDatabase.kt](../../core/data/src/main/java/com/eli/ballisticspec/data/database/TargetDatabase.kt).
+[^room-target-db]: [TargetDatabase.kt](../../core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/database/TargetDatabase.kt).

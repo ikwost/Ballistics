@@ -90,7 +90,7 @@ class AddEditProfileViewModelTest {
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
         repository = FakeTargetRepository()
-        activeSessionRepository = com.eli.ballisticspec.data.repository.DefaultActiveSessionRepository()
+        activeSessionRepository = com.eli.ballisticspec.domain.repository.DefaultActiveSessionRepository()
         val fakeUserSettingsRepo = object : com.eli.ballisticspec.domain.repository.UserSettingsRepository {
             private val flow = MutableStateFlow(com.eli.ballisticspec.core.model.UserSettings())
             override val userSettings: Flow<com.eli.ballisticspec.core.model.UserSettings> = flow

@@ -9,20 +9,26 @@ sources:
   - id: target-state-holder
     resource: ../../feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetDomainStateHolder.kt
   - resource: ../../feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetScannerQuadUtil.kt
+  - resource: ../../feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/util/TargetImageCoordinateUtil.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/geometry/TargetImageCoordinateMath.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/geometry/PerspectiveQuadMath.kt
+  - resource: ../../core/ballistics-math/src/commonMain/kotlin/com/eli/ballisticspec/domain/scanner/PerspectiveQuad.kt
   - id: target-active-session
-    resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/DefaultActiveSessionRepository.kt
+    resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/DefaultActiveSessionRepository.kt
   - id: perspective-warp
     resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/util/TargetImageFileHelper.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticMath.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/PlaceCalibrationPointUseCase.kt
-  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticsModels.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/BallisticMath.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/PlaceCalibrationPointUseCase.kt
+  - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/BallisticsModels.kt
 status: stable
 ---
 
 # Target analysis
 
 ## Coordinate, session, and scanner contracts
+
+- **Photo geometry ownership.** The shared `:core:domain` source set owns aspect-fit photo transforms and crop corner validation. Android retains the Compose coordinate adapters, crop orchestration, and bitmap warp.
 
 - **Coordinate boundaries:** Calibration, aim point, and impacts use normalized image coordinates converted via aspect fit, pan, and zoom; perspective-crop corners cross a separate display-coordinate boundary ([ADR-005](../architecture/ADR-005-target-canvas-coordinates.md)). Keep calibration, aim, and impact editing modes distinct, treat physical image coordinates independently of ambient RTL layout, and apply centralized canvas/typography styling from [design system](../architecture/design-system.md).
 - **State & file paths:** `TargetDomainStateHolder` owns groups and image state beneath `TargetAnalysisViewModel` ([MVI architecture](../architecture/mvi-architecture.md)), while `TargetDomainStateHolder.recalculateAllGroups` runs with generation guards.[^target-state-holder] `DefaultActiveSessionRepository` holds calibration (`TargetCalibration`) in process-local state, and saving a target summary does not reset the session ([data lifetime](../architecture/data-layer.md), [unit system](../architecture/unit-system.md), [UI navigation](../architecture/ui-navigation.md), `APP-01` in [implementation status](../architecture/implementation-status.md)).[^target-active-session] Camera temp images use the FileProvider cache root; ML Kit document scanner requires a first-use Google Play services download (`APP-08`).
@@ -39,5 +45,5 @@ status: stable
 - **Stringing diagnostic & open async image leads (`T19`, `2026-10-13`):** `DigitalCoachBanner` / `TargetGroupStatsCard` hide below `3` shots or when both extents are `<= 0.01 in`, and classify vertical/horizontal above `1.6 * max(other, 0.01)` else balanced (`cm` multiplies by `2.54`; empirical thresholds and invalid-input policies stay open). Two async image race leads remain open: late gallery/cache import or perspective-crop completion racing clear, discard, or image replacement.
 
 [^target-state-holder]: [TargetDomainStateHolder](../../feature/target/impl/src/main/java/com/eli/ballisticspec/ui/target/TargetDomainStateHolder.kt).
-[^target-active-session]: [DefaultActiveSessionRepository](../../core/data/src/main/java/com/eli/ballisticspec/data/repository/DefaultActiveSessionRepository.kt).
+[^target-active-session]: [DefaultActiveSessionRepository](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/DefaultActiveSessionRepository.kt).
 [^perspective-warp]: [PerspectiveWarpUtil](../../core/data/src/main/java/com/eli/ballisticspec/data/scanner/PerspectiveWarpUtil.kt).

@@ -5,19 +5,22 @@ description: Defines shipped unit dimensions, synchronization order, and storage
 tags: [architecture, units, persistence]
 sources:
   - id: unit-preferences-model
-    resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt
+    resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/UserSettings.kt
   - id: unit-sync-order
-    resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ResetUserSettingsUseCase.kt
+    resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/ResetUserSettingsUseCase.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt
-  - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/entity/TargetAnalysisEntity.kt
-  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/ShootingProfile.kt
-  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/BallisticsModels.kt
+  - resource: ../../core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/entity/TargetAnalysisEntity.kt
+  - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/ShootingProfile.kt
+  - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/BallisticsModels.kt
   - resource: ../../feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsViewModel.kt
   - id: unit-converter-util
-    resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/UnitConverterUtil.kt
+    resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/UnitConverterUtil.kt
+  - resource: ../../core/units/src/commonMain/kotlin/com/eli/ballisticspec/core/model/PhysicalUnits.kt
+  - resource: ../../core/units/src/commonMain/kotlin/com/eli/ballisticspec/core/model/PhysicalUnitConversions.kt
+  - resource: ../../core/units/src/commonMain/kotlin/com/eli/ballisticspec/core/model/PortableDecimalFormatter.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/UnitConverterUtil.kt
 status: stable
 ---
 
@@ -28,6 +31,8 @@ Original four-dimension review: Git `7290a9d` (`2026-09-16`); added preferences 
 ## Physical unit preferences
 
 `UnitPreferences` defines 11 physical unit dimensions plus 4 reference/presentation preferences (wind reference, target designation, hold style, hold precision).[^unit-preferences-model] `APP-04` tracks compatibility and conversion acceptance across consumers.
+
+`:core:units` owns the shared distance, measurement, velocity, temperature, pressure, wind-speed, and energy models. The Android `UnitConverterUtil` delegates basic physical conversions and fixed-point decimal formatting to the shared code. Existing Android callers keep their APIs and unit tags.[^unit-converter-util]
 
 | Dimension / Field | Type & Options | Canonical Storage & Consumer Contract |
 | :--- | :--- | :--- |
@@ -69,6 +74,6 @@ Use `ShootingProfile.zeroParameters` and `velocityMps`/`velocityInFps` accessors
 
 Test initial locale defaults, explicit Imperial reset, independent granular changes, transient table overrides, saved profile selection, unit/value round trips, and each sequential write-failure point (`UnitSystemInvariantsIntegrationTest` covers current multi-repository flows, not cross-store atomicity). See [ADR-004](ADR-004-unit-system-ssot.md), [profiles](../features/favorites-profiles.md), [data lifetime](data-layer.md), and `APP-02`–`APP-04` in [implementation status](implementation-status.md).
 
-[^unit-preferences-model]: [UserSettings.kt](../../core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt).
-[^unit-sync-order]: [UpdateUnitPreferencesUseCase.kt](../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt).
-[^unit-converter-util]: [UnitConverterUtil.kt](../../core/model/src/main/java/com/eli/ballisticspec/core/model/UnitConverterUtil.kt).
+[^unit-preferences-model]: [UserSettings.kt](../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/UserSettings.kt).
+[^unit-sync-order]: [UpdateUnitPreferencesUseCase.kt](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt).
+[^unit-converter-util]: [UnitConverterUtil.kt](../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/UnitConverterUtil.kt).

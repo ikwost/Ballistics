@@ -25,6 +25,11 @@ try {
     New-Item -ItemType Directory -Path $test -Force | Out-Null
     [System.IO.File]::WriteAllText((Join-Path $test 'RealFixture.kt'), 'import com.eli.ballisticspec.data.repository.DefaultActiveSessionRepository', $utf8)
     Assert-Gate $true 'real-data test imports stay outside the production gate'
+    $appleCapture = & $gate -Root $fixture -SourceOnly -RequireAppleGraphs 6>&1
+    if ($LASTEXITCODE -eq 0 -or ($appleCapture -join ' ') -notmatch 'needs resolved graphs on a macOS host') {
+        throw "Apple graph gate must reject a source-only run: $appleCapture"
+    }
+    Write-Host 'PASS: Apple graph enforcement rejects a source-only fixture before Gradle'
     Write-Host 'PASS: four source boundary fixtures; temporary fixture cleaned'
 } finally {
     $resolved = [System.IO.Path]::GetFullPath($fixture)
@@ -35,3 +40,4 @@ try {
     }
     if (Test-Path -LiteralPath $resolved) { Remove-Item -LiteralPath $resolved -Recurse -Force }
 }
+exit 0

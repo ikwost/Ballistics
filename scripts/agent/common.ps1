@@ -69,8 +69,8 @@ function Get-MarkdownTargets([string]$Text) {
         $match.Groups['target'].Value.Trim('<','>')
     }
     foreach ($match in [regex]::Matches($Text, '(?m)^\s*\[(?!\^)[^\]]+\]:\s*<?([^\s>]+)>?')) { $match.Groups[1].Value }
-    foreach ($match in [regex]::Matches($Text, '(?<![\w/])@((?:\.agents|docs|scripts|core|feature|app)/[\w./-]+)')) { 'repo:' + $match.Groups[1].Value }
-    foreach ($match in [regex]::Matches($Text, '`((?:\.{1,2}/|\.agents/|docs/|scripts/|core/|feature/|app/)[^`\s<>*]+\.(?:md|txt|ps1|kt|xml|toml|kts))`')) {
+    foreach ($match in [regex]::Matches($Text, '(?<![\w/])@((?:\.agents|docs|scripts|core|feature|app|shared|iosApp)/[\w./-]+)')) { 'repo:' + $match.Groups[1].Value }
+    foreach ($match in [regex]::Matches($Text, '`((?:\.{1,2}/|\.agents/|docs/|scripts/|core/|feature/|app/|shared/|iosApp/)[^`\s<>*]+\.(?:md|txt|ps1|kt|xml|toml|kts|swift|xcstrings))`')) {
         $target = $match.Groups[1].Value
         if ($target -match '^\.{1,2}/') { $target } else { 'repo:' + $target }
     }
@@ -365,66 +365,164 @@ function Resolve-AgentTestInitScript([string]$Root, [string]$InitScript) {
     }
     $absolute
 }
+function Get-AgentGradleModuleNames([string]$Settings) {
+    $includePattern = '(?m)^\s*include\s*\(\s*(?<modules>"[\w:-]+"(?:\s*,\s*"[\w:-]+")*)\s*,?\s*\)'
+    foreach ($include in [regex]::Matches($Settings, $includePattern)) {
+        foreach ($module in [regex]::Matches($include.Groups['modules'].Value, '"(:[\w-]+(?::[\w-]+)*)"')) {
+            $module.Groups[1].Value
+        }
+    }
+}
 function Get-AgentTestFileIndex([string]$Root) {
     $index = @{}
-    foreach ($dir in @('app','core','feature')) {
-        foreach ($file in @(Get-AgentFiles (Join-Path $Root $dir) @('.kt'))) {
-            $full = $file.FullName
-            $sourceSet = if ($full -match '[/\\]src[/\\]androidTest[/\\]') { 'androidTest' } elseif ($full -match '[/\\]src[/\\]test[/\\]') { 'test' } else { continue }
-            $key = "${sourceSet}:$($file.BaseName)"
-            if (-not $index.ContainsKey($key)) { $index[$key] = [System.Collections.Generic.List[System.IO.FileInfo]]::new() }
-            $index[$key].Add($file)
+    foreach ($dir in @('app','core','feature','shared')) {
+        foreach ($file in @(Get-AgentFiles (Join-Path $Root $dir) @('.kt','.java'))) {
+            $relative = Get-AgentRelativePath $Root $file.FullName
+            if ($relative -notmatch '^(?<module>.+?)/src/(?<set>test|androidTest|commonTest|androidHostTest|androidDeviceTest|iosTest|iosSimulatorArm64Test)/(?:kotlin|java)/') { continue }
+            $module = ':' + $Matches.module.Replace('/',':')
+            $sourceSet = $Matches.set
+            $key = $file.BaseName
+            if (-not $index.ContainsKey($key)) { $index[$key] = [System.Collections.Generic.List[object]]::new() }
+            $index[$key].Add([pscustomobject]@{ File=$file; Module=$module; SourceSet=$sourceSet })
         }
     }
     return $index
 }
+function Get-AgentAndroidUnitTestTaskName([string]$Module, [string]$Build) {
+    if ($Build -notmatch 'libs\.plugins\.kotlin\.multiplatform|org\.jetbrains\.kotlin\.multiplatform') {
+        return 'testDebugUnitTest'
+    }
+    if ($Build -notmatch 'libs\.plugins\.android\.kotlin\.multiplatform\.library|com\.android\.kotlin\.multiplatform\.library' -or
+        $Build -notmatch '\bwithHostTest\s*[\{\(]') {
+        throw "Android host tests are not enabled: $Module"
+    }
+    return 'testAndroidHostTest'
+}
 function Get-AgentTestPlan([string]$Root, [string]$Module, [string]$TestClass, [string]$Kind,
-    [string]$InitScript = '', [bool]$NoConfigurationCache = $false, [hashtable]$TestFileIndex = $null) {
+    [string]$InitScript = '', [bool]$NoConfigurationCache = $false, [hashtable]$TestFileIndex = $null,
+    [string]$Device = '') {
     if ($TestClass -notmatch '^[\w.$*?#]+$') { throw 'Use a class/method selector without shell characters or whitespace' }
-    # A package or method name must not make a wildcard-only class look targeted.
-    # Named test classes use the usual capitalized JVM type convention; allow a
-    # trailing class wildcard and a method filter, but never an all-class glob.
-    $classSelector = ($TestClass -split '#', 2)[0]
-    $selectorParts = @($classSelector -split '\.')
-    if ($Kind -eq 'unit' -and $selectorParts.Count -gt 1 -and
+    $className, $method = $TestClass -split '#', 2
+    $selectorParts = @($className -split '\.')
+    if ($Kind -ne 'instrumentation' -and $selectorParts.Count -gt 1 -and
         $selectorParts[-2] -cmatch '^[A-Z_$][\w$]*[?*\w$]*$' -and
         $selectorParts[-1] -cnotmatch '^[A-Z_$]') {
-        $classSelector = $selectorParts[-2]
-    } else { $classSelector = $selectorParts[-1] }
-    if ($classSelector -cnotmatch '^[A-Z_$][\w$]*[?*\w$]*$') {
+        $method = $selectorParts[-1]
+        $selectorParts = @($selectorParts[0..($selectorParts.Count - 2)])
+    }
+    $shortName = $selectorParts[-1]
+    $className = $selectorParts -join '.'
+    if ($shortName -cnotmatch '^[A-Z_$][\w$]*[?*\w$]*$') {
         throw 'Select a named, capitalized test class; wildcard-only/all-class selectors are prohibited'
     }
-    if ($Kind -eq 'unit' -and $TestClass.Contains('#')) {
-        throw 'Unit method selectors use ClassName.method; #method is for instrumentation'
+    if ($Kind -ne 'instrumentation' -and $TestClass.Contains('#')) {
+        throw 'JVM and Apple method selectors use ClassName.method; #method is for instrumentation'
     }
-    $sourceSet = if ($Kind -eq 'instrumentation') { 'androidTest' } else { 'test' }
-    if (-not $Module) {
-        $short = ($TestClass -split '\.')[-1]
-        $candidates = @()
-        if ($null -ne $TestFileIndex) {
-            $indexKey = "${sourceSet}:$short"
-            if ($TestFileIndex.ContainsKey($indexKey)) { $candidates = @($TestFileIndex[$indexKey]) }
-        } else {
-            foreach ($dir in @('app','core','feature')) {
-                $candidates += @(Get-AgentFiles (Join-Path $Root $dir) @('.kt') | Where-Object { $_.BaseName -eq $short -and $_.FullName -match "[/\\]src[/\\]$sourceSet[/\\]" })
-            }
+    if ($Kind -eq 'instrumentation' -and $TestClass -notmatch '^\w+(?:\.\w+)+(?:#\w+)?$') {
+        throw 'Instrumentation requires a fully qualified test class'
+    }
+    if ($Module -and -not $Module.StartsWith(':')) { $Module = ':' + $Module }
+    if ($Module -and $Module -notmatch '^:[a-zA-Z0-9_-]+(?::[a-zA-Z0-9_-]+)*$') { throw 'Invalid module path' }
+    $settingsPath = Join-Path $Root 'settings.gradle.kts'
+    $declared = if (Test-Path -LiteralPath $settingsPath -PathType Leaf) {
+        @(Get-AgentGradleModuleNames (Read-AgentText $settingsPath))
+    } else { @() }
+    if ($Module -and $Module -notin $declared) { throw "Module is not declared: $Module" }
+
+    $sourceSets = switch ($Kind) {
+        'unit' { 'test'; 'commonTest'; 'androidHostTest' }
+        'instrumentation' { 'androidTest'; 'androidDeviceTest' }
+        'apple' { 'commonTest'; 'iosTest'; 'iosSimulatorArm64Test' }
+        default { throw "Unsupported test kind: $Kind" }
+    }
+    if ($null -eq $TestFileIndex) { $TestFileIndex = Get-AgentTestFileIndex $Root }
+    $candidates = @(foreach ($name in $TestFileIndex.Keys) {
+        if ($name -cnotlike $shortName) { continue }
+        foreach ($entry in $TestFileIndex[$name]) {
+            if ($entry.Module -notin $declared -or ($Module -and $entry.Module -ne $Module) -or
+                $entry.SourceSet -notin $sourceSets) { continue }
+            $package = [regex]::Match((Read-AgentText $entry.File.FullName), '(?m)^\s*package\s+([\w.]+)\s*;?')
+            $fqcn = if ($package.Success) { $package.Groups[1].Value + '.' + $name } else { $name }
+            if ($className -ne $shortName -and $fqcn -cnotlike $className) { continue }
+            $entry
         }
-        if ($candidates.Count -ne 1) { throw "Test class discovery found $($candidates.Count) candidates; specify -Module and an exact class" }
-        $relative = Get-AgentRelativePath $Root $candidates[0].FullName
-        $Module = ':' + (($relative -split '/src/')[0]).Replace('/',':')
+    })
+    $owners = @($candidates | ForEach-Object Module | Sort-Object -Unique)
+    if ($owners.Count -ne 1 -or ($candidates.Count -gt 1 -and $shortName -notmatch '[?*]')) {
+        throw "Test class discovery found $($candidates.Count) matching files for '$TestClass' ($Kind); specify an exact module and fully qualified class"
     }
-    if (-not $Module.StartsWith(':')) { $Module = ':' + $Module }
-    if ($Module -notmatch '^:[a-zA-Z0-9_-]+(?::[a-zA-Z0-9_-]+)*$') { throw 'Invalid module path' }
+    $Module = $owners[0]
     $modulePath = Join-Path $Root $Module.TrimStart(':').Replace(':','/')
-    if (-not (Test-Path -LiteralPath (Join-Path $modulePath 'build.gradle.kts'))) { throw "Module does not exist: $Module" }
-    if ($Kind -eq 'instrumentation') {
-        if ($TestClass -notmatch '^\w+(?:\.\w+)+(?:#\w+)?$') { throw 'Instrumentation requires a fully qualified test class' }
-        $task = "${Module}:connectedDebugAndroidTest"
-        $arguments = @($task,"-Pandroid.testInstrumentationRunnerArguments.class=$TestClass",'-q')
-    } else { $task = "${Module}:testDebugUnitTest"; $arguments = @($task,'--tests',$TestClass,'-q') }
+    $build = Read-AgentText (Join-Path $modulePath 'build.gradle.kts')
+    $kmp = $build -match 'libs\.plugins\.kotlin\.multiplatform|org\.jetbrains\.kotlin\.multiplatform'
+    $androidKmp = $build -match 'libs\.plugins\.android\.kotlin\.multiplatform\.library|com\.android\.kotlin\.multiplatform\.library'
+    if (($candidates | Where-Object { $_.SourceSet -notin @('test','androidTest') }) -and -not $kmp) {
+        throw "Multiplatform test roots require the Kotlin Multiplatform plugin: $Module"
+    }
+
+    switch ($Kind) {
+        'unit' {
+            $taskName = Get-AgentAndroidUnitTestTaskName $Module $build
+            $selector = @('--tests',$TestClass)
+            $reportFolder = "build/test-results/$taskName"
+        }
+        'instrumentation' {
+            if ($kmp -and (-not $androidKmp -or $build -notmatch '\bwithDeviceTest\s*[\{\(]')) {
+                throw "Android device tests are not enabled: $Module"
+            }
+            $taskName = if ($kmp) { 'connectedAndroidDeviceTest' } else { 'connectedDebugAndroidTest' }
+            $selector = @("-Pandroid.testInstrumentationRunnerArguments.class=$TestClass")
+            $variant = if ($kmp) { 'androidDeviceTest' } else { 'debug' }
+            $reportFolder = "build/outputs/androidTest-results/connected/$variant"
+        }
+        'apple' {
+            if (-not $kmp -or $build -notmatch '\biosSimulatorArm64\s*\(') {
+                throw "Apple simulator tests are not configured: $Module"
+            }
+            if ($Device -notmatch '^[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$') {
+                throw 'Apple tests require -Device with the simulator UDID'
+            }
+            $taskName = 'iosSimulatorArm64Test'
+            $selector = @('--tests',$TestClass,'--device',$Device)
+            $reportFolder = "build/test-results/$taskName"
+        }
+    }
+    $task = "${Module}:$taskName"
+    $arguments = @($task) + $selector
+    if ($Kind -eq 'unit') { $arguments += '--rerun' } else { $arguments += '--rerun-tasks' }
+    $arguments += @('--no-build-cache','--console=plain')
     if ($InitScript) { $arguments += @('--init-script', (Resolve-AgentTestInitScript $Root $InitScript)) }
     if ($NoConfigurationCache) { $arguments += '--no-configuration-cache' }
-    [pscustomobject]@{ Module=$Module; Kind=$Kind; Task=$task; Arguments=$arguments }
+    [pscustomobject]@{
+        Module=$Module; Kind=$Kind; Task=$task; Arguments=$arguments
+        ReportPath=(Join-Path $modulePath $reportFolder)
+        ClassPattern=$className; MethodPattern=$method
+    }
+}
+function Get-AgentTestReport([string]$Directory, [datetime]$StartedUtc, $Spec, [string[]]$ExpectedCases = @()) {
+    if (-not (Test-Path -LiteralPath $Directory -PathType Container)) {
+        throw "No JUnit XML reports in $Directory"
+    }
+    $files = @(Get-ChildItem -LiteralPath $Directory -Recurse -File -Filter 'TEST-*.xml' |
+        Where-Object { $_.LastWriteTimeUtc -ge $StartedUtc })
+    $executed = @(foreach ($file in $files) {
+        [xml]$report = Read-AgentText $file.FullName
+        foreach ($leaf in $report.SelectNodes('//testcase')) {
+            $class = $leaf.GetAttribute('classname')
+            $name = $leaf.GetAttribute('name')
+            $simpleName = ($class -split '\.')[-1]
+            if ($class -cnotlike $Spec.ClassPattern -and $simpleName -cnotlike $Spec.ClassPattern) { continue }
+            if ($Spec.MethodPattern -and $name -cnotlike $Spec.MethodPattern -and
+                -not $name.StartsWith($Spec.MethodPattern + '[', [StringComparison]::Ordinal)) { continue }
+            if ($leaf.SelectSingleNode('failure|error')) { throw "Failed JUnit test: $class.$name" }
+            if (-not $leaf.SelectSingleNode('skipped')) { "$class.$name" }
+        }
+    })
+    if (-not $executed.Count) { throw "Zero fresh executed JUnit cases for $($Spec.Task)" }
+    foreach ($expected in $ExpectedCases) {
+        if ($expected -cnotin $executed) { throw "Expected JUnit test did not execute: $expected" }
+    }
+    [pscustomobject]@{ Files=$files; Executed=$executed }
 }
 function Get-AgentArtemisArguments([string]$Mode, [string]$Task, [string]$Profile, [string]$Device) {
     $arguments = @('-m','artemis')

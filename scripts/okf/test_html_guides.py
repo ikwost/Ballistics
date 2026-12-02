@@ -20,6 +20,12 @@ class HtmlInventoryTests(unittest.TestCase):
     def test_valid_paths_and_selector(self):
         self.assertEqual(guides.check(self.repo, self.record, self.tracked), [])
 
+    def test_multiplatform_unit_test_sources_resolve(self):
+        for source_set in ('commonTest', 'androidHostTest'):
+            with self.subTest(source_set=source_set):
+                tracked = [f'feature/example/domain/src/{source_set}/kotlin/ExampleTest.kt']
+                self.assertEqual(guides.check(self.repo, self.record, tracked), [])
+
     def test_missing_path_fails_even_when_inventory_matches(self):
         (self.repo / 'docs/contract.md').unlink()
         self.assertIn('missing canonical path', ' '.join(guides.check(self.repo, self.record, self.tracked)))

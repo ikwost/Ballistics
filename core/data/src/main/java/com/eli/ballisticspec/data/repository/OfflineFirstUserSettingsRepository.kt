@@ -22,46 +22,21 @@ import com.eli.ballisticspec.core.model.TopBarAction
 import com.eli.ballisticspec.core.model.TurretIncrement
 import com.eli.ballisticspec.core.model.UserSettings
 import com.eli.ballisticspec.core.model.VelocityUnit
+import com.eli.ballisticspec.core.preferences.data.PortableUserSettingsCodec
 import com.eli.ballisticspec.domain.repository.UserSettingsRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.json.Json
 import java.io.InputStream
 import java.io.OutputStream
-import java.util.Locale
 
 object UserSettingsSerializer : Serializer<UserSettings> {
-    private val settingsJson = Json {
-        ignoreUnknownKeys = true
-        coerceInputValues = true
-        encodeDefaults = true
-        isLenient = true
-    }
-
     override val defaultValue: UserSettings
-        get() {
-            val country = Locale.getDefault().country.uppercase()
-            val isMetric = country !in listOf("US", "LR", "MM")
-            val system = if (isMetric) MeasurementUnitSystem.METRIC else MeasurementUnitSystem.IMPERIAL
-            val scaleUnit = if (isMetric) MeasurementUnit.CENTIMETERS else MeasurementUnit.INCHES
-            val distanceUnit = if (isMetric) DistanceUnit.METERS else DistanceUnit.YARDS
-            val turretIncrement = if (isMetric) TurretIncrement.MIL_TENTH else TurretIncrement.MOA_QUARTER
-            val velocityUnit = if (isMetric) VelocityUnit.METERS_PER_SECOND else VelocityUnit.FEET_PER_SECOND
-            return UserSettings(
-                unitSystem = system,
-                scaleUnit = scaleUnit,
-                distanceUnit = distanceUnit,
-                turretIncrement = turretIncrement,
-                velocityUnit = velocityUnit
-            )
-        }
+        get() = PortableUserSettingsCodec.defaultUserSettings()
 
     override suspend fun readFrom(input: InputStream): UserSettings {
         return try {
-            settingsJson.decodeFromString(
-                UserSettings.serializer(), input.readBytes().decodeToString()
-            )
+            PortableUserSettingsCodec.decode(input.readBytes().decodeToString())
         } catch (e: Exception) {
             throw CorruptionException("Cannot read UserSettings payload from disk", e)
         }
@@ -69,9 +44,7 @@ object UserSettingsSerializer : Serializer<UserSettings> {
 
     override suspend fun writeTo(t: UserSettings, output: OutputStream) {
         withContext(Dispatchers.IO) {
-            output.write(
-                settingsJson.encodeToString(UserSettings.serializer(), t).encodeToByteArray()
-            )
+            output.write(PortableUserSettingsCodec.encode(t).encodeToByteArray())
         }
     }
 }

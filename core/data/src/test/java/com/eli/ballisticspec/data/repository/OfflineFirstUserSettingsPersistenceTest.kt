@@ -102,6 +102,22 @@ class OfflineFirstUserSettingsPersistenceTest {
         } finally { Locale.setDefault(priorLocale) }
     }
 
+    @Test fun fullLegacyEnglishSettingsPreserveAdjacentFieldsAndWriteCanonicalLanguage() = settingsFile { file ->
+        val expected = nondefaultSettings().copy(language = AppLanguage.ENGLISH_US)
+        val canonical = checkNotNull(javaClass.getResource("/fixtures/english-us-reference-settings.json"))
+            .readText(Charsets.UTF_8).trimEnd('\n', '\r')
+        val legacy = canonical.replace("\"ENGLISH_US\"", "\"ENGLISH\"")
+            .dropLast(1) + ",\"futurePreference\":true}"
+        file.writeText(legacy, Charsets.UTF_8)
+
+        val restored = file.inputStream().use { UserSettingsSerializer.readFrom(it) }
+        assertEquals(expected, restored)
+        val updated = restored.copy(themeMode = ThemeMode.LIGHT)
+        file.outputStream().use { UserSettingsSerializer.writeTo(updated, it) }
+        assertEquals(canonical.replace("\"NIGHT_VISION\"", "\"LIGHT\""), file.readText(Charsets.UTF_8))
+        assertEquals(updated, file.inputStream().use { UserSettingsSerializer.readFrom(it) })
+    }
+
     @Test fun sparseLiteralTaggedJsonAndLegacyEnglishAliasLoadDefaultsThenPersistUpdate() = settingsFile { file ->
         file.writeText(
             """{"language":"ENGLISH","unitSystem":"METRIC","scaleUnit":"INCHES","distanceUnit":"METERS","turretIncrement":"MIL_HALF_TENTH","velocityUnit":"FEET_PER_SECOND"}""",

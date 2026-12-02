@@ -17,6 +17,7 @@ INLINE_PATH = re.compile(
 )
 PLACEHOLDER_TOKENS = ('*', '${', '...', '<', '>', '&lt;', '&gt;', '{', '}', '[', ']')
 SELECTOR = re.compile(r'''-Class\s+["']?([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)''')
+TEST_SOURCE = re.compile(r'/src/(?:test|androidTest|commonTest|androidHostTest)/')
 
 
 def _extract_paths(text):
@@ -95,8 +96,7 @@ def check(repo, registered, tracked):
             matches = [
                 p for p in tracked
                 if p.startswith(('app/', 'core/', 'feature/'))
-                and '/src/' in p
-                and ('/test/' in p or '/androidTest/' in p)
+                and TEST_SOURCE.search(p)
                 and Path(p).stem == selector.split('.')[-1]
             ]
             if len(matches) != 1:

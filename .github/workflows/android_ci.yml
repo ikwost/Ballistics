@@ -43,7 +43,7 @@ jobs:
             echo "Skipping heavy Android CI on draft PR; runs automatically when marked ready for review."
             exit 0
           fi
-          PATTERN='^(app/|core/|feature/|build\.gradle\.kts$|settings\.gradle\.kts$|gradle\.properties$|gradle/|gradlew$|scripts/agent/verify_module_boundaries\.ps1$|scripts/agent/module_boundaries\.init\.gradle$|\.github/workflows/android_ci\.yml$)'
+          PATTERN='^(app/|core/|feature/|shared/|packages/|build\.gradle\.kts$|settings\.gradle\.kts$|gradle\.properties$|gradle/|gradlew$|scripts/agent/(common|run_test|verify_ci_host_reports|verify_module_boundaries)\.ps1$|scripts/agent/(module_boundaries|test_reports)\.init\.gradle$|\.github/workflows/android_ci\.yml$)'
           if [ "$EVENT_NAME" = "pull_request" ]; then
             DIFF_BASE="HEAD^1"
           elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
@@ -106,33 +106,260 @@ jobs:
       - name: Compile debug Kotlin, AAPT2 resources, and unit test sources
         if: steps.scope.outputs.run_android == 'true'
         shell: bash
-        run: ./gradlew :app:compileDebugKotlin compileDebugUnitTestKotlin --console=plain
+        run: >-
+          ./gradlew :app:compileDebugKotlin compileDebugUnitTestKotlin
+          :core:model:compileCommonMainKotlinMetadata
+          :core:model:compileAndroidMain
+          :core:model:compileAndroidHostTest
+          :core:domain:compileCommonMainKotlinMetadata
+          :core:domain:compileAndroidMain
+          :core:domain:compileAndroidHostTest
+          :core:units:compileCommonMainKotlinMetadata
+          :core:units:compileAndroidMain
+          :core:units:compileAndroidHostTest
+          :core:ballistics-math:compileCommonMainKotlinMetadata
+          :core:ballistics-math:compileAndroidMain
+          :core:ballistics-math:compileAndroidHostTest
+          :core:database:compileCommonMainKotlinMetadata
+          :core:database:compileAndroidMain
+          :core:database:compileAndroidHostTest
+          :core:network:compileCommonMainKotlinMetadata
+          :core:network:compileAndroidMain
+          :core:network:compileAndroidHostTest
+          :core:hardware-ports:compileCommonMainKotlinMetadata
+          :core:hardware-ports:compileAndroidMain
+          :core:hardware-ports:compileAndroidHostTest
+          :feature:hitfactor:domain:compileCommonMainKotlinMetadata
+          :feature:hitfactor:domain:compileAndroidMain
+          :feature:hitfactor:domain:compileAndroidHostTest
+          :feature:shottimer:domain:compileCommonMainKotlinMetadata
+          :feature:shottimer:domain:compileAndroidMain
+          :feature:shottimer:domain:compileAndroidHostTest
+          :core:preferences-model:compileCommonMainKotlinMetadata
+          :core:preferences-model:compileAndroidMain
+          :core:preferences-model:compileAndroidHostTest
+          :core:localization:compileCommonMainKotlinMetadata
+          :core:localization:compileAndroidMain
+          :core:localization:compileAndroidHostTest
+          :core:preferences-domain:compileCommonMainKotlinMetadata
+          :core:preferences-domain:compileAndroidMain
+          :core:preferences-domain:compileAndroidHostTest
+          :core:preferences-data:compileCommonMainKotlinMetadata
+          :core:preferences-data:compileAndroidMain
+          :core:preferences-data:compileAndroidHostTest
+          :feature:settings:presentation:compileCommonMainKotlinMetadata
+          :feature:settings:presentation:compileAndroidMain
+          :feature:settings:presentation:compileAndroidHostTest --console=plain
 
       - name: Run Tier-1 pure-JVM and guardrail unit tests
+        id: tier1_tests
         if: steps.scope.outputs.run_android == 'true'
-        shell: bash
+        shell: pwsh
         run: |
-          ./gradlew -PciExcludeQuarantined=true \
-            :core:model:testDebugUnitTest \
-            :feature:hitfactor:impl:testDebugUnitTest \
-            :core:domain:testDebugUnitTest \
-            :core:data:testDebugUnitTest \
-              --tests com.eli.ballisticspec.data.database.TargetDatabaseMigrationTest \
-              --tests com.eli.ballisticspec.data.database.ProfileNameMigrationTest \
-            :app:testDebugUnitTest \
-              --tests com.eli.ballisticspec.di.AppModuleKoinTest \
-              --tests com.eli.ballisticspec.di.AppModuleRuntimeGraphTest \
-              --tests com.eli.ballisticspec.util.AllLanguagesStringParityTest \
-              --tests com.eli.ballisticspec.ui.sniper.WezTranslatedSummaryRenderingTest \
-            --console=plain
+          $gradleArgs = @(
+            '-PciExcludeQuarantined=true'
+            ':core:model:testAndroidHostTest', '--rerun'
+            ':feature:hitfactor:impl:testDebugUnitTest', '--rerun'
+            ':feature:shottimer:domain:testAndroidHostTest', '--rerun'
+            ':core:hardware-ports:testAndroidHostTest', '--rerun'
+            ':core:preferences-data:testAndroidHostTest', '--rerun'
+            ':core:domain:testAndroidHostTest', '--rerun'
+            ':core:database:testAndroidHostTest', '--rerun'
+            '--tests', 'com.eli.ballisticspec.core.database.ForeignKeysEnforcingDriverTest'
+            '--tests', 'com.eli.ballisticspec.core.database.SyntheticSqliteMigrationAndUniquenessTest'
+            '--tests', 'com.eli.ballisticspec.data.database.TargetDatabaseMigrationTest'
+            '--tests', 'com.eli.ballisticspec.data.database.ProfileNameMigrationTest'
+            '--tests', 'com.eli.ballisticspec.data.database.TargetDatabaseDriverModeTest'
+            '--tests', 'com.eli.ballisticspec.data.mapper.ShootingProfileMapperTest'
+            '--tests', 'com.eli.ballisticspec.data.repository.OfflineFirstTargetPersistenceTest'
+            '--tests', 'com.eli.ballisticspec.data.repository.ProfileNameUniquenessTest'
+            '--tests', 'com.eli.ballisticspec.data.repository.ProfileSaveCancellationPolicyTest'
+            '--tests', 'com.eli.ballisticspec.data.repository.OfflineFirstSectorRepositoryTest'
+            '--tests', 'com.eli.ballisticspec.data.repository.OfflineFirstShotTimerRepositoryTest'
+            '--tests', 'com.eli.ballisticspec.data.repository.OfflineFirstShotTimerAtomicDraftRoomTest'
+            '--tests', 'com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test'
+            ':core:network:testAndroidHostTest', '--rerun'
+            ':core:data:testDebugUnitTest', '--rerun'
+            '--tests', 'com.eli.ballisticspec.data.repository.AndroidImageFileRepositoryTest'
+            ':app:testDebugUnitTest', '--rerun'
+            '--tests', 'com.eli.ballisticspec.di.AppModuleKoinTest'
+            '--tests', 'com.eli.ballisticspec.di.AppModuleRuntimeGraphTest'
+            '--tests', 'com.eli.ballisticspec.SettingsKoinWiringTest'
+            '--tests', 'com.eli.ballisticspec.util.AllLanguagesStringParityTest'
+            '--tests', 'com.eli.ballisticspec.ui.sniper.WezTranslatedSummaryRenderingTest'
+            '--console=plain'
+          )
+          $tasks = @($gradleArgs -cmatch '^:.+:test(?:AndroidHostTest|DebugUnitTest)$')
+          $startedUtc = [datetime]::UtcNow
+          sh ./gradlew @gradleArgs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./scripts/agent/verify_ci_host_reports.ps1 -Tasks $tasks -StartedUtc $startedUtc
 
-      - name: Upload JUnit test reports on failure
-        if: failure() && steps.scope.outputs.run_android == 'true'
+      - name: Run and verify portable hold formatter host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:units
+          -Class com.eli.ballisticspec.core.model.BallisticFormatterCommonTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify portable numeric and profile-key host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: |
+          $suites = @('PortableDecimalFormatterParityTest', 'PortableDecimalFormatterJvmParityTest',
+            'UnicodeNfcParityTest', 'PhysicalUnitsContractTest', 'AtmosphereUnitPresentationTest')
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module :core:units -Class "com.eli.ballisticspec.core.model.$suite" `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Run and verify the recorded scoring host test
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :feature:hitfactor:domain
+          -Class com.eli.ballisticspec.domain.usecase.HitFactorEngineContractTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify portable point and test infrastructure host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: |
+          $suites = @(
+            'com.eli.ballisticspec.core.model.PointFContractTest',
+            'com.eli.ballisticspec.domain.test.TestResourceReaderContractTest',
+            'com.eli.ballisticspec.domain.test.CooperativeCancellationProbeTest',
+            'com.eli.ballisticspec.domain.util.JavaCompatibleRandomParityTest',
+            'com.eli.ballisticspec.domain.util.JavaCompatibleRandomJvmParityTest'
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module :core:ballistics-math -Class $suite `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Run and verify shared photo geometry host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: |
+          $suites = @(
+            'com.eli.ballisticspec.domain.geometry.PerspectiveQuadMathTest',
+            'com.eli.ballisticspec.domain.geometry.TargetImageCoordinateMathTest'
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module :core:domain -Class $suite `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Run and verify independent infrastructure host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: |
+          $suites = @(
+            @{ Module = ':core:database'; Class = 'com.eli.ballisticspec.core.database.ForeignKeysEnforcingDriverTest' },
+            @{ Module = ':core:database'; Class = 'com.eli.ballisticspec.core.database.SyntheticSqliteMigrationAndUniquenessTest' },
+            @{ Module = ':core:database'; Class = 'com.eli.ballisticspec.data.database.TargetDatabaseDriverModeTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.GzipCodecTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.TransportClientTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.WeatherHttpClientMockTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.WeatherHttpClientAndroidErrorTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.CompressedTextEnvelopeTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.CompressedTextEnvelopeJvmParityTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.data.weather.OpenMeteoWeatherDataSourceTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.repository.ImageAcquisitionRepositoryTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.scanner.DocumentScannerContractTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.repository.ImageFileRepositoryContractTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.sensor.DeviceSensorRepositoryContractTest' },
+            @{ Module = ':core:data'; Class = 'com.eli.ballisticspec.data.repository.AndroidImageFileRepositoryTest' }
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module $suite.Module -Class $suite.Class `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Run and verify the shared settings model host tests
+        id: kmp_host_tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:preferences-model
+          -Class com.eli.ballisticspec.core.model.AppLanguageContractTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify portable language search host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:preferences-model
+          -Class com.eli.ballisticspec.core.model.UnicodeNfdSearchParityTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify localization host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:localization
+          -Class com.eli.ballisticspec.core.localization.StringKeyContractTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify preferences domain host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:preferences-domain
+          -Class com.eli.ballisticspec.core.preferences.domain.SetAppearancePreferenceUseCaseTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify portable preferences storage host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:preferences-data
+          -Class com.eli.ballisticspec.core.preferences.data.AppearancePreferencesPersistenceTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify portable appearance presentation host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :feature:settings:presentation
+          -Class com.eli.ballisticspec.feature.settings.presentation.AppearanceSettingsPresenterTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify Phase 11C portable parity host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: |
+          $suites = @(
+            @{ Module = ':feature:shottimer:domain'; Class = 'com.eli.ballisticspec.shottimer.audio.ShotDetectorPortableContractTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.ble.BleGattPacketParserTest' },
+            @{ Module = ':core:preferences-data'; Class = 'com.eli.ballisticspec.core.preferences.data.UserSettingsPortableParityTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.export.BallisticCsvEncoderParityTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.usecase.ShotTimerDraftOwnershipContractTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.usecase.FormatShotTimerReportParityTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.util.BallisticsCrossTargetParityTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.match.MatchExchangeManagerCommonTest' }
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module $suite.Module -Class $suite.Class `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Upload JUnit test reports
+        if: always() && steps.scope.outputs.run_android == 'true' && (steps.tier1_tests.outcome != 'skipped' || steps.kmp_host_tests.outcome != 'skipped')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android-test-reports-ubuntu-latest
           path: |
             **/build/test-results/testDebugUnitTest/*.xml
             **/build/reports/tests/testDebugUnitTest/
+            **/build/test-results/testAndroidHostTest/*.xml
+            **/build/reports/tests/testAndroidHostTest/
+            build/agent-evidence/kmp-host-tests/
           retention-days: 7
-          if-no-files-found: ignore
+          if-no-files-found: error

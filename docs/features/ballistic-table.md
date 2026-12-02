@@ -6,13 +6,13 @@ tags: [ballistics, trajectory, units]
 sources:
   - resource: ../../feature/ballistics/api/src/main/java/com/eli/ballisticspec/feature/ballistics/api/BallisticsRoute.kt
   - id: ballistics-table-math
-    resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/CalculateBallisticTrajectoryUseCase.kt
+    resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/CalculateBallisticTrajectoryUseCase.kt
   - resource: ../../feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableScreen.kt
   - resource: ../../feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableViewModel.kt
   - id: ballistics-exporter
     resource: ../../feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableExporter.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt
   - id: trajectory-chart
     resource: ../../core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/chart/BallisticTrajectoryChart.kt
 status: stable
@@ -36,6 +36,6 @@ status: stable
 - **Near-zero affine interpolation & 12-second horizon (`B10`, `2026-10-12`):** The internal near-zero crossing helper uses `Double` affine interpolation before one `Float` cast when all 5 inputs are finite, previous `y < 0`, current `y >= 0`, `x` advances, and the crossing satisfies `> 0.5 m` and `< farZeroMeters - 1 m`. All-input Double/RK4-to-Float apex-origin transfer remains `UNVERIFIED_SOURCE_LEAD` (`NO_REPRODUCTION` across velocity `50..2000 m/s`, G1 BC `0.01..1.5`, sight `0.1..10 in`, bore zero `0.001..3000 m`), while guarded horizon cases (`fast_low_bc` `2000 m/s` / `BC 0.01` reaching `x(12) = 269.42 m` and `slow_low_bc` `50 m/s` / `BC 0.01` reaching `x(12) = 103.57 m`) raise `IllegalStateException("Trajectory did not reach every requested distance within 12 seconds")`.
 - **Domain policies (`B23`–`B26`, `2026-10-12`):** `ResetActiveCalibrationUseCase` is `MAPPED` (`U05`) in the domain source registry. Table estimation policies keep `B23` (`10 mph` / `4.4704 m/s` crosswind, `1.5` gust), `B24` (`3 mph` / `1.34112 m/s` lead), `B25` (`0.254 m` danger space, `0` at angle `<= 0.001 rad`), and `B26` (`10 in` circle, `1 MOA` sigma, `0.01 m` floor). `Vector3D` (`B04`), group color/index metadata (`O04`), `BryanLitz` (`5/2` FAIL), `A04`, and `W11` IME remain in their documented baseline states.
 
-[^ballistics-table-math]: [BallisticTrajectoryMath](../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt).
+[^ballistics-table-math]: [BallisticTrajectoryMath](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt).
 [^ballistics-exporter]: [BallisticTableExporter](../../feature/ballistics/impl/src/main/java/com/eli/ballisticspec/ui/ballistics/BallisticTableExporter.kt).
 [^trajectory-chart]: [BallisticTrajectoryChart](../../core/ui/src/main/java/com/eli/ballisticspec/core/ui/components/chart/BallisticTrajectoryChart.kt).

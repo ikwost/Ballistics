@@ -26,7 +26,7 @@ on:
         type: boolean
         default: true
       run_full_unit_tests:
-        description: 'Run full unit test suite across all 12 test modules (-PciExcludeQuarantined=true)'
+        description: 'Run full unit test suite across all Android and KMP host test modules (-PciExcludeQuarantined=true)'
         type: boolean
         default: true
 
@@ -140,8 +140,166 @@ jobs:
           cache-cleanup: on-success
 
       - name: Run full unit test suite across all modules (quarantined excluded)
-        shell: bash
-        run: ./gradlew -PciExcludeQuarantined=true testDebugUnitTest --continue --console=plain
+        shell: pwsh
+        run: |
+          $startedUtc = [datetime]::UtcNow
+          sh ./gradlew -PciExcludeQuarantined=true testDebugUnitTest --rerun testAndroidHostTest --rerun --continue --console=plain
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./scripts/agent/verify_ci_host_reports.ps1 -Discover -StartedUtc $startedUtc
+
+      - name: Run and verify portable hold formatter host tests
+        if: always()
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:units
+          -Class com.eli.ballisticspec.core.model.BallisticFormatterCommonTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify portable numeric and profile-key host tests
+        if: always()
+        shell: pwsh
+        run: |
+          $suites = @('PortableDecimalFormatterParityTest', 'PortableDecimalFormatterJvmParityTest',
+            'UnicodeNfcParityTest', 'PhysicalUnitsContractTest', 'AtmosphereUnitPresentationTest')
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module :core:units -Class "com.eli.ballisticspec.core.model.$suite" `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Run and verify the recorded scoring host test
+        if: always()
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :feature:hitfactor:domain
+          -Class com.eli.ballisticspec.domain.usecase.HitFactorEngineContractTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify portable point and test infrastructure host tests
+        if: always()
+        shell: pwsh
+        run: |
+          $suites = @(
+            'com.eli.ballisticspec.core.model.PointFContractTest',
+            'com.eli.ballisticspec.domain.test.TestResourceReaderContractTest',
+            'com.eli.ballisticspec.domain.test.CooperativeCancellationProbeTest',
+            'com.eli.ballisticspec.domain.util.JavaCompatibleRandomParityTest',
+            'com.eli.ballisticspec.domain.util.JavaCompatibleRandomJvmParityTest'
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module :core:ballistics-math -Class $suite `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Run and verify shared photo geometry host tests
+        if: always()
+        shell: pwsh
+        run: |
+          $suites = @(
+            'com.eli.ballisticspec.domain.geometry.PerspectiveQuadMathTest',
+            'com.eli.ballisticspec.domain.geometry.TargetImageCoordinateMathTest'
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module :core:domain -Class $suite `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Run and verify independent infrastructure host tests
+        if: always()
+        shell: pwsh
+        run: |
+          $suites = @(
+            @{ Module = ':core:database'; Class = 'com.eli.ballisticspec.core.database.ForeignKeysEnforcingDriverTest' },
+            @{ Module = ':core:database'; Class = 'com.eli.ballisticspec.core.database.SyntheticSqliteMigrationAndUniquenessTest' },
+            @{ Module = ':core:database'; Class = 'com.eli.ballisticspec.data.database.TargetDatabaseDriverModeTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.GzipCodecTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.TransportClientTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.WeatherHttpClientMockTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.WeatherHttpClientAndroidErrorTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.CompressedTextEnvelopeTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.core.network.CompressedTextEnvelopeJvmParityTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.data.weather.OpenMeteoWeatherDataSourceTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.repository.ImageAcquisitionRepositoryTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.scanner.DocumentScannerContractTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.repository.ImageFileRepositoryContractTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.sensor.DeviceSensorRepositoryContractTest' },
+            @{ Module = ':core:data'; Class = 'com.eli.ballisticspec.data.repository.AndroidImageFileRepositoryTest' }
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module $suite.Module -Class $suite.Class `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Run and verify the shared settings model host tests
+        if: always()
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:preferences-model
+          -Class com.eli.ballisticspec.core.model.AppLanguageContractTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify portable language search host tests
+        if: always()
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:preferences-model
+          -Class com.eli.ballisticspec.core.model.UnicodeNfdSearchParityTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify localization host tests
+        if: always()
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:localization
+          -Class com.eli.ballisticspec.core.localization.StringKeyContractTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify preferences domain host tests
+        if: always()
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:preferences-domain
+          -Class com.eli.ballisticspec.core.preferences.domain.SetAppearancePreferenceUseCaseTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify portable preferences storage host tests
+        if: always()
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:preferences-data
+          -Class com.eli.ballisticspec.core.preferences.data.AppearancePreferencesPersistenceTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify portable appearance presentation host tests
+        if: always()
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :feature:settings:presentation
+          -Class com.eli.ballisticspec.feature.settings.presentation.AppearanceSettingsPresenterTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify Phase 11C portable parity host tests
+        if: always()
+        shell: pwsh
+        run: |
+          $suites = @(
+            @{ Module = ':feature:shottimer:domain'; Class = 'com.eli.ballisticspec.shottimer.audio.ShotDetectorPortableContractTest' },
+            @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.ble.BleGattPacketParserTest' },
+            @{ Module = ':core:preferences-data'; Class = 'com.eli.ballisticspec.core.preferences.data.UserSettingsPortableParityTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.export.BallisticCsvEncoderParityTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.usecase.ShotTimerDraftOwnershipContractTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.usecase.FormatShotTimerReportParityTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.util.BallisticsCrossTargetParityTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.match.MatchExchangeManagerCommonTest' }
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module $suite.Module -Class $suite.Class `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
 
       - name: Upload JUnit test reports
         if: always()
@@ -151,5 +309,8 @@ jobs:
           path: |
             **/build/test-results/testDebugUnitTest/*.xml
             **/build/reports/tests/testDebugUnitTest/
+            **/build/test-results/testAndroidHostTest/*.xml
+            **/build/reports/tests/testAndroidHostTest/
+            build/agent-evidence/kmp-host-tests/
           retention-days: 14
-          if-no-files-found: ignore
+          if-no-files-found: error

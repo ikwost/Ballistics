@@ -1,0 +1,14 @@
+import org.gradle.api.tasks.testing.Test
+
+def taskPath = gradle.startParameter.projectProperties['agentTestTask']
+def reportDir = gradle.startParameter.projectProperties['agentTestXmlDirectory']
+if (taskPath && reportDir) {
+    gradle.projectsEvaluated {
+        def separator = taskPath.lastIndexOf(':')
+        def owner = gradle.rootProject.project(taskPath.substring(0, separator))
+        owner.tasks.named(taskPath.substring(separator + 1), Test).configure { test ->
+            test.reports.junitXml.required.set(true)
+            test.reports.junitXml.outputLocation.set(new File(reportDir))
+        }
+    }
+}

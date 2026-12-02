@@ -161,7 +161,7 @@ Curated subsystem behavior lives in OKF [feature](docs/features/index.md) and [a
 - Settings & Preferences (`feature/settings/**`): [SKILL.md](.agents/skills/settings-prefs/SKILL.md)
 - UI Navigation (`app/**/navigation/**`, `core/navigation/**`): [SKILL.md](.agents/skills/ui-navigation/SKILL.md)
 - Design System (`core/designsystem/**`, `core/ui/**`): [SKILL.md](.agents/skills/design-system/SKILL.md)
-- Data Layer (`core/data/**` Room/DataStore): [SKILL.md](.agents/skills/data-layer/SKILL.md)
+- Data Layer (`core/database/**`, `core/network/**`, `core/hardware-ports/**`, `core/data/**` Room/DataStore): [SKILL.md](.agents/skills/data-layer/SKILL.md)
 - MVI Architecture (`*ViewModel.kt`, DI/use-cases): [SKILL.md](.agents/skills/mvi-architecture/SKILL.md)
 - Doc-Drift Audit (pre-PR Stage A/B gate): [SKILL.md](.agents/skills/doc-drift-audit/SKILL.md)
 

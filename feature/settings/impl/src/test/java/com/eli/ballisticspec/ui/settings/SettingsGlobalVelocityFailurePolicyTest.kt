@@ -51,7 +51,7 @@ class SettingsGlobalVelocityFailurePolicyTest {
                 ObserveUserSettingsUseCase(settings), UpdateUserSettingsUseCase(settings), ResetUserSettingsUseCase(settings, units),
                 ChangeTargetMeasurementUnitUseCase(units), ChangeTargetDistanceUnitUseCase(units), ChangeTargetTurretIncrementUseCase(units),
                 ChangeTargetVelocityUnitUseCase(units), ApplyUnitSystemPresetUseCase(units)
-            ), SavedStateHandle())
+            ), appearanceHandlerFor(settings), SavedStateHandle())
             owner.put("settings", vm)
             vm.onAction(SettingsUiAction.SelectVelocityUnit(VelocityUnit.FEET_PER_SECOND))
             testScheduler.runCurrent()

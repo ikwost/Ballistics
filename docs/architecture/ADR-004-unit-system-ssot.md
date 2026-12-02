@@ -5,9 +5,9 @@ description: Governs sequential four-field unit synchronization across calibrati
 tags: [architecture, decision]
 sources:
   - id: unit-sync-usecase
-    resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt
-  - resource: ../../core/model/src/main/java/com/eli/ballisticspec/core/model/UserSettings.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt
+    resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt
+  - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/UserSettings.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/SelectActiveProfileUseCase.kt
 status: stable
 ---
 
@@ -19,4 +19,4 @@ status: stable
 - **Contracts:** [OKF contract](unit-system.md) | [Open implementation requirements](implementation-status.md).
 - **Verification (file-existence gate only; not executed on doc edits):** `& ./scripts/agent/run_test.ps1 -Class "UnitSystemInvariantsIntegrationTest" -q`; `& ./scripts/agent/run_test.ps1 -Class "UpdateUserSettingsUseCaseTest" -q`.
 
-[^unit-sync-usecase]: [UpdateUnitPreferencesUseCase.kt](../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt).
+[^unit-sync-usecase]: [UpdateUnitPreferencesUseCase.kt](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/UpdateUnitPreferencesUseCase.kt).

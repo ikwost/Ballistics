@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelProvider
 import com.eli.ballisticspec.core.model.*
 import com.eli.ballisticspec.core.ui.savedStateJson
-import com.eli.ballisticspec.data.repository.DefaultActiveSessionRepository
+import com.eli.ballisticspec.domain.repository.DefaultActiveSessionRepository
 import com.eli.ballisticspec.domain.repository.*
 import com.eli.ballisticspec.domain.scanner.*
 import com.eli.ballisticspec.domain.usecase.*

@@ -98,7 +98,7 @@ class TargetAnalysisViewModelTest {
         fakeRepository = FakeTargetRepository(fakeActiveProfile)
         scannerManager = TargetScannerManager()
         fakeUserSettingsRepository = FakeUserSettingsRepository(fakeUserSettings)
-        activeSessionRepository = com.eli.ballisticspec.data.repository.DefaultActiveSessionRepository()
+        activeSessionRepository = com.eli.ballisticspec.domain.repository.DefaultActiveSessionRepository()
 
         val observeActiveProfile = ObserveActiveProfileUseCase(fakeRepository)
         val observeUserSettings = ObserveUserSettingsUseCase(fakeUserSettingsRepository)

@@ -13,12 +13,12 @@ sources:
   - id: audio-capture-manager
     resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/AudioCaptureManager.kt
   - id: shot-detector
-    resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt
+    resource: ../../feature/shottimer/domain/src/commonMain/kotlin/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt
   - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/BuzzerPlayer.kt
   - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/DrillTimingDialog.kt
   - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/state/ShotTimerConfigManager.kt
   - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/state/ShotTimerServiceCoordinator.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/usecase/ShotTimerUseCases.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/usecase/ShotTimerUseCases.kt
   - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerStoppedReview.kt
   - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerActiveContent.kt
   - resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/components/ShotSplitTable.kt
@@ -45,4 +45,4 @@ status: stable
 
 [^audio-capture-manager]: [AudioCaptureManager](../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/AudioCaptureManager.kt).
 [^shot-timer-vm]: [ShotTimerViewModel](../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/ui/ShotTimerViewModel.kt).
-[^shot-detector]: [ShotDetector](../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt).
+[^shot-detector]: [ShotDetector](../../feature/shottimer/domain/src/commonMain/kotlin/com/eli/ballisticspec/shottimer/audio/ShotDetector.kt).

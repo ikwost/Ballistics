@@ -89,7 +89,7 @@ class FavoritesViewModelTest {
         Dispatchers.setMain(testDispatcher)
         repository = TestTargetRepository()
         val settingsRepo = FakeUserSettingsRepository()
-        val activeSessionRepo = com.eli.ballisticspec.data.repository.DefaultActiveSessionRepository()
+        val activeSessionRepo = com.eli.ballisticspec.domain.repository.DefaultActiveSessionRepository()
         val getFavoritesUseCase = GetFavoritesUseCase(repository)
         val selectActiveProfileUseCase = SelectActiveProfileUseCase(repository, settingsRepo, activeSessionRepo)
         val deleteFavoriteProfileUseCase = DeleteFavoriteProfileUseCase(repository, selectActiveProfileUseCase)

@@ -5,8 +5,8 @@ description: Isolates table trajectory computation and optical sight-height geom
 tags: [architecture, decision]
 sources:
   - id: table-euler-math
-    resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt
-  - resource: ../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt
+    resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt
+  - resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/VectorBallisticsEngine.kt
 status: stable
 ---
 
@@ -18,4 +18,4 @@ status: stable
 - **Contracts:** [OKF contract](../features/ballistic-table.md) | [Open implementation requirements](implementation-status.md).
 - **Verification (file-existence gate only; not executed on doc edits):** `& ./scripts/agent/run_test.ps1 -Class "CalculateBallisticTrajectoryUseCaseTest" -q`; `& ./scripts/agent/run_test.ps1 -Class "ResolveBallisticTrajectoryParamsUseCaseTest" -q`.
 
-[^table-euler-math]: [BallisticTrajectoryMath.kt](../../core/domain/src/main/java/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt).
+[^table-euler-math]: [BallisticTrajectoryMath.kt](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/util/BallisticTrajectoryMath.kt).

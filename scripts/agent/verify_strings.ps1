@@ -20,7 +20,7 @@ try {
         $repoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
         $allowedRoot = [System.IO.Path]::GetFullPath($ResourceRoot).TrimEnd('\','/') + [System.IO.Path]::DirectorySeparatorChar
         $cmp = if ($env:OS -eq 'Windows_NT') { [System.StringComparison]::OrdinalIgnoreCase } else { [System.StringComparison]::Ordinal }
-        foreach ($dir in @('app','core','feature')) {
+        foreach ($dir in @('app','core','feature','shared')) {
             foreach ($strFile in @(Get-AgentFiles (Join-Path $repoRoot $dir) @('.xml') | Where-Object { $_.Name -ceq 'strings.xml' })) {
                 $full = [System.IO.Path]::GetFullPath($strFile.FullName)
                 if (-not $full.StartsWith($allowedRoot, $cmp)) {
