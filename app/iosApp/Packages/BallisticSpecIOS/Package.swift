@@ -17,6 +17,10 @@ let package = Package(
             targets: ["BallisticSpecBallisticsFeature"]
         ),
         .library(
+            name: "BallisticSpecFavoritesFeature",
+            targets: ["BallisticSpecFavoritesFeature"]
+        ),
+        .library(
             name: "BallisticSpecHitFactorFeature",
             targets: ["BallisticSpecHitFactorFeature"]
         ),
@@ -73,6 +77,15 @@ let package = Package(
             ]
         ),
         .target(
+            name: "BallisticSpecFavoritesFeature",
+            dependencies: [
+                .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+                "BallisticSpecClients",
+                "BallisticSpecDesignSystem",
+                "BallisticSpecLocalization",
+            ]
+        ),
+        .target(
             name: "BallisticSpecHitFactorFeature",
             dependencies: [
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
@@ -97,6 +110,7 @@ let package = Package(
                 "BallisticSpecClients",
                 "BallisticSpecDesignSystem",
                 "BallisticSpecBallisticsFeature",
+                "BallisticSpecFavoritesFeature",
                 "BallisticSpecHitFactorFeature",
                 "BallisticSpecLocalization",
                 "BallisticSpecSettingsFeature",
@@ -123,8 +137,17 @@ let package = Package(
                 "BallisticSpecBallisticsFeature",
                 "BallisticSpecClients",
                 "BallisticSpecDesignSystem",
+                "BallisticSpecFavoritesFeature",
                 "BallisticSpecHitFactorFeature",
                 "BallisticSpecSettingsFeature",
+                .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+            ]
+        ),
+        .testTarget(
+            name: "BallisticSpecFavoritesFeatureTests",
+            dependencies: [
+                "BallisticSpecFavoritesFeature",
+                "BallisticSpecClients",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
             ]
         ),

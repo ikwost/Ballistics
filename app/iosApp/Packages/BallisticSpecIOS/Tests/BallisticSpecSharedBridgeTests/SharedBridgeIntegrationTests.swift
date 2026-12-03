@@ -18,13 +18,14 @@ final class SharedBridgeIntegrationTests: XCTestCase {
             userSettingsPath: settingsPath
         )
 
-        let (settingsClient, hitFactorClient, ballisticsClient) = withDependencies {
+        let (settingsClient, hitFactorClient, ballisticsClient, profileClient) = withDependencies {
             $0.configureLive(with: container)
         } operation: {
             @Dependency(\.settingsClient) var settings
             @Dependency(\.hitFactorClient) var hitFactor
             @Dependency(\.ballisticsClient) var ballistics
-            return (settings, hitFactor, ballistics)
+            @Dependency(\.profileClient) var profile
+            return (settings, hitFactor, ballistics, profile)
         }
 
         // 1. Observe initial settings stream, update theme, confirm roundtrip emission, reset.
@@ -163,7 +164,69 @@ final class SharedBridgeIntegrationTests: XCTestCase {
         )
         XCTAssertTrue(energyCsv.contains("DISTANCE_M,ELEVATION_ANGLE_MOA,ENERGY_J"))
 
-        // 5. Verify exhaustive SKIE onEnum(of:) mapping over sealed StringKey
+        // 5. Verify live ProfileClient + iOS Foundation ImageAcquisition/ImageFile adapters
+        let sourceImgPath = (tempDir as NSString).appendingPathComponent("external_profile.jpg")
+        try Data("test-jpeg".utf8).write(to: URL(fileURLWithPath: sourceImgPath))
+        let cachedImgUri = try await profileClient.copyImageToCache("file://\(sourceImgPath)", "fav_")
+        XCTAssertTrue(cachedImgUri.contains("fav_"))
+        let missingImgUri = "file://\(tempDir)/nonexistent.jpg"
+        let preservedUri = try await profileClient.copyImageToCache(missingImgUri, "fav_")
+        XCTAssertEqual(preservedUri, missingImgUri)
+
+        let stability = profileClient.calculateStability("140", .cal65Creedmoor, "1.35", "8.0", "2707", false)
+        XCTAssertNotNil(stability.factor)
+        XCTAssertEqual(stability.classification, .optimal)
+
+        let draft = ProfileDraftInput(
+            title: "Precision 6.5",
+            rifleName: "Bergara HMR",
+            gunType: .boltAction,
+            caliber: .cal65Creedmoor,
+            bulletGrain: "140",
+            velocityValue: "825",
+            velocityUnit: .metersPerSecond,
+            ballisticCoefficient: 0.625,
+            distanceValue: 100,
+            zeroDistanceValue: 100,
+            distanceUnit: .meters,
+            scaleUnit: .centimeters,
+            turretIncrement: .milTenth,
+            barrelTwistInches: 8.0,
+            bulletLengthInches: 1.35,
+            notes: "Match load",
+            imageUri: cachedImgUri
+        )
+        try await profileClient.saveProfile(draft)
+
+        do {
+            try await profileClient.saveProfile(draft)
+            XCTFail("Expected duplicate title failure")
+        } catch let failure as ProfileSaveFailureKind {
+            XCTAssertEqual(failure, .duplicateTitle)
+        }
+
+        var savedList: [ShootingProfileSnapshot] = []
+        for await profiles in profileClient.observeFavorites() {
+            if !profiles.isEmpty {
+                savedList = profiles
+                break
+            }
+        }
+        XCTAssertEqual(savedList.count, 1)
+        let savedId = savedList[0].id
+        XCTAssertEqual(savedList[0].imageUri, cachedImgUri)
+
+        try await profileClient.selectActiveProfile(savedId)
+        for await snapshot in settingsClient.observeUserSettings() {
+            if snapshot.distanceUnit == .meters, snapshot.velocityUnit == .metersPerSecond {
+                break
+            }
+        }
+
+        let deleted = try await profileClient.deleteProfile(savedId)
+        XCTAssertTrue(deleted)
+
+        // 6. Verify exhaustive SKIE onEnum(of:) mapping over sealed StringKey
         XCTAssertEqual(
             container.sampleMappedStringKeys(),
             [.settingsTitle, .settingsLoadFailed, .settingsSaveFailed]

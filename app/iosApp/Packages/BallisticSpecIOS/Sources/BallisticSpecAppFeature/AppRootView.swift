@@ -1,6 +1,7 @@
 import BallisticSpecBallisticsFeature
 import BallisticSpecClients
 import BallisticSpecDesignSystem
+import BallisticSpecFavoritesFeature
 import BallisticSpecHitFactorFeature
 import BallisticSpecLocalization
 import BallisticSpecSettingsFeature
@@ -43,6 +44,8 @@ public struct AppRootView: View {
                 switch store.selectedDestination {
                 case .ballisticTable:
                     BallisticsView(store: store.scope(state: \.ballistics, action: \.ballistics))
+                case .favorites:
+                    FavoritesView(store: store.scope(state: \.favorites, action: \.favorites))
                 case .hitFactor:
                     HitFactorView(store: store.scope(state: \.hitFactor, action: \.hitFactor))
                 case .settings:

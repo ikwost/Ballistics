@@ -11,6 +11,7 @@ import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
 import com.eli.ballisticspec.core.model.NightVisionColor
 import com.eli.ballisticspec.core.model.ProfileOverride
+import com.eli.ballisticspec.core.model.ProfileSaveError
 import com.eli.ballisticspec.core.model.RangeEnvironment
 import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.core.model.ScoringPowerFactor
@@ -33,13 +34,21 @@ import com.eli.ballisticspec.domain.scanner.PerspectiveQuad
 import com.eli.ballisticspec.domain.sensor.DeviceSensorRepository
 import com.eli.ballisticspec.domain.sensor.DeviceSensorSnapshot
 import com.eli.ballisticspec.shottimer.service.ShotTimerController
+import kotlinx.cinterop.BetaInteropApi
+import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import platform.Foundation.NSFileManager
+import platform.Foundation.NSString
 import platform.Foundation.NSTemporaryDirectory
+import platform.Foundation.NSURL
+import platform.Foundation.NSUTF8StringEncoding
+import platform.Foundation.create
+import platform.Foundation.dataUsingEncoding
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -337,6 +346,115 @@ class IosAppGraphContractTest {
             )
             assertNotNull(energyCsv)
             assertTrue(energyCsv.contains("DISTANCE_M,ELEVATION_ANGLE_MOA,ENERGY_J"))
+        } finally {
+            graph.close()
+        }
+    }
+
+    @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
+    @Test
+    fun iosImageAdaptersAndFavoritesBridgeEnforceRetentionSyncAndStability() = runTest {
+        val tempRoot = NSTemporaryDirectory().trimEnd('/')
+        val suffix = Random.nextInt(100_000, 999_999)
+        val cacheDir = "$tempRoot/ios-img-cache-$suffix"
+        val externalPath = "$tempRoot/ios-external-$suffix.jpg"
+        val sampleData = NSString.create(string = "sample-jpeg-bytes").dataUsingEncoding(NSUTF8StringEncoding)
+        assertNotNull(sampleData)
+        assertTrue(NSFileManager.defaultManager.createFileAtPath(externalPath, contents = sampleData, attributes = null))
+
+        val imageFileRepo = IosImageFileRepository(cacheDir)
+        val imageAcqRepo = IosImageAcquisitionRepository(imageFileRepo)
+
+        val copiedUri = imageAcqRepo.copyUriToCache("file://$externalPath", prefix = "fav_")
+        assertTrue(copiedUri.startsWith("file://"))
+        assertTrue(copiedUri.contains("fav_"))
+        val copiedPath = NSURL.URLWithString(copiedUri)?.path
+        assertNotNull(copiedPath)
+        assertTrue(copiedPath.startsWith("$cacheDir/"))
+        assertTrue(NSFileManager.defaultManager.fileExistsAtPath(copiedPath))
+
+        // Delete strictly confines to cacheDir and leaves external files untouched
+        imageFileRepo.deleteTempImage("file://$externalPath")
+        assertTrue(NSFileManager.defaultManager.fileExistsAtPath(externalPath))
+        imageFileRepo.deleteTempImage(copiedUri)
+        assertFalse(NSFileManager.defaultManager.fileExistsAtPath(copiedPath))
+
+        // Missing/unreadable URI preserves original URI unchanged
+        val missingUri = "file://$tempRoot/missing-$suffix.jpg"
+        assertEquals(missingUri, imageAcqRepo.copyUriToCache(missingUri, prefix = "fav_"))
+
+        val cameraTemp = imageAcqRepo.createCameraTempImage()
+        assertNotNull(cameraTemp)
+        val camPath = NSURL.URLWithString(cameraTemp.fileUriString)?.path
+        assertNotNull(camPath)
+        assertTrue(NSFileManager.defaultManager.fileExistsAtPath(camPath))
+
+        val graph = IosHostBootstrap.createGraphForPaths(
+            databasePath = "$tempRoot/ios-fav-bridge-$suffix.db",
+            userSettingsPath = "$tempRoot/ios-fav-settings-$suffix.json",
+        )
+        val favoritesBridge = IosFavoritesBridge(graph)
+        val settingsBridge = IosSettingsBridge(graph)
+
+        try {
+            val stability = favoritesBridge.calculateStability(
+                bulletGrain = "140",
+                caliberName = "CAL_65_CREEDMOOR",
+                bulletLengthInches = "1.35",
+                barrelTwistInches = "8.0",
+                velocityValue = "2707",
+                isVelocityMps = false,
+            )
+            assertTrue(stability.hasValue)
+            assertTrue(stability.factor > 1.5f)
+
+            val savedCopy = favoritesBridge.cacheImageUri("file://$externalPath", "profile_")
+            assertTrue(savedCopy.contains("profile_"))
+
+            val draft1 = IosProfileDraftInput(
+                id = null,
+                title = "Bergara 6.5 CM",
+                rifleName = "Bergara HMR",
+                gunTypeName = "BOLT_ACTION",
+                caliberName = "CAL_65_CREEDMOOR",
+                bulletGrain = "140",
+                velocityFps = "825",
+                velocityUnitName = "METERS_PER_SECOND",
+                ballisticCoefficient = 0.625f,
+                distanceYards = 100f,
+                zeroDistanceYards = 100f,
+                distanceUnitName = "METERS",
+                unitSymbol = "cm",
+                turretIncrementName = "MIL_TENTH",
+                riserHeightInches = 0f,
+                barrelTwistInches = 8.0f,
+                bulletLengthInches = 1.35f,
+                twistDirectionName = "RIGHT_HAND",
+                notes = "ELD-M match load",
+                imageUri = savedCopy,
+            )
+            assertEquals(IosProfileSaveOutcome.Success, favoritesBridge.saveProfile(draft1))
+
+            // Duplicate title rejected cleanly
+            val dupOutcome = favoritesBridge.saveProfile(draft1)
+            val dupFailure = assertIs<IosProfileSaveOutcome.Failure>(dupOutcome)
+            assertEquals(ProfileSaveError.DuplicateTitle, dupFailure.error)
+
+            val profiles = favoritesBridge.observeFavorites().first()
+            assertEquals(1, profiles.size)
+            val savedProfile = profiles.first()
+            assertEquals("Bergara 6.5 CM", savedProfile.title)
+            assertEquals(savedCopy, savedProfile.imageUri)
+
+            // Active profile syncs Settings unit preferences
+            assertNull(favoritesBridge.selectActiveProfile(savedProfile.id))
+            val syncedSettings = settingsBridge.observeUserSettings().first()
+            assertEquals(DistanceUnit.METERS, syncedSettings.distanceUnit)
+            assertEquals(VelocityUnit.METERS_PER_SECOND, syncedSettings.velocityUnit)
+
+            // Deleting profile succeeds and removes it from favorites list
+            assertTrue(favoritesBridge.deleteProfile(savedProfile.id).succeeded)
+            assertTrue(favoritesBridge.observeFavorites().first().isEmpty())
         } finally {
             graph.close()
         }

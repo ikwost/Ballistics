@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "comparison_base": "718aa1648def44bc9fed64e7609e43e093de4b92",
-  "review": "Phase 4 Wave 1 completion (PR #35): Implement native SwiftUI + TCA BallisticSpecSettingsFeature and BallisticSpecBallisticsFeature backed by expanded :app:shared IosSettingsBridge and IosTrajectoryBridge, wire into AppFeature/AppRootView with foreground keepScreenOn sync and live locale resolution, add TestStore + SharedBridgeIntegrationTests + IosAppGraphContractTest coverage, and update Phase 4 migration progress docs.",
+  "comparison_base": "16c0d473a31745cec557fdb135ad0844eb42e2e6",
+  "review": "Phase 4 Wave 2A (PR #36): Implement real Apple Foundation IosImageFileRepository and IosImageAcquisitionRepository adapters + IosFavoritesBridge in :app:shared, build native SwiftUI + TCA BallisticSpecFavoritesFeature (list + ProfileEditorFeature with PhotosPicker, UIImagePickerController camera, Miller stability, U04 velocity toggle guard, and image retention), wire into AppFeature/AppRootView/SharedGraphContainer, add TestStore + SharedBridgeIntegrationTests + IosAppGraphContractTest coverage, and update data-layer & migration docs.",
   "groups": [
     {
       "paths": [
         "app/shared/**"
       ],
-      "reason": "Expand IosSettingsBridge (71-language NFD search, synchronized 4-unit mutations with UnitSynchronizationError propagation, granular 7-unit updates, canvas toggles, checked reset) and IosTrajectoryBridge (resolveInitialParams, calculate, encodeLiveCsv, convertUnitSystem, parseValidCustomDistance) plus IosAppGraphContractTest.",
+      "reason": "Implement IosImageFileRepository & IosImageAcquisitionRepository (backup-excluded cache copy, external-delete confinement, source URI fallback), wire them into IosHostBootstrap, add IosFavoritesBridge, and expand IosAppGraphContractTest.",
       "checks": [
         "manual-review",
         "docs",
@@ -15,13 +15,13 @@
         "contract-review"
       ],
       "application": {
-        "rationale": "Verify Kotlin/Native compilation for iosArm64/iosSimulatorArm64, SKIE interop, SharedAppGraphContractTest on JVM, and IosAppGraphContractTest on macos-15 ios-gate.",
+        "rationale": "Verify Kotlin/Native iOS compilation, Foundation image adapter behavior, and IosFavoritesBridge persistence/sync/stability contracts.",
         "named_tests": [
           "SharedAppGraphContractTest",
           "IosAppGraphContractTest"
         ],
         "scenarios": [
-          "Windows: :app:shared:compileKotlinIosArm64, :app:shared:compileKotlinIosSimulatorArm64, :app:shared:compileTestKotlinIosSimulatorArm64, and run_test.ps1 -Module :app:shared -Class SharedAppGraphContractTest.",
+          "Windows: :app:shared:compileKotlinIosArm64, :app:shared:compileKotlinIosSimulatorArm64, :app:shared:compileTestKotlinIosSimulatorArm64, SharedAppGraphContractTest.",
           "macOS CI (ios-gate on macos-15): verify_module_boundaries.ps1 -RequireAppleGraphs and :app:shared:iosSimulatorArm64Test."
         ]
       },
@@ -31,7 +31,7 @@
       "paths": [
         "app/iosApp/**"
       ],
-      "reason": "Implement BallisticSpecSettingsFeature, BallisticSpecBallisticsFeature, Apple locale normalization, KeepScreenOnClient, SharedGraphContainer mappers, AppFeature/AppRootView integration, and comprehensive TCA TestStore + SharedBridge XCTests.",
+      "reason": "Implement BallisticSpecFavoritesFeature (FavoritesFeature, FavoritesView, ProfileEditorFeature, ProfileEditorView), expand FavoritesModels/ProfileClient/SharedGraphContainer, wire into AppFeature/AppRootView, and add FavoritesFeatureTests + SharedBridgeIntegrationTests.",
       "checks": [
         "manual-review",
         "docs",
@@ -39,26 +39,24 @@
         "contract-review"
       ],
       "application": {
-        "rationale": "Verify SettingsFeature, BallisticsFeature, AppFeature, LocalizationTests, and live SharedBridgeIntegrationTests compile cleanly with Swift Charts & TCA and pass XCTest on macos-15 ios-gate.",
+        "rationale": "Verify TCA TestStore profile CRUD/validation/retention tests and live SharedBridge Integration tests on macos-15 ios-gate.",
         "named_tests": [
-          "SettingsFeatureTests",
-          "BallisticsFeatureTests",
+          "FavoritesFeatureTests",
           "AppFeatureTests",
-          "SharedBridgeIntegrationTests",
-          "LocalizationTests"
+          "SharedBridgeIntegrationTests"
         ],
         "scenarios": [
-          "Windows: verify_module_boundaries.ps1, verify_strings.ps1, verify_ios_strings.ps1, and static Swift localization key audit.",
-          "macOS CI (ios-gate on macos-15): xcodebuild build BallisticSpec and xcodebuild test BallisticSpecIOS-Package across all 6 Swift test targets."
+          "Windows: verify_module_boundaries.ps1, verify_strings.ps1, verify_ios_strings.ps1, and static Swift localization audit.",
+          "macOS CI (ios-gate on macos-15): xcodebuild build BallisticSpec and xcodebuild test BallisticSpecIOS-Package."
         ]
       },
       "deadline": "local"
     },
     {
       "paths": [
-        "docs/migration/**"
+        "docs/**"
       ],
-      "reason": "Mark Wave 1 complete (HitFactorFeature, SettingsFeature, BallisticsFeature) and Wave 2 next in phase-4-ios-tca-features-and-hardware-adapters.md and master-plan.md.",
+      "reason": "Update docs/architecture/data-layer.md (reflecting live iOS image adapters + remaining stubs) and Phase 4 / master migration plan progress.",
       "checks": [
         "manual-review",
         "docs",

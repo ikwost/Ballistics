@@ -10,11 +10,13 @@ import UIKit
 
 public final class SharedGraphContainer: @unchecked Sendable {
     public let graph: any IosAppGraph
+    public let favoritesBridge: IosFavoritesBridge
     public let settingsBridge: IosSettingsBridge
     public let trajectoryBridge: IosTrajectoryBridge
 
     private init(graph: any IosAppGraph) {
         self.graph = graph
+        self.favoritesBridge = IosFavoritesBridge(graph: graph)
         self.settingsBridge = IosSettingsBridge(graph: graph)
         self.trajectoryBridge = IosTrajectoryBridge(graph: graph)
     }
@@ -519,6 +521,118 @@ public final class SharedGraphContainer: @unchecked Sendable {
         case .unitSystem: return .unitSystem
         }
     }
+
+    public static func mapShootingProfile(_ profile: ShootingProfile) -> ShootingProfileSnapshot {
+        ShootingProfileSnapshot(
+            id: profile.id,
+            title: profile.title,
+            rifleName: profile.rifleName,
+            gunType: BallisticGunType(rawValue: profile.gunTypeName) ?? .ar15,
+            caliber: BallisticCaliber(rawValue: profile.caliberName) ?? .cal223Rem,
+            bulletGrain: profile.bulletGrain,
+            velocityValue: profile.velocityFps,
+            velocityUnit: profile.velocityUnitName == "METERS_PER_SECOND" ? .metersPerSecond : .feetPerSecond,
+            ballisticCoefficient: profile.ballisticCoefficient,
+            distanceValue: profile.distanceYards,
+            zeroDistanceValue: profile.zeroDistanceYards,
+            distanceUnit: profile.distanceUnitName == "METERS" ? .meters : .yards,
+            scaleUnit: profile.unitSymbol.lowercased() == "cm" ? .centimeters : .inches,
+            turretIncrement: toSwiftTurretIncrementName(profile.turretIncrementName),
+            riserHeightInches: profile.riserHeightInches,
+            barrelTwistInches: profile.barrelTwistInches,
+            bulletLengthInches: profile.bulletLengthInches,
+            twistDirection: profile.twistDirectionName == "LEFT_HAND" ? .leftHand : .rightHand,
+            notes: profile.notes,
+            imageUri: profile.imageUri,
+            isActive: profile.isActive,
+            timestampEpochMillis: profile.timestampEpochMillis
+        )
+    }
+
+    public static func toSwiftTurretIncrementName(_ name: String) -> BallisticTurretIncrement {
+        switch name.uppercased() {
+        case "MOA_HALF": return .moaHalf
+        case "MOA_EIGHTH": return .moaEighth
+        case "MIL_TENTH": return .milTenth
+        case "MIL_HALF_TENTH": return .milHalfTenth
+        default: return .moaQuarter
+        }
+    }
+
+    public static func toKotlinTurretIncrementName(_ increment: BallisticTurretIncrement) -> String {
+        switch increment {
+        case .moaQuarter: return "MOA_QUARTER"
+        case .moaHalf: return "MOA_HALF"
+        case .moaEighth: return "MOA_EIGHTH"
+        case .milTenth: return "MIL_TENTH"
+        case .milHalfTenth: return "MIL_HALF_TENTH"
+        }
+    }
+
+    public static func mapStabilityReadout(_ readout: IosStabilityReadout) -> ProfileStabilityReadout {
+        guard readout.hasValue else { return .empty }
+        let level: BallisticStabilityLevel?
+        switch readout.classification {
+        case .optimal: level = .optimal
+        case .marginal: level = .marginal
+        case .unstable: level = .unstable
+        case nil: level = nil
+        }
+        return ProfileStabilityReadout(factor: readout.factor, classification: level)
+    }
+
+    public static func mapPresetDefaults(_ defaults: IosProfilePresetDefaults) -> ProfilePresetDefaultsSnapshot {
+        ProfilePresetDefaultsSnapshot(
+            caliber: BallisticCaliber(rawValue: defaults.caliberName) ?? .cal223Rem,
+            turretIncrement: defaults.turretIncrementName.map(toSwiftTurretIncrementName),
+            ammoPreset: defaults.ammoPresetName.flatMap(BallisticAmmoPreset.init(rawValue:)),
+            velocityValue: defaults.velocityValue,
+            ballisticCoefficient: defaults.ballisticCoefficient,
+            bulletGrain: defaults.bulletGrain,
+            barrelTwistInches: defaults.barrelTwistInches,
+            bulletLengthInches: defaults.bulletLengthInches,
+            stability: mapStabilityReadout(defaults.stability)
+        )
+    }
+
+    public static func toSwiftProfileSaveError(_ error: ProfileSaveError) -> ProfileSaveFailureKind {
+        switch onEnum(of: error) {
+        case .emptyTitle: return .emptyTitle
+        case .duplicateTitle: return .duplicateTitle
+        case .invalidVelocity: return .invalidVelocity
+        case .invalidBallisticCoefficient: return .invalidBallisticCoefficient
+        case .invalidDistance: return .invalidDistance
+        case .invalidZeroDistance: return .invalidZeroDistance
+        case .invalidGrain: return .invalidGrain
+        case .notesTooLong: return .notesTooLong
+        case .databaseError: return .databaseError
+        }
+    }
+
+    public static func makeProfileDraftInput(_ draft: ProfileDraftInput) -> IosProfileDraftInput {
+        IosProfileDraftInput(
+            id: draft.id,
+            title: draft.title,
+            rifleName: draft.rifleName,
+            gunTypeName: draft.gunType.kotlinName,
+            caliberName: draft.caliber.kotlinName,
+            bulletGrain: draft.bulletGrain,
+            velocityFps: draft.velocityValue,
+            velocityUnitName: draft.velocityUnit == .metersPerSecond ? "METERS_PER_SECOND" : "FEET_PER_SECOND",
+            ballisticCoefficient: draft.ballisticCoefficient,
+            distanceYards: draft.distanceValue,
+            zeroDistanceYards: draft.zeroDistanceValue,
+            distanceUnitName: draft.distanceUnit == .meters ? "METERS" : "YARDS",
+            unitSymbol: draft.scaleUnit.symbol,
+            turretIncrementName: toKotlinTurretIncrementName(draft.turretIncrement),
+            riserHeightInches: draft.riserHeightInches,
+            barrelTwistInches: draft.barrelTwistInches,
+            bulletLengthInches: draft.bulletLengthInches,
+            twistDirectionName: draft.twistDirection.kotlinName,
+            notes: draft.notes,
+            imageUri: draft.imageUri
+        )
+    }
 }
 
 public extension DependencyValues {
@@ -677,14 +791,111 @@ public extension DependencyValues {
 
         profileClient = ProfileClient(
             getFavoriteCount: {
-                for await profiles in container.graph.getFavoritesUseCase.invoke() {
+                for await profiles in container.favoritesBridge.observeFavorites() {
                     return profiles.count
                 }
                 return 0
             },
+            observeFavorites: {
+                AsyncStream { continuation in
+                    let task = Task {
+                        for await list in container.favoritesBridge.observeFavorites() {
+                            continuation.yield(list.map(SharedGraphContainer.mapShootingProfile))
+                        }
+                        continuation.finish()
+                    }
+                    continuation.onTermination = { _ in
+                        task.cancel()
+                    }
+                }
+            },
+            observeActiveProfile: {
+                AsyncStream { continuation in
+                    let task = Task {
+                        for await active in container.favoritesBridge.observeActiveProfile() {
+                            continuation.yield(active.map(SharedGraphContainer.mapShootingProfile))
+                        }
+                        continuation.finish()
+                    }
+                    continuation.onTermination = { _ in
+                        task.cancel()
+                    }
+                }
+            },
+            getProfileById: { id in
+                try await container.favoritesBridge.getProfileById(id: id).map(SharedGraphContainer.mapShootingProfile)
+            },
+            saveProfile: { draft in
+                let kotlinDraft = SharedGraphContainer.makeProfileDraftInput(draft)
+                let outcome = try await container.favoritesBridge.saveProfile(draft: kotlinDraft)
+                switch onEnum(of: outcome) {
+                case .success:
+                    return
+                case let .failure(failure):
+                    throw SharedGraphContainer.toSwiftProfileSaveError(failure.error)
+                }
+            },
+            deleteProfile: { id in
+                let outcome = try await container.favoritesBridge.deleteProfile(id: id)
+                return outcome.succeeded
+            },
             selectActiveProfile: { id in
-                let profile = try await container.graph.getProfileByIdUseCase.invoke(id: id)
-                _ = try await container.graph.selectActiveProfileUseCase.invoke(profile: profile)
+                if let error = try await container.favoritesBridge.selectActiveProfile(id: id) {
+                    throw SharedGraphContainer.toSwiftUnitSyncError(error)
+                }
+            },
+            copyImageToCache: { sourceUri, prefix in
+                try await container.favoritesBridge.cacheImageUri(sourceUriString: sourceUri, prefix: prefix)
+            },
+            calculateStability: { grain, caliber, length, twist, velocity, isMps in
+                let readout = container.favoritesBridge.calculateStability(
+                    bulletGrain: grain,
+                    caliberName: caliber.kotlinName,
+                    bulletLengthInches: length,
+                    barrelTwistInches: twist,
+                    velocityValue: velocity,
+                    isVelocityMps: isMps
+                )
+                return SharedGraphContainer.mapStabilityReadout(readout)
+            },
+            convertVelocityUnit: { raw, currentIsMps, targetIsMps in
+                let converted = container.favoritesBridge.convertVelocityUnit(
+                    rawVelocity: raw,
+                    currentIsMps: currentIsMps,
+                    targetIsMps: targetIsMps
+                )
+                return ProfileVelocityToggleSnapshot(
+                    isVelocityMps: converted.isVelocityMps,
+                    velocityValue: converted.velocityValue,
+                    conversionFailed: converted.conversionFailed
+                )
+            },
+            defaultsForGunType: { gunType, isMps, vel, bc, grain in
+                let defaults = container.favoritesBridge.defaultsForGunType(
+                    gunTypeName: gunType.kotlinName,
+                    isVelocityMps: isMps,
+                    currentVelocity: vel,
+                    currentBc: bc,
+                    currentGrain: grain
+                )
+                return SharedGraphContainer.mapPresetDefaults(defaults)
+            },
+            defaultsForCaliber: { caliber, isMps, vel, bc, grain in
+                let defaults = container.favoritesBridge.defaultsForCaliber(
+                    caliberName: caliber.kotlinName,
+                    isVelocityMps: isMps,
+                    currentVelocity: vel,
+                    currentBc: bc,
+                    currentGrain: grain
+                )
+                return SharedGraphContainer.mapPresetDefaults(defaults)
+            },
+            defaultsForAmmoPreset: { preset, isMps in
+                let defaults = container.favoritesBridge.defaultsForAmmoPreset(
+                    ammoPresetName: preset.kotlinName,
+                    isVelocityMps: isMps
+                )
+                return SharedGraphContainer.mapPresetDefaults(defaults)
             }
         )
 
