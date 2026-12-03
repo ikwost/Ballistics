@@ -2,6 +2,7 @@ plugins {
     id("bspec.kmp.library")
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.metro)
 }
 
 kotlin {

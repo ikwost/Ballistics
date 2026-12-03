@@ -1,13 +1,17 @@
 {
   "schema": 1,
-  "comparison_base": "26c5730d421f10061515cea55d7d726a1b0ac3bc",
-  "review": "Phase 2.1 (P2.1) Metro DI qualifiers and :core:domain bindings: applies Metro 1.6.1 to :core:domain, defines @IoDispatcher/@DefaultDispatcher/@ApplicationScope qualifiers, annotates DefaultActiveSessionRepository and all 57 injectable domain use cases while preserving Koin 4.2.2 dual-binding compatibility, adds DomainMetroGraphTest, and updates CI and OKF/skill docs.",
+  "comparison_base": "d3da8a1f2b155493641a82a038a28ca09f29624e",
+  "review": "Phase 2.2 (P2.2) Metro DI containers and shared graphs: adds CoroutinesBindings, DatabaseBindings, NetworkBindings, AndroidDataBindings, SharedAppGraph, and IosAppGraph / IosAppGraphFactory while keeping Koin 4.2.2 dual bindings and Room v14 schemas unchanged, updates module boundaries/CI/docs/skills.",
   "groups": [
     {
       "paths": [
-        "core/domain/**"
+        "app/shared/**",
+        "core/domain/**",
+        "core/database/**",
+        "core/network/**",
+        "core/data/**"
       ],
-      "reason": "Apply Metro 1.6.1 to :core:domain, add CoroutinesQualifiers, contribute DefaultActiveSessionRepository, annotate all 57 domain use cases with @Inject and dispatcher qualifiers, and verify graph resolution and routing in DomainMetroGraphTest.",
+      "reason": "Add Metro 1.6.1 @BindingContainer providers across :core:domain, :core:database, :core:network, and :core:data alongside SharedAppGraph and IosAppGraph in :app:shared while preserving Koin dual bindings, plus Metro contract tests.",
       "checks": [
         "manual-review",
         "docs",
@@ -15,20 +19,27 @@
         "contract-review"
       ],
       "application": {
-        "rationale": "Verify Metro domain graph compilation on Android and iOS klibs, qualified dispatcher routing, Koin dual-binding compatibility, module boundaries, and Room v14 schema parity.",
+        "rationale": "Verify Metro graphs and hidden-dependency boundaries across Android and iOS klibs, Koin dual-binding runtime graph compatibility, Room v14 migrations/schemas, module boundaries, and Android Lint/R8 builds.",
         "named_tests": [
           "DomainMetroGraphTest",
-          "DefaultActiveSessionRepositoryTest",
-          "SharedAppearanceEntryPointTest",
+          "DatabaseBindingsMetroTest",
           "TargetDatabaseMigrationTest",
+          "ProfileNameMigrationTest",
+          "NetworkBindingsMetroTest",
+          "OpenMeteoWeatherDataSourceTest",
+          "AndroidDataMetroGraphTest",
+          "OfflineFirstUserSettingsRepositoryTest",
+          "UserSettingsSerializerByteParityTest",
+          "SharedAppearanceEntryPointTest",
+          "SharedAppGraphContractTest",
           "AppModuleKoinTest",
           "AppModuleRuntimeGraphTest",
           "SettingsKoinWiringTest",
           "AllLanguagesStringParityTest"
         ],
         "scenarios": [
-          "Build :app:androidApp debug/unit-test/lintDebug/assembleRelease, compileKotlinIosArm64/compileKotlinIosSimulatorArm64/compileTestKotlinIosSimulatorArm64, and :core:domain Metro hidden-dependency checks.",
-          "Verify resolved feature and KMP module boundaries and confirm Room schemas 9.json-14.json are byte-identical to origin/master."
+          "Build :app:androidApp debug/unit-test/lintDebug/assembleRelease, compileKotlinIosArm64/compileKotlinIosSimulatorArm64/compileTestKotlinIosSimulatorArm64, and all Metro hidden-dependency checks across :core:domain, :core:database, :core:network, :core:data, and :app:shared.",
+          "Verify 46 Android KMP and 28 production / 6 test-fixture feature classpaths via verify_module_boundaries.ps1, run full :core:data:testDebugUnitTest, and confirm Room schemas 9.json-14.json are byte-identical to origin/master."
         ]
       },
       "deadline": "local"
@@ -36,12 +47,15 @@
     {
       "paths": [
         ".github/workflows/android_ci.yml",
-        ".github/workflows/release_nightly.yml"
+        ".github/workflows/release_nightly.yml",
+        "scripts/agent/module_boundaries.init.gradle",
+        "scripts/agent/test_agent_tools.ps1"
       ],
-      "reason": "Run :core:domain Metro hidden-dependency checks and DomainMetroGraphTest in Android CI and nightly verification.",
+      "reason": "Update :app:shared KMP boundary edges, helper routing regressions, and CI/nightly verification workflows for P2.2 Metro containers and graph tests.",
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "contract-review"
       ],
       "deadline": "local"
@@ -56,7 +70,7 @@
         "docs/migration/phase-2-metro-di-migration.md",
         "llms.txt"
       ],
-      "reason": "Synchronize OKF architecture contracts, mvi-architecture and data-layer skills, migration plans, and module registry with P2.1 Metro domain bindings.",
+      "reason": "Synchronize OKF architecture contracts, data-layer and mvi-architecture skills, migration plans, and module registry with P2.2 Metro containers and SharedAppGraph/IosAppGraph.",
       "checks": [
         "manual-review",
         "docs",

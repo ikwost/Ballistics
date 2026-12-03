@@ -22,6 +22,18 @@ sources:
     resource: ../../app/shared/src/iosMain/kotlin/com/eli/ballisticspec/shared/IosAppearanceSettings.kt
   - id: domain-qualifiers
     resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/di/CoroutinesQualifiers.kt
+  - id: coroutines-bindings
+    resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/di/CoroutinesBindings.kt
+  - id: database-bindings
+    resource: ../../core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/di/DatabaseBindings.kt
+  - id: network-bindings
+    resource: ../../core/network/src/commonMain/kotlin/com/eli/ballisticspec/data/di/NetworkBindings.kt
+  - id: android-data-bindings
+    resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/di/AndroidDataBindings.kt
+  - id: shared-app-graph
+    resource: ../../app/shared/src/commonMain/kotlin/com/eli/ballisticspec/shared/SharedAppGraph.kt
+  - id: ios-app-graph
+    resource: ../../app/shared/src/iosMain/kotlin/com/eli/ballisticspec/shared/IosAppGraph.kt
 status: draft
 ---
 
@@ -54,7 +66,8 @@ Replace Koin `4.2.2` (`koin-compiler`, runtime reflection/service-locator module
 ### Toolchain & Dependencies ([libs.versions.toml](../../gradle/libs.versions.toml))[^libs-catalog]
 - Pinned `metro = "1.6.1"` (`dev.zacsweers.metro`) in `libs.versions.toml` and verified compatibility with Kotlin `2.4.21` (Android JVM, iOS `.klib` targets, and Gradle `9.9.2` configuration cache) on `:app:shared`.
 - `:app:shared` wires `SharedAppearanceEntryPoint`, `SharedAppearanceBindings`, `SharedAppearanceGraph` (`commonMain`), `IosAppearanceBindings`, `IosAppearanceGraph`, and `IosAppearanceSettings` (`iosMain`) via Metro (merged in PR #23, `26c5730d`).[^shared-appearance-graph][^ios-appearance-settings]
-- P2.1 is implemented on `:core:domain`: `CoroutinesQualifiers.kt` defines `@IoDispatcher`, `@DefaultDispatcher`, and `@ApplicationScope`; `DefaultActiveSessionRepository` is `@SingleIn(AppScope::class) @ContributesBinding(AppScope::class) @Inject`; all 57 injectable domain use cases carry `@Inject` and qualified dispatcher bindings (`DomainMetroGraphTest` verifies graph resolution and routing) while `:app:androidApp`, `:core:data`, and `:feature:*:impl` retain Koin `4.2.2` until P2.2–P2.4 execute.[^domain-qualifiers]
+- P2.1 (merged in PR #24, `d3da8a1f`) wired `:core:domain`: `CoroutinesQualifiers.kt` defines `@IoDispatcher`, `@DefaultDispatcher`, and `@ApplicationScope`; `DefaultActiveSessionRepository` is `@SingleIn(AppScope::class) @ContributesBinding(AppScope::class) @Inject`; all 57 injectable domain use cases carry `@Inject` and qualified dispatcher bindings (`DomainMetroGraphTest` verifies graph resolution and routing).[^domain-qualifiers]
+- P2.2 is implemented across `:core:domain`, `:core:database`, `:core:network`, `:core:data`, and `:app:shared`: `CoroutinesBindings`, `DatabaseBindings`, `NetworkBindings`, `AndroidDataBindings`, `SharedAppGraph`, and `IosAppGraph` / `IosAppGraphFactory` compile alongside Koin `4.2.2` (`DataModule.kt` / `AppModule.kt` / `:feature:*:impl` remain Koin-wired until P2.3–P2.4 execute).[^coroutines-bindings][^database-bindings][^network-bindings][^android-data-bindings][^shared-app-graph][^ios-app-graph]
 - Add libraries `metrox-viewmodel-compose` and `metrox-android` when wiring Android ViewModels/services in P2.3, and add a convention option in `build-logic/` (`bspec.metro` or toggle inside `bspec.kmp.library` / `bspec.android.feature.impl`) so Metro compiler plugin configuration is uniform.
 
 ### Scopes & Typed Qualifiers (`:core:domain` or `:core:common`)
@@ -65,14 +78,14 @@ Replace stringly-typed `named("IoDispatcher")`, `named("DefaultDispatcher")`, `n
 
 ### Graphs & Binding Containers
 - **`SharedAppGraph` (`:app:shared`, `commonMain`):**
-  - `@BindingContainer` providers for `Json`, `TargetDatabase` / DAOs, `OfflineFirst*Repository`, `OpenMeteoWeatherDataSource`, `DefaultActiveSessionRepository`, `UserSettingsRepository`, dispatchers, and `@Inject` constructors on all domain use cases.
+  - Public entry-point interface exposing all 7 domain/preferences repositories, all 6 `:core:hardware-ports` interfaces, and all 58 domain/preferences use cases (`SetAppearancePreferenceUseCase` plus 57 `@Inject` `:core:domain` use cases), assembled on each platform from `@BindingContainer` providers (`CoroutinesBindings`, `DatabaseBindings`, `NetworkBindings`, `SharedAppearanceBindings`, plus `AndroidDataBindings` or `IosDataBindings`).
 - **`AndroidAppGraph` (`:app:androidApp`):**
   - `@DependencyGraph(AppScope::class)` created via `@DependencyGraph.Factory fun create(@Provides applicationContext: Context): AndroidAppGraph` inside `BallisticSpecApplication`.
   - Includes `:core:data` Android hardware `@BindingContainer` (`AndroidBlePeripheralDataSource`, `AndroidDeviceSensorDataSource`, `AndroidDocumentScannerEngine`, `AndroidImageFileRepository`, `AndroidImageAcquisitionRepository`, `TargetImageFileHelper`) and feature `ViewModel` bindings.
   - Exposes `val metroViewModelFactory: MetroViewModelFactory` (from `metrox-viewmodel-compose`) and service dependencies for `ShotTimerService`.
 - **`IosAppGraph` (`:app:shared`, `iosMain`):**
-  - `@DependencyGraph(AppScope::class)` created via `@DependencyGraph.Factory` accepting Swift/iOS implementations of `:core:hardware-ports` (`BlePeripheralRepository`, `DeviceSensorRepository`, `DocumentScannerEngine`, `ImageAcquisitionRepository`, `ImageFileRepository`, `ShotTimerController`).
-  - Exposes typed properties for all repositories, use cases, and `ActiveSessionRepository` consumed by Swift TCA `@Dependency` clients in Phase 3.
+  - Public entry-point interface extending `SharedAppGraph` with `suspend fun close()`, backed by internal `@DependencyGraph(AppScope::class)` (`MetroIosAppGraph`) and `IosAppGraphFactory.create(...)` accepting Swift/iOS implementations of `:core:hardware-ports` (`BlePeripheralRepository`, `DeviceSensorRepository`, `DocumentScannerEngine`, `ImageAcquisitionRepository`, `ImageFileRepository`, `ShotTimerController`).
+  - Exposes typed properties for all 7 repositories, 6 hardware ports, and 58 use cases consumed by Swift TCA `@Dependency` clients in Phase 3.
 
 ### ViewModels, `SavedStateHandle`, and `ShotTimerService`
 - Register ViewModels using `@ContributesIntoMap(AppScope::class)` + `@ViewModelKey(...)` (or `@AssistedInject` / `CreationExtras` factory where `TargetAnalysisViewModel` or route-parameter ViewModels require `SavedStateHandle`).
@@ -81,11 +94,11 @@ Replace stringly-typed `named("IoDispatcher")`, `named("DefaultDispatcher")`, `n
 
 ## 4. 4-PR Execution Sequence
 
-1. **P2.1 — Metro Setup, Qualifiers & Domain Bindings (Implemented):**
+1. **P2.1 — Metro Setup, Qualifiers & Domain Bindings (Merged in PR #24):**
    - Pinned Metro `1.6.1` in `libs.versions.toml` and verified Kotlin `2.4.21` compiler plugin compatibility on `:app:shared` and `:core:domain`.
    - Added `@IoDispatcher`, `@DefaultDispatcher`, `@ApplicationScope` qualifiers (`CoroutinesQualifiers.kt`), `@SingleIn(AppScope::class) @ContributesBinding(AppScope::class) @Inject` on `DefaultActiveSessionRepository`, and `@Inject` constructors on all 57 domain use cases (keeping Koin working in parallel via dual bindings), verified by `DomainMetroGraphTest`.
-2. **P2.2 — `:core:data` & `:app:shared` Metro Containers + `IosAppGraph`:**
-   - Add Metro `@BindingContainer` definitions for Room `TargetDatabase`, DAOs, `OpenMeteoWeatherDataSource`, `:core:data` Android adapters, and `IosAppGraph` (`iosMain`) + compile iOS `.klib`s.
+2. **P2.2 — `:core:data` & `:app:shared` Metro Containers + `IosAppGraph` (Implemented):**
+   - Added `CoroutinesBindings`, `DatabaseBindings`, `NetworkBindings`, `AndroidDataBindings`, `SharedAppGraph`, and `IosAppGraph` / `IosAppGraphFactory` (`iosMain`) while preserving Koin `DataModule.kt` in parallel, verified by `DatabaseBindingsMetroTest`, `NetworkBindingsMetroTest`, `AndroidDataMetroGraphTest`, `SharedAppGraphContractTest`, and iOS `.klib` cross-compilation (`compileKotlinIosArm64`, `compileKotlinIosSimulatorArm64`, `compileTestKotlinIosSimulatorArm64`).
 3. **P2.3 — Feature ViewModels, Compose Screens & `ShotTimerService`:**
    - Convert all 7 feature `*UseCases` / 11 ViewModels (`@ContributesIntoMap` + `@ViewModelKey`), handle `TargetAnalysisViewModel` `SavedStateHandle`, switch screens from `koinViewModel()` to `metroViewModel()`, and decouple `ShotTimerService` from `KoinComponent`.
 4. **P2.4 — Cutover, Test Migration & Koin Removal:**
@@ -108,3 +121,9 @@ Replace stringly-typed `named("IoDispatcher")`, `named("DefaultDispatcher")`, `n
 [^shared-appearance-graph]: [SharedAppearanceGraph.kt](../../app/shared/src/commonMain/kotlin/com/eli/ballisticspec/shared/SharedAppearanceGraph.kt).
 [^ios-appearance-settings]: [IosAppearanceSettings.kt](../../app/shared/src/iosMain/kotlin/com/eli/ballisticspec/shared/IosAppearanceSettings.kt).
 [^domain-qualifiers]: [CoroutinesQualifiers.kt](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/di/CoroutinesQualifiers.kt).
+[^coroutines-bindings]: [CoroutinesBindings.kt](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/di/CoroutinesBindings.kt).
+[^database-bindings]: [DatabaseBindings.kt](../../core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/di/DatabaseBindings.kt).
+[^network-bindings]: [NetworkBindings.kt](../../core/network/src/commonMain/kotlin/com/eli/ballisticspec/data/di/NetworkBindings.kt).
+[^android-data-bindings]: [AndroidDataBindings.kt](../../core/data/src/main/java/com/eli/ballisticspec/data/di/AndroidDataBindings.kt).
+[^shared-app-graph]: [SharedAppGraph.kt](../../app/shared/src/commonMain/kotlin/com/eli/ballisticspec/shared/SharedAppGraph.kt).
+[^ios-app-graph]: [IosAppGraph.kt](../../app/shared/src/iosMain/kotlin/com/eli/ballisticspec/shared/IosAppGraph.kt).

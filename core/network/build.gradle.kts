@@ -1,6 +1,7 @@
 plugins {
     id("bspec.kmp.library")
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.metro)
 }
 
 kotlin {
@@ -13,7 +14,7 @@ kotlin {
         commonMain.dependencies {
             api(libs.ktor.client.core)
             api(project(":core:domain"))
-            implementation(libs.kotlinx.serialization.json)
+            api(libs.kotlinx.serialization.json)
             implementation(libs.kotlinx.coroutines.core)
         }
         androidMain.dependencies {
