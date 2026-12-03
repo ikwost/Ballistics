@@ -327,12 +327,127 @@ public struct SectorClient: Sendable {
     public var observeSectorCount: @Sendable () -> AsyncStream<Int> = {
         AsyncStream { $0.finish() }
     }
+    public var observeSectorsWithStages: @Sendable () -> AsyncStream<[MatchSectorSnapshot]> = {
+        AsyncStream { $0.finish() }
+    }
+    public var createSector: @Sendable (_ name: String) async throws -> String
+    public var deleteSector: @Sendable (_ sectorId: String) async throws -> Void
+    public var createStage: @Sendable (
+        _ sectorId: String,
+        _ name: String,
+        _ timeLimitSeconds: Int,
+        _ description: String,
+        _ defaultCardName: String
+    ) async throws -> String
+    public var deleteStage: @Sendable (_ stageId: String) async throws -> Void
+    public var addTargetEntry: @Sendable (
+        _ cardId: String,
+        _ label: String,
+        _ distanceMeters: Float,
+        _ inclinationDegrees: Float,
+        _ azimuthDegrees: Float,
+        _ windSpeedMps: Float?,
+        _ windDirectionClock: Float?
+    ) async throws -> String
+    public var deleteTargetEntry: @Sendable (_ entryId: String) async throws -> Void
+    public var parseWindSpeed: @Sendable (_ rawText: String, _ unit: BallisticWindSpeedUnit) -> MatchWindParseResult = { raw, _ in
+        MatchWindParseResult(isValid: true, canonicalMps: nil, formattedDisplay: raw)
+    }
+    public var exportSectorCode: @Sendable (_ sectorId: String) async throws -> String
+    public var importSectorCode: @Sendable (_ encoded: String) async throws -> MatchImportSummary
 }
 
 extension SectorClient: TestDependencyKey {
     public static let testValue = Self()
     public static let previewValue = Self(
-        observeSectorCount: { AsyncStream { $0.finish() } }
+        observeSectorCount: { AsyncStream { $0.finish() } },
+        observeSectorsWithStages: { AsyncStream { $0.finish() } },
+        createSector: { _ in UUID().uuidString },
+        deleteSector: { _ in },
+        createStage: { _, _, _, _, _ in UUID().uuidString },
+        deleteStage: { _ in },
+        addTargetEntry: { _, _, _, _, _, _, _ in UUID().uuidString },
+        deleteTargetEntry: { _ in },
+        parseWindSpeed: { raw, _ in
+            guard !raw.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                return MatchWindParseResult(isValid: true, canonicalMps: nil, formattedDisplay: "")
+            }
+            if let val = Float(raw), val >= 0, val <= 50 {
+                return MatchWindParseResult(isValid: true, canonicalMps: val, formattedDisplay: raw)
+            }
+            return MatchWindParseResult(isValid: false, canonicalMps: nil, formattedDisplay: raw)
+        },
+        exportSectorCode: { _ in "BSPEC1:preview" },
+        importSectorCode: { _ in MatchImportSummary(sectorId: UUID().uuidString, sectorName: "Preview Match") }
+    )
+}
+
+@DependencyClient
+public struct SniperClient: Sendable {
+    public var reticleDefinitions: @Sendable () -> [ReticleDefinitionSnapshot] = { [.defaultMilDot] }
+    public var solveSolution: @Sendable (
+        _ target: SniperTargetRequest,
+        _ wind: SniperWindInput,
+        _ atmosphere: SniperAtmosphereSnapshot
+    ) async throws -> SniperSolutionSnapshot
+    public var runWez: @Sendable (
+        _ target: SniperTargetRequest,
+        _ wind: SniperWindInput,
+        _ atmosphere: SniperAtmosphereSnapshot,
+        _ parameters: WezRequestParameters
+    ) async throws -> WezSimulationSnapshot
+    public var runTruing: @Sendable (
+        _ targetDistanceMeters: Float,
+        _ observedElevationMil: Float,
+        _ isVelocityMode: Bool,
+        _ atmosphere: SniperAtmosphereSnapshot
+    ) async throws -> TruingResultSnapshot
+    public var fetchOnlineWeather: @Sendable (
+        _ latitude: Double,
+        _ longitude: Double
+    ) async throws -> SniperAtmosphereSnapshot
+    public var resolveDensityAltitude: @Sendable (
+        _ densityAltitudeMeters: Float,
+        _ temperatureCelsius: Float,
+        _ humidityPercent: Float
+    ) throws -> SniperAtmosphereSnapshot
+    public var observeSensors: @Sendable () -> AsyncStream<DeviceSensorReading> = {
+        AsyncStream { $0.finish() }
+    }
+    public var observeBleConnectionState: @Sendable () -> AsyncStream<BleConnectionStatus> = {
+        AsyncStream { $0.finish() }
+    }
+    public var observeBleLiveData: @Sendable () -> AsyncStream<BleReadingSnapshot?> = {
+        AsyncStream { $0.finish() }
+    }
+    public var startBleScan: @Sendable () -> AsyncStream<BleDeviceInfo> = {
+        AsyncStream { $0.finish() }
+    }
+    public var stopBleScan: @Sendable () -> Void = {}
+    public var connectBle: @Sendable (_ deviceAddress: String) -> Void = { _ in }
+    public var disconnectBle: @Sendable () -> Void = {}
+}
+
+extension SniperClient: TestDependencyKey {
+    public static let testValue = Self()
+    public static let previewValue = Self(
+        reticleDefinitions: { [.defaultMilDot] },
+        solveSolution: { _, _, _ in SniperSolutionSnapshot(elevationMil: 3.2, elevationMoa: 11.0, dialClicksElevation: 32, flightTimeSeconds: 0.65, remainingVelocityMps: 620, remainingVelocityFps: 2034, remainingVelocityMach: 1.82) },
+        runWez: { _, _, _, _ in WezSimulationSnapshot(hitsCount: 840, hitProbabilityPercent: 84.0, dangerSpaceMeters: 42.5, primaryMissFactor: "WIND", wilsonDisplayText: "84.0% (81.6%-86.1%)") },
+        runTruing: { _, elev, _, _ in
+            TruingResultSnapshot(originalVelocityFps: 2600, truedVelocityFps: 2640, originalVelocityMps: 792, truedVelocityMps: 805, originalBc: 0.496, truedBc: 0.496, simulatedElevationMil: elev, targetElevationMil: elev, isConverged: true)
+        },
+        fetchOnlineWeather: { _, _ in .seaLevel },
+        resolveDensityAltitude: { _, temp, hum in
+            SniperAtmosphereSnapshot(stationPressureHpa: 950, temperatureCelsius: temp, relativeHumidityPercent: hum)
+        },
+        observeSensors: { AsyncStream { $0.finish() } },
+        observeBleConnectionState: { AsyncStream { $0.finish() } },
+        observeBleLiveData: { AsyncStream { $0.finish() } },
+        startBleScan: { AsyncStream { $0.finish() } },
+        stopBleScan: {},
+        connectBle: { _ in },
+        disconnectBle: {}
     )
 }
 
@@ -479,6 +594,11 @@ public extension DependencyValues {
     var sectorClient: SectorClient {
         get { self[SectorClient.self] }
         set { self[SectorClient.self] = newValue }
+    }
+
+    var sniperClient: SniperClient {
+        get { self[SniperClient.self] }
+        set { self[SniperClient.self] = newValue }
     }
 
     var shotTimerClient: ShotTimerClient {

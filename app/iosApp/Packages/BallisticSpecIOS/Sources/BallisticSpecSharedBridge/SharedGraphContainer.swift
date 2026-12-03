@@ -11,14 +11,26 @@ import UIKit
 public final class SharedGraphContainer: @unchecked Sendable {
     public let graph: any IosAppGraph
     public let favoritesBridge: IosFavoritesBridge
+    public let matchBridge: IosMatchBridge
     public let settingsBridge: IosSettingsBridge
+    public let sniperBridge: IosSniperBridge
     public let trajectoryBridge: IosTrajectoryBridge
+    public let motionDriver: AppleMotionDriver?
+    public let bluetoothDriver: AppleBluetoothDriver?
 
     private init(graph: any IosAppGraph) {
         self.graph = graph
         self.favoritesBridge = IosFavoritesBridge(graph: graph)
+        self.matchBridge = IosMatchBridge(graph: graph)
         self.settingsBridge = IosSettingsBridge(graph: graph)
+        self.sniperBridge = IosSniperBridge(graph: graph)
         self.trajectoryBridge = IosTrajectoryBridge(graph: graph)
+        self.motionDriver = IosHostBootstrap.shared.asCoreMotionRepository(graph: graph).map {
+            AppleMotionDriver(repository: $0)
+        }
+        self.bluetoothDriver = IosHostBootstrap.shared.asCoreBluetoothRepository(graph: graph).map {
+            AppleBluetoothDriver(repository: $0)
+        }
     }
 
     public static func makeDefault() -> SharedGraphContainer {
@@ -38,6 +50,8 @@ public final class SharedGraphContainer: @unchecked Sendable {
     }
 
     public func close() async throws {
+        motionDriver?.stop()
+        sniperBridge.disconnectBle()
         try await graph.close()
     }
 
@@ -633,6 +647,242 @@ public final class SharedGraphContainer: @unchecked Sendable {
             imageUri: draft.imageUri
         )
     }
+
+    public static func mapSectorWithStages(
+        _ item: SectorWithStages,
+        matchBridge: IosMatchBridge
+    ) -> MatchSectorSnapshot {
+        MatchSectorSnapshot(
+            id: item.sector.id,
+            name: item.sector.name,
+            sortOrder: Int(item.sector.sortOrder),
+            stages: item.stages.map { swc in
+                MatchStageSnapshot(
+                    id: swc.stage.id,
+                    sectorId: swc.stage.sectorId,
+                    name: swc.stage.name,
+                    timeLimitSeconds: Int(swc.stage.timeLimitSeconds),
+                    description: matchBridge.stageDescription(stage: swc.stage),
+                    sortOrder: Int(swc.stage.sortOrder),
+                    cards: swc.cards.map { cwe in
+                        MatchTargetCardSnapshot(
+                            id: cwe.card.id,
+                            stageId: cwe.card.stageId,
+                            profileId: cwe.card.profileId,
+                            cardName: cwe.card.cardName,
+                            entries: cwe.entries.map { entry in
+                                MatchTargetEntrySnapshot(
+                                    id: entry.id,
+                                    cardId: entry.cardId,
+                                    label: entry.label,
+                                    distanceMeters: entry.distanceMeters,
+                                    inclinationDegrees: entry.inclinationDegrees,
+                                    azimuthDegrees: entry.azimuthDegrees,
+                                    windSpeedMps: entry.windSpeedMps?.floatValue,
+                                    windDirectionClock: entry.windDirectionClock?.floatValue,
+                                    targetWidthCm: entry.targetWidthCm,
+                                    targetHeightCm: entry.targetHeightCm,
+                                    targetShape: entry.targetShape,
+                                    sortOrder: Int(entry.sortOrder)
+                                )
+                            }
+                        )
+                    }
+                )
+            }
+        )
+    }
+
+    public static func mapReticleDefinition(_ def: ReticleDefinition) -> ReticleDefinitionSnapshot {
+        let isMoa: Bool
+        switch def.unit {
+        case .moa, .clicksMoa: isMoa = true
+        case .mil, .clicksMil: isMoa = false
+        }
+        let elements: [ReticleElementSnapshot] = def.elements.map { elem in
+            switch onEnum(of: elem) {
+            case let .line(line):
+                return .line(
+                    startXMil: line.startXMil,
+                    startYMil: line.startYMil,
+                    endXMil: line.endXMil,
+                    endYMil: line.endYMil,
+                    strokeWidth: line.strokeWidthDp
+                )
+            case let .dot(dot):
+                return .dot(
+                    xMil: dot.xMil,
+                    yMil: dot.yMil,
+                    radius: dot.radiusDp
+                )
+            case let .label(lbl):
+                return .label(
+                    text: lbl.text,
+                    xMil: lbl.xMil,
+                    yMil: lbl.yMil,
+                    fontSize: lbl.fontSizeSp
+                )
+            }
+        }
+        return ReticleDefinitionSnapshot(
+            id: def.id,
+            name: def.name,
+            isMoa: isMoa,
+            elements: elements
+        )
+    }
+
+    public static func mapSniperSolution(_ sol: SniperFiringSolution) -> SniperSolutionSnapshot {
+        let transonic: SniperTransonicState
+        switch sol.transonicState {
+        case .supersonic: transonic = .supersonic
+        case .transonic: transonic = .transonic
+        case .subsonic: transonic = .subsonic
+        }
+        let elevDir: SniperVerticalDirection = sol.dialDirectionElevation == .up ? .up : .down
+        let windDir: SniperHorizontalDirection = sol.dialDirectionWindage == .right ? .right : .left
+        return SniperSolutionSnapshot(
+            elevationMil: sol.elevationMil,
+            elevationMoa: sol.elevationMoa,
+            dialClicksElevation: Int(sol.dialClicksElevation),
+            linearDropCm: sol.linearDropCm,
+            linearDropInches: sol.linearDropInches,
+            windageMilAvg: sol.windageMilAvg,
+            windageMoaAvg: sol.windageMoaAvg,
+            dialClicksWindageAvg: Int(sol.dialClicksWindageAvg),
+            windageMilGust: sol.windageMilGust,
+            windageMoaGust: sol.windageMoaGust,
+            dialClicksWindageGust: Int(sol.dialClicksWindageGust),
+            flightTimeSeconds: sol.flightTimeSeconds,
+            remainingVelocityMps: sol.remainingVelocityMps,
+            remainingVelocityFps: sol.remainingVelocityFps,
+            remainingVelocityMach: sol.remainingVelocityMach,
+            kineticEnergyJoules: sol.kineticEnergyJoules,
+            kineticEnergyFtLbs: sol.kineticEnergyFtLbs,
+            transonicState: transonic,
+            spinDriftMil: sol.spinDriftMil,
+            coriolisHorizontalMil: sol.coriolisHorizontalMil,
+            aerodynamicJumpMil: sol.aerodynamicJumpMil,
+            movingTargetLeadMil: sol.movingTargetLeadMil,
+            dialDirectionElevation: elevDir,
+            dialDirectionWindage: windDir,
+            isMilOptic: sol.isMilOptic,
+            maxOrdinateMeters: sol.maxOrdinateMeters,
+            maxOrdinateInches: sol.maxOrdinateInches,
+            apexDistanceMeters: sol.apexDistanceMeters,
+            apexDistanceYards: sol.apexDistanceYards,
+            dangerSpaceMeters: sol.dangerSpaceMeters,
+            dangerSpaceYards: sol.dangerSpaceYards
+        )
+    }
+
+    public static func mapWezOutcome(_ outcome: IosWezOutcome) -> WezSimulationSnapshot {
+        let count = max(0, Int(outcome.impactCount))
+        var impacts: [WezImpactPoint] = []
+        impacts.reserveCapacity(count)
+        for index in 0..<count {
+            let idx = Int32(index)
+            impacts.append(
+                WezImpactPoint(
+                    index: index,
+                    xCm: outcome.impactXCmAt(index: idx),
+                    yCm: outcome.impactYCmAt(index: idx)
+                )
+            )
+        }
+        return WezSimulationSnapshot(
+            totalRounds: Int(outcome.totalRounds),
+            hitsCount: Int(outcome.hitsCount),
+            hitProbabilityPercent: outcome.hitProbabilityPercent,
+            dangerSpaceMeters: outcome.dangerSpaceMeters,
+            primaryMissFactor: outcome.primaryMissFactor,
+            wilsonDisplayText: outcome.wilsonInterval.displayText,
+            ellipse50: WezEllipseSnapshot(
+                semiMajorAxisCm: outcome.ellipse50.semiMajorAxisCm,
+                semiMinorAxisCm: outcome.ellipse50.semiMinorAxisCm,
+                tiltAngleDegrees: outcome.ellipse50.tiltAngleDegrees
+            ),
+            ellipse90: WezEllipseSnapshot(
+                semiMajorAxisCm: outcome.ellipse90.semiMajorAxisCm,
+                semiMinorAxisCm: outcome.ellipse90.semiMinorAxisCm,
+                tiltAngleDegrees: outcome.ellipse90.tiltAngleDegrees
+            ),
+            impacts: impacts
+        )
+    }
+
+    public static func mapAtmosphere(_ atm: AtmosphericConditions) -> SniperAtmosphereSnapshot {
+        SniperAtmosphereSnapshot(
+            stationPressureHpa: atm.stationPressureHpa,
+            temperatureCelsius: atm.temperatureCelsius,
+            relativeHumidityPercent: atm.relativeHumidityPercent,
+            densityAltitudeMeters: atm.densityAltitudeMeters,
+            speedOfSoundMps: atm.speedOfSoundMps
+        )
+    }
+
+    public static func mapTruingResult(_ res: TruingResult) -> TruingResultSnapshot {
+        TruingResultSnapshot(
+            originalVelocityFps: res.originalVelocityFps,
+            truedVelocityFps: res.truedVelocityFps,
+            originalVelocityMps: res.originalVelocityMps,
+            truedVelocityMps: res.truedVelocityMps,
+            originalBc: res.originalBc,
+            truedBc: res.truedBc,
+            simulatedElevationMil: res.simulatedElevationMil,
+            targetElevationMil: res.targetElevationMil,
+            isConverged: res.isConverged
+        )
+    }
+
+    public static func toSwiftWeatherError(_ error: DataError.Network) -> SniperWeatherErrorKind {
+        switch error {
+        case .noInternet: return .noInternet
+        case .timeout: return .timeout
+        case .serverError: return .serverError
+        case .unknown: return .unknown
+        }
+    }
+
+    public static func toSwiftDensityAltitudeError(_ reason: DensityAltitudeRejection) -> SniperDensityAltitudeErrorKind {
+        switch reason {
+        case .invalidInput: return .invalidInput
+        case .invalidHumidity: return .invalidHumidity
+        case .unsupportedCombination: return .unsupportedCombination
+        }
+    }
+
+    public static func mapSensorSnapshot(_ snap: DeviceSensorSnapshot) -> DeviceSensorReading {
+        DeviceSensorReading(
+            stationPressureHpa: snap.stationPressureHpa?.floatValue,
+            pitchInclineDegrees: snap.pitchInclineDegrees,
+            rollCantDegrees: snap.rollCantDegrees,
+            azimuthHeadingDegrees: snap.azimuthHeadingDegrees,
+            isBarometerAvailable: snap.isBarometerAvailable,
+            isOrientationAvailable: snap.isOrientationAvailable
+        )
+    }
+
+    public static func mapBleConnectionState(_ state: BleConnectionState) -> BleConnectionStatus {
+        switch state {
+        case .disconnected: return .disconnected
+        case .scanning: return .scanning
+        case .connecting: return .connecting
+        case .connected: return .connected
+        case .error: return .error
+        }
+    }
+
+    public static func mapBleData(_ data: BlePeripheralData) -> BleReadingSnapshot {
+        BleReadingSnapshot(
+            deviceName: data.deviceName,
+            stationPressureHpa: data.stationPressureHpa?.floatValue,
+            temperatureCelsius: data.temperatureCelsius?.floatValue,
+            humidityPercent: data.humidityPercent?.floatValue,
+            windSpeedMps: data.windSpeedMps?.floatValue,
+            targetRangeMeters: data.targetRangeMeters?.floatValue
+        )
+    }
 }
 
 public extension DependencyValues {
@@ -980,6 +1230,242 @@ public extension DependencyValues {
                         task.cancel()
                     }
                 }
+            },
+            observeSectorsWithStages: {
+                AsyncStream { continuation in
+                    let task = Task {
+                        for await items in container.matchBridge.observeSectorsWithStages() {
+                            continuation.yield(
+                                items.map { SharedGraphContainer.mapSectorWithStages($0, matchBridge: container.matchBridge) }
+                            )
+                        }
+                        continuation.finish()
+                    }
+                    continuation.onTermination = { _ in
+                        task.cancel()
+                    }
+                }
+            },
+            createSector: { name in
+                try await container.matchBridge.createSector(name: name)
+            },
+            deleteSector: { sectorId in
+                try await container.matchBridge.deleteSector(sectorId: sectorId)
+            },
+            createStage: { sectorId, name, timeLimitSeconds, description, defaultCardName in
+                try await container.matchBridge.createStageWithDefaultCard(
+                    sectorId: sectorId,
+                    name: name,
+                    timeLimitSeconds: Int32(clamping: timeLimitSeconds),
+                    description: description,
+                    defaultCardName: defaultCardName
+                )
+            },
+            deleteStage: { stageId in
+                try await container.matchBridge.deleteStage(stageId: stageId)
+            },
+            addTargetEntry: { cardId, label, distanceMeters, inclinationDegrees, azimuthDegrees, windSpeedMps, windDirectionClock in
+                try await container.matchBridge.addTargetEntry(
+                    cardId: cardId,
+                    label: label,
+                    distanceMeters: distanceMeters,
+                    inclinationDegrees: inclinationDegrees,
+                    azimuthDegrees: azimuthDegrees,
+                    hasWind: windSpeedMps != nil,
+                    windSpeedMps: windSpeedMps ?? 0,
+                    hasWindClock: windDirectionClock != nil,
+                    windDirectionClock: windDirectionClock ?? 3
+                )
+            },
+            deleteTargetEntry: { entryId in
+                try await container.matchBridge.deleteTargetEntry(entryId: entryId)
+            },
+            parseWindSpeed: { rawText, unit in
+                let outcome = container.matchBridge.parseMatchWindInput(
+                    rawText: rawText,
+                    unit: SharedGraphContainer.toKotlinWindSpeedUnit(unit)
+                )
+                return MatchWindParseResult(
+                    isValid: outcome.isValid,
+                    canonicalMps: outcome.hasCanonicalMps ? outcome.canonicalMps : nil,
+                    formattedDisplay: outcome.formattedDisplay
+                )
+            },
+            exportSectorCode: { sectorId in
+                let outcome = try await container.matchBridge.exportSectorCode(sectorId: sectorId)
+                switch onEnum(of: outcome) {
+                case let .success(success):
+                    return success.encoded
+                case let .failure(failure):
+                    throw MatchOperationError(message: failure.message)
+                }
+            },
+            importSectorCode: { encoded in
+                let outcome = try await container.matchBridge.importSectorCode(encoded: encoded)
+                switch onEnum(of: outcome) {
+                case let .success(success):
+                    return MatchImportSummary(sectorId: success.sectorId, sectorName: success.sectorName)
+                case let .failure(failure):
+                    throw MatchOperationError(message: failure.message)
+                }
+            }
+        )
+
+        sniperClient = SniperClient(
+            reticleDefinitions: {
+                container.sniperBridge.reticleDefinitions().map(SharedGraphContainer.mapReticleDefinition)
+            },
+            solveSolution: { target, wind, atmosphere in
+                let sol = try await container.sniperBridge.solveFiringSolution(
+                    distanceMeters: target.distanceMeters,
+                    lookAngleDegrees: target.lookAngleDegrees,
+                    cantAngleDegrees: target.cantAngleDegrees,
+                    azimuthHeadingDegrees: target.azimuthHeadingDegrees,
+                    targetSpeedMps: target.targetSpeedMps,
+                    windSpeedAverageMps: wind.speedAverageMps,
+                    windSpeedGustMps: wind.speedGustMps,
+                    windDirectionClockHour: wind.directionClockHour,
+                    stationPressureHpa: atmosphere.stationPressureHpa,
+                    temperatureCelsius: atmosphere.temperatureCelsius,
+                    relativeHumidityPercent: atmosphere.relativeHumidityPercent
+                )
+                return SharedGraphContainer.mapSniperSolution(sol)
+            },
+            runWez: { target, wind, atmosphere, parameters in
+                let outcome = try await container.sniperBridge.runWezForScenario(
+                    distanceMeters: target.distanceMeters,
+                    lookAngleDegrees: target.lookAngleDegrees,
+                    cantAngleDegrees: target.cantAngleDegrees,
+                    azimuthHeadingDegrees: target.azimuthHeadingDegrees,
+                    targetSpeedMps: target.targetSpeedMps,
+                    windSpeedAverageMps: wind.speedAverageMps,
+                    windSpeedGustMps: wind.speedGustMps,
+                    windDirectionClockHour: wind.directionClockHour,
+                    stationPressureHpa: atmosphere.stationPressureHpa,
+                    temperatureCelsius: atmosphere.temperatureCelsius,
+                    relativeHumidityPercent: atmosphere.relativeHumidityPercent,
+                    silhouetteName: parameters.silhouette.kotlinName,
+                    aspectAngleDegrees: parameters.aspectAngleDegrees,
+                    mvSdFps: parameters.mvSdFps,
+                    rangeErrorSdPercent: parameters.rangeErrorSdPercent,
+                    windSpeedSdMps: parameters.windSpeedSdMps,
+                    riflePrecisionMoa: parameters.riflePrecisionMoa,
+                    cantErrorSdDegrees: parameters.cantErrorSdDegrees,
+                    ballisticCoefficientSdPercent: parameters.bcSdPercent,
+                    aimingMethodIsDial: parameters.aimingMethodIsDial
+                )
+                return SharedGraphContainer.mapWezOutcome(outcome)
+            },
+            runTruing: { targetDistanceMeters, observedElevationMil, isVelocityMode, atmosphere in
+                let outcome = try await container.sniperBridge.runTrajectoryTruing(
+                    targetDistanceMeters: targetDistanceMeters,
+                    observedElevationMil: observedElevationMil,
+                    isVelocityMode: isVelocityMode,
+                    stationPressureHpa: atmosphere.stationPressureHpa,
+                    temperatureCelsius: atmosphere.temperatureCelsius,
+                    relativeHumidityPercent: atmosphere.relativeHumidityPercent
+                )
+                switch onEnum(of: outcome) {
+                case let .success(success):
+                    return SharedGraphContainer.mapTruingResult(success.result)
+                case let .failure(failure):
+                    throw MatchOperationError(message: failure.message)
+                }
+            },
+            fetchOnlineWeather: { latitude, longitude in
+                let outcome = try await container.sniperBridge.fetchOnlineWeather(
+                    latitude: latitude,
+                    longitude: longitude
+                )
+                switch onEnum(of: outcome) {
+                case let .success(success):
+                    return SharedGraphContainer.mapAtmosphere(success.atmosphere)
+                case let .failure(failure):
+                    throw SharedGraphContainer.toSwiftWeatherError(failure.error)
+                }
+            },
+            resolveDensityAltitude: { densityAltitudeMeters, temperatureCelsius, humidityPercent in
+                let outcome = container.sniperBridge.resolveDensityAltitudeInput(
+                    densityAltitudeMeters: densityAltitudeMeters,
+                    temperatureCelsius: temperatureCelsius,
+                    humidityPercent: humidityPercent
+                )
+                switch onEnum(of: outcome) {
+                case let .success(success):
+                    return SharedGraphContainer.mapAtmosphere(success.atmosphere)
+                case let .rejected(rejected):
+                    throw SharedGraphContainer.toSwiftDensityAltitudeError(rejected.reason)
+                }
+            },
+            observeSensors: {
+                AsyncStream { continuation in
+                    container.motionDriver?.start()
+                    let task = Task {
+                        for await snapshot in container.sniperBridge.observeDeviceSensors() {
+                            continuation.yield(SharedGraphContainer.mapSensorSnapshot(snapshot))
+                        }
+                        continuation.finish()
+                    }
+                    continuation.onTermination = { _ in
+                        task.cancel()
+                        container.motionDriver?.stop()
+                    }
+                }
+            },
+            observeBleConnectionState: {
+                AsyncStream { continuation in
+                    let task = Task {
+                        for await state in container.sniperBridge.observeBleConnectionState() {
+                            continuation.yield(SharedGraphContainer.mapBleConnectionState(state))
+                        }
+                        continuation.finish()
+                    }
+                    continuation.onTermination = { _ in
+                        task.cancel()
+                    }
+                }
+            },
+            observeBleLiveData: {
+                AsyncStream { continuation in
+                    let task = Task {
+                        for await data in container.sniperBridge.observeBleLiveData() {
+                            continuation.yield(data.map(SharedGraphContainer.mapBleData))
+                        }
+                        continuation.finish()
+                    }
+                    continuation.onTermination = { _ in
+                        task.cancel()
+                    }
+                }
+            },
+            startBleScan: {
+                AsyncStream { continuation in
+                    let task = Task {
+                        for await device in container.sniperBridge.startBleScan() {
+                            continuation.yield(
+                                BleDeviceInfo(
+                                    name: device.name,
+                                    address: device.address,
+                                    rssi: Int(device.rssi)
+                                )
+                            )
+                        }
+                        continuation.finish()
+                    }
+                    continuation.onTermination = { _ in
+                        task.cancel()
+                        container.sniperBridge.stopBleScan()
+                    }
+                }
+            },
+            stopBleScan: {
+                container.sniperBridge.stopBleScan()
+            },
+            connectBle: { deviceAddress in
+                container.sniperBridge.connectBle(deviceAddress: deviceAddress)
+            },
+            disconnectBle: {
+                container.sniperBridge.disconnectBle()
             }
         )
 

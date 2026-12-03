@@ -2,6 +2,8 @@ import BallisticSpecAppFeature
 import BallisticSpecClients
 import BallisticSpecDesignSystem
 import BallisticSpecHitFactorFeature
+import BallisticSpecMatchFeature
+import BallisticSpecSniperFeature
 import ComposableArchitecture
 import XCTest
 
@@ -223,5 +225,57 @@ final class AppFeatureTests: XCTestCase {
 
         await store.finish()
         XCTAssertEqual(recordedStates.value, [true, false, true])
+    }
+
+    func testMatchStageDelegateSwitchesToSniperModeAndLoadsTargets() async {
+        let solved = SniperSolutionSnapshot(
+            elevationMil: 4.5,
+            elevationMoa: 15.47,
+            dialClicksElevation: 45,
+            flightTimeSeconds: 0.92,
+            remainingVelocityMps: 560,
+            remainingVelocityFps: 1837,
+            remainingVelocityMach: 1.65
+        )
+        let entry = MatchTargetEntrySnapshot(
+            id: "entry-1",
+            cardId: "card-1",
+            label: "T1 Steel",
+            distanceMeters: 720,
+            inclinationDegrees: -3,
+            azimuthDegrees: 45,
+            windSpeedMps: 6.0,
+            windDirectionClock: 9
+        )
+        let payload = MatchStageHandoffPayload(stageName: "Stage 1", entries: [entry])
+
+        let store = TestStore(
+            initialState: AppFeature.State(selectedDestination: .matchManagement)
+        ) {
+            AppFeature()
+        } withDependencies: {
+            $0.sniperClient.solveSolution = { _, _, _ in solved }
+        }
+
+        await store.send(.match(.delegate(.loadStageIntoSniper(payload)))) {
+            $0.selectedDestination = .sniperMode
+        }
+        await store.receive(\.sniper.loadMatchStageTargets) {
+            $0.sniper.activeStageName = "Stage 1"
+            $0.sniper.stageTargets = [entry]
+            $0.sniper.activeStageTargetId = "entry-1"
+            $0.sniper.target.distanceMeters = 720
+            $0.sniper.target.lookAngleDegrees = -3
+            $0.sniper.target.azimuthHeadingDegrees = 45
+            $0.sniper.wind.speedAverageMps = 6.0
+            $0.sniper.wind.speedGustMps = 6.0 * 1.4
+            $0.sniper.wind.directionClockHour = 9
+            $0.sniper.isCalculatingSolution = true
+        }
+        await store.receive(\.sniper.solutionComputed) {
+            $0.sniper.isCalculatingSolution = false
+            $0.sniper.staleSolution = false
+            $0.sniper.solution = solved
+        }
     }
 }

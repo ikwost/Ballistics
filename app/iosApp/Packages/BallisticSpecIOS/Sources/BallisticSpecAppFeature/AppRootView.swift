@@ -4,7 +4,9 @@ import BallisticSpecDesignSystem
 import BallisticSpecFavoritesFeature
 import BallisticSpecHitFactorFeature
 import BallisticSpecLocalization
+import BallisticSpecMatchFeature
 import BallisticSpecSettingsFeature
+import BallisticSpecSniperFeature
 import ComposableArchitecture
 import SwiftUI
 
@@ -48,8 +50,12 @@ public struct AppRootView: View {
                     FavoritesView(store: store.scope(state: \.favorites, action: \.favorites))
                 case .hitFactor:
                     HitFactorView(store: store.scope(state: \.hitFactor, action: \.hitFactor))
+                case .matchManagement:
+                    MatchManagementView(store: store.scope(state: \.match, action: \.match))
                 case .settings:
                     SettingsView(store: store.scope(state: \.settings, action: \.settings))
+                case .sniperMode:
+                    SniperView(store: store.scope(state: \.sniper, action: \.sniper))
                 default:
                     DestinationShellView(store: store, locale: activeLocale)
                 }

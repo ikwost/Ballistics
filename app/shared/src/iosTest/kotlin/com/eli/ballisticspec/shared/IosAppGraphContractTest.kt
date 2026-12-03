@@ -22,8 +22,10 @@ import com.eli.ballisticspec.core.model.TimerOperatingMode
 import com.eli.ballisticspec.core.model.TimerState
 import com.eli.ballisticspec.core.model.TurretIncrement
 import com.eli.ballisticspec.core.model.VelocityUnit
+import com.eli.ballisticspec.core.model.WindSpeedUnit
 import com.eli.ballisticspec.domain.ble.BleConnectionState
 import com.eli.ballisticspec.domain.ble.BleDeviceScanResult
+import com.eli.ballisticspec.domain.ble.BleGattUuids
 import com.eli.ballisticspec.domain.ble.BlePeripheralData
 import com.eli.ballisticspec.domain.ble.BlePeripheralRepository
 import com.eli.ballisticspec.domain.repository.CameraTempImage
@@ -455,6 +457,149 @@ class IosAppGraphContractTest {
             // Deleting profile succeeds and removes it from favorites list
             assertTrue(favoritesBridge.deleteProfile(savedProfile.id).succeeded)
             assertTrue(favoritesBridge.observeFavorites().first().isEmpty())
+        } finally {
+            graph.close()
+        }
+    }
+
+    @Test
+    fun iosSensorsBleMatchExchangeAndSniperSolverContractsWorkEndToEnd() = runTest {
+        val tempRoot = NSTemporaryDirectory().trimEnd('/')
+        val suffix = Random.nextInt(100_000, 999_999)
+        val graph = IosHostBootstrap.createGraphForPaths(
+            databasePath = "$tempRoot/ios-sniper-match-$suffix.db",
+            userSettingsPath = "$tempRoot/ios-sniper-match-settings-$suffix.json",
+        )
+        val matchBridge = IosMatchBridge(graph)
+        val sniperBridge = IosSniperBridge(graph)
+        val motionRepo = IosHostBootstrap.asCoreMotionRepository(graph)
+        val bleRepo = IosHostBootstrap.asCoreBluetoothRepository(graph)
+
+        try {
+            assertNotNull(motionRepo)
+            assertNotNull(bleRepo)
+
+            motionRepo.publishReading(
+                hasPressure = true,
+                pressureHpa = 1005.5f,
+                pitchDegrees = 4.5f,
+                rollDegrees = -1.2f,
+                azimuthDegrees = 180f,
+                isBarometerAvailable = true,
+                isOrientationAvailable = true,
+            )
+            val sensorSnap = sniperBridge.observeDeviceSensors().first()
+            assertEquals(1005.5f, sensorSnap.stationPressureHpa)
+            assertEquals(4.5f, sensorSnap.pitchInclineDegrees)
+
+            // 1013.250 hPa = 1013250 = 0x000F75D2 -> little endian D2750F00
+            bleRepo.publishGattPayloadHex(
+                deviceName = "Kestrel 5700",
+                characteristicUuid = BleGattUuids.PRESSURE_CHARACTERISTIC,
+                hexPayload = "D2750F00",
+            )
+            val bleLive = sniperBridge.observeBleLiveData().first()
+            assertNotNull(bleLive)
+            assertEquals(1013.25f, bleLive.stationPressureHpa ?: 0f, 0.01f)
+
+            // Match CRUD + strict wind validation + BSPEC1 QR export/import
+            assertFalse(matchBridge.parseMatchWindInput("60", WindSpeedUnit.METERS_PER_SECOND).isValid)
+            val validWind = matchBridge.parseMatchWindInput("10", WindSpeedUnit.MILES_PER_HOUR)
+            assertTrue(validWind.isValid)
+            assertTrue(validWind.hasCanonicalMps)
+
+            val sectorId = matchBridge.createSector("PRS Finale")
+            val stageId = matchBridge.createStageWithDefaultCard(
+                sectorId = sectorId,
+                name = "Stage 1",
+                timeLimitSeconds = 90,
+                description = "Rooftop",
+                defaultCardName = "DOPE Card",
+            )
+            val sectors = matchBridge.observeSectorsWithStages().first()
+            val cardId = sectors.first().stages.first().cards.first().card.id
+            matchBridge.addTargetEntry(
+                cardId = cardId,
+                label = "T1",
+                distanceMeters = 500f,
+                inclinationDegrees = 2f,
+                azimuthDegrees = 90f,
+                hasWind = true,
+                windSpeedMps = validWind.canonicalMps,
+                hasWindClock = true,
+                windDirectionClock = 3f,
+            )
+
+            val exportOutcome = assertIs<IosMatchExportOutcome.Success>(matchBridge.exportSectorCode(sectorId))
+            assertTrue(exportOutcome.encoded.startsWith("BSPEC1:"))
+
+            matchBridge.deleteSector(sectorId)
+            assertTrue(matchBridge.observeSectorsWithStages().first().isEmpty())
+
+            val importOutcome = assertIs<IosMatchImportOutcome.Success>(matchBridge.importSectorCode(exportOutcome.encoded))
+            assertEquals("PRS Finale", importOutcome.sectorName)
+            assertEquals(1, matchBridge.observeSectorsWithStages().first().size)
+            matchBridge.deleteStage(stageId)
+
+            // Sniper solver + WEZ + DA inversion + Truing
+            assertEquals(4, sniperBridge.reticleDefinitions().size)
+            val solution = sniperBridge.solveFiringSolution(
+                distanceMeters = 500f,
+                lookAngleDegrees = 0f,
+                cantAngleDegrees = 0f,
+                azimuthHeadingDegrees = 90f,
+                targetSpeedMps = 0f,
+                windSpeedAverageMps = 4.47f,
+                windSpeedGustMps = 6.70f,
+                windDirectionClockHour = 3f,
+                stationPressureHpa = 1013.25f,
+                temperatureCelsius = 15f,
+                relativeHumidityPercent = 50f,
+            )
+            assertTrue(solution.elevationMil > 0f)
+            assertTrue(solution.flightTimeSeconds > 0f)
+
+            val wez = sniperBridge.runWezForScenario(
+                distanceMeters = 500f,
+                lookAngleDegrees = 0f,
+                cantAngleDegrees = 0f,
+                azimuthHeadingDegrees = 90f,
+                targetSpeedMps = 0f,
+                windSpeedAverageMps = 4.47f,
+                windSpeedGustMps = 6.70f,
+                windDirectionClockHour = 3f,
+                stationPressureHpa = 1013.25f,
+                temperatureCelsius = 15f,
+                relativeHumidityPercent = 50f,
+                silhouetteName = "IPSC_A_ZONE",
+                aspectAngleDegrees = 0f,
+                mvSdFps = 12f,
+                rangeErrorSdPercent = 1.5f,
+                windSpeedSdMps = 1.0f,
+                riflePrecisionMoa = 0.75f,
+                cantErrorSdDegrees = 0.5f,
+                ballisticCoefficientSdPercent = 1.0f,
+                aimingMethodIsDial = true,
+            )
+            assertEquals(1000, wez.totalRounds)
+            assertEquals(1000, wez.impactCount)
+
+            val daSuccess = assertIs<IosDensityAltitudeOutcome.Success>(
+                sniperBridge.resolveDensityAltitudeInput(1000f, 20f, 50f),
+            )
+            assertTrue(daSuccess.atmosphere.stationPressureHpa in 300f..1200f)
+
+            val truingSuccess = assertIs<IosTruingOutcome.Success>(
+                sniperBridge.runTrajectoryTruing(
+                    targetDistanceMeters = 450f,
+                    observedElevationMil = solution.elevationMil,
+                    isVelocityMode = true,
+                    stationPressureHpa = 1013.25f,
+                    temperatureCelsius = 15f,
+                    relativeHumidityPercent = 50f,
+                ),
+            )
+            assertTrue(truingSuccess.result.truedVelocityMps > 300f)
         } finally {
             graph.close()
         }

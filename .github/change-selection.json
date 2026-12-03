@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "comparison_base": "16c0d473a31745cec557fdb135ad0844eb42e2e6",
-  "review": "Phase 4 Wave 2A (PR #36): Implement real Apple Foundation IosImageFileRepository and IosImageAcquisitionRepository adapters + IosFavoritesBridge in :app:shared, build native SwiftUI + TCA BallisticSpecFavoritesFeature (list + ProfileEditorFeature with PhotosPicker, UIImagePickerController camera, Miller stability, U04 velocity toggle guard, and image retention), wire into AppFeature/AppRootView/SharedGraphContainer, add TestStore + SharedBridgeIntegrationTests + IosAppGraphContractTest coverage, and update data-layer & migration docs.",
+  "comparison_base": "cc81ec0600becd2dd79be737653ad64657267701",
+  "review": "Phase 4 Wave 2B (PR #37): Implement CoreMotion (IosCoreMotionSensorRepository / AppleMotionDriver) and CoreBluetooth (IosCoreBluetoothBleRepository / AppleBluetoothDriver routing GATT bytes to BleGattPacketParser) adapters + IosMatchBridge & IosSniperBridge in :app:shared, build native SwiftUI + TCA BallisticSpecMatchFeature and BallisticSpecSniperFeature (Canvas reticle, WEZ scatter plot, truing, DA, sensor/BLE HUD, countdown, APP-12 match-stage handoff), wire into AppFeature/AppRootView/SharedGraphContainer, expand TestStore/SharedBridgeIntegrationTests/IosAppGraphContractTest, and update data-layer/MVI/migration docs.",
   "groups": [
     {
       "paths": [
         "app/shared/**"
       ],
-      "reason": "Implement IosImageFileRepository & IosImageAcquisitionRepository (backup-excluded cache copy, external-delete confinement, source URI fallback), wire them into IosHostBootstrap, add IosFavoritesBridge, and expand IosAppGraphContractTest.",
+      "reason": "Implement IosCoreMotionSensorRepository and IosCoreBluetoothBleRepository, wire them into IosHostBootstrap, add IosMatchBridge and IosSniperBridge, and expand IosAppGraphContractTest.",
       "checks": [
         "manual-review",
         "docs",
@@ -15,7 +15,7 @@
         "contract-review"
       ],
       "application": {
-        "rationale": "Verify Kotlin/Native iOS compilation, Foundation image adapter behavior, and IosFavoritesBridge persistence/sync/stability contracts.",
+        "rationale": "Verify Kotlin/Native iOS compilation and CoreMotion, CoreBluetooth, Match Exchange, 3DOF Solver, WEZ Monte Carlo, Truing, and Density Altitude bridge contracts.",
         "named_tests": [
           "SharedAppGraphContractTest",
           "IosAppGraphContractTest"
@@ -31,7 +31,7 @@
       "paths": [
         "app/iosApp/**"
       ],
-      "reason": "Implement BallisticSpecFavoritesFeature (FavoritesFeature, FavoritesView, ProfileEditorFeature, ProfileEditorView), expand FavoritesModels/ProfileClient/SharedGraphContainer, wire into AppFeature/AppRootView, and add FavoritesFeatureTests + SharedBridgeIntegrationTests.",
+      "reason": "Implement BallisticSpecMatchFeature and BallisticSpecSniperFeature + AppleMotionDriver/AppleBluetoothDriver, wire into Package.swift/AppFeature/AppRootView/SharedGraphContainer, and add MatchManagementFeatureTests, SniperFeatureTests, AppFeatureTests, and SharedBridgeIntegrationTests.",
       "checks": [
         "manual-review",
         "docs",
@@ -39,9 +39,10 @@
         "contract-review"
       ],
       "application": {
-        "rationale": "Verify TCA TestStore profile CRUD/validation/retention tests and live SharedBridge Integration tests on macos-15 ios-gate.",
+        "rationale": "Verify TCA TestStore reducers, APP-12 Match->Sniper handoff, and live Sector/Sniper/Sensor/BLE SharedBridge integration on macos-15 ios-gate.",
         "named_tests": [
-          "FavoritesFeatureTests",
+          "MatchManagementFeatureTests",
+          "SniperFeatureTests",
           "AppFeatureTests",
           "SharedBridgeIntegrationTests"
         ],
@@ -56,7 +57,7 @@
       "paths": [
         "docs/**"
       ],
-      "reason": "Update docs/architecture/data-layer.md (reflecting live iOS image adapters + remaining stubs) and Phase 4 / master migration plan progress.",
+      "reason": "Update docs/architecture/data-layer.md, docs/architecture/mvi-architecture.md, and Phase 4 / master migration plan progress for Wave 2B adapters and bridges.",
       "checks": [
         "manual-review",
         "docs",
