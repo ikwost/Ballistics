@@ -492,11 +492,11 @@ class IosAppGraphContractTest {
             assertEquals(1005.5f, sensorSnap.stationPressureHpa)
             assertEquals(4.5f, sensorSnap.pitchInclineDegrees)
 
-            // 1013.250 hPa = 1013250 = 0x000F75D2 -> little endian D2750F00
+            // 1013.250 hPa = 1013250 = 0x000F7602 -> little endian 02760F00
             bleRepo.publishGattPayloadHex(
                 deviceName = "Kestrel 5700",
                 characteristicUuid = BleGattUuids.PRESSURE_CHARACTERISTIC,
-                hexPayload = "D2750F00",
+                hexPayload = "02760F00",
             )
             val bleLive = sniperBridge.observeBleLiveData().first()
             assertNotNull(bleLive)

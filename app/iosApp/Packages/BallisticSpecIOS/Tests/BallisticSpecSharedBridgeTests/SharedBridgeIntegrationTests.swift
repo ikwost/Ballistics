@@ -269,7 +269,12 @@ final class SharedBridgeIntegrationTests: XCTestCase {
         XCTAssertGreaterThan(wez.totalRounds, 0)
         XCTAssertFalse(wez.impacts.isEmpty)
 
-        let trued = try await sniperClient.runTruing(800, 6.5, true, .seaLevel)
+        let sol450 = try await sniperClient.solveSolution(
+            SniperTargetRequest(distanceMeters: 450, lookAngleDegrees: 0, cantAngleDegrees: 0, azimuthHeadingDegrees: 90, targetSpeedMps: 0),
+            windInput,
+            .seaLevel
+        )
+        let trued = try await sniperClient.runTruing(450, sol450.elevationMil, true, .seaLevel)
         XCTAssertTrue(trued.truedVelocityFps.isFinite)
 
         let daAtmo = try sniperClient.resolveDensityAltitude(1500, 20, 50)

@@ -900,10 +900,18 @@ sealed interface IosTruingOutcome {
     data class Failure(val message: String) : IosTruingOutcome
 }
 
+/** Top-level Swift-friendly SKIE weather error kinds mapped from [DataError.Network]. */
+enum class IosWeatherError {
+    NO_INTERNET,
+    TIMEOUT,
+    SERVER_ERROR,
+    UNKNOWN,
+}
+
 /** Swift-friendly SKIE sealed outcome for Open-Meteo atmospheric weather sync. */
 sealed interface IosWeatherOutcome {
     data class Success(val atmosphere: AtmosphericConditions) : IosWeatherOutcome
-    data class Failure(val error: DataError.Network) : IosWeatherOutcome
+    data class Failure(val error: IosWeatherError) : IosWeatherOutcome
 }
 
 /** Swift-friendly SKIE sealed outcome for Density Altitude inversion. */
@@ -1077,7 +1085,14 @@ class IosSniperBridge(private val graph: IosAppGraph) {
     suspend fun fetchOnlineWeather(latitude: Double, longitude: Double): IosWeatherOutcome =
         when (val result = graph.fetchOnlineAtmosphericDataUseCase(latitude, longitude)) {
             is Result.Success -> IosWeatherOutcome.Success(result.data)
-            is Result.Error -> IosWeatherOutcome.Failure(result.error)
+            is Result.Error -> IosWeatherOutcome.Failure(
+                when (result.error) {
+                    DataError.Network.NO_INTERNET -> IosWeatherError.NO_INTERNET
+                    DataError.Network.TIMEOUT -> IosWeatherError.TIMEOUT
+                    DataError.Network.SERVER_ERROR -> IosWeatherError.SERVER_ERROR
+                    DataError.Network.UNKNOWN -> IosWeatherError.UNKNOWN
+                },
+            )
         }
 
     fun resolveDensityAltitudeInput(

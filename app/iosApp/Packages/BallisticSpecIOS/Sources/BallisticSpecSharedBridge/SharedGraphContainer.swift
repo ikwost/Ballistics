@@ -835,7 +835,7 @@ public final class SharedGraphContainer: @unchecked Sendable {
         )
     }
 
-    public static func toSwiftWeatherError(_ error: DataError.Network) -> SniperWeatherErrorKind {
+    public static func toSwiftWeatherError(_ error: IosWeatherError) -> SniperWeatherErrorKind {
         switch error {
         case .noInternet: return .noInternet
         case .timeout: return .timeout
