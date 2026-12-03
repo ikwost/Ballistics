@@ -194,7 +194,7 @@ public struct TargetFeature {
                     for await user in settings.observeUserSettings() {
                         await send(
                             .settingsObserved(
-                                showImpactNumbers: user.showImpactNumbers,
+                                showImpactNumbers: user.showImpactNumbersOnCanvas,
                                 scaleUnit: user.scaleUnit,
                                 distanceUnit: user.distanceUnit
                             )
