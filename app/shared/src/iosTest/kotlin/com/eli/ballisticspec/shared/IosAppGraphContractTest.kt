@@ -737,7 +737,7 @@ class IosAppGraphContractTest {
                 pcm[i] = if (i % 2 == 0) 0.5f else -0.5f
             }
             timerController.feedPcmChunk(pcm, pcm.size, 48_000, clockNs)
-            val rmsLevel = timerBridge.liveRms().first()
+            val rmsLevel = timerBridge.liveRms().first { it.rms > 0f }
             assertTrue(rmsLevel.rms > 0f)
 
             timerBridge.stopTimerStage()

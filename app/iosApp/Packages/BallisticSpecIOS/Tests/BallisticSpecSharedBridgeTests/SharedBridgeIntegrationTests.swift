@@ -358,10 +358,15 @@ final class SharedBridgeIntegrationTests: XCTestCase {
         for i in 0..<1024 {
             pcm.set(index: Int32(i), value: i % 2 == 0 ? 0.5 : -0.5)
         }
-        var rmsIter = shotTimerClient.observeLiveRms().makeAsyncIterator()
         audioController.feedPcmChunk(samples: pcm, frameCount: 1024, sampleRate: 48_000, timestampNanos: 500_000_000)
-        let rmsVal = await rmsIter.next()
-        XCTAssertGreaterThan(rmsVal ?? 0, 0)
+        var observedRms: Float = 0
+        for await rms in shotTimerClient.observeLiveRms() {
+            if rms > 0 {
+                observedRms = rms
+                break
+            }
+        }
+        XCTAssertGreaterThan(observedRms, 0)
         shotTimerClient.stopStage()
         while let st = await stageIter.next() {
             if case .stopped = st { break }

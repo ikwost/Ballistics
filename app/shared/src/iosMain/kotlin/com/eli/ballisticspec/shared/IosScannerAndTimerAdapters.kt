@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import platform.Foundation.NSUUID
+import kotlin.math.sqrt
 import kotlin.time.TimeSource
 
 /**
@@ -97,7 +98,8 @@ class IosAvAudioShotTimerController : ShotTimerController {
 
     private val _timerState = MutableStateFlow<TimerState>(TimerState.Idle)
     override val timerState: StateFlow<TimerState> = _timerState.asStateFlow()
-    override val liveRmsFlow: Flow<Float> = detector.liveRmsFlow
+    private val _liveRms = MutableStateFlow(0f)
+    override val liveRmsFlow: Flow<Float> = _liveRms.asStateFlow()
 
     var onStartAudioCapture: (() -> Unit)? = null
     var onStopAudioCapture: (() -> Unit)? = null
@@ -215,6 +217,7 @@ class IosAvAudioShotTimerController : ShotTimerController {
     override fun resetTimerStage() {
         stopInternal(emitStopped = false)
         recordedShots.clear()
+        _liveRms.value = 0f
         _timerState.value = TimerState.Idle
     }
 
@@ -235,6 +238,7 @@ class IosAvAudioShotTimerController : ShotTimerController {
 
     override fun stopSensitivityMonitoring() {
         detector.reset()
+        _liveRms.value = 0f
         onStopAudioCapture?.invoke()
     }
 
@@ -250,6 +254,7 @@ class IosAvAudioShotTimerController : ShotTimerController {
     ) {
         if (frameCount <= 0 || sampleRate <= 0) return
         val boundedCount = minOf(frameCount, samples.size)
+        _liveRms.value = computeRms(samples, boundedCount)
         detector.processChunk(samples, boundedCount, timestampNanos, sampleRate)
     }
 
@@ -261,7 +266,18 @@ class IosAvAudioShotTimerController : ShotTimerController {
     ) {
         if (samples.isEmpty() || sampleRate <= 0) return
         val array = FloatArray(samples.size) { index -> samples[index] }
+        _liveRms.value = computeRms(array, array.size)
         detector.processChunk(array, array.size, timestampNanos, sampleRate)
+    }
+
+    private fun computeRms(samples: FloatArray, count: Int): Float {
+        if (count <= 0) return 0f
+        var sumSq = 0.0
+        for (i in 0 until count) {
+            val s = samples[i].toDouble()
+            if (s.isFinite()) sumSq += s * s
+        }
+        return sqrt(sumSq / count.toDouble()).toFloat()
     }
 
     fun close() {
@@ -312,6 +328,7 @@ class IosAvAudioShotTimerController : ShotTimerController {
         stageJob?.cancel()
         stageJob = null
         detector.reset()
+        _liveRms.value = 0f
         onStopAudioCapture?.invoke()
 
         val finalSplits = recordedShots.toList()
@@ -347,6 +364,7 @@ class IosAvAudioShotTimerController : ShotTimerController {
         stageJob?.cancel()
         stageJob = null
         detector.reset()
+        _liveRms.value = 0f
         onStopAudioCapture?.invoke()
     }
 }
