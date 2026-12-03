@@ -24,6 +24,7 @@ final class SniperFeatureTests: XCTestCase {
         let store = TestStore(initialState: SniperFeature.State()) {
             SniperFeature()
         } withDependencies: {
+            $0.settingsClient.observeUserSettings = { AsyncStream { $0.finish() } }
             $0.sniperClient.reticleDefinitions = { [.defaultMilDot] }
             $0.sniperClient.observeSensors = { sensorStream }
             $0.sniperClient.observeBleConnectionState = { bleConnStream }

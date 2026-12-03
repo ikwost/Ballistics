@@ -30,6 +30,7 @@ final class MatchManagementFeatureTests: XCTestCase {
         let store = TestStore(initialState: MatchManagementFeature.State()) {
             MatchManagementFeature()
         } withDependencies: {
+            $0.settingsClient.observeUserSettings = { AsyncStream { $0.finish() } }
             $0.sectorClient.observeSectorsWithStages = { stream }
             $0.sectorClient.createSector = { name in
                 createdSectors.withValue { $0.append(name) }
