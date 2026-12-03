@@ -8,6 +8,10 @@ import com.eli.ballisticspec.core.model.AppStartScreen
 import com.eli.ballisticspec.core.model.UserSettings
 import com.eli.ballisticspec.ui.navigation.AppDestinations
 import com.eli.ballisticspec.ui.navigation.toNavKey
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -15,6 +19,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.stateIn
 
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
 class MainActivityViewModel(
     useCases: MainActivityUseCases
 ) : ViewModel() {

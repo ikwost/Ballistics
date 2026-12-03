@@ -4,10 +4,15 @@ import com.eli.ballisticspec.domain.usecase.CalculateBallisticTrajectoryUseCase
 import com.eli.ballisticspec.domain.usecase.ObserveActiveCalibrationUseCase
 import com.eli.ballisticspec.domain.usecase.ObserveActiveProfileUseCase
 import com.eli.ballisticspec.domain.usecase.ObserveUserSettingsUseCase
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
 /**
  * Aggregates all Use Cases required by [BallisticTableViewModel].
  */
+@SingleIn(AppScope::class)
+@Inject
 data class BallisticUseCases(
     val calculateBallisticTrajectory: CalculateBallisticTrajectoryUseCase,
     val observeActiveProfile: ObserveActiveProfileUseCase,

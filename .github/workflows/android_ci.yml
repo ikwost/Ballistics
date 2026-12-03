@@ -164,7 +164,34 @@ jobs:
           :core:network:checkAndroidHostTestMetroHiddenDependencies
           :core:data:checkDebugMetroHiddenDependencies
           :core:data:checkReleaseMetroHiddenDependencies
-          :core:data:checkDebugUnitTestMetroHiddenDependencies --console=plain
+          :core:data:checkDebugUnitTestMetroHiddenDependencies
+          :core:ui:checkDebugMetroHiddenDependencies
+          :core:ui:checkReleaseMetroHiddenDependencies
+          :core:ui:checkDebugUnitTestMetroHiddenDependencies
+          :feature:ballistics:impl:checkDebugMetroHiddenDependencies
+          :feature:ballistics:impl:checkReleaseMetroHiddenDependencies
+          :feature:ballistics:impl:checkDebugUnitTestMetroHiddenDependencies
+          :feature:favorites:impl:checkDebugMetroHiddenDependencies
+          :feature:favorites:impl:checkReleaseMetroHiddenDependencies
+          :feature:favorites:impl:checkDebugUnitTestMetroHiddenDependencies
+          :feature:hitfactor:impl:checkDebugMetroHiddenDependencies
+          :feature:hitfactor:impl:checkReleaseMetroHiddenDependencies
+          :feature:hitfactor:impl:checkDebugUnitTestMetroHiddenDependencies
+          :feature:settings:impl:checkDebugMetroHiddenDependencies
+          :feature:settings:impl:checkReleaseMetroHiddenDependencies
+          :feature:settings:impl:checkDebugUnitTestMetroHiddenDependencies
+          :feature:shottimer:impl:checkDebugMetroHiddenDependencies
+          :feature:shottimer:impl:checkReleaseMetroHiddenDependencies
+          :feature:shottimer:impl:checkDebugUnitTestMetroHiddenDependencies
+          :feature:sniper:impl:checkDebugMetroHiddenDependencies
+          :feature:sniper:impl:checkReleaseMetroHiddenDependencies
+          :feature:sniper:impl:checkDebugUnitTestMetroHiddenDependencies
+          :feature:target:impl:checkDebugMetroHiddenDependencies
+          :feature:target:impl:checkReleaseMetroHiddenDependencies
+          :feature:target:impl:checkDebugUnitTestMetroHiddenDependencies
+          :app:androidApp:checkDebugMetroHiddenDependencies
+          :app:androidApp:checkReleaseMetroHiddenDependencies
+          :app:androidApp:checkDebugUnitTestMetroHiddenDependencies --console=plain
 
       - name: Cross-compile iOS klibs (no macOS link)
         if: steps.scope.outputs.run_android == 'true'
@@ -208,6 +235,7 @@ jobs:
             ':app:androidApp:testDebugUnitTest', '--rerun'
             '--tests', 'com.eli.ballisticspec.di.AppModuleKoinTest'
             '--tests', 'com.eli.ballisticspec.di.AppModuleRuntimeGraphTest'
+            '--tests', 'com.eli.ballisticspec.di.AndroidAppMetroGraphTest'
             '--tests', 'com.eli.ballisticspec.SettingsKoinWiringTest'
             '--tests', 'com.eli.ballisticspec.util.AllLanguagesStringParityTest'
             '--tests', 'com.eli.ballisticspec.ui.sniper.WezTranslatedSummaryRenderingTest'
@@ -378,7 +406,9 @@ jobs:
             @{ Module = ':core:database'; Class = 'com.eli.ballisticspec.data.di.DatabaseBindingsMetroTest' },
             @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.data.di.NetworkBindingsMetroTest' },
             @{ Module = ':core:data'; Class = 'com.eli.ballisticspec.data.di.AndroidDataMetroGraphTest' },
-            @{ Module = ':app:shared'; Class = 'com.eli.ballisticspec.shared.SharedAppGraphContractTest' }
+            @{ Module = ':app:shared'; Class = 'com.eli.ballisticspec.shared.SharedAppGraphContractTest' },
+            @{ Module = ':feature:shottimer:impl'; Class = 'com.eli.ballisticspec.shottimer.service.ShotTimerServiceMetroDependenciesTest' },
+            @{ Module = ':app:androidApp'; Class = 'com.eli.ballisticspec.di.AndroidAppMetroGraphTest' }
           )
           foreach ($suite in $suites) {
             ./scripts/agent/run_test.ps1 -Module $suite.Module -Class $suite.Class `

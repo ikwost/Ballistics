@@ -7,6 +7,10 @@ import com.eli.ballisticspec.core.model.ShotTimerSession
 import com.eli.ballisticspec.core.ui.AppSnackbar
 import com.eli.ballisticspec.core.ui.AppSnackbarManager
 import com.eli.ballisticspec.shottimer.ui.ShotTimerUseCases
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -25,6 +29,9 @@ sealed interface ShotTimerHistoryUiAction {
     data class DeleteSession(val sessionId: String) : ShotTimerHistoryUiAction
 }
 
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
 class ShotTimerHistoryViewModel(
     private val useCases: ShotTimerUseCases,
     private val appSnackbarManager: AppSnackbarManager

@@ -4,7 +4,9 @@ import android.os.Looper
 import kotlin.coroutines.EmptyCoroutineContext
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.CreationExtras
 import com.eli.ballisticspec.core.model.AnalysisMode
 import com.eli.ballisticspec.core.model.PointF
 import com.eli.ballisticspec.core.model.Result
@@ -13,9 +15,17 @@ import com.eli.ballisticspec.core.model.TargetCalibration
 import com.eli.ballisticspec.core.ui.AppSnackbar
 import com.eli.ballisticspec.core.ui.UiMessageManager
 import com.eli.ballisticspec.core.ui.UserMessage
+import com.eli.ballisticspec.domain.di.DefaultDispatcher
 import com.eli.ballisticspec.domain.usecase.ModeTransitionValidationResult
 import com.eli.ballisticspec.domain.mapper.withDisplayUnits
 import com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasStyling
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactory
+import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactoryKey
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
@@ -37,12 +47,23 @@ private data class ScannerMessagesSnapshot(
     val hasSavedProfiles: Boolean
 )
 
+@AssistedInject
 class TargetAnalysisViewModel(
     private val useCases: TargetUseCases,
     private val scannerManager: TargetScannerManager,
-    private val savedStateHandle: SavedStateHandle,
-    defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
+    @Assisted private val savedStateHandle: SavedStateHandle,
+    @DefaultDispatcher defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) : ViewModel() {
+
+    @AssistedFactory
+    @ViewModelAssistedFactoryKey(TargetAnalysisViewModel::class)
+    @ContributesIntoMap(AppScope::class)
+    fun interface Factory : ViewModelAssistedFactory {
+        override fun create(extras: CreationExtras): TargetAnalysisViewModel =
+            create(extras.createSavedStateHandle())
+
+        fun create(@Assisted savedStateHandle: SavedStateHandle): TargetAnalysisViewModel
+    }
 
     private val transientStateManager = TargetTransientStateManager(savedStateHandle)
     private val imageOwnership = TargetImageOperationOwnership()

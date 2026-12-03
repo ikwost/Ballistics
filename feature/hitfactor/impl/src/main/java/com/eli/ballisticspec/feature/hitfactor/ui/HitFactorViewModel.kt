@@ -3,6 +3,10 @@ package com.eli.ballisticspec.feature.hitfactor.ui
 import androidx.lifecycle.ViewModel
 import com.eli.ballisticspec.core.model.HitFactorScore
 import com.eli.ballisticspec.core.model.ScoringPowerFactor
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,6 +20,9 @@ private fun roundToTwoDecimals(value: Double): Double {
 
 private fun Int.incrementScoreCounter(): Int = if (this == Int.MAX_VALUE) this else this + 1
 
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
 class HitFactorViewModel(
     private val useCases: HitFactorUseCases
 ) : ViewModel() {

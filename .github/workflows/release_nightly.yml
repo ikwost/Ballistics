@@ -496,6 +496,20 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ./scripts/agent/verify_ci_host_reports.ps1 -Tasks ':app:androidApp:testDebugUnitTest' -StartedUtc $startedUtc
 
+      - name: Run and verify feature/app Metro graph and service provider host tests
+        if: (!cancelled())
+        shell: pwsh
+        run: |
+          $suites = @(
+            @{ Module = ':feature:shottimer:impl'; Class = 'com.eli.ballisticspec.shottimer.service.ShotTimerServiceMetroDependenciesTest' },
+            @{ Module = ':app:androidApp'; Class = 'com.eli.ballisticspec.di.AndroidAppMetroGraphTest' }
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module $suite.Module -Class $suite.Class `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
       - name: Upload app JUnit test reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

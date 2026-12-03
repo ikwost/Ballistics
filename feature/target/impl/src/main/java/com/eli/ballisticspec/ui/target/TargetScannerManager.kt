@@ -4,6 +4,7 @@ import com.eli.ballisticspec.core.model.PointF
 import com.eli.ballisticspec.domain.scanner.PerspectiveQuad
 import com.eli.ballisticspec.ui.target.util.TargetScannerQuadUtil
 import com.eli.ballisticspec.ui.target.util.UiPerspectiveQuad
+import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -20,6 +21,7 @@ data class TargetScannerState(
  * Pure Tier 1 UI StateHolder managing target document scanning touch handles,
  * perspective quad coordinates, and interactive crop state (100% pure Kotlin, zero Compose dependencies).
  */
+@Inject
 class TargetScannerManager {
 
     val scannerState: StateFlow<TargetScannerState>

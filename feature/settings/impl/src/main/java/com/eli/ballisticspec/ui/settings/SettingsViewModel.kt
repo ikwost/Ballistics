@@ -2,7 +2,9 @@ package com.eli.ballisticspec.ui.settings
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.CreationExtras
 import com.eli.ballisticspec.core.model.UserSettings
 import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.core.model.ThemeMode
@@ -15,6 +17,13 @@ import com.eli.ballisticspec.core.ui.serializedState
 import com.eli.ballisticspec.feature.settings.presentation.AppearanceActionHandler
 import com.eli.ballisticspec.feature.settings.presentation.AppearanceHandleOutcome
 import com.eli.ballisticspec.ui.settings.localization.AppearanceStringResolver
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactory
+import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactoryKey
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,11 +35,22 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+@AssistedInject
 class SettingsViewModel(
     private val useCases: SettingsUseCases,
     private val appearanceActionHandler: AppearanceActionHandler,
-    savedStateHandle: SavedStateHandle
+    @Assisted savedStateHandle: SavedStateHandle
 ) : ViewModel() {
+
+    @AssistedFactory
+    @ViewModelAssistedFactoryKey(SettingsViewModel::class)
+    @ContributesIntoMap(AppScope::class)
+    fun interface Factory : ViewModelAssistedFactory {
+        override fun create(extras: CreationExtras): SettingsViewModel =
+            create(extras.createSavedStateHandle())
+
+        fun create(@Assisted savedStateHandle: SavedStateHandle): SettingsViewModel
+    }
 
     internal var dialogState: SettingsDialogState by savedStateHandle.serializedState(DIALOG_STATE_KEY) {
         SettingsDialogState.None

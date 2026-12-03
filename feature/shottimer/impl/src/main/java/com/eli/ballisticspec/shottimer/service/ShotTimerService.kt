@@ -51,19 +51,30 @@ class ShotTimerService : Service(), KoinComponent {
     private var captureOwner: Any? = null
     private var captureRole = CaptureRole.NONE
     private var destroyed = false
+    private fun appDependenciesOrNull(): ShotTimerServiceDependencies? =
+        (application as? ShotTimerServiceDependenciesProvider)?.shotTimerServiceDependencies
+
     internal var snackbarManagerProvider: (() -> AppSnackbarManager)? = null
-    private val snackbarManager by lazy { snackbarManagerProvider?.invoke() ?: getKoin().get<AppSnackbarManager>() }
+    private val snackbarManager by lazy {
+        snackbarManagerProvider?.invoke()
+            ?: appDependenciesOrNull()?.appSnackbarManager
+            ?: getKoin().get<AppSnackbarManager>()
+    }
     private val buzzerPlayer by lazy { BuzzerPlayer(this) }
     internal var shotTimerRepositoryProvider: (() -> ShotTimerRepository)? = null
     private val shotTimerRepository: ShotTimerRepository by lazy {
-        shotTimerRepositoryProvider?.invoke() ?: getKoin().get()
+        shotTimerRepositoryProvider?.invoke()
+            ?: appDependenciesOrNull()?.shotTimerRepository
+            ?: getKoin().get()
     }
     private val draftOwnership by lazy { ShotTimerDraftOwnership.forRepository(shotTimerRepository) }
     private var currentDraftOwner: ShotTimerDraftOwnership.Owner? = null
 
     internal var calculateShotSplitsProvider: (() -> CalculateShotSplitsUseCase)? = null
     internal val calculateShotSplits: CalculateShotSplitsUseCase by lazy {
-        calculateShotSplitsProvider?.invoke() ?: getKoin().get()
+        calculateShotSplitsProvider?.invoke()
+            ?: appDependenciesOrNull()?.calculateShotSplitsUseCase
+            ?: getKoin().get()
     }
 
     val timerState: StateFlow<TimerState>
