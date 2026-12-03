@@ -6,7 +6,13 @@ try {
     $Output=$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Output)
     if (Test-Path -LiteralPath $Output) { throw 'Choose a new output path; existing evidence is preserved' }
     $documents=@(Get-ProjectDocuments $Root | Where-Object { $_.FullName -ne $Output })
-    $sdk=[regex]::Match((Read-AgentText (Join-Path $Root 'app/build.gradle.kts')), 'targetSdk\s*=\s*(\d+)').Groups[1].Value
+    $appBuild=Read-AgentText (Join-Path $Root 'app/build.gradle.kts')
+    $sdk=[regex]::Match($appBuild, 'targetSdk\s*=\s*(\d+)').Groups[1].Value
+    if (-not $sdk -and $appBuild -cmatch '(?m)^[ \t]*id\("bspec\.android\.application"\)') {
+        $catalog=Read-AgentText (Join-Path $Root 'gradle/libs.versions.toml')
+        $sdk=[regex]::Match($catalog, '(?m)^[ \t]*androidTargetSdk[ \t]*=[ \t]*"(\d+)"').Groups[1].Value
+        if (-not $sdk) { throw 'The Android application convention requires androidTargetSdk in the version catalog' }
+    }
     $parts=[System.Collections.Generic.List[string]]::new()
     $parts.Add('# BallisticSpec documentation audit dossier')
     $parts.Add('Generated: '+[DateTime]::UtcNow.ToString('o')+'; target SDK: '+$sdk+'; documents: '+$documents.Count)

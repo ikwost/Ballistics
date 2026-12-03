@@ -1,29 +1,33 @@
 {
   "schema": 1,
-  "comparison_base": "6b24d857b6fb4ca7f77a0e29ade60b2a09502f17",
-  "review": "Phase 0b PR 1 moves the shared Android and iOS target configuration into the KMP library convention. Test routing recognizes the convention and Android CI includes changes to build-logic. The candidate preserves module-specific settings, existing test and production dependencies, and Room schema v14.",
+  "comparison_base": "1a5de3f43d3d456208aee2295f0e169566898c04",
+  "review": "Phase 0b PR 2 adopts Android Gradle conventions in 20 Android-only modules. The conventions centralize toolchain settings, Compose compiler configuration and shared feature test dependencies. Modules keep their Compose BOM scopes and resource test opt-ins. The audit dossier reports the app target SDK from the catalog for convention builds.",
   "groups": [
     {
       "paths": [
-        "build-logic/**",
-        "settings.gradle.kts",
-        "gradle/libs.versions.toml",
-        "core/ballistics-math/build.gradle.kts",
-        "core/database/build.gradle.kts",
-        "core/domain/build.gradle.kts",
-        "core/hardware-ports/build.gradle.kts",
-        "core/localization/build.gradle.kts",
-        "core/model/build.gradle.kts",
-        "core/network/build.gradle.kts",
-        "core/preferences-data/build.gradle.kts",
-        "core/preferences-domain/build.gradle.kts",
-        "core/preferences-model/build.gradle.kts",
-        "core/units/build.gradle.kts",
-        "feature/hitfactor/domain/build.gradle.kts",
-        "feature/settings/presentation/build.gradle.kts",
-        "feature/shottimer/domain/build.gradle.kts"
+        "build-logic/convention/**",
+        "app/build.gradle.kts",
+        "core/common/build.gradle.kts",
+        "core/data/build.gradle.kts",
+        "core/designsystem/build.gradle.kts",
+        "core/navigation/build.gradle.kts",
+        "core/ui/build.gradle.kts",
+        "feature/ballistics/api/build.gradle.kts",
+        "feature/ballistics/impl/build.gradle.kts",
+        "feature/favorites/api/build.gradle.kts",
+        "feature/favorites/impl/build.gradle.kts",
+        "feature/hitfactor/api/build.gradle.kts",
+        "feature/hitfactor/impl/build.gradle.kts",
+        "feature/settings/api/build.gradle.kts",
+        "feature/settings/impl/build.gradle.kts",
+        "feature/shottimer/api/build.gradle.kts",
+        "feature/shottimer/impl/build.gradle.kts",
+        "feature/sniper/api/build.gradle.kts",
+        "feature/sniper/impl/build.gradle.kts",
+        "feature/target/api/build.gradle.kts",
+        "feature/target/impl/build.gradle.kts"
       ],
-      "reason": "Use the included build and root version catalog to centralize SDK 37.1, minimum SDK 26, Android JVM target 21 and both iOS targets for all 14 existing KMP libraries. Keep namespaces, source sets, host tests, Kotlin plugin options and Room KSP configuration in their modules.",
+      "reason": "Centralize SDK, Java, Kotlin, Compose and common feature test configuration. Preserve module ownership, Android UI, test-resource opt-ins, app identity, and per-module dependency scopes.",
       "checks": [
         "manual-review",
         "docs",
@@ -31,7 +35,7 @@
         "contract-review"
       ],
       "application": {
-        "rationale": "Validate both native platform targets, existing Android host test source layouts, Room schema stability and resolved dependency boundaries on Windows.",
+        "rationale": "Check native platform compilation, Gradle configuration-cache reuse, feature host-test classpaths, and the app's runtime graph under the conventions.",
         "named_tests": [
           "TargetDatabaseMigrationTest",
           "TargetDatabaseDriverModeTest",
@@ -40,44 +44,19 @@
           "AppModuleRuntimeGraphTest"
         ],
         "scenarios": [
-          "Run the Android app and unit test compile tasks and all three iOS library compile tasks twice. Confirm the second invocation reuses the configuration cache.",
-          "Compare raw hashes of Room schemas 9 through 14 with origin/master and run the production module-boundary gate.",
-          "Verify the two Room host suites, both core domain source layouts and the runtime DI graph with the named tests."
+          "Run the app and app test plus iOS library compilation twice and verify configuration-cache reuse.",
+          "Compile debug unit tests in all seven feature implementation modules.",
+          "Run the full production module-boundary gate and compare raw bytes of Room schemas 9 through 14 with origin/master."
         ]
       },
       "deadline": "local"
     },
     {
       "paths": [
-        ".github/workflows/android_ci.yml"
-      ],
-      "reason": "Include changes under build-logic in the Android CI scope so the existing compile and test gates cover convention changes.",
-      "checks": [
-        "manual-review",
-        "docs",
-        "contract-review"
-      ],
-      "deadline": "local"
-    },
-    {
-      "paths": [
-        "scripts/agent/common.ps1",
+        "scripts/agent/generate_audit_dossier.ps1",
         "scripts/agent/test_agent_tools.ps1"
       ],
-      "reason": "Keep Android host, Android instrumentation and iOS simulator test planning and nightly discovery compatible with the KMP convention and existing direct plugin declarations.",
-      "checks": [
-        "manual-review",
-        "docs",
-        "helpers",
-        "contract-review"
-      ],
-      "deadline": "local"
-    },
-    {
-      "paths": [
-        "scripts/agent/module_boundaries.init.gradle"
-      ],
-      "reason": "Run the existing module-boundary checks in the root app build when Gradle also loads the init script in the included convention build.",
+      "reason": "Keep the audit dossier target-SDK field accurate for the application convention and direct-build roots.",
       "checks": [
         "manual-review",
         "docs",
@@ -89,10 +68,9 @@
     {
       "paths": [
         "docs/migration/master-plan.md",
-        "docs/migration/phase-0a-ios-compilation-gate.md",
         "docs/migration/phase-0b-build-logic-conventions.md"
       ],
-      "reason": "Record the Phase 0a merge and the implemented KMP convention scope, selected tests, and remaining Android convention work.",
+      "reason": "Record the Phase 0b rollout and the effective settings and dependency scopes of the Android conventions.",
       "checks": [
         "manual-review",
         "docs",
@@ -104,7 +82,7 @@
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Record the Phase 0b PR 1 candidate scope and verification against master.",
+      "reason": "Record the Phase 0b PR 2 candidate scope and verification against master.",
       "checks": [
         "manual-review"
       ],

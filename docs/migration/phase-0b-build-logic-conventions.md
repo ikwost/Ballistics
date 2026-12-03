@@ -16,6 +16,8 @@ sources:
     resource: ../../app/build.gradle.kts
   - id: kmp-convention
     resource: ../../build-logic/convention/src/main/kotlin/bspec/buildlogic/KmpLibraryConventionPlugin.kt
+  - id: convention-build
+    resource: ../../build-logic/convention/build.gradle.kts
 status: draft
 ---
 
@@ -25,7 +27,7 @@ status: draft
 - **Depends On:** [Phase 0a](phase-0a-ios-compilation-gate.md)
 - **Host Requirement:** Windows / Linux (no macOS required)
 - **Estimated Scope:** 2 PRs (`chore/build-logic-kmp`, `chore/build-logic-android`)
-- **Progress:** PR 1 implements the KMP convention. PR 2 covers Android-only conventions.
+- **Progress:** The KMP convention merged in [PR #18](https://github.com/ikwost/Ballistics/pull/18). PR 2 implements the Android conventions.
 
 ## 1. Problem & Objective
 
@@ -44,7 +46,7 @@ androidTargetSdk = "37"
 javaToolchain = "21"
 ```
 
-The included build imports the root version catalog. The KMP convention compiles against the Android and Kotlin Gradle plugins on the root plugin classpath. The Compose compiler alias is available for PR 2.
+The included build imports the root version catalog. Its conventions compile against the Android, Kotlin, and Compose Gradle plugins on the root plugin classpath.[^convention-build]
 
 ## 3. Target `build-logic/` Convention Plugins
 
@@ -53,10 +55,12 @@ Wire `includeBuild("build-logic")` inside `pluginManagement` in [settings.gradle
 | Plugin ID | Class | Configures | Applied To |
 | :--- | :--- | :--- | :--- |
 | `bspec.kmp.library` | `KmpLibraryConventionPlugin` | `org.jetbrains.kotlin.multiplatform`, `com.android.kotlin.multiplatform.library`, compile SDK and minor level, minimum SDK and Android JVM target from `libs`, `iosArm64()`, `iosSimulatorArm64()` | 14 existing KMP modules + future `:app:shared` and KMP domain modules |
-| `bspec.android.library` | `AndroidLibraryConventionPlugin` | `com.android.library`, `compileSdk`/`minSdk` from `libs`, `JavaVersion.VERSION_21`, `JvmTarget.JVM_21`, `unitTests.isIncludeAndroidResources` option | `:core:common`, `:core:data`, `:core:navigation`, `:feature:*:api` |
-| `bspec.android.compose` | `AndroidComposeConventionPlugin` | `org.jetbrains.kotlin.plugin.compose`, `buildFeatures.compose = true`, `composeCompiler.stabilityConfigurationFiles` pointing to `core/designsystem/compose_stability.conf`, Compose BOM + tooling preview | `:core:designsystem`, `:core:ui`, `:feature:*:impl`, `:app` |
+| `bspec.android.library` | `AndroidLibraryConventionPlugin` | `com.android.library`, compile SDK and minor level, minimum SDK, and Java/Kotlin JVM target from `libs` | Android-only libraries |
+| `bspec.android.compose` | `AndroidComposeConventionPlugin` | `org.jetbrains.kotlin.plugin.compose`, `buildFeatures.compose = true`, `composeCompiler.stabilityConfigurationFiles` pointing to `core/designsystem/compose_stability.conf`, tooling preview | `:core:designsystem`, `:core:ui`, `:feature:*:impl`, `:app` |
 | `bspec.android.feature.impl` | `AndroidFeatureImplConventionPlugin` | Composes `bspec.android.library` + `bspec.android.compose` + common feature test dependencies (`junit`, `coroutines-test`, `turbine`, `mockk`) | All 7 `:feature:*:impl` modules |
-| `bspec.android.application` | `AndroidApplicationConventionPlugin` | `com.android.application`, `compileSdk`/`minSdk`/`targetSdk` from `libs`, `JavaVersion.VERSION_21`, `lint` baseline settings | `:app` (and `:app:androidApp` in Phase 1) |
+| `bspec.android.application` | `AndroidApplicationConventionPlugin` | `com.android.application`, shared SDK and Java/Kotlin JVM settings, target SDK from `libs`, and the app lint baseline settings | `:app` (and `:app:androidApp` in Phase 1) |
+
+Modules declare the Compose BOM locally to preserve where it is exported through `api`, where it is an implementation dependency, and where the app uses it for tests. Android unit-test resource opt-ins also stay in the modules that use them.
 
 ## 4. Optional `jvm()` Target Evaluation
 
@@ -73,6 +77,7 @@ A separate `jvm()` target could run some pure Kotlin tests independently of AGP,
 - **PR 2 (`chore/build-logic-android`):**
   1. Add `bspec.android.library`, `bspec.android.compose`, `bspec.android.feature.impl`, and `bspec.android.application`.
   2. Adopt them across the 20 Android-only modules, keeping [build.gradle.kts](../../build.gradle.kts) `subprojects { tasks.withType<Test>() ... }` intact (including `ciExcludeQuarantined` exclusions).[^root-build]
+  3. Read the app target SDK from the catalog when generating the audit dossier for a convention-based build.
 
 ## 6. Verification Gates
 
@@ -88,3 +93,4 @@ A separate `jvm()` target could run some pure Kotlin tests independently of AGP,
 [^libs-catalog]: [gradle/libs.versions.toml](../../gradle/libs.versions.toml).
 [^app-build]: [app/build.gradle.kts](../../app/build.gradle.kts).
 [^kmp-convention]: [KmpLibraryConventionPlugin](../../build-logic/convention/src/main/kotlin/bspec/buildlogic/KmpLibraryConventionPlugin.kt).
+[^convention-build]: [Convention build](../../build-logic/convention/build.gradle.kts).
