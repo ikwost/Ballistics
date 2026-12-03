@@ -14,6 +14,8 @@ sources:
     resource: ../../gradle/libs.versions.toml
   - id: app-build
     resource: ../../app/build.gradle.kts
+  - id: kmp-convention
+    resource: ../../build-logic/convention/src/main/kotlin/bspec/buildlogic/KmpLibraryConventionPlugin.kt
 status: draft
 ---
 
@@ -23,10 +25,11 @@ status: draft
 - **Depends On:** [Phase 0a](phase-0a-ios-compilation-gate.md)
 - **Host Requirement:** Windows / Linux (no macOS required)
 - **Estimated Scope:** 2 PRs (`chore/build-logic-kmp`, `chore/build-logic-android`)
+- **Progress:** PR 1 implements the KMP convention. PR 2 covers Android-only conventions.
 
 ## 1. Problem & Objective
 
-Every one of the 34 modules in [settings.gradle.kts](../../settings.gradle.kts) currently duplicates `compileSdk = 37 (minorApiLevel = 1)`, `minSdk = 26`, `JvmTarget.JVM_21`, iOS target declarations (`iosArm64()`, `iosSimulatorArm64()`), and Compose stability configuration.[^settings-gradle][^app-build] Centralizing these in a `build-logic/` composite build makes upcoming Phase 1–2 refactors (`:app:shared`, Metro compiler plugin, KMP domain modules) single-line plugin applications instead of 34-file edits.
+The 14 multiplatform libraries shared Android SDK 37.1, minimum SDK 26, Android JVM target 21, and the same two iOS targets. PR 1 centralizes these settings in the included `build-logic` build.[^settings-gradle][^kmp-convention] PR 2 covers the SDK, Java, and Compose settings that Android-only modules share.[^app-build]
 
 ## 2. Version Catalog Additions
 
@@ -41,7 +44,7 @@ androidTargetSdk = "37"
 javaToolchain = "21"
 ```
 
-Add `android-gradle-plugin`, `kotlin-gradle-plugin`, and `compose-compiler-gradle-plugin` (or `compileOnly` dependencies) inside `build-logic/convention/build.gradle.kts` referencing the root `gradle/libs.versions.toml` via `versionCatalogs.named("libs")`.
+The included build imports the root version catalog. The KMP convention compiles against the Android and Kotlin Gradle plugins on the root plugin classpath. The Compose compiler alias is available for PR 2.
 
 ## 3. Target `build-logic/` Convention Plugins
 
@@ -49,7 +52,7 @@ Wire `includeBuild("build-logic")` inside `pluginManagement` in [settings.gradle
 
 | Plugin ID | Class | Configures | Applied To |
 | :--- | :--- | :--- | :--- |
-| `bspec.kmp.library` | `KmpLibraryConventionPlugin` | `org.jetbrains.kotlin.multiplatform`, `com.android.kotlin.multiplatform.library`, `compileSdk`/`minSdk` from `libs`, `JvmTarget.JVM_21`, `iosArm64()`, `iosSimulatorArm64()`, `-Xexpect-actual-classes` (optional cleanup), `commonTest` baseline | 14 existing KMP modules + future `:app:shared` and KMP domain modules |
+| `bspec.kmp.library` | `KmpLibraryConventionPlugin` | `org.jetbrains.kotlin.multiplatform`, `com.android.kotlin.multiplatform.library`, compile SDK and minor level, minimum SDK and Android JVM target from `libs`, `iosArm64()`, `iosSimulatorArm64()` | 14 existing KMP modules + future `:app:shared` and KMP domain modules |
 | `bspec.android.library` | `AndroidLibraryConventionPlugin` | `com.android.library`, `compileSdk`/`minSdk` from `libs`, `JavaVersion.VERSION_21`, `JvmTarget.JVM_21`, `unitTests.isIncludeAndroidResources` option | `:core:common`, `:core:data`, `:core:navigation`, `:feature:*:api` |
 | `bspec.android.compose` | `AndroidComposeConventionPlugin` | `org.jetbrains.kotlin.plugin.compose`, `buildFeatures.compose = true`, `composeCompiler.stabilityConfigurationFiles` pointing to `core/designsystem/compose_stability.conf`, Compose BOM + tooling preview | `:core:designsystem`, `:core:ui`, `:feature:*:impl`, `:app` |
 | `bspec.android.feature.impl` | `AndroidFeatureImplConventionPlugin` | Composes `bspec.android.library` + `bspec.android.compose` + common feature test dependencies (`junit`, `coroutines-test`, `turbine`, `mockk`) | All 7 `:feature:*:impl` modules |
@@ -57,7 +60,7 @@ Wire `includeBuild("build-logic")` inside `pluginManagement` in [settings.gradle
 
 ## 4. Optional `jvm()` Target Evaluation
 
-During PR 1, evaluate adding `jvm()` to the pure Kotlin KMP modules (`:core:model`, `:core:units`, `:core:ballistics-math`, `:core:preferences-model`, `:core:localization`, `:feature:hitfactor:domain`). Adding `jvm()` enables fast `jvmTest` runs without Android Gradle variant overhead and guarantees zero accidental Android SDK leakage. Defer `jvm()` on `:core:database` and `:core:preferences-data` if SQLite/DataStore JVM drivers require extra test wiring.
+A separate `jvm()` target could run some pure Kotlin tests independently of AGP, but it would add a published variant and require its own dependency and test selection. PR 1 keeps the Android and iOS target set and uses the existing Android host tests.
 
 ## 5. Sub-PR Rollout Sequence
 
@@ -65,6 +68,8 @@ During PR 1, evaluate adding `jvm()` to the pure Kotlin KMP modules (`:core:mode
   1. Create `build-logic/settings.gradle.kts`, `build-logic/gradle.properties`, `build-logic/convention/build.gradle.kts`, and `KmpLibraryConventionPlugin`.
   2. Update `.github/workflows/android_ci.yml` path filter `PATTERN` to include `^build-logic/` so convention plugin changes always trigger CI.
   3. Adopt `bspec.kmp.library` across the 14 existing KMP modules (preserving module-specific `withHostTest {}`, `namespace`, Room KSP, and `kotlin.test` config).
+  4. Teach the test runner and nightly report discovery to recognize the convention for Android host and iOS simulator test routing.
+  5. Register module-boundary checks in the root app build so Gradle's included convention build can load the same init script.
 - **PR 2 (`chore/build-logic-android`):**
   1. Add `bspec.android.library`, `bspec.android.compose`, `bspec.android.feature.impl`, and `bspec.android.application`.
   2. Adopt them across the 20 Android-only modules, keeping [build.gradle.kts](../../build.gradle.kts) `subprojects { tasks.withType<Test>() ... }` intact (including `ciExcludeQuarantined` exclusions).[^root-build]
@@ -74,10 +79,12 @@ During PR 1, evaluate adding `jvm()` to the pure Kotlin KMP modules (`:core:mode
 - `& ./scripts/agent/verify_module_boundaries.ps1` (must pass both source and resolved variant graph checks).
 - `.\gradlew :app:compileDebugKotlin :app:compileDebugUnitTestKotlin compileKotlinIosArm64 compileKotlinIosSimulatorArm64 compileTestKotlinIosSimulatorArm64 --console=plain -q`.
 - Configuration cache smoke run: run the compile command twice to verify Gradle `9.9.2` configuration-cache compatibility for `build-logic/` plugins (avoid capturing `Project` references inside task `doLast` or `tasks.configureEach` closures).
-- Targeted `run_test.ps1` runs for `:core:database`, `:core:domain`, and `:app` (`AppModuleRuntimeGraphTest`), plus `verify_docs.ps1`, `doc-drift-audit`, and `check_change_selection.py`.
+- Targeted `run_test.ps1` runs for `:core:database` (`TargetDatabaseMigrationTest`, `TargetDatabaseDriverModeTest`), `:core:domain` (`PerspectiveQuadMathTest`, `DefaultActiveSessionRepositoryTest`), and `:app` (`AppModuleRuntimeGraphTest`).
+- Run the helper suite for test routing, plus `verify_docs.ps1`, `doc-drift-audit`, and `check_change_selection.py`.
 
 [^adr-011]: [ADR-011-kmp-shared-logic-native-ui.md](../architecture/ADR-011-kmp-shared-logic-native-ui.md).
 [^settings-gradle]: [settings.gradle.kts](../../settings.gradle.kts).
 [^root-build]: [build.gradle.kts](../../build.gradle.kts).
 [^libs-catalog]: [gradle/libs.versions.toml](../../gradle/libs.versions.toml).
 [^app-build]: [app/build.gradle.kts](../../app/build.gradle.kts).
+[^kmp-convention]: [KmpLibraryConventionPlugin](../../build-logic/convention/src/main/kotlin/bspec/buildlogic/KmpLibraryConventionPlugin.kt).

@@ -227,6 +227,18 @@ try {
     Assert-AgentCheck ($hostPlan.Task -eq ':core:preferences-model:testAndroidHostTest') 'Declared common test routes to the opted-in Android host'
     $applePlan=Get-AgentTestPlan $root ':core:preferences-model' $commonTest 'apple' -Device '11111111-2222-3333-4444-555555555555'
     Assert-AgentCheck ($applePlan.Task -eq ':core:preferences-model:iosSimulatorArm64Test' -and $applePlan.Arguments -contains '--device') 'Apple plan names the simulator target and device'
+    $fixtureConvention = 'plugins { id("bspec.kmp.library") }'
+    Assert-AgentCheck ((Get-AgentAndroidUnitTestTaskName ':fixture' "$fixtureConvention withHostTest {}") -eq 'testAndroidHostTest') 'Convention plugin routes opted-in Android host tests'
+    foreach ($buildWithoutConvention in @(
+        'plugins { id("bspec.kmp.library.extra") }'
+        "// $fixtureConvention"
+        "/*`n$fixtureConvention`n*/"
+    )) {
+        Assert-AgentCheck ((Get-AgentAndroidUnitTestTaskName ':fixture' $buildWithoutConvention) -eq 'testDebugUnitTest') 'Only an active, exact convention plugin ID changes the host task'
+    }
+    $missingHostOptIn = $false
+    try { $null = Get-AgentAndroidUnitTestTaskName ':fixture' $fixtureConvention } catch { $missingHostOptIn = $_.Exception.Message -like 'Android host tests are not enabled:*' }
+    Assert-AgentCheck $missingHostOptIn 'Convention plugin does not opt the module into Android host tests'
     $ballisticsTest = 'com.eli.ballisticspec.domain.test.TestResourceReaderContractTest'
     $ballisticsHostPlan=Get-AgentTestPlan $root ':core:ballistics-math' $ballisticsTest 'unit'
     Assert-AgentCheck ($ballisticsHostPlan.Task -eq ':core:ballistics-math:testAndroidHostTest') 'Declared ballistics-math common test routes to the Android host'

@@ -1,25 +1,12 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
-    alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.android.kotlin.multiplatform.library)
+    id("bspec.kmp.library")
 }
 
 kotlin {
     android {
         namespace = "com.eli.ballisticspec.core.preferences.domain"
-        compileSdk {
-            version = release(37) { minorApiLevel = 1 }
-        }
-        minSdk = 26
-        compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_21)
-        }
         withHostTest {}
     }
-
-    iosArm64()
-    iosSimulatorArm64()
 
     sourceSets {
         commonMain.dependencies {

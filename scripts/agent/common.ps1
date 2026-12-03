@@ -388,11 +388,16 @@ function Get-AgentTestFileIndex([string]$Root) {
     }
     return $index
 }
+function Test-AgentKmpLibraryConvention([string]$Build) {
+    $declarations = [regex]::Replace($Build, '(?s)/\*.*?\*/', '')
+    return $declarations -cmatch '(?m)^[ \t]*(?:plugins[ \t]*\{[ \t]*)?id\s*\(\s*"bspec\.kmp\.library"\s*\)'
+}
 function Get-AgentAndroidUnitTestTaskName([string]$Module, [string]$Build) {
-    if ($Build -notmatch 'libs\.plugins\.kotlin\.multiplatform|org\.jetbrains\.kotlin\.multiplatform') {
+    $convention = Test-AgentKmpLibraryConvention $Build
+    if (-not $convention -and $Build -notmatch 'libs\.plugins\.kotlin\.multiplatform|org\.jetbrains\.kotlin\.multiplatform') {
         return 'testDebugUnitTest'
     }
-    if ($Build -notmatch 'libs\.plugins\.android\.kotlin\.multiplatform\.library|com\.android\.kotlin\.multiplatform\.library' -or
+    if ((-not $convention -and $Build -notmatch 'libs\.plugins\.android\.kotlin\.multiplatform\.library|com\.android\.kotlin\.multiplatform\.library') -or
         $Build -notmatch '\bwithHostTest\s*[\{\(]') {
         throw "Android host tests are not enabled: $Module"
     }
@@ -454,8 +459,9 @@ function Get-AgentTestPlan([string]$Root, [string]$Module, [string]$TestClass, [
     $Module = $owners[0]
     $modulePath = Join-Path $Root $Module.TrimStart(':').Replace(':','/')
     $build = Read-AgentText (Join-Path $modulePath 'build.gradle.kts')
-    $kmp = $build -match 'libs\.plugins\.kotlin\.multiplatform|org\.jetbrains\.kotlin\.multiplatform'
-    $androidKmp = $build -match 'libs\.plugins\.android\.kotlin\.multiplatform\.library|com\.android\.kotlin\.multiplatform\.library'
+    $convention = Test-AgentKmpLibraryConvention $build
+    $kmp = $convention -or $build -match 'libs\.plugins\.kotlin\.multiplatform|org\.jetbrains\.kotlin\.multiplatform'
+    $androidKmp = $convention -or $build -match 'libs\.plugins\.android\.kotlin\.multiplatform\.library|com\.android\.kotlin\.multiplatform\.library'
     if (($candidates | Where-Object { $_.SourceSet -notin @('test','androidTest') }) -and -not $kmp) {
         throw "Multiplatform test roots require the Kotlin Multiplatform plugin: $Module"
     }
@@ -476,7 +482,7 @@ function Get-AgentTestPlan([string]$Root, [string]$Module, [string]$TestClass, [
             $reportFolder = "build/outputs/androidTest-results/connected/$variant"
         }
         'apple' {
-            if (-not $kmp -or $build -notmatch '\biosSimulatorArm64\s*\(') {
+            if (-not $kmp -or (-not $convention -and $build -notmatch '\biosSimulatorArm64\s*\(')) {
                 throw "Apple simulator tests are not configured: $Module"
             }
             if ($Device -notmatch '^[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$') {

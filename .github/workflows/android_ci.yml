@@ -43,7 +43,7 @@ jobs:
             echo "Skipping heavy Android CI on draft PR; runs automatically when marked ready for review."
             exit 0
           fi
-          PATTERN='^(app/|core/|feature/|shared/|packages/|build\.gradle\.kts$|settings\.gradle\.kts$|gradle\.properties$|gradle/|gradlew$|scripts/agent/(common|run_test|verify_ci_host_reports|verify_module_boundaries)\.ps1$|scripts/agent/(module_boundaries|test_reports)\.init\.gradle$|\.github/workflows/android_ci\.yml$)'
+          PATTERN='^(app/|core/|feature/|shared/|packages/|build-logic/|build\.gradle\.kts$|settings\.gradle\.kts$|gradle\.properties$|gradle/|gradlew$|scripts/agent/(common|run_test|verify_ci_host_reports|verify_module_boundaries)\.ps1$|scripts/agent/(module_boundaries|test_reports)\.init\.gradle$|\.github/workflows/android_ci\.yml$)'
           if [ "$EVENT_NAME" = "pull_request" ]; then
             DIFF_BASE="HEAD^1"
           elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
