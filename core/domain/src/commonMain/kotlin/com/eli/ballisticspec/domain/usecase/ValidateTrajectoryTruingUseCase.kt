@@ -23,6 +23,8 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
+import dev.zacsweers.metro.Inject
+import com.eli.ballisticspec.domain.di.DefaultDispatcher
 
 /**
  * Truing mode selecting whether to calibrate muzzle velocity or aerodynamic drag coefficient.
@@ -67,8 +69,9 @@ data class TruingResult(
  * Domain use case solving for calibrated true muzzle velocity or true BC
  * using numerical bisection root-finding against field target drops.
  */
+@Inject
 class ValidateTrajectoryTruingUseCase(
-    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
+    @DefaultDispatcher private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) {
     suspend operator fun invoke(input: TruingInput): TruingResult = withContext(defaultDispatcher) {
         val profile = input.profile

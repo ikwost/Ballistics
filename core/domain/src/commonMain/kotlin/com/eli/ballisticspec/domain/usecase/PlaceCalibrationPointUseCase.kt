@@ -3,11 +3,13 @@ package com.eli.ballisticspec.domain.usecase
 import com.eli.ballisticspec.core.model.PointF
 import com.eli.ballisticspec.core.model.TargetCalibration
 import kotlin.math.hypot
+import dev.zacsweers.metro.Inject
 
 /**
  * Domain Use Case encapsulating Euclidean distance-based placement and selection
  * for calibration reference pins (P1 / P2).
  */
+@Inject
 class PlaceCalibrationPointUseCase {
 
     /** Uses image-space distances for normalized coordinates and a positive finite image aspect ratio. */

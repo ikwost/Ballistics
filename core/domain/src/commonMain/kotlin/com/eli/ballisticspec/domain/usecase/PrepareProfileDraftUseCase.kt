@@ -19,6 +19,7 @@ import com.eli.ballisticspec.domain.mapper.applyToCalibration
 import com.eli.ballisticspec.domain.util.UnitConverterUtil
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import dev.zacsweers.metro.Inject
 
 data class ProfileDraftData(
     val profileTitle: String = "",
@@ -63,6 +64,7 @@ data class ResolvedProfileForm(
  * Domain Use Case encapsulating the resolution and initialization of profile form inputs
  * given optional saved draft data, an existing editing profile, active target calibration, and user settings.
  */
+@Inject
 class PrepareProfileDraftUseCase {
 
     operator fun invoke(

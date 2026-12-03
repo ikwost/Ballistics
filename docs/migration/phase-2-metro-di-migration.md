@@ -20,6 +20,8 @@ sources:
     resource: ../../app/shared/src/commonMain/kotlin/com/eli/ballisticspec/shared/SharedAppearanceGraph.kt
   - id: ios-appearance-settings
     resource: ../../app/shared/src/iosMain/kotlin/com/eli/ballisticspec/shared/IosAppearanceSettings.kt
+  - id: domain-qualifiers
+    resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/di/CoroutinesQualifiers.kt
 status: draft
 ---
 
@@ -51,7 +53,8 @@ Replace Koin `4.2.2` (`koin-compiler`, runtime reflection/service-locator module
 
 ### Toolchain & Dependencies ([libs.versions.toml](../../gradle/libs.versions.toml))[^libs-catalog]
 - Pinned `metro = "1.6.1"` (`dev.zacsweers.metro`) in `libs.versions.toml` and verified compatibility with Kotlin `2.4.21` (Android JVM, iOS `.klib` targets, and Gradle `9.9.2` configuration cache) on `:app:shared`.
-- `:app:shared` now wires `SharedAppearanceEntryPoint`, `SharedAppearanceBindings`, `SharedAppearanceGraph` (`commonMain`), `IosAppearanceBindings`, `IosAppearanceGraph`, and `IosAppearanceSettings` (`iosMain`) via Metro while `:app:androidApp`, `:core:data`, and `:feature:*:impl` retain Koin `4.2.2` until P2.1–P2.4 execute.[^shared-appearance-graph][^ios-appearance-settings]
+- `:app:shared` wires `SharedAppearanceEntryPoint`, `SharedAppearanceBindings`, `SharedAppearanceGraph` (`commonMain`), `IosAppearanceBindings`, `IosAppearanceGraph`, and `IosAppearanceSettings` (`iosMain`) via Metro (merged in PR #23, `26c5730d`).[^shared-appearance-graph][^ios-appearance-settings]
+- P2.1 is implemented on `:core:domain`: `CoroutinesQualifiers.kt` defines `@IoDispatcher`, `@DefaultDispatcher`, and `@ApplicationScope`; `DefaultActiveSessionRepository` is `@SingleIn(AppScope::class) @ContributesBinding(AppScope::class) @Inject`; all 57 injectable domain use cases carry `@Inject` and qualified dispatcher bindings (`DomainMetroGraphTest` verifies graph resolution and routing) while `:app:androidApp`, `:core:data`, and `:feature:*:impl` retain Koin `4.2.2` until P2.2–P2.4 execute.[^domain-qualifiers]
 - Add libraries `metrox-viewmodel-compose` and `metrox-android` when wiring Android ViewModels/services in P2.3, and add a convention option in `build-logic/` (`bspec.metro` or toggle inside `bspec.kmp.library` / `bspec.android.feature.impl`) so Metro compiler plugin configuration is uniform.
 
 ### Scopes & Typed Qualifiers (`:core:domain` or `:core:common`)
@@ -78,9 +81,9 @@ Replace stringly-typed `named("IoDispatcher")`, `named("DefaultDispatcher")`, `n
 
 ## 4. 4-PR Execution Sequence
 
-1. **P2.1 — Metro Setup, Qualifiers & Domain Bindings:**
-   - Pin Metro version in `libs.versions.toml`; verify Kotlin `2.4.21` compiler plugin compatibility on `:core:domain`.
-   - Introduce `@IoDispatcher`, `@DefaultDispatcher`, `@ApplicationScope` qualifiers and `@Inject` constructors on domain use cases and `DefaultActiveSessionRepository` (keeping Koin working in parallel via dual bindings).
+1. **P2.1 — Metro Setup, Qualifiers & Domain Bindings (Implemented):**
+   - Pinned Metro `1.6.1` in `libs.versions.toml` and verified Kotlin `2.4.21` compiler plugin compatibility on `:app:shared` and `:core:domain`.
+   - Added `@IoDispatcher`, `@DefaultDispatcher`, `@ApplicationScope` qualifiers (`CoroutinesQualifiers.kt`), `@SingleIn(AppScope::class) @ContributesBinding(AppScope::class) @Inject` on `DefaultActiveSessionRepository`, and `@Inject` constructors on all 57 domain use cases (keeping Koin working in parallel via dual bindings), verified by `DomainMetroGraphTest`.
 2. **P2.2 — `:core:data` & `:app:shared` Metro Containers + `IosAppGraph`:**
    - Add Metro `@BindingContainer` definitions for Room `TargetDatabase`, DAOs, `OpenMeteoWeatherDataSource`, `:core:data` Android adapters, and `IosAppGraph` (`iosMain`) + compile iOS `.klib`s.
 3. **P2.3 — Feature ViewModels, Compose Screens & `ShotTimerService`:**
@@ -104,3 +107,4 @@ Replace stringly-typed `named("IoDispatcher")`, `named("DefaultDispatcher")`, `n
 [^app-class]: [BallisticSpecApplication.kt](../../app/androidApp/src/main/java/com/eli/ballisticspec/BallisticSpecApplication.kt).
 [^shared-appearance-graph]: [SharedAppearanceGraph.kt](../../app/shared/src/commonMain/kotlin/com/eli/ballisticspec/shared/SharedAppearanceGraph.kt).
 [^ios-appearance-settings]: [IosAppearanceSettings.kt](../../app/shared/src/iosMain/kotlin/com/eli/ballisticspec/shared/IosAppearanceSettings.kt).
+[^domain-qualifiers]: [CoroutinesQualifiers.kt](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/di/CoroutinesQualifiers.kt).

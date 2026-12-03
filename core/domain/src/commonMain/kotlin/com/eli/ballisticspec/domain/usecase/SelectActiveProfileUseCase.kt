@@ -12,11 +12,13 @@ import com.eli.ballisticspec.domain.repository.UserSettingsRepository
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
+import dev.zacsweers.metro.Inject
 
 /**
  * Domain Use Case to set a shooting profile as the active selection for target analysis sessions,
  * synchronizing its configuration to [TargetRepository], [ActiveSessionRepository], and [UserSettingsRepository].
  */
+@Inject
 class SelectActiveProfileUseCase(
     private val repository: TargetRepository,
     private val userSettingsRepository: UserSettingsRepository,

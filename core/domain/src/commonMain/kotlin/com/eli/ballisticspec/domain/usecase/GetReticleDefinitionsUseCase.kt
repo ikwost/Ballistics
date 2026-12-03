@@ -4,10 +4,12 @@ import com.eli.ballisticspec.core.model.AngularCorrectionUnit
 import com.eli.ballisticspec.core.model.ReticleDefinition
 import com.eli.ballisticspec.core.model.ReticleElement
 import com.eli.ballisticspec.core.model.ReticleType
+import dev.zacsweers.metro.Inject
 
 /**
  * Returns available First Focal Plane (FFP) mathematical vector reticle definitions.
  */
+@Inject
 class GetReticleDefinitionsUseCase {
 
     operator fun invoke(): List<ReticleDefinition> {

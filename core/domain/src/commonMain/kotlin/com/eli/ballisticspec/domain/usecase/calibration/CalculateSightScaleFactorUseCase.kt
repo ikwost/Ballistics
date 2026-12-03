@@ -2,6 +2,7 @@ package com.eli.ballisticspec.domain.usecase.calibration
 
 import kotlin.math.PI
 import kotlin.math.tan
+import dev.zacsweers.metro.Inject
 
 data class TallTargetTestInput(
     val targetDistanceMeters: Double,
@@ -20,6 +21,7 @@ data class SightScaleFactorResult(
  * Calculates unit-agnostic Sight Scale Factor (SSF) and True Click Value (TCV)
  * from tall-target scope tracking test results.
  */
+@Inject
 class CalculateSightScaleFactorUseCase {
     operator fun invoke(input: TallTargetTestInput): SightScaleFactorResult {
         require(input.targetDistanceMeters.isFinite() && input.targetDistanceMeters > 0.0) { "Target distance must be positive" }

@@ -6,13 +6,16 @@ import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.domain.repository.WeatherRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
+import dev.zacsweers.metro.Inject
+import com.eli.ballisticspec.domain.di.IoDispatcher
 
 /**
  * Opportunistically fetches current atmospheric conditions via WeatherRepository.
  */
+@Inject
 class FetchOnlineAtmosphericDataUseCase(
     private val weatherRepository: WeatherRepository,
-    private val ioDispatcher: CoroutineDispatcher = portableIoDispatcher
+    @IoDispatcher private val ioDispatcher: CoroutineDispatcher = portableIoDispatcher
 ) {
     suspend operator fun invoke(
         latitude: Double,

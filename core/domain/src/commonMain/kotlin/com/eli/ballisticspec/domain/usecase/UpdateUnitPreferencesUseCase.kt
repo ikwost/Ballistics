@@ -14,11 +14,13 @@ import com.eli.ballisticspec.domain.repository.UserSettingsRepository
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.CancellationException
+import dev.zacsweers.metro.Inject
 
 /**
  * Sequentially synchronizes unit preferences across
  * [UserSettingsRepository], [ActiveSessionRepository], and [TargetRepository].
  */
+@Inject
 class UpdateUnitPreferencesUseCase(
     private val userSettingsRepository: UserSettingsRepository,
     private val activeSessionRepository: ActiveSessionRepository,

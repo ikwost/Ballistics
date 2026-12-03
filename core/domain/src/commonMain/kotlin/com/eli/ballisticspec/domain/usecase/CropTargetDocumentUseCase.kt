@@ -6,15 +6,18 @@ import com.eli.ballisticspec.domain.scanner.DocumentScannerEngine
 import com.eli.ballisticspec.domain.scanner.PerspectiveQuad
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
+import dev.zacsweers.metro.Inject
+import com.eli.ballisticspec.domain.di.IoDispatcher
 
 /**
  * Domain Use Case to execute document scanner perspective cropping on a target paper image.
  * The production scanner engine performs IO and rendering on its own dispatchers.
  * Returning directly preserves its ownership of an output URI through final delivery.
  */
+@Inject
 class CropTargetDocumentUseCase(
     private val scannerEngine: DocumentScannerEngine,
-    @Suppress("UNUSED_PARAMETER") ioDispatcher: CoroutineDispatcher
+    @Suppress("UNUSED_PARAMETER") @IoDispatcher ioDispatcher: CoroutineDispatcher
 ) {
     suspend operator fun invoke(
         sourceImageUri: String,

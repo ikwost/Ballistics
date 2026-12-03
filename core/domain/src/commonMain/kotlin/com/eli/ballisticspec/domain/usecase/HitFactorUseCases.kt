@@ -2,6 +2,7 @@ package com.eli.ballisticspec.domain.usecase
 
 import com.eli.ballisticspec.core.model.HitFactorScore
 import com.eli.ballisticspec.core.model.ScoringPowerFactor
+import dev.zacsweers.metro.Inject
 
 data class TacticalBreakEvenAnalysis(
     val hitFactor: Double,
@@ -12,6 +13,7 @@ data class TacticalBreakEvenAnalysis(
     val majorVsMinorDeltaHitFactor: Double
 )
 
+@Inject
 class CalculateHitFactorUseCase {
     operator fun invoke(
         powerFactor: ScoringPowerFactor = ScoringPowerFactor.MINOR,
@@ -36,6 +38,7 @@ class CalculateHitFactorUseCase {
     }
 }
 
+@Inject
 class CalculateTacticalBreakEvenUseCase {
     operator fun invoke(score: HitFactorScore): TacticalBreakEvenAnalysis {
         val currentHf = score.hitFactor
