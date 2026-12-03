@@ -19,8 +19,9 @@ status: draft
 
 - **Parent Plan:** [Master Migration Plan](master-plan.md)
 - **Depends On:** [Phase 2](phase-2-metro-di-migration.md)
-- **Host Requirement:** **macOS** (Xcode, Swift Package Manager, `xcodebuild`, iOS Simulator, `macos-latest` CI)
+- **Host Requirement:** **macOS** (Xcode, Swift Package Manager, `xcodebuild`, iOS Simulator, `macos-15` CI)
 - **Estimated Scope:** 2–3 PRs
+- **Progress:** Slice P3.1 configures Touchlab SKIE `0.10.16` + `XCFramework("Shared")` on `:app:shared`, adds `IosHostBridge.kt` (`IosHostBootstrap`, `IosSettingsBridge`, `IosTrajectoryBridge`), scaffolds `app/iosApp` (XcodeGen `project.yml`, `Info.plist`, `PrivacyInfo.xcprivacy`, `BallisticSpecIOS` TCA Swift Package with `@Dependency` clients and `AppFeature`), and adds the path-scoped `macos-15` `ios-gate` CI workflow ([ios_ci.yml](../../.github/workflows/ios_ci.yml)). Slice P3.2 (`Localizable.xcstrings` generation and Android↔iOS string parity) completes Phase 3.
 
 ## 1. Objective
 

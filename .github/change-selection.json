@@ -1,47 +1,60 @@
 {
   "schema": 1,
-  "comparison_base": "3a546cf4fabe6477f7c1224f67b92c5c4f0d8f0e",
-  "review": "Option 2 Slice O2.4: Add bspec.metro (MetroConventionPlugin) in build-logic/convention, fold bspec.metro and metrox-viewmodel dependencies into bspec.android.feature.impl, adopt bspec.metro across all 7 non-feature Metro modules while removing redundant Metro/metrox declarations from all 7 :feature:*:impl build scripts, and finalize Windows/Linux Option 2 status across docs/migration (phase-0b, phase-1, phase-2, and master-plan.md).",
+  "comparison_base": "4135bf3d44f2a2d786fa3dee079afaec81214c59",
+  "review": "Phase 3 Slice P3.1: Configure Touchlab SKIE 0.10.16 and XCFramework(\"Shared\") on :app:shared, add IosHostBridge.kt (IosHostBootstrap, IosSettingsBridge, IosTrajectoryBridge, and Phase 3 stub hardware ports) in iosMain, scaffold the native SwiftUI + TCA app/iosApp host and BallisticSpecIOS Swift Package, add the path-scoped macos-15 ios-gate GitHub Actions workflow (.github/workflows/ios_ci.yml), and synchronize migration and OKF architecture docs.",
   "groups": [
     {
       "paths": [
-        "build-logic/**",
-        "app/*/build.gradle.kts",
-        "core/*/build.gradle.kts",
-        "feature/*/*/build.gradle.kts"
+        ".gitignore",
+        "build.gradle.kts",
+        "gradle/libs.versions.toml",
+        "app/shared/**",
+        "app/iosApp/**"
       ],
-      "reason": "Introduce bspec.metro (MetroConventionPlugin), include it plus metrox-viewmodel/compose in bspec.android.feature.impl, and adopt the convention plugin cleanly across all 14 Metro-enabled modules.",
+      "reason": "Enable Touchlab SKIE 0.10.16 XCFramework export on :app:shared, add IosHostBridge.kt + iosTest contract coverage, and scaffold the native SwiftUI + TCA app/iosApp host and BallisticSpecIOS package.",
       "checks": [
         "manual-review",
         "docs",
-        "helpers",
         "application-selection",
         "contract-review"
       ],
       "application": {
-        "rationale": "Verify Metro DI plugin application, configuration-cache reuse across double-pass Android + iOS .klib compilation and check*MetroHiddenDependencies tasks, module boundaries, and Metro/runtime dependency graph unit tests.",
+        "rationale": "Verify SKIE 0.10.16 compatibility with Kotlin 2.4.21 and Gradle 9.9.2 Configuration Cache reuse, iOS Arm64/SimulatorArm64 .klib cross-compilation, Metro hidden dependency checks, module boundaries, Android/shared host unit tests locally on Windows, and Apple graph verification + XcodeGen + XCFramework + SwiftUI/TCA build and simulator tests on macos-15 CI.",
         "named_tests": [
-          "DomainMetroGraphTest",
-          "DatabaseBindingsMetroTest",
-          "NetworkBindingsMetroTest",
-          "AndroidDataMetroGraphTest",
           "SharedAppGraphContractTest",
-          "ShotTimerServiceMetroDependenciesTest",
+          "SharedAppearanceEntryPointTest",
           "AndroidAppMetroGraphTest",
-          "AppModuleRuntimeGraphTest"
+          "AppModuleRuntimeGraphTest",
+          "IosAppGraphContractTest",
+          "AppFeatureTests",
+          "SharedBridgeIntegrationTests"
         ],
         "scenarios": [
-          "Verify :app:androidApp:compileDebugKotlin, :app:shared:compileKotlinIosSimulatorArm64, and check*MetroHiddenDependencies pass cleanly.",
-          "Verify verify_module_boundaries.ps1, verify_strings.ps1, and confirm Room schemas 9.json-14.json have zero diff vs origin/master."
+          "Windows double-pass compile of :app:androidApp, :app:shared (androidMain, iosArm64, iosSimulatorArm64, iosSimulatorArm64Test), checkAndroid*MetroHiddenDependencies, verify_module_boundaries.ps1, and verify_strings.ps1.",
+          "macOS CI (ios-gate on macos-15): verify_module_boundaries.ps1 -RequireAppleGraphs, :app:shared:linkDebugFrameworkIosSimulatorArm64, :app:shared:iosSimulatorArm64Test, xcodegen generate, xcodebuild build BallisticSpec, and xcodebuild test BallisticSpecIOS-Package."
         ]
       },
       "deadline": "local"
     },
     {
       "paths": [
-        "docs/migration/**"
+        ".github/workflows/ios_ci.yml"
       ],
-      "reason": "Mark Phase 0b and Phase 1 complete on Windows/Linux (including bspec.metro adoption and PRs #20-#22, #28-#30) and update Phase 2 and master-plan.md progress.",
+      "reason": "Add path-scoped macos-15 ios-gate GitHub Actions workflow to build Shared.xcframework, generate BallisticSpec.xcodeproj via XcodeGen, build app/iosApp, and run BallisticSpecIOS XCTest suites.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "helpers",
+        "contract-review"
+      ],
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "docs/**",
+        "llms.txt"
+      ],
+      "reason": "Record Phase 3 Slice P3.1 progress in migration plans and update data-layer.md, mvi-architecture.md, and llms.txt to document SKIE 0.10.16, XCFramework(\"Shared\"), IosHostBridge.kt, app/iosApp (BallisticSpecIOS), and ios_ci.yml.",
       "checks": [
         "manual-review",
         "docs",

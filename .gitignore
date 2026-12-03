@@ -25,3 +25,9 @@ __pycache__/
 /candidates.json
 /sniper_matched.json
 /sniper_unmatched.json
+
+# Generated iOS Xcode project and local/CI-built KMP XCFramework
+app/iosApp/BallisticSpec.xcodeproj/
+app/iosApp/Packages/BallisticSpecIOS/Frameworks/
+app/iosApp/Packages/BallisticSpecIOS/.build/
+app/iosApp/Packages/BallisticSpecIOS/.swiftpm/

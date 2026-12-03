@@ -1,11 +1,15 @@
 package com.eli.ballisticspec.shared
 
+import com.eli.ballisticspec.core.localization.StringKey
+import com.eli.ballisticspec.core.model.AppStartScreen
 import com.eli.ballisticspec.core.model.DataError
 import com.eli.ballisticspec.core.model.DrillPreset
+import com.eli.ballisticspec.core.model.NightVisionColor
 import com.eli.ballisticspec.core.model.RangeEnvironment
 import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.core.model.ScoringPowerFactor
 import com.eli.ballisticspec.core.model.TargetCalibration
+import com.eli.ballisticspec.core.model.ThemeMode
 import com.eli.ballisticspec.core.model.TimerOperatingMode
 import com.eli.ballisticspec.core.model.TimerState
 import com.eli.ballisticspec.domain.ble.BleConnectionState
@@ -160,6 +164,46 @@ class IosAppGraphContractTest {
     fun iosAppGraphFactoryExposesPublicCreateEntryPoint() {
         val factoryRef = IosAppGraphFactory::create
         assertNotNull(factoryRef)
+    }
+
+    @Test
+    fun iosHostBootstrapAndSettingsBridgeRoundTripThemeAndReset() = runTest {
+        val tempRoot = NSTemporaryDirectory().trimEnd('/')
+        val suffix = Random.nextInt(100_000, 999_999)
+        val graph = IosHostBootstrap.createGraphForPaths(
+            databasePath = "$tempRoot/ios-bridge-test-$suffix.db",
+            userSettingsPath = "$tempRoot/ios-bridge-settings-$suffix.json",
+        )
+        val bridge = IosSettingsBridge(graph)
+        val trajectoryBridge = IosTrajectoryBridge(graph)
+
+        try {
+            bridge.updateTheme(ThemeMode.NIGHT_VISION, NightVisionColor.AMBER)
+            bridge.updateStartScreen(AppStartScreen.SNIPER_MODE)
+            val updated = bridge.observeUserSettings().first()
+            assertEquals(ThemeMode.NIGHT_VISION, updated.themeMode)
+            assertEquals(NightVisionColor.AMBER, updated.nightVisionColor)
+            assertEquals(AppStartScreen.SNIPER_MODE, updated.startScreen)
+
+            bridge.resetUserSettings()
+            val reset = bridge.observeUserSettings().first()
+            assertEquals(ThemeMode.SYSTEM, reset.themeMode)
+            assertEquals(AppStartScreen.TARGET_ANALYSIS, reset.startScreen)
+
+            assertEquals(
+                listOf(
+                    StringKey.SettingsTitle,
+                    StringKey.SettingsLoadFailed,
+                    StringKey.SettingsSaveFailed,
+                ),
+                bridge.sampleStringKeys(),
+            )
+
+            val defaultTrajectory = trajectoryBridge.summarizeDefault()
+            assertNotNull(defaultTrajectory)
+        } finally {
+            graph.close()
+        }
     }
 
     private class FakeBlePeripheralRepository : BlePeripheralRepository {

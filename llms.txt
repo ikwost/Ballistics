@@ -25,7 +25,7 @@ system-invariants: Immutable observable UI state and explicit domain actions; lo
 ## Multi-Module System Registry
 All 7 `:feature:<name>:api` modules use `com.eli.ballisticspec.feature.<name>.api`; feature `:impl` modules span 3 package patterns shown below:
 - `:app:androidApp`: Android application entry point, Navigation3 root host, and Metro `1.6.1` `AndroidAppGraph` (`BallisticMetroViewModelFactory`, `MainActivityViewModel`, `MainActivityUseCases`) — pkg `com.eli.ballisticspec`; previews `app/androidApp/src/debug/.../ui/preview`; tests `app/androidApp/src/test/...`, `app/androidApp/src/androidTest/...`.
-- `:app:shared`: KMP umbrella entry module assembled with Metro `1.6.1`, exposing both the appearance entry point (`SharedAppearanceEntryPoint` / `IosAppearanceSettings`) and the full shared graph (`SharedAppGraph` / `IosAppGraph` / `IosAppGraphFactory`) across the 10 exported KMP modules while encapsulating `:core:database`, `:core:network`, and `:core:preferences-data`. Its iOS graphs own Application Support store and SQLite lifecycles for the native host.
+- `:app:shared`: KMP umbrella entry module assembled with Metro `1.6.1` and Touchlab SKIE `0.10.16` (`XCFramework("Shared")`), exposing the appearance entry point (`SharedAppearanceEntryPoint` / `IosAppearanceSettings`), the full shared graph (`SharedAppGraph` / `IosAppGraph` / `IosAppGraphFactory`), and Swift-ergonomic host bridges (`IosHostBootstrap`, `IosSettingsBridge`, `IosTrajectoryBridge`) across the 10 exported KMP modules while encapsulating `:core:database`, `:core:network`, and `:core:preferences-data`. Its iOS graphs own Application Support store and SQLite lifecycles for the native `app/iosApp` (`BallisticSpecIOS` SwiftUI + TCA) host built and tested in `.github/workflows/ios_ci.yml`.
 - **Core Modules**:
   - `:core:model`: KMP library with shared models in `core/model/src/commonMain/kotlin`. The existing tests in `core/model/src/test/java` run as Android host tests.
   - `:core:units`: Portable hold formatting models and `BallisticFormatter` in `commonMain`. Common tests run on the Android host and are shared with the declared iOS targets.
@@ -59,4 +59,4 @@ All 7 `:feature:<name>:api` modules use `com.eli.ballisticspec.feature.<name>.ap
 ## Machine-Readable Operational Manuals & Build Config
 - [AGENTS.md Operational Manual](AGENTS.md): Machine-readable ADB harness, intent registry, subsystem skill pointers, and hard constraints.
 - [Settings Gradle Configuration](settings.gradle.kts): Root project module hierarchy definition.
-- [Version Catalog (libs.versions.toml)](gradle/libs.versions.toml): Centralized dependency catalog for Compose, Navigation3, Room, Metro, ML Kit, and test libraries.
+- [Version Catalog (libs.versions.toml)](gradle/libs.versions.toml): Centralized dependency catalog for Compose, Navigation3, Room, Metro, SKIE, ML Kit, and test libraries.

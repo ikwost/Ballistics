@@ -1,0 +1,190 @@
+name: iOS CI
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'app/iosApp/**'
+      - 'app/shared/**'
+      - 'core/model/**'
+      - 'core/units/**'
+      - 'core/ballistics-math/**'
+      - 'core/domain/**'
+      - 'core/database/**'
+      - 'core/network/**'
+      - 'core/hardware-ports/**'
+      - 'core/localization/**'
+      - 'core/preferences-*/**'
+      - 'feature/*/domain/**'
+      - 'feature/settings/presentation/**'
+      - 'build-logic/**'
+      - 'gradle/libs.versions.toml'
+      - 'gradle.properties'
+      - 'settings.gradle.kts'
+      - 'build.gradle.kts'
+      - 'scripts/agent/verify_module_boundaries.ps1'
+      - 'scripts/agent/module_boundaries.init.gradle'
+      - '.github/workflows/ios_ci.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'app/iosApp/**'
+      - 'app/shared/**'
+      - 'core/model/**'
+      - 'core/units/**'
+      - 'core/ballistics-math/**'
+      - 'core/domain/**'
+      - 'core/database/**'
+      - 'core/network/**'
+      - 'core/hardware-ports/**'
+      - 'core/localization/**'
+      - 'core/preferences-*/**'
+      - 'feature/*/domain/**'
+      - 'feature/settings/presentation/**'
+      - 'build-logic/**'
+      - 'gradle/libs.versions.toml'
+      - 'gradle.properties'
+      - 'settings.gradle.kts'
+      - 'build.gradle.kts'
+      - 'scripts/agent/verify_module_boundaries.ps1'
+      - 'scripts/agent/module_boundaries.init.gradle'
+      - '.github/workflows/ios_ci.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+jobs:
+  ios-gate:
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.draft == false }}
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Prepare Android SDK API 37.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1 || true)"
+          fi
+          if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
+            echo "FAIL: Android sdkmanager not found under $SDK_ROOT" >&2
+            exit 1
+          fi
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          set -o pipefail
+          if [ ! -d "$SDK_ROOT/platforms/android-37.1" ]; then
+            "$SDKMANAGER" --install "platforms;android-37.1"
+          fi
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-cleanup: on-success
+
+      - name: Verify module boundaries (including Apple graphs)
+        shell: pwsh
+        run: ./scripts/agent/verify_module_boundaries.ps1 -RequireAppleGraphs
+
+      - name: Link Shared iOS Simulator framework (SKIE) and run KMP iOS simulator tests
+        shell: bash
+        run: >-
+          ./gradlew :app:shared:linkDebugFrameworkIosSimulatorArm64
+          :app:shared:iosSimulatorArm64Test --console=plain
+
+      - name: Assemble Shared.xcframework for BallisticSpecIOS
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/iosApp/Packages/BallisticSpecIOS/Frameworks/Shared.xcframework
+          mkdir -p app/iosApp/Packages/BallisticSpecIOS/Frameworks
+          xcodebuild -create-xcframework \
+            -framework app/shared/build/bin/iosSimulatorArm64/debugFramework/Shared.framework \
+            -output app/iosApp/Packages/BallisticSpecIOS/Frameworks/Shared.xcframework
+
+      - name: Cache SwiftPM dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/SourcePackages
+          key: ${{ runner.os }}-spm-${{ hashFiles('app/iosApp/Packages/BallisticSpecIOS/Package.swift') }}
+          restore-keys: |
+            ${{ runner.os }}-spm-
+
+      - name: Install XcodeGen and generate Xcode project
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          cd app/iosApp
+          xcodegen generate
+
+      - name: Discover available iPhone Simulator UDID
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_ENV"
+          import json, subprocess, sys
+
+          raw = subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"], text=True)
+          data = json.loads(raw)
+          candidates = []
+          for runtime, devices in sorted(data.get("devices", {}).items(), reverse=True):
+              if "iOS" not in runtime:
+                  continue
+              for dev in devices:
+                  if dev.get("isAvailable") and "iPhone" in dev.get("name", ""):
+                      candidates.append((dev["name"], runtime, dev["udid"]))
+          if not candidates:
+              sys.stderr.write("No available iPhone Simulator found.\n")
+              sys.exit(1)
+          chosen = next((c for c in candidates if c[0] == "iPhone 16"), None)
+          if not chosen:
+              chosen = next((c for c in candidates if "iPhone 16" in c[0]), candidates[0])
+          sys.stderr.write(f"Selected simulator: {chosen[0]} ({chosen[1]}) -> {chosen[2]}\n")
+          print(f"SIM_UDID={chosen[2]}")
+          PY
+
+      - name: Build BallisticSpec iOS app target
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project app/iosApp/BallisticSpec.xcodeproj \
+            -scheme BallisticSpec \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages" \
+            -skipMacroValidation \
+            -skipPackagePluginValidation \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Run BallisticSpecIOS TCA and SKIE bridge tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd app/iosApp/Packages/BallisticSpecIOS
+          xcodebuild -list
+          xcodebuild test \
+            -scheme BallisticSpecIOS-Package \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages" \
+            -skipMacroValidation \
+            -skipPackagePluginValidation
