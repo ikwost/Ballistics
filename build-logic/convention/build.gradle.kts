@@ -30,5 +30,9 @@ gradlePlugin {
             id = "bspec.android.application"
             implementationClass = "bspec.buildlogic.AndroidApplicationConventionPlugin"
         }
+        register("metro") {
+            id = "bspec.metro"
+            implementationClass = "bspec.buildlogic.MetroConventionPlugin"
+        }
     }
 }

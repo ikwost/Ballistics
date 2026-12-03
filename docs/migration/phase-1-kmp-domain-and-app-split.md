@@ -16,7 +16,7 @@ sources:
     resource: ../../scripts/agent/verify_module_boundaries.ps1
   - id: verify-docs
     resource: ../../scripts/agent/verify_docs.ps1
-status: draft
+status: stable
 ---
 
 # Phase 1: KMP Domain Completion & App Shell Split (`:app:androidApp` + `:app:shared`)
@@ -25,7 +25,7 @@ status: draft
 - **Depends On:** [Phase 0b](phase-0b-build-logic-conventions.md)
 - **Host Requirement:** Windows / Linux (iOS verified via `.klib` cross-compilation; framework linking verified in Phase 3)
 - **Estimated Scope:** 3–4 PRs
-- **Progress:** Settings storage ([PR #20](https://github.com/ikwost/Ballistics/pull/20)), Android app relocation ([PR #21](https://github.com/ikwost/Ballistics/pull/21)), and shared appearance foundation ([PR #22](https://github.com/ikwost/Ballistics/pull/22)) merged. `:app:shared` now uses Metro for the appearance entry point and is enforced in `module_boundaries.init.gradle`. Pure TCA-ready `ShotTimerConfig`/`DrillTimingMode` (`:feature:shottimer:domain`) and `BallisticTrajectoryDraft`, `WezEllipseGeometry`, `DensityAltitudeResolution`, `StageCountdownState`, `MatchWindDraftState`, `ProfileFormCalculator`, `TargetSessionState`, and `GroupStringingClassifier` (`:core:domain`) are extracted into `commonMain`.
+- **Progress:** Complete on Windows/Linux: Settings storage ([PR #20](https://github.com/ikwost/Ballistics/pull/20)), Android app relocation ([PR #21](https://github.com/ikwost/Ballistics/pull/21)), shared appearance foundation ([PR #22](https://github.com/ikwost/Ballistics/pull/22)), Shot Timer & Ballistics TCA-ready domain extraction ([PR #28](https://github.com/ikwost/Ballistics/pull/28)), Sniper & Match TCA-ready domain extraction ([PR #29](https://github.com/ikwost/Ballistics/pull/29)), and Favorites & Target TCA-ready domain extraction ([PR #30](https://github.com/ikwost/Ballistics/pull/30)) merged. `:app:shared` now uses Metro for the appearance entry point and is enforced in `module_boundaries.init.gradle`. Pure TCA-ready `ShotTimerConfig`/`DrillTimingMode` (`:feature:shottimer:domain`) and `BallisticTrajectoryDraft`, `WezEllipseGeometry`, `DensityAltitudeResolution`, `StageCountdownState`, `MatchWindDraftState`, `ProfileFormCalculator`, `TargetSessionState`, and `GroupStringingClassifier` (`:core:domain`) are extracted into `commonMain`.
 
 ## 1. Objectives
 

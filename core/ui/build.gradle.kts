@@ -2,7 +2,7 @@ plugins {
     id("bspec.android.library")
     id("bspec.android.compose")
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.metro)
+    id("bspec.metro")
 }
 android {
     namespace = "com.eli.ballisticspec.core.ui"

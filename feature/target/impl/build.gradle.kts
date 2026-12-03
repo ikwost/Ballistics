@@ -1,7 +1,6 @@
 plugins {
     id("bspec.android.feature.impl")
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.metro)
 }
 
 android {
@@ -27,9 +26,6 @@ dependencies {
     implementation(project(":core:ui"))
     implementation(project(":feature:target:api"))
     implementation(project(":feature:ballistics:api"))
-
-    api(libs.metrox.viewmodel)
-    implementation(libs.metrox.viewmodel.compose)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

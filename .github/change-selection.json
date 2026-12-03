@@ -1,42 +1,37 @@
 {
   "schema": 1,
-  "comparison_base": "cebf55b2685ca15dd2baa85ec0f6fec8c365ad7e",
-  "review": "Option 2 Slice O2.3: Extract pure, stateless, TCA-idiomatic ProfileFormCalculator (:core:domain domain.favorites) and TargetSessionState / GroupStringingClassifier (:core:domain domain.target) from :feature:favorites:impl and :feature:target:impl into exported :core:domain commonMain with 2 portable commonTest contract suites; keep Android ViewModels, Compose BigDecimal editors, and TargetDomainStateHolder reactive flows delegating with exact U04/T19 parity; register suites in CI and synchronize OKF docs, paired skills, and llms.txt while preserving Room v14 schemas unchanged.",
+  "comparison_base": "3a546cf4fabe6477f7c1224f67b92c5c4f0d8f0e",
+  "review": "Option 2 Slice O2.4: Add bspec.metro (MetroConventionPlugin) in build-logic/convention, fold bspec.metro and metrox-viewmodel dependencies into bspec.android.feature.impl, adopt bspec.metro across all 7 non-feature Metro modules while removing redundant Metro/metrox declarations from all 7 :feature:*:impl build scripts, and finalize Windows/Linux Option 2 status across docs/migration (phase-0b, phase-1, phase-2, and master-plan.md).",
   "groups": [
     {
       "paths": [
-        "core/domain/**",
-        "feature/favorites/**",
-        "feature/target/**"
+        "build-logic/**",
+        "app/*/build.gradle.kts",
+        "core/*/build.gradle.kts",
+        "feature/*/*/build.gradle.kts"
       ],
-      "reason": "Extract ProfileFormCalculator, TargetSessionState, and GroupStringingClassifier into :core:domain commonMain with 2 commonTest contract suites, and delegate from :feature:favorites:impl and :feature:target:impl.",
+      "reason": "Introduce bspec.metro (MetroConventionPlugin), include it plus metrox-viewmodel/compose in bspec.android.feature.impl, and adopt the convention plugin cleanly across all 14 Metro-enabled modules.",
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "application-selection",
         "contract-review"
       ],
       "application": {
-        "rationale": "Verify cross-target KMP/iOS .klib compilation, Metro hidden dependencies, Miller stability, MvTempNode defaults, U04 velocity conversion guards, TargetSessionState image/aspect/calibration reset rules, T19 stringing thresholds, module boundaries, and Android ViewModel/graph regressions.",
+        "rationale": "Verify Metro DI plugin application, configuration-cache reuse across double-pass Android + iOS .klib compilation and check*MetroHiddenDependencies tasks, module boundaries, and Metro/runtime dependency graph unit tests.",
         "named_tests": [
-          "ProfileFormCalculatorContractTest",
-          "TargetDomainContractsTest",
-          "AddEditProfileViewModelTest",
-          "ProfileDraftStabilityCoherenceTest",
-          "ProfileBulletDimensionUnitTest",
-          "ProfileBulletWeightUnitTest",
-          "ProfileEnvironmentUnitTest",
-          "ProfileInitializationSaveEligibilityTest",
-          "FavoritesViewModelTest",
-          "TargetDomainStateHolderTest",
-          "TargetAnalysisViewModelTest",
-          "TargetImportCompletionSupersessionTest",
-          "TargetCropCompletionSupersessionTest",
+          "DomainMetroGraphTest",
+          "DatabaseBindingsMetroTest",
+          "NetworkBindingsMetroTest",
+          "AndroidDataMetroGraphTest",
           "SharedAppGraphContractTest",
-          "AndroidAppMetroGraphTest"
+          "ShotTimerServiceMetroDependenciesTest",
+          "AndroidAppMetroGraphTest",
+          "AppModuleRuntimeGraphTest"
         ],
         "scenarios": [
-          "Verify Android Main/HostTest and iOS Arm64/SimulatorArm64 .klib compilation across :core:domain, :app:shared, :feature:favorites:impl, :feature:target:impl, and :app:androidApp plus checkAndroidMainMetroHiddenDependencies and checkAndroidHostTestMetroHiddenDependencies.",
+          "Verify :app:androidApp:compileDebugKotlin, :app:shared:compileKotlinIosSimulatorArm64, and check*MetroHiddenDependencies pass cleanly.",
           "Verify verify_module_boundaries.ps1, verify_strings.ps1, and confirm Room schemas 9.json-14.json have zero diff vs origin/master."
         ]
       },
@@ -44,25 +39,9 @@
     },
     {
       "paths": [
-        ".github/workflows/android_ci.yml",
-        ".github/workflows/release_nightly.yml"
+        "docs/migration/**"
       ],
-      "reason": "Register ProfileFormCalculatorContractTest and TargetDomainContractsTest in CI portable parity host test runs.",
-      "checks": [
-        "manual-review",
-        "docs",
-        "helpers",
-        "contract-review"
-      ],
-      "deadline": "local"
-    },
-    {
-      "paths": [
-        ".agents/skills/**",
-        "docs/**",
-        "llms.txt"
-      ],
-      "reason": "Update favorites-profiles, target-analysis, mvi-architecture (core/domain commonMain source count 84 -> 87), phase-1 migration plan, paired skills, and llms.txt to reflect extracted KMP domain contracts.",
+      "reason": "Mark Phase 0b and Phase 1 complete on Windows/Linux (including bspec.metro adoption and PRs #20-#22, #28-#30) and update Phase 2 and master-plan.md progress.",
       "checks": [
         "manual-review",
         "docs",
