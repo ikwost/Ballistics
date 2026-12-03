@@ -42,7 +42,7 @@ final class SharedBridgeIntegrationTests: XCTestCase {
         XCTAssertEqual(reset?.themeMode, .system)
         XCTAssertEqual(reset?.nightVisionColor, .red)
 
-        // 2. Verify live HitFactorClient against Shared CalculateHitFactorUseCase
+        // 2. Verify live HitFactorClient against Shared CalculateHitFactorUseCase + CalculateTacticalBreakEvenUseCase
         let score = hitFactorClient.calculateHitFactor(
             true,
             8,
@@ -56,6 +56,36 @@ final class SharedBridgeIntegrationTests: XCTestCase {
         XCTAssertEqual(score.hitFactor, 12.0, accuracy: 0.0001)
         XCTAssertEqual(score.rawPoints, 48)
         XCTAssertEqual(score.totalHits, 10)
+
+        let fullEval = hitFactorClient.evaluate(
+            HitFactorInput(
+                powerFactor: .major,
+                aHits: 8,
+                cHits: 2,
+                stageTimeSeconds: 4.0
+            )
+        )
+        XCTAssertEqual(fullEval.hitFactor, 12.0, accuracy: 0.0001)
+        XCTAssertEqual(fullEval.rawPoints, 48)
+        XCTAssertEqual(fullEval.maxPossiblePoints, 50)
+        XCTAssertEqual(fullEval.totalHits, 10)
+        XCTAssertEqual(fullEval.totalShots, 10)
+        XCTAssertEqual(fullEval.cToABreakEvenSeconds, 1.0 / 12.0, accuracy: 0.0001)
+        XCTAssertEqual(fullEval.missMakeupBreakEvenSeconds, 15.0 / 12.0, accuracy: 0.0001)
+        XCTAssertEqual(fullEval.majorVsMinorDeltaPoints, 2)
+        XCTAssertEqual(fullEval.majorVsMinorDeltaHitFactor, 0.5, accuracy: 0.0001)
+
+        let zeroTimeEval = hitFactorClient.evaluate(
+            HitFactorInput(powerFactor: .minor, aHits: 4, stageTimeSeconds: 0.0)
+        )
+        XCTAssertEqual(zeroTimeEval.hitFactor, 0.0, accuracy: 0.0001)
+        XCTAssertEqual(zeroTimeEval.cToABreakEvenSeconds, 0.0, accuracy: 0.0001)
+
+        let penaltyFloorEval = hitFactorClient.evaluate(
+            HitFactorInput(powerFactor: .minor, aHits: 1, misses: 2, stageTimeSeconds: 5.0)
+        )
+        XCTAssertEqual(penaltyFloorEval.rawPoints, 0)
+        XCTAssertEqual(penaltyFloorEval.hitFactor, 0.0, accuracy: 0.0001)
 
         // 3. Verify default trajectory calculation via Shared IosTrajectoryBridge
         let trajectory = try await ballisticsClient.summarizeDefault()

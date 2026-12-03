@@ -1,6 +1,7 @@
 import BallisticSpecAppFeature
 import BallisticSpecClients
 import BallisticSpecDesignSystem
+import BallisticSpecHitFactorFeature
 import ComposableArchitecture
 import XCTest
 
@@ -154,5 +155,32 @@ final class AppFeatureTests: XCTestCase {
 
         // surfaceContainer blends black (0,0,0) -> red (255,23,68) with fraction 0.12
         XCTAssertEqual(tokens.surfaceContainer, BallisticRgbColor(red: 31, green: 3, blue: 8))
+    }
+
+    func testOpenHitFactorFromTimerRoutesAndInitializesHitFactorPayload() async {
+        let store = TestStore(initialState: AppFeature.State()) {
+            AppFeature()
+        } withDependencies: {
+            $0.hitFactorClient = .previewValue
+        }
+
+        let payload = HitFactorHandoffPayload(
+            initialTimeSeconds: 4.0,
+            initialShotsCount: 10,
+            sessionId: "timer-run-1"
+        )
+        await store.send(.openHitFactorFromTimer(payload)) {
+            $0.selectedDestination = .hitFactor
+        }
+        await store.receive(\.hitFactor.initialize) {
+            $0.hitFactor.hasInitialized = true
+            $0.hitFactor.initialTimerSeconds = 4.0
+            $0.hitFactor.initialShotsCount = 10
+            $0.hitFactor.sessionId = "timer-run-1"
+            $0.hitFactor.input = HitFactorInput(powerFactor: .minor, aHits: 10, stageTimeSeconds: 4.0)
+            $0.hitFactor.rawTimeString = "4.00"
+            $0.hitFactor.evaluation = HitFactorClient.previewValue.evaluate($0.hitFactor.input)
+        }
+        XCTAssertEqual(store.state.hitFactor.evaluation.hitFactor, 12.5, accuracy: 0.0001)
     }
 }
