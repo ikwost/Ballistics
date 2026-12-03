@@ -38,6 +38,19 @@ public enum AppDestination: String, Equatable, Hashable, CaseIterable, Identifia
         case .settings: "gearshape"
         }
     }
+
+    public var localizationKey: String {
+        switch self {
+        case .targetAnalysis: "menu_target_analysis"
+        case .ballisticTable: "ballistic_table_title"
+        case .shotTimer: "menu_shot_timer"
+        case .hitFactor: "menu_hit_factor"
+        case .sniperMode: "menu_sniper_mode"
+        case .matchManagement: "menu_match_management"
+        case .favorites: "favorites_title"
+        case .settings: "settings_title"
+        }
+    }
 }
 
 public enum AppStartRoute: String, Equatable, Hashable, CaseIterable, Sendable {

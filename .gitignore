@@ -31,3 +31,4 @@ app/iosApp/BallisticSpec.xcodeproj/
 app/iosApp/Packages/BallisticSpecIOS/Frameworks/
 app/iosApp/Packages/BallisticSpecIOS/.build/
 app/iosApp/Packages/BallisticSpecIOS/.swiftpm/
+app/iosApp/Packages/BallisticSpecIOS/Sources/BallisticSpecLocalization/Resources/Localizable.xcstrings

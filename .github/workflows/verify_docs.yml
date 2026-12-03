@@ -66,6 +66,10 @@ jobs:
         shell: pwsh
         run: ./scripts/agent/verify_strings.ps1
 
+      - name: Verify Android-to-iOS String Catalog parity
+        shell: pwsh
+        run: ./scripts/agent/verify_ios_strings.ps1
+
       - name: Verify production module source boundaries
         shell: pwsh
         run: ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly
@@ -160,6 +164,10 @@ jobs:
       - name: Verify helper behavior with isolated fixtures
         shell: pwsh
         run: ./scripts/agent/test_agent_tools.ps1
+
+      - name: Verify Android-to-iOS String Catalog parity
+        shell: pwsh
+        run: ./scripts/agent/verify_ios_strings.ps1
 
   docs-gate:
     needs: [verify-linux, verify-windows-tooling]

@@ -12,7 +12,10 @@ sources:
     resource: ../../core/localization/src/commonMain/kotlin/com/eli/ballisticspec/core/localization/StringKey.kt
   - id: android-ci
     resource: ../../.github/workflows/android_ci.yml
-status: draft
+  - resource: ../../.github/workflows/ios_ci.yml
+  - resource: ../../scripts/agent/sync_ios_strings.py
+  - resource: ../../scripts/agent/verify_ios_strings.ps1
+status: stable
 ---
 
 # Phase 3: `app/iosApp`, SKIE Export & TCA Foundations *(Requires macOS)*
@@ -21,7 +24,7 @@ status: draft
 - **Depends On:** [Phase 2](phase-2-metro-di-migration.md)
 - **Host Requirement:** **macOS** (Xcode, Swift Package Manager, `xcodebuild`, iOS Simulator, `macos-15` CI)
 - **Estimated Scope:** 2–3 PRs
-- **Progress:** Slice P3.1 configures Touchlab SKIE `0.10.16` + `XCFramework("Shared")` on `:app:shared`, adds `IosHostBridge.kt` (`IosHostBootstrap`, `IosSettingsBridge`, `IosTrajectoryBridge`), scaffolds `app/iosApp` (XcodeGen `project.yml`, `Info.plist`, `PrivacyInfo.xcprivacy`, `BallisticSpecIOS` TCA Swift Package with `@Dependency` clients and `AppFeature`), and adds the path-scoped `macos-15` `ios-gate` CI workflow ([ios_ci.yml](../../.github/workflows/ios_ci.yml)). Slice P3.2 (`Localizable.xcstrings` generation and Android↔iOS string parity) completes Phase 3.
+- **Progress:** **Complete** via GitHub Actions `macos-15` CI (`ios-gate`): Slice P3.1 ([PR #32](https://github.com/ikwost/Ballistics/pull/32)) configured Touchlab SKIE `0.10.16` + `XCFramework("Shared")` on `:app:shared`, added `IosHostBridge.kt` (`IosHostBootstrap`, `IosSettingsBridge`, `IosTrajectoryBridge`), scaffolded `app/iosApp` (XcodeGen `project.yml`, `Info.plist`, `PrivacyInfo.xcprivacy`, `BallisticSpecIOS` TCA Swift Package with `@Dependency` clients and `AppFeature`), and added `.github/workflows/ios_ci.yml` (`ios-gate`). Slice P3.2 completes Phase 3 with deterministic Android `strings.xml` → Apple String Catalog generation (`sync_ios_strings.py` / `verify_ios_strings.ps1`), `Bundle.module` `LocalizedStringResource` resolution, `xcstringstool compile`, and `BallisticSpecLocalizationTests`.
 
 ## 1. Objective
 
