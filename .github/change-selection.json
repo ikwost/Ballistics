@@ -1,30 +1,48 @@
 {
   "schema": 1,
-  "comparison_base": "c848842a2235cacd3763759311e44af178b9a833",
-  "review": "Phase 0a enables Room KSP for iOS on Windows and Linux, adds .klib cross-compilation to Android CI, and records ADR-011 and the migration plans. Windows verification covers both iOS main targets, simulator test compilation where test sources exist, Android compilation, both named Room host tests, raw byte identity for schemas 9 through 14, and production module boundaries. Stage B found no additional contract updates. Linux CI is pending. Framework linking, SKIE, Xcode and simulator/device runtime require macOS.",
+  "comparison_base": "6b24d857b6fb4ca7f77a0e29ade60b2a09502f17",
+  "review": "Phase 0b PR 1 moves the shared Android and iOS target configuration into the KMP library convention. Test routing recognizes the convention and Android CI includes changes to build-logic. The candidate preserves module-specific settings, existing test and production dependencies, and Room schema v14.",
   "groups": [
     {
       "paths": [
-        "core/database/build.gradle.kts"
+        "build-logic/**",
+        "settings.gradle.kts",
+        "gradle/libs.versions.toml",
+        "core/ballistics-math/build.gradle.kts",
+        "core/database/build.gradle.kts",
+        "core/domain/build.gradle.kts",
+        "core/hardware-ports/build.gradle.kts",
+        "core/localization/build.gradle.kts",
+        "core/model/build.gradle.kts",
+        "core/network/build.gradle.kts",
+        "core/preferences-data/build.gradle.kts",
+        "core/preferences-domain/build.gradle.kts",
+        "core/preferences-model/build.gradle.kts",
+        "core/units/build.gradle.kts",
+        "feature/hitfactor/domain/build.gradle.kts",
+        "feature/settings/presentation/build.gradle.kts",
+        "feature/shottimer/domain/build.gradle.kts"
       ],
-      "reason": "Register kspIosArm64 and kspIosSimulatorArm64 Room KSP compiler dependencies unconditionally so Room generates TargetDatabaseConstructor actuals on Windows and Linux hosts as well as macOS.",
+      "reason": "Use the included build and root version catalog to centralize SDK 37.1, minimum SDK 26, Android JVM target 21 and both iOS targets for all 14 existing KMP libraries. Keep namespaces, source sets, host tests, Kotlin plugin options and Room KSP configuration in their modules.",
       "checks": [
         "manual-review",
         "docs",
-        "helpers",
         "application-selection",
         "contract-review"
       ],
       "application": {
-        "rationale": "Verify iOS main and test .klib cross-compilation across all KMP modules on Windows, confirm Room schema exports remain unchanged, and verify Android main/app compilation plus Room database host tests.",
+        "rationale": "Validate both native platform targets, existing Android host test source layouts, Room schema stability and resolved dependency boundaries on Windows.",
         "named_tests": [
           "TargetDatabaseMigrationTest",
-          "TargetDatabaseDriverModeTest"
+          "TargetDatabaseDriverModeTest",
+          "PerspectiveQuadMathTest",
+          "DefaultActiveSessionRepositoryTest",
+          "AppModuleRuntimeGraphTest"
         ],
         "scenarios": [
-          "Cross-compile compileKotlinIosArm64, compileKotlinIosSimulatorArm64, and compileTestKotlinIosSimulatorArm64 across all KMP modules on Windows.",
-          "Compare raw hashes of Room schemas 9.json through 14.json with origin/master after iOS Room KSP generation.",
-          "Compile :core:database:compileAndroidMain and :app:compileDebugKotlin and execute TargetDatabaseMigrationTest and TargetDatabaseDriverModeTest."
+          "Run the Android app and unit test compile tasks and all three iOS library compile tasks twice. Confirm the second invocation reuses the configuration cache.",
+          "Compare raw hashes of Room schemas 9 through 14 with origin/master and run the production module-boundary gate.",
+          "Verify the two Room host suites, both core domain source layouts and the runtime DI graph with the named tests."
         ]
       },
       "deadline": "local"
@@ -33,7 +51,7 @@
       "paths": [
         ".github/workflows/android_ci.yml"
       ],
-      "reason": "Add an iOS .klib cross-compilation gate (no macOS link) to android-gate and raise job timeout-minutes from 25 to 35 to cover Kotlin/Native toolchain download.",
+      "reason": "Include changes under build-logic in the Android CI scope so the existing compile and test gates cover convention changes.",
       "checks": [
         "manual-review",
         "docs",
@@ -43,13 +61,38 @@
     },
     {
       "paths": [
-        "docs/architecture/ADR-011-kmp-shared-logic-native-ui.md",
-        "docs/architecture/README.md",
-        "docs/architecture/index.md",
-        "docs/index.md",
-        "docs/migration/**"
+        "scripts/agent/common.ps1",
+        "scripts/agent/test_agent_tools.ps1"
       ],
-      "reason": "Record ADR-011 adopting Shared KMP Core with Native UI (Android Compose + iOS SwiftUI/TCA) and planned Metro DI migration (deferring Xcode/TCA linking and runtime verification until a macOS host is available), create the OKF-indexed migration master plan and phase plans under docs/migration/, and register them in the architecture and bundle indexes.",
+      "reason": "Keep Android host, Android instrumentation and iOS simulator test planning and nightly discovery compatible with the KMP convention and existing direct plugin declarations.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "helpers",
+        "contract-review"
+      ],
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "scripts/agent/module_boundaries.init.gradle"
+      ],
+      "reason": "Run the existing module-boundary checks in the root app build when Gradle also loads the init script in the included convention build.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "helpers",
+        "contract-review"
+      ],
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "docs/migration/master-plan.md",
+        "docs/migration/phase-0a-ios-compilation-gate.md",
+        "docs/migration/phase-0b-build-logic-conventions.md"
+      ],
+      "reason": "Record the Phase 0a merge and the implemented KMP convention scope, selected tests, and remaining Android convention work.",
       "checks": [
         "manual-review",
         "docs",
@@ -61,7 +104,7 @@
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Record the P0a candidate scope and verification against origin/master.",
+      "reason": "Record the Phase 0b PR 1 candidate scope and verification against master.",
       "checks": [
         "manual-review"
       ],

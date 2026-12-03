@@ -19,7 +19,7 @@ status: stable
 - **Parent Plan:** [Master Migration Plan](master-plan.md)
 - **Host Requirement:** Windows / Linux (`ubuntu-latest` CI; no macOS required)
 - **Target PR:** 1 PR (`chore/kmp-ios-foundations`)
-- **Progress:** Implementation and local Windows verification complete. Linux CI and merge are pending.
+- **Progress:** Merged to `master` in [PR #17](https://github.com/ikwost/Ballistics/pull/17).
 
 ## 1. Objective
 

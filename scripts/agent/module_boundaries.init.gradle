@@ -2,6 +2,9 @@ import org.gradle.api.artifacts.component.ProjectComponentIdentifier
 import org.gradle.api.artifacts.result.UnresolvedDependencyResult
 
 gradle.projectsEvaluated {
+    // The app modules live in the root build. Gradle also applies this init script to included builds.
+    if (gradle.parent != null) return
+
     def records = java.util.Collections.synchronizedList([])
     def problems = java.util.Collections.synchronizedList([])
     def features = ['target', 'ballistics', 'favorites', 'settings', 'shottimer', 'hitfactor', 'sniper']
