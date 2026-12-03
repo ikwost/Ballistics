@@ -6,6 +6,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSnackbarVisuals
 import com.eli.ballisticspec.core.designsystem.ui.components.SnackbarVisualType
@@ -252,6 +253,10 @@ class AppSnackbarManager {
             msgs.filterNot { it.id == id }.toImmutableList()
         }
     }
+}
+
+val LocalAppSnackbarManager = staticCompositionLocalOf<AppSnackbarManager> {
+    error("LocalAppSnackbarManager not provided")
 }
 
 /**

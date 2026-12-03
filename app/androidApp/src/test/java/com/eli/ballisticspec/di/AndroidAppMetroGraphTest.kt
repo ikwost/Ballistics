@@ -24,17 +24,13 @@ import dev.zacsweers.metro.createGraphFactory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNotSame
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.koin.core.context.GlobalContext
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.android.controller.ActivityController
@@ -47,22 +43,8 @@ import kotlin.reflect.KClass
 @Config(sdk = [34])
 @SQLiteMode(SQLiteMode.Mode.NATIVE)
 class AndroidAppMetroGraphTest {
-    @Before
-    fun stopAnyApplicationKoin() {
-        GlobalContext.getOrNull()?.getOrNull<kotlinx.coroutines.CoroutineScope>(
-            org.koin.core.qualifier.named("ApplicationScope"),
-        )?.cancel()
-        GlobalContext.stopKoin()
-    }
-
-    @After
-    fun ensureKoinStaysStopped() {
-        GlobalContext.stopKoin()
-    }
-
     @Test
-    fun androidAppGraphResolvesAll11ViewModelsSavedStateHandleAndServiceDependenciesWithoutKoin() {
-        assertNull("Koin must not be active during Metro graph test", GlobalContext.getOrNull())
+    fun androidAppGraphResolvesAll11ViewModelsSavedStateHandleAndServiceDependencies() {
         val application = ApplicationProvider.getApplicationContext<BallisticSpecApplication>()
         val isolatedContext: Context = ContextWrapper(application)
         val graph = createGraphFactory<AndroidAppGraph.Factory>().create(isolatedContext)
@@ -86,6 +68,10 @@ class AndroidAppMetroGraphTest {
             assertNotNull(graph.ballisticUseCases)
             assertNotNull(graph.addEditProfileUseCases)
             assertNotNull(graph.targetUseCases)
+            assertNotNull(graph.activeSessionRepository)
+            assertNotNull(graph.observeActiveCalibrationUseCase)
+            assertNotNull(graph.updateActiveCalibrationUseCase)
+            assertNotNull(graph.resetActiveCalibrationUseCase)
             assertNotNull(graph.shotTimerRepository)
             assertNotNull(graph.calculateShotSplitsUseCase)
             assertEquals(
@@ -156,8 +142,6 @@ class AndroidAppMetroGraphTest {
             assertFactoryDispatcher { graph.calculateSniperSolutionUseCase }
             assertFactoryDispatcher { graph.simulateWezHitProbabilityUseCase }
             assertFactoryDispatcher { graph.validateTrajectoryTruingUseCase }
-
-            assertNull("Koin must still be absent", GlobalContext.getOrNull())
         } finally {
             try {
                 owners.asReversed().forEach { it.pause().stop().destroy() }

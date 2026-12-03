@@ -33,10 +33,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.koin.core.component.KoinComponent
 import java.util.UUID
 
-class ShotTimerService : Service(), KoinComponent {
+class ShotTimerService : Service() {
 
     private enum class CaptureRole { NONE, SENSITIVITY, STAGE }
 
@@ -58,14 +57,14 @@ class ShotTimerService : Service(), KoinComponent {
     private val snackbarManager by lazy {
         snackbarManagerProvider?.invoke()
             ?: appDependenciesOrNull()?.appSnackbarManager
-            ?: getKoin().get<AppSnackbarManager>()
+            ?: error("ShotTimerService requires Application implementing ShotTimerServiceDependenciesProvider or test provider")
     }
     private val buzzerPlayer by lazy { BuzzerPlayer(this) }
     internal var shotTimerRepositoryProvider: (() -> ShotTimerRepository)? = null
     private val shotTimerRepository: ShotTimerRepository by lazy {
         shotTimerRepositoryProvider?.invoke()
             ?: appDependenciesOrNull()?.shotTimerRepository
-            ?: getKoin().get()
+            ?: error("ShotTimerService requires Application implementing ShotTimerServiceDependenciesProvider or test provider")
     }
     private val draftOwnership by lazy { ShotTimerDraftOwnership.forRepository(shotTimerRepository) }
     private var currentDraftOwner: ShotTimerDraftOwnership.Owner? = null
@@ -74,7 +73,7 @@ class ShotTimerService : Service(), KoinComponent {
     internal val calculateShotSplits: CalculateShotSplitsUseCase by lazy {
         calculateShotSplitsProvider?.invoke()
             ?: appDependenciesOrNull()?.calculateShotSplitsUseCase
-            ?: getKoin().get()
+            ?: error("ShotTimerService requires Application implementing ShotTimerServiceDependenciesProvider or test provider")
     }
 
     val timerState: StateFlow<TimerState>

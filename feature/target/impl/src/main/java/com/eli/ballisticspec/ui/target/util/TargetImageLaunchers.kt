@@ -22,8 +22,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.eli.ballisticspec.core.ui.AppSnackbar
 import com.eli.ballisticspec.core.ui.AppSnackbarManager
 import com.eli.ballisticspec.core.ui.UiSnackbar
-import com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository
-import org.koin.compose.koinInject
+import com.eli.ballisticspec.core.ui.rememberImageAcquisitionRepository
 import com.eli.ballisticspec.ui.target.TargetAnalysisUiAction
 import com.eli.ballisticspec.ui.target.TargetImageLease
 import com.eli.ballisticspec.ui.target.TargetImageAuthorization
@@ -56,7 +55,7 @@ fun rememberTargetImageLaunchers(
 ): TargetImageLaunchersHolder {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val imageAcquisitionRepository = koinInject<ImageAcquisitionRepository>()
+    val imageAcquisitionRepository = rememberImageAcquisitionRepository()
     val registrationId = rememberSaveable { java.util.UUID.randomUUID().toString() }
     val lease = remember { TargetImageLease(registrationId) }
     val submitAction = rememberUpdatedState(onAction)

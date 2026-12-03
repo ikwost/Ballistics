@@ -25,22 +25,37 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticBackground
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.ThemeMode
+import com.eli.ballisticspec.core.ui.LocalAppSnackbarManager
 import com.eli.ballisticspec.core.ui.LocalKeepScreenOnEnabled
 import com.eli.ballisticspec.core.ui.mapper.toDesignSystemPalette
 import com.eli.ballisticspec.core.ui.util.AppLanguageManager
+import com.eli.ballisticspec.di.AndroidAppGraphProvider
 import com.eli.ballisticspec.ui.navigation.AppScreenNavigation
 import com.eli.ballisticspec.ui.navigation.toNavKey
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.LocalMetroViewModelFactory
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val appGraph = (application as AndroidAppGraphProvider).appGraph
         setContent {
-            val viewModel: MainActivityViewModel = koinViewModel()
+            CompositionLocalProvider(
+                LocalMetroViewModelFactory provides appGraph.metroViewModelFactory,
+                LocalAppSnackbarManager provides appGraph.appSnackbarManager,
+            ) {
+                MainActivityContent()
+            }
+        }
+    }
+
+    @androidx.compose.runtime.Composable
+    private fun MainActivityContent() {
+            val viewModel: MainActivityViewModel = metroViewModel()
             val userSettingsNullable by viewModel.userSettings.collectAsStateWithLifecycle()
-            val userSettings = userSettingsNullable ?: return@setContent
+            val userSettings = userSettingsNullable ?: return
             val isNightVision = userSettings.themeMode == ThemeMode.NIGHT_VISION
             val isDark = when (userSettings.themeMode) {
                 ThemeMode.SYSTEM -> isSystemInDarkTheme()
@@ -126,7 +141,6 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
-        }
     }
 
     override fun onNewIntent(intent: Intent) {

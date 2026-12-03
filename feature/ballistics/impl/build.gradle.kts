@@ -1,7 +1,6 @@
 plugins {
     id("bspec.android.feature.impl")
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.koin.compiler)
     alias(libs.plugins.metro)
 }
 
@@ -27,11 +26,6 @@ dependencies {
     implementation(project(":core:ui"))
     implementation(project(":feature:ballistics:api"))
 
-    implementation(platform(libs.koin.bom))
-    implementation(libs.koin.core)
-    implementation(libs.koin.android)
-    implementation(libs.koin.androidx.compose)
-    implementation(libs.koin.compose.navigation3)
     api(libs.metrox.viewmodel)
     implementation(libs.metrox.viewmodel.compose)
 

@@ -14,9 +14,6 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.test.*
 import org.junit.Assert.*
-import org.koin.core.context.startKoin
-import org.koin.core.context.stopKoin
-import org.koin.dsl.module
 import org.robolectric.Robolectric
 import org.robolectric.shadows.ShadowSystemClock
 import java.time.Duration
@@ -86,27 +83,12 @@ internal class ShotTimerDraftOwnershipFixture : AutoCloseable {
     private val perViewModelTrace = mutableMapOf<ShotTimerViewModel, MutableList<TimerState>>()
     var vm: ShotTimerViewModel
     init {
-        Dispatchers.setMain(StandardTestDispatcher(scheduler)); stopKoin()
-        startKoin { modules(module {
-            single<ShotTimerRepository> { repo }
-            single<TargetRepository> { mockk(relaxed = true) }
-            single<UserSettingsRepository> { mockk(relaxed = true) }
-            single<ActiveSessionRepository> { mockk(relaxed = true) }
-            single { CalculateShotSplitsUseCase() }
-            single { SaveShotTimerSessionUseCase(get()) }
-            single { SaveShotTimerDraftUseCase(get()) }
-            single { ClearShotTimerDraftUseCase(get()) }
-            single { ObserveLatestShotTimerDraftUseCase(get()) }
-            single { ObserveShotTimerSessionsUseCase(get()) }
-            single { DeleteShotTimerSessionUseCase(get()) }
-            single { ObserveActiveProfileUseCase(get()) }
-            single { ObserveUserSettingsUseCase(get()) }
-            single { GetShootingProfilesUseCase(get()) }
-            single { SelectActiveProfileUseCase(get(), get(), get()) }
-            single { FormatShotTimerReportUseCase() }
-        }) }
+        Dispatchers.setMain(StandardTestDispatcher(scheduler))
         // Only hardware resource delegates are replaced. Detector and its event stream remain real.
         every { capture.startCapture(any()) } returns true
+        service.snackbarManagerProvider = { AppSnackbarManager() }
+        service.shotTimerRepositoryProvider = { repo }
+        service.calculateShotSplitsProvider = { CalculateShotSplitsUseCase() }
         setDelegate("audioCaptureManager\$delegate", lazy { capture }); setDelegate("buzzerPlayer\$delegate", lazy { buzzer })
         detector = read("shotDetector") as ShotDetector
         controller.create(); binder = service.onBind(null) as ShotTimerService.LocalBinder
@@ -184,7 +166,7 @@ internal class ShotTimerDraftOwnershipFixture : AutoCloseable {
     override fun close() {
         repo.releaseAll(); binder.stopTimerStage(); scheduler.runCurrent(); controller.destroy()
         collectors.forEach { it.cancel() }; stores.forEach { it.clear() }; scheduler.runCurrent()
-        Dispatchers.resetMain(); stopKoin()
+        Dispatchers.resetMain()
         println("ownership trace=${repo.trace}; entries=${repo.entries.map { it.id to it.shots.map { s -> s.sessionId } }}; commits=${repo.commits.map { it.id }}; UI=$uiTrace")
     }
 }

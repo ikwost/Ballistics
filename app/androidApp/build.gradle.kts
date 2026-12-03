@@ -2,7 +2,6 @@ plugins {
     id("bspec.android.application")
     id("bspec.android.compose")
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.koin.compiler)
     alias(libs.plugins.metro)
 }
 
@@ -45,6 +44,7 @@ dependencies {
     implementation(project(":core:navigation"))
     implementation(project(":core:common"))
     implementation(project(":core:model"))
+    implementation(project(":core:preferences-domain"))
     implementation(project(":core:domain"))
     implementation(project(":core:data"))
     implementation(project(":core:designsystem"))
@@ -72,11 +72,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
-    implementation(platform(libs.koin.bom))
-    implementation(libs.koin.core)
-    implementation(libs.koin.android)
-    implementation(libs.koin.androidx.compose)
-    implementation(libs.koin.compose.navigation3)
     implementation(libs.metrox.viewmodel)
     implementation(libs.metrox.viewmodel.compose)
     implementation(libs.androidx.navigation3.runtime)

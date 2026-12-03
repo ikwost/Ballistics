@@ -23,7 +23,7 @@ class OpenMeteoWeatherDataSource(
     private val httpClient: HttpClient? = null
 ) : WeatherRepository {
 
-    // Lazy creation preserves zero network/client activity when Koin resolves this singleton.
+    // Lazy creation preserves zero network/client activity when Metro resolves this singleton.
     private val lazyTransportClient: Lazy<HttpClient> = lazy { createTransportClient() }
 
     override suspend fun fetchCurrentAtmosphericData(

@@ -52,7 +52,7 @@ import com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasOverlay
 import com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasScannerState
 import com.eli.ballisticspec.ui.target.components.canvas.TargetCanvasState
 import com.eli.ballisticspec.ui.target.util.rememberTargetImageLaunchers
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 @Composable
 fun TargetAnalysisRoute(
@@ -62,7 +62,7 @@ fun TargetAnalysisRoute(
     onNavigateToAddProfile: (() -> Unit)? = null,
     onNavigateToBallisticTable: (() -> Unit)? = null,
     onNavigateToShotTimer: (() -> Unit)? = null,
-    viewModel: TargetAnalysisViewModel = koinViewModel()
+    viewModel: TargetAnalysisViewModel = metroViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val onAction = viewModel::onAction

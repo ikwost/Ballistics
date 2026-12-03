@@ -17,29 +17,30 @@ import com.eli.ballisticspec.MainActivityUseCases
 import com.eli.ballisticspec.MainActivityViewModel
 import com.eli.ballisticspec.core.model.*
 import com.eli.ballisticspec.core.ui.AppSnackbarManager
+import com.eli.ballisticspec.core.ui.LocalAppSnackbarManager
+import com.eli.ballisticspec.core.ui.LocalImageAcquisitionRepository
 import com.eli.ballisticspec.domain.repository.ShotTimerRepository
-import com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository
 import com.eli.ballisticspec.domain.usecase.*
-import com.eli.ballisticspec.feature.hitfactor.di.hitFactorFeatureModule
 import com.eli.ballisticspec.feature.hitfactor.ui.*
 import com.eli.ballisticspec.shottimer.ui.ShotTimerUseCases
 import com.eli.ballisticspec.shottimer.ui.history.ShotTimerHistoryViewModel
 import com.eli.ballisticspec.ui.ballistics.BallisticTableViewModel
 import com.eli.ballisticspec.ui.target.TargetCallerVmFixture
+import dev.zacsweers.metrox.viewmodel.LocalMetroViewModelFactory
+import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactory
+import dev.zacsweers.metrox.viewmodel.MetroViewModelFactory
+import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactory
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.test.*
 import org.junit.Assert.*
-import org.koin.core.context.startKoin
-import org.koin.core.context.stopKoin
-import org.koin.core.module.dsl.viewModel
-import org.koin.dsl.module
 import org.robolectric.Robolectric
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ActivityController
 import java.util.Locale
+import kotlin.reflect.KClass
 
 class HitFactorReentryActivity : ComponentActivity() {
     internal var configurationDestroy: Boolean? = null
@@ -49,14 +50,20 @@ class HitFactorReentryActivity : ComponentActivity() {
         f.trace("activity=${System.identityHashCode(this)} store=${System.identityHashCode(viewModelStore)}")
         setContent {
             MaterialTheme {
-                AppScreenNavigation(
-                    modifier = Modifier.semantics { contentDescription = "host-${f.recomposition}" },
-                    startDestination = AppDestinations.ShotTimerHistory,
-                    deepLinkEvents = f.events,
-                    targetViewModel = f.target.vm,
-                    tableViewModel = f.inertTable,
-                    appSnackbarManager = f.snackbar
-                )
+                CompositionLocalProvider(
+                    LocalMetroViewModelFactory provides f.viewModelFactory,
+                    LocalAppSnackbarManager provides f.snackbar,
+                    LocalImageAcquisitionRepository provides mockk()
+                ) {
+                    AppScreenNavigation(
+                        modifier = Modifier.semantics { contentDescription = "host-${f.recomposition}" },
+                        startDestination = AppDestinations.ShotTimerHistory,
+                        deepLinkEvents = f.events,
+                        targetViewModel = f.target.vm,
+                        tableViewModel = f.inertTable,
+                        appSnackbarManager = f.snackbar
+                    )
+                }
             }
         }
     }
@@ -79,6 +86,7 @@ internal class HitFactorRouteReentryFixture(val rule: ComposeTestRule) {
     val routes = MutableSharedFlow<androidx.navigation3.runtime.NavKey>(extraBufferCapacity = 8)
     val resolver: MainActivityViewModel
     val events: Flow<androidx.navigation3.runtime.NavKey>
+    val viewModelFactory: MetroViewModelFactory
     lateinit var controller: ActivityController<HitFactorReentryActivity>
     val activity get() = controller.get()
     private val repo = object : ShotTimerRepository {
@@ -108,17 +116,19 @@ internal class HitFactorRouteReentryFixture(val rule: ComposeTestRule) {
             ObserveActiveProfileUseCase(target.repo), ObserveUserSettingsUseCase(target.settings),
             ObserveShotTimerSessionsUseCase(repo), DeleteShotTimerSessionUseCase(repo)
         )
-        stopKoin()
-        startKoin {
-            modules(hitFactorFeatureModule, module {
-                // The real navigation drawer resolves this adapter; scoring must never acquire an image.
-                single<ImageAcquisitionRepository> { mockk() }
-                single { CalculateHitFactorUseCase() }
-                single { CalculateTacticalBreakEvenUseCase() }
-                // Same production factory; observing construction is its only added behavior.
-                viewModel { HitFactorViewModel(get()).also { constructed += it; trace("constructedVM=${System.identityHashCode(it)}") } }
-                viewModel { ShotTimerHistoryViewModel(timerCases, snackbar) }
-            })
+        val hitFactorUseCases = HitFactorUseCases(CalculateHitFactorUseCase(), CalculateTacticalBreakEvenUseCase())
+        viewModelFactory = object : MetroViewModelFactory() {
+            override val viewModelProviders: Map<KClass<out androidx.lifecycle.ViewModel>, () -> androidx.lifecycle.ViewModel> =
+                mapOf(
+                    HitFactorViewModel::class to {
+                        HitFactorViewModel(hitFactorUseCases).also { constructed += it; trace("constructedVM=${System.identityHashCode(it)}") }
+                    },
+                    ShotTimerHistoryViewModel::class to { ShotTimerHistoryViewModel(timerCases, snackbar) }
+                )
+            override val assistedFactoryProviders: Map<KClass<out androidx.lifecycle.ViewModel>, () -> ViewModelAssistedFactory> =
+                emptyMap()
+            override val manualAssistedFactoryProviders: Map<KClass<out ManualViewModelAssistedFactory>, () -> ManualViewModelAssistedFactory> =
+                emptyMap()
         }
     }
     fun trace(message: String) { println("H04_TRACE $message") }
@@ -226,7 +236,7 @@ internal class HitFactorRouteReentryFixture(val rule: ComposeTestRule) {
     fun close() {
         if (::controller.isInitialized) { controller.pause().stop().destroy(); scheduler.runCurrent() }
         trace("finalRepository=$repositoryCalls constructed=${constructed.map { System.identityHashCode(it) }}")
-        target.close(); stopKoin(); Dispatchers.resetMain(); Locale.setDefault(oldLocale)
+        target.close(); Dispatchers.resetMain(); Locale.setDefault(oldLocale)
         HitFactorReentryActivity.current = null
     }
     private fun session(id:String,time:Long,count:Int) = ShotTimerSession(id,id,1000,time,count,100,100,100,100)

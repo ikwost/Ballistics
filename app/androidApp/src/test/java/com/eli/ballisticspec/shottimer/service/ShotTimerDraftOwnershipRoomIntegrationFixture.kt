@@ -10,6 +10,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelStore
 import com.eli.ballisticspec.core.model.*
 import com.eli.ballisticspec.core.ui.AppSnackbarManager
+import com.eli.ballisticspec.di.TestMetroApplication
 import com.eli.ballisticspec.domain.repository.*
 import com.eli.ballisticspec.domain.usecase.*
 import com.eli.ballisticspec.shottimer.audio.*
@@ -19,9 +20,6 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.test.*
 import org.junit.Assert.*
-import org.koin.core.context.startKoin
-import org.koin.core.context.stopKoin
-import org.koin.dsl.module
 import org.robolectric.Robolectric
 import org.robolectric.shadows.ShadowSystemClock
 import java.time.Duration
@@ -96,25 +94,13 @@ internal class ShotTimerDraftOwnershipRoomIntegrationFixture : AutoCloseable {
     private val perViewModelTrace = mutableMapOf<ShotTimerViewModel, MutableList<TimerState>>()
     var vm: ShotTimerViewModel
     init {
-        Dispatchers.setMain(StandardTestDispatcher(scheduler)); stopKoin()
-        startKoin { modules(module {
-            single<ShotTimerRepository> { repo }
-            single<TargetRepository> { mockk(relaxed = true) }
-            single<UserSettingsRepository> { mockk(relaxed = true) }
-            single<ActiveSessionRepository> { mockk(relaxed = true) }
-            single { CalculateShotSplitsUseCase() }
-            single { SaveShotTimerSessionUseCase(get()) }
-            single { SaveShotTimerDraftUseCase(get()) }
-            single { ClearShotTimerDraftUseCase(get()) }
-            single { ObserveLatestShotTimerDraftUseCase(get()) }
-            single { ObserveShotTimerSessionsUseCase(get()) }
-            single { DeleteShotTimerSessionUseCase(get()) }
-            single { ObserveActiveProfileUseCase(get()) }
-            single { ObserveUserSettingsUseCase(get()) }
-            single { GetShootingProfilesUseCase(get()) }
-            single { SelectActiveProfileUseCase(get(), get(), get()) }
-            single { FormatShotTimerReportUseCase() }
-        }) }
+        Dispatchers.setMain(StandardTestDispatcher(scheduler))
+        ApplicationProvider.getApplicationContext<TestMetroApplication>().customShotTimerServiceDependencies =
+            object : ShotTimerServiceDependencies {
+                override val appSnackbarManager = AppSnackbarManager()
+                override val shotTimerRepository: ShotTimerRepository = repo
+                override val calculateShotSplitsUseCase = CalculateShotSplitsUseCase()
+            }
         every { capture.startCapture(any()) } returns true
         // Only hardware resource delegates are replaced. Detector and its event stream remain real.
         setDelegate("audioCaptureManager\$delegate", lazy { capture }); setDelegate("buzzerPlayer\$delegate", lazy { buzzer })
@@ -225,7 +211,9 @@ internal class ShotTimerDraftOwnershipRoomIntegrationFixture : AutoCloseable {
             scheduler.runCurrent(); settle()
             println("ownership trace=${repo.trace}; entries=${repo.entries.map { it.id to it.shots.map { s -> s.sessionId } }}; commits=${repo.commits.map { it.id }}; UI=$uiTrace")
         } finally {
-            repo.db.close(); Dispatchers.resetMain(); stopKoin()
+            repo.db.close()
+            Dispatchers.resetMain()
+            ApplicationProvider.getApplicationContext<TestMetroApplication>().reset()
         }
     }
     fun awaitDraftCompletion(gate: RoomIntegrationDraftWriteGate) {

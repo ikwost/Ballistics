@@ -42,7 +42,7 @@ import com.eli.ballisticspec.feature.hitfactor.ui.components.HitFactorScoringCar
 import com.eli.ballisticspec.feature.hitfactor.ui.components.HitFactorStageTimeCard
 import com.eli.ballisticspec.feature.hitfactor.ui.components.HitFactorTacticalCard
 import kotlinx.collections.immutable.persistentListOf
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import java.util.Locale
 
 fun generateHitFactorShareText(context: Context, score: HitFactorScore, majorLabel: String, minorLabel: String): String {
@@ -79,7 +79,7 @@ fun HitFactorScreen(
     onNavigateBack: (() -> Unit)?,
     modifier: Modifier = Modifier,
     onOpenDrawer: (() -> Unit)? = null,
-    viewModel: HitFactorViewModel = koinViewModel(
+    viewModel: HitFactorViewModel = metroViewModel(
         key = hitFactorTransferKey(sessionId, initialTimeSeconds, initialShotsCount)
     )
 ) {

@@ -37,6 +37,7 @@ import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticMotion
 import com.eli.ballisticspec.core.model.AppStartScreen
 import com.eli.ballisticspec.core.model.TargetEntry
 import com.eli.ballisticspec.core.ui.AppSnackbarManager
+import com.eli.ballisticspec.core.ui.LocalAppSnackbarManager
 import com.eli.ballisticspec.core.ui.ObserveUserMessages
 import com.eli.ballisticspec.feature.hitfactor.ui.HitFactorScreen
 import com.eli.ballisticspec.feature.sniper.ui.SniperHudRoute
@@ -55,8 +56,7 @@ import com.eli.ballisticspec.ui.target.util.rememberTargetImageLaunchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
-import org.koin.androidx.compose.koinViewModel
-import org.koin.compose.koinInject
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import com.eli.ballisticspec.ui.target.TargetAnalysisRoute as TargetAnalysisScreenRoute
 
 /**
@@ -141,9 +141,9 @@ fun AppScreenNavigation(
     startDestination: NavKey = AppDestinations.TargetAnalysis,
     rootDestination: NavKey = AppDestinations.TargetAnalysis,
     deepLinkEvents: Flow<NavKey>? = null,
-    targetViewModel: TargetAnalysisViewModel = koinViewModel(),
+    targetViewModel: TargetAnalysisViewModel = metroViewModel(),
     tableViewModel: BallisticTableViewModel? = null,
-    appSnackbarManager: AppSnackbarManager = koinInject()
+    appSnackbarManager: AppSnackbarManager = LocalAppSnackbarManager.current
 ) {
     val backStack = rememberNavBackStack(startDestination)
 
@@ -196,6 +196,7 @@ fun AppScreenNavigation(
     var pendingMatchStageTargets by remember { mutableStateOf<List<TargetEntry>?>(null) }
     var pendingMatchStageRequestId by remember { mutableLongStateOf(0L) }
 
+    CompositionLocalProvider(LocalAppSnackbarManager provides appSnackbarManager) {
     AppNavigationDrawer(
         drawerState = drawerState,
         currentRoute = currentRoute,
@@ -271,7 +272,7 @@ fun AppScreenNavigation(
                             )
                         }
                         entry<AppDestinations.BallisticTable> {
-                            val resolvedTableViewModel = tableViewModel ?: koinViewModel()
+                            val resolvedTableViewModel = tableViewModel ?: metroViewModel()
                             BallisticTableRoute(
                                 onNavigateBack = if (backStack.size > 1) popBack else null,
                                 onNavigateToSniperMode = {
@@ -408,6 +409,7 @@ fun AppScreenNavigation(
                 )
         )
     }
+}
 }
 }
 

@@ -10,8 +10,8 @@ sources:
     resource: ../architecture/data-layer.md
   - id: settings-gradle
     resource: ../../settings.gradle.kts
-  - id: app-module
-    resource: ../../app/androidApp/src/main/java/com/eli/ballisticspec/AppModule.kt
+  - id: app-graph
+    resource: ../../app/androidApp/src/main/java/com/eli/ballisticspec/di/AndroidAppGraph.kt
   - id: boundaries
     resource: ../../scripts/agent/verify_module_boundaries.ps1
   - id: verify-docs
@@ -92,6 +92,6 @@ Update active Gradle paths and file references atomically with the Android reloc
 [^adr-011]: [ADR-011-kmp-shared-logic-native-ui.md](../architecture/ADR-011-kmp-shared-logic-native-ui.md).
 [^data-layer]: [data-layer.md](../architecture/data-layer.md).
 [^settings-gradle]: [settings.gradle.kts](../../settings.gradle.kts).
-[^app-module]: [AppModule.kt](../../app/androidApp/src/main/java/com/eli/ballisticspec/AppModule.kt).
+[^app-graph]: [AndroidAppGraph.kt](../../app/androidApp/src/main/java/com/eli/ballisticspec/di/AndroidAppGraph.kt).
 [^boundaries]: [verify_module_boundaries.ps1](../../scripts/agent/verify_module_boundaries.ps1).
 [^verify-docs]: [verify_docs.ps1](../../scripts/agent/verify_docs.ps1).

@@ -219,7 +219,7 @@ try {
     $planExit=$LASTEXITCODE; $actualPlan=$actualPlan | ConvertFrom-Json
     Assert-AgentCheck ($planExit -eq 0 -and (& $same $actualPlan.Arguments ($actualBase+@('--init-script',$workspaceInit,'--no-configuration-cache')))) 'Actual runner combined -Plan exposes exact bounded invocation without Gradle'
     Assert-AgentCheck ($actualPlan.Arguments -notcontains 'clean' -and $actualPlan.Arguments -notcontains '--refresh-dependencies') 'Harness introduces no clean or cache mutation arguments'
-    $batchPlans=@(& $runner -Classes @('AllLanguagesStringParityTest','AppModuleKoinTest') -Plan) -join "`n"
+    $batchPlans=@(& $runner -Classes @('AllLanguagesStringParityTest','AndroidAppMetroGraphTest') -Plan) -join "`n"
     $batchExit=$LASTEXITCODE; $batchPlans=$batchPlans | ConvertFrom-Json
     Assert-AgentCheck ($batchExit -eq 0 -and @($batchPlans).Count -eq 2 -and $batchPlans[0].Module -eq ':app:androidApp' -and $batchPlans[1].Module -eq ':app:androidApp') 'Batch -Classes -Plan resolves multiple selectors in one invocation'
     $commonTest = 'com.eli.ballisticspec.core.model.AppLanguageContractTest'

@@ -67,7 +67,7 @@ import com.eli.ballisticspec.core.model.velocityUnit
 import com.eli.ballisticspec.core.ui.ObserveUserMessages
 import com.eli.ballisticspec.core.ui.mapper.displayName
 import com.eli.ballisticspec.core.ui.mapper.shortLabel
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 @Composable
 fun FavoritesRoute(
@@ -77,7 +77,7 @@ fun FavoritesRoute(
     onProfileApplied: (ShootingProfile) -> Unit,
     modifier: Modifier = Modifier,
     onOpenDrawer: (() -> Unit)? = null,
-    viewModel: FavoritesViewModel = koinViewModel()
+    viewModel: FavoritesViewModel = metroViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val appliedProfile = (uiState as? FavoritesUiState.Loaded)?.appliedProfile

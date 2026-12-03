@@ -15,9 +15,6 @@ import kotlinx.coroutines.test.*
 import org.junit.*
 import org.junit.Assert.*
 import org.junit.runner.RunWith
-import org.koin.core.context.startKoin
-import org.koin.core.context.stopKoin
-import org.koin.dsl.module
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
@@ -39,15 +36,12 @@ class ShotTimerServiceInputBoundaryTest {
     private val repository = mockk<ShotTimerRepository>(relaxed = true)
     @Before fun setup() {
         Dispatchers.setMain(StandardTestDispatcher(scheduler))
-        stopKoin()
-        startKoin { modules(module {
-            single<ShotTimerRepository> { repository }
-            single { CalculateShotSplitsUseCase() }
-        }) }
         capture = mockk(relaxed = true); buzzer = mockk(relaxed = true)
         every { capture.startCapture(any()) } returns true
         controller = Robolectric.buildService(ShotTimerService::class.java)
         service = controller.get()
+        service.shotTimerRepositoryProvider = { repository }
+        service.calculateShotSplitsProvider = { CalculateShotSplitsUseCase() }
         write("audioCaptureManager\$delegate", lazy { capture })
         write("buzzerPlayer\$delegate", lazy { buzzer })
         detector = read("shotDetector") as ShotDetector
@@ -57,7 +51,7 @@ class ShotTimerServiceInputBoundaryTest {
         service.stopTimerStage(); scheduler.runCurrent(); controller.destroy(); scheduler.runCurrent()
         assertFalse((read("stageJob") as? Job)?.isActive == true)
         assertNull(read("wakeLock"))
-        Dispatchers.resetMain(); stopKoin()
+        Dispatchers.resetMain()
     }
     // SystemClock is advanced explicitly. Coroutine virtual time alone is not elapsed realtime.
     private fun tick(ms: Long) {

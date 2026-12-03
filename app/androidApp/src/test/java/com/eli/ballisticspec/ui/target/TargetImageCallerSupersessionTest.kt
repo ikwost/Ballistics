@@ -26,7 +26,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.util.Locale
 
-/** Actual root assembly, explicit retained target VM and inert ballistic VM; no Koin creation bypass. */
+/** Actual root assembly, explicit retained target VM and inert ballistic VM; no DI creation bypass. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk=[34],qualifiers="w600dp-h1000dp-xhdpi")
 @OptIn(ExperimentalCoroutinesApi::class)

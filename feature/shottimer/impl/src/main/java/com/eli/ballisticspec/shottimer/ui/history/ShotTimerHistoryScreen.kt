@@ -53,7 +53,7 @@ import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticSpecTheme
 import com.eli.ballisticspec.core.model.ShotRecord
 import com.eli.ballisticspec.core.model.ShotTimerSession
 import kotlinx.collections.immutable.persistentListOf
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -63,7 +63,7 @@ fun ShotTimerHistoryRoute(
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
     onNavigateToHitFactor: ((initialTimeSeconds: Double, initialShotsCount: Int, sessionId: String?) -> Unit)? = null,
-    viewModel: ShotTimerHistoryViewModel = koinViewModel()
+    viewModel: ShotTimerHistoryViewModel = metroViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 

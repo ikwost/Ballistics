@@ -47,7 +47,7 @@ import com.eli.ballisticspec.ui.favorites.components.BallisticNotesSection
 import com.eli.ballisticspec.ui.favorites.components.BallisticOpticsMountingSection
 import com.eli.ballisticspec.ui.favorites.components.BallisticSniperZeroSection
 import com.eli.ballisticspec.ui.favorites.util.rememberProfileImageLaunchers
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,7 +56,7 @@ fun AddProfileScreen(
     onNavigateBack: () -> Unit,
     onProfileSaved: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: AddEditProfileViewModel = koinViewModel(key = profileId ?: "new_profile")
+    viewModel: AddEditProfileViewModel = metroViewModel(key = profileId ?: "new_profile")
 ) {
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()

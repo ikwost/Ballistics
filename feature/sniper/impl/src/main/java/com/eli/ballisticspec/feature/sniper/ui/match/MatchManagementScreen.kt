@@ -35,7 +35,7 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTopApp
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticBackground
 import com.eli.ballisticspec.core.model.TargetEntry
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 @Composable
 fun MatchManagementScreen(
@@ -43,7 +43,7 @@ fun MatchManagementScreen(
     onLoadStageIntoSniperHud: (List<TargetEntry>) -> Unit,
     modifier: Modifier = Modifier,
     onOpenDrawer: (() -> Unit)? = null,
-    viewModel: MatchManagementViewModel = koinViewModel()
+    viewModel: MatchManagementViewModel = metroViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current

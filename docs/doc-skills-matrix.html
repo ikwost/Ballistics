@@ -921,7 +921,7 @@
           upstreams: [],
           downstreams: ['doc-sniper', 'doc-match', 'doc-ballistics', 'doc-target', 'doc-shot-timer', 'doc-hitfactor', 'doc-favorites', 'doc-settings'],
           skills: ['skill-mvi'],
-          gates: ['gate-boundaries', 'gate-kointest', 'gate-graphroot', 'role-designer']
+          gates: ['gate-boundaries', 'gate-metrotest', 'gate-graphroot', 'role-designer']
         },
         {
           id: 'doc-nav',
@@ -1129,9 +1129,9 @@
           badge: 'Skill',
           name: 'mvi-architecture',
           file: '.agents/skills/mvi-architecture/SKILL.md',
-          desc: 'Playbook for ViewModel MVI, UiState/UiAction contracts, StateFlow streams, and Koin modules.',
+          desc: 'Playbook for ViewModel MVI, UiState/UiAction contracts, StateFlow streams, and Metro DI bindings.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
-          cli: '& ./scripts/agent/run_test.ps1 -Class AppModuleKoinTest -q',
+          cli: '& ./scripts/agent/run_test.ps1 -Class AndroidAppMetroGraphTest -q',
           upstreams: ['doc-mvi'],
           downstreams: ['doc-sniper', 'doc-match', 'doc-ballistics', 'doc-target', 'doc-shot-timer', 'doc-hitfactor', 'doc-favorites', 'doc-settings'],
           skills: [],
@@ -1347,7 +1347,7 @@
           upstreams: ['doc-mvi', 'doc-data'],
           downstreams: [],
           skills: [],
-          gates: ['gate-kointest']
+          gates: ['gate-metrotest']
         },
         {
           id: 'role-qa',
@@ -1425,15 +1425,15 @@
           gates: []
         },
         {
-          id: 'gate-kointest',
+          id: 'gate-metrotest',
           col: 'gates',
           type: 'type-gate',
           badge: 'Test Gate',
-          name: 'AppModuleKoinTest',
-          file: 'app/androidApp/src/test/java/com/eli/ballisticspec/di/AppModuleKoinTest.kt',
-          desc: 'Verifies ViewModel and UseCase DI declarations in Koin modules without building graph.',
+          name: 'AndroidAppMetroGraphTest',
+          file: 'app/androidApp/src/test/java/com/eli/ballisticspec/di/AndroidAppMetroGraphTest.kt',
+          desc: 'Verifies ViewModel, ShotTimerService, and UseCase DI bindings in AndroidAppGraph.',
           constraints: ['Read the linked canonical contract and current implementation status; this optional map does not restate acceptance requirements.'],
-          cli: '& ./scripts/agent/run_test.ps1 -Class AppModuleKoinTest -q',
+          cli: '& ./scripts/agent/run_test.ps1 -Class AndroidAppMetroGraphTest -q',
           upstreams: ['doc-mvi', 'skill-mvi'],
           downstreams: [],
           skills: [],

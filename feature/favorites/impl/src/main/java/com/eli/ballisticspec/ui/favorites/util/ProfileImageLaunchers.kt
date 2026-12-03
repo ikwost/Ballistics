@@ -17,8 +17,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.eli.ballisticspec.core.common.R
+import com.eli.ballisticspec.core.ui.rememberImageAcquisitionRepository
 import com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository
-import org.koin.compose.koinInject
 import com.eli.ballisticspec.ui.favorites.AddEditProfileUiAction
 import kotlinx.coroutines.launch
 
@@ -34,7 +34,7 @@ fun rememberProfileImageLaunchers(
     val context = LocalContext.current
     val cameraPermissionRequiredMsg = stringResource(R.string.camera_permission_required)
     val scope = rememberCoroutineScope()
-    val imageAcquisitionRepository = koinInject<ImageAcquisitionRepository>()
+    val imageAcquisitionRepository = rememberImageAcquisitionRepository()
     var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
 
     val cameraLauncher = rememberLauncherForActivityResult(

@@ -39,8 +39,8 @@ import com.eli.ballisticspec.shottimer.service.ShotTimerService
 import com.eli.ballisticspec.shottimer.ui.components.ShotTimerDialogs
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import org.koin.androidx.compose.koinViewModel
-import org.koin.compose.koinInject
+import com.eli.ballisticspec.core.ui.LocalAppSnackbarManager
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 @Composable
 fun ShotTimerRoute(
@@ -50,8 +50,8 @@ fun ShotTimerRoute(
     onNavigateToFavorites: (() -> Unit)? = null,
     onNavigateToHitFactor: ((initialTimeSeconds: Double, initialShotsCount: Int, sessionId: String?) -> Unit)? = null,
     onOpenDrawer: (() -> Unit)? = null,
-    viewModel: ShotTimerViewModel = koinViewModel(),
-    appSnackbarManager: AppSnackbarManager = koinInject()
+    viewModel: ShotTimerViewModel = metroViewModel(),
+    appSnackbarManager: AppSnackbarManager = LocalAppSnackbarManager.current
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current

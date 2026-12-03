@@ -1,7 +1,6 @@
 plugins {
     id("bspec.android.library")
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.koin.compiler)
     alias(libs.plugins.metro)
 }
 
@@ -31,10 +30,6 @@ dependencies {
     implementation(project(":core:preferences-data"))
     implementation(project(":core:common"))
     api(project(":core:domain"))
-
-    implementation(platform(libs.koin.bom))
-    implementation(libs.koin.core)
-    implementation(libs.koin.android)
 
     implementation(libs.play.services.mlkit.document.scanner)
     implementation(libs.androidx.exifinterface)

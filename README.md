@@ -54,7 +54,7 @@
 ## Tech Stack & Dependencies
 
 - **Core & UI:** Kotlin ([libs.versions.toml](gradle/libs.versions.toml)), Jetpack Compose (Material 3 + Compose BOM), Jetpack Navigation 3 (`androidx.navigation3`), Coroutines & `StateFlow`.
-- **DI & Persistence:** Koin BOM 4.2.2 (`koin-android`, `koin-androidx-compose`, Compiler Plugin 1.2.3), Room Database (KSP), Jetpack typed JSON DataStore.
+- **DI & Persistence:** Metro 1.6.1 compile-time DI (`AndroidAppGraph`, `SharedAppGraph`, `IosAppGraph`), Room Database (KSP), Jetpack typed JSON DataStore.
 - **Vision, Media & Serialization:** Google ML Kit Document Scanner, Coil 3.6.3, ZXing 3.5.4, `kotlinx-serialization-json` 1.12.0, `kotlinx-collections-immutable` 0.5.2.
 - **Testing:** JUnit 4, Turbine, MockK, Robolectric, Kotlin Coroutines Test.
 

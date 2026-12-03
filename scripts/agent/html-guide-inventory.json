@@ -20,7 +20,7 @@
         "AGENTS.md",
         "CLAUDE.md",
         "GEMINI.md",
-        "app/androidApp/src/main/java/com/eli/ballisticspec/AppModule.kt",
+        "app/androidApp/src/main/java/com/eli/ballisticspec/di/AndroidAppGraph.kt",
         "core/common/src/main/res/values-es/strings.xml",
         "core/common/src/main/res/values/strings.xml",
         "core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/database/TargetDatabase.kt",
@@ -147,7 +147,7 @@
         ".agents/subagents/localization-specialist.md",
         ".agents/subagents/qa-inspector.md",
         ".agents/subagents/test-engineer.md",
-        "app/androidApp/src/test/java/com/eli/ballisticspec/di/AppModuleKoinTest.kt",
+        "app/androidApp/src/test/java/com/eli/ballisticspec/di/AndroidAppMetroGraphTest.kt",
         "app/androidApp/src/test/java/com/eli/ballisticspec/di/AppModuleRuntimeGraphTest.kt",
         "docs/agent-workflows.md",
         "docs/agent-workflows.md#proportionate-change-verification",
@@ -174,7 +174,7 @@
         "scripts/okf/doc_drift_prefilter.py"
       ],
       "selectors": [
-        "AppModuleKoinTest",
+        "AndroidAppMetroGraphTest",
         "AppModuleRuntimeGraphTest",
         "BallisticTableViewModelTest",
         "BallisticTrajectoryMathTest",
