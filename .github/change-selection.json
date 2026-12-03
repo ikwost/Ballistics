@@ -1,17 +1,14 @@
 {
   "schema": 1,
-  "comparison_base": "c0bee1600369ad235edb6098d7a8ad81e6c1daf2",
-  "review": "Option 2 Slice O2.1: Extract pure, stateless, TCA-idiomatic ShotTimerConfig / DrillTimingMode (:feature:shottimer:domain) and BallisticTrajectoryDraft (:core:domain) plus CaliberPreset.canonicalDisplayName (:core:model) into exported KMP commonMain modules; keep Android SavedStateHandle/StateFlow/Flow wrappers delegating with wire-compatible typealiases and exact O01/A08 parity; add commonTest contract suites and wire into CI, OKF docs, and paired skills while preserving Room v14 schemas untouched.",
+  "comparison_base": "7b3723ce848d403b3a41419d51467606a4d850bf",
+  "review": "Option 2 Slice O2.2: Extract pure, stateless, TCA-idiomatic WezEllipseGeometry, DensityAltitudeResolution/resolveDensityAltitude, StageCountdownState, and MatchWindDraftState from :feature:sniper:impl into exported :core:domain commonMain with 3 portable commonTest contract suites; keep Android CAS/coroutine/Compose wrappers delegating with identical semantics (SniperViewModel.stageCountdownClock untouched for reflection parity); register new suites in CI and synchronize OKF docs, sniper-mode skill, and llms.txt while preserving Room v14 schemas unchanged.",
   "groups": [
     {
       "paths": [
-        "core/model/**",
         "core/domain/**",
-        "core/ui/**",
-        "feature/shottimer/**",
-        "feature/ballistics/**"
+        "feature/sniper/**"
       ],
-      "reason": "Extract CaliberPreset.canonicalDisplayName, ShotTimerConfig/DrillTimingMode, and BallisticTrajectoryDraft into KMP commonMain with commonTest suites, and delegate from Android coordinators/ViewModels.",
+      "reason": "Extract WezEllipseGeometry, DensityAltitudeResolution/resolveDensityAltitude, StageCountdownState, and MatchWindDraftState into :core:domain commonMain with 3 commonTest contract suites, and delegate from :feature:sniper:impl wrappers and DensityAltitudeCoordinatorTest.",
       "checks": [
         "manual-review",
         "docs",
@@ -19,23 +16,26 @@
         "contract-review"
       ],
       "application": {
-        "rationale": "Verify cross-target KMP/iOS .klib compilation, Metro hidden dependencies, wire-compatible SavedStateHandle serialization, A08 validation/normalization, O01 boxed Float custom-distance identity, module boundaries, and Android ViewModel/UI/DI regressions.",
+        "rationale": "Verify cross-target KMP/iOS .klib compilation, Metro hidden dependencies, Neumaier WEZ centroid cancellation & ellipse projection, moist-air DA inversion corners & CAS retry, fractional 90s countdown ceiling/deadline timing, strict canonical 0..50 m/s wind bounds without underflow, module boundaries, and Android ViewModel/graph regressions.",
         "named_tests": [
-          "ShotTimerConfigContractTest",
-          "ShotDetectorPortableContractTest",
-          "BallisticTrajectoryDraftContractTest",
-          "ResolveBallisticTrajectoryParamsUseCaseTest",
-          "BallisticsEnumParsersTest",
-          "ShotTimerConfigManagerTest",
-          "ShotTimerViewModelTest",
-          "ShotTimerDraftRestoreAndSaveTest",
-          "BallisticTableViewModelTest",
+          "WezEllipseGeometryContractTest",
+          "SniperDomainContractsTest",
+          "MatchWindDraftStateContractTest",
+          "WezEllipseGeometryTest",
+          "WezCentroidCancellationTest",
+          "DensityAltitudeCoordinatorTest",
+          "SniperDensityAltitudeFeedbackTest",
+          "SniperStageCountdownElapsedTest",
+          "SniperViewModelTest",
+          "MatchWindDraftTest",
+          "MatchWindPreferenceTest",
+          "MatchManagementViewModelTest",
           "SharedAppGraphContractTest",
-          "DrillTimingDialogTest",
+          "AppModuleRuntimeGraphTest",
           "AndroidAppMetroGraphTest"
         ],
         "scenarios": [
-          "Verify Android Main/HostTest and iOS Arm64/SimulatorArm64 .klib compilation across :core:model, :feature:shottimer:domain, :core:domain, :app:shared, and :app:androidApp, plus check*MetroHiddenDependencies.",
+          "Verify Android Main/HostTest and iOS Arm64/SimulatorArm64 .klib compilation across :core:domain, :app:shared, :feature:sniper:impl, and :app:androidApp plus checkAndroidMainMetroHiddenDependencies and checkAndroidHostTestMetroHiddenDependencies.",
           "Verify verify_module_boundaries.ps1, verify_strings.ps1, and confirm Room schemas 9.json-14.json have zero diff vs origin/master."
         ]
       },
@@ -46,7 +46,7 @@
         ".github/workflows/android_ci.yml",
         ".github/workflows/release_nightly.yml"
       ],
-      "reason": "Register ShotTimerConfigContractTest and BallisticTrajectoryDraftContractTest in CI portable parity host test runs.",
+      "reason": "Register WezEllipseGeometryContractTest, SniperDomainContractsTest, and MatchWindDraftStateContractTest in CI portable parity host test runs.",
       "checks": [
         "manual-review",
         "docs",
@@ -61,7 +61,7 @@
         "docs/**",
         "llms.txt"
       ],
-      "reason": "Update shot-timer, ballistic-table, mvi-architecture, phase-1 migration plan, paired skills, and llms.txt to reflect extracted KMP domain contracts and counts.",
+      "reason": "Update sniper-mode, match-management, mvi-architecture (core/domain commonMain source count 80 -> 84), phase-1 migration plan, sniper-mode skill, and llms.txt to reflect extracted KMP domain contracts.",
       "checks": [
         "manual-review",
         "docs",

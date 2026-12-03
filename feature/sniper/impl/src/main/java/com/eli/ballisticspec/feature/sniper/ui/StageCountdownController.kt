@@ -1,5 +1,6 @@
 package com.eli.ballisticspec.feature.sniper.ui
 
+import com.eli.ballisticspec.domain.sniper.StageCountdownState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
@@ -14,9 +15,7 @@ internal class StageCountdownController(
     private val publish: (seconds: Int, running: Boolean) -> Unit
 ) {
     private val lock = Any()
-    private var remainingMillis = 90_000L
-    private var deadlineMillis = 0L
-    private var running = false
+    private var state = StageCountdownState()
     private var generation = 0L
     private var job: Job? = null
 
@@ -24,28 +23,19 @@ internal class StageCountdownController(
         val currentGeneration = ++generation
         job?.cancel()
         job = null
-        if (running) {
-            remainingMillis = remainingAt(clock.elapsedRealtimeMillis())
-            running = false
-            publish(seconds(remainingMillis), false)
-        } else if (remainingMillis == 0L) {
-            publish(0, false)
-        } else {
-            // Capture at the action, before coroutine dispatch can be delayed.
-            deadlineMillis = clock.elapsedRealtimeMillis() + remainingMillis
-            running = true
-            publish(seconds(remainingMillis), true)
+        // Capture at the action, before coroutine dispatch can be delayed.
+        state = state.toggle(clock.elapsedRealtimeMillis())
+        publish(state.displaySeconds, state.isRunning)
+        if (state.isRunning) {
             job = scope.launch {
                 while (true) {
                     currentCoroutineContext().ensureActive()
                     val waitMillis = synchronized(lock) {
-                        if (generation != currentGeneration || !running) return@launch
-                        remainingMillis = remainingAt(clock.elapsedRealtimeMillis())
-                        running = remainingMillis > 0L
-                        publish(seconds(remainingMillis), running)
-                        if (!running) return@launch
+                        if (generation != currentGeneration || !state.isRunning) return@launch
+                        state = state.tick(clock.elapsedRealtimeMillis())
+                        publish(state.displaySeconds, state.isRunning)
                         // Wake exactly when ceiling seconds should next change.
-                        (remainingMillis - 1L) % 1000L + 1L
+                        state.nextTickDelayMillis() ?: return@launch
                     }
                     delay(waitMillis)
                 }
@@ -57,13 +47,7 @@ internal class StageCountdownController(
         ++generation
         job?.cancel()
         job = null
-        running = false
-        remainingMillis = 90_000L
-        publish(90, false)
+        state = state.reset()
+        publish(state.displaySeconds, state.isRunning)
     }
-
-    private fun remainingAt(nowMillis: Long): Long =
-        (deadlineMillis - nowMillis).coerceIn(0L, 90_000L)
-
-    private fun seconds(millis: Long): Int = ((millis + 999L) / 1000L).toInt()
 }
