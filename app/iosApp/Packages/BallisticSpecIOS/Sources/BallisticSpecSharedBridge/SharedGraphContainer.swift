@@ -845,7 +845,7 @@ public extension DependencyValues {
                 }
             },
             copyImageToCache: { sourceUri, prefix in
-                try await container.favoritesBridge.copyImageToCache(sourceUriString: sourceUri, prefix: prefix)
+                try await container.favoritesBridge.cacheImageUri(sourceUriString: sourceUri, prefix: prefix)
             },
             calculateStability: { grain, caliber, length, twist, velocity, isMps in
                 let readout = container.favoritesBridge.calculateStability(

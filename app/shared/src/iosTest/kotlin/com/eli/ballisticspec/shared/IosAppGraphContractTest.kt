@@ -408,7 +408,7 @@ class IosAppGraphContractTest {
             assertTrue(stability.hasValue)
             assertTrue(stability.factor > 1.5f)
 
-            val savedCopy = favoritesBridge.copyImageToCache("file://$externalPath", "profile_")
+            val savedCopy = favoritesBridge.cacheImageUri("file://$externalPath", "profile_")
             assertTrue(savedCopy.contains("profile_"))
 
             val draft1 = IosProfileDraftInput(

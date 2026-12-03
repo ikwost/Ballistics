@@ -570,7 +570,7 @@ class IosFavoritesBridge(private val graph: IosAppGraph) {
         }
     }
 
-    suspend fun copyImageToCache(sourceUriString: String, prefix: String): String =
+    suspend fun cacheImageUri(sourceUriString: String, prefix: String): String =
         graph.imageAcquisitionRepository.copyUriToCache(sourceUriString, prefix)
 
     fun createCameraTempImage(): CameraTempImage? =
