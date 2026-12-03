@@ -345,6 +345,8 @@ jobs:
             @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.ble.BleGattPacketParserTest' },
             @{ Module = ':core:preferences-data'; Class = 'com.eli.ballisticspec.core.preferences.data.UserSettingsPortableParityTest' },
             @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.ballistics.BallisticTrajectoryDraftContractTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.favorites.ProfileFormCalculatorContractTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.target.TargetDomainContractsTest' },
             @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.geometry.WezEllipseGeometryContractTest' },
             @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.sniper.SniperDomainContractsTest' },
             @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.match.MatchWindDraftStateContractTest' },

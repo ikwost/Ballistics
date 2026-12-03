@@ -13,6 +13,7 @@ import com.eli.ballisticspec.core.model.VelocityUnit
 import com.eli.ballisticspec.core.model.getOrNull
 import com.eli.ballisticspec.domain.mapper.applyToCalibration
 import com.eli.ballisticspec.domain.mapper.withDisplayUnits
+import com.eli.ballisticspec.domain.target.TargetSessionState
 import com.eli.ballisticspec.domain.usecase.AddTargetGroupUseCase
 import com.eli.ballisticspec.domain.usecase.AddTargetImpactUseCase
 import com.eli.ballisticspec.domain.usecase.CalculateShotGroupUseCase
@@ -21,9 +22,7 @@ import com.eli.ballisticspec.domain.usecase.RotateTargetImageUseCase
 import com.eli.ballisticspec.domain.usecase.SetTargetAimPointUseCase
 import com.eli.ballisticspec.domain.usecase.UndoTargetImpactUseCase
 import com.eli.ballisticspec.domain.usecase.UpdateTargetImpactUseCase
-import com.eli.ballisticspec.domain.util.ShotGroupDomainFactory
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -142,47 +141,31 @@ internal class TargetDomainStateHolder(
     .flowOn(defaultDispatcher)
 
     fun setImageAspectRatio(aspectRatio: Float) {
-        if (aspectRatio >= 0.005f && !aspectRatio.isNaN() && !aspectRatio.isInfinite()) {
-            domainState.update { current ->
-                if (current.aspectRatio != aspectRatio) {
-                    current.copy(aspectRatio = aspectRatio)
-                } else current
-            }
+        domainState.update { current ->
+            val session = current.toSessionState()
+            val updated = session.withImageAspectRatio(aspectRatio)
+            if (updated === session) current else updated.toDomainState()
         }
     }
 
     /** Accepted byte-for-byte persistence changes location without reinitializing the image. */
     internal fun promoteTargetImageCopy(uriString: String) {
-        domainState.update { it.copy(targetImageUri = uriString) }
+        domainState.update { current ->
+            current.toSessionState().withPromotedTargetImageCopy(uriString).toDomainState()
+        }
     }
 
     fun setTargetImageUri(uriString: String?) {
         ++sessionEpoch
         domainState.update { current ->
-            val isNewImage = current.targetImageUri != uriString
-            if (isNewImage) {
-                createResetDomainState(current.calibration).copy(
-                    targetImageUri = uriString,
-                    imageRotationDegrees = 0f,
-                    aspectRatio = 1.0f
-                )
-            } else {
-                current.copy(
-                    targetImageUri = uriString,
-                    imageRotationDegrees = 0f
-                )
-            }
+            current.toSessionState().withTargetImageUri(uriString).toDomainState()
         }
     }
 
     fun clearTargetImageUri() {
         ++sessionEpoch
         domainState.update { current ->
-            createResetDomainState(current.calibration).copy(
-                targetImageUri = null,
-                imageRotationDegrees = 0f,
-                aspectRatio = 1.0f
-            )
+            current.toSessionState().withClearedTargetImage().toDomainState()
         }
     }
 
@@ -266,23 +249,23 @@ internal class TargetDomainStateHolder(
 
     fun resetCalibration() {
         domainState.update { current ->
-            createResetDomainState(current.calibration).copy(
-                targetImageUri = current.targetImageUri,
-                imageRotationDegrees = current.imageRotationDegrees,
-                aspectRatio = current.aspectRatio
-            )
+            current.toSessionState().withResetCalibration().toDomainState()
         }
     }
 
-    private fun createResetDomainState(existingCalibration: TargetCalibration): TargetDomainState {
-        val resetCal = existingCalibration.copy(
-            referenceP1 = null,
-            referenceP2 = null,
-            aimPoint = null
-        )
-        return TargetDomainState(
-            calibration = resetCal,
-            groups = persistentListOf(ShotGroupDomainFactory.createInitialGroup())
-        )
-    }
+    private fun TargetDomainState.toSessionState(): TargetSessionState = TargetSessionState(
+        targetImageUri = targetImageUri,
+        imageRotationDegrees = imageRotationDegrees,
+        aspectRatio = aspectRatio,
+        calibration = calibration,
+        groups = groups
+    )
+
+    private fun TargetSessionState.toDomainState(): TargetDomainState = TargetDomainState(
+        targetImageUri = targetImageUri,
+        imageRotationDegrees = imageRotationDegrees,
+        aspectRatio = aspectRatio,
+        calibration = calibration,
+        groups = groups.toImmutableList()
+    )
 }

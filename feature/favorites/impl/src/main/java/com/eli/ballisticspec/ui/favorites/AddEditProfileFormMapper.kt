@@ -50,22 +50,15 @@ internal fun calculateStability(
     velocityValue: String,
     isVelocityMps: Boolean
 ): Pair<Float?, com.eli.ballisticspec.core.model.StabilityClassification?> {
-    val grain = bulletGrain.toFloatOrNull() ?: return null to null
-    val length = bulletLengthInches.toFloatOrNull() ?: return null to null
-    val twist = barrelTwistInches.toFloatOrNull() ?: return null to null
-    val velocityFps = if (isVelocityMps) {
-        velocityValue.toFloatOrNull()?.let { UnitConverterUtil.mpsToFps(it) } ?: 2800f
-    } else {
-        velocityValue.toFloatOrNull() ?: 2800f
-    }
-    val sg = com.eli.ballisticspec.domain.util.StabilityCalculator.calculateStabilityFactor(
-        bulletWeightGrains = grain,
-        bulletDiameterInches = caliberPreset.diameterInches,
-        bulletLengthInches = length,
-        barrelTwistInches = twist,
-        muzzleVelocityFps = velocityFps
+    val readout = com.eli.ballisticspec.domain.favorites.ProfileFormCalculator.calculateStability(
+        bulletGrain = bulletGrain,
+        caliberPreset = caliberPreset,
+        bulletLengthInches = bulletLengthInches,
+        barrelTwistInches = barrelTwistInches,
+        velocityValue = velocityValue,
+        isVelocityMps = isVelocityMps
     )
-    return sg to com.eli.ballisticspec.domain.util.StabilityCalculator.classify(sg)
+    return readout.factor to readout.classification
 }
 
 internal fun AddEditProfileUiState.withDisplayedStability(): AddEditProfileUiState {
