@@ -421,8 +421,10 @@ jobs:
         run: |
           $suites = @(
             @{ Module = ':feature:shottimer:domain'; Class = 'com.eli.ballisticspec.shottimer.audio.ShotDetectorPortableContractTest' },
+            @{ Module = ':feature:shottimer:domain'; Class = 'com.eli.ballisticspec.shottimer.domain.ShotTimerConfigContractTest' },
             @{ Module = ':core:hardware-ports'; Class = 'com.eli.ballisticspec.domain.ble.BleGattPacketParserTest' },
             @{ Module = ':core:preferences-data'; Class = 'com.eli.ballisticspec.core.preferences.data.UserSettingsPortableParityTest' },
+            @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.ballistics.BallisticTrajectoryDraftContractTest' },
             @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.export.BallisticCsvEncoderParityTest' },
             @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.usecase.ShotTimerDraftOwnershipContractTest' },
             @{ Module = ':core:domain'; Class = 'com.eli.ballisticspec.domain.usecase.FormatShotTimerReportParityTest' },

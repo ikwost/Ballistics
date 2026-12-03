@@ -25,7 +25,7 @@ status: draft
 - **Depends On:** [Phase 0b](phase-0b-build-logic-conventions.md)
 - **Host Requirement:** Windows / Linux (iOS verified via `.klib` cross-compilation; framework linking verified in Phase 3)
 - **Estimated Scope:** 3–4 PRs
-- **Progress:** Settings storage ([PR #20](https://github.com/ikwost/Ballistics/pull/20)), Android app relocation ([PR #21](https://github.com/ikwost/Ballistics/pull/21)), and shared appearance foundation ([PR #22](https://github.com/ikwost/Ballistics/pull/22)) merged. `:app:shared` now uses Metro for the appearance entry point and is enforced in `module_boundaries.init.gradle`.
+- **Progress:** Settings storage ([PR #20](https://github.com/ikwost/Ballistics/pull/20)), Android app relocation ([PR #21](https://github.com/ikwost/Ballistics/pull/21)), and shared appearance foundation ([PR #22](https://github.com/ikwost/Ballistics/pull/22)) merged. `:app:shared` now uses Metro for the appearance entry point and is enforced in `module_boundaries.init.gradle`. Pure TCA-ready `ShotTimerConfig`/`DrillTimingMode` (`:feature:shottimer:domain`) and `BallisticTrajectoryDraft` (`:core:domain`) are extracted into `commonMain`.
 
 ## 1. Objectives
 
@@ -40,8 +40,8 @@ status: draft
 | Feature | Already in KMP | Move to KMP `:feature:<name>:domain` or `:core:domain` | Keep in Android `:impl` |
 | :--- | :--- | :--- | :--- |
 | `hitfactor` | `:feature:hitfactor:domain`, `HitFactorUseCases` in `:core:domain` | Nothing needed (verify `HitFactorUseCases` wraps everything cleanly) | `HitFactorViewModel`, Compose UI |
-| `shottimer` | `:feature:shottimer:domain` (`ShotDetector`, `DspLock`), repository/use cases in `:core:domain` | Move `ShotTimerConfigManager` pure validation/preset logic if reusable on iOS | `ShotTimerService`, `AudioCaptureManager`, `ShotTimerViewModel`, Compose UI |
-| `ballistics` | `CalculateBallisticTrajectoryUseCase`, `BallisticCsvEncoder` in `:core:domain` | Extract pure row-formatting/table-building coordinator from `BallisticTrajectoryCoordinator` into `:core:domain` | `BallisticTableExporter` (Bitmap/PDF), `BallisticTableViewModel`, Compose UI |
+| `shottimer` | `:feature:shottimer:domain` (`ShotDetector`, `DspLock`, `ShotTimerConfig`, `DrillTimingMode`), repository/use cases in `:core:domain` | Pure TCA-ready config/preset transitions extracted (`CaliberPreset.canonicalDisplayName` in `:core:model`); keep `SavedStateHandle` wrapper in `ShotTimerConfigManager` | `ShotTimerService`, `AudioCaptureManager`, `ShotTimerViewModel`, Compose UI |
+| `ballistics` | `CalculateBallisticTrajectoryUseCase`, `BallisticTrajectoryDraft`, `BallisticCsvEncoder` in `:core:domain` | Pure override/unit-conversion/custom-distance draft extracted cleanly into `BallisticTrajectoryDraft`; `BallisticTrajectoryCoordinator` keeps reactive `Flow` shell | `BallisticTableExporter` (Bitmap/PDF), `BallisticTableViewModel`, Compose UI |
 | `favorites` | Profile validation & save/delete use cases in `:core:domain` | Extract pure preset defaults and form-to-profile mapping (`AddEditProfileFormMapper`, `AddEditProfilePresetHandlers` pure logic) into `:core:domain` | `ProfileImageLaunchers`, `FavoritesViewModel`, `AddEditProfileViewModel`, Compose UI |
 | `sniper` | `SniperBallisticsSolver`, `MonteCarloWezSimulator`, `DensityAltitudeResolver`, `ReticleGeometryMath`, `WindClockMath` | Extract pure stage timer state math (`StageCountdownController` / `StageCountdownClock` pure logic), `MatchWindDraft`, `WezEllipseGeometry` math, and `DensityAltitudeCoordinator` orchestration into `:core:domain` | `SniperViewModel`, `MatchManagementViewModel`, `ReticleCanvasView` Compose UI |
 | `target` | `CalculateShotGroupUseCase`, `TargetImageCoordinateMath`, `PerspectiveQuadMath`, `ShotGroupDomainFactory` | Extract pure calibration/group state helpers from `TargetDomainStateHolder` into `:core:domain` | `TargetScannerManager`, `TargetImageLaunchers`, `TargetAnalysisViewModel`, Canvas UI |

@@ -152,22 +152,7 @@ val TurretIncrement.shortLabel: String
     }
 
 val CaliberPreset.displayName: String
-    get() = when (this) {
-        CaliberPreset.CAL_22LR -> ".22 LR"
-        CaliberPreset.CAL_223_REM -> ".223 Rem / 5.56mm"
-        CaliberPreset.CAL_300_BLK -> ".300 AAC Blackout"
-        CaliberPreset.CAL_65_GRENDEL -> "6.5mm Grendel"
-        CaliberPreset.CAL_65_CREEDMOOR -> "6.5mm Creedmoor"
-        CaliberPreset.CAL_68_SPC -> "6.8mm SPC"
-        CaliberPreset.CAL_762_39 -> "7.62x39mm"
-        CaliberPreset.CAL_308_WIN -> ".308 Win / 7.62mm NATO"
-        CaliberPreset.CAL_300_WINMAG -> ".300 Win Mag"
-        CaliberPreset.CAL_338_LAPUA -> ".338 Lapua Mag"
-        CaliberPreset.CAL_9MM -> "9mm Luger"
-        CaliberPreset.CAL_40_SW -> ".40 S&W"
-        CaliberPreset.CAL_45ACP -> ".45 ACP"
-        CaliberPreset.CAL_12GA_SLUG -> "12 Gauge Slug"
-    }
+    get() = canonicalDisplayName
 
 val GunTypePreset.nameRes: Int
     @StringRes get() = when (this) {

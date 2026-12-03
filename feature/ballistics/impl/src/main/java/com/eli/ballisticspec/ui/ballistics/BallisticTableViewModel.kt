@@ -8,6 +8,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import com.eli.ballisticspec.core.ui.AppSnackbar
 import com.eli.ballisticspec.core.ui.UiMessageManager
 import com.eli.ballisticspec.core.model.Result
+import com.eli.ballisticspec.domain.ballistics.BallisticTrajectoryDraft
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
@@ -120,8 +121,10 @@ class BallisticTableViewModel(
                 transientStateManager.updateCustomDistanceInput(action.text)
             }
             is BallisticTableUiAction.AddCustomDistance -> {
-                val inputVal = transientStateManager.transientState.customDistanceInputText.toFloatOrNull()
-                if (inputVal != null && inputVal > 0f && inputVal <= 2000f) {
+                val inputVal = BallisticTrajectoryDraft.parseValidCustomDistance(
+                    transientStateManager.transientState.customDistanceInputText
+                )
+                if (inputVal != null) {
                     trajectoryCoordinator.addCustomDistance(inputVal)
                     transientStateManager.clearCustomDistanceInput()
                 } else {

@@ -1,19 +1,17 @@
 {
   "schema": 1,
-  "comparison_base": "1f6f1114c6d8af49e238bbc688dbbcbe74737320",
-  "review": "Phase 2.4 (P2.4) Metro 1.6.1 DI cutover and Koin removal: cuts over BallisticSpecApplication, MainActivity (LocalMetroViewModelFactory and LocalAppSnackbarManager), AppScreenNavigation, all 11 feature/app ViewModel screens, image launchers (ImageAcquisitionDependenciesProvider / LocalImageAcquisitionRepository), ShotTimerService, and all 18 Koin test/fixture files to Metro 1.6.1; deletes all 10 Koin module files plus Koin dependencies across Gradle, libs.versions.toml, and proguard-rules.pro; updates CI, scripts, HTML guides, OKF docs, and paired skills while preserving Room v14 schemas unchanged.",
+  "comparison_base": "c0bee1600369ad235edb6098d7a8ad81e6c1daf2",
+  "review": "Option 2 Slice O2.1: Extract pure, stateless, TCA-idiomatic ShotTimerConfig / DrillTimingMode (:feature:shottimer:domain) and BallisticTrajectoryDraft (:core:domain) plus CaliberPreset.canonicalDisplayName (:core:model) into exported KMP commonMain modules; keep Android SavedStateHandle/StateFlow/Flow wrappers delegating with wire-compatible typealiases and exact O01/A08 parity; add commonTest contract suites and wire into CI, OKF docs, and paired skills while preserving Room v14 schemas untouched.",
   "groups": [
     {
       "paths": [
-        "build.gradle.kts",
-        "gradle/libs.versions.toml",
-        "core/data/**",
-        "core/network/**",
+        "core/model/**",
+        "core/domain/**",
         "core/ui/**",
-        "feature/**",
-        "app/androidApp/**"
+        "feature/shottimer/**",
+        "feature/ballistics/**"
       ],
-      "reason": "Cut over app/feature runtime DI and 18 test/fixture files to Metro 1.6.1 (AndroidAppContract, AndroidAppGraph, BallisticMetroViewModelFactory, OverrideSettingsAndroidAppGraph, LocalAppSnackbarManager, ImageAcquisitionDependenciesProvider), delete all 10 Koin module files, and remove Koin plugin/dependencies and ProGuard rules.",
+      "reason": "Extract CaliberPreset.canonicalDisplayName, ShotTimerConfig/DrillTimingMode, and BallisticTrajectoryDraft into KMP commonMain with commonTest suites, and delegate from Android coordinators/ViewModels.",
       "checks": [
         "manual-review",
         "docs",
@@ -21,45 +19,24 @@
         "contract-review"
       ],
       "application": {
-        "rationale": "Verify Metro-only graph wiring, ShotTimerServiceDependenciesProvider, MainActivity/Settings/HitFactor/Target Compose Robolectric tests, all 11 ViewModels, upstream Metro graph regressions, Metro hidden-dependency checks, iOS .klib compilation, module boundaries, Room v14 schema parity, and Android Lint/R8 release builds without Koin.",
+        "rationale": "Verify cross-target KMP/iOS .klib compilation, Metro hidden dependencies, wire-compatible SavedStateHandle serialization, A08 validation/normalization, O01 boxed Float custom-distance identity, module boundaries, and Android ViewModel/UI/DI regressions.",
         "named_tests": [
-          "AndroidAppMetroGraphTest",
-          "AppModuleRuntimeGraphTest",
-          "SettingsMetroWiringTest",
-          "MainActivityLaunchRoutingTest",
-          "AddProfileContentTest",
-          "HitFactorLifetimeBoundaryTest",
-          "HitFactorRouteReentryTest",
-          "TargetImageCallerSupersessionTest",
-          "TargetImageLaunchersSupersessionTest",
-          "ShotTimerDraftRoomIntegrationTest",
-          "AllLanguagesStringParityTest",
-          "ShotTimerServiceMetroDependenciesTest",
-          "ShotTimerCaptureFailureTest",
-          "ShotTimerServiceInputBoundaryTest",
-          "ShotTimerServiceLifecycleAndFocusTest",
-          "ShotTimerServiceDraftStatsTest",
-          "ShotTimerDraftOwnershipWaitAwareTest",
-          "ShotTimerDraftOwnershipWaitAwareV2Test",
+          "ShotTimerConfigContractTest",
+          "ShotDetectorPortableContractTest",
+          "BallisticTrajectoryDraftContractTest",
+          "ResolveBallisticTrajectoryParamsUseCaseTest",
+          "BallisticsEnumParsersTest",
+          "ShotTimerConfigManagerTest",
           "ShotTimerViewModelTest",
-          "ShotTimerHistoryViewModelTest",
+          "ShotTimerDraftRestoreAndSaveTest",
           "BallisticTableViewModelTest",
-          "AddEditProfileViewModelTest",
-          "FavoritesViewModelTest",
-          "HitFactorViewModelTest",
-          "SettingsViewModelTest",
-          "SniperViewModelTest",
-          "MatchManagementViewModelTest",
-          "TargetAnalysisViewModelTest",
-          "DomainMetroGraphTest",
-          "DatabaseBindingsMetroTest",
-          "NetworkBindingsMetroTest",
-          "AndroidDataMetroGraphTest",
-          "SharedAppGraphContractTest"
+          "SharedAppGraphContractTest",
+          "DrillTimingDialogTest",
+          "AndroidAppMetroGraphTest"
         ],
         "scenarios": [
-          "Pass all check*MetroHiddenDependencies tasks, :app:androidApp:compileDebugKotlin, :app:androidApp:compileDebugUnitTestKotlin, compileKotlinIosArm64, compileKotlinIosSimulatorArm64, compileTestKotlinIosSimulatorArm64, and confirm zero Koin references remain in code, Gradle, catalog, or ProGuard files.",
-          "Verify 46 Android KMP and 28 production / 6 real-data test feature classpaths via verify_module_boundaries.ps1, confirm Room schemas 9.json-14.json are unchanged vs origin/master, and pass :app:androidApp:lintDebug and :app:androidApp:assembleRelease."
+          "Verify Android Main/HostTest and iOS Arm64/SimulatorArm64 .klib compilation across :core:model, :feature:shottimer:domain, :core:domain, :app:shared, and :app:androidApp, plus check*MetroHiddenDependencies.",
+          "Verify verify_module_boundaries.ps1, verify_strings.ps1, and confirm Room schemas 9.json-14.json have zero diff vs origin/master."
         ]
       },
       "deadline": "local"
@@ -67,15 +44,13 @@
     {
       "paths": [
         ".github/workflows/android_ci.yml",
-        "scripts/agent/**",
-        "scripts/okf/**"
+        ".github/workflows/release_nightly.yml"
       ],
-      "reason": "Update CI test filters, HTML inventory, agent tool test fixtures, and doc_drift_prefilter Metro DI structural rules after removing Koin.",
+      "reason": "Register ShotTimerConfigContractTest and BallisticTrajectoryDraftContractTest in CI portable parity host test runs.",
       "checks": [
         "manual-review",
         "docs",
         "helpers",
-        "okf-tests",
         "contract-review"
       ],
       "deadline": "local"
@@ -84,10 +59,9 @@
       "paths": [
         ".agents/skills/**",
         "docs/**",
-        "README.md",
         "llms.txt"
       ],
-      "reason": "Update HTML interactive guides, OKF architecture/feature contracts, ADR-002, migration plans (Phase 2 complete), mvi-architecture/data-layer/ui-navigation skills, README, and llms.txt to reflect Metro 1.6.1 sole DI.",
+      "reason": "Update shot-timer, ballistic-table, mvi-architecture, phase-1 migration plan, paired skills, and llms.txt to reflect extracted KMP domain contracts and counts.",
       "checks": [
         "manual-review",
         "docs",
