@@ -1,0 +1,158 @@
+import BallisticSpecAppFeature
+import BallisticSpecClients
+import BallisticSpecDesignSystem
+import ComposableArchitecture
+import XCTest
+
+@MainActor
+final class AppFeatureTests: XCTestCase {
+    func testDeepLinkParserMatchesExact24SpellingsAndRejectsMalformed() {
+        let expectedMatches: [(String, AppDestination)] = [
+            ("app://ballistics", .ballisticTable),
+            ("app://ballistics/", .ballisticTable),
+            ("app://hitfactor", .hitFactor),
+            ("app://hitfactor/", .hitFactor),
+            ("app://scoring", .hitFactor),
+            ("app://scoring/", .hitFactor),
+            ("app://shottimer", .shotTimer),
+            ("app://shottimer/", .shotTimer),
+            ("app://timer", .shotTimer),
+            ("app://timer/", .shotTimer),
+            ("app://sniper", .sniperMode),
+            ("app://sniper/", .sniperMode),
+            ("app://matches", .matchManagement),
+            ("app://matches/", .matchManagement),
+            ("app://match", .matchManagement),
+            ("app://match/", .matchManagement),
+            ("app://favorites", .favorites),
+            ("app://favorites/", .favorites),
+            ("app://profiles", .favorites),
+            ("app://profiles/", .favorites),
+            ("app://settings", .settings),
+            ("app://settings/", .settings),
+            ("app://target", .targetAnalysis),
+            ("app://target/", .targetAnalysis),
+        ]
+
+        for (raw, expected) in expectedMatches {
+            XCTAssertEqual(DeepLinkParser.parse(raw), expected, "Expected match for \(raw)")
+        }
+
+        let rejected = [
+            "APP://target",
+            "app://target?x=1",
+            "app://target#frag",
+            "app://target/extra",
+            "https://target",
+            "app://unknown",
+            " app://target",
+            "app://target ",
+        ]
+        for raw in rejected {
+            XCTAssertNil(DeepLinkParser.parse(raw), "Expected nil for \(raw)")
+        }
+    }
+
+    func testColdStartResolvesStartScreenAndLaterSettingsDoNotResetSelection() async {
+        let (stream, continuation) = AsyncStream.makeStream(of: AppThemeSettings.self)
+
+        let store = TestStore(initialState: AppFeature.State()) {
+            AppFeature()
+        } withDependencies: {
+            $0.settingsClient.observeThemeSettings = { stream }
+        }
+
+        let task = await store.send(.task)
+
+        let firstSettings = AppThemeSettings(
+            themeMode: .dark,
+            nightVisionColor: .amber,
+            startRoute: .sniperMode,
+            keepScreenOn: true
+        )
+        continuation.yield(firstSettings)
+
+        await store.receive(\.settingsUpdated) {
+            $0.hasResolvedInitialSettings = true
+            $0.themeSettings = firstSettings
+            $0.configuredRootDestination = .sniperMode
+            $0.selectedDestination = .sniperMode
+        }
+
+        await store.send(.destinationSelected(.ballisticTable)) {
+            $0.selectedDestination = .ballisticTable
+        }
+
+        let updatedSettings = AppThemeSettings(
+            themeMode: .nightVision,
+            nightVisionColor: .green,
+            startRoute: .shotTimer,
+            keepScreenOn: true
+        )
+        continuation.yield(updatedSettings)
+
+        await store.receive(\.settingsUpdated) {
+            $0.themeSettings = updatedSettings
+        }
+
+        continuation.finish()
+        await task.finish()
+    }
+
+    func testWarmDeepLinkUpdatesDestinationAndIgnoresUnknown() async {
+        let store = TestStore(
+            initialState: AppFeature.State(
+                selectedDestination: .ballisticTable,
+                hasResolvedInitialSettings: true
+            )
+        ) {
+            AppFeature()
+        }
+
+        await store.send(.deepLinkReceived("app://unknown"))
+        await store.send(.deepLinkReceived("app://match/")) {
+            $0.selectedDestination = .matchManagement
+        }
+    }
+
+    func testThemeModeSelectedInvokesSettingsClient() async {
+        let updated = expectation(description: "updateTheme called")
+        let recorded = LockIsolated<(BallisticThemeMode, BallisticNightVisionColor)?>(nil)
+
+        let store = TestStore(
+            initialState: AppFeature.State(
+                themeSettings: AppThemeSettings(
+                    themeMode: .dark,
+                    nightVisionColor: .amber,
+                    startRoute: .targetAnalysis,
+                    keepScreenOn: false
+                )
+            )
+        ) {
+            AppFeature()
+        } withDependencies: {
+            $0.settingsClient.updateTheme = { mode, color in
+                recorded.setValue((mode, color))
+                updated.fulfill()
+            }
+        }
+
+        await store.send(.themeModeSelected(.nightVision)) {
+            $0.themeSettings.themeMode = .nightVision
+        }
+
+        await fulfillment(of: [updated], timeout: 2.0)
+        XCTAssertEqual(recorded.value?.0, .nightVision)
+        XCTAssertEqual(recorded.value?.1, .amber)
+    }
+
+    func testNightVisionThemePreservesOledBlackAndExactBlend() {
+        let tokens = BallisticThemeTokens.nightVision(palette: .red)
+        XCTAssertTrue(tokens.isNightVision)
+        XCTAssertEqual(tokens.background, BallisticRgbColor(red: 0, green: 0, blue: 0))
+        XCTAssertEqual(tokens.primary, BallisticRgbColor(red: 255, green: 23, blue: 68))
+
+        // surfaceContainer blends black (0,0,0) -> red (255,23,68) with fraction 0.12
+        XCTAssertEqual(tokens.surfaceContainer, BallisticRgbColor(red: 31, green: 3, blue: 8))
+    }
+}

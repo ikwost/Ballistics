@@ -1,8 +1,10 @@
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
+import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 
 plugins {
     id("bspec.kmp.library")
     id("bspec.metro")
+    alias(libs.plugins.skie)
 }
 
 kotlin {
@@ -11,10 +13,13 @@ kotlin {
         withHostTest {}
     }
 
+    val xcf = XCFramework("Shared")
+
     targets.withType<KotlinNativeTarget>().configureEach {
         binaries.framework {
             baseName = "Shared"
             isStatic = true
+            xcf.add(this)
             export(project(":core:localization"))
             export(project(":core:preferences-domain"))
             export(project(":core:preferences-model"))
@@ -49,5 +54,11 @@ kotlin {
             implementation(kotlin("test"))
             implementation(libs.kotlinx.coroutines.test)
         }
+    }
+}
+
+skie {
+    build {
+        produceDistributableFramework()
     }
 }
