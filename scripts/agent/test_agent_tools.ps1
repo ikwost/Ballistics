@@ -249,10 +249,16 @@ try {
     Assert-AgentCheck ($sharedHostPlan.Task -eq ':app:shared:testAndroidHostTest') 'Declared app:shared common test routes to the Android host'
     $sharedApplePlan=Get-AgentTestPlan $root ':app:shared' $sharedTest 'apple' -Device '11111111-2222-3333-4444-555555555555'
     Assert-AgentCheck ($sharedApplePlan.Task -eq ':app:shared:iosSimulatorArm64Test' -and $sharedApplePlan.Arguments -contains '--device') 'Apple plan names the app:shared simulator target and device'
+    $sharedGraphTest = 'com.eli.ballisticspec.shared.SharedAppGraphContractTest'
+    $sharedGraphHostPlan=Get-AgentTestPlan $root ':app:shared' $sharedGraphTest 'unit'
+    Assert-AgentCheck ($sharedGraphHostPlan.Task -eq ':app:shared:testAndroidHostTest') 'Declared SharedAppGraph contract test routes to the Android host'
+    $sharedGraphApplePlan=Get-AgentTestPlan $root ':app:shared' $sharedGraphTest 'apple' -Device '11111111-2222-3333-4444-555555555555'
+    Assert-AgentCheck ($sharedGraphApplePlan.Task -eq ':app:shared:iosSimulatorArm64Test' -and $sharedGraphApplePlan.Arguments -contains '--device') 'Apple plan names SharedAppGraph contract test simulator target and device'
     foreach ($suite in @(
         @{Module=':core:database'; Class='com.eli.ballisticspec.core.database.ForeignKeysEnforcingDriverTest'}
         @{Module=':core:database'; Class='com.eli.ballisticspec.core.database.SyntheticSqliteMigrationAndUniquenessTest'}
         @{Module=':core:database'; Class='com.eli.ballisticspec.data.database.TargetDatabaseDriverModeTest'}
+        @{Module=':core:database'; Class='com.eli.ballisticspec.data.di.DatabaseBindingsMetroTest'}
         @{Module=':core:network'; Class='com.eli.ballisticspec.core.network.GzipCodecTest'}
         @{Module=':core:network'; Class='com.eli.ballisticspec.core.network.TransportClientTest'}
         @{Module=':core:network'; Class='com.eli.ballisticspec.core.network.WeatherHttpClientMockTest'}
@@ -260,6 +266,7 @@ try {
         @{Module=':core:network'; Class='com.eli.ballisticspec.core.network.CompressedTextEnvelopeTest'}
         @{Module=':core:network'; Class='com.eli.ballisticspec.core.network.CompressedTextEnvelopeJvmParityTest'}
         @{Module=':core:network'; Class='com.eli.ballisticspec.data.weather.OpenMeteoWeatherDataSourceTest'}
+        @{Module=':core:network'; Class='com.eli.ballisticspec.data.di.NetworkBindingsMetroTest'}
         @{Module=':core:hardware-ports'; Class='com.eli.ballisticspec.domain.repository.ImageAcquisitionRepositoryTest'}
         @{Module=':core:hardware-ports'; Class='com.eli.ballisticspec.domain.scanner.DocumentScannerContractTest'}
         @{Module=':core:hardware-ports'; Class='com.eli.ballisticspec.domain.repository.ImageFileRepositoryContractTest'}

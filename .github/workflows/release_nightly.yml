@@ -319,6 +319,22 @@ jobs:
           -Class com.eli.ballisticspec.domain.di.DomainMetroGraphTest
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
+      - name: Run and verify shared and data Metro graph host tests
+        if: (!cancelled())
+        shell: pwsh
+        run: |
+          $suites = @(
+            @{ Module = ':core:database'; Class = 'com.eli.ballisticspec.data.di.DatabaseBindingsMetroTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.data.di.NetworkBindingsMetroTest' },
+            @{ Module = ':core:data'; Class = 'com.eli.ballisticspec.data.di.AndroidDataMetroGraphTest' },
+            @{ Module = ':app:shared'; Class = 'com.eli.ballisticspec.shared.SharedAppGraphContractTest' }
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module $suite.Module -Class $suite.Class `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
       - name: Run and verify Phase 11C portable parity host tests
         if: (!cancelled())
         shell: pwsh

@@ -2,6 +2,7 @@ plugins {
     id("bspec.android.library")
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.koin.compiler)
+    alias(libs.plugins.metro)
 }
 
 android {
@@ -23,13 +24,13 @@ tasks.withType<Test>().configureEach {
 dependencies {
     api(project(":core:database"))
     api(project(":core:network"))
-    implementation(project(":core:hardware-ports"))
+    api(project(":core:hardware-ports"))
     implementation(project(":core:model"))
     implementation(project(":core:preferences-model"))
-    implementation(project(":core:preferences-domain"))
+    api(project(":core:preferences-domain"))
     implementation(project(":core:preferences-data"))
     implementation(project(":core:common"))
-    implementation(project(":core:domain"))
+    api(project(":core:domain"))
 
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)

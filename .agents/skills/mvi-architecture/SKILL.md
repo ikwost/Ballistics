@@ -5,10 +5,10 @@ description: Use when creating or changing a ViewModel, UiState/UiAction contrac
 
 # mvi-architecture
 
-Modules: :feature:*:impl (ViewModels, feature Koin modules), :core:domain (Metro 1.6.1 `@Inject` use cases, `CoroutinesQualifiers.kt`, repository interfaces, contributed `DefaultActiveSessionRepository`), :core:hardware-ports (BLE/sensor/scanner/image/timer ports), :core:model (KMP models), :core:units (`Result<D,E>`), :core:ui (shared state helpers), :app:androidApp (Koin assembly), :app:shared (Metro 1.6.1 appearance assembly)
+Modules: :feature:*:impl (ViewModels, feature Koin modules), :core:domain (Metro 1.6.1 `@Inject` use cases, `CoroutinesQualifiers.kt`, `CoroutinesBindings.kt`, repository interfaces, contributed `DefaultActiveSessionRepository`), :core:database (`DatabaseBindings`), :core:network (`NetworkBindings`), :core:data (Koin `DataModule` + Metro `AndroidDataBindings`), :core:hardware-ports (BLE/sensor/scanner/image/timer ports), :core:model (KMP models), :core:units (`Result<D,E>`), :core:ui (shared state helpers), :app:androidApp (Koin assembly), :app:shared (Metro 1.6.1 `SharedAppearanceEntryPoint`/`IosAppearanceSettings` and `SharedAppGraph`/`IosAppGraph` assembly)
 Implementation package: com.eli.ballisticspec. API package names may differ; module ownership defines boundaries.
 
-Portable appearance commands, results and the repository port belong to `:core:preferences-domain`. Android owns Koin registration when it consumes those contracts, while `:app:shared` assembles `SharedAppearanceEntryPoint` and `IosAppearanceSettings` with Metro (`module_boundaries.init.gradle` enforces `:app:shared` KMP edges).
+Portable appearance commands, results and the repository port belong to `:core:preferences-domain`. Android owns Koin registration when it consumes those contracts, while `:app:shared` assembles `SharedAppearanceEntryPoint`, `IosAppearanceSettings`, `SharedAppGraph`, and `IosAppGraph` with Metro (`module_boundaries.init.gradle` enforces `:app:shared` KMP edges and exports public contracts while encapsulating `:core:database`, `:core:network`, and `:core:preferences-data`).
 
 Read the [OKF contract](../../../docs/architecture/mvi-architecture.md) and [agent workflow](../../../docs/agent-workflows.md) before editing. The contract records current shipped behavior; open APP requirements remain in the central register.
 
@@ -44,6 +44,7 @@ Review APP-01/APP-02 and APP-17 in register; inspect dependency edges separately
 - `& ./scripts/agent/run_test.ps1 -Class AppModuleRuntimeGraphTest -q` (checks actual graph roots, repository lifetimes, and inactive external services).
 - `& ./scripts/agent/run_test.ps1 -Class AppModuleKoinTest -q` (verifies ViewModel creation only, not Gradle edges or imports).
 - `& ./scripts/agent/run_test.ps1 -Module :core:domain -Class com.eli.ballisticspec.domain.di.DomainMetroGraphTest` and `.\gradlew :core:domain:checkAndroidMainMetroHiddenDependencies :core:domain:checkAndroidHostTestMetroHiddenDependencies` (verify Metro domain graph and hidden-dependency boundaries).
+- `& ./scripts/agent/run_test.ps1 -Module :core:database -Class com.eli.ballisticspec.data.di.DatabaseBindingsMetroTest`, `:core:network -Class com.eli.ballisticspec.data.di.NetworkBindingsMetroTest`, `:core:data -Class com.eli.ballisticspec.data.di.AndroidDataMetroGraphTest`, `:app:shared -Class com.eli.ballisticspec.shared.SharedAppGraphContractTest` (plus corresponding `check*MetroHiddenDependencies` tasks).
 - `& ./scripts/agent/run_test.ps1 -Class BallisticTableViewModelTest -q` (substitute changed feature ViewModel test).
 
 Optional supplements when installed (local OKF contracts take precedence): android-viewmodel-state-manager, android-architecture, testing-standards.

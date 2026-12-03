@@ -77,8 +77,22 @@ gradle.projectsEvaluated {
             allowed: [':core:preferences-data', ':core:preferences-domain', ':core:preferences-model', ':core:model', ':core:domain', ':core:units', ':core:ballistics-math', ':core:hardware-ports', ':feature:hitfactor:domain']],
         ':feature:settings:presentation': [required: [':core:preferences-domain', ':core:preferences-model', ':core:localization'],
             allowed: [':feature:settings:presentation', ':core:preferences-domain', ':core:preferences-model', ':core:localization']],
-        ':app:shared': [required: [':core:localization', ':core:preferences-domain', ':core:preferences-model'],
-            allowed: [':app:shared', ':core:localization', ':core:preferences-domain', ':core:preferences-model']]
+        ':app:shared': [
+            required: [
+                ':core:localization', ':core:preferences-domain', ':core:preferences-model',
+                ':core:units', ':core:ballistics-math', ':core:model',
+                ':core:hardware-ports', ':core:domain', ':core:database',
+                ':core:network', ':core:preferences-data',
+                ':feature:hitfactor:domain', ':feature:shottimer:domain'
+            ],
+            allowed: [
+                ':app:shared', ':core:localization', ':core:preferences-domain', ':core:preferences-model',
+                ':core:units', ':core:ballistics-math', ':core:model',
+                ':core:hardware-ports', ':core:domain', ':core:database',
+                ':core:network', ':core:preferences-data',
+                ':feature:hitfactor:domain', ':feature:shottimer:domain'
+            ]
+        ]
     ]
     def inspectKmp = { owner, configuration, String target, requiredProject, List allowedProjects ->
         if (!configuration.canBeResolved) {

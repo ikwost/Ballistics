@@ -157,7 +157,14 @@ jobs:
           :app:shared:checkAndroidMainMetroHiddenDependencies
           :app:shared:checkAndroidHostTestMetroHiddenDependencies
           :core:domain:checkAndroidMainMetroHiddenDependencies
-          :core:domain:checkAndroidHostTestMetroHiddenDependencies --console=plain
+          :core:domain:checkAndroidHostTestMetroHiddenDependencies
+          :core:database:checkAndroidMainMetroHiddenDependencies
+          :core:database:checkAndroidHostTestMetroHiddenDependencies
+          :core:network:checkAndroidMainMetroHiddenDependencies
+          :core:network:checkAndroidHostTestMetroHiddenDependencies
+          :core:data:checkDebugMetroHiddenDependencies
+          :core:data:checkReleaseMetroHiddenDependencies
+          :core:data:checkDebugUnitTestMetroHiddenDependencies --console=plain
 
       - name: Cross-compile iOS klibs (no macOS link)
         if: steps.scope.outputs.run_android == 'true'
@@ -193,9 +200,11 @@ jobs:
             '--tests', 'com.eli.ballisticspec.data.repository.OfflineFirstShotTimerRepositoryTest'
             '--tests', 'com.eli.ballisticspec.data.repository.OfflineFirstShotTimerAtomicDraftRoomTest'
             '--tests', 'com.eli.ballisticspec.data.repository.OfflineFirstShotTimerDraftOrderingWaitAwareV2Test'
+            '--tests', 'com.eli.ballisticspec.data.di.DatabaseBindingsMetroTest'
             ':core:network:testAndroidHostTest', '--rerun'
             ':core:data:testDebugUnitTest', '--rerun'
             '--tests', 'com.eli.ballisticspec.data.repository.AndroidImageFileRepositoryTest'
+            '--tests', 'com.eli.ballisticspec.data.di.AndroidDataMetroGraphTest'
             ':app:androidApp:testDebugUnitTest', '--rerun'
             '--tests', 'com.eli.ballisticspec.di.AppModuleKoinTest'
             '--tests', 'com.eli.ballisticspec.di.AppModuleRuntimeGraphTest'
@@ -360,6 +369,22 @@ jobs:
           ./scripts/agent/run_test.ps1 -Module :core:domain
           -Class com.eli.ballisticspec.domain.di.DomainMetroGraphTest
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify shared and data Metro graph host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: |
+          $suites = @(
+            @{ Module = ':core:database'; Class = 'com.eli.ballisticspec.data.di.DatabaseBindingsMetroTest' },
+            @{ Module = ':core:network'; Class = 'com.eli.ballisticspec.data.di.NetworkBindingsMetroTest' },
+            @{ Module = ':core:data'; Class = 'com.eli.ballisticspec.data.di.AndroidDataMetroGraphTest' },
+            @{ Module = ':app:shared'; Class = 'com.eli.ballisticspec.shared.SharedAppGraphContractTest' }
+          )
+          foreach ($suite in $suites) {
+            ./scripts/agent/run_test.ps1 -Module $suite.Module -Class $suite.Class `
+              -EvidenceDirectory build/agent-evidence/kmp-host-tests
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
 
       - name: Run and verify Phase 11C portable parity host tests
         if: steps.scope.outputs.run_android == 'true'
