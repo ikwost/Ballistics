@@ -44,6 +44,14 @@ let package = Package(
             name: "BallisticSpecLocalization",
             targets: ["BallisticSpecLocalization"]
         ),
+        .library(
+            name: "BallisticSpecMatchFeature",
+            targets: ["BallisticSpecMatchFeature"]
+        ),
+        .library(
+            name: "BallisticSpecSniperFeature",
+            targets: ["BallisticSpecSniperFeature"]
+        ),
     ],
     dependencies: [
         .package(
@@ -113,7 +121,27 @@ let package = Package(
                 "BallisticSpecFavoritesFeature",
                 "BallisticSpecHitFactorFeature",
                 "BallisticSpecLocalization",
+                "BallisticSpecMatchFeature",
                 "BallisticSpecSettingsFeature",
+                "BallisticSpecSniperFeature",
+            ]
+        ),
+        .target(
+            name: "BallisticSpecMatchFeature",
+            dependencies: [
+                .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+                "BallisticSpecClients",
+                "BallisticSpecDesignSystem",
+                "BallisticSpecLocalization",
+            ]
+        ),
+        .target(
+            name: "BallisticSpecSniperFeature",
+            dependencies: [
+                .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+                "BallisticSpecClients",
+                "BallisticSpecDesignSystem",
+                "BallisticSpecLocalization",
             ]
         ),
         .binaryTarget(
@@ -139,7 +167,9 @@ let package = Package(
                 "BallisticSpecDesignSystem",
                 "BallisticSpecFavoritesFeature",
                 "BallisticSpecHitFactorFeature",
+                "BallisticSpecMatchFeature",
                 "BallisticSpecSettingsFeature",
+                "BallisticSpecSniperFeature",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
             ]
         ),
@@ -195,6 +225,26 @@ let package = Package(
             dependencies: [
                 "BallisticSpecLocalization",
                 "BallisticSpecClients",
+            ]
+        ),
+        .testTarget(
+            name: "BallisticSpecMatchFeatureTests",
+            dependencies: [
+                "BallisticSpecMatchFeature",
+                "BallisticSpecClients",
+                "BallisticSpecDesignSystem",
+                "BallisticSpecLocalization",
+                .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+            ]
+        ),
+        .testTarget(
+            name: "BallisticSpecSniperFeatureTests",
+            dependencies: [
+                "BallisticSpecSniperFeature",
+                "BallisticSpecClients",
+                "BallisticSpecDesignSystem",
+                "BallisticSpecLocalization",
+                .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
             ]
         ),
     ]

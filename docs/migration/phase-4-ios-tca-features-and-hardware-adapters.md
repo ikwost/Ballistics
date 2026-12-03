@@ -25,7 +25,7 @@ status: draft
 - **Depends On:** [Phase 3](phase-3-ios-host-skie-and-tca-foundations.md)
 - **Host Requirement:** **macOS** + physical iOS device for camera/BLE/microphone acceptance
 - **Estimated Scope:** 7–10 PRs across 3 shippable waves
-- **Progress:** Wave 1 (`HitFactorFeature`, `SettingsFeature`, `BallisticsFeature`) and Wave 2A (`FavoritesFeature` + live Apple Foundation `IosImageFileRepository` & `IosImageAcquisitionRepository` adapters wired into `IosHostBootstrap`) are complete via `macos-15` CI. Wave 2B (`MatchManagementFeature`, `SniperFeature`, `CoreMotion`, and `CoreBluetooth`) is next.
+- **Progress:** Wave 1 (`HitFactorFeature`, `SettingsFeature`, `BallisticsFeature`) and Wave 2 (`FavoritesFeature`, `MatchManagementFeature`, `SniperFeature`, Apple Foundation `ImageFile`/`ImageAcquisition`, `CoreMotion`, and `CoreBluetooth` adapters) are implemented and wired into `AppFeature` / `SharedGraphContainer`. Wave 3 (`TargetFeature`, `ShotTimerFeature`, `VisionKit`, and `AVAudioEngine`) is next.
 
 ## 1. Objective
 

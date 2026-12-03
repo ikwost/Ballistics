@@ -3,7 +3,9 @@ import BallisticSpecClients
 import BallisticSpecDesignSystem
 import BallisticSpecFavoritesFeature
 import BallisticSpecHitFactorFeature
+import BallisticSpecMatchFeature
 import BallisticSpecSettingsFeature
+import BallisticSpecSniperFeature
 import ComposableArchitecture
 import Foundation
 
@@ -46,7 +48,9 @@ public struct AppFeature {
         public var ballistics: BallisticsFeature.State
         public var favorites: FavoritesFeature.State
         public var hitFactor: HitFactorFeature.State
+        public var match: MatchManagementFeature.State
         public var settings: SettingsFeature.State
+        public var sniper: SniperFeature.State
         public var path: StackState<Path.State>
 
         public init(
@@ -60,7 +64,9 @@ public struct AppFeature {
             ballistics: BallisticsFeature.State = BallisticsFeature.State(),
             favorites: FavoritesFeature.State = FavoritesFeature.State(),
             hitFactor: HitFactorFeature.State = HitFactorFeature.State(),
+            match: MatchManagementFeature.State = MatchManagementFeature.State(),
             settings: SettingsFeature.State = SettingsFeature.State(),
+            sniper: SniperFeature.State = SniperFeature.State(),
             path: StackState<Path.State> = StackState()
         ) {
             self.selectedDestination = selectedDestination
@@ -73,7 +79,9 @@ public struct AppFeature {
             self.ballistics = ballistics
             self.favorites = favorites
             self.hitFactor = hitFactor
+            self.match = match
             self.settings = settings
+            self.sniper = sniper
             self.path = path
         }
     }
@@ -90,7 +98,9 @@ public struct AppFeature {
         case ballistics(BallisticsFeature.Action)
         case favorites(FavoritesFeature.Action)
         case hitFactor(HitFactorFeature.Action)
+        case match(MatchManagementFeature.Action)
         case settings(SettingsFeature.Action)
+        case sniper(SniperFeature.Action)
         case path(StackActionOf<Path>)
     }
 
@@ -113,8 +123,14 @@ public struct AppFeature {
         Scope(state: \.hitFactor, action: \.hitFactor) {
             HitFactorFeature()
         }
+        Scope(state: \.match, action: \.match) {
+            MatchManagementFeature()
+        }
         Scope(state: \.settings, action: \.settings) {
             SettingsFeature()
+        }
+        Scope(state: \.sniper, action: \.sniper) {
+            SniperFeature()
         }
 
         Reduce { state, action in
@@ -181,7 +197,13 @@ public struct AppFeature {
                 state.path.removeAll()
                 return .send(.hitFactor(.initialize(payload)))
 
-            case .ballistics, .favorites, .hitFactor, .settings, .path:
+            case let .match(.delegate(.loadStageIntoSniper(payload))):
+                state.selectedDestination = .sniperMode
+                state.pendingColdStartURL = nil
+                state.path.removeAll()
+                return .send(.sniper(.loadMatchStageTargets(payload)))
+
+            case .ballistics, .favorites, .hitFactor, .match, .settings, .sniper, .path:
                 return .none
             }
         }

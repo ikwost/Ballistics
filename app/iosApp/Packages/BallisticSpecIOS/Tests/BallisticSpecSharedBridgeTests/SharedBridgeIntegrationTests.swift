@@ -4,6 +4,7 @@ import BallisticSpecLocalization
 import BallisticSpecSharedBridge
 import ComposableArchitecture
 import Foundation
+import Shared
 import XCTest
 
 final class SharedBridgeIntegrationTests: XCTestCase {
@@ -18,14 +19,16 @@ final class SharedBridgeIntegrationTests: XCTestCase {
             userSettingsPath: settingsPath
         )
 
-        let (settingsClient, hitFactorClient, ballisticsClient, profileClient) = withDependencies {
+        let (settingsClient, hitFactorClient, ballisticsClient, profileClient, sectorClient, sniperClient) = withDependencies {
             $0.configureLive(with: container)
         } operation: {
             @Dependency(\.settingsClient) var settings
             @Dependency(\.hitFactorClient) var hitFactor
             @Dependency(\.ballisticsClient) var ballistics
             @Dependency(\.profileClient) var profile
-            return (settings, hitFactor, ballistics, profile)
+            @Dependency(\.sectorClient) var sector
+            @Dependency(\.sniperClient) var sniper
+            return (settings, hitFactor, ballistics, profile, sector, sniper)
         }
 
         // 1. Observe initial settings stream, update theme, confirm roundtrip emission, reset.
@@ -226,7 +229,96 @@ final class SharedBridgeIntegrationTests: XCTestCase {
         let deleted = try await profileClient.deleteProfile(savedId)
         XCTAssertTrue(deleted)
 
-        // 6. Verify exhaustive SKIE onEnum(of:) mapping over sealed StringKey
+        // 6. Verify live SectorClient (Room CRUD, MatchWindDraftState bounds, BSPEC1 export/import)
+        XCTAssertFalse(sectorClient.parseWindSpeed("-1", .mps).isValid)
+        XCTAssertFalse(sectorClient.parseWindSpeed("999", .mps).isValid)
+        let validWind = sectorClient.parseWindSpeed("4.5", .mps)
+        XCTAssertTrue(validWind.isValid)
+        XCTAssertEqual(validWind.canonicalMps ?? 0, 4.5, accuracy: 0.01)
+
+        let sectorId = try await sectorClient.createSector("Alpha Match")
+        _ = try await sectorClient.createStage(sectorId, "Stage 1", 90, "Prone steel", "Main Card")
+        var createdCardId: String?
+        for await list in sectorClient.observeSectorsWithStages() {
+            if let card = list.first(where: { $0.id == sectorId })?.stages.first?.cards.first {
+                createdCardId = card.id
+                break
+            }
+        }
+        let cardId = try XCTUnwrap(createdCardId)
+        let entryId = try await sectorClient.addTargetEntry(cardId, "T1", 600, -2, 45, 4.5, 3)
+        XCTAssertFalse(entryId.isEmpty)
+
+        let encodedMatch = try await sectorClient.exportSectorCode(sectorId)
+        XCTAssertTrue(encodedMatch.hasPrefix("BSPEC1:"))
+        try await sectorClient.deleteSector(sectorId)
+
+        let importedMatch = try await sectorClient.importSectorCode(encodedMatch)
+        XCTAssertEqual(importedMatch.sectorName, "Alpha Match")
+        try await sectorClient.deleteSector(importedMatch.sectorId)
+
+        // 7. Verify live SniperClient (3DOF solver, WEZ Monte Carlo, Truing, Density Altitude, Sensors, BLE)
+        XCTAssertFalse(sniperClient.reticleDefinitions().isEmpty)
+        let targetReq = SniperTargetRequest(distanceMeters: 600, lookAngleDegrees: 0, cantAngleDegrees: 0, azimuthHeadingDegrees: 90, targetSpeedMps: 0)
+        let windInput = SniperWindInput(speedAverageMps: 4.5, speedGustMps: 6.3, directionClockHour: 3)
+        let solution = try await sniperClient.solveSolution(targetReq, windInput, .seaLevel)
+        XCTAssertGreaterThan(solution.elevationMil, 0)
+        XCTAssertGreaterThan(solution.flightTimeSeconds, 0)
+
+        let wez = try await sniperClient.runWez(targetReq, windInput, .seaLevel, WezRequestParameters())
+        XCTAssertGreaterThan(wez.totalRounds, 0)
+        XCTAssertFalse(wez.impacts.isEmpty)
+
+        let sol450 = try await sniperClient.solveSolution(
+            SniperTargetRequest(distanceMeters: 450, lookAngleDegrees: 0, cantAngleDegrees: 0, azimuthHeadingDegrees: 90, targetSpeedMps: 0),
+            windInput,
+            .seaLevel
+        )
+        let trued = try await sniperClient.runTruing(450, sol450.elevationMil, true, .seaLevel)
+        XCTAssertTrue(trued.truedVelocityFps.isFinite)
+
+        let daAtmo = try sniperClient.resolveDensityAltitude(1500, 20, 50)
+        XCTAssertLessThan(daAtmo.stationPressureHpa, 1013.25)
+        XCTAssertThrowsError(try sniperClient.resolveDensityAltitude(1500, 20, 120))
+
+        let motionRepo = try XCTUnwrap(IosHostBootstrap.shared.asCoreMotionRepository(graph: container.graph))
+        var sensorIter = sniperClient.observeSensors().makeAsyncIterator()
+        motionRepo.publishReading(
+            hasPressure: true,
+            pressureHpa: 985.5,
+            pitchDegrees: -4.0,
+            rollDegrees: 1.5,
+            azimuthDegrees: 120.0,
+            isBarometerAvailable: true,
+            isOrientationAvailable: true
+        )
+        var observedSensor: DeviceSensorReading?
+        while let reading = await sensorIter.next() {
+            if reading.isBarometerAvailable {
+                observedSensor = reading
+                break
+            }
+        }
+        XCTAssertEqual(observedSensor?.stationPressureHpa ?? 0, 985.5, accuracy: 0.1)
+
+        let bleRepo = try XCTUnwrap(IosHostBootstrap.shared.asCoreBluetoothRepository(graph: container.graph))
+        var bleDataIter = sniperClient.observeBleLiveData().makeAsyncIterator()
+        // GATT 0x2A6D little-endian uint32 0x000F4240 = 1,000,000 -> 1000.0 hPa
+        bleRepo.publishGattPayloadHex(
+            deviceName: "Kestrel 5700",
+            characteristicUuid: "2A6D",
+            hexPayload: "40420F00"
+        )
+        var observedBle: BleReadingSnapshot?
+        while let ble = await bleDataIter.next() {
+            if let ble {
+                observedBle = ble
+                break
+            }
+        }
+        XCTAssertEqual(observedBle?.stationPressureHpa ?? 0, 1000.0, accuracy: 0.1)
+
+        // 8. Verify exhaustive SKIE onEnum(of:) mapping over sealed StringKey
         XCTAssertEqual(
             container.sampleMappedStringKeys(),
             [.settingsTitle, .settingsLoadFailed, .settingsSaveFailed]
