@@ -30,7 +30,7 @@ Read the [OKF contract](../../../docs/architecture/design-system.md) and [agent 
 
 Review APP-05 and APP-19; test incomplete decimals, cursor, reset, unit toggle, locale, and downstream validation:
 - `& ./scripts/agent/run_test.ps1 -Class BallisticUnitTextFieldBoundaryTest -q`
-- `& ./scripts/agent/run_test.ps1 -Kind instrumentation -Module :app -Class com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextFieldTest`
+- `& ./scripts/agent/run_test.ps1 -Kind instrumentation -Module :app:androidApp -Class com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTextFieldTest`
 - Strings: `& ./scripts/agent/verify_strings.ps1` and `& ./scripts/agent/run_test.ps1 -Class AllLanguagesStringParityTest -q`
 - Previews & A11y: Select required previews, runtime checks, and deadlines under the [canonical change policy](../../../docs/agent-workflows.md#proportionate-change-verification). For required previews, run `& ./scripts/agent/render_all_previews.ps1 -TargetModule :core:designsystem` (or `:core:ui`; requires Android CLI; reports rendering separately from the observed layout-bounds screen; physical touch regions/accessibility remain `NOT_RUN` without runtime evidence). Visually inspect modified components across core permutations (Light/Dark, Compact/Expanded, Font Scale/RTL).
 

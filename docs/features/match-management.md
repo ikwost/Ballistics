@@ -15,7 +15,7 @@ sources:
   - id: match-exchange
     resource: ../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/match/MatchExchangeManager.kt
   - id: match-handoff
-    resource: ../../app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt
+    resource: ../../app/androidApp/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt
 status: stable
 ---
 
@@ -28,4 +28,4 @@ status: stable
 
 [^match-nav-contract]: [SniperNavigationContract](../../feature/sniper/api/src/main/java/com/eli/ballisticspec/feature/sniper/api/SniperNavigationContract.kt).
 [^match-exchange]: [MatchExchangeManager](../../core/domain/src/commonMain/kotlin/com/eli/ballisticspec/domain/match/MatchExchangeManager.kt).
-[^match-handoff]: [AppScreenNavigation](../../app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt).
+[^match-handoff]: [AppScreenNavigation](../../app/androidApp/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt).

@@ -1,12 +1,12 @@
 ---
 type: Architecture Decision
 title: 'ADR-002: Multi-Module Architecture and Dependency Boundaries'
-description: Enforces the 22-module `:app`, `:core:*`, and `:feature:*:{api,impl}` hierarchy isolating `:core:data` from production features.
+description: Enforces the 22-module `:app:androidApp`, `:core:*`, and `:feature:*:{api,impl}` hierarchy isolating `:core:data` from production features.
 tags: [architecture, decision]
 sources:
   - resource: ../../settings.gradle.kts
   - id: koin-assembly
-    resource: ../../app/src/main/java/com/eli/ballisticspec/AppModule.kt
+    resource: ../../app/androidApp/src/main/java/com/eli/ballisticspec/AppModule.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/di/DataModule.kt
   - resource: ../../scripts/agent/verify_module_boundaries.ps1
 status: stable
@@ -20,4 +20,4 @@ status: stable
 - **Contracts:** [OKF contract](mvi-architecture.md) | [Open implementation requirements](implementation-status.md) | [Module-boundary gate](../../scripts/agent/verify_module_boundaries.ps1).
 - **Verification (file-existence gate only; not executed on doc edits):** `& ./scripts/agent/run_test.ps1 -Class "AppModuleKoinTest" -q` (checks DI creation only); `& ./scripts/agent/verify_module_boundaries.ps1 -SourceOnly` (checks production imports/references; leaves resolved debug/release classpaths `NOT_RUN`); `AppModuleRuntimeGraphTest` checks repository lifetimes, ViewModel roots, and inactive external services on simple resolution (does not establish hardware integration).
 
-[^koin-assembly]: [AppModule.kt](../../app/src/main/java/com/eli/ballisticspec/AppModule.kt).
+[^koin-assembly]: [AppModule.kt](../../app/androidApp/src/main/java/com/eli/ballisticspec/AppModule.kt).

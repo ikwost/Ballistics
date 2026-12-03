@@ -1114,7 +1114,7 @@
           <div class="arch-node" onclick="showNodeDetail('llms-txt')">
             <div class="arch-node-name">llms.txt</div>
             <div class="arch-node-path">/llms.txt</div>
-            <div class="arch-node-desc">Clean Architecture module index (:core:*, :feature:*, :app) and API boundaries.</div>
+            <div class="arch-node-desc">Clean Architecture module index (:core:*, :feature:*, :app:androidApp) and API boundaries.</div>
           </div>
           <div class="arch-node" onclick="showNodeDetail('claude-md')">
             <div class="arch-node-name">CLAUDE.md / GEMINI.md / Copilot</div>
@@ -2087,7 +2087,7 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         name: "mvi-architecture",
         category: "core",
         description: "Use when creating or changing a ViewModel, UiState/UiAction contract, StateFlow exposure, one-off UI messages, or Koin modules.",
-        modules: [":feature:*:impl", ":core:domain", ":core:model", ":core:ui", ":app"],
+        modules: [":feature:*:impl", ":core:domain", ":core:model", ":core:ui", ":app:androidApp"],
         package: "com.eli.ballisticspec",
         contract: "docs/architecture/mvi-architecture.md",
         constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements.",
@@ -2120,7 +2120,7 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         name: "ui-navigation",
         category: "ui",
         description: "Use when changing the app drawer, deep links, Navigation3 NavKey destinations, NavDisplay transitions, or back stack.",
-        modules: [":app", ":core:navigation", ":core:designsystem", ":feature:*:api"],
+        modules: [":app:androidApp", ":core:navigation", ":core:designsystem", ":feature:*:api"],
         package: "com.eli.ballisticspec.ui.navigation",
         contract: "docs/architecture/ui-navigation.md",
         constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements.",
@@ -2217,10 +2217,10 @@ intents:
         badge: "Module Map",
         icon: "🗺",
         desc: "Exhaustive index of all 22 Gradle modules in BallisticSpec. Parity is strictly checked against settings.gradle.kts to guarantee zero undocumented module sprawl.",
-        meta: "<strong>Verified by:</strong> verify_docs.ps1 (Compares settings.gradle.kts include() entries with llms.txt)<br><strong>Layers:</strong> :app -> :feature:*:impl -> :feature:*:api -> :core:*",
+        meta: "<strong>Verified by:</strong> verify_docs.ps1 (Compares settings.gradle.kts include() entries with llms.txt)<br><strong>Layers:</strong> :app:androidApp -> :feature:*:impl -> :feature:*:api -> :core:*",
         codeTitle: "llms.txt Modules (22)",
         code: `## Modules
-- :app
+- :app:androidApp
 - :core:common
 - :core:data
 - :core:designsystem
@@ -2325,7 +2325,7 @@ description: Use when changing target-photo workflows, calibration, impact marki
         badge: "Architecture Skill",
         icon: "🏛",
         desc: "Governs immutable UiState/UiAction contracts, StateFlow exposure with explicit backing fields, domain use cases, and Koin DI module boundaries.",
-        meta: "<strong>Modules:</strong> :feature:*:impl, :core:domain, :core:model, :core:ui, :app<br><strong>Contract:</strong> docs/architecture/mvi-architecture.md<br><strong>Assembly:</strong> app/src/main/java/com/eli/ballisticspec/AppModule.kt",
+        meta: "<strong>Modules:</strong> :feature:*:impl, :core:domain, :core:model, :core:ui, :app:androidApp<br><strong>Contract:</strong> docs/architecture/mvi-architecture.md<br><strong>Assembly:</strong> app/androidApp/src/main/java/com/eli/ballisticspec/AppModule.kt",
         codeTitle: ".agents/skills/mvi-architecture/SKILL.md",
         code: `---
 name: mvi-architecture
@@ -2495,7 +2495,7 @@ foreach ($doc in $documents) {
         badge: "Hermetic Test Harness",
         icon: "⚡",
         desc: "Executes class-filtered unit or instrumentation Gradle tests with console logging and supports -Plan dry-run inspection without launching Gradle.",
-        meta: "<strong>Unit:</strong> & ./scripts/agent/run_test.ps1 -Class SniperBallisticsSolverTest -q<br><strong>Instrumentation:</strong> -Kind instrumentation -Module :app -Class &lt;FQCN&gt; -q",
+        meta: "<strong>Unit:</strong> & ./scripts/agent/run_test.ps1 -Class SniperBallisticsSolverTest -q<br><strong>Instrumentation:</strong> -Kind instrumentation -Module :app:androidApp -Class &lt;FQCN&gt; -q",
         codeTitle: "Hermetic Test Commands",
         code: `# Unit test examples
 & ./scripts/agent/run_test.ps1 -Class BallisticTrajectoryMathTest -q
@@ -2567,11 +2567,11 @@ foreach ($doc in $documents) {
           timing: "Pre-Prompt (Clean Architecture SSOT)",
           tokenCost: 280,
           naiveCost: 280,
-          rationale: "Indexes all valid module boundaries (:app, :core:*, :feature:*:api, :feature:*:impl). Checked for parity against settings.gradle.kts.",
+          rationale: "Indexes all valid module boundaries (:app:androidApp, :core:*, :feature:*:api, :feature:*:impl). Checked for parity against settings.gradle.kts.",
           failure: "Without llms.txt, the agent creates circular Gradle dependencies or breaches Clean Architecture by importing :feature:*:impl into :core:*.",
           snippetType: "llms.txt Excerpt",
           snippet: `## Module Boundaries
-- :app (assembly & navigation root)
+- :app:androidApp (assembly & navigation root)
 - :core:common, :core:data, :core:designsystem, :core:domain, :core:model, :core:ui
 - :feature:sniper:api (route definitions)
 - :feature:sniper:impl (HUD, canvas, solver implementation)`
@@ -3580,7 +3580,7 @@ title: Unknown Status Test
 description: Invalid status field test.
 tags: [test]
 sources:
-  - resource: ../../app/build.gradle.kts
+  - resource: ../../app/androidApp/build.gradle.kts
 status: under-review
 ---
 
@@ -3593,7 +3593,7 @@ title: BOM Violation Document
 description: Contains byte-order-mark which breaks cross-platform scripts.
 tags: [bom]
 sources:
-  - resource: ../../app/build.gradle.kts
+  - resource: ../../app/androidApp/build.gradle.kts
 status: stable
 ---
 
@@ -3849,7 +3849,7 @@ status: stable
         skill: "ui-navigation",
         keywords: ["navigation", "drawer", "deep link", "navkey", "route", "backstack", "app://"],
         subsystem: "UI Navigation 3",
-        modules: ":app, :core:navigation, :feature:*:api",
+        modules: ":app:androidApp, :core:navigation, :feature:*:api",
         contract: "docs/architecture/ui-navigation.md",
         trigger: "Use when changing the app drawer, deep links, Navigation3 NavKey destinations...",
         constraints: "Read the linked canonical contract, current implementation status and canonical verification policy; this optional view does not restate acceptance requirements."

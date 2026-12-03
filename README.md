@@ -62,7 +62,7 @@
 
 ## Building & Running
 
-- **Prerequisites:** Android Studio/JDK/SDK matching [libs.versions.toml](gradle/libs.versions.toml) and [app/build.gradle.kts](app/build.gradle.kts) (`compileSdk 37`, `targetSdk 37`, `minSdk 26`, JVM 21). `release` enables R8 minification/resource shrinking with `signingConfigs.getByName("debug")` (configure release signing before distribution). Native Windows scripts run in Windows PowerShell 5.1 or `pwsh`; Bash requires `sh` and `pwsh`; ADB requires SDK `platform-tools` on `PATH`.
+- **Prerequisites:** Android Studio/JDK/SDK matching [libs.versions.toml](gradle/libs.versions.toml) and [app/androidApp/build.gradle.kts](app/androidApp/build.gradle.kts) (`compileSdk 37`, `targetSdk 37`, `minSdk 26`, JVM 21). `release` enables R8 minification/resource shrinking with `signingConfigs.getByName("debug")` (configure release signing before distribution). Native Windows scripts run in Windows PowerShell 5.1 or `pwsh`; Bash requires `sh` and `pwsh`; ADB requires SDK `platform-tools` on `PATH`.
 
 ```powershell
 # Native Windows PowerShell: run localized string parity test & assemble debug APK
@@ -78,7 +78,7 @@ sh ./gradlew assembleDebug
 
 ```bash
 # Install, launch main route, or deep-link (see AGENTS.md intent registry)
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/androidApp/build/outputs/apk/debug/androidApp-debug.apk
 adb shell am start -S -n com.eli.ballisticspec/.MainActivity
 adb shell am start -S -n com.eli.ballisticspec/.MainActivity -d 'app://ballistics'
 ```

@@ -47,7 +47,7 @@ Review APP-01 through APP-03 and APP-18; migration/draft changes require compati
 - `& ./scripts/agent/run_test.ps1 -Class OfflineFirstUserSettingsRepositoryTest -q`
 - For the production delegate migration fixtures, set `KMP_MIGRATION_FIXTURE_DIR` to a fresh evidence directory and `KMP_MIGRATION_INITIALIZED` to `true` or `false`. Run each named fixture in its own JVM. Run `ProductionSettingsMigrationFirstOpenTest` to completion before `ProductionSettingsMigrationSecondOpenTest`, sharing only that scenario's snapshot directory.
 - `& ./scripts/agent/run_test.ps1 -Class DefaultActiveSessionRepositoryTest -q`
-- DAO on device: `& ./scripts/agent/run_test.ps1 -Kind instrumentation -Module :app -Class com.eli.ballisticspec.data.dao.TargetDaoTest`
+- DAO on device: `& ./scripts/agent/run_test.ps1 -Kind instrumentation -Module :app:androidApp -Class com.eli.ballisticspec.data.dao.TargetDaoTest`
 
 Optional supplements when installed (local OKF contracts take precedence): room-migrations-and-schemas, android-data-layer.
 

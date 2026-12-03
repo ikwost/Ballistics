@@ -11,7 +11,7 @@ sources:
   - id: settings-gradle
     resource: ../../settings.gradle.kts
   - id: app-module
-    resource: ../../app/src/main/java/com/eli/ballisticspec/AppModule.kt
+    resource: ../../app/androidApp/src/main/java/com/eli/ballisticspec/AppModule.kt
   - id: boundaries
     resource: ../../scripts/agent/verify_module_boundaries.ps1
   - id: verify-docs
@@ -65,18 +65,18 @@ The shared `:core:preferences-data` module already provided the full `UserSettin
   - Static iOS framework block (`baseName = "Shared"`, `isStatic = true`, `export(...)` for public KMP modules).
 
 ### `:app:androidApp` (Relocated from `:app`)
-- Move `app` sources, build script, ProGuard rules, and lint baseline into `app/androidApp/`.
+- The Android relocation slice moves the sources, build script, ProGuard rules, and lint baseline into `app/androidApp/` and updates the CI and repository tools in the same PR.
 - Replace direct `:core:domain` / `:core:model` duplication where appropriate by depending on `:app:shared` alongside `:core:data`, `:core:navigation`, `:core:common`, `:core:designsystem`, `:core:ui`, and `:feature:*:{api,impl}`.
 - Retain `MainActivity`, `BallisticSpecApplication`, `AndroidManifest.xml`, `AppScreenNavigation.kt`, Android instrumentation tests, and Robolectric/Compose unit tests.
 
 ## 4. Workstream 1C — Synchronized Tooling & CI Updates (Same PR as `:app` Split)
 
-Update every reference to `:app` or `app/src/main/AndroidManifest.xml` atomically in the split PR:
+Update active Gradle paths and file references atomically with the Android relocation:
 - [settings.gradle.kts](../../settings.gradle.kts): replace `include(":app")` with `include(":app:androidApp")` and `include(":app:shared")`.
 - [build.gradle.kts](../../build.gradle.kts): update `project.path == ":app"` heap/fork settings to `project.path == ":app:androidApp"`.
 - [scripts/agent/verify_docs.ps1](../../scripts/agent/verify_docs.ps1): update the module regex (`:(?:app(?::(?:androidApp|shared))?|...)`), the Android app build-file check, the manifest path, and the `AppScreenNavigation` path to target the `app/androidApp` directory.[^verify-docs]
 - `scripts/agent/common.ps1`, `scripts/agent/test_agent_tools.ps1`, `scripts/agent/render_all_previews.ps1`, `scripts/agent/verify_module_boundaries.ps1`, `scripts/agent/module_boundaries.init.gradle`: update `:app` expectations to `:app:androidApp` (and ensure `:app:shared` is explicitly allowed as the umbrella KMP module, while production `:feature:*:impl` modules remain isolated from `:core:data`, `:core:database`, `:core:network`, `:core:preferences-data`).[^boundaries]
-- `.github/workflows/android_ci.yml` and `.github/workflows/release_nightly.yml`: update `:app:compileDebugKotlin`, `:app:testDebugUnitTest`, `:app:lintDebug`, `:app:assembleRelease` to `:app:androidApp:*` and add `:app:shared:compileCommonMainKotlinMetadata`, `:app:shared:compileAndroidMain`, `:app:shared:compileAndroidHostTest`.
+- `.github/workflows/android_ci.yml` and `.github/workflows/release_nightly.yml`: use the `:app:androidApp` compile, test, lint, and release tasks and the relocated artifact paths. Add the shared module compile tasks when the shared module is introduced.
 - `AGENTS.md`, `llms.txt`, and `docs/agent-workflows.md`: update module registry and ADB/test command module names.
 
 ## 5. Verification Gates
@@ -90,6 +90,6 @@ Update every reference to `:app` or `app/src/main/AndroidManifest.xml` atomicall
 [^adr-011]: [ADR-011-kmp-shared-logic-native-ui.md](../architecture/ADR-011-kmp-shared-logic-native-ui.md).
 [^data-layer]: [data-layer.md](../architecture/data-layer.md).
 [^settings-gradle]: [settings.gradle.kts](../../settings.gradle.kts).
-[^app-module]: [AppModule.kt](../../app/src/main/java/com/eli/ballisticspec/AppModule.kt).
+[^app-module]: [AppModule.kt](../../app/androidApp/src/main/java/com/eli/ballisticspec/AppModule.kt).
 [^boundaries]: [verify_module_boundaries.ps1](../../scripts/agent/verify_module_boundaries.ps1).
 [^verify-docs]: [verify_docs.ps1](../../scripts/agent/verify_docs.ps1).

@@ -88,7 +88,7 @@ try{
         $command=Get-Command $(if($AndroidCli){$AndroidCli}else{'android'}) -ErrorAction SilentlyContinue
         $cli=if($command -and $command.Source){$command.Source}elseif($command){$command.Name}elseif($AndroidCli){$AndroidCli}else{'C:\Program Files\Android\Android Studio\plugins\android\resources\android-cli\bin\android.exe'}
         if(-not $command -and -not (Test-Path -LiteralPath $cli)){throw 'Android CLI unavailable; render/layout NOT_RUN'}
-        $modules=if($TargetModule){@($TargetModule)}else{@(':core:designsystem',':core:ui',':feature:ballistics:impl',':feature:favorites:impl',':feature:hitfactor:impl',':feature:settings:impl',':feature:shottimer:impl',':feature:sniper:impl',':feature:target:impl',':app')}
+        $modules=if($TargetModule){@($TargetModule)}else{@(':core:designsystem',':core:ui',':feature:ballistics:impl',':feature:favorites:impl',':feature:hitfactor:impl',':feature:settings:impl',':feature:shottimer:impl',':feature:sniper:impl',':feature:target:impl',':app:androidApp')}
         $i=0
         foreach($module in $modules){
             $module=$module.Trim()

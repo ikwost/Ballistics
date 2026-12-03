@@ -4,7 +4,7 @@ title: Sniper Mode
 description: Describes the tactical HUD, separate solver, and WEZ estimate boundaries.
 tags: [ballistics, sniper, wez]
 sources:
-  - resource: ../../app/src/main/AndroidManifest.xml
+  - resource: ../../app/androidApp/src/main/AndroidManifest.xml
   - resource: ../../feature/sniper/api/src/main/java/com/eli/ballisticspec/feature/sniper/api/SniperNavigationContract.kt
   - id: sniper-hud-screen
     resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/ui/SniperHudScreen.kt

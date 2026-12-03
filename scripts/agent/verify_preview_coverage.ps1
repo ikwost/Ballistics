@@ -32,7 +32,7 @@ Write-Host "Discovered $($productionComposables.Count) visual UI composables." -
 # 2. Query android preview list for all targets
 $modules = @(":core:designsystem", ":core:ui", ":feature:ballistics:impl", ":feature:favorites:impl",
              ":feature:hitfactor:impl", ":feature:settings:impl", ":feature:shottimer:impl",
-             ":feature:sniper:impl", ":feature:target:impl", ":app")
+             ":feature:sniper:impl", ":feature:target:impl", ":app:androidApp")
 
 $androidCmd = if (Get-Command android -ErrorAction SilentlyContinue) { "android" } else {
     "C:\Program Files\Android\Android Studio\plugins\android\resources\android-cli\bin\android.exe"

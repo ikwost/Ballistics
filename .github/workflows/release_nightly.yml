@@ -13,16 +13,16 @@ on:
     branches: [master]
     paths:
       - '.github/workflows/release_nightly.yml'
-      - 'app/proguard-rules.pro'
-      - 'app/lint-baseline.xml'
+      - 'app/androidApp/proguard-rules.pro'
+      - 'app/androidApp/lint-baseline.xml'
   workflow_dispatch:
     inputs:
       run_lint:
-        description: 'Run Android Lint (:app:lintDebug against lint-baseline.xml)'
+        description: 'Run Android Lint (:app:androidApp:lintDebug against lint-baseline.xml)'
         type: boolean
         default: true
       run_r8_release:
-        description: 'Run zero-secret R8 release smoke build (:app:assembleRelease)'
+        description: 'Run zero-secret R8 release smoke build (:app:androidApp:assembleRelease)'
         type: boolean
         default: true
       run_full_unit_tests:
@@ -76,15 +76,15 @@ jobs:
         with:
           cache-cleanup: on-success
 
-      - name: Run Android Lint (:app:lintDebug)
+      - name: Run Android Lint (:app:androidApp:lintDebug)
         if: github.event_name != 'workflow_dispatch' || inputs.run_lint
         shell: bash
-        run: ./gradlew :app:lintDebug --console=plain
+        run: ./gradlew :app:androidApp:lintDebug --console=plain
 
-      - name: Run R8 Release Minification Smoke Build (:app:assembleRelease)
+      - name: Run R8 Release Minification Smoke Build (:app:androidApp:assembleRelease)
         if: github.event_name != 'workflow_dispatch' || inputs.run_r8_release
         shell: bash
-        run: ./gradlew :app:assembleRelease --console=plain
+        run: ./gradlew :app:androidApp:assembleRelease --console=plain
 
       - name: Upload Lint reports on failure
         if: failure()
@@ -92,9 +92,9 @@ jobs:
         with:
           name: android-lint-reports-ubuntu-latest
           path: |
-            app/build/reports/lint-results-debug.html
-            app/build/reports/lint-results-debug.sarif
-            app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+            app/androidApp/build/reports/lint-results-debug.html
+            app/androidApp/build/reports/lint-results-debug.sarif
+            app/androidApp/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
           retention-days: 14
           if-no-files-found: ignore
 
@@ -457,9 +457,9 @@ jobs:
         shell: pwsh
         run: |
           $startedUtc = [datetime]::UtcNow
-          sh ./gradlew -PciExcludeQuarantined=true :app:testDebugUnitTest --rerun --continue --console=plain
+          sh ./gradlew -PciExcludeQuarantined=true :app:androidApp:testDebugUnitTest --rerun --continue --console=plain
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          ./scripts/agent/verify_ci_host_reports.ps1 -Tasks ':app:testDebugUnitTest' -StartedUtc $startedUtc
+          ./scripts/agent/verify_ci_host_reports.ps1 -Tasks ':app:androidApp:testDebugUnitTest' -StartedUtc $startedUtc
 
       - name: Upload app JUnit test reports
         if: always()
@@ -467,8 +467,8 @@ jobs:
         with:
           name: android-full-unit-reports-app-ubuntu-latest
           path: |
-            app/build/test-results/testDebugUnitTest/*.xml
-            app/build/reports/tests/testDebugUnitTest/
+            app/androidApp/build/test-results/testDebugUnitTest/*.xml
+            app/androidApp/build/reports/tests/testDebugUnitTest/
           retention-days: 14
           if-no-files-found: ignore
 
@@ -501,7 +501,7 @@ jobs:
               }
           )
           $sharded = @(
-            ':app:testDebugUnitTest',
+            ':app:androidApp:testDebugUnitTest',
             ':core:ballistics-math:testAndroidHostTest',
             ':core:data:testDebugUnitTest',
             ':core:database:testAndroidHostTest',
