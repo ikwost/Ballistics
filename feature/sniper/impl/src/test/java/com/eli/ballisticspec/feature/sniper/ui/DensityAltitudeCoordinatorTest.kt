@@ -1,6 +1,7 @@
 package com.eli.ballisticspec.feature.sniper.ui
 
 import com.eli.ballisticspec.core.model.*
+import com.eli.ballisticspec.domain.sniper.DensityAltitudeResolution
 import com.eli.ballisticspec.domain.util.SniperBallisticsSolver
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Test
