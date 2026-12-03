@@ -10,9 +10,9 @@ import com.eli.ballisticspec.core.model.RiserPreset
 import com.eli.ballisticspec.core.model.TurretIncrement
 import com.eli.ballisticspec.core.model.defaultDistanceUnit
 import com.eli.ballisticspec.core.model.defaultScaleUnit
+import com.eli.ballisticspec.domain.favorites.ProfileFormCalculator
 import com.eli.ballisticspec.domain.util.UnitConverterUtil
 import kotlinx.coroutines.flow.update
-import kotlin.math.roundToInt
 
 fun AddEditProfileViewModel.onTitleChanged(newTitle: String) {
     val filtered = newTitle.take(50)
@@ -25,44 +25,31 @@ fun AddEditProfileViewModel.onGunTypeSelected(preset: GunTypePreset) {
     if (dimensionEditor.isInitialized()) dimensionEditor.value.reset()
     if (weightEditor.isInitialized()) weightEditor.value.reset()
     updateFormState { state ->
-        val matchingAmmo = AmmoTrajectoryPreset.entries.find { it.defaultCaliber == preset.defaultCaliber }
-        val newVelocity = matchingAmmo?.let {
-            if (state.isVelocityMps) it.defaultMuzzleVelocityMps.roundToInt().toString()
-            else it.defaultMuzzleVelocityFps.roundToInt().toString()
-        } ?: state.velocityValue
-
-        val newBc = matchingAmmo?.defaultBCG1?.toString() ?: state.ballisticCoefficient
-        val newGrain = matchingAmmo?.defaultGrain?.toString() ?: state.bulletGrain
-        val newTwist = preset.defaultCaliber.defaultTwistInches.toString()
-        val newLength = preset.defaultCaliber.defaultBulletLengthInches.toString()
-
-        val (sg, classification) = calculateStability(
-            bulletGrain = newGrain,
-            caliberPreset = preset.defaultCaliber,
-            bulletLengthInches = newLength,
-            barrelTwistInches = newTwist,
-            velocityValue = newVelocity,
-            isVelocityMps = state.isVelocityMps
+        val defaults = ProfileFormCalculator.defaultsForGunType(
+            preset = preset,
+            isVelocityMps = state.isVelocityMps,
+            currentVelocity = state.velocityValue,
+            currentBc = state.ballisticCoefficient,
+            currentGrain = state.bulletGrain
         )
-
         state.copy(
             selectedGunType = preset,
-            selectedCaliber = preset.defaultCaliber,
-            selectedTurret = preset.defaultTurret,
-            selectedAmmoPreset = matchingAmmo,
-            velocityValue = newVelocity,
-            ballisticCoefficient = newBc,
-            bulletGrain = newGrain,
-            barrelTwistInches = newTwist,
-            bulletLengthInches = newLength,
-            stabilityFactor = sg,
-            stabilityClassification = classification,
+            selectedCaliber = defaults.selectedCaliber,
+            selectedTurret = defaults.selectedTurret ?: state.selectedTurret,
+            selectedAmmoPreset = defaults.selectedAmmoPreset,
+            velocityValue = defaults.velocityValue,
+            ballisticCoefficient = defaults.ballisticCoefficient,
+            bulletGrain = defaults.bulletGrain,
+            barrelTwistInches = defaults.barrelTwistInches,
+            bulletLengthInches = defaults.bulletLengthInches,
+            stabilityFactor = defaults.stability.factor,
+            stabilityClassification = defaults.stability.classification,
             showGunTypePicker = false,
             barrelTwistErrorResId = null,
             bulletLengthErrorResId = null,
-            velocityErrorResId = useCases.validateProfileInput.validateVelocity(newVelocity, state.isVelocityMps).asStringRes(),
-            bcErrorResId = useCases.validateProfileInput.validateBc(newBc).asStringRes(),
-            grainErrorResId = useCases.validateProfileInput.validateGrain(newGrain).asStringRes()
+            velocityErrorResId = useCases.validateProfileInput.validateVelocity(defaults.velocityValue, state.isVelocityMps).asStringRes(),
+            bcErrorResId = useCases.validateProfileInput.validateBc(defaults.ballisticCoefficient).asStringRes(),
+            grainErrorResId = useCases.validateProfileInput.validateGrain(defaults.bulletGrain).asStringRes()
         )
     }
 }
@@ -71,42 +58,29 @@ fun AddEditProfileViewModel.onCaliberSelected(caliber: CaliberPreset) {
     if (dimensionEditor.isInitialized()) dimensionEditor.value.reset()
     if (weightEditor.isInitialized()) weightEditor.value.reset()
     updateFormState { state ->
-        val matchingAmmo = AmmoTrajectoryPreset.entries.find { it.defaultCaliber == caliber }
-        val newVelocity = matchingAmmo?.let {
-            if (state.isVelocityMps) it.defaultMuzzleVelocityMps.roundToInt().toString()
-            else it.defaultMuzzleVelocityFps.roundToInt().toString()
-        } ?: state.velocityValue
-
-        val newBc = matchingAmmo?.defaultBCG1?.toString() ?: state.ballisticCoefficient
-        val newGrain = matchingAmmo?.defaultGrain?.toString() ?: state.bulletGrain
-        val newTwist = caliber.defaultTwistInches.toString()
-        val newLength = caliber.defaultBulletLengthInches.toString()
-
-        val (sg, classification) = calculateStability(
-            bulletGrain = newGrain,
-            caliberPreset = caliber,
-            bulletLengthInches = newLength,
-            barrelTwistInches = newTwist,
-            velocityValue = newVelocity,
-            isVelocityMps = state.isVelocityMps
+        val defaults = ProfileFormCalculator.defaultsForCaliber(
+            caliber = caliber,
+            isVelocityMps = state.isVelocityMps,
+            currentVelocity = state.velocityValue,
+            currentBc = state.ballisticCoefficient,
+            currentGrain = state.bulletGrain
         )
-
         state.copy(
-            selectedCaliber = caliber,
-            selectedAmmoPreset = matchingAmmo,
-            velocityValue = newVelocity,
-            ballisticCoefficient = newBc,
-            bulletGrain = newGrain,
-            barrelTwistInches = newTwist,
-            bulletLengthInches = newLength,
-            stabilityFactor = sg,
-            stabilityClassification = classification,
+            selectedCaliber = defaults.selectedCaliber,
+            selectedAmmoPreset = defaults.selectedAmmoPreset,
+            velocityValue = defaults.velocityValue,
+            ballisticCoefficient = defaults.ballisticCoefficient,
+            bulletGrain = defaults.bulletGrain,
+            barrelTwistInches = defaults.barrelTwistInches,
+            bulletLengthInches = defaults.bulletLengthInches,
+            stabilityFactor = defaults.stability.factor,
+            stabilityClassification = defaults.stability.classification,
             showCaliberPicker = false,
             barrelTwistErrorResId = null,
             bulletLengthErrorResId = null,
-            velocityErrorResId = useCases.validateProfileInput.validateVelocity(newVelocity, state.isVelocityMps).asStringRes(),
-            bcErrorResId = useCases.validateProfileInput.validateBc(newBc).asStringRes(),
-            grainErrorResId = useCases.validateProfileInput.validateGrain(newGrain).asStringRes()
+            velocityErrorResId = useCases.validateProfileInput.validateVelocity(defaults.velocityValue, state.isVelocityMps).asStringRes(),
+            bcErrorResId = useCases.validateProfileInput.validateBc(defaults.ballisticCoefficient).asStringRes(),
+            grainErrorResId = useCases.validateProfileInput.validateGrain(defaults.bulletGrain).asStringRes()
         )
     }
 }
@@ -119,41 +93,26 @@ fun AddEditProfileViewModel.onAmmoPresetSelected(preset: AmmoTrajectoryPreset) {
     if (dimensionEditor.isInitialized()) dimensionEditor.value.reset()
     if (weightEditor.isInitialized()) weightEditor.value.reset()
     updateFormState { state ->
-        val newVelocity = if (state.isVelocityMps) {
-            preset.defaultMuzzleVelocityMps.roundToInt().toString()
-        } else {
-            preset.defaultMuzzleVelocityFps.roundToInt().toString()
-        }
-        val newGrain = preset.defaultGrain.toString()
-        val newBc = preset.defaultBCG1.toString()
-        val newTwist = preset.defaultCaliber.defaultTwistInches.toString()
-        val newLength = preset.defaultCaliber.defaultBulletLengthInches.toString()
-
-        val (sg, classification) = calculateStability(
-            bulletGrain = newGrain,
-            caliberPreset = preset.defaultCaliber,
-            bulletLengthInches = newLength,
-            barrelTwistInches = newTwist,
-            velocityValue = newVelocity,
+        val defaults = ProfileFormCalculator.defaultsForAmmoPreset(
+            preset = preset,
             isVelocityMps = state.isVelocityMps
         )
-
         state.copy(
-            selectedAmmoPreset = preset,
-            selectedCaliber = preset.defaultCaliber,
-            bulletGrain = newGrain,
-            velocityValue = newVelocity,
-            ballisticCoefficient = newBc,
-            barrelTwistInches = newTwist,
-            bulletLengthInches = newLength,
-            stabilityFactor = sg,
-            stabilityClassification = classification,
+            selectedAmmoPreset = defaults.selectedAmmoPreset,
+            selectedCaliber = defaults.selectedCaliber,
+            bulletGrain = defaults.bulletGrain,
+            velocityValue = defaults.velocityValue,
+            ballisticCoefficient = defaults.ballisticCoefficient,
+            barrelTwistInches = defaults.barrelTwistInches,
+            bulletLengthInches = defaults.bulletLengthInches,
+            stabilityFactor = defaults.stability.factor,
+            stabilityClassification = defaults.stability.classification,
             showAmmoPicker = false,
             barrelTwistErrorResId = null,
             bulletLengthErrorResId = null,
-            grainErrorResId = useCases.validateProfileInput.validateGrain(newGrain).asStringRes(),
-            velocityErrorResId = useCases.validateProfileInput.validateVelocity(newVelocity, state.isVelocityMps).asStringRes(),
-            bcErrorResId = useCases.validateProfileInput.validateBc(newBc).asStringRes()
+            grainErrorResId = useCases.validateProfileInput.validateGrain(defaults.bulletGrain).asStringRes(),
+            velocityErrorResId = useCases.validateProfileInput.validateVelocity(defaults.velocityValue, state.isVelocityMps).asStringRes(),
+            bcErrorResId = useCases.validateProfileInput.validateBc(defaults.ballisticCoefficient).asStringRes()
         )
     }
 }
@@ -215,26 +174,29 @@ fun AddEditProfileViewModel.onVelocityChanged(velocity: String) {
 fun AddEditProfileViewModel.onVelocityUnitToggled(toMps: Boolean) {
     updateFormState { state ->
         if (state.isVelocityMps == toMps) return@updateFormState state
-        val convertedVelocity = if (toMps) {
-            UnitConverterUtil.fpsToMpsString(state.velocityValue)
-        } else {
-            UnitConverterUtil.mpsToFpsString(state.velocityValue)
-        }
-        if (convertedVelocity.isEmpty() && state.velocityValue.toFloatOrNull() != null) return@updateFormState state
-        val (sg, classification) = calculateStability(
+        val toggled = ProfileFormCalculator.convertVelocityUnit(
+            rawVelocity = state.velocityValue,
+            currentIsMps = state.isVelocityMps,
+            targetIsMps = toMps
+        )
+        if (toggled.conversionFailed) return@updateFormState state
+        val stability = ProfileFormCalculator.calculateStability(
             bulletGrain = state.bulletGrain,
             caliberPreset = state.selectedCaliber,
             bulletLengthInches = state.bulletLengthInches,
             barrelTwistInches = state.barrelTwistInches,
-            velocityValue = convertedVelocity,
-            isVelocityMps = toMps
+            velocityValue = toggled.velocityValue,
+            isVelocityMps = toggled.isVelocityMps
         )
         state.copy(
-            isVelocityMps = toMps,
-            velocityValue = convertedVelocity,
-            stabilityFactor = sg,
-            stabilityClassification = classification,
-            velocityErrorResId = useCases.validateProfileInput.validateVelocity(convertedVelocity, toMps).asStringRes()
+            isVelocityMps = toggled.isVelocityMps,
+            velocityValue = toggled.velocityValue,
+            stabilityFactor = stability.factor,
+            stabilityClassification = stability.classification,
+            velocityErrorResId = useCases.validateProfileInput.validateVelocity(
+                toggled.velocityValue,
+                toggled.isVelocityMps
+            ).asStringRes()
         )
     }
 }
@@ -248,23 +210,18 @@ fun AddEditProfileViewModel.toggleMetricSystem() {
 
         val dist = normalizeDefaultHundredDistanceText(state.distanceValue)
         val zeroDist = normalizeDefaultHundredDistanceText(state.zeroDistanceValue)
-        val convertedVelocity = if (state.isVelocityMps != targetMetric) {
-            if (targetMetric) UnitConverterUtil.fpsToMpsString(state.velocityValue)
-            else UnitConverterUtil.mpsToFpsString(state.velocityValue)
-        } else {
-            state.velocityValue
-        }
-        val conversionFailed = state.isVelocityMps != targetMetric &&
-            convertedVelocity.isEmpty() && state.velocityValue.toFloatOrNull() != null
-        val velocity = if (conversionFailed) state.velocityValue else convertedVelocity
-        val velocityMps = if (conversionFailed) state.isVelocityMps else targetMetric
-        val (sg, classification) = calculateStability(
+        val toggledVelocity = ProfileFormCalculator.convertVelocityUnit(
+            rawVelocity = state.velocityValue,
+            currentIsMps = state.isVelocityMps,
+            targetIsMps = targetMetric
+        )
+        val stability = ProfileFormCalculator.calculateStability(
             bulletGrain = state.bulletGrain,
             caliberPreset = state.selectedCaliber,
             bulletLengthInches = state.bulletLengthInches,
             barrelTwistInches = state.barrelTwistInches,
-            velocityValue = velocity,
-            isVelocityMps = velocityMps
+            velocityValue = toggledVelocity.velocityValue,
+            isVelocityMps = toggledVelocity.isVelocityMps
         )
 
         state.copy(
@@ -273,13 +230,20 @@ fun AddEditProfileViewModel.toggleMetricSystem() {
             distanceValue = dist,
             zeroDistanceValue = zeroDist,
             selectedUnit = newUnit,
-            isVelocityMps = velocityMps,
-            velocityValue = velocity,
-            stabilityFactor = sg,
-            stabilityClassification = classification,
+            isVelocityMps = toggledVelocity.isVelocityMps,
+            velocityValue = toggledVelocity.velocityValue,
+            stabilityFactor = stability.factor,
+            stabilityClassification = stability.classification,
             distanceErrorResId = useCases.validateProfileInput.validateDistance(dist, newDistanceUnit).asStringRes(),
             zeroDistanceErrorResId = useCases.validateProfileInput.validateZeroDistance(zeroDist, newDistanceUnit).asStringRes(),
-            velocityErrorResId = if (conversionFailed) state.velocityErrorResId else useCases.validateProfileInput.validateVelocity(velocity, velocityMps).asStringRes()
+            velocityErrorResId = if (toggledVelocity.conversionFailed) {
+                state.velocityErrorResId
+            } else {
+                useCases.validateProfileInput.validateVelocity(
+                    toggledVelocity.velocityValue,
+                    toggledVelocity.isVelocityMps
+                ).asStringRes()
+            }
         )
     }
 }
@@ -319,10 +283,8 @@ fun AddEditProfileViewModel.onDistanceUnitChanged(unit: DistanceUnit) {
     }
 }
 
-private fun normalizeDefaultHundredDistanceText(value: String): String {
-    val parsed = value.toFloatOrNull() ?: return value
-    return if (UnitConverterUtil.isDefaultHundredDistance(parsed)) "100" else value
-}
+private fun normalizeDefaultHundredDistanceText(value: String): String =
+    ProfileFormCalculator.normalizeDefaultHundredDistanceText(value)
 
 fun AddEditProfileViewModel.onUnitChanged(unit: MeasurementUnit) = updateFormState { it.copy(selectedUnit = unit) }
 

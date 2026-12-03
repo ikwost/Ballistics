@@ -1,14 +1,15 @@
 {
   "schema": 1,
-  "comparison_base": "7b3723ce848d403b3a41419d51467606a4d850bf",
-  "review": "Option 2 Slice O2.2: Extract pure, stateless, TCA-idiomatic WezEllipseGeometry, DensityAltitudeResolution/resolveDensityAltitude, StageCountdownState, and MatchWindDraftState from :feature:sniper:impl into exported :core:domain commonMain with 3 portable commonTest contract suites; keep Android CAS/coroutine/Compose wrappers delegating with identical semantics (SniperViewModel.stageCountdownClock untouched for reflection parity); register new suites in CI and synchronize OKF docs, sniper-mode skill, and llms.txt while preserving Room v14 schemas unchanged.",
+  "comparison_base": "cebf55b2685ca15dd2baa85ec0f6fec8c365ad7e",
+  "review": "Option 2 Slice O2.3: Extract pure, stateless, TCA-idiomatic ProfileFormCalculator (:core:domain domain.favorites) and TargetSessionState / GroupStringingClassifier (:core:domain domain.target) from :feature:favorites:impl and :feature:target:impl into exported :core:domain commonMain with 2 portable commonTest contract suites; keep Android ViewModels, Compose BigDecimal editors, and TargetDomainStateHolder reactive flows delegating with exact U04/T19 parity; register suites in CI and synchronize OKF docs, paired skills, and llms.txt while preserving Room v14 schemas unchanged.",
   "groups": [
     {
       "paths": [
         "core/domain/**",
-        "feature/sniper/**"
+        "feature/favorites/**",
+        "feature/target/**"
       ],
-      "reason": "Extract WezEllipseGeometry, DensityAltitudeResolution/resolveDensityAltitude, StageCountdownState, and MatchWindDraftState into :core:domain commonMain with 3 commonTest contract suites, and delegate from :feature:sniper:impl wrappers and DensityAltitudeCoordinatorTest.",
+      "reason": "Extract ProfileFormCalculator, TargetSessionState, and GroupStringingClassifier into :core:domain commonMain with 2 commonTest contract suites, and delegate from :feature:favorites:impl and :feature:target:impl.",
       "checks": [
         "manual-review",
         "docs",
@@ -16,26 +17,26 @@
         "contract-review"
       ],
       "application": {
-        "rationale": "Verify cross-target KMP/iOS .klib compilation, Metro hidden dependencies, Neumaier WEZ centroid cancellation & ellipse projection, moist-air DA inversion corners & CAS retry, fractional 90s countdown ceiling/deadline timing, strict canonical 0..50 m/s wind bounds without underflow, module boundaries, and Android ViewModel/graph regressions.",
+        "rationale": "Verify cross-target KMP/iOS .klib compilation, Metro hidden dependencies, Miller stability, MvTempNode defaults, U04 velocity conversion guards, TargetSessionState image/aspect/calibration reset rules, T19 stringing thresholds, module boundaries, and Android ViewModel/graph regressions.",
         "named_tests": [
-          "WezEllipseGeometryContractTest",
-          "SniperDomainContractsTest",
-          "MatchWindDraftStateContractTest",
-          "WezEllipseGeometryTest",
-          "WezCentroidCancellationTest",
-          "DensityAltitudeCoordinatorTest",
-          "SniperDensityAltitudeFeedbackTest",
-          "SniperStageCountdownElapsedTest",
-          "SniperViewModelTest",
-          "MatchWindDraftTest",
-          "MatchWindPreferenceTest",
-          "MatchManagementViewModelTest",
+          "ProfileFormCalculatorContractTest",
+          "TargetDomainContractsTest",
+          "AddEditProfileViewModelTest",
+          "ProfileDraftStabilityCoherenceTest",
+          "ProfileBulletDimensionUnitTest",
+          "ProfileBulletWeightUnitTest",
+          "ProfileEnvironmentUnitTest",
+          "ProfileInitializationSaveEligibilityTest",
+          "FavoritesViewModelTest",
+          "TargetDomainStateHolderTest",
+          "TargetAnalysisViewModelTest",
+          "TargetImportCompletionSupersessionTest",
+          "TargetCropCompletionSupersessionTest",
           "SharedAppGraphContractTest",
-          "AppModuleRuntimeGraphTest",
           "AndroidAppMetroGraphTest"
         ],
         "scenarios": [
-          "Verify Android Main/HostTest and iOS Arm64/SimulatorArm64 .klib compilation across :core:domain, :app:shared, :feature:sniper:impl, and :app:androidApp plus checkAndroidMainMetroHiddenDependencies and checkAndroidHostTestMetroHiddenDependencies.",
+          "Verify Android Main/HostTest and iOS Arm64/SimulatorArm64 .klib compilation across :core:domain, :app:shared, :feature:favorites:impl, :feature:target:impl, and :app:androidApp plus checkAndroidMainMetroHiddenDependencies and checkAndroidHostTestMetroHiddenDependencies.",
           "Verify verify_module_boundaries.ps1, verify_strings.ps1, and confirm Room schemas 9.json-14.json have zero diff vs origin/master."
         ]
       },
@@ -46,7 +47,7 @@
         ".github/workflows/android_ci.yml",
         ".github/workflows/release_nightly.yml"
       ],
-      "reason": "Register WezEllipseGeometryContractTest, SniperDomainContractsTest, and MatchWindDraftStateContractTest in CI portable parity host test runs.",
+      "reason": "Register ProfileFormCalculatorContractTest and TargetDomainContractsTest in CI portable parity host test runs.",
       "checks": [
         "manual-review",
         "docs",
@@ -61,7 +62,7 @@
         "docs/**",
         "llms.txt"
       ],
-      "reason": "Update sniper-mode, match-management, mvi-architecture (core/domain commonMain source count 80 -> 84), phase-1 migration plan, sniper-mode skill, and llms.txt to reflect extracted KMP domain contracts.",
+      "reason": "Update favorites-profiles, target-analysis, mvi-architecture (core/domain commonMain source count 84 -> 87), phase-1 migration plan, paired skills, and llms.txt to reflect extracted KMP domain contracts.",
       "checks": [
         "manual-review",
         "docs",
