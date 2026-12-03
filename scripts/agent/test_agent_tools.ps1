@@ -438,6 +438,19 @@ try {
     $dossierBody=Read-AgentText $dossier
     Assert-AgentCheck ($LASTEXITCODE -eq 0 -and $dossierBody.Contains('## .agents/subagents/doc-maintainer.md') -and $dossierBody.Contains('## docs/architecture/unit-system.md')) 'Dossier includes roles and curated unit contract'
     Assert-AgentCheck (@(Get-MarkdownTargets $dossierBody).Count -eq 0 -and @(Test-TextHygiene $dossier).Count -eq 0) 'Dossier has balanced literal sections and no broken copied links'
+    Assert-AgentCheck ($dossierBody -match '(?m)^Generated: .*; target SDK: \d+;') 'Dossier reports the effective Android target SDK'
+    $dossierFixture=Join-Path $scratch 'dossier-settings'
+    $null=New-Item -ItemType Directory -Path (Join-Path $dossierFixture 'app'), (Join-Path $dossierFixture 'gradle')
+    Write-AgentText (Join-Path $dossierFixture 'gradle/libs.versions.toml') ('[versions]' + [Environment]::NewLine + 'androidTargetSdk = "38"')
+    foreach ($config in @(
+        @{Sdk=38; Build="plugins {`n    id(`"bspec.android.application`")`n}"},
+        @{Sdk=36; Build='android { defaultConfig { targetSdk = 36 } }'}
+    )) {
+        Write-AgentText (Join-Path $dossierFixture 'app/build.gradle.kts') $config.Build
+        $fixtureOutput=Join-Path $scratch ("dossier-sdk-$($config.Sdk).md")
+        $null=& (Join-Path $PSScriptRoot 'generate_audit_dossier.ps1') -Root $dossierFixture -Output $fixtureOutput 6>$null
+        Assert-AgentCheck ($LASTEXITCODE -eq 0 -and (Read-AgentText $fixtureOutput).Contains("; target SDK: $($config.Sdk);")) "Dossier preserves target SDK $($config.Sdk) for the selected application build"
+    }
     Push-Location $scratch
     try {
         $null=& (Join-Path $PSScriptRoot 'generate_audit_dossier.ps1') -Output 'relative-dossier.md' 6>$null

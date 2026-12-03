@@ -69,7 +69,7 @@ flowchart LR
 | Phase | Plan | Host Required | Primary Outcome | Est. PRs | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **P0a** | [Phase 0a: iOS Compilation Gate](phase-0a-ios-compilation-gate.md) | Windows / Linux | Unconditional iOS Room KSP, `.klib` CI step, ADR-011 | 1 | Merged ([PR #17](https://github.com/ikwost/Ballistics/pull/17)) |
-| **P0b** | [Phase 0b: build-logic Conventions](phase-0b-build-logic-conventions.md) | Windows / Linux | Shared Gradle convention plugins & catalog SDK versions | 2 | PR 1 implements the KMP convention; PR 2 pending |
+| **P0b** | [Phase 0b: build-logic Conventions](phase-0b-build-logic-conventions.md) | Windows / Linux | Shared Gradle convention plugins & catalog SDK versions | 2 | KMP convention merged ([PR #18](https://github.com/ikwost/Ballistics/pull/18)); Android conventions implemented in PR 2 |
 | **P1** | [Phase 1: KMP Domain & App Split](phase-1-kmp-domain-and-app-split.md) | Windows / Linux | Extract remaining domain logic; split `:app` into `:app:androidApp` + `:app:shared` | 3–4 | Planned |
 | **P2** | [Phase 2: Metro DI Migration](phase-2-metro-di-migration.md) | Windows / Linux | Migrate 39 Koin call sites to Metro `SharedAppGraph` / `AndroidAppGraph` / `IosAppGraph` | 4 | Planned |
 | **P3** | [Phase 3: iOS Host, SKIE & TCA Foundations](phase-3-ios-host-skie-and-tca-foundations.md) | **macOS** | Stand up `app/iosApp`, SKIE XCFramework, TCA `@Dependency` clients, `Localizable.xcstrings`, macOS CI | 2–3 | Planned (blocked on Mac) |
