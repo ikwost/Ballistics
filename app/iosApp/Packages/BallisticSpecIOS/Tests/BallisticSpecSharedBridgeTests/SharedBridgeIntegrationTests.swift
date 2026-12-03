@@ -87,11 +87,83 @@ final class SharedBridgeIntegrationTests: XCTestCase {
         XCTAssertEqual(penaltyFloorEval.rawPoints, 0)
         XCTAssertEqual(penaltyFloorEval.hitFactor, 0.0, accuracy: 0.0001)
 
-        // 3. Verify default trajectory calculation via Shared IosTrajectoryBridge
+        // 3. Verify live SettingsClient full unit synchronization, language NFD search, and reset
+        XCTAssertEqual(settingsClient.allLanguages().count, 71)
+        XCTAssertEqual(settingsClient.searchLanguages("deutsch").first?.code, "de")
+        XCTAssertEqual(settingsClient.searchLanguages("עברית").first?.code, "he")
+
+        try await settingsClient.applyUnitSystemPreset(.metric)
+        var metricSettings: UserSettingsSnapshot?
+        for await snapshot in settingsClient.observeUserSettings() {
+            if snapshot.unitSystem == .metric, snapshot.distanceUnit == .meters {
+                metricSettings = snapshot
+                break
+            }
+        }
+        XCTAssertEqual(metricSettings?.unitSystem, .metric)
+        XCTAssertEqual(metricSettings?.distanceUnit, .meters)
+
+        try await settingsClient.changeScaleUnit(.inches)
+        try await settingsClient.updateEnergyUnit(.joules)
+        try await settingsClient.updateKeepScreenOn(true)
+        try await settingsClient.updateLanguage("he")
+        var customizedSettings: UserSettingsSnapshot?
+        for await snapshot in settingsClient.observeUserSettings() {
+            if snapshot.scaleUnit == .inches,
+               snapshot.energyUnit == .joules,
+               snapshot.keepScreenOn,
+               snapshot.languageCode == "he" {
+                customizedSettings = snapshot
+                break
+            }
+        }
+        XCTAssertEqual(customizedSettings?.scaleUnit, .inches)
+        XCTAssertEqual(customizedSettings?.energyUnit, .joules)
+        XCTAssertEqual(customizedSettings?.keepScreenOn, true)
+        XCTAssertEqual(customizedSettings?.languageCode, "he")
+
+        try await settingsClient.resetSettings()
+        var postResetSettings: UserSettingsSnapshot?
+        for await snapshot in settingsClient.observeUserSettings() {
+            if snapshot.unitSystem == .imperial,
+               snapshot.keepScreenOn == false,
+               snapshot.languageCode == "" {
+                postResetSettings = snapshot
+                break
+            }
+        }
+        XCTAssertEqual(postResetSettings?.unitSystem, .imperial)
+        XCTAssertEqual(postResetSettings?.keepScreenOn, false)
+        XCTAssertEqual(postResetSettings?.languageCode, "")
+
+        // 4. Verify live BallisticsClient resolution, calculation, unit conversion, and CSV export
         let trajectory = try await ballisticsClient.summarizeDefault()
         XCTAssertGreaterThan(trajectory.pointCount, 0)
 
-        // 4. Verify exhaustive SKIE onEnum(of:) mapping over sealed StringKey
+        let initialRequest = try await ballisticsClient.resolveInitialRequest()
+        XCTAssertEqual(initialRequest.unitSystem, .imperial)
+
+        XCTAssertNil(ballisticsClient.parseCustomDistance("0"))
+        XCTAssertNil(ballisticsClient.parseCustomDistance("2001"))
+        XCTAssertEqual(ballisticsClient.parseCustomDistance("350"), 350)
+
+        var metricRequest = ballisticsClient.convertUnitSystem(initialRequest, .metric)
+        metricRequest.ammoPreset = .creedmoor65
+        metricRequest.customDistances = [350]
+        metricRequest.overrides.formUnion([.ammoPreset, .unitSystem])
+
+        let calcSnapshot = try await ballisticsClient.calculate(metricRequest)
+        XCTAssertTrue(calcSnapshot.points.contains(where: { $0.isCustomDistance && abs($0.distance - 350) < 0.01 }))
+        XCTAssertTrue(calcSnapshot.defaultCsv.contains("DISTANCE_M"))
+        XCTAssertEqual(postResetSettings?.unitSystem, .imperial)
+
+        let energyCsv = try await ballisticsClient.encodeLiveCsv(
+            metricRequest,
+            [.distance, .elevationAngle, .energy]
+        )
+        XCTAssertTrue(energyCsv.contains("DISTANCE_M,ELEVATION_ANGLE_MOA,ENERGY_J"))
+
+        // 5. Verify exhaustive SKIE onEnum(of:) mapping over sealed StringKey
         XCTAssertEqual(
             container.sampleMappedStringKeys(),
             [.settingsTitle, .settingsLoadFailed, .settingsSaveFailed]

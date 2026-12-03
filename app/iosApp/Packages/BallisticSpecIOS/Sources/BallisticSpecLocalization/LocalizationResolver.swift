@@ -30,6 +30,20 @@ public enum BallisticLocalization {
         String(localized: resource(forKey: key, locale: locale))
     }
 
+    public static func appleLocale(forAndroidCode code: String) -> Locale? {
+        let trimmed = code.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+        switch trimmed {
+        case "in": return Locale(identifier: "id")
+        case "iw": return Locale(identifier: "he")
+        case "no": return Locale(identifier: "nb")
+        case "tl": return Locale(identifier: "fil")
+        case "zh-CN": return Locale(identifier: "zh-Hans")
+        case "zh-TW": return Locale(identifier: "zh-Hant")
+        default: return Locale(identifier: trimmed)
+        }
+    }
+
     public static func format(
         key: String,
         locale: Locale? = nil,

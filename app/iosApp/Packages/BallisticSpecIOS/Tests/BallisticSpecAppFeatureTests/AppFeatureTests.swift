@@ -61,6 +61,7 @@ final class AppFeatureTests: XCTestCase {
             AppFeature()
         } withDependencies: {
             $0.settingsClient.observeThemeSettings = { stream }
+            $0.keepScreenOnClient.setEnabled = { _ in }
         }
 
         let task = await store.send(.task)
@@ -78,6 +79,7 @@ final class AppFeatureTests: XCTestCase {
             $0.themeSettings = firstSettings
             $0.configuredRootDestination = .sniperMode
             $0.selectedDestination = .sniperMode
+            $0.appliedKeepScreenOn = true
         }
 
         await store.send(.destinationSelected(.ballisticTable)) {
@@ -182,5 +184,44 @@ final class AppFeatureTests: XCTestCase {
             $0.hitFactor.evaluation = HitFactorClient.previewValue.evaluate($0.hitFactor.input)
         }
         XCTAssertEqual(store.state.hitFactor.evaluation.hitFactor, 12.5, accuracy: 0.0001)
+    }
+
+    func testScenePhaseSynchronizesForegroundKeepScreenOnPreference() async {
+        let recordedStates = LockIsolated<[Bool]>([])
+
+        let store = TestStore(
+            initialState: AppFeature.State(
+                themeSettings: AppThemeSettings(
+                    themeMode: .dark,
+                    nightVisionColor: .red,
+                    startRoute: .targetAnalysis,
+                    keepScreenOn: true
+                ),
+                isSceneActive: true,
+                appliedKeepScreenOn: false
+            )
+        ) {
+            AppFeature()
+        } withDependencies: {
+            $0.keepScreenOnClient.setEnabled = { enabled in
+                recordedStates.withValue { $0.append(enabled) }
+            }
+        }
+
+        await store.send(.settingsUpdated(store.state.themeSettings)) {
+            $0.hasResolvedInitialSettings = true
+            $0.appliedKeepScreenOn = true
+        }
+        await store.send(.scenePhaseChanged(false)) {
+            $0.isSceneActive = false
+            $0.appliedKeepScreenOn = false
+        }
+        await store.send(.scenePhaseChanged(true)) {
+            $0.isSceneActive = true
+            $0.appliedKeepScreenOn = true
+        }
+
+        await store.finish()
+        XCTAssertEqual(recordedStates.value, [true, false, true])
     }
 }

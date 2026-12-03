@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "comparison_base": "b8e2a35b34908c06d37e13366d6d1e45d49bf655",
-  "review": "Phase 4 Wave 1 PR 1: Implement native SwiftUI + TCA HitFactorFeature (BallisticSpecHitFactorFeature) backed by :app:shared CalculateHitFactorUseCase and CalculateTacticalBreakEvenUseCase via expanded HitFactorClient contracts, integrate into AppFeature and AppRootView with Shot Timer handoff (APP-11), add HitFactorFeatureTests + AppFeatureTests + SharedBridgeIntegrationTests coverage, and update Phase 4 migration progress docs.",
+  "comparison_base": "718aa1648def44bc9fed64e7609e43e093de4b92",
+  "review": "Phase 4 Wave 1 completion (PR #35): Implement native SwiftUI + TCA BallisticSpecSettingsFeature and BallisticSpecBallisticsFeature backed by expanded :app:shared IosSettingsBridge and IosTrajectoryBridge, wire into AppFeature/AppRootView with foreground keepScreenOn sync and live locale resolution, add TestStore + SharedBridgeIntegrationTests + IosAppGraphContractTest coverage, and update Phase 4 migration progress docs.",
   "groups": [
     {
       "paths": [
-        "app/iosApp/**"
+        "app/shared/**"
       ],
-      "reason": "Implement BallisticSpecHitFactorFeature (HitFactorFeature, HitFactorShareFormatter, HitFactorView), expand HitFactorClient/AppModels/SharedGraphContainer, integrate HitFactorFeature into AppFeature/AppRootView, and add TestStore + live SharedBridge XCTests.",
+      "reason": "Expand IosSettingsBridge (71-language NFD search, synchronized 4-unit mutations with UnitSynchronizationError propagation, granular 7-unit updates, canvas toggles, checked reset) and IosTrajectoryBridge (resolveInitialParams, calculate, encodeLiveCsv, convertUnitSystem, parseValidCustomDistance) plus IosAppGraphContractTest.",
       "checks": [
         "manual-review",
         "docs",
@@ -15,16 +15,41 @@
         "contract-review"
       ],
       "application": {
-        "rationale": "Verify BallisticSpecHitFactorFeature SwiftUI/TCA compilation, ShareLink formatting, APP-11 Shot Timer handoff idempotency, stage-time bounds, and live :app:shared CalculateHitFactorUseCase + CalculateTacticalBreakEvenUseCase parity on macos-15 ios-gate.",
+        "rationale": "Verify Kotlin/Native compilation for iosArm64/iosSimulatorArm64, SKIE interop, SharedAppGraphContractTest on JVM, and IosAppGraphContractTest on macos-15 ios-gate.",
         "named_tests": [
-          "HitFactorFeatureTests",
+          "SharedAppGraphContractTest",
+          "IosAppGraphContractTest"
+        ],
+        "scenarios": [
+          "Windows: :app:shared:compileKotlinIosArm64, :app:shared:compileKotlinIosSimulatorArm64, :app:shared:compileTestKotlinIosSimulatorArm64, and run_test.ps1 -Module :app:shared -Class SharedAppGraphContractTest.",
+          "macOS CI (ios-gate on macos-15): verify_module_boundaries.ps1 -RequireAppleGraphs and :app:shared:iosSimulatorArm64Test."
+        ]
+      },
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "app/iosApp/**"
+      ],
+      "reason": "Implement BallisticSpecSettingsFeature, BallisticSpecBallisticsFeature, Apple locale normalization, KeepScreenOnClient, SharedGraphContainer mappers, AppFeature/AppRootView integration, and comprehensive TCA TestStore + SharedBridge XCTests.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection",
+        "contract-review"
+      ],
+      "application": {
+        "rationale": "Verify SettingsFeature, BallisticsFeature, AppFeature, LocalizationTests, and live SharedBridgeIntegrationTests compile cleanly with Swift Charts & TCA and pass XCTest on macos-15 ios-gate.",
+        "named_tests": [
+          "SettingsFeatureTests",
+          "BallisticsFeatureTests",
           "AppFeatureTests",
           "SharedBridgeIntegrationTests",
           "LocalizationTests"
         ],
         "scenarios": [
-          "Windows: verify_ios_strings.ps1, verify_strings.ps1, verify_docs.ps1, and doc-drift prefilter.",
-          "macOS CI (ios-gate on macos-15): xcodebuild build BallisticSpec and xcodebuild test BallisticSpecIOS-Package across all 4 Swift test targets."
+          "Windows: verify_module_boundaries.ps1, verify_strings.ps1, verify_ios_strings.ps1, and static Swift localization key audit.",
+          "macOS CI (ios-gate on macos-15): xcodebuild build BallisticSpec and xcodebuild test BallisticSpecIOS-Package across all 6 Swift test targets."
         ]
       },
       "deadline": "local"
@@ -33,7 +58,7 @@
       "paths": [
         "docs/migration/**"
       ],
-      "reason": "Record Phase 4 Wave 1 PR 1 (HitFactorFeature) progress in phase-4-ios-tca-features-and-hardware-adapters.md and master-plan.md.",
+      "reason": "Mark Wave 1 complete (HitFactorFeature, SettingsFeature, BallisticsFeature) and Wave 2 next in phase-4-ios-tca-features-and-hardware-adapters.md and master-plan.md.",
       "checks": [
         "manual-review",
         "docs",

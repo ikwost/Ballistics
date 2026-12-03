@@ -75,4 +75,16 @@ final class LocalizationTests: XCTestCase {
             "Humidity must be between 0% and 100%"
         )
     }
+
+    func testAppleLocaleMappingNormalizesLegacyAndroidAliases() {
+        XCTAssertNil(BallisticLocalization.appleLocale(forAndroidCode: ""))
+        XCTAssertNil(BallisticLocalization.appleLocale(forAndroidCode: "   "))
+        XCTAssertEqual(BallisticLocalization.appleLocale(forAndroidCode: "in")?.identifier, "id")
+        XCTAssertEqual(BallisticLocalization.appleLocale(forAndroidCode: "iw")?.identifier, "he")
+        XCTAssertEqual(BallisticLocalization.appleLocale(forAndroidCode: "no")?.identifier, "nb")
+        XCTAssertEqual(BallisticLocalization.appleLocale(forAndroidCode: "tl")?.identifier, "fil")
+        XCTAssertEqual(BallisticLocalization.appleLocale(forAndroidCode: "zh-CN")?.identifier, "zh-Hans")
+        XCTAssertEqual(BallisticLocalization.appleLocale(forAndroidCode: "zh-TW")?.identifier, "zh-Hant")
+        XCTAssertEqual(BallisticLocalization.appleLocale(forAndroidCode: "en-US")?.identifier, "en-US")
+    }
 }

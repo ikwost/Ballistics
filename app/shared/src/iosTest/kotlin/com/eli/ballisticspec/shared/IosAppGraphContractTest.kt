@@ -1,17 +1,26 @@
 package com.eli.ballisticspec.shared
 
 import com.eli.ballisticspec.core.localization.StringKey
+import com.eli.ballisticspec.core.model.AppLanguage
 import com.eli.ballisticspec.core.model.AppStartScreen
 import com.eli.ballisticspec.core.model.DataError
+import com.eli.ballisticspec.core.model.DistanceUnit
 import com.eli.ballisticspec.core.model.DrillPreset
+import com.eli.ballisticspec.core.model.EnergyUnit
+import com.eli.ballisticspec.core.model.MeasurementUnit
+import com.eli.ballisticspec.core.model.MeasurementUnitSystem
 import com.eli.ballisticspec.core.model.NightVisionColor
+import com.eli.ballisticspec.core.model.ProfileOverride
 import com.eli.ballisticspec.core.model.RangeEnvironment
 import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.core.model.ScoringPowerFactor
 import com.eli.ballisticspec.core.model.TargetCalibration
+import com.eli.ballisticspec.core.model.TemperatureUnit
 import com.eli.ballisticspec.core.model.ThemeMode
 import com.eli.ballisticspec.core.model.TimerOperatingMode
 import com.eli.ballisticspec.core.model.TimerState
+import com.eli.ballisticspec.core.model.TurretIncrement
+import com.eli.ballisticspec.core.model.VelocityUnit
 import com.eli.ballisticspec.domain.ble.BleConnectionState
 import com.eli.ballisticspec.domain.ble.BleDeviceScanResult
 import com.eli.ballisticspec.domain.ble.BlePeripheralData
@@ -34,9 +43,12 @@ import platform.Foundation.NSTemporaryDirectory
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertSame
+import kotlin.test.assertTrue
 
 class IosAppGraphContractTest {
     @Test
@@ -201,6 +213,130 @@ class IosAppGraphContractTest {
 
             val defaultTrajectory = trajectoryBridge.summarizeDefault()
             assertNotNull(defaultTrajectory)
+        } finally {
+            graph.close()
+        }
+    }
+
+    @Test
+    fun iosSettingsBridgeSupportsAllUnitsLanguageSearchAndCheckedReset() = runTest {
+        val tempRoot = NSTemporaryDirectory().trimEnd('/')
+        val suffix = Random.nextInt(100_000, 999_999)
+        val graph = IosHostBootstrap.createGraphForPaths(
+            databasePath = "$tempRoot/ios-settings-bridge-$suffix.db",
+            userSettingsPath = "$tempRoot/ios-settings-bridge-$suffix.json",
+        )
+        val bridge = IosSettingsBridge(graph)
+
+        try {
+            assertEquals(AppLanguage.entries.size, bridge.allLanguages().size)
+            val germanSearch = bridge.searchLanguages("deutsch")
+            assertTrue(germanSearch.isNotEmpty())
+            assertEquals("de", germanSearch.first().code)
+            val hebrewSearch = bridge.searchLanguages("עברית")
+            assertTrue(hebrewSearch.isNotEmpty())
+            assertEquals("he", hebrewSearch.first().code)
+
+            assertNull(bridge.applyUnitSystemPreset(MeasurementUnitSystem.METRIC))
+            var current = bridge.observeUserSettings().first()
+            assertEquals(MeasurementUnitSystem.METRIC, current.unitSystem)
+            assertEquals(DistanceUnit.METERS, current.distanceUnit)
+            assertEquals(MeasurementUnit.CENTIMETERS, current.scaleUnit)
+
+            assertNull(bridge.changeScaleUnit(MeasurementUnit.INCHES))
+            assertNull(bridge.changeDistanceUnit(DistanceUnit.YARDS))
+            assertNull(bridge.changeTurretIncrement(TurretIncrement.MOA_EIGHTH))
+            assertNull(bridge.changeVelocityUnit(VelocityUnit.FEET_PER_SECOND))
+            bridge.updateEnergyUnit(EnergyUnit.JOULES)
+            bridge.updateTemperatureUnit(TemperatureUnit.CELSIUS)
+            bridge.updateKeepScreenOn(true)
+            bridge.updateLanguage("he")
+
+            current = bridge.observeUserSettings().first()
+            assertEquals(MeasurementUnit.INCHES, current.scaleUnit)
+            assertEquals(DistanceUnit.YARDS, current.distanceUnit)
+            assertEquals(TurretIncrement.MOA_EIGHTH, current.turretIncrement)
+            assertEquals(VelocityUnit.FEET_PER_SECOND, current.velocityUnit)
+            assertEquals(EnergyUnit.JOULES, current.energyUnit)
+            assertEquals(TemperatureUnit.CELSIUS, current.temperatureUnit)
+            assertTrue(current.keepScreenOn)
+            assertEquals(AppLanguage.HEBREW, current.language)
+
+            assertNull(bridge.resetUserSettingsChecked())
+            current = bridge.observeUserSettings().first()
+            assertEquals(MeasurementUnitSystem.IMPERIAL, current.unitSystem)
+            assertFalse(current.keepScreenOn)
+            assertEquals(AppLanguage.SYSTEM, current.language)
+        } finally {
+            graph.close()
+        }
+    }
+
+    @Test
+    fun iosTrajectoryBridgeCalculatesCustomDistancesConvertsLocallyAndEncodesCsv() = runTest {
+        val tempRoot = NSTemporaryDirectory().trimEnd('/')
+        val suffix = Random.nextInt(100_000, 999_999)
+        val graph = IosHostBootstrap.createGraphForPaths(
+            databasePath = "$tempRoot/ios-traj-bridge-$suffix.db",
+            userSettingsPath = "$tempRoot/ios-traj-bridge-$suffix.json",
+        )
+        val settingsBridge = IosSettingsBridge(graph)
+        val trajectoryBridge = IosTrajectoryBridge(graph)
+
+        try {
+            val initial = trajectoryBridge.resolveInitialParams()
+            assertEquals(MeasurementUnitSystem.IMPERIAL, initial.unitSystem)
+
+            assertFalse(trajectoryBridge.parseValidCustomDistance("0").isValid)
+            assertFalse(trajectoryBridge.parseValidCustomDistance("-10").isValid)
+            assertFalse(trajectoryBridge.parseValidCustomDistance("2001").isValid)
+            val validDistance = trajectoryBridge.parseValidCustomDistance("350")
+            assertTrue(validDistance.isValid)
+            assertEquals(350f, validDistance.value)
+
+            val baseRequest = IosTrajectoryRequestBuilder(
+                ammoPresetName = initial.ammoPresetName,
+                zeroDistance = initial.zeroDistance,
+                muzzleVelocityMps = initial.muzzleVelocityMps,
+                ballisticCoefficientG1 = initial.ballisticCoefficientG1,
+                sightHeightInches = initial.sightHeightInches,
+                riserHeightInches = initial.riserHeightInches,
+                bulletWeightGrains = initial.bulletWeightGrains,
+                unitSystem = initial.unitSystem,
+            ).addCustomDistance(350f)
+
+            val convertedMetric = trajectoryBridge.convertUnitSystem(baseRequest, MeasurementUnitSystem.METRIC)
+            assertEquals(MeasurementUnitSystem.METRIC, convertedMetric.unitSystem)
+            assertEquals(1, convertedMetric.customDistancesCount)
+            assertEquals(MeasurementUnitSystem.IMPERIAL, settingsBridge.observeUserSettings().first().unitSystem)
+
+            val metricRequest = IosTrajectoryRequestBuilder(
+                ammoPresetName = "CREEDMOOR_65",
+                zeroDistance = 100f,
+                muzzleVelocityMps = 825f,
+                ballisticCoefficientG1 = 0.625f,
+                sightHeightInches = 1.50f,
+                riserHeightInches = 0f,
+                bulletWeightGrains = 140f,
+                unitSystem = MeasurementUnitSystem.METRIC,
+            )
+                .addCustomDistance(350f)
+                .addOverride(ProfileOverride.AMMO_PRESET)
+                .addOverride(ProfileOverride.UNIT_SYSTEM)
+
+            val outcome = trajectoryBridge.calculate(metricRequest)
+            val success = assertIs<IosTrajectoryOutcome.Success>(outcome)
+            assertTrue(success.points.any { it.isCustomDistance && kotlin.math.abs(it.distance - 350f) < 0.01f })
+            assertTrue(success.denseCurvePoints.isNotEmpty())
+            assertTrue(success.defaultCsv.contains("DISTANCE_M"))
+            assertTrue(success.defaultCsv.contains("\r\n"))
+
+            val energyCsv = trajectoryBridge.encodeLiveCsv(
+                request = metricRequest,
+                columnNames = listOf("DISTANCE", "ELEVATION_ANGLE", "ENERGY"),
+            )
+            assertNotNull(energyCsv)
+            assertTrue(energyCsv.contains("DISTANCE_M,ELEVATION_ANGLE_MOA,ENERGY_J"))
         } finally {
             graph.close()
         }

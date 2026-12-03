@@ -1,6 +1,8 @@
+import BallisticSpecBallisticsFeature
 import BallisticSpecClients
 import BallisticSpecDesignSystem
 import BallisticSpecHitFactorFeature
+import BallisticSpecSettingsFeature
 import ComposableArchitecture
 import Foundation
 
@@ -38,7 +40,11 @@ public struct AppFeature {
         public var hasResolvedInitialSettings: Bool
         public var pendingColdStartURL: String?
         public var themeSettings: AppThemeSettings
+        public var isSceneActive: Bool
+        public var appliedKeepScreenOn: Bool
+        public var ballistics: BallisticsFeature.State
         public var hitFactor: HitFactorFeature.State
+        public var settings: SettingsFeature.State
         public var path: StackState<Path.State>
 
         public init(
@@ -47,7 +53,11 @@ public struct AppFeature {
             hasResolvedInitialSettings: Bool = false,
             pendingColdStartURL: String? = nil,
             themeSettings: AppThemeSettings = .default,
+            isSceneActive: Bool = true,
+            appliedKeepScreenOn: Bool = false,
+            ballistics: BallisticsFeature.State = BallisticsFeature.State(),
             hitFactor: HitFactorFeature.State = HitFactorFeature.State(),
+            settings: SettingsFeature.State = SettingsFeature.State(),
             path: StackState<Path.State> = StackState()
         ) {
             self.selectedDestination = selectedDestination
@@ -55,7 +65,11 @@ public struct AppFeature {
             self.hasResolvedInitialSettings = hasResolvedInitialSettings
             self.pendingColdStartURL = pendingColdStartURL
             self.themeSettings = themeSettings
+            self.isSceneActive = isSceneActive
+            self.appliedKeepScreenOn = appliedKeepScreenOn
+            self.ballistics = ballistics
             self.hitFactor = hitFactor
+            self.settings = settings
             self.path = path
         }
     }
@@ -63,12 +77,15 @@ public struct AppFeature {
     public enum Action: Equatable {
         case task
         case settingsUpdated(AppThemeSettings)
+        case scenePhaseChanged(Bool)
         case destinationSelected(AppDestination)
         case deepLinkReceived(String)
         case themeModeSelected(BallisticThemeMode)
         case nightVisionColorSelected(BallisticNightVisionColor)
         case openHitFactorFromTimer(HitFactorHandoffPayload)
+        case ballistics(BallisticsFeature.Action)
         case hitFactor(HitFactorFeature.Action)
+        case settings(SettingsFeature.Action)
         case path(StackActionOf<Path>)
     }
 
@@ -77,12 +94,19 @@ public struct AppFeature {
     }
 
     @Dependency(\.settingsClient) var settingsClient
+    @Dependency(\.keepScreenOnClient) var keepScreenOnClient
 
     public init() {}
 
     public var body: some ReducerOf<Self> {
+        Scope(state: \.ballistics, action: \.ballistics) {
+            BallisticsFeature()
+        }
         Scope(state: \.hitFactor, action: \.hitFactor) {
             HitFactorFeature()
+        }
+        Scope(state: \.settings, action: \.settings) {
+            SettingsFeature()
         }
 
         Reduce { state, action in
@@ -107,7 +131,11 @@ public struct AppFeature {
                     )
                     state.pendingColdStartURL = nil
                 }
-                return .none
+                return syncKeepScreenOnEffect(state: &state)
+
+            case let .scenePhaseChanged(isActive):
+                state.isSceneActive = isActive
+                return syncKeepScreenOnEffect(state: &state)
 
             case let .destinationSelected(destination):
                 state.selectedDestination = destination
@@ -145,13 +173,22 @@ public struct AppFeature {
                 state.path.removeAll()
                 return .send(.hitFactor(.initialize(payload)))
 
-            case .hitFactor:
-                return .none
-
-            case .path:
+            case .ballistics, .hitFactor, .settings, .path:
                 return .none
             }
         }
         .forEach(\.path, action: \.path)
+    }
+
+    private func syncKeepScreenOnEffect(state: inout State) -> Effect<Action> {
+        let shouldEnable = state.isSceneActive && state.themeSettings.keepScreenOn
+        guard shouldEnable != state.appliedKeepScreenOn else {
+            return .none
+        }
+        state.appliedKeepScreenOn = shouldEnable
+        let client = keepScreenOnClient
+        return .run { _ in
+            await client.setEnabled(shouldEnable)
+        }
     }
 }

@@ -1,19 +1,24 @@
+import BallisticSpecBallisticsFeature
 import BallisticSpecClients
 import BallisticSpecDesignSystem
 import BallisticSpecHitFactorFeature
 import BallisticSpecLocalization
+import BallisticSpecSettingsFeature
 import ComposableArchitecture
 import SwiftUI
 
 public struct AppRootView: View {
     @Bindable var store: StoreOf<AppFeature>
     @Environment(\.ballisticTheme) private var theme
+    @Environment(\.scenePhase) private var scenePhase
 
     public init(store: StoreOf<AppFeature>) {
         self.store = store
     }
 
     public var body: some View {
+        let activeLocale = BallisticLocalization.appleLocale(forAndroidCode: store.themeSettings.languageCode)
+
         NavigationSplitView {
             List(
                 AppDestination.allCases,
@@ -27,18 +32,23 @@ public struct AppRootView: View {
                 )
             ) { destination in
                 Label(
-                    BallisticLocalization.resolve(key: destination.localizationKey),
+                    BallisticLocalization.resolve(key: destination.localizationKey, locale: activeLocale),
                     systemImage: destination.systemImage
                 )
                 .tag(destination)
             }
-            .navigationTitle(BallisticLocalization.resolve(key: "app_name"))
+            .navigationTitle(BallisticLocalization.resolve(key: "app_name", locale: activeLocale))
         } detail: {
             NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
-                if store.selectedDestination == .hitFactor {
+                switch store.selectedDestination {
+                case .ballisticTable:
+                    BallisticsView(store: store.scope(state: \.ballistics, action: \.ballistics))
+                case .hitFactor:
                     HitFactorView(store: store.scope(state: \.hitFactor, action: \.hitFactor))
-                } else {
-                    DestinationShellView(store: store)
+                case .settings:
+                    SettingsView(store: store.scope(state: \.settings, action: \.settings))
+                default:
+                    DestinationShellView(store: store, locale: activeLocale)
                 }
             } destination: { pathStore in
                 switch pathStore.case {
@@ -46,18 +56,22 @@ public struct AppRootView: View {
                     VStack(spacing: 12) {
                         Image(systemName: detailStore.destination.systemImage)
                             .font(.largeTitle)
-                        Text(BallisticLocalization.resolve(key: detailStore.destination.localizationKey))
+                        Text(BallisticLocalization.resolve(key: detailStore.destination.localizationKey, locale: activeLocale))
                             .font(.title2.weight(.semibold))
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .navigationTitle(BallisticLocalization.resolve(key: detailStore.destination.localizationKey))
+                    .navigationTitle(BallisticLocalization.resolve(key: detailStore.destination.localizationKey, locale: activeLocale))
                 }
             }
         }
+        .environment(\.locale, activeLocale ?? .autoupdatingCurrent)
         .ballisticTheme(
             mode: store.themeSettings.themeMode,
             nightVisionColor: store.themeSettings.nightVisionColor
         )
+        .onChange(of: scenePhase) { _, newPhase in
+            store.send(.scenePhaseChanged(newPhase == .active))
+        }
         .task {
             await store.send(.task).finish()
         }
@@ -66,6 +80,7 @@ public struct AppRootView: View {
 
 private struct DestinationShellView: View {
     let store: StoreOf<AppFeature>
+    let locale: Locale?
     @Environment(\.ballisticTheme) private var theme
 
     var body: some View {
@@ -76,7 +91,7 @@ private struct DestinationShellView: View {
                         .font(.title)
                         .foregroundStyle(theme.primary.swiftUIColor)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(BallisticLocalization.resolve(key: store.selectedDestination.localizationKey))
+                        Text(BallisticLocalization.resolve(key: store.selectedDestination.localizationKey, locale: locale))
                             .font(.title2.weight(.bold))
                             .foregroundStyle(theme.onBackground.swiftUIColor)
                         Text("Shared KMP + SKIE + TCA Shell")
@@ -88,65 +103,10 @@ private struct DestinationShellView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(theme.surfaceContainer.swiftUIColor)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
-
-                if store.selectedDestination == .settings {
-                    SettingsShellControls(store: store)
-                }
             }
             .padding()
         }
         .background(theme.background.swiftUIColor.ignoresSafeArea())
-        .navigationTitle(
-            store.selectedDestination == .settings
-                ? BallisticLocalization.resolve(.settingsTitle)
-                : BallisticLocalization.resolve(key: store.selectedDestination.localizationKey)
-        )
-    }
-}
-
-private struct SettingsShellControls: View {
-    let store: StoreOf<AppFeature>
-    @Environment(\.ballisticTheme) private var theme
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Appearance")
-                .font(.headline)
-                .foregroundStyle(theme.onBackground.swiftUIColor)
-
-            Picker(
-                "Theme Mode",
-                selection: Binding(
-                    get: { store.themeSettings.themeMode },
-                    set: { store.send(.themeModeSelected($0)) }
-                )
-            ) {
-                ForEach(BallisticThemeMode.allCases, id: \.self) { mode in
-                    Text(mode.displayTitle).tag(mode)
-                }
-            }
-            .pickerStyle(.segmented)
-
-            if store.themeSettings.themeMode == .nightVision {
-                Picker(
-                    "Night Vision Color",
-                    selection: Binding(
-                        get: { store.themeSettings.nightVisionColor },
-                        set: { store.send(.nightVisionColorSelected($0)) }
-                    )
-                ) {
-                    ForEach(BallisticNightVisionColor.allCases, id: \.self) { palette in
-                        Text(palette.displayTitle).tag(palette)
-                    }
-                }
-            }
-        }
-        .padding()
-        .background(theme.surface.swiftUIColor)
-        .clipShape(RoundedRectangle(cornerRadius: 12))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .stroke(theme.outline.swiftUIColor.opacity(0.4), lineWidth: 1)
-        )
+        .navigationTitle(BallisticLocalization.resolve(key: store.selectedDestination.localizationKey, locale: locale))
     }
 }

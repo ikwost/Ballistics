@@ -7,8 +7,40 @@ public struct SettingsClient: Sendable {
     public var observeThemeSettings: @Sendable () -> AsyncStream<AppThemeSettings> = {
         AsyncStream { $0.finish() }
     }
+    public var observeUserSettings: @Sendable () -> AsyncStream<UserSettingsSnapshot> = {
+        AsyncStream { $0.finish() }
+    }
+    public var allLanguages: @Sendable () -> [LanguageOption] = { LanguageOption.defaultOptions }
+    public var searchLanguages: @Sendable (_ query: String) -> [LanguageOption] = { query in
+        let clean = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty else { return LanguageOption.defaultOptions }
+        return LanguageOption.defaultOptions.filter {
+            $0.displayName.localizedCaseInsensitiveContains(clean)
+                || $0.nativeName.localizedCaseInsensitiveContains(clean)
+                || $0.code.localizedCaseInsensitiveContains(clean)
+        }
+    }
     public var updateTheme: @Sendable (_ mode: BallisticThemeMode, _ nightVisionColor: BallisticNightVisionColor) async throws -> Void
+    public var updateLanguage: @Sendable (_ languageCode: String) async throws -> Void
     public var updateStartRoute: @Sendable (_ route: AppStartRoute) async throws -> Void
+    public var updateKeepScreenOn: @Sendable (_ enabled: Bool) async throws -> Void
+    public var applyUnitSystemPreset: @Sendable (_ system: BallisticMeasurementUnitSystem) async throws -> Void
+    public var changeScaleUnit: @Sendable (_ unit: BallisticScaleUnit) async throws -> Void
+    public var changeDistanceUnit: @Sendable (_ unit: BallisticDistanceUnit) async throws -> Void
+    public var changeTurretIncrement: @Sendable (_ increment: BallisticTurretIncrement) async throws -> Void
+    public var changeVelocityUnit: @Sendable (_ unit: BallisticVelocityUnit) async throws -> Void
+    public var updateBulletWeightUnit: @Sendable (_ unit: BallisticBulletWeightUnit) async throws -> Void
+    public var updateTemperatureUnit: @Sendable (_ unit: BallisticTemperatureUnit) async throws -> Void
+    public var updatePressureUnit: @Sendable (_ unit: BallisticPressureUnit) async throws -> Void
+    public var updateAltitudeUnit: @Sendable (_ unit: BallisticAltitudeUnit) async throws -> Void
+    public var updateWindSpeedUnit: @Sendable (_ unit: BallisticWindSpeedUnit) async throws -> Void
+    public var updateEnergyUnit: @Sendable (_ unit: BallisticEnergyUnit) async throws -> Void
+    public var updateBulletDimensionUnit: @Sendable (_ unit: BallisticBulletDimensionUnit) async throws -> Void
+    public var updateHideInlineMetricButtons: @Sendable (_ hide: Bool) async throws -> Void
+    public var updateShowImpactNumbers: @Sendable (_ show: Bool) async throws -> Void
+    public var updateHapticFeedback: @Sendable (_ enabled: Bool) async throws -> Void
+    public var updateAutoMagnifier: @Sendable (_ enabled: Bool) async throws -> Void
+    public var updateHighVisRangeHud: @Sendable (_ enabled: Bool) async throws -> Void
     public var resetSettings: @Sendable () async throws -> Void
 }
 
@@ -21,9 +53,56 @@ extension SettingsClient: TestDependencyKey {
                 continuation.finish()
             }
         },
+        observeUserSettings: {
+            AsyncStream { continuation in
+                continuation.yield(.default)
+                continuation.finish()
+            }
+        },
+        allLanguages: { LanguageOption.defaultOptions },
+        searchLanguages: { query in
+            let clean = query.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !clean.isEmpty else { return LanguageOption.defaultOptions }
+            return LanguageOption.defaultOptions.filter {
+                $0.displayName.localizedCaseInsensitiveContains(clean)
+                    || $0.nativeName.localizedCaseInsensitiveContains(clean)
+                    || $0.code.localizedCaseInsensitiveContains(clean)
+            }
+        },
         updateTheme: { _, _ in },
+        updateLanguage: { _ in },
         updateStartRoute: { _ in },
+        updateKeepScreenOn: { _ in },
+        applyUnitSystemPreset: { _ in },
+        changeScaleUnit: { _ in },
+        changeDistanceUnit: { _ in },
+        changeTurretIncrement: { _ in },
+        changeVelocityUnit: { _ in },
+        updateBulletWeightUnit: { _ in },
+        updateTemperatureUnit: { _ in },
+        updatePressureUnit: { _ in },
+        updateAltitudeUnit: { _ in },
+        updateWindSpeedUnit: { _ in },
+        updateEnergyUnit: { _ in },
+        updateBulletDimensionUnit: { _ in },
+        updateHideInlineMetricButtons: { _ in },
+        updateShowImpactNumbers: { _ in },
+        updateHapticFeedback: { _ in },
+        updateAutoMagnifier: { _ in },
+        updateHighVisRangeHud: { _ in },
         resetSettings: {}
+    )
+}
+
+@DependencyClient
+public struct KeepScreenOnClient: Sendable {
+    public var setEnabled: @Sendable (_ enabled: Bool) async -> Void
+}
+
+extension KeepScreenOnClient: TestDependencyKey {
+    public static let testValue = Self()
+    public static let previewValue = Self(
+        setEnabled: { _ in }
     )
 }
 
@@ -44,12 +123,56 @@ extension ProfileClient: TestDependencyKey {
 @DependencyClient
 public struct BallisticsClient: Sendable {
     public var summarizeDefault: @Sendable () async throws -> BallisticSummary
+    public var resolveInitialRequest: @Sendable () async throws -> BallisticCalculationRequest = { .default }
+    public var calculate: @Sendable (_ request: BallisticCalculationRequest) async throws -> BallisticTrajectorySnapshot
+    public var encodeLiveCsv: @Sendable (_ request: BallisticCalculationRequest, _ columns: [BallisticTableColumn]) async throws -> String = { _, _ in "" }
+    public var convertUnitSystem: @Sendable (_ request: BallisticCalculationRequest, _ target: BallisticMeasurementUnitSystem) -> BallisticCalculationRequest = { request, target in
+        guard request.unitSystem != target else { return request }
+        var converted = request
+        converted.unitSystem = target
+        return converted
+    }
+    public var parseCustomDistance: @Sendable (_ rawInput: String) -> Float? = { raw in
+        guard let value = Float(raw.trimmingCharacters(in: .whitespacesAndNewlines)),
+              value.isFinite, value > 0, value <= 2000
+        else { return nil }
+        return value
+    }
 }
 
 extension BallisticsClient: TestDependencyKey {
     public static let testValue = Self()
     public static let previewValue = Self(
-        summarizeDefault: { .empty }
+        summarizeDefault: { .empty },
+        resolveInitialRequest: { .default },
+        calculate: { request in
+            BallisticTrajectorySnapshot(
+                effectiveRequest: request,
+                points: [],
+                denseCurvePoints: [],
+                nearZeroDistance: nil,
+                farZeroDistance: request.zeroDistance,
+                apexDistance: request.zeroDistance * 0.6,
+                apexHeightDeviation: 0.4,
+                defaultCsv: ""
+            )
+        },
+        encodeLiveCsv: { _, _ in "DISTANCE_YD\r\n100\r\n" },
+        convertUnitSystem: { request, target in
+            guard request.unitSystem != target else { return request }
+            var converted = request
+            let factor: Float = target.isMetric ? 0.9144 : (1.0 / 0.9144)
+            converted.zeroDistance = (request.zeroDistance * factor).rounded()
+            converted.customDistances = request.customDistances.map { $0 * factor }
+            converted.unitSystem = target
+            return converted
+        },
+        parseCustomDistance: { raw in
+            guard let value = Float(raw.trimmingCharacters(in: .whitespacesAndNewlines)),
+                  value.isFinite, value > 0, value <= 2000
+            else { return nil }
+            return value
+        }
     )
 }
 
@@ -201,6 +324,11 @@ public extension DependencyValues {
     var settingsClient: SettingsClient {
         get { self[SettingsClient.self] }
         set { self[SettingsClient.self] = newValue }
+    }
+
+    var keepScreenOnClient: KeepScreenOnClient {
+        get { self[KeepScreenOnClient.self] }
+        set { self[KeepScreenOnClient.self] = newValue }
     }
 
     var profileClient: ProfileClient {
