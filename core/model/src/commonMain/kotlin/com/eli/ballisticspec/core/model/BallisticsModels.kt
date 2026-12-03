@@ -72,6 +72,24 @@ enum class CaliberPreset(
     CAL_45ACP(0.451f, defaultTwistInches = 16.0f, defaultBulletLengthInches = 0.65f),
     CAL_12GA_SLUG(0.729f, defaultTwistInches = 28.0f, defaultBulletLengthInches = 1.00f);
 
+    val canonicalDisplayName: String
+        get() = when (this) {
+            CAL_22LR -> ".22 LR"
+            CAL_223_REM -> ".223 Rem / 5.56mm"
+            CAL_300_BLK -> ".300 AAC Blackout"
+            CAL_65_GRENDEL -> "6.5mm Grendel"
+            CAL_65_CREEDMOOR -> "6.5mm Creedmoor"
+            CAL_68_SPC -> "6.8mm SPC"
+            CAL_762_39 -> "7.62x39mm"
+            CAL_308_WIN -> ".308 Win / 7.62mm NATO"
+            CAL_300_WINMAG -> ".300 Win Mag"
+            CAL_338_LAPUA -> ".338 Lapua Mag"
+            CAL_9MM -> "9mm Luger"
+            CAL_40_SW -> ".40 S&W"
+            CAL_45ACP -> ".45 ACP"
+            CAL_12GA_SLUG -> "12 Gauge Slug"
+        }
+
     companion object {
         fun default() = CAL_223_REM
 

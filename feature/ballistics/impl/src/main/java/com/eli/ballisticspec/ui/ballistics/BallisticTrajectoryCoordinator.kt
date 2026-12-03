@@ -10,8 +10,7 @@ import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.core.model.ShootingProfile
 import com.eli.ballisticspec.core.model.TargetCalibration
 import com.eli.ballisticspec.core.model.UserSettings
-import com.eli.ballisticspec.core.model.UnitConverterUtil
-import com.eli.ballisticspec.core.model.isMetric
+import com.eli.ballisticspec.domain.ballistics.BallisticTrajectoryDraft
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.currentCoroutineContext
@@ -96,96 +95,54 @@ class BallisticTrajectoryCoordinator(
         (attempt.result as? Result.Success)?.let { BallisticTrajectoryData(attempt.params, it.data) }
     }
 
-    fun selectAmmoPreset(preset: AmmoTrajectoryPreset) {
-        profileOverridesFlow.value += setOf(
-            ProfileOverride.AMMO_PRESET,
-            ProfileOverride.MUZZLE_VELOCITY,
-            ProfileOverride.BALLISTIC_COEFFICIENT,
-            ProfileOverride.SIGHT_HEIGHT
-        )
-        manualParamsFlow.value = manualParamsFlow.value.copy(
-            ammoPreset = preset,
-            muzzleVelocityMps = preset.defaultMuzzleVelocityMps,
-            ballisticCoefficientG1 = preset.defaultBCG1,
-            sightHeightInches = preset.defaultSightHeightInches,
-            bulletWeightGrains = preset.defaultGrain.toFloat()
-        )
+    private fun currentDraft(): BallisticTrajectoryDraft = BallisticTrajectoryDraft(
+        manualParams = manualParamsFlow.value,
+        overrides = profileOverridesFlow.value,
+        lastEffectiveUnitSystem = lastEffectiveUnitSystem
+    )
+
+    private inline fun updateDraft(transform: (BallisticTrajectoryDraft) -> BallisticTrajectoryDraft) {
+        val current = currentDraft()
+        val updated = transform(current)
+        if (updated === current) return
+        profileOverridesFlow.value = updated.overrides
+        manualParamsFlow.value = updated.manualParams
+        lastEffectiveUnitSystem = updated.lastEffectiveUnitSystem
     }
 
-    fun updateZeroDistance(distance: Float) {
-        profileOverridesFlow.value += ProfileOverride.ZERO_DISTANCE
-        manualParamsFlow.value = manualDistancesIn(lastEffectiveUnitSystem).copy(
-            zeroDistance = distance.coerceAtLeast(1f)
-        )
-    }
+    fun selectAmmoPreset(preset: AmmoTrajectoryPreset) =
+        updateDraft { it.withAmmoPreset(preset) }
 
-    fun updateMuzzleVelocity(velocityMps: Float) {
-        profileOverridesFlow.value += ProfileOverride.MUZZLE_VELOCITY
-        manualParamsFlow.value = manualParamsFlow.value.copy(muzzleVelocityMps = velocityMps)
-    }
+    fun updateZeroDistance(distance: Float) =
+        updateDraft { it.withZeroDistance(distance) }
 
-    fun updateBallisticCoefficient(bcG1: Float) {
-        profileOverridesFlow.value += ProfileOverride.BALLISTIC_COEFFICIENT
-        manualParamsFlow.value = manualParamsFlow.value.copy(ballisticCoefficientG1 = bcG1)
-    }
+    fun updateMuzzleVelocity(velocityMps: Float) =
+        updateDraft { it.withMuzzleVelocity(velocityMps) }
 
-    fun updateSightHeight(sightHeightInches: Float) {
-        profileOverridesFlow.value += ProfileOverride.SIGHT_HEIGHT
-        manualParamsFlow.value = manualParamsFlow.value.copy(sightHeightInches = sightHeightInches)
-    }
+    fun updateBallisticCoefficient(bcG1: Float) =
+        updateDraft { it.withBallisticCoefficient(bcG1) }
 
-    fun updateRiserHeight(riserHeightInches: Float) {
-        profileOverridesFlow.value += ProfileOverride.RISER_HEIGHT
-        manualParamsFlow.value = manualParamsFlow.value.copy(riserHeightInches = riserHeightInches)
-    }
+    fun updateSightHeight(sightHeightInches: Float) =
+        updateDraft { it.withSightHeight(sightHeightInches) }
 
-    fun toggleUnitSystem(unitSystem: MeasurementUnitSystem) {
-        if (lastEffectiveUnitSystem == unitSystem) return
-        profileOverridesFlow.value += ProfileOverride.UNIT_SYSTEM
-        manualParamsFlow.value = manualDistancesIn(unitSystem)
-        lastEffectiveUnitSystem = unitSystem
-    }
+    fun updateRiserHeight(riserHeightInches: Float) =
+        updateDraft { it.withRiserHeight(riserHeightInches) }
 
-    fun addCustomDistance(distance: Float) {
-        val current = manualDistancesIn(lastEffectiveUnitSystem)
-        val updated = (current.customDistances + distance).distinct().sorted()
-        manualParamsFlow.value = current.copy(customDistances = updated)
-    }
+    fun toggleUnitSystem(unitSystem: MeasurementUnitSystem) =
+        updateDraft { it.withUnitSystem(unitSystem) }
+
+    fun addCustomDistance(distance: Float) =
+        updateDraft { it.addingCustomDistance(distance) }
 
     fun removeCustomDistance(distance: Float) {
         removeCustomDistance(distance, lastEffectiveUnitSystem)
     }
 
-    internal fun removeCustomDistance(distance: Float, representedUnit: MeasurementUnitSystem) {
-        if (representedUnit != lastEffectiveUnitSystem) return
-        val current = manualDistancesIn(lastEffectiveUnitSystem)
-        val updated = current.customDistances.filterNot { it.equals(distance) }
-        manualParamsFlow.value = current.copy(customDistances = updated)
-    }
+    internal fun removeCustomDistance(distance: Float, representedUnit: MeasurementUnitSystem) =
+        updateDraft { it.removingCustomDistance(distance, representedUnit) }
 
-    fun resetOverrides() {
-        profileOverridesFlow.value = emptySet()
-    }
-
-    private fun manualDistancesIn(unitSystem: MeasurementUnitSystem): BallisticTrajectoryParams {
-        val current = manualParamsFlow.value
-        if (current.unitSystem == unitSystem) return current
-        fun convertZero(value: Float): Float = if (current.unitSystem.isMetric) {
-            UnitConverterUtil.convertNominalDistanceMetersToYards(value)
-        } else {
-            UnitConverterUtil.convertNominalDistanceYardsToMeters(value)
-        }
-        fun convertCustom(value: Float): Float = if (current.unitSystem.isMetric) {
-            UnitConverterUtil.metersToYards(value)
-        } else {
-            UnitConverterUtil.yardsToMeters(value)
-        }
-        return current.copy(
-            unitSystem = unitSystem,
-            zeroDistance = convertZero(current.zeroDistance),
-            customDistances = current.customDistances.map(::convertCustom)
-        )
-    }
+    fun resetOverrides() =
+        updateDraft { it.resettingOverrides() }
 
     private fun resolveEffectiveParams(
         manualParams: BallisticTrajectoryParams,
