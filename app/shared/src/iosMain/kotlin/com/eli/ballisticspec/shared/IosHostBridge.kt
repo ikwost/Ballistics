@@ -11,18 +11,23 @@ import com.eli.ballisticspec.core.model.BallisticTrajectoryParams
 import com.eli.ballisticspec.core.model.BallisticTrajectoryResult
 import com.eli.ballisticspec.core.model.BulletDimensionUnit
 import com.eli.ballisticspec.core.model.BulletWeightUnit
-import com.eli.ballisticspec.core.model.DataError
+import com.eli.ballisticspec.core.model.CaliberPreset
 import com.eli.ballisticspec.core.model.DenseTrajectoryPoint
 import com.eli.ballisticspec.core.model.DistanceUnit
 import com.eli.ballisticspec.core.model.DrillPreset
 import com.eli.ballisticspec.core.model.EnergyUnit
+import com.eli.ballisticspec.core.model.GunTypePreset
 import com.eli.ballisticspec.core.model.MeasurementUnit
 import com.eli.ballisticspec.core.model.MeasurementUnitSystem
 import com.eli.ballisticspec.core.model.NightVisionColor
 import com.eli.ballisticspec.core.model.PressureUnit
+import com.eli.ballisticspec.core.model.ProfileInput
 import com.eli.ballisticspec.core.model.ProfileOverride
+import com.eli.ballisticspec.core.model.ProfileSaveError
 import com.eli.ballisticspec.core.model.RangeEnvironment
 import com.eli.ballisticspec.core.model.Result
+import com.eli.ballisticspec.core.model.ShootingProfile
+import com.eli.ballisticspec.core.model.StabilityClassification
 import com.eli.ballisticspec.core.model.TemperatureUnit
 import com.eli.ballisticspec.core.model.ThemeMode
 import com.eli.ballisticspec.core.model.TimerOperatingMode
@@ -42,9 +47,9 @@ import com.eli.ballisticspec.domain.ble.BleDeviceScanResult
 import com.eli.ballisticspec.domain.ble.BlePeripheralData
 import com.eli.ballisticspec.domain.ble.BlePeripheralRepository
 import com.eli.ballisticspec.domain.export.BallisticCsvEncoder
+import com.eli.ballisticspec.domain.favorites.ProfileFormCalculator
+import com.eli.ballisticspec.domain.favorites.ProfilePresetDefaults
 import com.eli.ballisticspec.domain.repository.CameraTempImage
-import com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository
-import com.eli.ballisticspec.domain.repository.ImageFileRepository
 import com.eli.ballisticspec.domain.scanner.DocumentScannerEngine
 import com.eli.ballisticspec.domain.scanner.PerspectiveQuad
 import com.eli.ballisticspec.domain.sensor.DeviceSensorRepository
@@ -57,30 +62,40 @@ import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 
-/** Bootstraps [IosAppGraph] with safe Phase 3 stub hardware ports prior to Phase 4 Apple adapters. */
+/** Bootstraps [IosAppGraph] with Apple Foundation image adapters plus remaining Phase 4 hardware stubs. */
 object IosHostBootstrap {
-    fun createDefaultGraph(): IosAppGraph = IosAppGraphFactory.create(
-        blePeripheralRepository = UnsupportedBlePeripheralRepository(),
-        deviceSensorRepository = UnsupportedDeviceSensorRepository(),
-        documentScannerEngine = UnsupportedDocumentScannerEngine(),
-        imageAcquisitionRepository = UnsupportedImageAcquisitionRepository(),
-        imageFileRepository = UnsupportedImageFileRepository(),
-        shotTimerController = UnsupportedShotTimerController(),
-    )
+    fun createDefaultGraph(): IosAppGraph {
+        val imageFileRepository = IosImageFileRepository()
+        val imageAcquisitionRepository = IosImageAcquisitionRepository(imageFileRepository)
+        return IosAppGraphFactory.create(
+            blePeripheralRepository = UnsupportedBlePeripheralRepository(),
+            deviceSensorRepository = UnsupportedDeviceSensorRepository(),
+            documentScannerEngine = UnsupportedDocumentScannerEngine(),
+            imageAcquisitionRepository = imageAcquisitionRepository,
+            imageFileRepository = imageFileRepository,
+            shotTimerController = UnsupportedShotTimerController(),
+        )
+    }
 
     fun createGraphForPaths(
         databasePath: String,
         userSettingsPath: String,
-    ): IosAppGraph = IosAppGraphFactory.createForPaths(
-        databasePath = databasePath,
-        userSettingsPath = userSettingsPath,
-        blePeripheralRepository = UnsupportedBlePeripheralRepository(),
-        deviceSensorRepository = UnsupportedDeviceSensorRepository(),
-        documentScannerEngine = UnsupportedDocumentScannerEngine(),
-        imageAcquisitionRepository = UnsupportedImageAcquisitionRepository(),
-        imageFileRepository = UnsupportedImageFileRepository(),
-        shotTimerController = UnsupportedShotTimerController(),
-    )
+    ): IosAppGraph {
+        val imageFileRepository = IosImageFileRepository(
+            cacheDirectoryPath = siblingIosImageCacheDirectory(databasePath),
+        )
+        val imageAcquisitionRepository = IosImageAcquisitionRepository(imageFileRepository)
+        return IosAppGraphFactory.createForPaths(
+            databasePath = databasePath,
+            userSettingsPath = userSettingsPath,
+            blePeripheralRepository = UnsupportedBlePeripheralRepository(),
+            deviceSensorRepository = UnsupportedDeviceSensorRepository(),
+            documentScannerEngine = UnsupportedDocumentScannerEngine(),
+            imageAcquisitionRepository = imageAcquisitionRepository,
+            imageFileRepository = imageFileRepository,
+            shotTimerController = UnsupportedShotTimerController(),
+        )
+    }
 }
 
 /** Swift-friendly language option exposing shared NFD-searchable metadata without enum extension overhead. */
@@ -426,6 +441,240 @@ class IosTrajectoryBridge(private val graph: IosAppGraph) {
     }
 }
 
+/** Swift-friendly Miller gyroscopic stability readout (avoids KotlinFloat? boxing). */
+data class IosStabilityReadout(
+    val hasValue: Boolean,
+    val factor: Float,
+    val classification: StabilityClassification?,
+)
+
+/** Swift-friendly U04 velocity unit conversion result. */
+data class IosVelocityConversionResult(
+    val isVelocityMps: Boolean,
+    val velocityValue: String,
+    val conversionFailed: Boolean,
+)
+
+/** Swift-friendly preset defaults computed via shared [ProfileFormCalculator]. */
+data class IosProfilePresetDefaults(
+    val caliberName: String,
+    val turretIncrementName: String?,
+    val ammoPresetName: String?,
+    val velocityValue: String,
+    val ballisticCoefficient: String,
+    val bulletGrain: String,
+    val barrelTwistInches: String,
+    val bulletLengthInches: String,
+    val stability: IosStabilityReadout,
+)
+
+/** Swift-friendly SKIE outcome for profile deletion (avoids primitive Boolean async boxing ambiguity). */
+data class IosDeleteProfileOutcome(val succeeded: Boolean)
+
+/** Swift-friendly SKIE sealed save outcome for profile creation and editing. */
+sealed interface IosProfileSaveOutcome {
+    data object Success : IosProfileSaveOutcome
+    data class Failure(val error: ProfileSaveError) : IosProfileSaveOutcome
+}
+
+/** Swift-friendly profile form draft payload mapped into [ProfileInput]. */
+class IosProfileDraftInput(
+    val id: String?,
+    val title: String,
+    val rifleName: String,
+    val gunTypeName: String,
+    val caliberName: String,
+    val bulletGrain: String,
+    val velocityFps: String,
+    val velocityUnitName: String,
+    val ballisticCoefficient: Float,
+    val distanceYards: Float,
+    val zeroDistanceYards: Float,
+    val distanceUnitName: String,
+    val unitSymbol: String,
+    val turretIncrementName: String,
+    val riserHeightInches: Float,
+    val barrelTwistInches: Float,
+    val bulletLengthInches: Float,
+    val twistDirectionName: String,
+    val notes: String,
+    val imageUri: String?,
+)
+
+/** Swift-friendly Favorites & profile facade delegating validation, persistence, sync, and photo copy to `:app:shared`. */
+class IosFavoritesBridge(private val graph: IosAppGraph) {
+    fun observeFavorites(): Flow<List<ShootingProfile>> = graph.getFavoritesUseCase()
+
+    fun observeActiveProfile(): Flow<ShootingProfile?> = graph.observeActiveProfileUseCase()
+
+    suspend fun getProfileById(id: String): ShootingProfile? = graph.getProfileByIdUseCase(id)
+
+    suspend fun saveProfile(draft: IosProfileDraftInput): IosProfileSaveOutcome {
+        val existing = draft.id?.let { graph.getProfileByIdUseCase(it) }
+        val input = ProfileInput(
+            id = draft.id,
+            title = draft.title,
+            distanceYards = draft.distanceYards,
+            caliberName = draft.caliberName,
+            unitSymbol = draft.unitSymbol,
+            turretIncrementName = draft.turretIncrementName,
+            rifleName = draft.rifleName,
+            bulletGrain = draft.bulletGrain,
+            velocityFps = draft.velocityFps,
+            gunTypeName = draft.gunTypeName,
+            riserHeightInches = draft.riserHeightInches,
+            zeroDistanceYards = draft.zeroDistanceYards,
+            ballisticCoefficient = draft.ballisticCoefficient,
+            distanceUnitName = draft.distanceUnitName,
+            velocityUnitName = draft.velocityUnitName,
+            notes = draft.notes,
+            imageUri = draft.imageUri,
+            zeroRelativeHumidityPercent = existing?.zeroRelativeHumidityPercent ?: 50.0f,
+            zeroPowderTempCelsius = existing?.zeroPowderTempCelsius ?: 15.0f,
+            zeroLookAngleDegrees = existing?.zeroLookAngleDegrees ?: 0.0f,
+            zeroAzimuthDegrees = existing?.zeroAzimuthDegrees ?: 0.0f,
+            zeroLatitudeDegrees = existing?.zeroLatitudeDegrees ?: 0.0f,
+            zeroCrosswindMps = existing?.zeroCrosswindMps ?: 0.0f,
+            zeroOffsetElevationMeters = existing?.zeroOffsetElevationMeters ?: 0.0f,
+            zeroOffsetWindageMeters = existing?.zeroOffsetWindageMeters ?: 0.0f,
+            zeroingLevelName = existing?.zeroingLevelName ?: "SIMPLE",
+            zeroTemperatureCelsius = existing?.zeroTemperatureCelsius ?: 15.0f,
+            zeroPressureHpa = existing?.zeroPressureHpa ?: 1013.25f,
+            mvTempTable = existing?.mvTempTable ?: emptyList(),
+            isMvTempTableEnabled = existing?.isMvTempTableEnabled ?: false,
+            twistDirectionName = draft.twistDirectionName,
+            barrelTwistInches = draft.barrelTwistInches,
+            bulletLengthInches = draft.bulletLengthInches,
+            zeroHeightInches = existing?.zeroHeightInches ?: 0.0f,
+            zeroHeightDirectionName = existing?.zeroHeightDirectionName ?: "UP",
+            zeroOffsetInches = existing?.zeroOffsetInches ?: 0.0f,
+            zeroOffsetDirectionName = existing?.zeroOffsetDirectionName ?: "RIGHT",
+            ssfElevation = existing?.ssfElevation ?: 1.0f,
+            ssfWindage = existing?.ssfWindage ?: 1.0f,
+        )
+        return when (val result = graph.saveFavoriteProfileUseCase(input)) {
+            is Result.Success -> IosProfileSaveOutcome.Success
+            is Result.Error -> IosProfileSaveOutcome.Failure(result.error)
+        }
+    }
+
+    suspend fun deleteProfile(id: String): IosDeleteProfileOutcome =
+        IosDeleteProfileOutcome(succeeded = graph.deleteFavoriteProfileUseCase(id) is Result.Success)
+
+    suspend fun selectActiveProfile(id: String): UnitSynchronizationError? {
+        val profile = graph.getProfileByIdUseCase(id)
+            ?: return UnitSynchronizationError.PROFILE_WRITE_FAILED
+        return when (val result = graph.selectActiveProfileUseCase(profile)) {
+            is Result.Success -> null
+            is Result.Error -> result.error
+        }
+    }
+
+    suspend fun copyImageToCache(sourceUriString: String, prefix: String): String =
+        graph.imageAcquisitionRepository.copyUriToCache(sourceUriString, prefix)
+
+    fun createCameraTempImage(): CameraTempImage? =
+        graph.imageAcquisitionRepository.createCameraTempImage()
+
+    fun calculateStability(
+        bulletGrain: String,
+        caliberName: String,
+        bulletLengthInches: String,
+        barrelTwistInches: String,
+        velocityValue: String,
+        isVelocityMps: Boolean,
+    ): IosStabilityReadout {
+        val caliber = CaliberPreset.fromValue(caliberName)
+        val readout = ProfileFormCalculator.calculateStability(
+            bulletGrain = bulletGrain,
+            caliberPreset = caliber,
+            bulletLengthInches = bulletLengthInches,
+            barrelTwistInches = barrelTwistInches,
+            velocityValue = velocityValue,
+            isVelocityMps = isVelocityMps,
+        )
+        return IosStabilityReadout(
+            hasValue = readout.factor != null,
+            factor = readout.factor ?: 0f,
+            classification = readout.classification,
+        )
+    }
+
+    fun convertVelocityUnit(
+        rawVelocity: String,
+        currentIsMps: Boolean,
+        targetIsMps: Boolean,
+    ): IosVelocityConversionResult {
+        val converted = ProfileFormCalculator.convertVelocityUnit(
+            rawVelocity = rawVelocity,
+            currentIsMps = currentIsMps,
+            targetIsMps = targetIsMps,
+        )
+        return IosVelocityConversionResult(
+            isVelocityMps = converted.isVelocityMps,
+            velocityValue = converted.velocityValue,
+            conversionFailed = converted.conversionFailed,
+        )
+    }
+
+    fun defaultsForGunType(
+        gunTypeName: String,
+        isVelocityMps: Boolean,
+        currentVelocity: String,
+        currentBc: String,
+        currentGrain: String,
+    ): IosProfilePresetDefaults = ProfileFormCalculator.defaultsForGunType(
+        preset = GunTypePreset.fromValue(gunTypeName),
+        isVelocityMps = isVelocityMps,
+        currentVelocity = currentVelocity,
+        currentBc = currentBc,
+        currentGrain = currentGrain,
+    ).toIosDefaults()
+
+    fun defaultsForCaliber(
+        caliberName: String,
+        isVelocityMps: Boolean,
+        currentVelocity: String,
+        currentBc: String,
+        currentGrain: String,
+    ): IosProfilePresetDefaults = ProfileFormCalculator.defaultsForCaliber(
+        caliber = CaliberPreset.fromValue(caliberName),
+        isVelocityMps = isVelocityMps,
+        currentVelocity = currentVelocity,
+        currentBc = currentBc,
+        currentGrain = currentGrain,
+    ).toIosDefaults()
+
+    fun defaultsForAmmoPreset(
+        ammoPresetName: String,
+        isVelocityMps: Boolean,
+    ): IosProfilePresetDefaults {
+        val preset = AmmoTrajectoryPreset.entries.firstOrNull { it.name == ammoPresetName }
+            ?: AmmoTrajectoryPreset.default()
+        return ProfileFormCalculator.defaultsForAmmoPreset(
+            preset = preset,
+            isVelocityMps = isVelocityMps,
+        ).toIosDefaults()
+    }
+
+    private fun ProfilePresetDefaults.toIosDefaults(): IosProfilePresetDefaults =
+        IosProfilePresetDefaults(
+            caliberName = selectedCaliber.name,
+            turretIncrementName = selectedTurret?.name,
+            ammoPresetName = selectedAmmoPreset?.name,
+            velocityValue = velocityValue,
+            ballisticCoefficient = ballisticCoefficient,
+            bulletGrain = bulletGrain,
+            barrelTwistInches = barrelTwistInches,
+            bulletLengthInches = bulletLengthInches,
+            stability = IosStabilityReadout(
+                hasValue = stability.factor != null,
+                factor = stability.factor ?: 0f,
+                classification = stability.classification,
+            ),
+        )
+}
+
 private class UnsupportedBlePeripheralRepository : BlePeripheralRepository {
     override val connectionState: StateFlow<BleConnectionState> =
         MutableStateFlow(BleConnectionState.DISCONNECTED)
@@ -452,23 +701,6 @@ private class UnsupportedDocumentScannerEngine : DocumentScannerEngine {
     ): String {
         throw UnsupportedOperationException("iOS VisionKit document scanner pending Phase 4")
     }
-}
-
-private class UnsupportedImageAcquisitionRepository : ImageAcquisitionRepository {
-    override suspend fun copyUriToCache(sourceUriString: String, prefix: String): String {
-        throw UnsupportedOperationException("iOS image acquisition pending Phase 4")
-    }
-
-    override fun createCameraTempImage(): CameraTempImage? = null
-}
-
-private class UnsupportedImageFileRepository : ImageFileRepository {
-    override suspend fun deleteTempImage(uriString: String?) = Unit
-
-    override suspend fun copyUriToCache(
-        sourceUriString: String,
-        prefix: String,
-    ): Result<String, DataError.LocalDatabase> = Result.Error(DataError.LocalDatabase.WRITE_FAILED)
 }
 
 private class UnsupportedShotTimerController : ShotTimerController {

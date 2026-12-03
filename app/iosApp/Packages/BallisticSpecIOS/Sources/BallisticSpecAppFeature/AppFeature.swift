@@ -1,6 +1,7 @@
 import BallisticSpecBallisticsFeature
 import BallisticSpecClients
 import BallisticSpecDesignSystem
+import BallisticSpecFavoritesFeature
 import BallisticSpecHitFactorFeature
 import BallisticSpecSettingsFeature
 import ComposableArchitecture
@@ -43,6 +44,7 @@ public struct AppFeature {
         public var isSceneActive: Bool
         public var appliedKeepScreenOn: Bool
         public var ballistics: BallisticsFeature.State
+        public var favorites: FavoritesFeature.State
         public var hitFactor: HitFactorFeature.State
         public var settings: SettingsFeature.State
         public var path: StackState<Path.State>
@@ -56,6 +58,7 @@ public struct AppFeature {
             isSceneActive: Bool = true,
             appliedKeepScreenOn: Bool = false,
             ballistics: BallisticsFeature.State = BallisticsFeature.State(),
+            favorites: FavoritesFeature.State = FavoritesFeature.State(),
             hitFactor: HitFactorFeature.State = HitFactorFeature.State(),
             settings: SettingsFeature.State = SettingsFeature.State(),
             path: StackState<Path.State> = StackState()
@@ -68,6 +71,7 @@ public struct AppFeature {
             self.isSceneActive = isSceneActive
             self.appliedKeepScreenOn = appliedKeepScreenOn
             self.ballistics = ballistics
+            self.favorites = favorites
             self.hitFactor = hitFactor
             self.settings = settings
             self.path = path
@@ -84,6 +88,7 @@ public struct AppFeature {
         case nightVisionColorSelected(BallisticNightVisionColor)
         case openHitFactorFromTimer(HitFactorHandoffPayload)
         case ballistics(BallisticsFeature.Action)
+        case favorites(FavoritesFeature.Action)
         case hitFactor(HitFactorFeature.Action)
         case settings(SettingsFeature.Action)
         case path(StackActionOf<Path>)
@@ -101,6 +106,9 @@ public struct AppFeature {
     public var body: some ReducerOf<Self> {
         Scope(state: \.ballistics, action: \.ballistics) {
             BallisticsFeature()
+        }
+        Scope(state: \.favorites, action: \.favorites) {
+            FavoritesFeature()
         }
         Scope(state: \.hitFactor, action: \.hitFactor) {
             HitFactorFeature()
@@ -173,7 +181,7 @@ public struct AppFeature {
                 state.path.removeAll()
                 return .send(.hitFactor(.initialize(payload)))
 
-            case .ballistics, .hitFactor, .settings, .path:
+            case .ballistics, .favorites, .hitFactor, .settings, .path:
                 return .none
             }
         }

@@ -109,14 +109,144 @@ extension KeepScreenOnClient: TestDependencyKey {
 @DependencyClient
 public struct ProfileClient: Sendable {
     public var getFavoriteCount: @Sendable () async throws -> Int
+    public var observeFavorites: @Sendable () -> AsyncStream<[ShootingProfileSnapshot]> = {
+        AsyncStream { $0.finish() }
+    }
+    public var observeActiveProfile: @Sendable () -> AsyncStream<ShootingProfileSnapshot?> = {
+        AsyncStream { $0.finish() }
+    }
+    public var getProfileById: @Sendable (_ id: String) async throws -> ShootingProfileSnapshot?
+    public var saveProfile: @Sendable (_ draft: ProfileDraftInput) async throws -> Void
+    public var deleteProfile: @Sendable (_ id: String) async throws -> Bool
     public var selectActiveProfile: @Sendable (_ id: String) async throws -> Void
+    public var copyImageToCache: @Sendable (_ sourceUriString: String, _ prefix: String) async throws -> String = { source, _ in source }
+    public var calculateStability: @Sendable (
+        _ bulletGrain: String,
+        _ caliber: BallisticCaliber,
+        _ bulletLengthInches: String,
+        _ barrelTwistInches: String,
+        _ velocityValue: String,
+        _ isVelocityMps: Bool
+    ) -> ProfileStabilityReadout = { _, _, _, _, _, _ in .empty }
+    public var convertVelocityUnit: @Sendable (
+        _ rawVelocity: String,
+        _ currentIsMps: Bool,
+        _ targetIsMps: Bool
+    ) -> ProfileVelocityToggleSnapshot = { raw, _, target in
+        ProfileVelocityToggleSnapshot(isVelocityMps: target, velocityValue: raw, conversionFailed: false)
+    }
+    public var defaultsForGunType: @Sendable (
+        _ gunType: BallisticGunType,
+        _ isVelocityMps: Bool,
+        _ currentVelocity: String,
+        _ currentBc: String,
+        _ currentGrain: String
+    ) -> ProfilePresetDefaultsSnapshot = { gunType, _, vel, bc, grain in
+        ProfilePresetDefaultsSnapshot(
+            caliber: .cal223Rem,
+            turretIncrement: .moaQuarter,
+            ammoPreset: .nato556M855,
+            velocityValue: vel,
+            ballisticCoefficient: bc,
+            bulletGrain: grain,
+            barrelTwistInches: String(gunType.baseSightHeightInches),
+            bulletLengthInches: "0.85",
+            stability: .empty
+        )
+    }
+    public var defaultsForCaliber: @Sendable (
+        _ caliber: BallisticCaliber,
+        _ isVelocityMps: Bool,
+        _ currentVelocity: String,
+        _ currentBc: String,
+        _ currentGrain: String
+    ) -> ProfilePresetDefaultsSnapshot = { caliber, _, vel, bc, grain in
+        ProfilePresetDefaultsSnapshot(
+            caliber: caliber,
+            turretIncrement: nil,
+            ammoPreset: nil,
+            velocityValue: vel,
+            ballisticCoefficient: bc,
+            bulletGrain: grain,
+            barrelTwistInches: String(caliber.defaultTwistInches),
+            bulletLengthInches: String(caliber.defaultBulletLengthInches),
+            stability: .empty
+        )
+    }
+    public var defaultsForAmmoPreset: @Sendable (
+        _ preset: BallisticAmmoPreset,
+        _ isVelocityMps: Bool
+    ) -> ProfilePresetDefaultsSnapshot = { preset, isMps in
+        ProfilePresetDefaultsSnapshot(
+            caliber: .cal223Rem,
+            turretIncrement: nil,
+            ammoPreset: preset,
+            velocityValue: String(Int((isMps ? preset.defaultMuzzleVelocityMps : (preset.defaultMuzzleVelocityMps / 0.3048)).rounded())),
+            ballisticCoefficient: String(preset.defaultBCG1),
+            bulletGrain: String(Int(preset.defaultGrain)),
+            barrelTwistInches: "8.0",
+            bulletLengthInches: "0.85",
+            stability: .empty
+        )
+    }
 }
 
 extension ProfileClient: TestDependencyKey {
     public static let testValue = Self()
     public static let previewValue = Self(
         getFavoriteCount: { 0 },
-        selectActiveProfile: { _ in }
+        observeFavorites: { AsyncStream { $0.finish() } },
+        observeActiveProfile: { AsyncStream { $0.finish() } },
+        getProfileById: { _ in nil },
+        saveProfile: { _ in },
+        deleteProfile: { _ in true },
+        selectActiveProfile: { _ in },
+        copyImageToCache: { source, _ in source },
+        calculateStability: { _, _, _, _, _, _ in
+            ProfileStabilityReadout(factor: 1.85, classification: .optimal)
+        },
+        convertVelocityUnit: { raw, _, target in
+            ProfileVelocityToggleSnapshot(isVelocityMps: target, velocityValue: raw, conversionFailed: false)
+        },
+        defaultsForGunType: { _, _, vel, bc, grain in
+            ProfilePresetDefaultsSnapshot(
+                caliber: .cal223Rem,
+                turretIncrement: .moaHalf,
+                ammoPreset: .nato556M855,
+                velocityValue: vel,
+                ballisticCoefficient: bc,
+                bulletGrain: grain,
+                barrelTwistInches: "8.0",
+                bulletLengthInches: "0.85",
+                stability: ProfileStabilityReadout(factor: 1.85, classification: .optimal)
+            )
+        },
+        defaultsForCaliber: { caliber, _, vel, bc, grain in
+            ProfilePresetDefaultsSnapshot(
+                caliber: caliber,
+                turretIncrement: nil,
+                ammoPreset: nil,
+                velocityValue: vel,
+                ballisticCoefficient: bc,
+                bulletGrain: grain,
+                barrelTwistInches: String(caliber.defaultTwistInches),
+                bulletLengthInches: String(caliber.defaultBulletLengthInches),
+                stability: .empty
+            )
+        },
+        defaultsForAmmoPreset: { preset, isMps in
+            ProfilePresetDefaultsSnapshot(
+                caliber: .cal223Rem,
+                turretIncrement: nil,
+                ammoPreset: preset,
+                velocityValue: String(Int((isMps ? preset.defaultMuzzleVelocityMps : (preset.defaultMuzzleVelocityMps / 0.3048)).rounded())),
+                ballisticCoefficient: String(preset.defaultBCG1),
+                bulletGrain: String(Int(preset.defaultGrain)),
+                barrelTwistInches: "8.0",
+                bulletLengthInches: "0.85",
+                stability: .empty
+            )
+        }
     )
 }
 
