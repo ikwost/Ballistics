@@ -48,10 +48,10 @@ status: draft
 
 ### Full `UserSettings` KMP Persistence (`:core:preferences-data`)
 
-Currently, `:core:preferences-data` persists only appearance preferences on KMP, while full `UserSettings` (`user_settings.json`) lives in Android-only `:core:data` (`OfflineFirstUserSettingsRepository`).[^data-layer]
-- Move the portable `UserSettings` DataStore + Okio serializer and repository implementation into `:core:preferences-data` (`commonMain`), keeping `user_settings.json` JSON byte parity (`UserSettingsSerializerByteParityTest`).
-- Keep Android's legacy `SharedPreferences` → DataStore migration hook in `:core:data` (`androidMain`) passed via platform DataStore builder.
-- Provide `iosMain` DataStore path factory in `:core:preferences-data` / `:app:shared` backed by `NSFileManager` Application Support directory.
+The shared `:core:preferences-data` module already provided the full `UserSettings` JSON codec, Okio serializer, and portable repository. This slice wires the Android writer to that repository and supplies the iOS storage location.[^data-layer]
+- Android keeps its existing DataStore delegate, file location, corruption replacement, and legacy SharedPreferences migration. The shared repository handles reads, writes, and reset, using the existing JSON codec and defaults.
+- The `:core:preferences-data` iOS factory opens `user_settings.json` in the app's Application Support directory and uses a caller-owned scope. The iOS host will supply that scope in a later slice.
+- Verify the existing JSON encoding with `UserSettingsSerializerByteParityTest` and `UserSettingsPortableParityTest`. Exercise the Android production delegate migration and file reopen cases before delivery.
 
 ## 3. Workstream 1B — Split `:app` into `:app:androidApp` and `:app:shared`
 

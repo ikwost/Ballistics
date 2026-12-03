@@ -8,6 +8,10 @@ sources:
     resource: ../../core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/database/TargetDatabase.kt
   - resource: ../../core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/dao/TargetDao.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt
+  - id: portable-settings
+    resource: ../../core/preferences-data/src/commonMain/kotlin/com/eli/ballisticspec/core/preferences/data/PortableUserSettingsRepository.kt
+  - id: ios-settings
+    resource: ../../core/preferences-data/src/iosMain/kotlin/com/eli/ballisticspec/core/preferences/data/IosUserSettingsRepository.kt
   - resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/repository/AndroidAppearancePreferencesRepository.kt
   - resource: ../../core/preferences-data/src/commonMain/kotlin/com/eli/ballisticspec/core/preferences/data/AppearancePreferencesStore.kt
   - resource: ../../core/preferences-data/src/commonMain/kotlin/com/eli/ballisticspec/core/preferences/data/AppearancePreferencesSerializer.kt
@@ -41,7 +45,8 @@ status: stable
 
 - **Persistence Tiers ([ADR-003](ADR-003-data-layer.md), [MVI boundaries](mvi-architecture.md)):**
   - **Relational Store:** Room `target_analysis_database` (`TargetDatabase`) persists saved profiles, completed target summaries, timer records, and the sector/stage/target-card/entry hierarchy used by [Match Management](../features/match-management.md).
-  - **Android Preferences Store:** `OfflineFirstUserSettingsRepository` owns typed JSON in `user_settings.json`, including the existing SharedPreferences migration and corruption replacement. The passive `AndroidAppearancePreferencesRepository` adapter applies one appearance field through the original writer's atomic transform.
+  - **Android Preferences Store:** `OfflineFirstUserSettingsRepository` supplies the existing Android DataStore for `user_settings.json`, including the SharedPreferences migration and corruption replacement. It delegates reads, atomic updates, and reset to `PortableUserSettingsRepository`. The passive `AndroidAppearancePreferencesRepository` adapter applies one appearance field through the same writer.
+  - **Portable Full Settings:** `:core:preferences-data` owns the shared typed JSON codec, Okio serializer, and repository.[^portable-settings] The iOS factory uses `user_settings.json` in the app's Application Support directory with a caller-owned store scope.[^ios-settings] The factory is available to the future iOS host. Windows verification covers Kotlin library compilation.
   - **Portable Appearance Store:** `:core:preferences-data` owns a separate v1 JSON file through DataStore and Okio. The caller supplies the store-lifetime scope and joins its cancelled job before reopening the file. Read failures and unsupported future versions preserve the original bytes. Successful v1 edits retain additive fields.
   - **Stored Units & Inspection:** Entities retain yards, inches, grains, and legacy velocity metadata—never reinterpret old records as SI ([unit contract](unit-system.md), [settings](../features/settings-prefs.md), `APP-02`/`APP-03`). Always inspect device DBs via consistent snapshots (`query_db.ps1`), as copying a live main SQLite file alone omits journal/WAL state.
 - **Active Session Lifetime (`APP-01`):** `DefaultActiveSessionRepository` is a Koin singleton holding process-local calibration in `MutableStateFlow`, while `TargetDomainStateHolder` owns groups/image state in the [Target Analysis](../features/target-analysis.md) ViewModel (only a transient UI subset uses `SavedStateHandle`). ViewModel retention, recreation, and OS process death have distinct recovery outcomes, and saving a target summary does not reset the active session ([requirements register](implementation-status.md)).
@@ -62,4 +67,6 @@ Canonical persistence closure owner for [Favorites](../features/favorites-profil
 - **File-Backed Storage Reopen (`2026-10-20`):** Native Room close/reopen preserves tagged profiles, active selection, edits, and deletion fallback, and recreated typed JSON DataStore scopes preserve settings via an internal testable constructor (Android OS process death, production delegate lifecycle, and photo bytes remain separate).
 
 [^target-database]: [TargetDatabase.kt](../../core/database/src/commonMain/kotlin/com/eli/ballisticspec/data/database/TargetDatabase.kt).
+[^portable-settings]: [PortableUserSettingsRepository.kt](../../core/preferences-data/src/commonMain/kotlin/com/eli/ballisticspec/core/preferences/data/PortableUserSettingsRepository.kt).
+[^ios-settings]: [IosUserSettingsRepository.kt](../../core/preferences-data/src/iosMain/kotlin/com/eli/ballisticspec/core/preferences/data/IosUserSettingsRepository.kt).
 [^data-module-di]: [DataModule.kt](../../core/data/src/main/java/com/eli/ballisticspec/data/di/DataModule.kt).
