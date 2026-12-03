@@ -8,12 +8,15 @@ import com.eli.ballisticspec.domain.util.MonteCarloWezSimulator
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import dev.zacsweers.metro.Inject
+import com.eli.ballisticspec.domain.di.DefaultDispatcher
 
 /**
  * Compatibility entry point for the currently unavailable distance-dependent WEZ curve.
  */
+@Inject
 class CalculateWezDistanceCurveUseCase(
-    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
+    @DefaultDispatcher private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) {
     suspend operator fun invoke(
         nominalSolution: SniperFiringSolution,

@@ -6,11 +6,13 @@ import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.domain.repository.TargetRepository
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.CancellationException
+import dev.zacsweers.metro.Inject
 
 /**
  * Domain Use Case to delete a shooting profile and automatically
  * fall back active profile selection to the next most recently updated profile.
  */
+@Inject
 class DeleteFavoriteProfileUseCase(
     private val repository: TargetRepository,
     private val selectActiveProfile: SelectActiveProfileUseCase

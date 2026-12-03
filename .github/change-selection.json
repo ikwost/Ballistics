@@ -1,15 +1,13 @@
 {
   "schema": 1,
-  "comparison_base": "961a4c15b00541e09b03b093487ddd1e7623be01",
-  "review": "Phase 2A Metro DI setup for the shared appearance and localization entry point in :app:shared, plus Windows-applicable CI, nightly shard, module-boundary, and OKF documentation sync. Apple framework linking, SKIE export, Xcode/TCA compilation, and simulator execution remain NOT_RUN on Windows.",
+  "comparison_base": "26c5730d421f10061515cea55d7d726a1b0ac3bc",
+  "review": "Phase 2.1 (P2.1) Metro DI qualifiers and :core:domain bindings: applies Metro 1.6.1 to :core:domain, defines @IoDispatcher/@DefaultDispatcher/@ApplicationScope qualifiers, annotates DefaultActiveSessionRepository and all 57 injectable domain use cases while preserving Koin 4.2.2 dual-binding compatibility, adds DomainMetroGraphTest, and updates CI and OKF/skill docs.",
   "groups": [
     {
       "paths": [
-        "gradle/libs.versions.toml",
-        "build.gradle.kts",
-        "app/shared/**"
+        "core/domain/**"
       ],
-      "reason": "Pin Metro 1.6.1 for Kotlin 2.4.21, assemble SharedAppearanceEntryPoint and IosAppearanceSettings via Metro dependency graphs, and add common and iOS contract tests.",
+      "reason": "Apply Metro 1.6.1 to :core:domain, add CoroutinesQualifiers, contribute DefaultActiveSessionRepository, annotate all 57 domain use cases with @Inject and dispatcher qualifiers, and verify graph resolution and routing in DomainMetroGraphTest.",
       "checks": [
         "manual-review",
         "docs",
@@ -17,39 +15,22 @@
         "contract-review"
       ],
       "application": {
-        "rationale": "Verify Metro 1.6.1 compiler plugin compatibility across Android JVM, iOS klibs, and Gradle configuration cache, and confirm Android DI, persistence, Room v14 schemas, and localization remain intact.",
+        "rationale": "Verify Metro domain graph compilation on Android and iOS klibs, qualified dispatcher routing, Koin dual-binding compatibility, module boundaries, and Room v14 schema parity.",
         "named_tests": [
+          "DomainMetroGraphTest",
+          "DefaultActiveSessionRepositoryTest",
           "SharedAppearanceEntryPointTest",
-          "SetAppearancePreferenceUseCaseTest",
-          "AppearancePreferencesPersistenceTest",
-          "UserSettingsPortableParityTest",
-          "StringKeyContractTest",
           "TargetDatabaseMigrationTest",
           "AppModuleKoinTest",
           "AppModuleRuntimeGraphTest",
           "SettingsKoinWiringTest",
-          "UserSettingsSerializerByteParityTest",
           "AllLanguagesStringParityTest"
         ],
         "scenarios": [
-          "Compile :app:androidApp debug/unit-test/lintDebug/assembleRelease, :app:shared Metro hidden-dependency checks, and compileKotlinIosArm64/compileKotlinIosSimulatorArm64/compileTestKotlinIosSimulatorArm64.",
-          "Verify resolved Android feature and KMP module boundaries and confirm Room schemas 9.json-14.json are byte-identical to origin/master."
+          "Build :app:androidApp debug/unit-test/lintDebug/assembleRelease, compileKotlinIosArm64/compileKotlinIosSimulatorArm64/compileTestKotlinIosSimulatorArm64, and :core:domain Metro hidden-dependency checks.",
+          "Verify resolved feature and KMP module boundaries and confirm Room schemas 9.json-14.json are byte-identical to origin/master."
         ]
       },
-      "deadline": "local"
-    },
-    {
-      "paths": [
-        "scripts/agent/module_boundaries.init.gradle",
-        "scripts/agent/test_agent_tools.ps1"
-      ],
-      "reason": "Enforce :app:shared KMP boundary edges in module_boundaries.init.gradle and add :app:shared unit and simulator test-routing assertions to test_agent_tools.ps1.",
-      "checks": [
-        "manual-review",
-        "docs",
-        "helpers",
-        "contract-review"
-      ],
       "deadline": "local"
     },
     {
@@ -57,7 +38,7 @@
         ".github/workflows/android_ci.yml",
         ".github/workflows/release_nightly.yml"
       ],
-      "reason": "Run :app:shared Metro hidden-dependency checks and SharedAppearanceEntryPointTest in Android CI and register :app:shared:testAndroidHostTest in nightly unit shards.",
+      "reason": "Run :core:domain Metro hidden-dependency checks and DomainMetroGraphTest in Android CI and nightly verification.",
       "checks": [
         "manual-review",
         "docs",
@@ -67,17 +48,15 @@
     },
     {
       "paths": [
+        ".agents/skills/data-layer/SKILL.md",
         ".agents/skills/mvi-architecture/SKILL.md",
         "docs/architecture/data-layer.md",
         "docs/architecture/mvi-architecture.md",
         "docs/migration/master-plan.md",
-        "docs/migration/phase-0b-build-logic-conventions.md",
-        "docs/migration/phase-1-kmp-domain-and-app-split.md",
         "docs/migration/phase-2-metro-di-migration.md",
-        "docs/migration/phase-5-docs-tooling-and-ios-release.md",
         "llms.txt"
       ],
-      "reason": "Synchronize OKF architecture contracts, mvi-architecture skill, migration phase statuses, and module registry with the Metro :app:shared entry point and Windows/macOS verification status.",
+      "reason": "Synchronize OKF architecture contracts, mvi-architecture and data-layer skills, migration plans, and module registry with P2.1 Metro domain bindings.",
       "checks": [
         "manual-review",
         "docs",

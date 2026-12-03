@@ -12,14 +12,17 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
+import dev.zacsweers.metro.Inject
+import com.eli.ballisticspec.domain.di.DefaultDispatcher
 
 /**
  * Mandatory Domain Use Case enforcing Ballistic-X precision target analysis math.
  * Single responsibility: Orchestrates Extreme Spread MOA/MIL/Inches, MPI, and Turret Clicks calculation via BallisticMath.
  * Main-safe execution guaranteed via DefaultDispatcher.
  */
+@Inject
 class CalculateShotGroupUseCase (
-    private val defaultDispatcher: CoroutineDispatcher
+    @DefaultDispatcher private val defaultDispatcher: CoroutineDispatcher
 ) {
 
     suspend operator fun invoke(

@@ -21,12 +21,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import dev.zacsweers.metro.Inject
+import com.eli.ballisticspec.domain.di.DefaultDispatcher
 
 /**
  * Executes high-precision 3DOF exterior ballistics trajectory simulation on background dispatcher.
  */
+@Inject
 class CalculateSniperSolutionUseCase(
-    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
+    @DefaultDispatcher private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) {
     suspend operator fun invoke(
         profile: ShootingProfile?,

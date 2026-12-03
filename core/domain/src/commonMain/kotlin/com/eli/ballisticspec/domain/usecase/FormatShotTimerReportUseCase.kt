@@ -2,11 +2,13 @@ package com.eli.ballisticspec.domain.usecase
 
 import com.eli.ballisticspec.core.model.PortableDecimalFormatter
 import com.eli.ballisticspec.core.model.ShotRecord
+import dev.zacsweers.metro.Inject
 
 /**
  * Domain Use Case encapsulating the generation of formatted, human-readable drill reports
  * from Shot Timer sessions.
  */
+@Inject
 class FormatShotTimerReportUseCase {
 
     operator fun invoke(

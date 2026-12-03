@@ -5,7 +5,7 @@ description: Use when creating or changing a ViewModel, UiState/UiAction contrac
 
 # mvi-architecture
 
-Modules: :feature:*:impl (ViewModels, feature Koin modules), :core:domain (use cases, repository interfaces, DefaultActiveSessionRepository), :core:hardware-ports (BLE/sensor/scanner/image/timer ports), :core:model (KMP models), :core:units (`Result<D,E>`), :core:ui (shared state helpers), :app:androidApp (Koin assembly), :app:shared (Metro 1.6.1 appearance assembly)
+Modules: :feature:*:impl (ViewModels, feature Koin modules), :core:domain (Metro 1.6.1 `@Inject` use cases, `CoroutinesQualifiers.kt`, repository interfaces, contributed `DefaultActiveSessionRepository`), :core:hardware-ports (BLE/sensor/scanner/image/timer ports), :core:model (KMP models), :core:units (`Result<D,E>`), :core:ui (shared state helpers), :app:androidApp (Koin assembly), :app:shared (Metro 1.6.1 appearance assembly)
 Implementation package: com.eli.ballisticspec. API package names may differ; module ownership defines boundaries.
 
 Portable appearance commands, results and the repository port belong to `:core:preferences-domain`. Android owns Koin registration when it consumes those contracts, while `:app:shared` assembles `SharedAppearanceEntryPoint` and `IosAppearanceSettings` with Metro (`module_boundaries.init.gradle` enforces `:app:shared` KMP edges).
@@ -34,7 +34,7 @@ Read the [OKF contract](../../../docs/architecture/mvi-architecture.md) and [age
 ## Checklist: new ViewModel or use case
 
 1. Immutable UiState plus sealed UiAction in feature impl; use cases in `core/domain` returning `Result<D,E>` with contract-specific errors.
-2. Register via `viewModelOf(::X)` / `factoryOf(::UseCase)` in owning Koin module.
+2. Annotate new `:core:domain` use cases with `@Inject` (and `@IoDispatcher` / `@DefaultDispatcher` on injected dispatchers), and register via `viewModelOf(::X)` / `factoryOf(::UseCase)` or `singleOf(::UseCase)` in the owning Koin module (`DomainModule`).
 3. Add `XViewModelTest` or `UseCaseTest` with fakes for repository interfaces.
 
 ## Verification
@@ -43,6 +43,7 @@ Review APP-01/APP-02 and APP-17 in register; inspect dependency edges separately
 - `& ./scripts/agent/verify_module_boundaries.ps1` (rejects production data references and forbidden debug/release compile/runtime edges; `-SourceOnly` avoids Gradle; negative source fixtures: `& ./scripts/agent/test_module_boundaries.ps1`).
 - `& ./scripts/agent/run_test.ps1 -Class AppModuleRuntimeGraphTest -q` (checks actual graph roots, repository lifetimes, and inactive external services).
 - `& ./scripts/agent/run_test.ps1 -Class AppModuleKoinTest -q` (verifies ViewModel creation only, not Gradle edges or imports).
+- `& ./scripts/agent/run_test.ps1 -Module :core:domain -Class com.eli.ballisticspec.domain.di.DomainMetroGraphTest` and `.\gradlew :core:domain:checkAndroidMainMetroHiddenDependencies :core:domain:checkAndroidHostTestMetroHiddenDependencies` (verify Metro domain graph and hidden-dependency boundaries).
 - `& ./scripts/agent/run_test.ps1 -Class BallisticTableViewModelTest -q` (substitute changed feature ViewModel test).
 
 Optional supplements when installed (local OKF contracts take precedence): android-viewmodel-state-manager, android-architecture, testing-standards.

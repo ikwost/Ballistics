@@ -15,11 +15,13 @@ import com.eli.ballisticspec.core.model.VelocityUnit
 import com.eli.ballisticspec.core.model.isMetric
 import com.eli.ballisticspec.core.model.unitSystem
 import com.eli.ballisticspec.core.model.velocityMps
+import dev.zacsweers.metro.Inject
 
 /**
  * Domain Use Case encapsulating the resolution of effective exterior ballistics trajectory simulation
  * parameters by merging user overrides, active shooting profile, target calibration, and user settings.
  */
+@Inject
 class ResolveBallisticTrajectoryParamsUseCase {
 
     operator fun invoke(

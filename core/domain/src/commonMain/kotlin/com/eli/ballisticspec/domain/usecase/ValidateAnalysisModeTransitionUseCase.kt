@@ -3,6 +3,7 @@ package com.eli.ballisticspec.domain.usecase
 import com.eli.ballisticspec.core.model.AnalysisMode
 import com.eli.ballisticspec.core.model.ShotGroup
 import com.eli.ballisticspec.core.model.TargetCalibration
+import dev.zacsweers.metro.Inject
 
 sealed interface ModeTransitionValidationResult {
     data object Valid : ModeTransitionValidationResult
@@ -16,6 +17,7 @@ sealed interface ModeTransitionValidationResult {
  * - SET_AIM_POINT / MARK_IMPACTS: Requires target image and reference scale points (P1 & P2).
  * - MARK_IMPACTS: Additionally requires a defined Aim Point (POA).
  */
+@Inject
 class ValidateAnalysisModeTransitionUseCase {
     operator fun invoke(
         targetMode: AnalysisMode,

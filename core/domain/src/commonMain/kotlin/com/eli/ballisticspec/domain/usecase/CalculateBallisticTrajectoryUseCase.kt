@@ -8,12 +8,15 @@ import com.eli.ballisticspec.domain.util.BallisticTrajectoryMath
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
+import dev.zacsweers.metro.Inject
+import com.eli.ballisticspec.domain.di.DefaultDispatcher
 /**
  * Domain Use Case to calculate full exterior ballistic trajectory data.
  * Executes on DefaultDispatcher to guarantee main-safe performance.
  */
+@Inject
 class CalculateBallisticTrajectoryUseCase (
-    private val defaultDispatcher: CoroutineDispatcher
+    @DefaultDispatcher private val defaultDispatcher: CoroutineDispatcher
 ) {
     suspend operator fun invoke(
         params: BallisticTrajectoryParams

@@ -3,6 +3,7 @@ package com.eli.ballisticspec.domain.usecase.validation
 import com.eli.ballisticspec.core.model.DistanceUnit
 import com.eli.ballisticspec.core.model.ProfileValidationError
 import com.eli.ballisticspec.core.model.VelocityUnit
+import dev.zacsweers.metro.Inject
 
 data class ProfileValidationResult(
     val titleError: ProfileValidationError? = null,
@@ -56,6 +57,7 @@ data class ProfileValidationResult(
 /**
  * Domain Use Case encapsulating form input validation for shooting profiles.
  */
+@Inject
 class ValidateProfileInputUseCase () {
 
     internal fun validateMvTempTable(table: List<com.eli.ballisticspec.core.model.MvTempNode>): Boolean =

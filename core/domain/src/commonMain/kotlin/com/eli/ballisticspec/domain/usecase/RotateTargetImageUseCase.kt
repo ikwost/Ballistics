@@ -3,6 +3,7 @@ package com.eli.ballisticspec.domain.usecase
 import com.eli.ballisticspec.core.model.ShotGroup
 import com.eli.ballisticspec.core.model.TargetCalibration
 import com.eli.ballisticspec.domain.util.ImageTransformUtil
+import dev.zacsweers.metro.Inject
 data class RotatedTargetResult(
     val newRotationDegrees: Float,
     val calibration: TargetCalibration,
@@ -13,6 +14,7 @@ data class RotatedTargetResult(
  * Domain Use Case encapsulating 90-degree clockwise image rotation transformation.
  * Rotates target calibration reference points, aim points, and shot group impact offsets.
  */
+@Inject
 class RotateTargetImageUseCase () {
 
     operator fun invoke(

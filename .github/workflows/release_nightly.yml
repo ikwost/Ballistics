@@ -311,6 +311,14 @@ jobs:
           -Class com.eli.ballisticspec.shared.SharedAppearanceEntryPointTest
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
+      - name: Run and verify core domain Metro graph host tests
+        if: (!cancelled())
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :core:domain
+          -Class com.eli.ballisticspec.domain.di.DomainMetroGraphTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
       - name: Run and verify Phase 11C portable parity host tests
         if: (!cancelled())
         shell: pwsh

@@ -10,10 +10,12 @@ import com.eli.ballisticspec.core.model.portableRandomUuid
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import dev.zacsweers.metro.Inject
 
 /**
  * Domain Use Case to add a new BulletImpact to the active shot group.
  */
+@Inject
 class AddTargetImpactUseCase {
     operator fun invoke(
         groups: List<ShotGroup>,
@@ -36,6 +38,7 @@ class AddTargetImpactUseCase {
 /**
  * Domain Use Case to update an existing BulletImpact's coordinate offset.
  */
+@Inject
 class UpdateTargetImpactUseCase {
     operator fun invoke(
         groups: List<ShotGroup>,
@@ -57,6 +60,7 @@ class UpdateTargetImpactUseCase {
 /**
  * Domain Use Case to handle contextual undo actions depending on current analysis mode.
  */
+@Inject
 class UndoTargetImpactUseCase {
     operator fun invoke(
         mode: AnalysisMode,
@@ -97,6 +101,7 @@ class UndoTargetImpactUseCase {
 /**
  * Domain Use Case to clear all bullet impacts from the active shot group.
  */
+@Inject
 class ClearTargetImpactsUseCase {
     operator fun invoke(
         groups: List<ShotGroup>,
@@ -114,6 +119,7 @@ class ClearTargetImpactsUseCase {
 /**
  * Domain Use Case to set or clear the aim point (Point of Aim) for the active group.
  */
+@Inject
 class SetTargetAimPointUseCase {
     operator fun invoke(
         groups: List<ShotGroup>,
@@ -130,6 +136,7 @@ class SetTargetAimPointUseCase {
 /**
  * Domain Use Case to add a new shot group tab (Group B, Group C, etc.) up to max capacity.
  */
+@Inject
 class AddTargetGroupUseCase {
     operator fun invoke(
         groups: List<ShotGroup>,

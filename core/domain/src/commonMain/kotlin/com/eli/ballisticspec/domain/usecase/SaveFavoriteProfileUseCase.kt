@@ -13,11 +13,13 @@ import com.eli.ballisticspec.core.model.portableRandomUuid
 import com.eli.ballisticspec.domain.repository.TargetRepository
 import com.eli.ballisticspec.domain.usecase.validation.ValidateProfileInputUseCase
 import kotlinx.coroutines.flow.first
+import dev.zacsweers.metro.Inject
 
 /**
  * Domain Use Case encapsulating strict tagged-input validation,
  * auto-activation, and profile persistence.
  */
+@Inject
 class SaveFavoriteProfileUseCase(
     private val repository: TargetRepository,
     private val selectActiveProfile: SelectActiveProfileUseCase,
