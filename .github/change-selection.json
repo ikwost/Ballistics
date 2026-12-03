@@ -1,33 +1,14 @@
 {
   "schema": 1,
-  "comparison_base": "1a5de3f43d3d456208aee2295f0e169566898c04",
-  "review": "Phase 0b PR 2 adopts Android Gradle conventions in 20 Android-only modules. The conventions centralize toolchain settings, Compose compiler configuration and shared feature test dependencies. Modules keep their Compose BOM scopes and resource test opt-ins. The audit dossier reports the app target SDK from the catalog for convention builds.",
+  "comparison_base": "ada394c69805c1dd5bdc13ca0efc766e3e9baac9",
+  "review": "Phase 1 Workstream 1A settings-storage slice, replayed onto master after the Android Gradle conventions merge (PR #19). Android preserves its DataStore delegate, migrations, on-disk JSON and defaults while sharing repository operations. iOS receives an Application Support path factory for the existing portable repository.",
   "groups": [
     {
       "paths": [
-        "build-logic/convention/**",
-        "app/build.gradle.kts",
-        "core/common/build.gradle.kts",
-        "core/data/build.gradle.kts",
-        "core/designsystem/build.gradle.kts",
-        "core/navigation/build.gradle.kts",
-        "core/ui/build.gradle.kts",
-        "feature/ballistics/api/build.gradle.kts",
-        "feature/ballistics/impl/build.gradle.kts",
-        "feature/favorites/api/build.gradle.kts",
-        "feature/favorites/impl/build.gradle.kts",
-        "feature/hitfactor/api/build.gradle.kts",
-        "feature/hitfactor/impl/build.gradle.kts",
-        "feature/settings/api/build.gradle.kts",
-        "feature/settings/impl/build.gradle.kts",
-        "feature/shottimer/api/build.gradle.kts",
-        "feature/shottimer/impl/build.gradle.kts",
-        "feature/sniper/api/build.gradle.kts",
-        "feature/sniper/impl/build.gradle.kts",
-        "feature/target/api/build.gradle.kts",
-        "feature/target/impl/build.gradle.kts"
+        "core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt",
+        "core/preferences-data/src/iosMain/kotlin/com/eli/ballisticspec/core/preferences/data/IosUserSettingsRepository.kt"
       ],
-      "reason": "Centralize SDK, Java, Kotlin, Compose and common feature test configuration. Preserve module ownership, Android UI, test-resource opt-ins, app identity, and per-module dependency scopes.",
+      "reason": "Reuse the existing portable settings implementation for Android repository operations and supply a caller-scoped iOS storage factory. Keep Android's file, serializer, migration, and corruption handler.",
       "checks": [
         "manual-review",
         "docs",
@@ -35,42 +16,36 @@
         "contract-review"
       ],
       "application": {
-        "rationale": "Check native platform compilation, Gradle configuration-cache reuse, feature host-test classpaths, and the app's runtime graph under the conventions.",
+        "rationale": "Verify shared serialization, migration, persistence, app DI, Room compatibility, and both iOS library targets.",
         "named_tests": [
+          "UserSettingsSerializerByteParityTest",
+          "OfflineFirstUserSettingsRepositoryTest",
+          "OfflineFirstUserSettingsPersistenceTest",
+          "AndroidAppearancePreferencesRepositoryTest",
+          "UserSettingsPortableParityTest",
+          "ProductionSettingsMigrationFirstOpenTest",
+          "ProductionSettingsMigrationSecondOpenTest",
+          "ProductionSettingsMigrationLegacyOnlyTest",
+          "ProductionSettingsMigrationLegacyUninitializedTest",
+          "ProductionSettingsMigrationLegacyUnorderedTest",
           "TargetDatabaseMigrationTest",
-          "TargetDatabaseDriverModeTest",
-          "PerspectiveQuadMathTest",
-          "DefaultActiveSessionRepositoryTest",
-          "AppModuleRuntimeGraphTest"
+          "AppModuleRuntimeGraphTest",
+          "AllLanguagesStringParityTest"
         ],
         "scenarios": [
-          "Run the app and app test plus iOS library compilation twice and verify configuration-cache reuse.",
-          "Compile debug unit tests in all seven feature implementation modules.",
-          "Run the full production module-boundary gate and compare raw bytes of Room schemas 9 through 14 with origin/master."
+          "Run both production delegate open cases in separate JVMs for initialized and uninitialized stores, using a fresh shared fixture directory per scenario.",
+          "Compile the Android app and test sources and both iOS library targets plus iOS simulator test sources. Check module boundaries and raw Room schema bytes."
         ]
       },
       "deadline": "local"
     },
     {
       "paths": [
-        "scripts/agent/generate_audit_dossier.ps1",
-        "scripts/agent/test_agent_tools.ps1"
-      ],
-      "reason": "Keep the audit dossier target-SDK field accurate for the application convention and direct-build roots.",
-      "checks": [
-        "manual-review",
-        "docs",
-        "helpers",
-        "contract-review"
-      ],
-      "deadline": "local"
-    },
-    {
-      "paths": [
+        "docs/architecture/data-layer.md",
         "docs/migration/master-plan.md",
-        "docs/migration/phase-0b-build-logic-conventions.md"
+        "docs/migration/phase-1-kmp-domain-and-app-split.md"
       ],
-      "reason": "Record the Phase 0b rollout and the effective settings and dependency scopes of the Android conventions.",
+      "reason": "Describe the settings storage change, the existing shared codec, and the platform-specific lifetimes.",
       "checks": [
         "manual-review",
         "docs",
@@ -82,7 +57,7 @@
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Record the Phase 0b PR 2 candidate scope and verification against master.",
+      "reason": "Record the reviewed master base and Phase 1 settings-only candidate scope.",
       "checks": [
         "manual-review"
       ],

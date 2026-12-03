@@ -23,6 +23,7 @@ import com.eli.ballisticspec.core.model.TurretIncrement
 import com.eli.ballisticspec.core.model.UserSettings
 import com.eli.ballisticspec.core.model.VelocityUnit
 import com.eli.ballisticspec.core.preferences.data.PortableUserSettingsCodec
+import com.eli.ballisticspec.core.preferences.data.PortableUserSettingsRepository
 import com.eli.ballisticspec.domain.repository.UserSettingsRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -170,25 +171,9 @@ private inline fun <reified T : Enum<T>> SharedPreferencesView.getEnum(key: Stri
 }
 
 class OfflineFirstUserSettingsRepository internal constructor(
-    private val dataStore: DataStore<UserSettings>,
-    private val ioDispatcher: CoroutineDispatcher
-) : UserSettingsRepository {
+    dataStore: DataStore<UserSettings>,
+    ioDispatcher: CoroutineDispatcher
+) : UserSettingsRepository by PortableUserSettingsRepository(dataStore, ioDispatcher) {
     constructor(context: Context, ioDispatcher: CoroutineDispatcher) :
         this(context.settingsDataStore, ioDispatcher)
-
-    override val userSettings: kotlinx.coroutines.flow.Flow<UserSettings> = dataStore.data
-
-    override suspend fun updateSettings(transform: (UserSettings) -> UserSettings) {
-        withContext(ioDispatcher) {
-            dataStore.updateData { current ->
-                transform(current)
-            }
-        }
-    }
-
-    override suspend fun resetToDefaults() {
-        withContext(ioDispatcher) {
-            dataStore.updateData { UserSettingsSerializer.defaultValue }
-        }
-    }
 }
