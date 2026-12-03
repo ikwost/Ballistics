@@ -98,10 +98,10 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
-  full-unit-suite:
+  full-unit-core:
     if: github.event_name == 'schedule' || startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.run_full_unit_tests)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -139,16 +139,37 @@ jobs:
         with:
           cache-cleanup: on-success
 
-      - name: Run full unit test suite across all modules (quarantined excluded)
+      - name: Run core and KMP host test suites (quarantined excluded)
         shell: pwsh
         run: |
           $startedUtc = [datetime]::UtcNow
-          sh ./gradlew -PciExcludeQuarantined=true testDebugUnitTest --rerun testAndroidHostTest --rerun --continue --console=plain
+          $tasks = @(
+            ':core:ballistics-math:testAndroidHostTest',
+            ':core:data:testDebugUnitTest',
+            ':core:database:testAndroidHostTest',
+            ':core:domain:testAndroidHostTest',
+            ':core:hardware-ports:testAndroidHostTest',
+            ':core:localization:testAndroidHostTest',
+            ':core:model:testAndroidHostTest',
+            ':core:network:testAndroidHostTest',
+            ':core:preferences-data:testAndroidHostTest',
+            ':core:preferences-domain:testAndroidHostTest',
+            ':core:preferences-model:testAndroidHostTest',
+            ':core:ui:testDebugUnitTest',
+            ':core:units:testAndroidHostTest',
+            ':feature:hitfactor:domain:testAndroidHostTest',
+            ':feature:settings:presentation:testAndroidHostTest',
+            ':feature:shottimer:domain:testAndroidHostTest'
+          )
+          $gradleArgs = @('-PciExcludeQuarantined=true')
+          foreach ($t in $tasks) { $gradleArgs += @($t, '--rerun') }
+          $gradleArgs += @('--continue', '--console=plain')
+          sh ./gradlew @gradleArgs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          ./scripts/agent/verify_ci_host_reports.ps1 -Discover -StartedUtc $startedUtc
+          ./scripts/agent/verify_ci_host_reports.ps1 -Tasks $tasks -StartedUtc $startedUtc
 
       - name: Run and verify portable hold formatter host tests
-        if: always()
+        if: (!cancelled())
         shell: pwsh
         run: >-
           ./scripts/agent/run_test.ps1 -Module :core:units
@@ -156,7 +177,7 @@ jobs:
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
       - name: Run and verify portable numeric and profile-key host tests
-        if: always()
+        if: (!cancelled())
         shell: pwsh
         run: |
           $suites = @('PortableDecimalFormatterParityTest', 'PortableDecimalFormatterJvmParityTest',
@@ -168,7 +189,7 @@ jobs:
           }
 
       - name: Run and verify the recorded scoring host test
-        if: always()
+        if: (!cancelled())
         shell: pwsh
         run: >-
           ./scripts/agent/run_test.ps1 -Module :feature:hitfactor:domain
@@ -176,7 +197,7 @@ jobs:
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
       - name: Run and verify portable point and test infrastructure host tests
-        if: always()
+        if: (!cancelled())
         shell: pwsh
         run: |
           $suites = @(
@@ -193,7 +214,7 @@ jobs:
           }
 
       - name: Run and verify shared photo geometry host tests
-        if: always()
+        if: (!cancelled())
         shell: pwsh
         run: |
           $suites = @(
@@ -207,7 +228,7 @@ jobs:
           }
 
       - name: Run and verify independent infrastructure host tests
-        if: always()
+        if: (!cancelled())
         shell: pwsh
         run: |
           $suites = @(
@@ -234,7 +255,7 @@ jobs:
           }
 
       - name: Run and verify the shared settings model host tests
-        if: always()
+        if: (!cancelled())
         shell: pwsh
         run: >-
           ./scripts/agent/run_test.ps1 -Module :core:preferences-model
@@ -242,7 +263,7 @@ jobs:
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
       - name: Run and verify portable language search host tests
-        if: always()
+        if: (!cancelled())
         shell: pwsh
         run: >-
           ./scripts/agent/run_test.ps1 -Module :core:preferences-model
@@ -250,7 +271,7 @@ jobs:
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
       - name: Run and verify localization host tests
-        if: always()
+        if: (!cancelled())
         shell: pwsh
         run: >-
           ./scripts/agent/run_test.ps1 -Module :core:localization
@@ -258,7 +279,7 @@ jobs:
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
       - name: Run and verify preferences domain host tests
-        if: always()
+        if: (!cancelled())
         shell: pwsh
         run: >-
           ./scripts/agent/run_test.ps1 -Module :core:preferences-domain
@@ -266,7 +287,7 @@ jobs:
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
       - name: Run and verify portable preferences storage host tests
-        if: always()
+        if: (!cancelled())
         shell: pwsh
         run: >-
           ./scripts/agent/run_test.ps1 -Module :core:preferences-data
@@ -274,7 +295,7 @@ jobs:
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
       - name: Run and verify portable appearance presentation host tests
-        if: always()
+        if: (!cancelled())
         shell: pwsh
         run: >-
           ./scripts/agent/run_test.ps1 -Module :feature:settings:presentation
@@ -282,7 +303,7 @@ jobs:
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
       - name: Run and verify Phase 11C portable parity host tests
-        if: always()
+        if: (!cancelled())
         shell: pwsh
         run: |
           $suites = @(
@@ -301,16 +322,219 @@ jobs:
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
 
-      - name: Upload JUnit test reports
+      - name: Upload core JUnit test reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: android-full-unit-reports-ubuntu-latest
+          name: android-full-unit-reports-core-ubuntu-latest
           path: |
-            **/build/test-results/testDebugUnitTest/*.xml
-            **/build/reports/tests/testDebugUnitTest/
-            **/build/test-results/testAndroidHostTest/*.xml
-            **/build/reports/tests/testAndroidHostTest/
+            core/*/build/test-results/testDebugUnitTest/*.xml
+            core/*/build/reports/tests/testDebugUnitTest/
+            core/*/build/test-results/testAndroidHostTest/*.xml
+            core/*/build/reports/tests/testAndroidHostTest/
+            feature/*/domain/build/test-results/testAndroidHostTest/*.xml
+            feature/*/domain/build/reports/tests/testAndroidHostTest/
+            feature/*/presentation/build/test-results/testAndroidHostTest/*.xml
+            feature/*/presentation/build/reports/tests/testAndroidHostTest/
             build/agent-evidence/kmp-host-tests/
           retention-days: 14
-          if-no-files-found: error
+          if-no-files-found: ignore
+
+  full-unit-features:
+    if: github.event_name == 'schedule' || startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.run_full_unit_tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Prepare Android SDK API 37.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1 || true)"
+          fi
+          if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
+            echo "FAIL: Android sdkmanager not found under $SDK_ROOT" >&2
+            exit 1
+          fi
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          set -o pipefail
+          if [ ! -d "$SDK_ROOT/platforms/android-37.1" ]; then
+            "$SDKMANAGER" --install "platforms;android-37.1"
+          fi
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-cleanup: on-success
+
+      - name: Run feature impl host test suites (quarantined excluded)
+        shell: pwsh
+        run: |
+          $startedUtc = [datetime]::UtcNow
+          $tasks = @(
+            ':feature:ballistics:impl:testDebugUnitTest',
+            ':feature:favorites:impl:testDebugUnitTest',
+            ':feature:hitfactor:impl:testDebugUnitTest',
+            ':feature:settings:impl:testDebugUnitTest',
+            ':feature:shottimer:impl:testDebugUnitTest',
+            ':feature:sniper:impl:testDebugUnitTest',
+            ':feature:target:impl:testDebugUnitTest'
+          )
+          $gradleArgs = @('-PciExcludeQuarantined=true')
+          foreach ($t in $tasks) { $gradleArgs += @($t, '--rerun') }
+          $gradleArgs += @('--continue', '--console=plain')
+          sh ./gradlew @gradleArgs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./scripts/agent/verify_ci_host_reports.ps1 -Tasks $tasks -StartedUtc $startedUtc
+
+      - name: Upload feature JUnit test reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-full-unit-reports-features-ubuntu-latest
+          path: |
+            feature/*/impl/build/test-results/testDebugUnitTest/*.xml
+            feature/*/impl/build/reports/tests/testDebugUnitTest/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  full-unit-app:
+    if: github.event_name == 'schedule' || startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.run_full_unit_tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Prepare Android SDK API 37.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1 || true)"
+          fi
+          if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
+            echo "FAIL: Android sdkmanager not found under $SDK_ROOT" >&2
+            exit 1
+          fi
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          set -o pipefail
+          if [ ! -d "$SDK_ROOT/platforms/android-37.1" ]; then
+            "$SDKMANAGER" --install "platforms;android-37.1"
+          fi
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-cleanup: on-success
+
+      - name: Run app host test suite (quarantined excluded)
+        shell: pwsh
+        run: |
+          $startedUtc = [datetime]::UtcNow
+          sh ./gradlew -PciExcludeQuarantined=true :app:testDebugUnitTest --rerun --continue --console=plain
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./scripts/agent/verify_ci_host_reports.ps1 -Tasks ':app:testDebugUnitTest' -StartedUtc $startedUtc
+
+      - name: Upload app JUnit test reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-full-unit-reports-app-ubuntu-latest
+          path: |
+            app/build/test-results/testDebugUnitTest/*.xml
+            app/build/reports/tests/testDebugUnitTest/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  full-unit-suite:
+    needs: [full-unit-core, full-unit-features, full-unit-app]
+    if: always() && (github.event_name == 'schedule' || startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.run_full_unit_tests))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - name: Evaluate sharded full-unit-suite coverage and results
+        shell: pwsh
+        run: |
+          . ./scripts/agent/common.ps1
+          $root = (Get-Location).Path
+          $declared = @(Get-AgentGradleModuleNames (Read-AgentText (Join-Path $root 'settings.gradle.kts')))
+          $discovered = @(
+            (Get-AgentTestFileIndex $root).Values |
+              ForEach-Object { $_ } |
+              Where-Object { $_.Module -in $declared -and $_.SourceSet -in @('test','commonTest','androidHostTest') } |
+              ForEach-Object { $_.Module } |
+              Sort-Object -Unique |
+              ForEach-Object {
+                $mp = $_.TrimStart(':').Replace(':','/')
+                $b = Read-AgentText (Join-Path $root "$mp/build.gradle.kts")
+                "${_}:$(Get-AgentAndroidUnitTestTaskName $_ $b)"
+              }
+          )
+          $sharded = @(
+            ':app:testDebugUnitTest',
+            ':core:ballistics-math:testAndroidHostTest',
+            ':core:data:testDebugUnitTest',
+            ':core:database:testAndroidHostTest',
+            ':core:domain:testAndroidHostTest',
+            ':core:hardware-ports:testAndroidHostTest',
+            ':core:localization:testAndroidHostTest',
+            ':core:model:testAndroidHostTest',
+            ':core:network:testAndroidHostTest',
+            ':core:preferences-data:testAndroidHostTest',
+            ':core:preferences-domain:testAndroidHostTest',
+            ':core:preferences-model:testAndroidHostTest',
+            ':core:ui:testDebugUnitTest',
+            ':core:units:testAndroidHostTest',
+            ':feature:ballistics:impl:testDebugUnitTest',
+            ':feature:favorites:impl:testDebugUnitTest',
+            ':feature:hitfactor:domain:testAndroidHostTest',
+            ':feature:hitfactor:impl:testDebugUnitTest',
+            ':feature:settings:impl:testDebugUnitTest',
+            ':feature:settings:presentation:testAndroidHostTest',
+            ':feature:shottimer:domain:testAndroidHostTest',
+            ':feature:shottimer:impl:testDebugUnitTest',
+            ':feature:sniper:impl:testDebugUnitTest',
+            ':feature:target:impl:testDebugUnitTest'
+          )
+          $missing = @($discovered | Where-Object { $_ -notin $sharded })
+          $extra = @($sharded | Where-Object { $_ -notin $discovered })
+          if ($missing.Count -or $extra.Count) {
+            Write-Error "Shard task mismatch. Missing: $($missing -join ', '); Extra: $($extra -join ', ')"
+          }
+          $core = '${{ needs.full-unit-core.result }}'
+          $features = '${{ needs.full-unit-features.result }}'
+          $app = '${{ needs.full-unit-app.result }}'
+          Write-Output "Shards ($($sharded.Count) tasks): core=$core features=$features app=$app"
+          if ($core -ne 'success' -or $features -ne 'success' -or $app -ne 'success') {
+            exit 1
+          }
