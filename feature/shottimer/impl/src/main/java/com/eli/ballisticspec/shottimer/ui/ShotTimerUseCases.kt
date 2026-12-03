@@ -11,10 +11,15 @@ import com.eli.ballisticspec.domain.usecase.ObserveUserSettingsUseCase
 import com.eli.ballisticspec.domain.usecase.SaveShotTimerDraftUseCase
 import com.eli.ballisticspec.domain.usecase.SaveShotTimerSessionUseCase
 import com.eli.ballisticspec.domain.usecase.SelectActiveProfileUseCase
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
 /**
  * Aggregates all Use Cases required by Shot Timer feature ViewModels.
  */
+@SingleIn(AppScope::class)
+@Inject
 data class ShotTimerUseCases(
     val saveSession: SaveShotTimerSessionUseCase,
     val saveDraft: SaveShotTimerDraftUseCase,

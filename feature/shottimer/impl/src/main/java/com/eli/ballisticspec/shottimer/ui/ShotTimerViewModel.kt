@@ -2,7 +2,9 @@ package com.eli.ballisticspec.shottimer.ui
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.CreationExtras
 import com.eli.ballisticspec.core.model.DrillPreset
 import com.eli.ballisticspec.core.model.BulletWeightUnit
 import com.eli.ballisticspec.core.model.GunTypePreset
@@ -21,6 +23,13 @@ import com.eli.ballisticspec.shottimer.service.ShotTimerController
 import com.eli.ballisticspec.shottimer.ui.state.DrillTimingMode
 import com.eli.ballisticspec.shottimer.ui.state.ShotTimerConfigManager
 import com.eli.ballisticspec.shottimer.ui.state.ShotTimerServiceCoordinator
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactory
+import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactoryKey
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -103,11 +112,22 @@ sealed interface ShotTimerUiAction {
  * Follows 2-Tier StateHolders architecture, combining Tier 1 coordinators ([ShotTimerConfigManager],
  * [ShotTimerServiceCoordinator], splits-metrics pipeline) with [ShotTimerUseCases].
  */
+@AssistedInject
 class ShotTimerViewModel(
     private val useCases: ShotTimerUseCases,
     private val appSnackbarManager: AppSnackbarManager,
-    savedStateHandle: SavedStateHandle
+    @Assisted savedStateHandle: SavedStateHandle
 ) : ViewModel() {
+
+    @AssistedFactory
+    @ViewModelAssistedFactoryKey(ShotTimerViewModel::class)
+    @ContributesIntoMap(AppScope::class)
+    fun interface Factory : ViewModelAssistedFactory {
+        override fun create(extras: CreationExtras): ShotTimerViewModel =
+            create(extras.createSavedStateHandle())
+
+        fun create(@Assisted savedStateHandle: SavedStateHandle): ShotTimerViewModel
+    }
 
     val configManager = ShotTimerConfigManager(savedStateHandle)
     val serviceCoordinator = ShotTimerServiceCoordinator()

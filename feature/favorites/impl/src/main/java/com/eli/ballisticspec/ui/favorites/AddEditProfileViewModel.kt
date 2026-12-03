@@ -4,13 +4,22 @@ import com.eli.ballisticspec.ui.favorites.util.ProfileBulletDimensionEditor
 import com.eli.ballisticspec.ui.favorites.util.ProfileEnvironmentUnitEditor
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.CreationExtras
 import com.eli.ballisticspec.core.model.ProfileSaveError
 import com.eli.ballisticspec.core.model.Result
 import com.eli.ballisticspec.core.ui.savedStateJson
 import com.eli.ballisticspec.domain.util.UnitConverterUtil
 import com.eli.ballisticspec.ui.favorites.util.ProfileFormSnapshot
 import com.eli.ballisticspec.ui.favorites.util.ProfileFormSnapshotMapper
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactory
+import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactoryKey
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.firstOrNull
@@ -18,10 +27,21 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 
+@AssistedInject
 class AddEditProfileViewModel(
     internal val useCases: AddEditProfileUseCases,
-    internal val savedStateHandle: SavedStateHandle
+    @Assisted internal val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
+
+    @AssistedFactory
+    @ViewModelAssistedFactoryKey(AddEditProfileViewModel::class)
+    @ContributesIntoMap(AppScope::class)
+    fun interface Factory : ViewModelAssistedFactory {
+        override fun create(extras: CreationExtras): AddEditProfileViewModel =
+            create(extras.createSavedStateHandle())
+
+        fun create(@Assisted savedStateHandle: SavedStateHandle): AddEditProfileViewModel
+    }
 
     val uiState: StateFlow<AddEditProfileUiState>
         field = MutableStateFlow(AddEditProfileUiState())

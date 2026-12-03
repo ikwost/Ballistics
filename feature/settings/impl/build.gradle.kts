@@ -2,6 +2,7 @@ plugins {
     id("bspec.android.feature.impl")
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.koin.compiler)
+    alias(libs.plugins.metro)
 }
 
 android {
@@ -23,18 +24,20 @@ dependencies {
     implementation(project(":core:common"))
     implementation(project(":core:localization"))
     implementation(project(":core:preferences-model"))
-    implementation(project(":core:preferences-domain"))
+    api(project(":core:preferences-domain"))
     implementation(project(":core:model"))
     implementation(project(":core:domain"))
     implementation(project(":core:ui"))
     implementation(project(":feature:settings:api"))
-    implementation(project(":feature:settings:presentation"))
+    api(project(":feature:settings:presentation"))
 
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)
     implementation(libs.koin.android)
     implementation(libs.koin.androidx.compose)
     implementation(libs.koin.compose.navigation3)
+    api(libs.metrox.viewmodel)
+    implementation(libs.metrox.viewmodel.compose)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.material3)

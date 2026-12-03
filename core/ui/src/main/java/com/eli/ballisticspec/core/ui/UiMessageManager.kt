@@ -10,6 +10,9 @@ import androidx.compose.ui.platform.LocalContext
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSnackbarVisuals
 import com.eli.ballisticspec.core.designsystem.ui.components.SnackbarVisualType
 import com.eli.ballisticspec.core.designsystem.ui.util.UiText
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -216,6 +219,8 @@ class UiMessageManager {
  * (Navigation drawer actions, background sync, deep-link errors, cross-screen alerts).
  * Automatically deduplicates identical messages in the queue to prevent repetitive sequential snackbars.
  */
+@SingleIn(AppScope::class)
+@Inject
 class AppSnackbarManager {
     val messages: StateFlow<ImmutableList<UserMessage>>
         field = MutableStateFlow<ImmutableList<UserMessage>>(persistentListOf())

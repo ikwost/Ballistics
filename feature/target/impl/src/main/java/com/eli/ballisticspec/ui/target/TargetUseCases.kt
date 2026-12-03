@@ -25,10 +25,15 @@ import com.eli.ballisticspec.domain.usecase.UpdateActiveCalibrationUseCase
 import com.eli.ballisticspec.domain.usecase.UpdateTargetImpactUseCase
 import com.eli.ballisticspec.domain.usecase.UpdateUserSettingsUseCase
 import com.eli.ballisticspec.domain.usecase.ValidateAnalysisModeTransitionUseCase
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
 /**
  * Aggregates all Use Cases required by [TargetAnalysisViewModel].
  */
+@SingleIn(AppScope::class)
+@Inject
 data class TargetUseCases(
     val calculateShotGroup: CalculateShotGroupUseCase,
     val rotateTargetImage: RotateTargetImageUseCase,
