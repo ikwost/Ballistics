@@ -109,6 +109,9 @@ jobs:
         shell: bash
         run: >-
           ./gradlew :app:androidApp:compileDebugKotlin compileDebugUnitTestKotlin
+          :app:shared:compileCommonMainKotlinMetadata
+          :app:shared:compileAndroidMain
+          :app:shared:compileAndroidHostTest
           :core:model:compileCommonMainKotlinMetadata
           :core:model:compileAndroidMain
           :core:model:compileAndroidHostTest

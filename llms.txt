@@ -25,6 +25,7 @@ system-invariants: Immutable observable UI state and explicit domain actions; lo
 ## Multi-Module System Registry
 All 7 `:feature:<name>:api` modules use `com.eli.ballisticspec.feature.<name>.api`; feature `:impl` modules span 3 package patterns shown below:
 - `:app:androidApp`: Android application entry point, Navigation3 root host, and Koin dependency injection graph assembler — pkg `com.eli.ballisticspec`; previews `app/androidApp/src/debug/.../ui/preview`; tests `app/androidApp/src/test/...`, `app/androidApp/src/androidTest/...`.
+- `:app:shared`: KMP entry module for localization and appearance settings. Its iOS entry point owns the settings lifetime used by the native host.
 - **Core Modules**:
   - `:core:model`: KMP library with shared models in `core/model/src/commonMain/kotlin`. The existing tests in `core/model/src/test/java` run as Android host tests.
   - `:core:units`: Portable hold formatting models and `BallisticFormatter` in `commonMain`. Common tests run on the Android host and are shared with the declared iOS targets.
