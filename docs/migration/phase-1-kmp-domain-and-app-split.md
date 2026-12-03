@@ -55,11 +55,12 @@ The shared `:core:preferences-data` module already provided the full `UserSettin
 
 ## 3. Workstream 1B — Split `:app` into `:app:androidApp` and `:app:shared`
 
-### `:app:shared` (New KMP Module)
+### `:app:shared` (KMP Entry Module)
+- The initial module exposes localization and appearance preferences. The iOS entry point owns the settings scope and releases the file when the host calls `close()`. Windows verifies Kotlin library compilation. Framework link and runtime verification require macOS.
 - Applies `bspec.kmp.library` (Android + `iosArm64` + `iosSimulatorArm64`).
-- `commonMain` dependencies (`api` exports for umbrella iOS framework):
+- Planned broader `commonMain` dependency scope for the umbrella framework:
   - `:core:model`, `:core:units`, `:core:ballistics-math`, `:core:preferences-model`, `:core:preferences-domain`, `:core:preferences-data`, `:core:localization`, `:core:hardware-ports`, `:core:domain`, `:core:database`, `:core:network`, `:feature:hitfactor:domain`, `:feature:shottimer:domain`.
-- `iosMain` additions:
+- Planned `iosMain` additions:
   - `IosDatabaseFactory` constructing `TargetDatabase` via `Room.databaseBuilder<TargetDatabase>(name = dbPath)` + `BundledSQLiteDriver` + `MIGRATION_12_13` + `MIGRATION_13_14` + `fallbackToDestructiveMigrationFrom(true, 1..11)`.
   - `IosSharedEntry` facade exposing initialized repositories and use cases to Swift (temporarily backed by Koin `commonMain` until Phase 2 switches to Metro).
   - Static iOS framework block (`baseName = "Shared"`, `isStatic = true`, `export(...)` for public KMP modules).
