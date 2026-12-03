@@ -578,11 +578,12 @@ class KotlinReferenceIndex:
 
 
 def is_wiring_hub(path: str) -> bool:
-    """True for DI modules and AppScreenNavigation router that should not act as transitive bridges."""
+    """True for DI graphs/modules and AppScreenNavigation router that should not act as transitive bridges."""
     return (
         path.endswith('/AppModule.kt')
         or path in ANDROID_APP_NAVIGATION
-        or ('/di/' in path and path.endswith('Module.kt'))
+        or ('/di/' in path and (path.endswith('Module.kt') or path.endswith('Bindings.kt') or path.endswith('Graph.kt')))
+        or path.endswith('AppGraph.kt')
     )
 
 
@@ -667,6 +668,8 @@ def structural_matches_for_path(path: str) -> list[tuple[str, str, bool]]:
         hits.append(('docs/architecture/data-layer.md', 'structural:room_or_data_layer', False))
     if path.endswith('/AppModule.kt') or ('/di/' in path and path.endswith('Module.kt')):
         hits.append(('docs/architecture/mvi-architecture.md', 'structural:koin_di', False))
+    if path.endswith('AppGraph.kt') or ('/di/' in path and (path.endswith('Bindings.kt') or path.endswith('Graph.kt'))):
+        hits.append(('docs/architecture/mvi-architecture.md', 'structural:metro_di', False))
     if path == 'core/common/src/main/res/values/strings.xml':
         hits.append(('docs/architecture/design-system.md', 'structural:base_strings', False))
     if path in VERIFY_DOCS_PARTIAL_TRIGGERS or (path.startswith('scripts/agent/') and path.endswith('.ps1')):

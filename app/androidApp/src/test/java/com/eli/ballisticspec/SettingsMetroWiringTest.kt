@@ -1,6 +1,5 @@
 package com.eli.ballisticspec
 
-import android.app.Application
 import android.app.LocaleManager
 import android.content.Intent
 import android.net.Uri
@@ -10,6 +9,7 @@ import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ApplicationProvider
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.components.SnackbarVisualType
@@ -19,11 +19,14 @@ import com.eli.ballisticspec.core.model.NightVisionColor
 import com.eli.ballisticspec.core.model.ThemeMode
 import com.eli.ballisticspec.core.model.UserSettings
 import com.eli.ballisticspec.core.ui.AppSnackbar
-import com.eli.ballisticspec.core.ui.AppSnackbarManager
+import com.eli.ballisticspec.di.OverrideSettingsAndroidAppGraph
+import com.eli.ballisticspec.di.TestMetroApplication
 import com.eli.ballisticspec.domain.repository.UserSettingsRepository
 import com.eli.ballisticspec.ui.settings.SettingsUiAction
 import com.eli.ballisticspec.ui.settings.SettingsUiState
 import com.eli.ballisticspec.ui.settings.SettingsViewModel
+import dev.zacsweers.metro.createGraphFactory
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -33,20 +36,14 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.koin.android.ext.koin.androidContext
-import org.koin.androidx.viewmodel.ext.android.getViewModel
-import org.koin.core.context.GlobalContext
-import org.koin.core.context.startKoin
-import org.koin.core.context.stopKoin
-import org.koin.dsl.module
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], application = Application::class)
-class SettingsKoinWiringTest {
+@Config(sdk = [34], application = TestMetroApplication::class)
+class SettingsMetroWiringTest {
     @get:Rule val composeRule = createEmptyComposeRule()
 
     private val initial = UserSettings(
@@ -56,24 +53,26 @@ class SettingsKoinWiringTest {
         startScreen = AppStartScreen.FAVORITES
     )
     private val repository = RecordingSettingsRepository(initial)
+    private val app: TestMetroApplication get() = ApplicationProvider.getApplicationContext()
 
     @Before
-    fun startTestKoin() {
-        stopKoin()
-        startKoin {
-            androidContext(ApplicationProvider.getApplicationContext())
-            allowOverride(true)
-            modules(appModule, module { single<UserSettingsRepository> { repository } })
-        }
+    fun startTestGraph() {
+        app.customAppGraph = createGraphFactory<OverrideSettingsAndroidAppGraph.Factory>().create(
+            applicationContext = app,
+            userSettingsRepository = repository,
+        )
     }
 
     @After
-    fun stopTestKoin() = stopKoin()
+    fun stopTestGraph() {
+        app.customAppGraph?.applicationScope?.cancel()
+        app.reset()
+    }
 
     @Test
     fun settingsRouteWritesThroughOneRepositoryAndAppliesCommittedLanguage() {
         withSettingsRoute { activity, viewModel ->
-            assertSame(repository, GlobalContext.get().get<UserSettingsRepository>())
+            assertSame(repository, app.appGraph.userSettingsRepository)
             assertEquals(initial, (viewModel.uiState.value as SettingsUiState.Success).userSettings)
             val localeManager = activity.getSystemService(LocaleManager::class.java)
 
@@ -106,7 +105,7 @@ class SettingsKoinWiringTest {
             assertEquals(SnackbarVisualType.ERROR, message.snackbar.visualType)
             assertEquals(initial, repository.userSettings.value)
             assertEquals(1, repository.attempts)
-            assertTrue(GlobalContext.get().get<AppSnackbarManager>().messages.value.isEmpty())
+            assertTrue(app.appGraph.appSnackbarManager.messages.value.isEmpty())
 
             viewModel.onAction(SettingsUiAction.MessageConsumed(message.id + 1))
             settle()
@@ -126,7 +125,11 @@ class SettingsKoinWiringTest {
             val titles = composeRule.onAllNodesWithText(activity.getString(R.string.settings_title))
             assertTrue(titles.fetchSemanticsNodes().indices.any { titles[it].isDisplayed() })
             composeRule.onNodeWithText(activity.getString(R.string.theme_mode_label)).assertIsDisplayed()
-            assertions(activity, activity.getViewModel())
+            val viewModel = ViewModelProvider(
+                activity,
+                app.appGraph.metroViewModelFactory,
+            )[SettingsViewModel::class.java]
+            assertions(activity, viewModel)
         } finally {
             controller.pause().stop().destroy()
         }

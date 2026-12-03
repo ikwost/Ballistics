@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.hasSetTextAction
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ApplicationProvider
 import com.eli.ballisticspec.core.common.R
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
+import com.eli.ballisticspec.core.ui.LocalImageAcquisitionRepository
 import com.eli.ballisticspec.core.model.BulletDimensionUnit
 import com.eli.ballisticspec.core.model.BulletWeightUnit
 import com.eli.ballisticspec.core.model.PressureUnit
@@ -28,16 +30,11 @@ import com.eli.ballisticspec.ui.favorites.util.ProfileEnvironmentUnitEditor
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.koin.core.context.startKoin
-import org.koin.core.context.stopKoin
-import org.koin.dsl.module
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
@@ -49,13 +46,6 @@ class AddProfileContentTest {
     @get:Rule val rule = createComposeRule()
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val form = AddEditProfileUiState(profileTitle = "Preview profile", bulletGrain = "175", isModified = true)
-
-    @Before fun setup() {
-        stopKoin()
-        startKoin { modules(module { single<ImageAcquisitionRepository> { mockk() } }) }
-    }
-
-    @After fun cleanup() = stopKoin()
 
     private fun environment(f: AddEditProfileUiState) = mapOf(
         ProfileEnvironmentUnitEditor.Field.TEMPERATURE to ProfileEnvironmentUnitEditor.Value(f.zeroTemperatureCelsius, TemperatureUnit.CELSIUS),
@@ -135,7 +125,9 @@ class AddProfileContentTest {
             val owner = LocalOnBackPressedDispatcherOwner.current
             SideEffect { dispatcher = owner?.onBackPressedDispatcher }
             BallisticPreviewEnvironment(darkTheme = false) {
-                AddProfileScreen(identity.value, onNavigateBack = { backs++ }, onProfileSaved = { saved++ }, viewModel = viewModel)
+                CompositionLocalProvider(LocalImageAcquisitionRepository provides mockk()) {
+                    AddProfileScreen(identity.value, onNavigateBack = { backs++ }, onProfileSaved = { saved++ }, viewModel = viewModel)
+                }
             }
         }
         rule.runOnIdle { dispatcher!!.onBackPressed() }

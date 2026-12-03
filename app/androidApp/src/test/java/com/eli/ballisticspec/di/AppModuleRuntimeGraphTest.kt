@@ -1,16 +1,14 @@
 package com.eli.ballisticspec.di
 
-import com.eli.ballisticspec.core.preferences.domain.AppearancePreferencesRepository
-
-import org.koin.android.ext.koin.androidContext
-import io.mockk.*
 import android.content.Context
 import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ApplicationProvider
-import com.eli.ballisticspec.MainActivityViewModel
 import com.eli.ballisticspec.BallisticSpecApplication
+import com.eli.ballisticspec.MainActivityViewModel
+import com.eli.ballisticspec.core.preferences.domain.AppearancePreferencesRepository
 import com.eli.ballisticspec.domain.usecase.CalculateSniperSolutionUseCase
 import com.eli.ballisticspec.domain.usecase.SimulateWezHitProbabilityUseCase
 import com.eli.ballisticspec.domain.usecase.ValidateTrajectoryTruingUseCase
@@ -25,9 +23,11 @@ import com.eli.ballisticspec.ui.favorites.AddEditProfileViewModel
 import com.eli.ballisticspec.ui.favorites.FavoritesViewModel
 import com.eli.ballisticspec.ui.settings.SettingsViewModel
 import com.eli.ballisticspec.ui.target.TargetAnalysisViewModel
-import kotlin.coroutines.ContinuationInterceptor
-import kotlin.reflect.KClass
-import kotlinx.coroutines.CoroutineDispatcher
+import dev.zacsweers.metro.createGraphFactory
+import io.mockk.Called
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.verify
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -39,57 +39,52 @@ import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.koin.core.Koin
-import org.koin.core.annotation.KoinInternalApi
-import org.koin.core.context.GlobalContext
-import org.koin.core.qualifier.named
-import org.koin.viewmodel.resolveViewModel
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.LooperMode
+import kotlin.coroutines.ContinuationInterceptor
+import kotlin.reflect.KClass
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = BallisticSpecApplication::class)
 @LooperMode(LooperMode.Mode.PAUSED)
-@OptIn(KoinInternalApi::class)
 class AppModuleRuntimeGraphTest {
 
     @Test
     fun application_graph_resolves_roots_with_real_owner_saved_state_and_binding_lifetimes() {
         val application = ApplicationProvider.getApplicationContext<BallisticSpecApplication>()
         // BallisticSpecApplication owns startup and its asynchronous warmup; retain that graph.
-        val koin = GlobalContext.get()
+        val graph = application.appGraph
         val owners = mutableListOf<ActivityController<ComponentActivity>>()
         var applicationScope: CoroutineScope? = null
         try {
-            assertSame(application, koin.get<Context>())
-            assertSame(Dispatchers.IO, koin.get<CoroutineDispatcher>())
-            assertSame(Dispatchers.IO, koin.get<CoroutineDispatcher>(named("IoDispatcher")))
-            assertSame(Dispatchers.Default, koin.get<CoroutineDispatcher>(named("DefaultDispatcher")))
+            assertSame(application, graph.applicationContext)
+            assertSame(Dispatchers.IO, graph.ioDispatcher)
+            assertSame(Dispatchers.Default, graph.defaultDispatcher)
 
-            val scope = koin.get<CoroutineScope>(named("ApplicationScope"))
+            val scope = graph.applicationScope
             applicationScope = scope
-            assertSame(scope, koin.get<CoroutineScope>(named("ApplicationScope")))
+            assertSame(scope, graph.applicationScope)
             val job = scope.coroutineContext[Job]
             assertNotNull(job)
             assertTrue("ApplicationScope Job must be active", job!!.isActive)
             assertSame(Dispatchers.IO, scope.coroutineContext[ContinuationInterceptor])
 
-            val sensor = koin.get<com.eli.ballisticspec.domain.sensor.DeviceSensorRepository>()
+            val sensor = graph.deviceSensorRepository
             assertEquals("com.eli.ballisticspec.data.sensor.AndroidDeviceSensorDataSource", sensor.javaClass.name)
-            assertSame(sensor, koin.get<com.eli.ballisticspec.domain.sensor.DeviceSensorRepository>())
-            val weather = koin.get<com.eli.ballisticspec.domain.repository.WeatherRepository>()
+            assertSame(sensor, graph.deviceSensorRepository)
+            val weather = graph.weatherRepository
             assertEquals("com.eli.ballisticspec.data.weather.OpenMeteoWeatherDataSource", weather.javaClass.name)
-            assertSame(weather, koin.get<com.eli.ballisticspec.domain.repository.WeatherRepository>())
-            val ble = koin.get<com.eli.ballisticspec.domain.ble.BlePeripheralRepository>()
+            assertSame(weather, graph.weatherRepository)
+            val ble = graph.blePeripheralRepository
             assertEquals("com.eli.ballisticspec.data.ble.AndroidBlePeripheralDataSource", ble.javaClass.name)
-            assertSame(ble, koin.get<com.eli.ballisticspec.domain.ble.BlePeripheralRepository>())
+            assertSame(ble, graph.blePeripheralRepository)
             val externalScope = ble.javaClass.getDeclaredField("externalScope").apply { isAccessible = true }
             assertSame(scope, externalScope.get(ble))
-            val firstAcquisition = koin.get<com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository>()
-            val secondAcquisition = koin.get<com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository>()
+            val firstAcquisition = graph.imageAcquisitionRepository
+            val secondAcquisition = graph.imageAcquisitionRepository
             assertEquals("com.eli.ballisticspec.data.repository.AndroidImageAcquisitionRepository", firstAcquisition.javaClass.name)
             assertNotSame(firstAcquisition, secondAcquisition)
             val helperField = firstAcquisition.javaClass.getDeclaredField("imageFileHelper").apply { isAccessible = true }
@@ -97,8 +92,8 @@ class AppModuleRuntimeGraphTest {
             val secondHelper = helperField.get(secondAcquisition)
             assertNotSame(firstHelper, secondHelper)
             val helperDispatcher = firstHelper.javaClass.getDeclaredField("ioDispatcher").apply { isAccessible = true }
-            assertSame(koin.get<CoroutineDispatcher>(named("IoDispatcher")), helperDispatcher.get(firstHelper))
-            assertSame(koin.get<CoroutineDispatcher>(named("IoDispatcher")), helperDispatcher.get(secondHelper))
+            assertSame(graph.ioDispatcher, helperDispatcher.get(firstHelper))
+            assertSame(graph.ioDispatcher, helperDispatcher.get(secondHelper))
 
             fun owner(sensitivity: String): ComponentActivity {
                 val intent = Intent(application, ComponentActivity::class.java).putExtra(
@@ -126,14 +121,14 @@ class AppModuleRuntimeGraphTest {
             )
             val instances = roots.associateWith { type ->
                 val key = "runtime-graph:${type.qualifiedName}"
-                val first = resolve(koin, firstOwner, type, key)
-                assertSame(type.qualifiedName, first, resolve(koin, firstOwner, type, key))
+                val first = resolve(graph, firstOwner, type, key)
+                assertSame(type.qualifiedName, first, resolve(graph, firstOwner, type, key))
                 first
             }
             assertEquals(11, instances.size)
 
-            val countdownClock = koin.get<StageCountdownClock>()
-            assertSame(countdownClock, koin.get<StageCountdownClock>())
+            val countdownClock = graph.stageCountdownClock
+            assertSame(countdownClock, graph.stageCountdownClock)
             assertEquals("com.eli.ballisticspec.feature.sniper.ui.AndroidStageCountdownClock", countdownClock.javaClass.name)
             val beforeClockRead = android.os.SystemClock.elapsedRealtime()
             val countdownNow = countdownClock.elapsedRealtimeMillis()
@@ -146,32 +141,32 @@ class AppModuleRuntimeGraphTest {
             val injectedMessages = SniperViewModel::class.java.getDeclaredField("appSnackbarManager")
             injectedMessages.isAccessible = true
             assertSame("Sniper failures reach the root snackbar queue",
-                koin.get<com.eli.ballisticspec.core.ui.AppSnackbarManager>(), injectedMessages.get(sniper))
+                graph.appSnackbarManager, injectedMessages.get(sniper))
 
             val timer = instances.getValue(ShotTimerViewModel::class) as ShotTimerViewModel
             val timerKey = "runtime-graph:${ShotTimerViewModel::class.qualifiedName}"
             assertSensitivity(timer, 0.37f)
-            val differentKeyTimer = resolve(koin, firstOwner, ShotTimerViewModel::class, "$timerKey:other")
+            val differentKeyTimer = resolve(graph, firstOwner, ShotTimerViewModel::class, "$timerKey:other")
             assertNotSame(timer, differentKeyTimer)
             assertSensitivity(differentKeyTimer, 0.37f)
 
             val secondOwner = owner("0.61")
-            val secondOwnerTimer = resolve(koin, secondOwner, ShotTimerViewModel::class, timerKey)
+            val secondOwnerTimer = resolve(graph, secondOwner, ShotTimerViewModel::class, timerKey)
             assertNotSame(timer, secondOwnerTimer)
             assertNotSame(differentKeyTimer, secondOwnerTimer)
-            assertSame(secondOwnerTimer, resolve(koin, secondOwner, ShotTimerViewModel::class, timerKey))
+            assertSame(secondOwnerTimer, resolve(graph, secondOwner, ShotTimerViewModel::class, timerKey))
             assertSensitivity(secondOwnerTimer, 0.61f)
             assertSensitivity(timer, 0.37f)
             assertSensitivity(differentKeyTimer, 0.37f)
 
             assertFactoryDispatcher {
-                koin.get<CalculateSniperSolutionUseCase>()
+                graph.calculateSniperSolutionUseCase
             }
             assertFactoryDispatcher {
-                koin.get<SimulateWezHitProbabilityUseCase>()
+                graph.simulateWezHitProbabilityUseCase
             }
             assertFactoryDispatcher {
-                koin.get<ValidateTrajectoryTruingUseCase>()
+                graph.validateTrajectoryTruingUseCase
             }
             println("runtime graph: 11 roots retained per owner/key; timer keys/owners isolated; " +
                 "SavedState config 0.37/0.61; dispatcher/scope bindings; 3 Default-dispatched factories")
@@ -181,14 +176,13 @@ class AppModuleRuntimeGraphTest {
                 owners.asReversed().forEach { it.pause().stop().destroy() }
             } finally {
                 applicationScope?.cancel()
-                GlobalContext.stopKoin()
             }
         }
     }
 
     @Test
     fun resolving_real_repositories_does_not_activate_sensor_ble_or_network_work() {
-        // Actual appModule definitions and repositories; external services are guarded fixtures.
+        // Actual AndroidAppGraph definitions and repositories; external services are guarded fixtures.
         val application = ApplicationProvider.getApplicationContext<BallisticSpecApplication>()
         val sensors = mockk<android.hardware.SensorManager>(relaxed = true)
         val bluetooth = mockk<android.bluetooth.BluetoothManager>()
@@ -211,26 +205,23 @@ class AppModuleRuntimeGraphTest {
             }
             override fun connectFailed(uri: java.net.URI, address: java.net.SocketAddress, error: java.io.IOException) = Unit
         })
-        val graph = org.koin.dsl.koinApplication {
-            androidContext(context)
-            modules(com.eli.ballisticspec.appModule)
-        }
+        val isolatedGraph = createGraphFactory<AndroidAppGraph.Factory>().create(context)
         var scope: CoroutineScope? = null
         try {
             verify { sensors wasNot Called }
             verify(exactly = 0) { bluetooth.adapter }
-            scope = graph.koin.get(named("ApplicationScope"))
+            scope = isolatedGraph.applicationScope
             val scopeJob = requireNotNull(scope.coroutineContext[Job])
             assertTrue(scopeJob.children.none())
-            val appearance = graph.koin.get<AppearancePreferencesRepository>()
-            assertSame(appearance, graph.koin.get<AppearancePreferencesRepository>())
+            val appearance: AppearancePreferencesRepository = isolatedGraph.appearancePreferencesRepository
+            assertSame(appearance, isolatedGraph.appearancePreferencesRepository)
             assertEquals("com.eli.ballisticspec.data.repository.AndroidAppearancePreferencesRepository",
                 appearance.javaClass.name)
-            graph.koin.get<com.eli.ballisticspec.domain.sensor.DeviceSensorRepository>()
-            graph.koin.get<com.eli.ballisticspec.domain.repository.WeatherRepository>()
-            val ble = graph.koin.get<com.eli.ballisticspec.domain.ble.BlePeripheralRepository>()
-            graph.koin.get<com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository>()
-            graph.koin.get<com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository>()
+            isolatedGraph.deviceSensorRepository
+            isolatedGraph.weatherRepository
+            val ble = isolatedGraph.blePeripheralRepository
+            isolatedGraph.imageAcquisitionRepository
+            isolatedGraph.imageAcquisitionRepository
             verify { sensors wasNot Called }
             verify(exactly = 1) { bluetooth.adapter }
             verify(exactly = 0) { adapter.bluetoothLeScanner }
@@ -240,11 +231,8 @@ class AppModuleRuntimeGraphTest {
             assertEquals("Resolution must not fetch weather", 0, networkAttempts.get())
         } finally {
             scope?.cancel()
-            graph.close()
             java.net.ProxySelector.setDefault(previousProxy)
-            // Each Robolectric method creates a new application; do not retain this method's global graph.
-            GlobalContext.getOrNull()?.get<CoroutineScope>(named("ApplicationScope"))?.cancel()
-            GlobalContext.stopKoin()
+            application.appGraph.applicationScope.cancel()
         }
     }
 
@@ -267,15 +255,13 @@ class AppModuleRuntimeGraphTest {
     }
 
     private fun <T : ViewModel> resolve(
-        koin: Koin,
+        graph: AndroidAppGraph,
         owner: ComponentActivity,
         type: KClass<T>,
         key: String
-    ): T = resolveViewModel(
-        vmClass = type,
-        viewModelStore = owner.viewModelStore,
-        key = key,
-        extras = owner.defaultViewModelCreationExtras,
-        scope = koin.scopeRegistry.rootScope
-    )
+    ): T = ViewModelProvider.create(
+        owner = owner,
+        factory = graph.metroViewModelFactory,
+        extras = owner.defaultViewModelCreationExtras
+    )[key, type]
 }

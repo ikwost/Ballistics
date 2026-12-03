@@ -7,7 +7,7 @@ sources:
   - resource: ../../feature/settings/api/src/main/java/com/eli/ballisticspec/feature/settings/api/SettingsRoute.kt
   - resource: ../../feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsScreen.kt
   - resource: ../../feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/SettingsViewModel.kt
-  - resource: ../../feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/di/SettingsFeatureModule.kt
+  - resource: ../../feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/di/SettingsFeatureBindings.kt
   - resource: ../../core/model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/UserSettings.kt
   - id: app-language
     resource: ../../core/preferences-model/src/commonMain/kotlin/com/eli/ballisticspec/core/model/AppLanguage.kt

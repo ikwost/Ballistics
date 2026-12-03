@@ -42,9 +42,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.koin.core.context.startKoin
-import org.koin.core.context.stopKoin
-import org.koin.dsl.module
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
@@ -69,14 +66,6 @@ class ShotTimerServiceLifecycleAndFocusTest {
     @Before
     fun setup() {
         Dispatchers.setMain(StandardTestDispatcher(scheduler))
-        stopKoin()
-        startKoin {
-            modules(module {
-                single<ShotTimerRepository> { repository }
-                single { CalculateShotSplitsUseCase() }
-                single { messages }
-            })
-        }
         every { capture.startCapture(any()) } returns true
         coEvery { buzzer.playStartBuzzer(any()) } coAnswers {
             BuzzerPlayResult(
@@ -89,6 +78,9 @@ class ShotTimerServiceLifecycleAndFocusTest {
         }
         controller = Robolectric.buildService(ShotTimerService::class.java)
         service = controller.get()
+        service.snackbarManagerProvider = { messages }
+        service.shotTimerRepositoryProvider = { repository }
+        service.calculateShotSplitsProvider = { CalculateShotSplitsUseCase() }
         set("audioCaptureManager\$delegate", lazy { capture })
         set("buzzerPlayer\$delegate", lazy { buzzer })
         detector = get("shotDetector") as ShotDetector
@@ -103,7 +95,6 @@ class ShotTimerServiceLifecycleAndFocusTest {
         controller.destroy()
         scheduler.runCurrent()
         Dispatchers.resetMain()
-        stopKoin()
         unmockkAll()
     }
 

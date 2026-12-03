@@ -18,11 +18,6 @@
     volatile <fields>;
 }
 
-# Koin - keep framework registration entry points
--keepnames class org.koin.core.** { *; }
--keep class org.koin.android.** { *; }
--dontwarn org.koin.**
-
 # Room - keep entities, DAOs, and DB classes
 -keep class * extends androidx.room.RoomDatabase { *; }
 -keep @androidx.room.Entity class * { *; }

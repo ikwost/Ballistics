@@ -22,26 +22,28 @@ import com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository
 import com.eli.ballisticspec.domain.repository.ShotTimerRepository
 import com.eli.ballisticspec.domain.usecase.*
 import com.eli.ballisticspec.feature.hitfactor.ui.*
+import androidx.compose.runtime.CompositionLocalProvider
+import com.eli.ballisticspec.core.ui.LocalAppSnackbarManager
+import com.eli.ballisticspec.core.ui.LocalImageAcquisitionRepository
 import com.eli.ballisticspec.shottimer.ui.ShotTimerUseCases
 import com.eli.ballisticspec.shottimer.ui.history.ShotTimerHistoryViewModel
 import com.eli.ballisticspec.ui.ballistics.BallisticTableViewModel
 import com.eli.ballisticspec.ui.target.TargetCallerVmFixture
+import dev.zacsweers.metrox.viewmodel.LocalMetroViewModelFactory
+import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactory
+import dev.zacsweers.metrox.viewmodel.MetroViewModelFactory
+import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactory
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.test.*
 import org.junit.Assert.*
-import org.koin.core.Koin
-import org.koin.core.context.GlobalContext
-import org.koin.core.context.startKoin
-import org.koin.core.context.stopKoin
-import org.koin.core.module.dsl.viewModel
-import org.koin.dsl.module
 import org.robolectric.Robolectric
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ActivityController
 import java.util.Locale
+import kotlin.reflect.KClass
 
 class HitFactorLifetimeActivity : ComponentActivity() {
     internal var configurationDestroy: Boolean? = null
@@ -64,13 +66,19 @@ class HitFactorLifetimeActivity : ComponentActivity() {
                 verifiedCompositionOwners = true
             }
             MaterialTheme {
-                AppScreenNavigation(
-                    startDestination = AppDestinations.ShotTimerHistory,
-                    deepLinkEvents = f.phase.routes,
-                    targetViewModel = f.phase.target.vm,
-                    tableViewModel = f.phase.inertTable,
-                    appSnackbarManager = f.phase.snackbar
-                )
+                CompositionLocalProvider(
+                    LocalMetroViewModelFactory provides f.phase.viewModelFactory,
+                    LocalAppSnackbarManager provides f.phase.snackbar,
+                    LocalImageAcquisitionRepository provides mockk()
+                ) {
+                    AppScreenNavigation(
+                        startDestination = AppDestinations.ShotTimerHistory,
+                        deepLinkEvents = f.phase.routes,
+                        targetViewModel = f.phase.target.vm,
+                        tableViewModel = f.phase.inertTable,
+                        appSnackbarManager = f.phase.snackbar
+                    )
+                }
             }
         }
     }
@@ -101,7 +109,7 @@ internal class HitFactorLifetimeBoundaryFixture(private val rule: ComposeTestRul
         val snackbar: AppSnackbarManager,
         val routes: MutableSharedFlow<NavKey>,
         val constructed: MutableList<HitFactorViewModel>,
-        val koin: Koin
+        val viewModelFactory: MetroViewModelFactory
     )
 
     private val repo = object : ShotTimerRepository {
@@ -126,7 +134,6 @@ internal class HitFactorLifetimeBoundaryFixture(private val rule: ComposeTestRul
     }
 
     private fun createPhase(): Phase {
-        assertNull("Previous Koin must have stopped", GlobalContext.getOrNull())
         val target = TargetCallerVmFixture(scheduler)
         val snackbar = AppSnackbarManager()
         val constructed = mutableListOf<HitFactorViewModel>()
@@ -137,19 +144,22 @@ internal class HitFactorLifetimeBoundaryFixture(private val rule: ComposeTestRul
             ObserveActiveProfileUseCase(target.repo), ObserveUserSettingsUseCase(target.settings),
             ObserveShotTimerSessionsUseCase(repo), DeleteShotTimerSessionUseCase(repo)
         )
-        val koin = startKoin {
-            modules(module {
-                single<ImageAcquisitionRepository> { mockk() }
-                single { CalculateHitFactorUseCase() }
-                single { CalculateTacticalBreakEvenUseCase() }
-                single { HitFactorUseCases(get(), get()) }
-                // Production-equivalent factories; only construction recording is added.
-                viewModel { HitFactorViewModel(get()).also { constructed += it; trace("factoryVM=${identity(it)}") } }
-                viewModel { ShotTimerHistoryViewModel(timerCases, snackbar) }
-            })
-        }.koin
+        val hitFactorUseCases = HitFactorUseCases(CalculateHitFactorUseCase(), CalculateTacticalBreakEvenUseCase())
+        val viewModelFactory = object : MetroViewModelFactory() {
+            override val viewModelProviders: Map<KClass<out androidx.lifecycle.ViewModel>, () -> androidx.lifecycle.ViewModel> =
+                mapOf(
+                    HitFactorViewModel::class to {
+                        HitFactorViewModel(hitFactorUseCases).also { constructed += it; trace("factoryVM=${identity(it)}") }
+                    },
+                    ShotTimerHistoryViewModel::class to { ShotTimerHistoryViewModel(timerCases, snackbar) }
+                )
+            override val assistedFactoryProviders: Map<KClass<out androidx.lifecycle.ViewModel>, () -> ViewModelAssistedFactory> =
+                emptyMap()
+            override val manualAssistedFactoryProviders: Map<KClass<out ManualViewModelAssistedFactory>, () -> ManualViewModelAssistedFactory> =
+                emptyMap()
+        }
         return Phase(target, mockk(relaxed = true), snackbar,
-            MutableSharedFlow(replay = 0, extraBufferCapacity = 1), constructed, koin)
+            MutableSharedFlow(replay = 0, extraBufferCapacity = 1), constructed, viewModelFactory)
     }
 
     fun mount() {
@@ -206,10 +216,8 @@ internal class HitFactorLifetimeBoundaryFixture(private val rule: ComposeTestRul
         assertEquals(false, oldActivity.configurationDestroy)
         assertTrue("Destroyed Activity must clear its complete ViewModelStore", oldStore.keys().isEmpty())
         oldPhase.target.close()
-        stopKoin()
-        assertNull(GlobalContext.getOrNull())
         phase = createPhase()
-        assertNotSame(oldPhase.koin, phase.koin)
+        assertNotSame(oldPhase.viewModelFactory, phase.viewModelFactory)
         assertNotSame(oldPhase.target, phase.target)
         assertNotSame(oldPhase.routes, phase.routes)
         assertTrue(phase.routes.replayCache.isEmpty())
@@ -322,7 +330,6 @@ internal class HitFactorLifetimeBoundaryFixture(private val rule: ComposeTestRul
             scheduler.runCurrent()
         }
         if (::phase.isInitialized) phase.target.close()
-        stopKoin()
         Dispatchers.resetMain()
         Locale.setDefault(oldLocale)
         HitFactorLifetimeActivity.current = null

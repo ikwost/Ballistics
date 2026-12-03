@@ -1,16 +1,19 @@
 {
   "schema": 1,
-  "comparison_base": "f2f3589939a44a0388ce9c3ea55ca7fb39bc930a",
-  "review": "Phase 2.3 (P2.3) Metro DI feature ViewModels, AndroidAppGraph, and ShotTimerServiceDependenciesProvider: adds metrox-viewmodel 1.6.1 bindings across :core:ui, all seven :feature:*:impl modules, ShotTimerServiceDependenciesProvider, SettingsFeatureBindings, SniperFeatureBindings, and AndroidAppGraph/BallisticMetroViewModelFactory while preserving Koin 4.2.2 dual bindings and Room v14 schemas unchanged, and updates CI/nightly/docs/skills.",
+  "comparison_base": "1f6f1114c6d8af49e238bbc688dbbcbe74737320",
+  "review": "Phase 2.4 (P2.4) Metro 1.6.1 DI cutover and Koin removal: cuts over BallisticSpecApplication, MainActivity (LocalMetroViewModelFactory and LocalAppSnackbarManager), AppScreenNavigation, all 11 feature/app ViewModel screens, image launchers (ImageAcquisitionDependenciesProvider / LocalImageAcquisitionRepository), ShotTimerService, and all 18 Koin test/fixture files to Metro 1.6.1; deletes all 10 Koin module files plus Koin dependencies across Gradle, libs.versions.toml, and proguard-rules.pro; updates CI, scripts, HTML guides, OKF docs, and paired skills while preserving Room v14 schemas unchanged.",
   "groups": [
     {
       "paths": [
+        "build.gradle.kts",
         "gradle/libs.versions.toml",
+        "core/data/**",
+        "core/network/**",
         "core/ui/**",
         "feature/**",
         "app/androidApp/**"
       ],
-      "reason": "Wire Metro 1.6.1 metrox-viewmodel and @ContributesIntoMap/@AssistedInject/binding providers across :core:ui, all seven :feature:*:impl modules, ShotTimerServiceDependenciesProvider, and AndroidAppGraph in dual-binding coexistence with Koin 4.2.2, plus Robolectric Metro verification tests.",
+      "reason": "Cut over app/feature runtime DI and 18 test/fixture files to Metro 1.6.1 (AndroidAppContract, AndroidAppGraph, BallisticMetroViewModelFactory, OverrideSettingsAndroidAppGraph, LocalAppSnackbarManager, ImageAcquisitionDependenciesProvider), delete all 10 Koin module files, and remove Koin plugin/dependencies and ProGuard rules.",
       "checks": [
         "manual-review",
         "docs",
@@ -18,17 +21,26 @@
         "contract-review"
       ],
       "application": {
-        "rationale": "Verify AndroidAppGraph and ShotTimerServiceDependenciesProvider without Koin, Koin dual-binding runtime compatibility, all 11 feature and app ViewModel suites, upstream core/shared Metro graph tests, module boundaries, Metro hidden-dependency checks, iOS .klib compilation, Room v14 schema parity, and Android Lint/R8 release builds.",
+        "rationale": "Verify Metro-only graph wiring, ShotTimerServiceDependenciesProvider, MainActivity/Settings/HitFactor/Target Compose Robolectric tests, all 11 ViewModels, upstream Metro graph regressions, Metro hidden-dependency checks, iOS .klib compilation, module boundaries, Room v14 schema parity, and Android Lint/R8 release builds without Koin.",
         "named_tests": [
           "AndroidAppMetroGraphTest",
-          "AppModuleKoinTest",
           "AppModuleRuntimeGraphTest",
-          "SettingsKoinWiringTest",
+          "SettingsMetroWiringTest",
           "MainActivityLaunchRoutingTest",
+          "AddProfileContentTest",
+          "HitFactorLifetimeBoundaryTest",
+          "HitFactorRouteReentryTest",
+          "TargetImageCallerSupersessionTest",
+          "TargetImageLaunchersSupersessionTest",
+          "ShotTimerDraftRoomIntegrationTest",
           "AllLanguagesStringParityTest",
           "ShotTimerServiceMetroDependenciesTest",
-          "ShotTimerServiceLifecycleAndFocusTest",
+          "ShotTimerCaptureFailureTest",
           "ShotTimerServiceInputBoundaryTest",
+          "ShotTimerServiceLifecycleAndFocusTest",
+          "ShotTimerServiceDraftStatsTest",
+          "ShotTimerDraftOwnershipWaitAwareTest",
+          "ShotTimerDraftOwnershipWaitAwareV2Test",
           "ShotTimerViewModelTest",
           "ShotTimerHistoryViewModelTest",
           "BallisticTableViewModelTest",
@@ -46,8 +58,8 @@
           "SharedAppGraphContractTest"
         ],
         "scenarios": [
-          "Compile :app:androidApp debug and unit tests, compileKotlinIosArm64/compileKotlinIosSimulatorArm64/compileTestKotlinIosSimulatorArm64, and pass all Metro hidden-dependency checks across :core:domain, :core:database, :core:network, :core:data, :core:ui, :app:shared, all seven :feature:*:impl modules, and :app:androidApp.",
-          "Verify 46 Android KMP and 28 production / 6 test-fixture feature classpaths via verify_module_boundaries.ps1, confirm Room schemas 9.json-14.json are unchanged vs origin/master, and pass :app:androidApp:lintDebug and :app:androidApp:assembleRelease."
+          "Pass all check*MetroHiddenDependencies tasks, :app:androidApp:compileDebugKotlin, :app:androidApp:compileDebugUnitTestKotlin, compileKotlinIosArm64, compileKotlinIosSimulatorArm64, compileTestKotlinIosSimulatorArm64, and confirm zero Koin references remain in code, Gradle, catalog, or ProGuard files.",
+          "Verify 46 Android KMP and 28 production / 6 real-data test feature classpaths via verify_module_boundaries.ps1, confirm Room schemas 9.json-14.json are unchanged vs origin/master, and pass :app:androidApp:lintDebug and :app:androidApp:assembleRelease."
         ]
       },
       "deadline": "local"
@@ -55,28 +67,27 @@
     {
       "paths": [
         ".github/workflows/android_ci.yml",
-        ".github/workflows/release_nightly.yml"
+        "scripts/agent/**",
+        "scripts/okf/**"
       ],
-      "reason": "Add P2.3 Metro hidden-dependency checks, ShotTimerServiceMetroDependenciesTest, and AndroidAppMetroGraphTest verification to CI and nightly release workflows.",
+      "reason": "Update CI test filters, HTML inventory, agent tool test fixtures, and doc_drift_prefilter Metro DI structural rules after removing Koin.",
       "checks": [
         "manual-review",
         "docs",
         "helpers",
+        "okf-tests",
         "contract-review"
       ],
       "deadline": "local"
     },
     {
       "paths": [
-        ".agents/skills/mvi-architecture/SKILL.md",
-        ".agents/skills/shot-timer/SKILL.md",
-        "docs/architecture/mvi-architecture.md",
-        "docs/features/shot-timer.md",
-        "docs/migration/master-plan.md",
-        "docs/migration/phase-2-metro-di-migration.md",
+        ".agents/skills/**",
+        "docs/**",
+        "README.md",
         "llms.txt"
       ],
-      "reason": "Synchronize OKF contracts, mvi-architecture and shot-timer skills, migration plans, and module registry with P2.3 dual-binding Metro ViewModel, AndroidAppGraph, and ShotTimerServiceDependenciesProvider additions.",
+      "reason": "Update HTML interactive guides, OKF architecture/feature contracts, ADR-002, migration plans (Phase 2 complete), mvi-architecture/data-layer/ui-navigation skills, README, and llms.txt to reflect Metro 1.6.1 sole DI.",
       "checks": [
         "manual-review",
         "docs",

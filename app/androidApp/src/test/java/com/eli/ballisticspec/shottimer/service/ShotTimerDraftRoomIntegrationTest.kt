@@ -1,6 +1,7 @@
 package com.eli.ballisticspec.shottimer.service
 
 import com.eli.ballisticspec.core.model.*
+import com.eli.ballisticspec.di.TestMetroApplication
 import com.eli.ballisticspec.shottimer.ui.ShotTimerUiAction
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
@@ -12,7 +13,7 @@ import org.robolectric.annotation.Config
 
 /** Actual PCM -> service -> VM/use cases -> OfflineFirst repository -> Room. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+@Config(sdk = [34], application = TestMetroApplication::class)
 class ShotTimerDraftRoomIntegrationTest {
     @Test fun actualViewModelStopUsesSingleMatchedParentRoomDraft() = ShotTimerDraftOwnershipRoomIntegrationFixture().use { f ->
         val a = f.stage(); f.stopVm(); f.settle()

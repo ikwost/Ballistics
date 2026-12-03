@@ -8,12 +8,6 @@ sources:
     resource: ../architecture/ADR-011-kmp-shared-logic-native-ui.md
   - id: libs-catalog
     resource: ../../gradle/libs.versions.toml
-  - id: app-module
-    resource: ../../app/androidApp/src/main/java/com/eli/ballisticspec/AppModule.kt
-  - id: domain-module
-    resource: ../../app/androidApp/src/main/java/com/eli/ballisticspec/di/DomainModule.kt
-  - id: data-module
-    resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/di/DataModule.kt
   - id: app-class
     resource: ../../app/androidApp/src/main/java/com/eli/ballisticspec/BallisticSpecApplication.kt
   - id: shared-appearance-graph
@@ -42,7 +36,7 @@ sources:
     resource: ../../feature/sniper/impl/src/main/java/com/eli/ballisticspec/feature/sniper/di/SniperFeatureBindings.kt
   - id: shot-timer-service-deps
     resource: ../../feature/shottimer/impl/src/main/java/com/eli/ballisticspec/shottimer/service/ShotTimerServiceDependencies.kt
-status: draft
+status: stable
 ---
 
 # Phase 2: Koin → Metro Compile-Time DI Migration
@@ -58,9 +52,9 @@ Replace Koin `4.2.2` (`koin-compiler`, runtime reflection/service-locator module
 
 ## 2. Current Koin Inventory (39 Source/Test Sites)
 
-1. **Graph & Module Definitions (10 files):**
-   - Root & domain: `AppModule.kt`, `DomainModule.kt`, `DataModule.kt`, `BallisticSpecApplication.kt`.[^app-module][^domain-module][^data-module][^app-class]
-   - Feature modules (7): `BallisticsFeatureModule`, `FavoritesFeatureModule`, `HitFactorFeatureModule`, `SettingsFeatureModule`, `ShotTimerFeatureModule`, `SniperFeatureModule`, `TargetFeatureModule`.
+1. **Legacy Graph & Module Definitions (10 deleted files):**
+   - Root & domain: `AppModule.kt`, `DomainModule.kt`, `DataModule.kt` (deleted in P2.4); `BallisticSpecApplication.kt` now hosts `AndroidAppGraph`.[^app-class]
+   - Feature modules (7, deleted in P2.4): `BallisticsFeatureModule`, `FavoritesFeatureModule`, `HitFactorFeatureModule`, `SettingsFeatureModule`, `ShotTimerFeatureModule`, `SniperFeatureModule`, `TargetFeatureModule`.
 2. **UI & Service Consumers (14 files):**
    - `koinViewModel`: `MainActivity`, `AppScreenNavigation`, `BallisticTableScreen`, `FavoritesScreen`, `AddProfileScreen`, `HitFactorScreen`, `SettingsScreen`, `ShotTimerScreen`, `ShotTimerHistoryScreen`, `SniperHudScreen`, `MatchManagementScreen`, `TargetAnalysisScreen` (covering all 11 ViewModels).
    - `koinInject`: `ProfileImageLaunchers.kt`, `TargetImageLaunchers.kt`.
@@ -76,8 +70,8 @@ Replace Koin `4.2.2` (`koin-compiler`, runtime reflection/service-locator module
 - `:app:shared` wires `SharedAppearanceEntryPoint`, `SharedAppearanceBindings`, `SharedAppearanceGraph` (`commonMain`), `IosAppearanceBindings`, `IosAppearanceGraph`, and `IosAppearanceSettings` (`iosMain`) via Metro (merged in PR #23, `26c5730d`).[^shared-appearance-graph][^ios-appearance-settings]
 - P2.1 (merged in PR #24, `d3da8a1f`) wired `:core:domain`: `CoroutinesQualifiers.kt` defines `@IoDispatcher`, `@DefaultDispatcher`, and `@ApplicationScope`; `DefaultActiveSessionRepository` is `@SingleIn(AppScope::class) @ContributesBinding(AppScope::class) @Inject`; all 57 injectable domain use cases carry `@Inject` and qualified dispatcher bindings (`DomainMetroGraphTest` verifies graph resolution and routing).[^domain-qualifiers]
 - P2.2 (merged in PR #25, `f2f35899`) wired `:core:domain` (`CoroutinesBindings`), `:core:database` (`DatabaseBindings`), `:core:network` (`NetworkBindings`), `:core:data` (`AndroidDataBindings`), and `:app:shared` (`SharedAppGraph` / `IosAppGraph` / `IosAppGraphFactory`).[^coroutines-bindings][^database-bindings][^network-bindings][^android-data-bindings][^shared-app-graph][^ios-app-graph]
-- P2.3 is implemented via dual-binding Metro coexistence across `:core:ui`, all 7 `:feature:*:impl` modules, and `:app:androidApp` (`metrox-viewmodel` + `metrox-viewmodel-compose` `1.6.1`, `BallisticMetroViewModelFactory`, `AndroidAppGraph`, `SettingsFeatureBindings`, `SniperFeatureBindings`, and `ShotTimerServiceDependenciesProvider`), while Compose screens, `BallisticSpecApplication`, `MainActivity`, and the 13 Koin test fixtures retain Koin `4.2.2` until P2.4 runtime cutover.[^android-app-graph][^settings-feature-bindings][^sniper-feature-bindings][^shot-timer-service-deps]
-- Note: Future convention cleanup (`bspec.metro` toggle inside `build-logic/`) may be folded into P2.4 once Koin is removed.
+- P2.4 (this slice) completed the cutover to Metro `1.6.1` across `BallisticSpecApplication`, `MainActivity` (`LocalMetroViewModelFactory`, `LocalAppSnackbarManager`), `AppScreenNavigation`, all 7 feature screens/launchers (`metroViewModel()`, `rememberImageAcquisitionRepository()`), and `ShotTimerService`, migrated all remaining Koin tests/fixtures, and deleted all 10 Koin module files plus Koin dependencies from Gradle, `libs.versions.toml`, and `proguard-rules.pro`.
+- Note: Future convention cleanup (`bspec.metro` toggle inside `build-logic/`) may be folded into a separate build-logic cleanup slice.
 
 ### Scopes & Typed Qualifiers (`:core:domain` or `:core:common`)
 Replace stringly-typed `named("IoDispatcher")`, `named("DefaultDispatcher")`, `named("ApplicationScope")` and the legacy unqualified `CoroutineDispatcher` binding with compile-time `@Qualifier` annotations:
@@ -108,24 +102,21 @@ Replace stringly-typed `named("IoDispatcher")`, `named("DefaultDispatcher")`, `n
    - Added `@IoDispatcher`, `@DefaultDispatcher`, `@ApplicationScope` qualifiers (`CoroutinesQualifiers.kt`), `@SingleIn(AppScope::class) @ContributesBinding(AppScope::class) @Inject` on `DefaultActiveSessionRepository`, and `@Inject` constructors on all 57 domain use cases (keeping Koin working in parallel via dual bindings), verified by `DomainMetroGraphTest`.
 2. **P2.2 — `:core:data` & `:app:shared` Metro Containers + `IosAppGraph` (Merged in PR #25):**
    - Added `CoroutinesBindings`, `DatabaseBindings`, `NetworkBindings`, `AndroidDataBindings`, `SharedAppGraph`, and `IosAppGraph` / `IosAppGraphFactory` (`iosMain`) while preserving Koin `DataModule.kt` in parallel, verified by `DatabaseBindingsMetroTest`, `NetworkBindingsMetroTest`, `AndroidDataMetroGraphTest`, `SharedAppGraphContractTest`, and iOS `.klib` cross-compilation (`compileKotlinIosArm64`, `compileKotlinIosSimulatorArm64`, `compileTestKotlinIosSimulatorArm64`).
-3. **P2.3 — Feature ViewModels, `AndroidAppGraph` & `ShotTimerService` Provider (Implemented — Dual-Binding):**
+3. **P2.3 — Feature ViewModels, `AndroidAppGraph` & `ShotTimerService` Provider (Merged in PR #26):**
    - Converted all feature `*UseCases` / 11 ViewModels (3 `@Inject`/`@ViewModelKey` + 2 `SniperFeatureBindings` `@Provides @IntoMap @ViewModelKey` + 6 `@AssistedInject` `SavedStateHandle` factories), `SettingsFeatureBindings`, `AppSnackbarManager`, `ShotTimerServiceDependenciesProvider`, and `AndroidAppGraph` (`BallisticMetroViewModelFactory`) in parallel with Koin `*FeatureModule.kt`, verified by `AndroidAppMetroGraphTest` and `ShotTimerServiceMetroDependenciesTest`.
-4. **P2.4 — Cutover, Compose UI Switch, Test Migration & Koin Removal:**
-   - Wire `AndroidAppGraph` and `ShotTimerServiceDependenciesProvider` in `BallisticSpecApplication`; provide `LocalMetroViewModelFactory` in `MainActivity` and switch Compose screens/launchers from `koinViewModel()`/`koinInject()` to `metroViewModel()` / `assistedMetroViewModel()`.
-   - Migrate all 13 Koin tests/fixtures (`AppModuleKoinTest` → `AndroidAppGraphTest`, `AppModuleRuntimeGraphTest`, `SettingsKoinWiringTest`, `ShotTimerService*Test`, `HitFactor*Fixture`).
-   - Delete `*FeatureModule.kt`, `AppModule.kt`, `DomainModule.kt`, `DataModule.kt`, remove `KoinComponent` fallback in `ShotTimerService`, and remove Koin entries from `libs.versions.toml` and all `build.gradle.kts` files.
+4. **P2.4 — Cutover, Compose UI Switch, Test Migration & Koin Removal (Complete):**
+   - Wired `AndroidAppGraph`, `ShotTimerServiceDependenciesProvider`, and `ImageAcquisitionDependenciesProvider` in `BallisticSpecApplication`; provided `LocalMetroViewModelFactory` and `LocalAppSnackbarManager` in `MainActivity`; switched all Compose screens/launchers from `koinViewModel()`/`koinInject()` to `metroViewModel()` / `LocalAppSnackbarManager.current` / `rememberImageAcquisitionRepository()`.
+   - Migrated all remaining DI & fixture tests (`AppModuleKoinTest` merged into `AndroidAppMetroGraphTest`, `AppModuleRuntimeGraphTest`, `SettingsKoinWiringTest` → `SettingsMetroWiringTest`, `MainActivityLaunchRoutingTest`, `AddProfileContentTest`, `HitFactor*Fixture`, `ShotTimer*Test` / `*Fixture`) to Metro or direct test providers (`TestAndroidAppGraph.kt`).
+   - Deleted all 10 Koin module files (`*FeatureModule.kt`, `AppModule.kt`, `DomainModule.kt`, `DataModule.kt`), removed `KoinComponent` from `ShotTimerService`, and removed Koin entries from `libs.versions.toml`, `proguard-rules.pro`, and all `build.gradle.kts` files.
 
 ## 5. Verification Gates
 
 - Compile-time graph validation on `:app:androidApp:compileDebugKotlin` and `:app:shared:compileKotlinIosArm64 compileKotlinIosSimulatorArm64`.
-- Run all migrated DI & lifecycle tests via `run_test.ps1`: `AppModuleRuntimeGraphTest` replacement, `SettingsKoinWiringTest` replacement, `MainActivityLaunchRoutingTest`, `TargetAnalysisViewModelTest`, `ShotTimerServiceLifecycleAndFocusTest`, `ShotTimerServiceInputBoundaryTest`, `HitFactorLifetimeBoundaryFixture` / `HitFactorRouteReentryFixture`.
+- Run all migrated DI & lifecycle tests via `run_test.ps1`: `AndroidAppMetroGraphTest`, `AppModuleRuntimeGraphTest`, `SettingsMetroWiringTest`, `MainActivityLaunchRoutingTest`, `TargetAnalysisViewModelTest`, `ShotTimerServiceLifecycleAndFocusTest`, `ShotTimerServiceInputBoundaryTest`, `HitFactorLifetimeBoundaryTest` / `HitFactorRouteReentryTest`.
 - Run `verify_module_boundaries.ps1`, `verify_docs.ps1`, `doc-drift-audit`, and `check_change_selection.py`.
 
 [^adr-011]: [ADR-011-kmp-shared-logic-native-ui.md](../architecture/ADR-011-kmp-shared-logic-native-ui.md).
 [^libs-catalog]: [gradle/libs.versions.toml](../../gradle/libs.versions.toml).
-[^app-module]: [AppModule.kt](../../app/androidApp/src/main/java/com/eli/ballisticspec/AppModule.kt).
-[^domain-module]: [DomainModule.kt](../../app/androidApp/src/main/java/com/eli/ballisticspec/di/DomainModule.kt).
-[^data-module]: [DataModule.kt](../../core/data/src/main/java/com/eli/ballisticspec/data/di/DataModule.kt).
 [^app-class]: [BallisticSpecApplication.kt](../../app/androidApp/src/main/java/com/eli/ballisticspec/BallisticSpecApplication.kt).
 [^shared-appearance-graph]: [SharedAppearanceGraph.kt](../../app/shared/src/commonMain/kotlin/com/eli/ballisticspec/shared/SharedAppearanceGraph.kt).
 [^ios-appearance-settings]: [IosAppearanceSettings.kt](../../app/shared/src/iosMain/kotlin/com/eli/ballisticspec/shared/IosAppearanceSettings.kt).

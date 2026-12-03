@@ -556,6 +556,20 @@ class DocDriftPrefilterTests(unittest.TestCase):
         err_text = summary_err.read_text(encoding='utf-8')
         self.assertIn('Prefilter unavailable (advisory exit `2`)', err_text)
 
+    def test_metro_graphs_and_bindings_route_to_mvi_and_act_as_wiring_hubs(self):
+        from doc_drift_prefilter import is_wiring_hub, structural_matches_for_path
+        self.assertTrue(is_wiring_hub('app/androidApp/src/main/java/com/eli/ballisticspec/di/AndroidAppGraph.kt'))
+        self.assertTrue(is_wiring_hub('app/shared/src/commonMain/kotlin/com/eli/ballisticspec/shared/SharedAppGraph.kt'))
+        self.assertTrue(is_wiring_hub('feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/di/SettingsFeatureBindings.kt'))
+        self.assertIn(
+            ('docs/architecture/mvi-architecture.md', 'structural:metro_di', False),
+            structural_matches_for_path('app/androidApp/src/main/java/com/eli/ballisticspec/di/AndroidAppGraph.kt'),
+        )
+        self.assertIn(
+            ('docs/architecture/mvi-architecture.md', 'structural:metro_di', False),
+            structural_matches_for_path('feature/settings/impl/src/main/java/com/eli/ballisticspec/ui/settings/di/SettingsFeatureBindings.kt'),
+        )
+
 
 if __name__ == '__main__':
     unittest.main()

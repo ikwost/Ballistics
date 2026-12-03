@@ -17,9 +17,6 @@ import kotlinx.coroutines.test.*
 import org.junit.*
 import org.junit.Assert.*
 import org.junit.runner.RunWith
-import org.koin.core.context.startKoin
-import org.koin.core.context.stopKoin
-import org.koin.dsl.module
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Robolectric
 import org.robolectric.Shadows.shadowOf
@@ -42,20 +39,19 @@ class ShotTimerCaptureFailureTest {
     private lateinit var service: ShotTimerService
     @Before fun setup() {
         Dispatchers.setMain(StandardTestDispatcher(scheduler))
-        stopKoin(); startKoin { modules(module {
-            single<ShotTimerRepository> { repository }
-            single { CalculateShotSplitsUseCase() }; single { messages }
-        }) }
         every { capture.onError = captureNullable(errors) } just Runs
         every { capture.startCapture(any()) } returns true
         controller = Robolectric.buildService(ShotTimerService::class.java)
         service = controller.get()
+        service.snackbarManagerProvider = { messages }
+        service.shotTimerRepositoryProvider = { repository }
+        service.calculateShotSplitsProvider = { CalculateShotSplitsUseCase() }
         set("audioCaptureManager\$delegate", lazy { capture }); set("buzzerPlayer\$delegate", lazy { buzzer })
         controller.create()
     }
     @After fun cleanup() {
         service.stopTimerStage(); scheduler.runCurrent(); controller.destroy(); scheduler.runCurrent()
-        Dispatchers.resetMain(); stopKoin(); unmockkAll()
+        Dispatchers.resetMain(); unmockkAll()
     }
     private fun set(name: String, value: Any?) { ShotTimerService::class.java.getDeclaredField(name).apply { isAccessible = true }.set(service, value) }
     private fun get(name: String): Any? = ShotTimerService::class.java.getDeclaredField(name).apply { isAccessible = true }.get(service)

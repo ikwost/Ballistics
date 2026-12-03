@@ -16,13 +16,10 @@ import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.After
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.koin.core.context.GlobalContext
-import org.koin.core.context.stopKoin
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -63,7 +60,6 @@ class ShotTimerServiceMetroDependenciesTest {
 
     @Before
     fun setUp() {
-        stopKoin()
         Dispatchers.setMain(StandardTestDispatcher(scheduler))
     }
 
@@ -71,12 +67,10 @@ class ShotTimerServiceMetroDependenciesTest {
     fun tearDown() {
         scheduler.runCurrent()
         Dispatchers.resetMain()
-        stopKoin()
     }
 
     @Test
-    fun shotTimerServiceResolvesDependenciesFromApplicationProviderWithoutKoin() {
-        assertNull("Koin must not be started in this test", GlobalContext.getOrNull())
+    fun shotTimerServiceResolvesDependenciesFromApplicationProvider() {
         val app = RuntimeEnvironment.getApplication() as TestShotTimerDependenciesApplication
         val controller = Robolectric.buildService(ShotTimerService::class.java).create()
         val service = controller.get()
@@ -95,7 +89,6 @@ class ShotTimerServiceMetroDependenciesTest {
             assertSame(app.testDependencies.appSnackbarManager, resolvedSnackbar)
             assertSame(app.testDependencies.shotTimerRepository, resolvedRepo)
             assertSame(app.testDependencies.calculateShotSplitsUseCase, resolvedSplits)
-            assertNull("Koin must still remain unstarted", GlobalContext.getOrNull())
         } finally {
             controller.destroy()
             scheduler.runCurrent()

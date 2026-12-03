@@ -24,6 +24,8 @@ import com.eli.ballisticspec.core.model.AppStartScreen
 import com.eli.ballisticspec.core.model.UserSettings
 import com.eli.ballisticspec.core.ui.AppSnackbarManager
 import com.eli.ballisticspec.core.ui.LocalKeepScreenOnEnabled
+import com.eli.ballisticspec.di.OverrideSettingsAndroidAppGraph
+import com.eli.ballisticspec.di.TestMetroApplication
 import com.eli.ballisticspec.domain.repository.UserSettingsRepository
 import com.eli.ballisticspec.ui.navigation.AppDestinations
 import com.eli.ballisticspec.ui.navigation.AppScreenNavigation
@@ -31,8 +33,10 @@ import com.eli.ballisticspec.ui.navigation.navigateDrawerRoute
 import com.eli.ballisticspec.ui.navigation.toNavKey
 import com.eli.ballisticspec.ui.target.TargetAnalysisUiState
 import com.eli.ballisticspec.ui.target.TargetAnalysisViewModel
+import dev.zacsweers.metro.createGraphFactory
 import io.mockk.every
 import io.mockk.mockk
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -45,11 +49,6 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.koin.android.ext.koin.androidContext
-import org.koin.core.context.startKoin
-import org.koin.core.context.stopKoin
-import org.koin.core.module.dsl.viewModel
-import org.koin.dsl.module
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
@@ -87,7 +86,7 @@ private class FakeMainUserSettingsRepository(
 }
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], application = Application::class)
+@Config(sdk = [34], application = TestMetroApplication::class)
 class MainActivityLaunchRoutingTest {
 
     @get:Rule
@@ -95,35 +94,31 @@ class MainActivityLaunchRoutingTest {
 
     private lateinit var fakeRepo: FakeMainUserSettingsRepository
     private val context: Context get() = ApplicationProvider.getApplicationContext()
+    private val app: TestMetroApplication get() = ApplicationProvider.getApplicationContext()
 
-    private fun initTestKoin(repo: FakeMainUserSettingsRepository) {
+    private fun initTestGraph(repo: FakeMainUserSettingsRepository) {
         val targetVm = mockk<TargetAnalysisViewModel>(relaxed = true).also { vm ->
             every { vm.uiState } returns MutableStateFlow(TargetAnalysisUiState.Success())
             every { vm.activeProfile } returns MutableStateFlow(null)
         }
-        stopKoin()
-        startKoin {
-            androidContext(ApplicationProvider.getApplicationContext())
-            allowOverride(true)
-            modules(
-                appModule,
-                module {
-                    single<UserSettingsRepository> { repo }
-                    viewModel { targetVm }
-                }
-            )
-        }
+        app.customAppGraph?.applicationScope?.cancel()
+        app.customAppGraph = createGraphFactory<OverrideSettingsAndroidAppGraph.Factory>().create(
+            applicationContext = app,
+            userSettingsRepository = repo,
+        )
+        app.customViewModelOverrides = mapOf(TargetAnalysisViewModel::class to { targetVm })
     }
 
     @Before
     fun setUp() {
         fakeRepo = FakeMainUserSettingsRepository(initial = null)
-        initTestKoin(fakeRepo)
+        initTestGraph(fakeRepo)
     }
 
     @After
     fun tearDown() {
-        stopKoin()
+        app.customAppGraph?.applicationScope?.cancel()
+        app.reset()
     }
 
     private fun settle() {
@@ -186,7 +181,7 @@ class MainActivityLaunchRoutingTest {
 
         AppStartScreen.entries.forEach { screen ->
             fakeRepo = FakeMainUserSettingsRepository(UserSettings(startScreen = screen))
-            initTestKoin(fakeRepo)
+            initTestGraph(fakeRepo)
 
             val launcherIntent = Intent(Intent.ACTION_MAIN).apply {
                 addCategory(Intent.CATEGORY_LAUNCHER)

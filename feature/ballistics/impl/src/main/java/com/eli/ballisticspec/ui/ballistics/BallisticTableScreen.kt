@@ -40,7 +40,7 @@ import com.eli.ballisticspec.ui.ballistics.components.BallisticTableSetupCard
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.launch
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 @Composable
 fun BallisticTableRoute(
@@ -48,7 +48,7 @@ fun BallisticTableRoute(
     modifier: Modifier = Modifier,
     onNavigateToSniperMode: (() -> Unit)? = null,
     onOpenDrawer: (() -> Unit)? = null,
-    viewModel: BallisticTableViewModel = koinViewModel()
+    viewModel: BallisticTableViewModel = metroViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current

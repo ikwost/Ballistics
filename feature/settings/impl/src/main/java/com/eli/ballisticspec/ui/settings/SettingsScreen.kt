@@ -45,13 +45,13 @@ import com.eli.ballisticspec.ui.settings.components.SettingsSystemCard
 import com.eli.ballisticspec.ui.settings.components.SettingsUnitsCard
 import com.eli.ballisticspec.ui.settings.components.StartScreenPickerBottomSheet
 import com.eli.ballisticspec.ui.settings.components.TopBarCustomizationBottomSheet
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 @Composable
 fun SettingsRoute(
     onNavigateBack: UnitCallback,
     modifier: Modifier = Modifier,
-    viewModel: SettingsViewModel = koinViewModel()
+    viewModel: SettingsViewModel = metroViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 

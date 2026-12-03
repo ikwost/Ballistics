@@ -1152,7 +1152,7 @@
           <div class="arch-node" onclick="showNodeDetail('skill-mvi')">
             <div class="arch-node-name">mvi-architecture</div>
             <div class="arch-node-path">.agents/skills/mvi-architecture/SKILL.md</div>
-            <div class="arch-node-desc">ViewModel MVI/UDF backing fields, StateFlow composition, Koin DI scoping.</div>
+            <div class="arch-node-desc">ViewModel MVI/UDF backing fields, StateFlow composition, Metro DI scoping.</div>
           </div>
         </div>
 
@@ -1720,7 +1720,7 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
                 <td><code style="color:var(--cyan)">ADR-002</code></td>
                 <td>Multi-Module Architecture and Dependency Boundaries</td>
                 <td><span class="badge badge-emerald">Stable</span></td>
-                <td><code>AppModuleKoinTest</code> · <code>AppModuleRuntimeGraphTest</code> · <code>verify_module_boundaries.ps1</code></td>
+                <td><code>AndroidAppMetroGraphTest</code> · <code>AppModuleRuntimeGraphTest</code> · <code>verify_module_boundaries.ps1</code></td>
               </tr>
               <tr>
                 <td><code style="color:var(--cyan)">ADR-003</code></td>
@@ -2086,7 +2086,7 @@ $cli = "C:\\Program Files\\Android\\Android Studio\\...\\android.exe"
         id: "mvi-architecture",
         name: "mvi-architecture",
         category: "core",
-        description: "Use when creating or changing a ViewModel, UiState/UiAction contract, StateFlow exposure, one-off UI messages, or Koin modules.",
+        description: "Use when creating or changing a ViewModel, UiState/UiAction contract, StateFlow exposure, one-off UI messages, or Metro DI bindings.",
         modules: [":feature:*:impl", ":core:domain", ":core:model", ":core:ui", ":app:androidApp"],
         package: "com.eli.ballisticspec",
         contract: "docs/architecture/mvi-architecture.md",
@@ -2324,12 +2324,12 @@ description: Use when changing target-photo workflows, calibration, impact marki
         title: "Skill: mvi-architecture",
         badge: "Architecture Skill",
         icon: "🏛",
-        desc: "Governs immutable UiState/UiAction contracts, StateFlow exposure with explicit backing fields, domain use cases, and Koin DI module boundaries.",
-        meta: "<strong>Modules:</strong> :feature:*:impl, :core:domain, :core:model, :core:ui, :app:androidApp<br><strong>Contract:</strong> docs/architecture/mvi-architecture.md<br><strong>Assembly:</strong> app/androidApp/src/main/java/com/eli/ballisticspec/AppModule.kt",
+        desc: "Governs immutable UiState/UiAction contracts, StateFlow exposure with explicit backing fields, domain use cases, and Metro DI module boundaries.",
+        meta: "<strong>Modules:</strong> :feature:*:impl, :core:domain, :core:model, :core:ui, :app:androidApp<br><strong>Contract:</strong> docs/architecture/mvi-architecture.md<br><strong>Assembly:</strong> app/androidApp/src/main/java/com/eli/ballisticspec/di/AndroidAppGraph.kt",
         codeTitle: ".agents/skills/mvi-architecture/SKILL.md",
         code: `---
 name: mvi-architecture
-description: Use when creating or changing a ViewModel, UiState/UiAction contract, StateFlow exposure, one-off UI messages, domain use cases, Koin modules, or Gradle module dependency edges.
+description: Use when creating or changing a ViewModel, UiState/UiAction contract, StateFlow exposure, one-off UI messages, domain use cases, Metro DI bindings, or Gradle module dependency edges.
 ---
 # mvi-architecture
 - Keep ViewModels below 450 lines by delegating to focused handlers or domain use cases.

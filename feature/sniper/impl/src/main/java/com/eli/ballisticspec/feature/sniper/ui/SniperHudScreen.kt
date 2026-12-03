@@ -65,7 +65,7 @@ import com.eli.ballisticspec.feature.sniper.ui.components.TargetMillingDialog
 import com.eli.ballisticspec.feature.sniper.ui.components.TrajectoryTruingDialog
 import com.eli.ballisticspec.feature.sniper.ui.components.WezSimulationSheet
 import com.eli.ballisticspec.feature.sniper.ui.components.WindSetupBottomSheet
-import org.koin.androidx.compose.koinViewModel
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlin.math.roundToInt
 
 @Composable
@@ -76,7 +76,7 @@ fun SniperHudRoute(
     pendingStageTargets: List<com.eli.ballisticspec.core.model.TargetEntry>? = null,
     pendingStageRequestId: Long = 0L,
     onPendingStageTargetsConsumed: (Long) -> Unit = {},
-    viewModel: SniperViewModel = koinViewModel()
+    viewModel: SniperViewModel = metroViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
