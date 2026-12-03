@@ -94,8 +94,17 @@ try{
     $global:PreviewCalls.Clear()
     & $render -TargetModule '.?:feature:shottimer:impl@debug' -OutputDir (Join-Path $scratch 'normalized') 6>$null
     Assert-Preview ($global:PreviewCalls[0][2] -ceq '.?:feature:shottimer:impl@debug') 'Normalized build reference'
-    & $coverage 6>$null
-    Assert-Preview ($LASTEXITCODE -eq 0) 'Coverage mock remains supported'
+    $coverageRoot=Join-Path $scratch 'coverage'
+    foreach ($sourceRoot in 'core/designsystem/src/main','core/ui/src/main','feature/example/impl/src/main','app/androidApp/src/main') {
+        $null=New-Item -ItemType Directory -Force -Path (Join-Path $coverageRoot $sourceRoot)
+    }
+    $appSource=Join-Path $coverageRoot 'app/androidApp/src/main/Covered.kt'
+    [IO.File]::WriteAllText($appSource,"@Composable`nfun Covered() { }`n",$utf8)
+    Push-Location $coverageRoot
+    try {
+        $coverageOutput=@(& $coverage 6>&1) -join "`n"
+        Assert-Preview ($LASTEXITCODE -eq 0 -and $coverageOutput -match 'Discovered 1 visual UI composables\.') 'Coverage finds the relocated app in a clean checkout'
+    } finally { Pop-Location }
     Write-Host "PASS: $checks preview assertions; hermetic observed-schema fixtures"
 }finally{
     Remove-Item Function:android

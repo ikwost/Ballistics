@@ -61,9 +61,10 @@
     {
       "paths": [
         ".github/workflows/android_ci.yml",
-        ".github/workflows/release_nightly.yml"
+        ".github/workflows/release_nightly.yml",
+        ".github/workflows/verify_docs.yml"
       ],
-      "reason": "Use the relocated Android app tasks and artifact paths in CI.",
+      "reason": "Use the relocated Android app tasks and artifact paths in CI. Evaluate the full changed-path list so large diffs still select the Android and Windows jobs.",
       "checks": [
         "manual-review",
         "docs",

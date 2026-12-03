@@ -9,8 +9,7 @@ param(
 Write-Host "=== BallisticSpec Preview Coverage Quality Gate ===" -ForegroundColor Cyan
 
 # 1. Discover all production UI composables
-$uiFiles = Get-ChildItem -Path "core\designsystem\src\main", "core\ui\src\main", "feature\*\impl\src\main", "app\src\main" -Filter "*.kt" -Recurse |
-    Where-Object { $_.FullName -notmatch "test|androidTest|build" }
+$uiFiles = Get-ChildItem -Path "core/designsystem/src/main", "core/ui/src/main", "feature/*/impl/src/main", "app/androidApp/src/main" -Filter "*.kt" -Recurse -File
 
 $productionComposables = @()
 foreach ($file in $uiFiles) {
