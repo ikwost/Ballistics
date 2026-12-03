@@ -22,14 +22,14 @@ public final class AppleDocumentScannerDriver: @unchecked Sendable {
         engine.onCropImage = { sourceUri, tlX, tlY, trX, trY, brX, brY, blX, blY, canvasW, canvasH, rotationDeg, applyMagicColor in
             Self.performPerspectiveCrop(
                 sourceUri: sourceUri,
-                tl: CGPoint(x: CGFloat(tlX), y: CGFloat(tlY)),
-                tr: CGPoint(x: CGFloat(trX), y: CGFloat(trY)),
-                br: CGPoint(x: CGFloat(brX), y: CGFloat(brY)),
-                bl: CGPoint(x: CGFloat(blX), y: CGFloat(blY)),
-                canvasWidth: CGFloat(canvasW),
-                canvasHeight: CGFloat(canvasH),
-                rotationDegrees: CGFloat(rotationDeg),
-                applyMagicColor: applyMagicColor
+                tl: CGPoint(x: CGFloat(tlX.floatValue), y: CGFloat(tlY.floatValue)),
+                tr: CGPoint(x: CGFloat(trX.floatValue), y: CGFloat(trY.floatValue)),
+                br: CGPoint(x: CGFloat(brX.floatValue), y: CGFloat(brY.floatValue)),
+                bl: CGPoint(x: CGFloat(blX.floatValue), y: CGFloat(blY.floatValue)),
+                canvasWidth: CGFloat(canvasW.floatValue),
+                canvasHeight: CGFloat(canvasH.floatValue),
+                rotationDegrees: CGFloat(rotationDeg.floatValue),
+                applyMagicColor: applyMagicColor.boolValue
             )
         }
     }
