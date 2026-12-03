@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "comparison_base": "90530d7944b30817e30a7670c7b38bfb38e8fc9f",
+  "comparison_base": "c848842a2235cacd3763759311e44af178b9a833",
   "review": "Phase 0a enables Room KSP for iOS on Windows and Linux, adds .klib cross-compilation to Android CI, and records ADR-011 and the migration plans. Windows verification covers both iOS main targets, simulator test compilation where test sources exist, Android compilation, both named Room host tests, raw byte identity for schemas 9 through 14, and production module boundaries. Stage B found no additional contract updates. Linux CI is pending. Framework linking, SKIE, Xcode and simulator/device runtime require macOS.",
   "groups": [
     {

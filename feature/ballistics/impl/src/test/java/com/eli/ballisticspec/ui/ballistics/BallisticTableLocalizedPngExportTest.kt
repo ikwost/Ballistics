@@ -20,6 +20,7 @@ import org.robolectric.shadow.api.Shadow
 import org.robolectric.util.ReflectionHelpers.ClassParameter
 import org.robolectric.shadows.ShadowNativeCanvas
 import java.io.File
+import java.nio.file.Files
 import java.util.Locale
 
 data class ExportTextDraw(val text: String, val x: Float, val y: Float, val width: Float, val size: Float)
@@ -66,9 +67,11 @@ class BallisticTableLocalizedPngExportTest {
             selectedColumns = persistentSetOf(BallisticColumn.DISTANCE, BallisticColumn.ENERGY))
         LocalizedExportCanvasShadow.draws.clear(); LocalizedExportLayoutShadow.layouts.clear(); LocalizedExportLayoutShadow.bounds.clear()
         val file = BallisticTableExporter.exportTableBitmap(context, state)!!
-        val evidence = File(System.getenv("LOCALIZED_EXPORT_EVIDENCE")!!, System.getenv("EXPORT_RUN")!!).apply { mkdirs() }
+        val evidence = System.getenv("LOCALIZED_EXPORT_EVIDENCE")?.takeIf { it.isNotBlank() }?.let { baseDir ->
+            File(baseDir, System.getenv("EXPORT_RUN")?.takeIf { it.isNotBlank() } ?: "default").apply { mkdirs() }
+        } ?: Files.createTempDirectory("ballisticspec-localized-export-").toFile()
         val captureTag = tag + if(nearZero == null) "" else "-near-zero"
-        file.copyTo(File(evidence, "export-$captureTag.png"))
+        file.copyTo(File(evidence, "export-$captureTag.png"), overwrite = true)
         val bitmap = BitmapFactory.decodeFile(file.path)
         assertEquals(1080, bitmap.width)
         val expected = listOf(
