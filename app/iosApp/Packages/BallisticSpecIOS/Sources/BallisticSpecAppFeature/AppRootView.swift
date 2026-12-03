@@ -25,10 +25,13 @@ public struct AppRootView: View {
                     }
                 )
             ) { destination in
-                Label(destination.title, systemImage: destination.systemImage)
-                    .tag(destination)
+                Label(
+                    BallisticLocalization.resolve(key: destination.localizationKey),
+                    systemImage: destination.systemImage
+                )
+                .tag(destination)
             }
-            .navigationTitle("BallisticSpec")
+            .navigationTitle(BallisticLocalization.resolve(key: "app_name"))
         } detail: {
             NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
                 DestinationShellView(store: store)
@@ -38,11 +41,11 @@ public struct AppRootView: View {
                     VStack(spacing: 12) {
                         Image(systemName: detailStore.destination.systemImage)
                             .font(.largeTitle)
-                        Text(detailStore.destination.title)
+                        Text(BallisticLocalization.resolve(key: detailStore.destination.localizationKey))
                             .font(.title2.weight(.semibold))
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .navigationTitle(detailStore.destination.title)
+                    .navigationTitle(BallisticLocalization.resolve(key: detailStore.destination.localizationKey))
                 }
             }
         }
@@ -68,7 +71,7 @@ private struct DestinationShellView: View {
                         .font(.title)
                         .foregroundStyle(theme.primary.swiftUIColor)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(store.selectedDestination.title)
+                        Text(BallisticLocalization.resolve(key: store.selectedDestination.localizationKey))
                             .font(.title2.weight(.bold))
                             .foregroundStyle(theme.onBackground.swiftUIColor)
                         Text("Shared KMP + SKIE + TCA Shell")
@@ -91,7 +94,7 @@ private struct DestinationShellView: View {
         .navigationTitle(
             store.selectedDestination == .settings
                 ? BallisticLocalization.resolve(.settingsTitle)
-                : store.selectedDestination.title
+                : BallisticLocalization.resolve(key: store.selectedDestination.localizationKey)
         )
     }
 }

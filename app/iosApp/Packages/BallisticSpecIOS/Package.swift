@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "BallisticSpecIOS",
+    defaultLocalization: "en",
     platforms: [
         .iOS(.v17)
     ],
@@ -39,7 +40,9 @@ let package = Package(
             name: "BallisticSpecDesignSystem"
         ),
         .target(
-            name: "BallisticSpecLocalization"
+            name: "BallisticSpecLocalization",
+            exclude: ["Resources/.gitkeep"],
+            resources: [.process("Resources")]
         ),
         .target(
             name: "BallisticSpecClients",
@@ -89,6 +92,13 @@ let package = Package(
                 "BallisticSpecLocalization",
                 "Shared",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+            ]
+        ),
+        .testTarget(
+            name: "BallisticSpecLocalizationTests",
+            dependencies: [
+                "BallisticSpecLocalization",
+                "BallisticSpecClients",
             ]
         ),
     ]

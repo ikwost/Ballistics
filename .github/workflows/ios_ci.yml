@@ -29,6 +29,8 @@ on:
       - 'build.gradle.kts'
       - 'scripts/agent/verify_module_boundaries.ps1'
       - 'scripts/agent/module_boundaries.init.gradle'
+      - 'scripts/agent/sync_ios_strings.py'
+      - 'scripts/agent/verify_ios_strings.ps1'
       - '.github/workflows/ios_ci.yml'
   push:
     branches: [master]
@@ -53,6 +55,8 @@ on:
       - 'build.gradle.kts'
       - 'scripts/agent/verify_module_boundaries.ps1'
       - 'scripts/agent/module_boundaries.init.gradle'
+      - 'scripts/agent/sync_ios_strings.py'
+      - 'scripts/agent/verify_ios_strings.ps1'
       - '.github/workflows/ios_ci.yml'
 
 concurrency:
@@ -126,6 +130,15 @@ jobs:
           key: ${{ runner.os }}-spm-${{ hashFiles('app/iosApp/Packages/BallisticSpecIOS/Package.swift') }}
           restore-keys: |
             ${{ runner.os }}-spm-
+
+      - name: Generate and validate Localizable.xcstrings
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/agent/sync_ios_strings.py --write
+          xcrun xcstringstool compile \
+            app/iosApp/Packages/BallisticSpecIOS/Sources/BallisticSpecLocalization/Resources/Localizable.xcstrings \
+            --output-directory "$RUNNER_TEMP/xcstrings-check"
 
       - name: Install XcodeGen and generate Xcode project
         shell: bash

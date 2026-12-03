@@ -489,6 +489,19 @@ try {
     Assert-AgentCheck (((@(Test-AgentNativeDefinition 'doc-drift-auditor' ($validNative -replace 'model: inherit', 'model: gemini-4-hydrogen-high')) -join ' ') -match 'invalid model')) 'Unsupported raw model id is rejected'
     Assert-AgentCheck (((@(Test-AgentNativeDefinition 'doc-drift-auditor' ($validNative -replace "tools:\n  - read_file\n  - send_message", 'tools: read_file')) -join ' ') -match 'YAML list')) 'Scalar tools syntax is rejected'
     Assert-AgentCheck (((@(Test-AgentNativeDefinition 'doc-drift-auditor' ($validNative -replace '  - send_message', '  - edit_file')) -join ' ') -match 'disallowed tool')) 'Write tool in native agent tools list is rejected'
+    $pyRel = if ($env:OS -eq 'Windows_NT') { '.venv-docs/Scripts/python.exe' } else { '.venv-docs/bin/python' }
+    $pyExe = Join-Path $root $pyRel
+    if (-not (Test-Path -LiteralPath $pyExe -PathType Leaf)) {
+        $pyCmd = Get-Command python -ErrorAction SilentlyContinue
+        if (-not $pyCmd) { $pyCmd = Get-Command python3 -ErrorAction SilentlyContinue }
+        if ($pyCmd) { $pyExe = $pyCmd.Source }
+    }
+    if (-not $pyExe -or -not (Test-Path -LiteralPath $pyExe -PathType Leaf)) { throw 'Python required for sync_ios_strings hermetic unit tests' }
+    $ErrorActionPreference = 'Continue'
+    & $pyExe -B (Join-Path $PSScriptRoot 'test_sync_ios_strings.py') *> $null
+    $pyCode = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
+    Assert-AgentCheck ($pyCode -eq 0) 'Android-to-iOS String Catalog generator unit suite passes'
 } catch { $failures.Add("Unexpected fixture error: $_") }
 finally {
     # Remove only the uniquely created fixture tree, after containment validation.

@@ -1,46 +1,13 @@
 {
   "schema": 1,
-  "comparison_base": "4135bf3d44f2a2d786fa3dee079afaec81214c59",
-  "review": "Phase 3 Slice P3.1: Configure Touchlab SKIE 0.10.16 and XCFramework(\"Shared\") on :app:shared, add IosHostBridge.kt (IosHostBootstrap, IosSettingsBridge, IosTrajectoryBridge, and Phase 3 stub hardware ports) in iosMain, scaffold the native SwiftUI + TCA app/iosApp host and BallisticSpecIOS Swift Package, add the path-scoped macos-15 ios-gate GitHub Actions workflow (.github/workflows/ios_ci.yml), and synchronize migration and OKF architecture docs.",
+  "comparison_base": "7ed29ab437b38ac54e637ff668e98d5d7b981be7",
+  "review": "Phase 3 Slice P3.2: Add deterministic SSOT Android strings.xml -> Apple Localizable.xcstrings generator and parity verifier (sync_ios_strings.py, verify_ios_strings.ps1) with hermetic unit tests (test_sync_ios_strings.py integrated into test_agent_tools.ps1), wire Bundle.module LocalizedStringResource resolution into BallisticSpecLocalization / AppModels / AppRootView with BallisticSpecLocalizationTests, enforce parity and xcstringstool compile across verify_docs.yml and ios_ci.yml, and finalize Phase 3 docs (status: stable) plus AGENTS.md localization gate pointers.",
   "groups": [
     {
       "paths": [
-        ".gitignore",
-        "build.gradle.kts",
-        "gradle/libs.versions.toml",
-        "app/shared/**",
-        "app/iosApp/**"
+        "scripts/agent/**"
       ],
-      "reason": "Enable Touchlab SKIE 0.10.16 XCFramework export on :app:shared, add IosHostBridge.kt + iosTest contract coverage, and scaffold the native SwiftUI + TCA app/iosApp host and BallisticSpecIOS package.",
-      "checks": [
-        "manual-review",
-        "docs",
-        "application-selection",
-        "contract-review"
-      ],
-      "application": {
-        "rationale": "Verify SKIE 0.10.16 compatibility with Kotlin 2.4.21 and Gradle 9.9.2 Configuration Cache reuse, iOS Arm64/SimulatorArm64 .klib cross-compilation, Metro hidden dependency checks, module boundaries, Android/shared host unit tests locally on Windows, and Apple graph verification + XcodeGen + XCFramework + SwiftUI/TCA build and simulator tests on macos-15 CI.",
-        "named_tests": [
-          "SharedAppGraphContractTest",
-          "SharedAppearanceEntryPointTest",
-          "AndroidAppMetroGraphTest",
-          "AppModuleRuntimeGraphTest",
-          "IosAppGraphContractTest",
-          "AppFeatureTests",
-          "SharedBridgeIntegrationTests"
-        ],
-        "scenarios": [
-          "Windows double-pass compile of :app:androidApp, :app:shared (androidMain, iosArm64, iosSimulatorArm64, iosSimulatorArm64Test), checkAndroid*MetroHiddenDependencies, verify_module_boundaries.ps1, and verify_strings.ps1.",
-          "macOS CI (ios-gate on macos-15): verify_module_boundaries.ps1 -RequireAppleGraphs, :app:shared:linkDebugFrameworkIosSimulatorArm64, :app:shared:iosSimulatorArm64Test, xcodegen generate, xcodebuild build BallisticSpec, and xcodebuild test BallisticSpecIOS-Package."
-        ]
-      },
-      "deadline": "local"
-    },
-    {
-      "paths": [
-        ".github/workflows/ios_ci.yml"
-      ],
-      "reason": "Add path-scoped macos-15 ios-gate GitHub Actions workflow to build Shared.xcframework, generate BallisticSpec.xcodeproj via XcodeGen, build app/iosApp, and run BallisticSpecIOS XCTest suites.",
+      "reason": "Add deterministic Android-to-iOS String Catalog generator/verifier (sync_ios_strings.py, verify_ios_strings.ps1) and hermetic regression tests (test_sync_ios_strings.py wired into test_agent_tools.ps1).",
       "checks": [
         "manual-review",
         "docs",
@@ -51,10 +18,50 @@
     },
     {
       "paths": [
-        "docs/**",
-        "llms.txt"
+        ".gitignore",
+        "app/iosApp/**"
       ],
-      "reason": "Record Phase 3 Slice P3.1 progress in migration plans and update data-layer.md, mvi-architecture.md, and llms.txt to document SKIE 0.10.16, XCFramework(\"Shared\"), IosHostBridge.kt, app/iosApp (BallisticSpecIOS), and ios_ci.yml.",
+      "reason": "Configure BallisticSpecIOS defaultLocalization \"en\", process Localizable.xcstrings via Bundle.module LocalizedStringResource in BallisticSpecLocalization / AppRootView, ignore generated Localizable.xcstrings in git, enable CFBundleAllowMixedLocalizations in Info.plist, and add BallisticSpecLocalizationTests.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "application-selection",
+        "contract-review"
+      ],
+      "application": {
+        "rationale": "Verify 75 Android strings.xml files generate 71 Apple locales across all 1,248 keys deterministically, compile cleanly with xcrun xcstringstool compile on macos-15, and resolve across English and localized locales in BallisticSpecLocalizationTests.",
+        "named_tests": [
+          "test_sync_ios_strings",
+          "LocalizationTests",
+          "AppFeatureTests",
+          "SharedBridgeIntegrationTests"
+        ],
+        "scenarios": [
+          "Windows: verify_ios_strings.ps1, verify_strings.ps1, test_agent_tools.ps1 (202 assertions), verify_docs.ps1.",
+          "macOS CI (ios-gate on macos-15): sync_ios_strings.py --write, xcrun xcstringstool compile, xcodegen generate, xcodebuild build BallisticSpec, xcodebuild test BallisticSpecIOS-Package (including BallisticSpecLocalizationTests)."
+        ]
+      },
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        ".github/workflows/**"
+      ],
+      "reason": "Enforce Android-to-iOS String Catalog parity in verify_docs.yml (verify-linux and verify-windows-tooling) and generate/compile Localizable.xcstrings cleanly in ios_ci.yml (ios-gate).",
+      "checks": [
+        "manual-review",
+        "docs",
+        "helpers",
+        "contract-review"
+      ],
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "AGENTS.md",
+        "docs/**"
+      ],
+      "reason": "Mark Phase 3 migration plan status: stable, update master-plan.md P3/P4 status, and document verify_ios_strings.ps1 in AGENTS.md localization gates per doc-drift-auditor.",
       "checks": [
         "manual-review",
         "docs",
