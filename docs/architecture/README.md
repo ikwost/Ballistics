@@ -22,6 +22,7 @@ status: stable
 | [ADR-008](ADR-008-shot-timer-dsp.md) | Shot Timer DSP |
 | [ADR-009](ADR-009-hit-factor.md) | Hit Factor Scoring |
 | [ADR-010](ADR-010-sniper-mode.md) | Sniper Mode Physics |
+| [ADR-011](ADR-011-kmp-shared-logic-native-ui.md) | Shared KMP Core, Native UI (Compose + iOS TCA) & Metro DI |
 
 ## Lifecycle and authority
 

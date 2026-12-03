@@ -1,93 +1,67 @@
 {
   "schema": 1,
-  "comparison_base": "90530d7944b30817e30a7670c7b38bfb38e8fc9f",
-  "review": "Shard nightly full-unit-suite in release_nightly.yml into three parallel 30-minute jobs (full-unit-core, full-unit-features, full-unit-app) plus a coverage-verifying aggregator job, replace if: always() on the 13 KMP run_test.ps1 steps with if: (!cancelled()) so cancellation proceeds directly to artifact upload, configure subproject Test JVM heap sizing and :app Robolectric forkEvery=20, exclude the four superseded pre-fix shot-timer draft characterization suites under -PciExcludeQuarantined=true, and fix four CI-only test-harness issues in BallisticTableLocalizedPngExportTest, TargetLocalizedBadgeRenderingTest, AndroidImageAcquisitionRepositoryTest, and HitFactorLifetimeBoundaryTest.",
+  "comparison_base": "c848842a2235cacd3763759311e44af178b9a833",
+  "review": "Phase 0a enables Room KSP for iOS on Windows and Linux, adds .klib cross-compilation to Android CI, and records ADR-011 and the migration plans. Windows verification covers both iOS main targets, simulator test compilation where test sources exist, Android compilation, both named Room host tests, raw byte identity for schemas 9 through 14, and production module boundaries. Stage B found no additional contract updates. Linux CI is pending. Framework linking, SKIE, Xcode and simulator/device runtime require macOS.",
   "groups": [
     {
       "paths": [
-        ".github/workflows/release_nightly.yml"
+        "core/database/build.gradle.kts"
       ],
-      "reason": "Shard nightly full-unit-suite into parallel core, feature, and app jobs with a 24-task discovery parity aggregator and replace if: always() on KMP parity steps with if: (!cancelled()) so timeouts preserve artifacts and logs.",
-      "checks": [
-        "manual-review",
-        "docs"
-      ],
-      "deadline": "local"
-    },
-    {
-      "paths": [
-        "build.gradle.kts"
-      ],
-      "reason": "Set subproject Test maxHeapSize (2048m for :app, 1024m for other modules), recycle :app Robolectric workers every 20 classes, and exclude the four superseded pre-fix shot-timer draft characterization suites under -PciExcludeQuarantined=true while keeping all active WaitAwareV2 and AtomicDraftRoom suites enabled.",
+      "reason": "Register kspIosArm64 and kspIosSimulatorArm64 Room KSP compiler dependencies unconditionally so Room generates TargetDatabaseConstructor actuals on Windows and Linux hosts as well as macOS.",
       "checks": [
         "manual-review",
         "docs",
-        "application-selection"
+        "helpers",
+        "application-selection",
+        "contract-review"
       ],
       "application": {
-        "rationale": "Verify -PciExcludeQuarantined=true excludes the deadlocking superseded draft characterization suites and passes :core:database:testAndroidHostTest and :feature:shottimer:impl:testDebugUnitTest cleanly.",
+        "rationale": "Verify iOS main and test .klib cross-compilation across all KMP modules on Windows, confirm Room schema exports remain unchanged, and verify Android main/app compilation plus Room database host tests.",
         "named_tests": [
-          "OfflineFirstShotTimerDraftOrderingWaitAwareV2Test",
-          "OfflineFirstShotTimerAtomicDraftRoomTest",
-          "ShotTimerDraftOwnershipWaitAwareV2Test"
+          "TargetDatabaseMigrationTest",
+          "TargetDatabaseDriverModeTest"
         ],
         "scenarios": [
-          "Run :core:database:testAndroidHostTest and :feature:shottimer:impl:testDebugUnitTest with -PciExcludeQuarantined=true on Windows and across all 24 sharded modules on Linux CI."
+          "Cross-compile compileKotlinIosArm64, compileKotlinIosSimulatorArm64, and compileTestKotlinIosSimulatorArm64 across all KMP modules on Windows.",
+          "Compare raw hashes of Room schemas 9.json through 14.json with origin/master after iOS Room KSP generation.",
+          "Compile :core:database:compileAndroidMain and :app:compileDebugKotlin and execute TargetDatabaseMigrationTest and TargetDatabaseDriverModeTest."
         ]
       },
       "deadline": "local"
     },
     {
       "paths": [
-        "feature/ballistics/impl/src/test/java/com/eli/ballisticspec/ui/ballistics/BallisticTableLocalizedPngExportTest.kt",
-        "app/src/test/java/com/eli/ballisticspec/ui/target/TargetLocalizedBadgeRenderingTest.kt"
+        ".github/workflows/android_ci.yml"
       ],
-      "reason": "Fall back to an isolated temporary directory when LOCALIZED_EXPORT_EVIDENCE or EXPORT_RUN environment variables are unset so localized PNG export and badge rendering suites pass in CI.",
+      "reason": "Add an iOS .klib cross-compilation gate (no macOS link) to android-gate and raise job timeout-minutes from 25 to 35 to cover Kotlin/Native toolchain download.",
       "checks": [
         "manual-review",
         "docs",
-        "application-selection"
+        "contract-review"
       ],
-      "application": {
-        "rationale": "Verify both localized rendering suites execute and pass without LOCALIZED_EXPORT_EVIDENCE or EXPORT_RUN set while preserving custom output paths when set.",
-        "named_tests": [
-          "BallisticTableLocalizedPngExportTest",
-          "TargetLocalizedBadgeRenderingTest"
-        ],
-        "scenarios": [
-          "Run BallisticTableLocalizedPngExportTest and TargetLocalizedBadgeRenderingTest with unset LOCALIZED_EXPORT_EVIDENCE and EXPORT_RUN."
-        ]
-      },
       "deadline": "local"
     },
     {
       "paths": [
-        "app/src/test/java/com/eli/ballisticspec/data/repository/AndroidImageAcquisitionRepositoryTest.kt",
-        "app/src/test/java/com/eli/ballisticspec/ui/navigation/HitFactorLifetimeBoundaryTest.kt"
+        "docs/architecture/ADR-011-kmp-shared-logic-native-ui.md",
+        "docs/architecture/README.md",
+        "docs/architecture/index.md",
+        "docs/index.md",
+        "docs/migration/**"
       ],
-      "reason": "Reset FileProvider.sCache around AndroidImageAcquisitionRepositoryTest and clear any leaked Koin GlobalContext before HitFactorLifetimeBoundaryTest setup for Robolectric JVM test isolation.",
+      "reason": "Record ADR-011 adopting Shared KMP Core with Native UI (Android Compose + iOS SwiftUI/TCA) and planned Metro DI migration (deferring Xcode/TCA linking and runtime verification until a macOS host is available), create the OKF-indexed migration master plan and phase plans under docs/migration/, and register them in the architecture and bundle indexes.",
       "checks": [
         "manual-review",
         "docs",
-        "application-selection"
+        "contract-review"
       ],
-      "application": {
-        "rationale": "Verify both Robolectric suites remain isolated across repeated test executions in shared Gradle test workers.",
-        "named_tests": [
-          "AndroidImageAcquisitionRepositoryTest",
-          "HitFactorLifetimeBoundaryTest"
-        ],
-        "scenarios": [
-          "Run AndroidImageAcquisitionRepositoryTest and HitFactorLifetimeBoundaryTest locally on Windows and inside the Linux CI :app:testDebugUnitTest shard (including POSIX FileProvider cases)."
-        ]
-      },
       "deadline": "local"
     },
     {
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Record the fix/nightly-full-unit-suite candidate paths and verification selections against 90530d7944b30817e30a7670c7b38bfb38e8fc9f.",
+      "reason": "Record the P0a candidate scope and verification against origin/master.",
       "checks": [
         "manual-review"
       ],

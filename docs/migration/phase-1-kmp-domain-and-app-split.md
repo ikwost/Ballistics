@@ -1,0 +1,95 @@
+---
+type: Migration Plan
+title: 'Phase 1: KMP Domain Completion and App Shell Split'
+description: Completes KMP extraction of remaining feature domain logic and user settings persistence, and splits :app into :app:androidApp and the umbrella KMP :app:shared module.
+tags: [migration, kmp, phase-1, domain, shared, settings]
+sources:
+  - id: adr-011
+    resource: ../architecture/ADR-011-kmp-shared-logic-native-ui.md
+  - id: data-layer
+    resource: ../architecture/data-layer.md
+  - id: settings-gradle
+    resource: ../../settings.gradle.kts
+  - id: app-module
+    resource: ../../app/src/main/java/com/eli/ballisticspec/AppModule.kt
+  - id: boundaries
+    resource: ../../scripts/agent/verify_module_boundaries.ps1
+  - id: verify-docs
+    resource: ../../scripts/agent/verify_docs.ps1
+status: draft
+---
+
+# Phase 1: KMP Domain Completion & App Shell Split (`:app:androidApp` + `:app:shared`)
+
+- **Parent Plan:** [Master Migration Plan](master-plan.md)
+- **Depends On:** [Phase 0b](phase-0b-build-logic-conventions.md)
+- **Host Requirement:** Windows / Linux (iOS verified via `.klib` cross-compilation; framework linking verified in Phase 3)
+- **Estimated Scope:** 3–4 PRs
+
+## 1. Objectives
+
+1. Ensure **all** non-UI business logic, coordinators, and user settings persistence live in KMP `commonMain` modules so SwiftUI/TCA features in Phase 4 consume clean Kotlin use cases and repositories rather than duplicating rules in Swift.
+2. Split `:app` into `:app:androidApp` (Android entry point, Navigation3 UI host, foreground service) and `:app:shared` (KMP umbrella module exporting shared logic and iOS framework binaries).
+3. Update repository agent scripts, CI workflows, and OKF registries in lockstep so zero tooling breaks on the `:app` rename.
+
+## 2. Workstream 1A — Complete KMP Domain & Settings Portability
+
+### Feature Logic Audit (Moving Pure Logic Out of `:feature:*:impl`)
+
+| Feature | Already in KMP | Move to KMP `:feature:<name>:domain` or `:core:domain` | Keep in Android `:impl` |
+| :--- | :--- | :--- | :--- |
+| `hitfactor` | `:feature:hitfactor:domain`, `HitFactorUseCases` in `:core:domain` | Nothing needed (verify `HitFactorUseCases` wraps everything cleanly) | `HitFactorViewModel`, Compose UI |
+| `shottimer` | `:feature:shottimer:domain` (`ShotDetector`, `DspLock`), repository/use cases in `:core:domain` | Move `ShotTimerConfigManager` pure validation/preset logic if reusable on iOS | `ShotTimerService`, `AudioCaptureManager`, `ShotTimerViewModel`, Compose UI |
+| `ballistics` | `CalculateBallisticTrajectoryUseCase`, `BallisticCsvEncoder` in `:core:domain` | Extract pure row-formatting/table-building coordinator from `BallisticTrajectoryCoordinator` into `:core:domain` | `BallisticTableExporter` (Bitmap/PDF), `BallisticTableViewModel`, Compose UI |
+| `favorites` | Profile validation & save/delete use cases in `:core:domain` | Extract pure preset defaults and form-to-profile mapping (`AddEditProfileFormMapper`, `AddEditProfilePresetHandlers` pure logic) into `:core:domain` | `ProfileImageLaunchers`, `FavoritesViewModel`, `AddEditProfileViewModel`, Compose UI |
+| `sniper` | `SniperBallisticsSolver`, `MonteCarloWezSimulator`, `DensityAltitudeResolver`, `ReticleGeometryMath`, `WindClockMath` | Extract pure stage timer state math (`StageCountdownController` / `StageCountdownClock` pure logic), `MatchWindDraft`, `WezEllipseGeometry` math, and `DensityAltitudeCoordinator` orchestration into `:core:domain` | `SniperViewModel`, `MatchManagementViewModel`, `ReticleCanvasView` Compose UI |
+| `target` | `CalculateShotGroupUseCase`, `TargetImageCoordinateMath`, `PerspectiveQuadMath`, `ShotGroupDomainFactory` | Extract pure calibration/group state helpers from `TargetDomainStateHolder` into `:core:domain` | `TargetScannerManager`, `TargetImageLaunchers`, `TargetAnalysisViewModel`, Canvas UI |
+| `settings` | `:core:preferences-*`, `:core:localization`, `:feature:settings:presentation` | See User Settings unification below; re-evaluate `:feature:settings:presentation` (keep `AppearanceActionHandler` if lightweight, avoid forcing iOS TCA reducers through a KMP presenter state machine) | `SettingsViewModel`, `SettingsScreen`, `LanguagePickerBottomSheet` |
+
+### Full `UserSettings` KMP Persistence (`:core:preferences-data`)
+
+Currently, `:core:preferences-data` persists only appearance preferences on KMP, while full `UserSettings` (`user_settings.json`) lives in Android-only `:core:data` (`OfflineFirstUserSettingsRepository`).[^data-layer]
+- Move the portable `UserSettings` DataStore + Okio serializer and repository implementation into `:core:preferences-data` (`commonMain`), keeping `user_settings.json` JSON byte parity (`UserSettingsSerializerByteParityTest`).
+- Keep Android's legacy `SharedPreferences` → DataStore migration hook in `:core:data` (`androidMain`) passed via platform DataStore builder.
+- Provide `iosMain` DataStore path factory in `:core:preferences-data` / `:app:shared` backed by `NSFileManager` Application Support directory.
+
+## 3. Workstream 1B — Split `:app` into `:app:androidApp` and `:app:shared`
+
+### `:app:shared` (New KMP Module)
+- Applies `bspec.kmp.library` (Android + `iosArm64` + `iosSimulatorArm64`).
+- `commonMain` dependencies (`api` exports for umbrella iOS framework):
+  - `:core:model`, `:core:units`, `:core:ballistics-math`, `:core:preferences-model`, `:core:preferences-domain`, `:core:preferences-data`, `:core:localization`, `:core:hardware-ports`, `:core:domain`, `:core:database`, `:core:network`, `:feature:hitfactor:domain`, `:feature:shottimer:domain`.
+- `iosMain` additions:
+  - `IosDatabaseFactory` constructing `TargetDatabase` via `Room.databaseBuilder<TargetDatabase>(name = dbPath)` + `BundledSQLiteDriver` + `MIGRATION_12_13` + `MIGRATION_13_14` + `fallbackToDestructiveMigrationFrom(true, 1..11)`.
+  - `IosSharedEntry` facade exposing initialized repositories and use cases to Swift (temporarily backed by Koin `commonMain` until Phase 2 switches to Metro).
+  - Static iOS framework block (`baseName = "Shared"`, `isStatic = true`, `export(...)` for public KMP modules).
+
+### `:app:androidApp` (Relocated from `:app`)
+- Move `app` sources, build script, ProGuard rules, and lint baseline into `app/androidApp/`.
+- Replace direct `:core:domain` / `:core:model` duplication where appropriate by depending on `:app:shared` alongside `:core:data`, `:core:navigation`, `:core:common`, `:core:designsystem`, `:core:ui`, and `:feature:*:{api,impl}`.
+- Retain `MainActivity`, `BallisticSpecApplication`, `AndroidManifest.xml`, `AppScreenNavigation.kt`, Android instrumentation tests, and Robolectric/Compose unit tests.
+
+## 4. Workstream 1C — Synchronized Tooling & CI Updates (Same PR as `:app` Split)
+
+Update every reference to `:app` or `app/src/main/AndroidManifest.xml` atomically in the split PR:
+- [settings.gradle.kts](../../settings.gradle.kts): replace `include(":app")` with `include(":app:androidApp")` and `include(":app:shared")`.
+- [build.gradle.kts](../../build.gradle.kts): update `project.path == ":app"` heap/fork settings to `project.path == ":app:androidApp"`.
+- [scripts/agent/verify_docs.ps1](../../scripts/agent/verify_docs.ps1): update the module regex (`:(?:app(?::(?:androidApp|shared))?|...)`), the Android app build-file check, the manifest path, and the `AppScreenNavigation` path to target the `app/androidApp` directory.[^verify-docs]
+- `scripts/agent/common.ps1`, `scripts/agent/test_agent_tools.ps1`, `scripts/agent/render_all_previews.ps1`, `scripts/agent/verify_module_boundaries.ps1`, `scripts/agent/module_boundaries.init.gradle`: update `:app` expectations to `:app:androidApp` (and ensure `:app:shared` is explicitly allowed as the umbrella KMP module, while production `:feature:*:impl` modules remain isolated from `:core:data`, `:core:database`, `:core:network`, `:core:preferences-data`).[^boundaries]
+- `.github/workflows/android_ci.yml` and `.github/workflows/release_nightly.yml`: update `:app:compileDebugKotlin`, `:app:testDebugUnitTest`, `:app:lintDebug`, `:app:assembleRelease` to `:app:androidApp:*` and add `:app:shared:compileCommonMainKotlinMetadata`, `:app:shared:compileAndroidMain`, `:app:shared:compileAndroidHostTest`.
+- `AGENTS.md`, `llms.txt`, and `docs/agent-workflows.md`: update module registry and ADB/test command module names.
+
+## 5. Verification Gates
+
+- `& ./scripts/agent/test_agent_tools.ps1` (must pass after script updates).
+- `& ./scripts/agent/verify_module_boundaries.ps1` (source + resolved Android variant graphs).
+- `.\gradlew :app:androidApp:assembleDebug :app:shared:compileKotlinIosArm64 :app:shared:compileKotlinIosSimulatorArm64 --console=plain -q`.
+- `& ./scripts/agent/run_test.ps1 -Module :app:androidApp -Class AppModuleRuntimeGraphTest -q` and `UserSettingsSerializerByteParityTest`, `TargetDatabaseMigrationTest`, `AllLanguagesStringParityTest`.
+- `& ./scripts/agent/verify_docs.ps1`, `doc-drift-audit`, and `check_change_selection.py`.
+
+[^adr-011]: [ADR-011-kmp-shared-logic-native-ui.md](../architecture/ADR-011-kmp-shared-logic-native-ui.md).
+[^data-layer]: [data-layer.md](../architecture/data-layer.md).
+[^settings-gradle]: [settings.gradle.kts](../../settings.gradle.kts).
+[^app-module]: [AppModule.kt](../../app/src/main/java/com/eli/ballisticspec/AppModule.kt).
+[^boundaries]: [verify_module_boundaries.ps1](../../scripts/agent/verify_module_boundaries.ps1).
+[^verify-docs]: [verify_docs.ps1](../../scripts/agent/verify_docs.ps1).
