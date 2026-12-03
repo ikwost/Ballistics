@@ -16,9 +16,10 @@ sources:
     resource: ../../app/androidApp/build.gradle.kts
   - id: kmp-convention
     resource: ../../build-logic/convention/src/main/kotlin/bspec/buildlogic/KmpLibraryConventionPlugin.kt
+  - resource: ../../build-logic/convention/src/main/kotlin/bspec/buildlogic/MetroConventionPlugin.kt
   - id: convention-build
     resource: ../../build-logic/convention/build.gradle.kts
-status: draft
+status: stable
 ---
 
 # Phase 0b: `build-logic` Convention Plugins & Catalog SDK Alignment
@@ -27,7 +28,7 @@ status: draft
 - **Depends On:** [Phase 0a](phase-0a-ios-compilation-gate.md)
 - **Host Requirement:** Windows / Linux (no macOS required)
 - **Estimated Scope:** 2 PRs (`chore/build-logic-kmp`, `chore/build-logic-android`)
-- **Progress:** The KMP convention merged in [PR #18](https://github.com/ikwost/Ballistics/pull/18), and the Android conventions merged in [PR #19](https://github.com/ikwost/Ballistics/pull/19).
+- **Progress:** The KMP convention merged in [PR #18](https://github.com/ikwost/Ballistics/pull/18), the Android conventions merged in [PR #19](https://github.com/ikwost/Ballistics/pull/19), and the centralized `bspec.metro` convention plugin completes the convention suite.
 
 ## 1. Problem & Objective
 
@@ -57,8 +58,9 @@ Wire `includeBuild("build-logic")` inside `pluginManagement` in [settings.gradle
 | `bspec.kmp.library` | `KmpLibraryConventionPlugin` | `org.jetbrains.kotlin.multiplatform`, `com.android.kotlin.multiplatform.library`, compile SDK and minor level, minimum SDK and Android JVM target from `libs`, `iosArm64()`, `iosSimulatorArm64()` | 14 existing KMP modules + future `:app:shared` and KMP domain modules |
 | `bspec.android.library` | `AndroidLibraryConventionPlugin` | `com.android.library`, compile SDK and minor level, minimum SDK, and Java/Kotlin JVM target from `libs` | Android-only libraries |
 | `bspec.android.compose` | `AndroidComposeConventionPlugin` | `org.jetbrains.kotlin.plugin.compose`, `buildFeatures.compose = true`, `composeCompiler.stabilityConfigurationFiles` pointing to `core/designsystem/compose_stability.conf`, tooling preview | `:core:designsystem`, `:core:ui`, `:feature:*:impl`, `:app` |
-| `bspec.android.feature.impl` | `AndroidFeatureImplConventionPlugin` | Composes `bspec.android.library` + `bspec.android.compose` + common feature test dependencies (`junit`, `coroutines-test`, `turbine`, `mockk`) | All 7 `:feature:*:impl` modules |
+| `bspec.android.feature.impl` | `AndroidFeatureImplConventionPlugin` | Composes `bspec.android.library` + `bspec.android.compose` + `bspec.metro` + common feature Metro ViewModel (`metrox-viewmodel`, `metrox-viewmodel-compose`) and test dependencies (`junit`, `coroutines-test`, `turbine`, `mockk`) | All 7 `:feature:*:impl` modules |
 | `bspec.android.application` | `AndroidApplicationConventionPlugin` | `com.android.application`, shared SDK and Java/Kotlin JVM settings, target SDK from `libs`, and the app lint baseline settings | `:app` (and `:app:androidApp` in Phase 1) |
+| `bspec.metro` | `MetroConventionPlugin` | Applies `dev.zacsweers.metro` across KMP and Android DI graph/binding modules cleanly | `:app:androidApp`, `:app:shared`, `:core:{data,database,domain,network,ui}`, and via `bspec.android.feature.impl` |
 
 Modules declare the Compose BOM locally to preserve where it is exported through `api`, where it is an implementation dependency, and where the app uses it for tests. Android unit-test resource opt-ins also stay in the modules that use them.
 

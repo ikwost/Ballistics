@@ -2,7 +2,7 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
 plugins {
     id("bspec.kmp.library")
-    alias(libs.plugins.metro)
+    id("bspec.metro")
 }
 
 kotlin {

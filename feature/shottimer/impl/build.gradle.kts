@@ -1,7 +1,6 @@
 plugins {
     id("bspec.android.feature.impl")
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.metro)
 }
 
 android {
@@ -26,9 +25,6 @@ dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":feature:shottimer:api"))
     api(project(":feature:shottimer:domain"))
-
-    api(libs.metrox.viewmodel)
-    implementation(libs.metrox.viewmodel.compose)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

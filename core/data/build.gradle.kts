@@ -1,7 +1,7 @@
 plugins {
     id("bspec.android.library")
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.metro)
+    id("bspec.metro")
 }
 
 android {
