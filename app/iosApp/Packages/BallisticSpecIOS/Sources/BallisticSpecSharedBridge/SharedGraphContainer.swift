@@ -13,23 +13,35 @@ public final class SharedGraphContainer: @unchecked Sendable {
     public let favoritesBridge: IosFavoritesBridge
     public let matchBridge: IosMatchBridge
     public let settingsBridge: IosSettingsBridge
+    public let shotTimerBridge: IosShotTimerBridge
     public let sniperBridge: IosSniperBridge
+    public let targetBridge: IosTargetBridge
     public let trajectoryBridge: IosTrajectoryBridge
     public let motionDriver: AppleMotionDriver?
     public let bluetoothDriver: AppleBluetoothDriver?
+    public let scannerDriver: AppleDocumentScannerDriver?
+    public let audioDriver: AppleAudioShotTimerDriver?
 
     private init(graph: any IosAppGraph) {
         self.graph = graph
         self.favoritesBridge = IosFavoritesBridge(graph: graph)
         self.matchBridge = IosMatchBridge(graph: graph)
         self.settingsBridge = IosSettingsBridge(graph: graph)
+        self.shotTimerBridge = IosShotTimerBridge(graph: graph)
         self.sniperBridge = IosSniperBridge(graph: graph)
+        self.targetBridge = IosTargetBridge(graph: graph)
         self.trajectoryBridge = IosTrajectoryBridge(graph: graph)
         self.motionDriver = IosHostBootstrap.shared.asCoreMotionRepository(graph: graph).map {
             AppleMotionDriver(repository: $0)
         }
         self.bluetoothDriver = IosHostBootstrap.shared.asCoreBluetoothRepository(graph: graph).map {
             AppleBluetoothDriver(repository: $0)
+        }
+        self.scannerDriver = IosHostBootstrap.shared.asVisionKitScannerEngine(graph: graph).map {
+            AppleDocumentScannerDriver(engine: $0)
+        }
+        self.audioDriver = IosHostBootstrap.shared.asAvAudioShotTimerController(graph: graph).map {
+            AppleAudioShotTimerDriver(controller: $0)
         }
     }
 
@@ -52,6 +64,8 @@ public final class SharedGraphContainer: @unchecked Sendable {
     public func close() async throws {
         motionDriver?.stop()
         sniperBridge.disconnectBle()
+        audioDriver?.stopCapture()
+        IosHostBootstrap.shared.asAvAudioShotTimerController(graph: graph)?.close()
         try await graph.close()
     }
 
@@ -883,6 +897,245 @@ public final class SharedGraphContainer: @unchecked Sendable {
             targetRangeMeters: data.targetRangeMeters?.floatValue
         )
     }
+
+    public static func mapCalibration(_ s: IosCalibrationSnapshot) -> TargetCalibrationSnapshot {
+        TargetCalibrationSnapshot(
+            referenceP1: s.hasP1 ? NormalizedImagePoint(x: s.p1X, y: s.p1Y) : nil,
+            referenceP2: s.hasP2 ? NormalizedImagePoint(x: s.p2X, y: s.p2Y) : nil,
+            aimPoint: s.hasAim ? NormalizedImagePoint(x: s.aimX, y: s.aimY) : nil,
+            referenceLength: s.referenceLength,
+            scaleUnit: toSwiftScaleUnit(s.unit),
+            distanceUnit: toSwiftDistanceUnit(s.distanceUnit),
+            distanceValue: s.distanceValue,
+            zeroDistanceValue: s.zeroDistanceValue,
+            gunType: BallisticGunType(rawValue: s.gunTypeName) ?? .ar15,
+            riserHeightInches: s.riserHeightInches,
+            caliber: BallisticCaliber(rawValue: s.caliberName) ?? .cal223Rem,
+            turretIncrement: toSwiftTurretIncrement(s.turretIncrement),
+            velocityUnit: toSwiftVelocityUnit(s.velocityUnit),
+            rifleName: s.rifleName,
+            bulletGrain: s.bulletGrain,
+            velocityValue: s.velocityFps,
+            weatherNotes: s.weatherNotes,
+            ballisticCoefficient: s.ballisticCoefficient
+        )
+    }
+
+    public static func toKotlinCalibration(_ cal: TargetCalibrationSnapshot) -> IosCalibrationSnapshot {
+        IosCalibrationSnapshot(
+            hasP1: cal.referenceP1 != nil,
+            p1X: cal.referenceP1?.x ?? 0,
+            p1Y: cal.referenceP1?.y ?? 0,
+            hasP2: cal.referenceP2 != nil,
+            p2X: cal.referenceP2?.x ?? 0,
+            p2Y: cal.referenceP2?.y ?? 0,
+            hasAim: cal.aimPoint != nil,
+            aimX: cal.aimPoint?.x ?? 0,
+            aimY: cal.aimPoint?.y ?? 0,
+            referenceLength: cal.referenceLength,
+            unit: toKotlinScaleUnit(cal.scaleUnit),
+            distanceUnit: toKotlinDistanceUnit(cal.distanceUnit),
+            distanceValue: cal.distanceValue,
+            zeroDistanceValue: cal.zeroDistanceValue,
+            gunTypeName: cal.gunType.kotlinName,
+            riserHeightInches: cal.riserHeightInches,
+            caliberName: cal.caliber.kotlinName,
+            turretIncrement: toKotlinTurretIncrement(cal.turretIncrement),
+            velocityUnit: toKotlinVelocityUnit(cal.velocityUnit),
+            rifleName: cal.rifleName,
+            bulletGrain: cal.bulletGrain,
+            velocityFps: cal.velocityValue,
+            weatherNotes: cal.weatherNotes,
+            ballisticCoefficient: cal.ballisticCoefficient
+        )
+    }
+
+    public static func mapShotGroup(_ g: IosShotGroupPayload) -> TargetShotGroupSnapshot {
+        TargetShotGroupSnapshot(
+            id: g.id,
+            name: g.name,
+            colorHex: g.colorHex,
+            aimPoint: g.hasAimPoint ? NormalizedImagePoint(x: g.aimX, y: g.aimY) : nil,
+            impacts: g.impacts.map { TargetImpactPoint(id: $0.id, x: $0.x, y: $0.y) },
+            result: g.result.map { mapShotGroupResult($0, stringing: .none) }
+        )
+    }
+
+    public static func toKotlinShotGroup(_ g: TargetShotGroupSnapshot) -> IosShotGroupPayload {
+        IosShotGroupPayload(
+            id: g.id,
+            name: g.name,
+            colorHex: g.colorHex,
+            hasAimPoint: g.aimPoint != nil,
+            aimX: g.aimPoint?.x ?? 0,
+            aimY: g.aimPoint?.y ?? 0,
+            impacts: g.impacts.map { IosImpactPointInput(id: $0.id, x: $0.x, y: $0.y) },
+            result: g.result.map(toKotlinShotGroupResult)
+        )
+    }
+
+    public static func mapShotGroupResult(
+        _ res: ShotGroupResult,
+        stringing: IosStringingDiagnosis
+    ) -> TargetShotGroupResultSnapshot {
+        let swiftStringing: TargetStringingKind
+        switch stringing {
+        case .none: swiftStringing = .none
+        case .verticalStringing: swiftStringing = .verticalStringing
+        case .horizontalStringing: swiftStringing = .horizontalStringing
+        case .uniform: swiftStringing = .uniform
+        }
+        return TargetShotGroupResultSnapshot(
+            extremeSpreadInches: res.extremeSpreadInches,
+            extremeSpreadMOA: res.extremeSpreadMOA,
+            extremeSpreadMIL: res.extremeSpreadMIL,
+            meanPointOfImpactXInches: res.meanPointOfImpactXInches,
+            meanPointOfImpactYInches: res.meanPointOfImpactYInches,
+            elevationOffsetMOA: res.elevationOffsetMOA,
+            windageOffsetMOA: res.windageOffsetMOA,
+            elevationClicks: Int(res.elevationClicks),
+            windageClicks: Int(res.windageClicks),
+            turretIncrement: toSwiftTurretIncrement(res.turretIncrement),
+            shotCount: Int(res.shotCount),
+            furthestShotIndexA: Int(res.furthestShotIndexA),
+            furthestShotIndexB: Int(res.furthestShotIndexB),
+            meanRadiusInches: res.meanRadiusInches,
+            horizontalSpreadInches: res.horizontalSpreadInches,
+            verticalSpreadInches: res.verticalSpreadInches,
+            stringing: swiftStringing
+        )
+    }
+
+    public static func toKotlinShotGroupResult(_ res: TargetShotGroupResultSnapshot) -> ShotGroupResult {
+        ShotGroupResult(
+            extremeSpreadInches: res.extremeSpreadInches,
+            extremeSpreadMOA: res.extremeSpreadMOA,
+            extremeSpreadMIL: res.extremeSpreadMIL,
+            meanPointOfImpactXInches: res.meanPointOfImpactXInches,
+            meanPointOfImpactYInches: res.meanPointOfImpactYInches,
+            elevationOffsetMOA: res.elevationOffsetMOA,
+            windageOffsetMOA: res.windageOffsetMOA,
+            elevationClicks: Int32(clamping: res.elevationClicks),
+            windageClicks: Int32(clamping: res.windageClicks),
+            frontSightElevationClicks: nil,
+            turretIncrement: toKotlinTurretIncrement(res.turretIncrement),
+            shotCount: Int32(clamping: res.shotCount),
+            furthestShotIndexA: Int32(clamping: res.furthestShotIndexA),
+            furthestShotIndexB: Int32(clamping: res.furthestShotIndexB),
+            expectedTrajectoryOffsetInches: 0,
+            meanRadiusInches: res.meanRadiusInches,
+            horizontalSpreadInches: res.horizontalSpreadInches,
+            verticalSpreadInches: res.verticalSpreadInches
+        )
+    }
+
+    public static func toSwiftTargetComputeError(_ err: IosTargetComputeError) -> TargetComputeErrorKind {
+        switch err {
+        case .referencePointsMissing: return .referencePointsMissing
+        case .invalidPixelsPerInch: return .invalidPixelsPerInch
+        case .zeroImpactsProvided: return .zeroImpactsProvided
+        case .calculationFailed: return .calculationFailed
+        }
+    }
+
+    public static func mapShotRecord(_ r: ShotRecord) -> ShotTimerShotRecordSnapshot {
+        ShotTimerShotRecordSnapshot(
+            id: r.id,
+            sessionId: r.sessionId,
+            shotNumber: Int(r.shotNumber),
+            splitTimeMillis: r.splitTimeMillis,
+            absoluteTimeMillis: r.absoluteTimeMillis,
+            peakRms: r.peakRms,
+            isLate: r.isLate,
+            deltaToParMillis: r.deltaToParMillis?.int64Value
+        )
+    }
+
+    public static func toKotlinShotRecord(_ r: ShotTimerShotRecordSnapshot) -> ShotRecord {
+        ShotRecord(
+            id: r.id,
+            sessionId: r.sessionId,
+            shotNumber: Int32(clamping: r.shotNumber),
+            splitTimeMillis: r.splitTimeMillis,
+            absoluteTimeMillis: r.absoluteTimeMillis,
+            peakRms: r.peakRms,
+            isLate: r.isLate,
+            deltaToParMillis: r.deltaToParMillis.map { KotlinLong(longLong: $0) }
+        )
+    }
+
+    public static func mapTimerStage(_ stage: IosTimerStageSnapshot) -> ShotTimerStageStateSnapshot {
+        switch onEnum(of: stage) {
+        case .idle:
+            return .idle
+        case let .delay(d):
+            return .delay(remainingMs: d.remainingMs, totalDelayMs: d.totalDelayMs)
+        case .beep:
+            return .beep
+        case let .recording(rec):
+            return .recording(
+                elapsedMillis: rec.elapsedMillis,
+                shotCount: Int(rec.shotCount),
+                currentSplits: rec.currentSplits.map(mapShotRecord)
+            )
+        case let .stopped(s):
+            return .stopped(
+                totalTimeMillis: s.totalTimeMillis,
+                shotCount: Int(s.shotCount),
+                splits: s.splits.map(mapShotRecord),
+                isParExceeded: s.isParExceeded,
+                parTimeMillis: s.hasParTime ? s.parTimeMillis : nil,
+                stageTimeLimitMillis: s.hasStageTimeLimit ? s.stageTimeLimitMillis : nil,
+                drillPreset: ShotTimerDrillOption(rawValue: s.drillPresetName) ?? .freePractice,
+                operatingMode: ShotTimerOperatingModeOption(rawValue: s.operatingModeName) ?? .liveFire,
+                rangeEnvironment: ShotTimerRangeEnv(rawValue: s.rangeEnvironmentName) ?? .outdoorFast,
+                sensitivityThreshold: s.sensitivityThreshold,
+                echoLockoutMs: Int(s.echoLockoutMs)
+            )
+        }
+    }
+
+    public static func mapShotTimerSession(_ s: IosShotTimerSessionSnapshot) -> ShotTimerSessionSnapshot {
+        ShotTimerSessionSnapshot(
+            id: s.id,
+            title: s.title,
+            timestampEpochMillis: s.timestampEpochMillis,
+            totalTimeMillis: s.totalTimeMillis,
+            shotCount: Int(s.shotCount),
+            firstShotMillis: s.firstShotMillis,
+            averageSplitMillis: s.averageSplitMillis,
+            bestSplitMillis: s.bestSplitMillis,
+            worstSplitMillis: s.worstSplitMillis,
+            parTimeMillis: s.hasParTime ? s.parTimeMillis : nil,
+            sensitivityThreshold: s.sensitivityThreshold,
+            echoLockoutMs: Int(s.echoLockoutMs),
+            rangeEnvironment: ShotTimerRangeEnv(rawValue: s.rangeEnvironmentName) ?? .outdoorFast,
+            operatingMode: ShotTimerOperatingModeOption(rawValue: s.operatingModeName) ?? .liveFire,
+            drillPreset: ShotTimerDrillOption(rawValue: s.drillPresetName) ?? .freePractice,
+            profileId: s.fkProfileId,
+            profileName: s.profileName,
+            notes: s.notes,
+            shots: s.shots.map(mapShotRecord),
+            stageTimeLimitMillis: s.hasStageTimeLimit ? s.stageTimeLimitMillis : nil
+        )
+    }
+
+    public static func mapShotTimerConfig(_ cfg: IosShotTimerConfigSnapshot) -> ShotTimerConfigSnapshot {
+        ShotTimerConfigSnapshot(
+            delayMode: ShotTimerDelayOption(rawValue: cfg.delayModeName) ?? .random1to3s,
+            sensitivityThreshold: cfg.sensitivityThreshold,
+            echoLockoutMs: Int(cfg.echoLockoutMs),
+            parTimeMillis: cfg.hasParTime ? cfg.parTimeMillis : nil,
+            stageTimeLimitMillis: cfg.hasStageTimeLimit ? cfg.stageTimeLimitMillis : nil,
+            timingMode: ShotTimerTimingModeOption(rawValue: cfg.timingModeName) ?? .presetDefault,
+            rangeEnvironment: ShotTimerRangeEnv(rawValue: cfg.rangeEnvironmentName) ?? .outdoorFast,
+            operatingMode: ShotTimerOperatingModeOption(rawValue: cfg.operatingModeName) ?? .liveFire,
+            drillPreset: ShotTimerDrillOption(rawValue: cfg.drillPresetName) ?? .freePractice,
+            hasTimingConflict: cfg.hasTimingConflict,
+            customRifleName: cfg.customRifleName,
+            customCaliberName: cfg.customCaliberName
+        )
+    }
 }
 
 public extension DependencyValues {
@@ -1213,7 +1466,144 @@ public extension DependencyValues {
                 }
             },
             resetActiveCalibration: {
-                container.graph.resetActiveCalibrationUseCase.invoke()
+                container.targetBridge.resetActiveCalibration()
+            },
+            observeCalibration: {
+                AsyncStream { continuation in
+                    let task = Task {
+                        for await cal in container.targetBridge.observeActiveCalibration() {
+                            continuation.yield(SharedGraphContainer.mapCalibration(cal))
+                        }
+                        continuation.finish()
+                    }
+                    continuation.onTermination = { _ in
+                        task.cancel()
+                    }
+                }
+            },
+            updateCalibration: { snapshot in
+                container.targetBridge.updateActiveCalibration(
+                    snapshot: SharedGraphContainer.toKotlinCalibration(snapshot)
+                )
+            },
+            placeCalibrationPoint: { calibration, x, y, aspectRatio in
+                let updated = container.targetBridge.placeCalibrationPoint(
+                    snapshot: SharedGraphContainer.toKotlinCalibration(calibration),
+                    x: x,
+                    y: y,
+                    aspectRatio: aspectRatio
+                )
+                return SharedGraphContainer.mapCalibration(updated)
+            },
+            initialGroup: {
+                SharedGraphContainer.mapShotGroup(container.targetBridge.currentDefaultGroup())
+            },
+            nextGroup: { existingCount in
+                container.targetBridge.nextShotGroup(existingCount: Int32(clamping: existingCount))
+                    .map(SharedGraphContainer.mapShotGroup)
+            },
+            calculateGroup: { impacts, calibration, aimPoint, aspectRatio in
+                let outcome = try await container.targetBridge.calculateShotGroup(
+                    impacts: impacts.map { IosImpactPointInput(id: $0.id, x: $0.x, y: $0.y) },
+                    calibration: SharedGraphContainer.toKotlinCalibration(calibration),
+                    hasAimPoint: aimPoint != nil,
+                    aimX: aimPoint?.x ?? 0,
+                    aimY: aimPoint?.y ?? 0,
+                    aspectRatio: aspectRatio
+                )
+                switch onEnum(of: outcome) {
+                case let .success(success):
+                    return SharedGraphContainer.mapShotGroupResult(success.result, stringing: success.stringing)
+                case let .failure(failure):
+                    throw SharedGraphContainer.toSwiftTargetComputeError(failure.error)
+                }
+            },
+            rotateTarget: { currentRotationDegrees, calibration, groups, canvasWidth, canvasHeight in
+                let rotated = container.targetBridge.rotateTarget(
+                    currentRotationDegrees: currentRotationDegrees,
+                    calibration: SharedGraphContainer.toKotlinCalibration(calibration),
+                    groups: groups.map(SharedGraphContainer.toKotlinShotGroup),
+                    canvasWidth: canvasWidth,
+                    canvasHeight: canvasHeight
+                )
+                return TargetRotationResultSnapshot(
+                    newRotationDegrees: rotated.newRotationDegrees,
+                    calibration: SharedGraphContainer.mapCalibration(rotated.calibration),
+                    groups: rotated.groups.map(SharedGraphContainer.mapShotGroup)
+                )
+            },
+            importTargetImage: { sourceUri in
+                let outcome = try await container.targetBridge.importTargetImage(sourceUriString: sourceUri)
+                switch onEnum(of: outcome) {
+                case let .success(success):
+                    return success.uriString
+                case let .failure(failure):
+                    throw TargetOperationError(message: failure.message)
+                }
+            },
+            cropTargetDocument: { sourceUri, quad, canvasWidth, canvasHeight, rotationDegrees, applyMagicColor in
+                let kQuad = IosTargetQuadSnapshot(
+                    tlX: quad.topLeft.x,
+                    tlY: quad.topLeft.y,
+                    trX: quad.topRight.x,
+                    trY: quad.topRight.y,
+                    brX: quad.bottomRight.x,
+                    brY: quad.bottomRight.y,
+                    blX: quad.bottomLeft.x,
+                    blY: quad.bottomLeft.y
+                )
+                let outcome = try await container.targetBridge.cropTargetDocument(
+                    sourceUriString: sourceUri,
+                    quad: kQuad,
+                    canvasWidth: canvasWidth,
+                    canvasHeight: canvasHeight,
+                    imageRotationDegrees: rotationDegrees,
+                    applyMagicColor: applyMagicColor
+                )
+                switch onEnum(of: outcome) {
+                case let .success(success):
+                    return success.uriString
+                case let .failure(failure):
+                    throw TargetOperationError(message: failure.message)
+                }
+            },
+            createDefaultCropQuad: { canvasWidth, canvasHeight, bitmapWidth, bitmapHeight in
+                let q = container.targetBridge.createDefaultCropQuad(
+                    canvasWidth: canvasWidth,
+                    canvasHeight: canvasHeight,
+                    bitmapWidth: Int32(clamping: bitmapWidth),
+                    bitmapHeight: Int32(clamping: bitmapHeight)
+                )
+                return TargetQuadCoordinates(
+                    topLeft: NormalizedImagePoint(x: q.tlX, y: q.tlY),
+                    topRight: NormalizedImagePoint(x: q.trX, y: q.trY),
+                    bottomRight: NormalizedImagePoint(x: q.brX, y: q.brY),
+                    bottomLeft: NormalizedImagePoint(x: q.blX, y: q.blY)
+                )
+            },
+            isConvexQuad: { quad in
+                container.targetBridge.isConvexQuad(
+                    quad: IosTargetQuadSnapshot(
+                        tlX: quad.topLeft.x,
+                        tlY: quad.topLeft.y,
+                        trX: quad.topRight.x,
+                        trY: quad.topRight.y,
+                        brX: quad.bottomRight.x,
+                        brY: quad.bottomRight.y,
+                        blX: quad.bottomLeft.x,
+                        blY: quad.bottomLeft.y
+                    )
+                )
+            },
+            saveTargetSession: { calibration, activeResult, groups in
+                let outcome = try await container.targetBridge.saveTargetSession(
+                    calibration: SharedGraphContainer.toKotlinCalibration(calibration),
+                    activeResult: activeResult.map(SharedGraphContainer.toKotlinShotGroupResult),
+                    groups: groups.map(SharedGraphContainer.toKotlinShotGroup)
+                )
+                if !outcome.succeeded {
+                    throw TargetOperationError(message: outcome.message)
+                }
             }
         )
 
@@ -1473,7 +1863,7 @@ public extension DependencyValues {
             observeSessionCount: {
                 AsyncStream { continuation in
                     let task = Task {
-                        for await sessions in container.graph.observeShotTimerSessionsUseCase.invoke() {
+                        for await sessions in container.shotTimerBridge.observeSessions() {
                             continuation.yield(sessions.count)
                         }
                         continuation.finish()
@@ -1481,6 +1871,182 @@ public extension DependencyValues {
                     continuation.onTermination = { _ in
                         task.cancel()
                     }
+                }
+            },
+            observeStageState: {
+                AsyncStream { continuation in
+                    let task = Task {
+                        for await st in container.shotTimerBridge.timerStageState() {
+                            continuation.yield(SharedGraphContainer.mapTimerStage(st))
+                        }
+                        continuation.finish()
+                    }
+                    continuation.onTermination = { _ in
+                        task.cancel()
+                    }
+                }
+            },
+            observeLiveRms: {
+                AsyncStream { continuation in
+                    let task = Task {
+                        for await level in container.shotTimerBridge.liveRms() {
+                            continuation.yield(level.rms)
+                        }
+                        continuation.finish()
+                    }
+                    continuation.onTermination = { _ in
+                        task.cancel()
+                    }
+                }
+            },
+            observeSessions: {
+                AsyncStream { continuation in
+                    let task = Task {
+                        for await list in container.shotTimerBridge.observeSessions() {
+                            continuation.yield(list.map(SharedGraphContainer.mapShotTimerSession))
+                        }
+                        continuation.finish()
+                    }
+                    continuation.onTermination = { _ in
+                        task.cancel()
+                    }
+                }
+            },
+            observeLatestDraft: {
+                AsyncStream { continuation in
+                    let task = Task {
+                        for await draft in container.shotTimerBridge.observeLatestDraft() {
+                            continuation.yield(draft.map(SharedGraphContainer.mapShotTimerSession))
+                        }
+                        continuation.finish()
+                    }
+                    continuation.onTermination = { _ in
+                        task.cancel()
+                    }
+                }
+            },
+            startStage: { delayMs, config in
+                let effectiveDelay = delayMs ?? config.delayMode.nextDelayMillis()
+                container.shotTimerBridge.startTimerStage(
+                    delayMs: effectiveDelay,
+                    sensitivity: config.sensitivityThreshold,
+                    lockoutMs: Int32(clamping: config.echoLockoutMs),
+                    hasParTime: config.parTimeMillis != nil,
+                    parTimeMs: config.parTimeMillis ?? 0,
+                    rangeEnvironmentName: config.rangeEnvironment.rawValue,
+                    operatingModeName: config.operatingMode.rawValue,
+                    hasTargetShots: config.drillPreset.targetShots != nil,
+                    targetShots: Int32(clamping: config.drillPreset.targetShots ?? 0),
+                    drillPresetName: config.drillPreset.rawValue,
+                    hasStageTimeLimit: config.stageTimeLimitMillis != nil,
+                    stageTimeLimitMs: config.stageTimeLimitMillis ?? 0
+                )
+            },
+            stopStage: {
+                container.shotTimerBridge.stopTimerStage()
+            },
+            resetStage: {
+                container.shotTimerBridge.resetTimerStage()
+            },
+            updateSensitivity: { sensitivity in
+                container.shotTimerBridge.updateSensitivityThreshold(sensitivity: sensitivity)
+            },
+            startSensitivityMonitoring: { sensitivity in
+                container.shotTimerBridge.startSensitivityMonitoring(sensitivity: sensitivity)
+            },
+            stopSensitivityMonitoring: {
+                container.shotTimerBridge.stopSensitivityMonitoring()
+            },
+            normalizeConfig: { config in
+                let normalized = container.shotTimerBridge.normalizeConfig(
+                    delayModeName: config.delayMode.rawValue,
+                    sensitivity: config.sensitivityThreshold,
+                    lockoutMs: Int32(clamping: config.echoLockoutMs),
+                    hasParTime: config.parTimeMillis != nil,
+                    parTimeMs: config.parTimeMillis ?? 0,
+                    hasStageTimeLimit: config.stageTimeLimitMillis != nil,
+                    stageTimeLimitMs: config.stageTimeLimitMillis ?? 0,
+                    timingModeName: config.timingMode.rawValue,
+                    rangeEnvironmentName: config.rangeEnvironment.rawValue,
+                    operatingModeName: config.operatingMode.rawValue,
+                    drillPresetName: config.drillPreset.rawValue,
+                    customRifleName: config.customRifleName,
+                    customCaliberName: config.customCaliberName
+                )
+                return SharedGraphContainer.mapShotTimerConfig(normalized)
+            },
+            suggestedStageLimitMs: { parMs in
+                container.shotTimerBridge.suggestedStageTimeLimitMillis(parTimeMs: parMs)
+            },
+            calculateSplits: { shots in
+                let metrics = container.shotTimerBridge.calculateSplits(
+                    shots: shots.map(SharedGraphContainer.toKotlinShotRecord)
+                )
+                return ShotTimerSplitSummary(
+                    totalTimeMs: metrics.totalTimeMs,
+                    firstShotMs: metrics.firstShotMs,
+                    avgSplitMs: metrics.avgSplitMs,
+                    bestSplitMs: metrics.bestSplitMs,
+                    worstSplitMs: metrics.worstSplitMs
+                )
+            },
+            formatReport: { drillName, rifleName, caliberName, summary, parMs, limitMs, shots in
+                container.shotTimerBridge.formatReport(
+                    drillName: drillName,
+                    displayRifleName: rifleName,
+                    displayCaliberName: caliberName,
+                    totalTimeMs: summary.totalTimeMs,
+                    shotCount: Int32(shots.count),
+                    firstShotMs: summary.firstShotMs,
+                    bestSplitMs: summary.bestSplitMs,
+                    avgSplitMs: summary.avgSplitMs,
+                    hasParTime: parMs != nil,
+                    parTimeMillis: parMs ?? 0,
+                    splits: shots.map(SharedGraphContainer.toKotlinShotRecord),
+                    hasStageTimeLimit: limitMs != nil,
+                    stageTimeLimitMillis: limitMs ?? 0
+                )
+            },
+            saveSession: { session, isDraft in
+                let outcome = try await container.shotTimerBridge.saveSession(
+                    id: session.id,
+                    title: session.title,
+                    timestampEpochMillis: session.timestampEpochMillis,
+                    totalTimeMillis: session.totalTimeMillis,
+                    shotCount: Int32(clamping: session.shotCount),
+                    firstShotMillis: session.firstShotMillis,
+                    averageSplitMillis: session.averageSplitMillis,
+                    bestSplitMillis: session.bestSplitMillis,
+                    worstSplitMillis: session.worstSplitMillis,
+                    hasParTime: session.parTimeMillis != nil,
+                    parTimeMillis: session.parTimeMillis ?? 0,
+                    sensitivityThreshold: session.sensitivityThreshold,
+                    echoLockoutMs: Int32(clamping: session.echoLockoutMs),
+                    rangeEnvironmentName: session.rangeEnvironment.rawValue,
+                    operatingModeName: session.operatingMode.rawValue,
+                    drillPresetName: session.drillPreset.rawValue,
+                    fkProfileId: session.profileId,
+                    profileName: session.profileName,
+                    notes: session.notes,
+                    shots: session.shots.map(SharedGraphContainer.toKotlinShotRecord),
+                    hasStageTimeLimit: session.stageTimeLimitMillis != nil,
+                    stageTimeLimitMillis: session.stageTimeLimitMillis ?? 0,
+                    isDraft: isDraft
+                )
+                if !outcome.succeeded {
+                    throw TargetOperationError(message: outcome.message)
+                }
+            },
+            clearDraft: {
+                let outcome = try await container.shotTimerBridge.clearDraft()
+                if !outcome.succeeded {
+                    throw TargetOperationError(message: outcome.message)
+                }
+            },
+            deleteSession: { sessionId in
+                let outcome = try await container.shotTimerBridge.deleteSession(sessionId: sessionId)
+                if !outcome.succeeded {
+                    throw TargetOperationError(message: outcome.message)
                 }
             }
         )

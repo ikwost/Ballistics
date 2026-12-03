@@ -16,7 +16,7 @@ sources:
     resource: ../../core/hardware-ports/src/commonMain/kotlin/com/eli/ballisticspec/shottimer/service/ShotTimerController.kt
   - resource: ../../core/hardware-ports/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/ImageAcquisitionRepository.kt
   - resource: ../../core/hardware-ports/src/commonMain/kotlin/com/eli/ballisticspec/domain/repository/ImageFileRepository.kt
-status: draft
+status: stable
 ---
 
 # Phase 4: iOS SwiftUI/TCA Features & Hardware Adapters *(Requires macOS)*
@@ -25,7 +25,7 @@ status: draft
 - **Depends On:** [Phase 3](phase-3-ios-host-skie-and-tca-foundations.md)
 - **Host Requirement:** **macOS** + physical iOS device for camera/BLE/microphone acceptance
 - **Estimated Scope:** 7–10 PRs across 3 shippable waves
-- **Progress:** Wave 1 (`HitFactorFeature`, `SettingsFeature`, `BallisticsFeature`) and Wave 2 (`FavoritesFeature`, `MatchManagementFeature`, `SniperFeature`, Apple Foundation `ImageFile`/`ImageAcquisition`, `CoreMotion`, and `CoreBluetooth` adapters) are implemented and wired into `AppFeature` / `SharedGraphContainer`. Wave 3 (`TargetFeature`, `ShotTimerFeature`, `VisionKit`, and `AVAudioEngine`) is next.
+- **Progress:** All 3 waves are implemented and wired into `AppFeature` / `SharedGraphContainer`: Wave 1 (`HitFactorFeature`, `SettingsFeature`, `BallisticsFeature`), Wave 2 (`FavoritesFeature`, `MatchManagementFeature`, `SniperFeature`, Apple Foundation image, `CoreMotion`, and `CoreBluetooth` adapters), and Wave 3 (`TargetFeature`, `ShotTimerFeature`, `VisionKit`/`CoreImage` perspective warp, and `AVAudioEngine`/`ShotDetector` capture). All 6 `:core:hardware-ports` contracts have live iOS implementations; physical iPhone hardware validation (`CoreMotion`, `CoreBluetooth`, camera/`VisionKit`, live-fire `AVAudioEngine`) remains `NOT_RUN` due to Windows-only local host.
 
 ## 1. Objective
 

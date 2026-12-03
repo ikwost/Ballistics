@@ -19,7 +19,7 @@ final class SharedBridgeIntegrationTests: XCTestCase {
             userSettingsPath: settingsPath
         )
 
-        let (settingsClient, hitFactorClient, ballisticsClient, profileClient, sectorClient, sniperClient) = withDependencies {
+        let (settingsClient, hitFactorClient, ballisticsClient, profileClient, sectorClient, sniperClient, targetClient, shotTimerClient) = withDependencies {
             $0.configureLive(with: container)
         } operation: {
             @Dependency(\.settingsClient) var settings
@@ -28,7 +28,9 @@ final class SharedBridgeIntegrationTests: XCTestCase {
             @Dependency(\.profileClient) var profile
             @Dependency(\.sectorClient) var sector
             @Dependency(\.sniperClient) var sniper
-            return (settings, hitFactor, ballistics, profile, sector, sniper)
+            @Dependency(\.targetClient) var target
+            @Dependency(\.shotTimerClient) var shotTimer
+            return (settings, hitFactor, ballistics, profile, sector, sniper, target, shotTimer)
         }
 
         // 1. Observe initial settings stream, update theme, confirm roundtrip emission, reset.
@@ -318,7 +320,78 @@ final class SharedBridgeIntegrationTests: XCTestCase {
         }
         XCTAssertEqual(observedBle?.stationPressureHpa ?? 0, 1000.0, accuracy: 0.1)
 
-        // 8. Verify exhaustive SKIE onEnum(of:) mapping over sealed StringKey
+        // 8. Verify live TargetClient (calibration, group spread calc, convex quad check, persistence)
+        var cal = TargetCalibrationSnapshot.default
+        cal = targetClient.placeCalibrationPoint(cal, 0.2, 0.5, 1.0)
+        cal = targetClient.placeCalibrationPoint(cal, 0.4, 0.5, 1.0)
+        XCTAssertTrue(cal.isScaleCalibrated)
+        let targetImpacts = [
+            TargetImpactPoint(id: "i1", x: 0.50, y: 0.50),
+            TargetImpactPoint(id: "i2", x: 0.56, y: 0.52),
+            TargetImpactPoint(id: "i3", x: 0.53, y: 0.57),
+        ]
+        let groupResult = try await targetClient.calculateGroup(targetImpacts, cal, NormalizedImagePoint(x: 0.50, y: 0.50), 1.0)
+        XCTAssertEqual(groupResult.shotCount, 3)
+        XCTAssertGreaterThan(groupResult.extremeSpreadMOA, 0)
+        XCTAssertTrue(targetClient.isConvexQuad(.zero))
+        try await targetClient.saveTargetSession(cal, groupResult, [TargetShotGroupSnapshot(aimPoint: NormalizedImagePoint(x: 0.50, y: 0.50), impacts: targetImpacts, result: groupResult)])
+        try await targetClient.resetActiveCalibration()
+
+        // 9. Verify live ShotTimerClient + IosAvAudioShotTimerController + ShotDetector PCM bridge
+        var dirtyConfig = ShotTimerConfigSnapshot.default
+        dirtyConfig.echoLockoutMs = -10
+        dirtyConfig.parTimeMillis = 3000
+        dirtyConfig.stageTimeLimitMillis = 3200
+        dirtyConfig.timingMode = .custom
+        let normalizedTimer = shotTimerClient.normalizeConfig(dirtyConfig)
+        XCTAssertEqual(normalizedTimer.echoLockoutMs, 100)
+        XCTAssertTrue(normalizedTimer.hasTimingConflict)
+        XCTAssertEqual(shotTimerClient.suggestedStageLimitMs(3000), 4000)
+
+        let audioController = try XCTUnwrap(IosHostBootstrap.shared.asAvAudioShotTimerController(graph: container.graph))
+        var stageIter = shotTimerClient.observeStageState().makeAsyncIterator()
+        shotTimerClient.startStage(0, normalizedTimer)
+        while let st = await stageIter.next() {
+            if case .recording = st { break }
+        }
+        let pcm = audioController.allocatePcmBuffer(size: 1024)
+        for i in 0..<1024 {
+            pcm.set(index: Int32(i), value: i % 2 == 0 ? 0.5 : -0.5)
+        }
+        var rmsIter = shotTimerClient.observeLiveRms().makeAsyncIterator()
+        audioController.feedPcmChunk(samples: pcm, frameCount: 1024, sampleRate: 48_000, timestampNanos: 500_000_000)
+        let rmsVal = await rmsIter.next()
+        XCTAssertGreaterThan(rmsVal ?? 0, 0)
+        shotTimerClient.stopStage()
+        while let st = await stageIter.next() {
+            if case .stopped = st { break }
+        }
+
+        let dummyShot = ShotTimerShotRecordSnapshot(id: "sh1", sessionId: "timer-1", shotNumber: 1, splitTimeMillis: 1200, absoluteTimeMillis: 1200)
+        let savedSession = ShotTimerSessionSnapshot(
+            id: "timer-1",
+            title: "Bill Drill",
+            timestampEpochMillis: 1_700_000_000_000,
+            totalTimeMillis: 1200,
+            shotCount: 1,
+            firstShotMillis: 1200,
+            averageSplitMillis: 0,
+            bestSplitMillis: 0,
+            worstSplitMillis: 0,
+            shots: [dummyShot]
+        )
+        try await shotTimerClient.saveSession(savedSession, false)
+        var loadedSessions: [ShotTimerSessionSnapshot] = []
+        for await list in shotTimerClient.observeSessions() {
+            if !list.isEmpty {
+                loadedSessions = list
+                break
+            }
+        }
+        XCTAssertEqual(loadedSessions.first?.id, "timer-1")
+        try await shotTimerClient.deleteSession("timer-1")
+
+        // 10. Verify exhaustive SKIE onEnum(of:) mapping over sealed StringKey
         XCTAssertEqual(
             container.sampleMappedStringKeys(),
             [.settingsTitle, .settingsLoadFailed, .settingsSaveFailed]
