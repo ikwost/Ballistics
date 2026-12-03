@@ -1,5 +1,6 @@
 import BallisticSpecClients
 import BallisticSpecDesignSystem
+import BallisticSpecHitFactorFeature
 import BallisticSpecLocalization
 import ComposableArchitecture
 import SwiftUI
@@ -34,7 +35,11 @@ public struct AppRootView: View {
             .navigationTitle(BallisticLocalization.resolve(key: "app_name"))
         } detail: {
             NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
-                DestinationShellView(store: store)
+                if store.selectedDestination == .hitFactor {
+                    HitFactorView(store: store.scope(state: \.hitFactor, action: \.hitFactor))
+                } else {
+                    DestinationShellView(store: store)
+                }
             } destination: { pathStore in
                 switch pathStore.case {
                 case let .detail(detailStore):

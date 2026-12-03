@@ -275,18 +275,52 @@ public extension DependencyValues {
             calculateHitFactor: { isMajor, aHits, cHits, dHits, misses, noShoots, procedurals, stageTimeSeconds in
                 let score = container.graph.calculateHitFactorUseCase.invoke(
                     powerFactor: isMajor ? .major : .minor,
-                    aHits: Int32(aHits),
-                    cHits: Int32(cHits),
-                    dHits: Int32(dHits),
-                    misses: Int32(misses),
-                    noShoots: Int32(noShoots),
-                    procedurals: Int32(procedurals),
+                    aHits: Int32(clamping: max(0, aHits)),
+                    cHits: Int32(clamping: max(0, cHits)),
+                    dHits: Int32(clamping: max(0, dHits)),
+                    misses: Int32(clamping: max(0, misses)),
+                    noShoots: Int32(clamping: max(0, noShoots)),
+                    procedurals: Int32(clamping: max(0, procedurals)),
                     stageTimeSeconds: stageTimeSeconds
                 )
                 return HitFactorResultSnapshot(
                     hitFactor: score.hitFactor,
                     rawPoints: Int64(score.rawPoints),
                     totalHits: Int(score.totalHits)
+                )
+            },
+            evaluate: { input in
+                let score = container.graph.calculateHitFactorUseCase.invoke(
+                    powerFactor: input.powerFactor == .major ? .major : .minor,
+                    aHits: Int32(clamping: max(0, input.aHits)),
+                    cHits: Int32(clamping: max(0, input.cHits)),
+                    dHits: Int32(clamping: max(0, input.dHits)),
+                    misses: Int32(clamping: max(0, input.misses)),
+                    noShoots: Int32(clamping: max(0, input.noShoots)),
+                    procedurals: Int32(clamping: max(0, input.procedurals)),
+                    stageTimeSeconds: input.stageTimeSeconds
+                )
+                let tactical = container.graph.calculateTacticalBreakEvenUseCase.invoke(score: score)
+                return HitFactorEvaluation(
+                    hitFactor: score.hitFactor,
+                    rawPoints: Int64(score.rawPoints),
+                    maxPossiblePoints: Int64(score.maxPossiblePoints),
+                    grossPoints: Int64(score.grossPoints),
+                    totalPenalties: Int64(score.totalPenalties),
+                    totalHits: Int(score.totalHits),
+                    totalShots: Int(score.totalShots),
+                    accuracyPercentage: score.accuracyPercentage,
+                    pointsPercentage: score.pointsPercentage,
+                    aPoints: score.aPointsLong,
+                    cPoints: score.cPointsLong,
+                    dPoints: score.dPointsLong,
+                    missPenalties: score.missPenaltiesLong,
+                    noShootPenalties: score.noShootPenaltiesLong,
+                    proceduralPenalties: score.proceduralPenaltiesLong,
+                    cToABreakEvenSeconds: tactical.cToABreakEvenSeconds,
+                    missMakeupBreakEvenSeconds: tactical.missMakeupBreakEvenSeconds,
+                    majorVsMinorDeltaPoints: Int(tactical.majorVsMinorDeltaPoints),
+                    majorVsMinorDeltaHitFactor: tactical.majorVsMinorDeltaHitFactor
                 )
             }
         )

@@ -1,5 +1,6 @@
 import BallisticSpecClients
 import BallisticSpecDesignSystem
+import BallisticSpecHitFactorFeature
 import ComposableArchitecture
 import Foundation
 
@@ -37,6 +38,7 @@ public struct AppFeature {
         public var hasResolvedInitialSettings: Bool
         public var pendingColdStartURL: String?
         public var themeSettings: AppThemeSettings
+        public var hitFactor: HitFactorFeature.State
         public var path: StackState<Path.State>
 
         public init(
@@ -45,6 +47,7 @@ public struct AppFeature {
             hasResolvedInitialSettings: Bool = false,
             pendingColdStartURL: String? = nil,
             themeSettings: AppThemeSettings = .default,
+            hitFactor: HitFactorFeature.State = HitFactorFeature.State(),
             path: StackState<Path.State> = StackState()
         ) {
             self.selectedDestination = selectedDestination
@@ -52,6 +55,7 @@ public struct AppFeature {
             self.hasResolvedInitialSettings = hasResolvedInitialSettings
             self.pendingColdStartURL = pendingColdStartURL
             self.themeSettings = themeSettings
+            self.hitFactor = hitFactor
             self.path = path
         }
     }
@@ -63,6 +67,8 @@ public struct AppFeature {
         case deepLinkReceived(String)
         case themeModeSelected(BallisticThemeMode)
         case nightVisionColorSelected(BallisticNightVisionColor)
+        case openHitFactorFromTimer(HitFactorHandoffPayload)
+        case hitFactor(HitFactorFeature.Action)
         case path(StackActionOf<Path>)
     }
 
@@ -75,6 +81,10 @@ public struct AppFeature {
     public init() {}
 
     public var body: some ReducerOf<Self> {
+        Scope(state: \.hitFactor, action: \.hitFactor) {
+            HitFactorFeature()
+        }
+
         Reduce { state, action in
             switch action {
             case .task:
@@ -128,6 +138,15 @@ public struct AppFeature {
                 return .run { _ in
                     try? await client.updateTheme(mode, color)
                 }
+
+            case let .openHitFactorFromTimer(payload):
+                state.selectedDestination = .hitFactor
+                state.pendingColdStartURL = nil
+                state.path.removeAll()
+                return .send(.hitFactor(.initialize(payload)))
+
+            case .hitFactor:
+                return .none
 
             case .path:
                 return .none
