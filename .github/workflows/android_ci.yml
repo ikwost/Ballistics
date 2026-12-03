@@ -153,7 +153,9 @@ jobs:
           :core:preferences-data:compileAndroidHostTest
           :feature:settings:presentation:compileCommonMainKotlinMetadata
           :feature:settings:presentation:compileAndroidMain
-          :feature:settings:presentation:compileAndroidHostTest --console=plain
+          :feature:settings:presentation:compileAndroidHostTest
+          :app:shared:checkAndroidMainMetroHiddenDependencies
+          :app:shared:checkAndroidHostTestMetroHiddenDependencies --console=plain
 
       - name: Cross-compile iOS klibs (no macOS link)
         if: steps.scope.outputs.run_android == 'true'
@@ -339,6 +341,14 @@ jobs:
         run: >-
           ./scripts/agent/run_test.ps1 -Module :feature:settings:presentation
           -Class com.eli.ballisticspec.feature.settings.presentation.AppearanceSettingsPresenterTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
+      - name: Run and verify shared appearance Metro entry-point host tests
+        if: steps.scope.outputs.run_android == 'true'
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :app:shared
+          -Class com.eli.ballisticspec.shared.SharedAppearanceEntryPointTest
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
       - name: Run and verify Phase 11C portable parity host tests

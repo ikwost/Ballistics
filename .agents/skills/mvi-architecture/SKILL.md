@@ -5,10 +5,10 @@ description: Use when creating or changing a ViewModel, UiState/UiAction contrac
 
 # mvi-architecture
 
-Modules: :feature:*:impl (ViewModels, feature Koin modules), :core:domain (use cases, repository interfaces, DefaultActiveSessionRepository), :core:hardware-ports (BLE/sensor/scanner/image/timer ports), :core:model (KMP models), :core:units (`Result<D,E>`), :core:ui (shared state helpers), :app:androidApp (Koin assembly)
+Modules: :feature:*:impl (ViewModels, feature Koin modules), :core:domain (use cases, repository interfaces, DefaultActiveSessionRepository), :core:hardware-ports (BLE/sensor/scanner/image/timer ports), :core:model (KMP models), :core:units (`Result<D,E>`), :core:ui (shared state helpers), :app:androidApp (Koin assembly), :app:shared (Metro 1.6.1 appearance assembly)
 Implementation package: com.eli.ballisticspec. API package names may differ; module ownership defines boundaries.
 
-Portable appearance commands, results and the repository port belong to `:core:preferences-domain`. Android owns Koin registration when it consumes those contracts.
+Portable appearance commands, results and the repository port belong to `:core:preferences-domain`. Android owns Koin registration when it consumes those contracts, while `:app:shared` assembles `SharedAppearanceEntryPoint` and `IosAppearanceSettings` with Metro (`module_boundaries.init.gradle` enforces `:app:shared` KMP edges).
 
 Read the [OKF contract](../../../docs/architecture/mvi-architecture.md) and [agent workflow](../../../docs/agent-workflows.md) before editing. The contract records current shipped behavior; open APP requirements remain in the central register.
 

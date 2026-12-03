@@ -25,6 +25,7 @@ status: draft
 - **Depends On:** [Phase 0b](phase-0b-build-logic-conventions.md)
 - **Host Requirement:** Windows / Linux (iOS verified via `.klib` cross-compilation; framework linking verified in Phase 3)
 - **Estimated Scope:** 3–4 PRs
+- **Progress:** Settings storage ([PR #20](https://github.com/ikwost/Ballistics/pull/20)), Android app relocation ([PR #21](https://github.com/ikwost/Ballistics/pull/21)), and shared appearance foundation ([PR #22](https://github.com/ikwost/Ballistics/pull/22)) merged. `:app:shared` now uses Metro for the appearance entry point and is enforced in `module_boundaries.init.gradle`.
 
 ## 1. Objectives
 

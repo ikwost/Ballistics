@@ -1,14 +1,15 @@
 {
   "schema": 1,
-  "comparison_base": "852fbcc537ab103611c02ee827450f52ddca754a",
-  "review": "Phase 1 shared app foundation, replayed onto master after the Android relocation merged in PR #21. The shared module provides localization and the iOS appearance settings owner. Framework exports are limited to localization and the appearance preference contracts.",
+  "comparison_base": "961a4c15b00541e09b03b093487ddd1e7623be01",
+  "review": "Phase 2A Metro DI setup for the shared appearance and localization entry point in :app:shared, plus Windows-applicable CI, nightly shard, module-boundary, and OKF documentation sync. Apple framework linking, SKIE export, Xcode/TCA compilation, and simulator execution remain NOT_RUN on Windows.",
   "groups": [
     {
       "paths": [
-        "app/shared/**",
-        "settings.gradle.kts"
+        "gradle/libs.versions.toml",
+        "build.gradle.kts",
+        "app/shared/**"
       ],
-      "reason": "Register the shared KMP entry module and compile an iOS appearance settings owner backed by the existing portable store.",
+      "reason": "Pin Metro 1.6.1 for Kotlin 2.4.21, assemble SharedAppearanceEntryPoint and IosAppearanceSettings via Metro dependency graphs, and add common and iOS contract tests.",
       "checks": [
         "manual-review",
         "docs",
@@ -16,26 +17,47 @@
         "contract-review"
       ],
       "application": {
-        "rationale": "Verify the standalone iOS target compilation and retain Android, persistence and module-boundary behavior.",
+        "rationale": "Verify Metro 1.6.1 compiler plugin compatibility across Android JVM, iOS klibs, and Gradle configuration cache, and confirm Android DI, persistence, Room v14 schemas, and localization remain intact.",
         "named_tests": [
+          "SharedAppearanceEntryPointTest",
+          "SetAppearancePreferenceUseCaseTest",
           "AppearancePreferencesPersistenceTest",
-          "UserSettingsSerializerByteParityTest",
-          "AppModuleRuntimeGraphTest",
+          "UserSettingsPortableParityTest",
+          "StringKeyContractTest",
           "TargetDatabaseMigrationTest",
+          "AppModuleKoinTest",
+          "AppModuleRuntimeGraphTest",
+          "SettingsKoinWiringTest",
+          "UserSettingsSerializerByteParityTest",
           "AllLanguagesStringParityTest"
         ],
         "scenarios": [
-          "Compile the Android app, shared source sets and both iOS main and simulator test compilation tasks.",
-          "Run the resolved production module-boundary gate and compare the six Room schemas with master."
+          "Compile :app:androidApp debug/unit-test/lintDebug/assembleRelease, :app:shared Metro hidden-dependency checks, and compileKotlinIosArm64/compileKotlinIosSimulatorArm64/compileTestKotlinIosSimulatorArm64.",
+          "Verify resolved Android feature and KMP module boundaries and confirm Room schemas 9.json-14.json are byte-identical to origin/master."
         ]
       },
       "deadline": "local"
     },
     {
       "paths": [
-        ".github/workflows/android_ci.yml"
+        "scripts/agent/module_boundaries.init.gradle",
+        "scripts/agent/test_agent_tools.ps1"
       ],
-      "reason": "Include the newly declared shared Gradle target tasks in the existing CI compile step.",
+      "reason": "Enforce :app:shared KMP boundary edges in module_boundaries.init.gradle and add :app:shared unit and simulator test-routing assertions to test_agent_tools.ps1.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "helpers",
+        "contract-review"
+      ],
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        ".github/workflows/android_ci.yml",
+        ".github/workflows/release_nightly.yml"
+      ],
+      "reason": "Run :app:shared Metro hidden-dependency checks and SharedAppearanceEntryPointTest in Android CI and register :app:shared:testAndroidHostTest in nightly unit shards.",
       "checks": [
         "manual-review",
         "docs",
@@ -45,15 +67,21 @@
     },
     {
       "paths": [
+        ".agents/skills/mvi-architecture/SKILL.md",
         "docs/architecture/data-layer.md",
+        "docs/architecture/mvi-architecture.md",
         "docs/migration/master-plan.md",
+        "docs/migration/phase-0b-build-logic-conventions.md",
         "docs/migration/phase-1-kmp-domain-and-app-split.md",
+        "docs/migration/phase-2-metro-di-migration.md",
+        "docs/migration/phase-5-docs-tooling-and-ios-release.md",
         "llms.txt"
       ],
-      "reason": "Describe ownership and scope lifetime of the initial shared module and record the progress of Phase 1.",
+      "reason": "Synchronize OKF architecture contracts, mvi-architecture skill, migration phase statuses, and module registry with the Metro :app:shared entry point and Windows/macOS verification status.",
       "checks": [
         "manual-review",
         "docs",
+        "helpers",
         "contract-review"
       ],
       "deadline": "local"
@@ -62,7 +90,7 @@
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Record the master base and verification scope for this PR.",
+      "reason": "Record the origin/master comparison base and verification scope for this PR.",
       "checks": [
         "manual-review"
       ],

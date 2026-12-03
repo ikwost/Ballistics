@@ -31,6 +31,7 @@ turbine = "1.2.1"
 robolectric = "4.18.1"
 koinBom = "4.2.2"
 koinPlugin = "1.2.3"
+metro = "1.6.1"
 mockk = "1.14.12"
 annotation = "1.11.0"
 zxing = "3.5.4"
@@ -102,3 +103,4 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 koin-compiler = { id = "io.insert-koin.compiler.plugin", version.ref = "koinPlugin" }
+metro = { id = "dev.zacsweers.metro", version.ref = "metro" }

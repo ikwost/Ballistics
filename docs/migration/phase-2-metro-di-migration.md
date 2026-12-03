@@ -16,6 +16,10 @@ sources:
     resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/di/DataModule.kt
   - id: app-class
     resource: ../../app/androidApp/src/main/java/com/eli/ballisticspec/BallisticSpecApplication.kt
+  - id: shared-appearance-graph
+    resource: ../../app/shared/src/commonMain/kotlin/com/eli/ballisticspec/shared/SharedAppearanceGraph.kt
+  - id: ios-appearance-settings
+    resource: ../../app/shared/src/iosMain/kotlin/com/eli/ballisticspec/shared/IosAppearanceSettings.kt
 status: draft
 ---
 
@@ -46,9 +50,9 @@ Replace Koin `4.2.2` (`koin-compiler`, runtime reflection/service-locator module
 ## 3. Target Metro Graph Architecture
 
 ### Toolchain & Dependencies ([libs.versions.toml](../../gradle/libs.versions.toml))[^libs-catalog]
-- Pin `metro = "1.6.0"` (or latest `1.6.x+` verified compatible with Kotlin `2.4.21` on a smoke branch before PR 1).
-- Add plugin `dev.zacsweers.metro` and libraries `metro-runtime`, `metrox-viewmodel-compose`, and `metrox-android`.
-- Add a convention option in `build-logic/` (`bspec.metro` or toggle inside `bspec.kmp.library` / `bspec.android.feature.impl`) so Metro compiler plugin configuration is uniform.
+- Pinned `metro = "1.6.1"` (`dev.zacsweers.metro`) in `libs.versions.toml` and verified compatibility with Kotlin `2.4.21` (Android JVM, iOS `.klib` targets, and Gradle `9.9.2` configuration cache) on `:app:shared`.
+- `:app:shared` now wires `SharedAppearanceEntryPoint`, `SharedAppearanceBindings`, `SharedAppearanceGraph` (`commonMain`), `IosAppearanceBindings`, `IosAppearanceGraph`, and `IosAppearanceSettings` (`iosMain`) via Metro while `:app:androidApp`, `:core:data`, and `:feature:*:impl` retain Koin `4.2.2` until P2.1–P2.4 execute.[^shared-appearance-graph][^ios-appearance-settings]
+- Add libraries `metrox-viewmodel-compose` and `metrox-android` when wiring Android ViewModels/services in P2.3, and add a convention option in `build-logic/` (`bspec.metro` or toggle inside `bspec.kmp.library` / `bspec.android.feature.impl`) so Metro compiler plugin configuration is uniform.
 
 ### Scopes & Typed Qualifiers (`:core:domain` or `:core:common`)
 Replace stringly-typed `named("IoDispatcher")`, `named("DefaultDispatcher")`, `named("ApplicationScope")` and the legacy unqualified `CoroutineDispatcher` binding with compile-time `@Qualifier` annotations:
@@ -98,3 +102,5 @@ Replace stringly-typed `named("IoDispatcher")`, `named("DefaultDispatcher")`, `n
 [^domain-module]: [DomainModule.kt](../../app/androidApp/src/main/java/com/eli/ballisticspec/di/DomainModule.kt).
 [^data-module]: [DataModule.kt](../../core/data/src/main/java/com/eli/ballisticspec/data/di/DataModule.kt).
 [^app-class]: [BallisticSpecApplication.kt](../../app/androidApp/src/main/java/com/eli/ballisticspec/BallisticSpecApplication.kt).
+[^shared-appearance-graph]: [SharedAppearanceGraph.kt](../../app/shared/src/commonMain/kotlin/com/eli/ballisticspec/shared/SharedAppearanceGraph.kt).
+[^ios-appearance-settings]: [IosAppearanceSettings.kt](../../app/shared/src/iosMain/kotlin/com/eli/ballisticspec/shared/IosAppearanceSettings.kt).

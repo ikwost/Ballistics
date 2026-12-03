@@ -37,6 +37,9 @@ Close the migration by synchronizing all repository governance files, OKF archit
    - Sync `.agents/skills/*/SKILL.md` (`mvi-architecture`, `data-layer`, `ui-navigation`, feature skills) and `docs/*.html` + `scripts/agent/html-guide-inventory.json`.
 3. **Validation:** Run `& ./scripts/agent/verify_docs.ps1`, `& ./scripts/agent/test_agent_tools.ps1`, `doc-drift-audit`, and `check_change_selection.py`.
 
+> [!NOTE]
+> **Windows Baseline Sync:** Android Compose, centralized `core/common` `strings.xml`, and Room v14 exported schemas `9.json`–`14.json` remain native and unchanged. Windows CI, nightly unit shard discovery, module-boundary checks, and OKF docs now cover `:app:shared` (`SharedAppearanceEntryPointTest`). Apple release items (`PrivacyInfo.xcprivacy`, `Info.plist`, AppIcon, `Localizable.xcstrings` parity, `macos-latest` `ios-gate`, TestFlight archive/signing) remain blocked on macOS / Phase 3.
+
 ## 3. iOS App Store & TestFlight Release Checklist
 
 1. **Privacy & Entitlements:**
