@@ -73,22 +73,36 @@ public enum AppStartRoute: String, Equatable, Hashable, CaseIterable, Sendable {
         case .favorites: .favorites
         }
     }
+    public var localizationKey: String {
+        switch self {
+        case .targetAnalysis: "start_screen_target_desc"
+        case .ballisticTable: "start_screen_ballistics_desc"
+        case .shotTimer: "start_screen_timer_desc"
+        case .hitFactor: "start_screen_hit_factor_desc"
+        case .sniperMode: "start_screen_sniper_desc"
+        case .matchManagement: "start_screen_match_desc"
+        case .favorites: "start_screen_favorites_desc"
+        }
+    }
 }
 
 public struct AppThemeSettings: Equatable, Sendable {
     public var themeMode: BallisticThemeMode
     public var nightVisionColor: BallisticNightVisionColor
+    public var languageCode: String
     public var startRoute: AppStartRoute
     public var keepScreenOn: Bool
 
     public init(
         themeMode: BallisticThemeMode,
         nightVisionColor: BallisticNightVisionColor,
+        languageCode: String = "",
         startRoute: AppStartRoute,
         keepScreenOn: Bool
     ) {
         self.themeMode = themeMode
         self.nightVisionColor = nightVisionColor
+        self.languageCode = languageCode
         self.startRoute = startRoute
         self.keepScreenOn = keepScreenOn
     }
@@ -96,6 +110,7 @@ public struct AppThemeSettings: Equatable, Sendable {
     public static let `default` = AppThemeSettings(
         themeMode: .system,
         nightVisionColor: .red,
+        languageCode: "",
         startRoute: .targetAnalysis,
         keepScreenOn: false
     )

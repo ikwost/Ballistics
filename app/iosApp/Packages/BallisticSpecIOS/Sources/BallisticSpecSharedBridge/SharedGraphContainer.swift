@@ -4,6 +4,9 @@ import BallisticSpecLocalization
 import ComposableArchitecture
 import Foundation
 import Shared
+#if canImport(UIKit)
+import UIKit
+#endif
 
 public final class SharedGraphContainer: @unchecked Sendable {
     public let graph: any IosAppGraph
@@ -44,9 +47,157 @@ public final class SharedGraphContainer: @unchecked Sendable {
         AppThemeSettings(
             themeMode: toSwiftThemeMode(settings.themeMode),
             nightVisionColor: toSwiftNightVisionColor(settings.nightVisionColor),
+            languageCode: settings.language.code,
             startRoute: toSwiftStartRoute(settings.startScreen),
             keepScreenOn: settings.keepScreenOn
         )
+    }
+
+    public static func mapUserSettings(_ settings: UserSettings) -> UserSettingsSnapshot {
+        UserSettingsSnapshot(
+            themeMode: toSwiftThemeMode(settings.themeMode),
+            nightVisionColor: toSwiftNightVisionColor(settings.nightVisionColor),
+            languageCode: settings.language.code,
+            keepScreenOn: settings.keepScreenOn,
+            startRoute: toSwiftStartRoute(settings.startScreen),
+            unitSystem: toSwiftMeasurementUnitSystem(settings.unitSystem),
+            scaleUnit: toSwiftScaleUnit(settings.scaleUnit),
+            distanceUnit: toSwiftDistanceUnit(settings.distanceUnit),
+            turretIncrement: toSwiftTurretIncrement(settings.turretIncrement),
+            velocityUnit: toSwiftVelocityUnit(settings.velocityUnit),
+            bulletWeightUnit: toSwiftBulletWeightUnit(settings.bulletWeightUnit),
+            temperatureUnit: toSwiftTemperatureUnit(settings.temperatureUnit),
+            pressureUnit: toSwiftPressureUnit(settings.pressureUnit),
+            altitudeUnit: toSwiftAltitudeUnit(settings.altitudeUnit),
+            windSpeedUnit: toSwiftWindSpeedUnit(settings.windSpeedUnit),
+            energyUnit: toSwiftEnergyUnit(settings.energyUnit),
+            bulletDimensionUnit: toSwiftBulletDimensionUnit(settings.bulletDimensionUnit),
+            hideInlineMetricButtons: settings.hideInlineMetricButtons,
+            showImpactNumbersOnCanvas: settings.showImpactNumbersOnCanvas,
+            hapticFeedbackEnabled: settings.hapticFeedbackEnabled,
+            autoMagnifierEnabled: settings.autoMagnifierEnabled,
+            highVisRangeHudEnabled: settings.highVisRangeHudEnabled
+        )
+    }
+
+    public static func mapLanguageOption(_ option: IosLanguageOption) -> LanguageOption {
+        LanguageOption(
+            code: option.code,
+            displayName: option.displayName,
+            nativeName: option.nativeName,
+            isSystem: option.isSystem
+        )
+    }
+
+    public static func makeTrajectoryBuilder(
+        _ request: BallisticCalculationRequest
+    ) -> IosTrajectoryRequestBuilder {
+        let builder = IosTrajectoryRequestBuilder(
+            ammoPresetName: request.ammoPreset.kotlinName,
+            zeroDistance: request.zeroDistance,
+            muzzleVelocityMps: request.muzzleVelocityMps,
+            ballisticCoefficientG1: request.ballisticCoefficientG1,
+            sightHeightInches: request.sightHeightInches,
+            riserHeightInches: request.riserHeightInches,
+            bulletWeightGrains: request.bulletWeightGrains,
+            unitSystem: toKotlinMeasurementUnitSystem(request.unitSystem)
+        )
+        for distance in request.customDistances {
+            _ = builder.addCustomDistance(distance: distance)
+        }
+        for item in request.overrides {
+            _ = builder.addOverride(profileOverride: toKotlinProfileOverride(item))
+        }
+        return builder
+    }
+
+    public static func mapTrajectoryParamsSnapshot(
+        _ snapshot: IosTrajectoryParamsSnapshot,
+        overrides: Set<BallisticProfileOverride> = []
+    ) -> BallisticCalculationRequest {
+        var customDistances: [Float] = []
+        let count = Int(snapshot.customDistancesCount)
+        customDistances.reserveCapacity(count)
+        for index in 0..<count {
+            customDistances.append(snapshot.customDistanceAt(index: Int32(index)))
+        }
+        let preset = BallisticAmmoPreset(rawValue: snapshot.ammoPresetName) ?? .nato556M855
+        return BallisticCalculationRequest(
+            ammoPreset: preset,
+            zeroDistance: snapshot.zeroDistance,
+            muzzleVelocityMps: snapshot.muzzleVelocityMps,
+            ballisticCoefficientG1: snapshot.ballisticCoefficientG1,
+            sightHeightInches: snapshot.sightHeightInches,
+            riserHeightInches: snapshot.riserHeightInches,
+            bulletWeightGrains: snapshot.bulletWeightGrains,
+            unitSystem: toSwiftMeasurementUnitSystem(snapshot.unitSystem),
+            customDistances: customDistances,
+            overrides: overrides
+        )
+    }
+
+    public static func mapTrajectoryOutcome(
+        _ outcome: IosTrajectoryOutcome,
+        overrides: Set<BallisticProfileOverride>
+    ) throws -> BallisticTrajectorySnapshot {
+        switch onEnum(of: outcome) {
+        case let .success(success):
+            let points = success.points.map { point in
+                TrajectoryPointSnapshot(
+                    distance: point.distance,
+                    deviationCm: point.deviationCm,
+                    deviationInches: point.deviationInches,
+                    elevationMOA: point.elevationMOA,
+                    elevationMIL: point.elevationMIL,
+                    turretClicksQuarterMOA: Int(point.turretClicksQuarterMOA),
+                    turretClicksTenthMIL: Int(point.turretClicksTenthMIL),
+                    remainingVelocityMps: point.remainingVelocityMps,
+                    remainingVelocityFps: point.remainingVelocityFps,
+                    energyJoules: point.energyJoules,
+                    flightTimeMs: point.flightTimeMs,
+                    isZeroDistance: point.isZeroDistance,
+                    isCustomDistance: point.isCustomDistance,
+                    windageMOA: point.windageMOA,
+                    windageMIL: point.windageMIL,
+                    windageGustMOA: point.windageGustMOA,
+                    windageGustMIL: point.windageGustMIL,
+                    leadMOA: point.leadMOA,
+                    leadMIL: point.leadMIL,
+                    dropInches: point.dropInches,
+                    dropCm: point.dropCm,
+                    machNumber: point.machNumber,
+                    hitProbabilityPercent: point.hitProbabilityPercent,
+                    dangerSpaceYards: point.dangerSpaceYards,
+                    dangerSpaceMeters: point.dangerSpaceMeters,
+                    maxOrdinateInches: point.maxOrdinateInches,
+                    maxOrdinateCm: point.maxOrdinateCm
+                )
+            }
+            let dense = success.denseCurvePoints.map { point in
+                DenseTrajectoryPointSnapshot(
+                    distance: point.distance,
+                    deviationCm: point.deviationCm,
+                    deviationInches: point.deviationInches,
+                    remainingVelocityMps: point.remainingVelocityMps,
+                    remainingVelocityFps: point.remainingVelocityFps,
+                    flightTimeMs: point.flightTimeMs,
+                    elevationMOA: point.elevationMOA,
+                    elevationMIL: point.elevationMIL
+                )
+            }
+            return BallisticTrajectorySnapshot(
+                effectiveRequest: mapTrajectoryParamsSnapshot(success.effectiveParams, overrides: overrides),
+                points: points,
+                denseCurvePoints: dense,
+                nearZeroDistance: success.hasNearZero ? success.nearZeroDistance : nil,
+                farZeroDistance: success.farZeroDistance,
+                apexDistance: success.apexDistance,
+                apexHeightDeviation: success.apexHeightDeviation,
+                defaultCsv: success.defaultCsv
+            )
+        case let .failure(failure):
+            throw toSwiftBallisticError(failure.error)
+        }
     }
 
     public static func mapStringKey(_ key: StringKey) -> AppStringKey {
@@ -57,6 +208,25 @@ public final class SharedGraphContainer: @unchecked Sendable {
             return .settingsLoadFailed
         case .settingsSaveFailed:
             return .settingsSaveFailed
+        }
+    }
+
+    public static func toSwiftBallisticError(_ error: BallisticError) -> BallisticCalculationError {
+        switch onEnum(of: error) {
+        case .referencePointsMissing: return .referencePointsMissing
+        case .invalidPixelsPerInch: return .invalidPixelsPerInch
+        case .zeroImpactsProvided: return .zeroImpactsProvided
+        case .calculationFailed: return .calculationFailed
+        }
+    }
+
+    public static func toSwiftUnitSyncError(_ error: UnitSynchronizationError) -> UnitSyncErrorKind {
+        switch error {
+        case .readFailed: return .readFailed
+        case .invalidVelocityConversion: return .invalidVelocityConversion
+        case .calibrationUpdateFailed: return .calibrationUpdateFailed
+        case .profileWriteFailed: return .profileWriteFailed
+        case .settingsWriteFailed: return .settingsWriteFailed
         }
     }
 
@@ -155,6 +325,200 @@ public final class SharedGraphContainer: @unchecked Sendable {
         case .favorites: return .favorites
         }
     }
+
+    public static func toSwiftMeasurementUnitSystem(_ unit: MeasurementUnitSystem) -> BallisticMeasurementUnitSystem {
+        switch unit {
+        case .imperial: return .imperial
+        case .metric: return .metric
+        }
+    }
+
+    public static func toKotlinMeasurementUnitSystem(_ unit: BallisticMeasurementUnitSystem) -> MeasurementUnitSystem {
+        switch unit {
+        case .imperial: return .imperial
+        case .metric: return .metric
+        }
+    }
+
+    public static func toSwiftScaleUnit(_ unit: MeasurementUnit) -> BallisticScaleUnit {
+        switch unit {
+        case .inches: return .inches
+        case .centimeters: return .centimeters
+        }
+    }
+
+    public static func toKotlinScaleUnit(_ unit: BallisticScaleUnit) -> MeasurementUnit {
+        switch unit {
+        case .inches: return .inches
+        case .centimeters: return .centimeters
+        }
+    }
+
+    public static func toSwiftDistanceUnit(_ unit: DistanceUnit) -> BallisticDistanceUnit {
+        switch unit {
+        case .yards: return .yards
+        case .meters: return .meters
+        }
+    }
+
+    public static func toKotlinDistanceUnit(_ unit: BallisticDistanceUnit) -> DistanceUnit {
+        switch unit {
+        case .yards: return .yards
+        case .meters: return .meters
+        }
+    }
+
+    public static func toSwiftTurretIncrement(_ increment: TurretIncrement) -> BallisticTurretIncrement {
+        switch increment {
+        case .moaQuarter: return .moaQuarter
+        case .moaHalf: return .moaHalf
+        case .moaEighth: return .moaEighth
+        case .milTenth: return .milTenth
+        case .milHalfTenth: return .milHalfTenth
+        }
+    }
+
+    public static func toKotlinTurretIncrement(_ increment: BallisticTurretIncrement) -> TurretIncrement {
+        switch increment {
+        case .moaQuarter: return .moaQuarter
+        case .moaHalf: return .moaHalf
+        case .moaEighth: return .moaEighth
+        case .milTenth: return .milTenth
+        case .milHalfTenth: return .milHalfTenth
+        }
+    }
+
+    public static func toSwiftVelocityUnit(_ unit: VelocityUnit) -> BallisticVelocityUnit {
+        switch unit {
+        case .feetPerSecond: return .feetPerSecond
+        case .metersPerSecond: return .metersPerSecond
+        }
+    }
+
+    public static func toKotlinVelocityUnit(_ unit: BallisticVelocityUnit) -> VelocityUnit {
+        switch unit {
+        case .feetPerSecond: return .feetPerSecond
+        case .metersPerSecond: return .metersPerSecond
+        }
+    }
+
+    public static func toSwiftBulletWeightUnit(_ unit: BulletWeightUnit) -> BallisticBulletWeightUnit {
+        switch unit {
+        case .grains: return .grains
+        case .grams: return .grams
+        }
+    }
+
+    public static func toKotlinBulletWeightUnit(_ unit: BallisticBulletWeightUnit) -> BulletWeightUnit {
+        switch unit {
+        case .grains: return .grains
+        case .grams: return .grams
+        }
+    }
+
+    public static func toSwiftTemperatureUnit(_ unit: TemperatureUnit) -> BallisticTemperatureUnit {
+        switch unit {
+        case .fahrenheit: return .fahrenheit
+        case .celsius: return .celsius
+        }
+    }
+
+    public static func toKotlinTemperatureUnit(_ unit: BallisticTemperatureUnit) -> TemperatureUnit {
+        switch unit {
+        case .fahrenheit: return .fahrenheit
+        case .celsius: return .celsius
+        }
+    }
+
+    public static func toSwiftPressureUnit(_ unit: PressureUnit) -> BallisticPressureUnit {
+        switch unit {
+        case .inchesOfMercury: return .inHg
+        case .hectopascals: return .hPa
+        case .millimetersOfMercury: return .mmHg
+        case .poundsPerSquareInch: return .psi
+        }
+    }
+
+    public static func toKotlinPressureUnit(_ unit: BallisticPressureUnit) -> PressureUnit {
+        switch unit {
+        case .inHg: return .inchesOfMercury
+        case .hPa: return .hectopascals
+        case .mmHg: return .millimetersOfMercury
+        case .psi: return .poundsPerSquareInch
+        }
+    }
+
+    public static func toSwiftAltitudeUnit(_ unit: AltitudeUnit) -> BallisticAltitudeUnit {
+        switch unit {
+        case .feet: return .feet
+        case .meters: return .meters
+        }
+    }
+
+    public static func toKotlinAltitudeUnit(_ unit: BallisticAltitudeUnit) -> AltitudeUnit {
+        switch unit {
+        case .feet: return .feet
+        case .meters: return .meters
+        }
+    }
+
+    public static func toSwiftWindSpeedUnit(_ unit: WindSpeedUnit) -> BallisticWindSpeedUnit {
+        switch unit {
+        case .milesPerHour: return .mph
+        case .metersPerSecond: return .mps
+        case .knots: return .knots
+        case .kilometersPerHour: return .kmh
+        }
+    }
+
+    public static func toKotlinWindSpeedUnit(_ unit: BallisticWindSpeedUnit) -> WindSpeedUnit {
+        switch unit {
+        case .mph: return .milesPerHour
+        case .mps: return .metersPerSecond
+        case .knots: return .knots
+        case .kmh: return .kilometersPerHour
+        }
+    }
+
+    public static func toSwiftEnergyUnit(_ unit: EnergyUnit) -> BallisticEnergyUnit {
+        switch unit {
+        case .footPounds: return .footPounds
+        case .joules: return .joules
+        }
+    }
+
+    public static func toKotlinEnergyUnit(_ unit: BallisticEnergyUnit) -> EnergyUnit {
+        switch unit {
+        case .footPounds: return .footPounds
+        case .joules: return .joules
+        }
+    }
+
+    public static func toSwiftBulletDimensionUnit(_ unit: BulletDimensionUnit) -> BallisticBulletDimensionUnit {
+        switch unit {
+        case .inches: return .inches
+        case .millimeters: return .millimeters
+        }
+    }
+
+    public static func toKotlinBulletDimensionUnit(_ unit: BallisticBulletDimensionUnit) -> BulletDimensionUnit {
+        switch unit {
+        case .inches: return .inches
+        case .millimeters: return .millimeters
+        }
+    }
+
+    public static func toKotlinProfileOverride(_ item: BallisticProfileOverride) -> ProfileOverride {
+        switch item {
+        case .ammoPreset: return .ammoPreset
+        case .zeroDistance: return .zeroDistance
+        case .muzzleVelocity: return .muzzleVelocity
+        case .ballisticCoefficient: return .ballisticCoefficient
+        case .sightHeight: return .sightHeight
+        case .riserHeight: return .riserHeight
+        case .unitSystem: return .unitSystem
+        }
+    }
 }
 
 public extension DependencyValues {
@@ -173,19 +537,141 @@ public extension DependencyValues {
                     }
                 }
             },
+            observeUserSettings: {
+                AsyncStream { continuation in
+                    let task = Task {
+                        for await settings in container.settingsBridge.observeUserSettings() {
+                            continuation.yield(SharedGraphContainer.mapUserSettings(settings))
+                        }
+                        continuation.finish()
+                    }
+                    continuation.onTermination = { _ in
+                        task.cancel()
+                    }
+                }
+            },
+            allLanguages: {
+                container.settingsBridge.allLanguages().map(SharedGraphContainer.mapLanguageOption)
+            },
+            searchLanguages: { query in
+                container.settingsBridge.searchLanguages(query: query).map(SharedGraphContainer.mapLanguageOption)
+            },
             updateTheme: { mode, color in
                 try await container.settingsBridge.updateTheme(
                     themeMode: SharedGraphContainer.toKotlinThemeMode(mode),
                     nightVisionColor: SharedGraphContainer.toKotlinNightVisionColor(color)
                 )
             },
+            updateLanguage: { languageCode in
+                try await container.settingsBridge.updateLanguage(languageCode: languageCode)
+            },
             updateStartRoute: { route in
                 try await container.settingsBridge.updateStartScreen(
                     startScreen: SharedGraphContainer.toKotlinStartScreen(route)
                 )
             },
+            updateKeepScreenOn: { enabled in
+                try await container.settingsBridge.updateKeepScreenOn(enabled: enabled)
+            },
+            applyUnitSystemPreset: { system in
+                if let error = try await container.settingsBridge.applyUnitSystemPreset(
+                    preset: SharedGraphContainer.toKotlinMeasurementUnitSystem(system)
+                ) {
+                    throw SharedGraphContainer.toSwiftUnitSyncError(error)
+                }
+            },
+            changeScaleUnit: { unit in
+                if let error = try await container.settingsBridge.changeScaleUnit(
+                    unit: SharedGraphContainer.toKotlinScaleUnit(unit)
+                ) {
+                    throw SharedGraphContainer.toSwiftUnitSyncError(error)
+                }
+            },
+            changeDistanceUnit: { unit in
+                if let error = try await container.settingsBridge.changeDistanceUnit(
+                    unit: SharedGraphContainer.toKotlinDistanceUnit(unit)
+                ) {
+                    throw SharedGraphContainer.toSwiftUnitSyncError(error)
+                }
+            },
+            changeTurretIncrement: { increment in
+                if let error = try await container.settingsBridge.changeTurretIncrement(
+                    increment: SharedGraphContainer.toKotlinTurretIncrement(increment)
+                ) {
+                    throw SharedGraphContainer.toSwiftUnitSyncError(error)
+                }
+            },
+            changeVelocityUnit: { unit in
+                if let error = try await container.settingsBridge.changeVelocityUnit(
+                    unit: SharedGraphContainer.toKotlinVelocityUnit(unit)
+                ) {
+                    throw SharedGraphContainer.toSwiftUnitSyncError(error)
+                }
+            },
+            updateBulletWeightUnit: { unit in
+                try await container.settingsBridge.updateBulletWeightUnit(
+                    unit: SharedGraphContainer.toKotlinBulletWeightUnit(unit)
+                )
+            },
+            updateTemperatureUnit: { unit in
+                try await container.settingsBridge.updateTemperatureUnit(
+                    unit: SharedGraphContainer.toKotlinTemperatureUnit(unit)
+                )
+            },
+            updatePressureUnit: { unit in
+                try await container.settingsBridge.updatePressureUnit(
+                    unit: SharedGraphContainer.toKotlinPressureUnit(unit)
+                )
+            },
+            updateAltitudeUnit: { unit in
+                try await container.settingsBridge.updateAltitudeUnit(
+                    unit: SharedGraphContainer.toKotlinAltitudeUnit(unit)
+                )
+            },
+            updateWindSpeedUnit: { unit in
+                try await container.settingsBridge.updateWindSpeedUnit(
+                    unit: SharedGraphContainer.toKotlinWindSpeedUnit(unit)
+                )
+            },
+            updateEnergyUnit: { unit in
+                try await container.settingsBridge.updateEnergyUnit(
+                    unit: SharedGraphContainer.toKotlinEnergyUnit(unit)
+                )
+            },
+            updateBulletDimensionUnit: { unit in
+                try await container.settingsBridge.updateBulletDimensionUnit(
+                    unit: SharedGraphContainer.toKotlinBulletDimensionUnit(unit)
+                )
+            },
+            updateHideInlineMetricButtons: { hide in
+                try await container.settingsBridge.updateHideInlineMetricButtons(hide: hide)
+            },
+            updateShowImpactNumbers: { show in
+                try await container.settingsBridge.updateShowImpactNumbers(show: show)
+            },
+            updateHapticFeedback: { enabled in
+                try await container.settingsBridge.updateHapticFeedback(enabled: enabled)
+            },
+            updateAutoMagnifier: { enabled in
+                try await container.settingsBridge.updateAutoMagnifier(enabled: enabled)
+            },
+            updateHighVisRangeHud: { enabled in
+                try await container.settingsBridge.updateHighVisRangeHud(enabled: enabled)
+            },
             resetSettings: {
-                try await container.settingsBridge.resetUserSettings()
+                if let error = try await container.settingsBridge.resetUserSettingsChecked() {
+                    throw SharedGraphContainer.toSwiftUnitSyncError(error)
+                }
+            }
+        )
+
+        keepScreenOnClient = KeepScreenOnClient(
+            setEnabled: { enabled in
+                #if canImport(UIKit)
+                await MainActor.run {
+                    UIApplication.shared.isIdleTimerDisabled = enabled
+                }
+                #endif
             }
         )
 
@@ -212,6 +698,37 @@ public extension DependencyValues {
                     farZeroDistance: result.farZeroDistance,
                     apexDistance: result.apexDistance
                 )
+            },
+            resolveInitialRequest: {
+                let snapshot = try await container.trajectoryBridge.resolveInitialParams()
+                return SharedGraphContainer.mapTrajectoryParamsSnapshot(snapshot)
+            },
+            calculate: { request in
+                let builder = SharedGraphContainer.makeTrajectoryBuilder(request)
+                let outcome = try await container.trajectoryBridge.calculate(request: builder)
+                return try SharedGraphContainer.mapTrajectoryOutcome(outcome, overrides: request.overrides)
+            },
+            encodeLiveCsv: { request, columns in
+                let builder = SharedGraphContainer.makeTrajectoryBuilder(request)
+                let csv = try await container.trajectoryBridge.encodeLiveCsv(
+                    request: builder,
+                    columnNames: columns.map(\.kotlinName)
+                )
+                return csv ?? ""
+            },
+            convertUnitSystem: { request, target in
+                let builder = SharedGraphContainer.makeTrajectoryBuilder(request)
+                let converted = container.trajectoryBridge.convertUnitSystem(
+                    request: builder,
+                    targetSystem: SharedGraphContainer.toKotlinMeasurementUnitSystem(target)
+                )
+                var overrides = request.overrides
+                overrides.insert(.unitSystem)
+                return SharedGraphContainer.mapTrajectoryParamsSnapshot(converted, overrides: overrides)
+            },
+            parseCustomDistance: { rawInput in
+                let parsed = container.trajectoryBridge.parseValidCustomDistance(rawInput: rawInput)
+                return parsed.isValid ? parsed.value : nil
             }
         )
 

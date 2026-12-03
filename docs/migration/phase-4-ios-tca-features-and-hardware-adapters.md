@@ -25,7 +25,7 @@ status: draft
 - **Depends On:** [Phase 3](phase-3-ios-host-skie-and-tca-foundations.md)
 - **Host Requirement:** **macOS** + physical iOS device for camera/BLE/microphone acceptance
 - **Estimated Scope:** 7–10 PRs across 3 shippable waves
-- **Progress:** Wave 1 PR 1 delivers `HitFactorFeature` (`BallisticSpecHitFactorFeature`) consuming `:app:shared` `CalculateHitFactorUseCase` and `CalculateTacticalBreakEvenUseCase`, integrated into `AppFeature` with Shot Timer handoff (`APP-11`), SwiftUI `ShareLink` report export, and exhaustive TCA `TestStore` + live `SharedBridge` simulator tests.
+- **Progress:** Wave 1 is complete across PRs 1–2 (`HitFactorFeature`, `SettingsFeature`, `BallisticsFeature` with SwiftUI/TCA UI, `Swift Charts` curves, CSV export, `UIApplication.isIdleTimerDisabled` keep-screen-on, and 71-language NFD search via `:app:shared`). Wave 2 (`FavoritesFeature` + iOS image adapters) is next.
 
 ## 1. Objective
 

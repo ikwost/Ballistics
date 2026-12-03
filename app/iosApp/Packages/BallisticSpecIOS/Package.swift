@@ -13,8 +13,16 @@ let package = Package(
             targets: ["BallisticSpecAppFeature"]
         ),
         .library(
+            name: "BallisticSpecBallisticsFeature",
+            targets: ["BallisticSpecBallisticsFeature"]
+        ),
+        .library(
             name: "BallisticSpecHitFactorFeature",
             targets: ["BallisticSpecHitFactorFeature"]
+        ),
+        .library(
+            name: "BallisticSpecSettingsFeature",
+            targets: ["BallisticSpecSettingsFeature"]
         ),
         .library(
             name: "BallisticSpecSharedBridge",
@@ -56,7 +64,25 @@ let package = Package(
             ]
         ),
         .target(
+            name: "BallisticSpecBallisticsFeature",
+            dependencies: [
+                .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+                "BallisticSpecClients",
+                "BallisticSpecDesignSystem",
+                "BallisticSpecLocalization",
+            ]
+        ),
+        .target(
             name: "BallisticSpecHitFactorFeature",
+            dependencies: [
+                .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+                "BallisticSpecClients",
+                "BallisticSpecDesignSystem",
+                "BallisticSpecLocalization",
+            ]
+        ),
+        .target(
+            name: "BallisticSpecSettingsFeature",
             dependencies: [
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
                 "BallisticSpecClients",
@@ -70,8 +96,10 @@ let package = Package(
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
                 "BallisticSpecClients",
                 "BallisticSpecDesignSystem",
+                "BallisticSpecBallisticsFeature",
                 "BallisticSpecHitFactorFeature",
                 "BallisticSpecLocalization",
+                "BallisticSpecSettingsFeature",
             ]
         ),
         .binaryTarget(
@@ -92,9 +120,19 @@ let package = Package(
             name: "BallisticSpecAppFeatureTests",
             dependencies: [
                 "BallisticSpecAppFeature",
+                "BallisticSpecBallisticsFeature",
                 "BallisticSpecClients",
                 "BallisticSpecDesignSystem",
                 "BallisticSpecHitFactorFeature",
+                "BallisticSpecSettingsFeature",
+                .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+            ]
+        ),
+        .testTarget(
+            name: "BallisticSpecBallisticsFeatureTests",
+            dependencies: [
+                "BallisticSpecBallisticsFeature",
+                "BallisticSpecClients",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
             ]
         ),
@@ -102,6 +140,16 @@ let package = Package(
             name: "BallisticSpecHitFactorFeatureTests",
             dependencies: [
                 "BallisticSpecHitFactorFeature",
+                "BallisticSpecClients",
+                "BallisticSpecDesignSystem",
+                "BallisticSpecLocalization",
+                .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+            ]
+        ),
+        .testTarget(
+            name: "BallisticSpecSettingsFeatureTests",
+            dependencies: [
+                "BallisticSpecSettingsFeature",
                 "BallisticSpecClients",
                 "BallisticSpecDesignSystem",
                 "BallisticSpecLocalization",
