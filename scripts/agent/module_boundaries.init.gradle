@@ -76,7 +76,9 @@ gradle.projectsEvaluated {
         ':core:preferences-data': [required: [':core:preferences-domain', ':core:model', ':core:domain'],
             allowed: [':core:preferences-data', ':core:preferences-domain', ':core:preferences-model', ':core:model', ':core:domain', ':core:units', ':core:ballistics-math', ':core:hardware-ports', ':feature:hitfactor:domain']],
         ':feature:settings:presentation': [required: [':core:preferences-domain', ':core:preferences-model', ':core:localization'],
-            allowed: [':feature:settings:presentation', ':core:preferences-domain', ':core:preferences-model', ':core:localization']]
+            allowed: [':feature:settings:presentation', ':core:preferences-domain', ':core:preferences-model', ':core:localization']],
+        ':app:shared': [required: [':core:localization', ':core:preferences-domain', ':core:preferences-model'],
+            allowed: [':app:shared', ':core:localization', ':core:preferences-domain', ':core:preferences-model']]
     ]
     def inspectKmp = { owner, configuration, String target, requiredProject, List allowedProjects ->
         if (!configuration.canBeResolved) {

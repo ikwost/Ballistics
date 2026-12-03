@@ -27,7 +27,7 @@ status: draft
 - **Depends On:** [Phase 0a](phase-0a-ios-compilation-gate.md)
 - **Host Requirement:** Windows / Linux (no macOS required)
 - **Estimated Scope:** 2 PRs (`chore/build-logic-kmp`, `chore/build-logic-android`)
-- **Progress:** The KMP convention merged in [PR #18](https://github.com/ikwost/Ballistics/pull/18). PR 2 implements the Android conventions.
+- **Progress:** The KMP convention merged in [PR #18](https://github.com/ikwost/Ballistics/pull/18), and the Android conventions merged in [PR #19](https://github.com/ikwost/Ballistics/pull/19).
 
 ## 1. Problem & Objective
 

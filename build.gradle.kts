@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.android.kotlin.multiplatform.library) apply false
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.koin.compiler) apply false
+    alias(libs.plugins.metro) apply false
 }
 
 subprojects {

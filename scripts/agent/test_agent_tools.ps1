@@ -244,6 +244,11 @@ try {
     Assert-AgentCheck ($ballisticsHostPlan.Task -eq ':core:ballistics-math:testAndroidHostTest') 'Declared ballistics-math common test routes to the Android host'
     $ballisticsApplePlan=Get-AgentTestPlan $root ':core:ballistics-math' $ballisticsTest 'apple' -Device '11111111-2222-3333-4444-555555555555'
     Assert-AgentCheck ($ballisticsApplePlan.Task -eq ':core:ballistics-math:iosSimulatorArm64Test' -and $ballisticsApplePlan.Arguments -contains '--device') 'Apple plan names the ballistics-math simulator target and device'
+    $sharedTest = 'com.eli.ballisticspec.shared.SharedAppearanceEntryPointTest'
+    $sharedHostPlan=Get-AgentTestPlan $root ':app:shared' $sharedTest 'unit'
+    Assert-AgentCheck ($sharedHostPlan.Task -eq ':app:shared:testAndroidHostTest') 'Declared app:shared common test routes to the Android host'
+    $sharedApplePlan=Get-AgentTestPlan $root ':app:shared' $sharedTest 'apple' -Device '11111111-2222-3333-4444-555555555555'
+    Assert-AgentCheck ($sharedApplePlan.Task -eq ':app:shared:iosSimulatorArm64Test' -and $sharedApplePlan.Arguments -contains '--device') 'Apple plan names the app:shared simulator target and device'
     foreach ($suite in @(
         @{Module=':core:database'; Class='com.eli.ballisticspec.core.database.ForeignKeysEnforcingDriverTest'}
         @{Module=':core:database'; Class='com.eli.ballisticspec.core.database.SyntheticSqliteMigrationAndUniquenessTest'}

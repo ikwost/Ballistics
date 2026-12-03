@@ -2,6 +2,7 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
 plugins {
     id("bspec.kmp.library")
+    alias(libs.plugins.metro)
 }
 
 kotlin {
@@ -25,6 +26,10 @@ kotlin {
             api(project(":core:localization"))
             api(project(":core:preferences-domain"))
             api(project(":core:preferences-model"))
+        }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+            implementation(libs.kotlinx.coroutines.test)
         }
         iosMain.dependencies {
             implementation(project(":core:preferences-data"))

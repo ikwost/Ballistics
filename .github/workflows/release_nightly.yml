@@ -144,6 +144,7 @@ jobs:
         run: |
           $startedUtc = [datetime]::UtcNow
           $tasks = @(
+            ':app:shared:testAndroidHostTest',
             ':core:ballistics-math:testAndroidHostTest',
             ':core:data:testDebugUnitTest',
             ':core:database:testAndroidHostTest',
@@ -302,6 +303,14 @@ jobs:
           -Class com.eli.ballisticspec.feature.settings.presentation.AppearanceSettingsPresenterTest
           -EvidenceDirectory build/agent-evidence/kmp-host-tests
 
+      - name: Run and verify shared appearance Metro entry-point host tests
+        if: (!cancelled())
+        shell: pwsh
+        run: >-
+          ./scripts/agent/run_test.ps1 -Module :app:shared
+          -Class com.eli.ballisticspec.shared.SharedAppearanceEntryPointTest
+          -EvidenceDirectory build/agent-evidence/kmp-host-tests
+
       - name: Run and verify Phase 11C portable parity host tests
         if: (!cancelled())
         shell: pwsh
@@ -328,6 +337,8 @@ jobs:
         with:
           name: android-full-unit-reports-core-ubuntu-latest
           path: |
+            app/shared/build/test-results/testAndroidHostTest/*.xml
+            app/shared/build/reports/tests/testAndroidHostTest/
             core/*/build/test-results/testDebugUnitTest/*.xml
             core/*/build/reports/tests/testDebugUnitTest/
             core/*/build/test-results/testAndroidHostTest/*.xml
@@ -502,6 +513,7 @@ jobs:
           )
           $sharded = @(
             ':app:androidApp:testDebugUnitTest',
+            ':app:shared:testAndroidHostTest',
             ':core:ballistics-math:testAndroidHostTest',
             ':core:data:testDebugUnitTest',
             ':core:database:testAndroidHostTest',
