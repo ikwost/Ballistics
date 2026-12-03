@@ -9,13 +9,13 @@ sources:
   - id: libs-catalog
     resource: ../../gradle/libs.versions.toml
   - id: app-module
-    resource: ../../app/src/main/java/com/eli/ballisticspec/AppModule.kt
+    resource: ../../app/androidApp/src/main/java/com/eli/ballisticspec/AppModule.kt
   - id: domain-module
-    resource: ../../app/src/main/java/com/eli/ballisticspec/di/DomainModule.kt
+    resource: ../../app/androidApp/src/main/java/com/eli/ballisticspec/di/DomainModule.kt
   - id: data-module
     resource: ../../core/data/src/main/java/com/eli/ballisticspec/data/di/DataModule.kt
   - id: app-class
-    resource: ../../app/src/main/java/com/eli/ballisticspec/BallisticSpecApplication.kt
+    resource: ../../app/androidApp/src/main/java/com/eli/ballisticspec/BallisticSpecApplication.kt
 status: draft
 ---
 
@@ -94,7 +94,7 @@ Replace stringly-typed `named("IoDispatcher")`, `named("DefaultDispatcher")`, `n
 
 [^adr-011]: [ADR-011-kmp-shared-logic-native-ui.md](../architecture/ADR-011-kmp-shared-logic-native-ui.md).
 [^libs-catalog]: [gradle/libs.versions.toml](../../gradle/libs.versions.toml).
-[^app-module]: [AppModule.kt](../../app/src/main/java/com/eli/ballisticspec/AppModule.kt).
-[^domain-module]: [DomainModule.kt](../../app/src/main/java/com/eli/ballisticspec/di/DomainModule.kt).
+[^app-module]: [AppModule.kt](../../app/androidApp/src/main/java/com/eli/ballisticspec/AppModule.kt).
+[^domain-module]: [DomainModule.kt](../../app/androidApp/src/main/java/com/eli/ballisticspec/di/DomainModule.kt).
 [^data-module]: [DataModule.kt](../../core/data/src/main/java/com/eli/ballisticspec/data/di/DataModule.kt).
-[^app-class]: [BallisticSpecApplication.kt](../../app/src/main/java/com/eli/ballisticspec/BallisticSpecApplication.kt).
+[^app-class]: [BallisticSpecApplication.kt](../../app/androidApp/src/main/java/com/eli/ballisticspec/BallisticSpecApplication.kt).

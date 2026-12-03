@@ -5,12 +5,12 @@ description: Describes Navigation3 destinations, deep links, back behavior, and 
 tags: [architecture, navigation]
 sources:
   - id: deep-link-resolver
-    resource: ../../app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt
+    resource: ../../app/androidApp/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt
   - resource: ../../core/navigation/src/main/java/com/eli/ballisticspec/core/navigation/AppNavigator.kt
   - id: manifest-browsable
-    resource: ../../app/src/main/AndroidManifest.xml
-  - resource: ../../app/src/main/java/com/eli/ballisticspec/MainActivity.kt
-  - resource: ../../app/src/main/java/com/eli/ballisticspec/ui/components/navigation/AppNavigationDrawer.kt
+    resource: ../../app/androidApp/src/main/AndroidManifest.xml
+  - resource: ../../app/androidApp/src/main/java/com/eli/ballisticspec/MainActivity.kt
+  - resource: ../../app/androidApp/src/main/java/com/eli/ballisticspec/ui/components/navigation/AppNavigationDrawer.kt
   - resource: ../../feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddProfileScreen.kt
   - resource: ../../feature/favorites/api/src/main/java/com/eli/ballisticspec/feature/favorites/api/FavoritesRoute.kt
   - resource: ../../core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/theme/BallisticNightVisionColorScheme.kt
@@ -24,7 +24,7 @@ status: stable
   - `MainActivity` waits for the first non-null `UserSettings` emission before composing `AppScreenNavigation`, computes `configuredRoot = userSettings.startScreen.toNavKey()` once, and resolves `startDestination = MainActivityViewModel.resolveStartDestination(intent, userSettings.startScreen)` so explicit deep links (`AppDestinations.fromIntentOrNull`) always route directly to their target screen while normal launcher or unknown intents open the configured `AppStartScreen` (`TargetAnalysis`, `BallisticTable`, `ShotTimer`, `HitFactor`, `SniperMode`, `MatchManagement`, or `Favorites`). Subsequent in-session changes to `startScreen` in Settings do not reset the active back stack.
   - `navigateDrawerRoute` and `navigateTopLevel` anchor to `rootDestination`, all back callbacks guard `if (backStack.size > 1) backStack.removeLastOrNull()`, and all seven main feature screens expose `onOpenDrawer` in `BallisticSpecTopAppBar` / `SniperHudTopAppBar` when `backStack.size <= 1` (`onNavigateBack = null` at root) and `onNavigateBack` when `backStack.size > 1` (with `HitFactorContent` hiding its bottom Done button when `onNavigateBack == null`).
 - **Navigation3 Assembly & ViewModel Scoping ([ADR-007](ADR-007-navigation3-architecture.md), [MVI boundaries](mvi-architecture.md), `APP-16`):**
-  - `:app` owns `NavDisplay`, `entryProvider`, and the saved back stack using serializable `NavKey` destinations implementing `AppDestination` (`AppNavigator.goTo(destination: AppDestination)`).
+  - `:app:androidApp` owns `NavDisplay`, `entryProvider`, and the saved back stack using serializable `NavKey` destinations implementing `AppDestination` (`AppNavigator.goTo(destination: AppDestination)`).
   - `NavDisplay` wires `rememberSaveableStateHolderNavEntryDecorator()` plus a local pass-through `rememberViewModelStoreNavEntryDecorator()` shim (`AppScreenNavigation.kt`) re-providing the Activity `LocalViewModelStoreOwner`. `BallisticTableViewModel` resolves lazily inside `entry<AppDestinations.BallisticTable>`, `TargetAnalysisViewModel` resolves eagerly at root, and `AddProfileScreen` keys `koinViewModel(key = ...)` by profile ID; all ViewModels remain Activity-scoped in effect until true per-entry `ViewModelStore` scoping is implemented (`APP-16`).
   - The navigation drawer closes via legacy `androidx.activity.compose.BackHandler`. `navigateDrawerRoute` preserves non-`rootDestination` callers on `backStack` when opening [Favorites](../features/favorites-profiles.md) so `FavoritesRoute.onProfileApplied` or Back returns directly to the calling screen (such as [Sniper Mode](../features/sniper-mode.md)), while other drawer selections clear back to `rootDestination` via `navigateTopLevel`. `NavDisplay` handles predictive pop transitions, `MainActivity` applies app-wide `BallisticSpecTheme` (`ThemeMode.NIGHT_VISION` + `NightVisionColor` via `BallisticNightVisionColorScheme` and `enableEdgeToEdge` dark-bar detection, [Design System](design-system.md)), and `AppScreenNavigation` applies an `80.dp` bottom inset to `BallisticSnackbarHost` when `SniperMode` is active (verify predictive-back, modal, dirty-form, and picker behavior on a device before changing gestures).
 - **Deep Link Contract & Resolver Grammar (`APP-20`):**
@@ -36,5 +36,5 @@ status: stable
   - **Match Management -> Sniper Mode (`APP-12`):** Canonical handoff owner alongside [Match Management](../features/match-management.md). `onLoadStageIntoSniperHud` records `pendingMatchStageTargets` with a monotonic `pendingMatchStageRequestId`, routes via `navigateMatchToSniperHud`, and delivers entries in `SniperHudRoute` to `SniperUiAction.LoadMatchStageTargets`, populating `rangeCardTargets` and `activeTargetId` ([requirements register](implementation-status.md)).
   - **Shot Timer / History -> Hit Factor (`APP-11`):** [Shot Timer](../features/shot-timer.md) to [Hit Factor](../features/hit-factor.md) passes elapsed time, shot count, and an optional session ID (`null` for unsaved runs). The corrected `H04` restore verification (`2026-10-19`, `2` desktop PASS) verifies Parcel/Bundle roundtrip and fresh-owner restoration of original `B`/null-ID payloads and subsequent history `A` selection without discarded edits (OS process death, external delivery, and general per-entry scoping `APP-11`/`APP-16` remain open). Use rendered accessibility labels/descriptions for UI automation, never resource-key names.
 
-[^manifest-browsable]: [AndroidManifest.xml](../../app/src/main/AndroidManifest.xml).
-[^deep-link-resolver]: [AppScreenNavigation.kt](../../app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt).
+[^manifest-browsable]: [AndroidManifest.xml](../../app/androidApp/src/main/AndroidManifest.xml).
+[^deep-link-resolver]: [AppScreenNavigation.kt](../../app/androidApp/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt).

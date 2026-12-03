@@ -43,7 +43,7 @@ Verify that all 14 existing KMP modules compile cleanly for `iosArm64` and `iosS
 | iOS main `.klib` compile | `.\gradlew compileKotlinIosArm64 compileKotlinIosSimulatorArm64 compileTestKotlinIosSimulatorArm64 --console=plain -q` | **PASS** (14 modules for each main target) |
 | iOS test `.klib` compile | Same Gradle invocation and simulator test task outcomes | **PASS** (12 modules; `:core:model` and `:core:database` reported `NO-SOURCE`) |
 | Room exported schemas | Compare raw hashes for `9.json`–`14.json` against `origin/master` | **PASS** (all six byte-identical) |
-| Android compile regression | `.\gradlew :core:database:compileAndroidMain :app:compileDebugKotlin --console=plain -q` | **PASS** (exit `0`) |
+| Android compile regression | `.\gradlew :core:database:compileAndroidMain :app:androidApp:compileDebugKotlin --console=plain -q` | **PASS** (exit `0`) |
 | Database host tests | `& ./scripts/agent/run_test.ps1 -Module :core:database -Class TargetDatabaseMigrationTest -q` (6 cases) and `TargetDatabaseDriverModeTest` (2 cases) | **PASS** |
 | Production module boundaries | `& ./scripts/agent/verify_module_boundaries.ps1` | **PASS** (source check and 28 resolved Android production classpaths) |
 | Agent helpers | `& ./scripts/agent/test_agent_tools.ps1` | **PASS** (rerun with access to installed Node) |

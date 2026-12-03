@@ -53,7 +53,8 @@ jobs:
             echo "reason=initial push without parent" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if git diff --no-renames --name-only "$DIFF_BASE" HEAD | grep -Eq "$PATTERN"; then
+          changed_paths=$(git diff --no-renames --name-only "$DIFF_BASE" HEAD)
+          if grep -Eq "$PATTERN" <<< "$changed_paths"; then
             echo "run_android=true" >> "$GITHUB_OUTPUT"
             echo "reason=Android/Gradle paths changed" >> "$GITHUB_OUTPUT"
           else
@@ -107,7 +108,7 @@ jobs:
         if: steps.scope.outputs.run_android == 'true'
         shell: bash
         run: >-
-          ./gradlew :app:compileDebugKotlin compileDebugUnitTestKotlin
+          ./gradlew :app:androidApp:compileDebugKotlin compileDebugUnitTestKotlin
           :core:model:compileCommonMainKotlinMetadata
           :core:model:compileAndroidMain
           :core:model:compileAndroidHostTest
@@ -188,7 +189,7 @@ jobs:
             ':core:network:testAndroidHostTest', '--rerun'
             ':core:data:testDebugUnitTest', '--rerun'
             '--tests', 'com.eli.ballisticspec.data.repository.AndroidImageFileRepositoryTest'
-            ':app:testDebugUnitTest', '--rerun'
+            ':app:androidApp:testDebugUnitTest', '--rerun'
             '--tests', 'com.eli.ballisticspec.di.AppModuleKoinTest'
             '--tests', 'com.eli.ballisticspec.di.AppModuleRuntimeGraphTest'
             '--tests', 'com.eli.ballisticspec.SettingsKoinWiringTest'

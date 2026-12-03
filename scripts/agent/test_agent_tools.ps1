@@ -44,10 +44,10 @@ try {
     Assert-AgentCheck (@(Test-DocumentTarget $concept '/target.md#Exact-Heading' $scratch).Count -eq 1) 'Bundle heading anchor keeps exact case'
     Assert-AgentCheck (@(Test-DocumentTarget $concept '../README.md' $scratch).Count -eq 0) 'Repository source path may leave bundle'
     $registry=Read-AgentText (Join-Path $root 'AGENTS.md')
-    $build=Read-AgentText (Join-Path $root 'app/build.gradle.kts')
-    $androidManifest=Read-AgentText (Join-Path $root 'app/src/main/AndroidManifest.xml')
+    $build=Read-AgentText (Join-Path $root 'app/androidApp/build.gradle.kts')
+    $androidManifest=Read-AgentText (Join-Path $root 'app/androidApp/src/main/AndroidManifest.xml')
     $filePaths=Read-AgentText (Join-Path $root 'core/common/src/main/res/xml/file_paths.xml')
-    $navigation=Read-AgentText (Join-Path $root 'app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt')
+    $navigation=Read-AgentText (Join-Path $root 'app/androidApp/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt')
     Assert-AgentCheck (@(Test-AgentAppRegistry $registry $build $androidManifest $filePaths $navigation).Count -eq 0) 'Current app registry matches build, manifest, provider paths and resolver'
     $wrongRoute=$registry.Replace('target_route: "AppDestinations.BallisticTable"','target_route: "AppDestinations.Settings"')
     Assert-AgentCheck (@(Test-AgentAppRegistry $wrongRoute $build $androidManifest $filePaths $navigation) -match 'Deep link route mismatch').Count -gt 0 'Wrong documented destination fails even when URI token exists'
@@ -152,19 +152,19 @@ try {
     Assert-AgentCheck ((Get-FormatSignature '%s %<s') -ceq '1:s|1:s') 'Relative format argument is retained'
     Assert-AgentCheck ((Get-FormatSignature 'plain text') -ceq '') 'Plain text without percent returns empty format signature'
     $unit=Get-AgentTestPlan $root '' 'AllLanguagesStringParityTest' 'unit'
-    Assert-AgentCheck ($unit.Module -eq ':app' -and $unit.Task -eq ':app:testDebugUnitTest') 'Actual unit test routes to app'
+    Assert-AgentCheck ($unit.Module -eq ':app:androidApp' -and $unit.Task -eq ':app:androidApp:testDebugUnitTest') 'Actual unit test routes to app'
     $instrumentClass = 'com.eli.ballisticspec.ui.settings.components.LanguagePickerBottomSheetTest'
-    $instrument=Get-AgentTestPlan $root ':app' $instrumentClass 'instrumentation'
+    $instrument=Get-AgentTestPlan $root ':app:androidApp' $instrumentClass 'instrumentation'
     Assert-AgentCheck ($instrument.Arguments -contains "-Pandroid.testInstrumentationRunnerArguments.class=$instrumentClass") 'Instrumentation selects runner class'
     $sameShortName=Get-AgentTestPlan $root '' 'LanguagePickerBottomSheetTest' 'unit'
     Assert-AgentCheck ($sameShortName.Module -eq ':feature:settings:impl') 'Unit discovery excludes the same simple name in instrumentation'
     foreach ($selector in @('*','???','com.eli.*','com.eli.???','*#someMethod','com.eli.*#someMethod','*Test*')) {
         $rejected=$false
-        try { $null=Get-AgentTestPlan $root ':app' $selector 'unit' } catch { $rejected=$true }
+        try { $null=Get-AgentTestPlan $root ':app:androidApp' $selector 'unit' } catch { $rejected=$true }
         Assert-AgentCheck $rejected "Untargeted class selector is rejected: $selector"
     }
     foreach ($selector in @('AllLanguagesStringParityTest','com.eli.ballisticspec.util.AllLanguagesStringParityTest','com.eli.ballisticspec.util.AllLanguagesStringParityTest*','com.eli.ballisticspec.util.AllLanguagesStringParityTest.someMethod','com.eli.ballisticspec.util.AllLanguagesStringParityTest.*')) {
-        $selected=Get-AgentTestPlan $root ':app' $selector 'unit'
+        $selected=Get-AgentTestPlan $root ':app:androidApp' $selector 'unit'
         Assert-AgentCheck ($selected.Arguments -contains $selector) "Named class/method selection is preserved: $selector"
     }
     $null=New-Item -ItemType Directory -Path (Join-Path $scratch 'app/src/test/kotlin/a') -Force
@@ -210,18 +210,18 @@ try {
     try { $null=Get-AgentTestPlan $harnessRoot ':app' '*' 'unit' $init $true } catch { $rejected=$true }
     Assert-AgentCheck $rejected 'Harness switches cannot bypass wildcard-only selector rejection'
     $runner=Join-Path $PSScriptRoot 'run_test.ps1'
-    $actualBase=@(':app:testDebugUnitTest','--tests','AllLanguagesStringParityTest','--rerun','--no-build-cache','--console=plain')
-    $actualPlan=@(& $runner -Module ':app' -Class 'AllLanguagesStringParityTest' -Plan -q) -join "`n"
+    $actualBase=@(':app:androidApp:testDebugUnitTest','--tests','AllLanguagesStringParityTest','--rerun','--no-build-cache','--console=plain')
+    $actualPlan=@(& $runner -Module ':app:androidApp' -Class 'AllLanguagesStringParityTest' -Plan -q) -join "`n"
     $defaultExit=$LASTEXITCODE; $actualPlan=$actualPlan | ConvertFrom-Json
     Assert-AgentCheck ($defaultExit -eq 0 -and (& $same $actualPlan.Arguments $actualBase)) 'Actual run plan remains bounded and ignores legacy -q'
     $workspaceInit=Join-Path $root 'scripts/agent/common.ps1'
-    $actualPlan=@(& $runner -Module ':app' -Class 'AllLanguagesStringParityTest' -InitScript $workspaceInit -NoConfigurationCache -Plan) -join "`n"
+    $actualPlan=@(& $runner -Module ':app:androidApp' -Class 'AllLanguagesStringParityTest' -InitScript $workspaceInit -NoConfigurationCache -Plan) -join "`n"
     $planExit=$LASTEXITCODE; $actualPlan=$actualPlan | ConvertFrom-Json
     Assert-AgentCheck ($planExit -eq 0 -and (& $same $actualPlan.Arguments ($actualBase+@('--init-script',$workspaceInit,'--no-configuration-cache')))) 'Actual runner combined -Plan exposes exact bounded invocation without Gradle'
     Assert-AgentCheck ($actualPlan.Arguments -notcontains 'clean' -and $actualPlan.Arguments -notcontains '--refresh-dependencies') 'Harness introduces no clean or cache mutation arguments'
     $batchPlans=@(& $runner -Classes @('AllLanguagesStringParityTest','AppModuleKoinTest') -Plan) -join "`n"
     $batchExit=$LASTEXITCODE; $batchPlans=$batchPlans | ConvertFrom-Json
-    Assert-AgentCheck ($batchExit -eq 0 -and @($batchPlans).Count -eq 2 -and $batchPlans[0].Module -eq ':app' -and $batchPlans[1].Module -eq ':app') 'Batch -Classes -Plan resolves multiple selectors in one invocation'
+    Assert-AgentCheck ($batchExit -eq 0 -and @($batchPlans).Count -eq 2 -and $batchPlans[0].Module -eq ':app:androidApp' -and $batchPlans[1].Module -eq ':app:androidApp') 'Batch -Classes -Plan resolves multiple selectors in one invocation'
     $commonTest = 'com.eli.ballisticspec.core.model.AppLanguageContractTest'
     $hostPlan=Get-AgentTestPlan $root ':core:preferences-model' $commonTest 'unit'
     Assert-AgentCheck ($hostPlan.Task -eq ':core:preferences-model:testAndroidHostTest') 'Declared common test routes to the opted-in Android host'

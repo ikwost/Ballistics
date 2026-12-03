@@ -30,11 +30,17 @@ from repository_citations import (
 LIVING_CONTRACT_TYPES = frozenset({'Architecture Guide', 'Feature Contract'})
 LEDGER_DOC = 'docs/architecture/implementation-status.md'
 GOVERNANCE_DOCS = frozenset({'AGENTS.md', 'llms.txt'})
+ANDROID_APP_ROOTS = ('app', 'app/androidApp')
+ANDROID_APP_MANIFESTS = tuple(f'{root}/src/main/AndroidManifest.xml' for root in ANDROID_APP_ROOTS)
+ANDROID_APP_NAVIGATION = tuple(
+    f'{root}/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt'
+    for root in ANDROID_APP_ROOTS
+)
 VERIFY_DOCS_PARTIAL_TRIGGERS = (
-    'app/build.gradle.kts',
-    'app/src/main/AndroidManifest.xml',
+    *(f'{root}/build.gradle.kts' for root in ANDROID_APP_ROOTS),
+    *ANDROID_APP_MANIFESTS,
     'core/common/src/main/res/xml/file_paths.xml',
-    'app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt',
+    *ANDROID_APP_NAVIGATION,
 )
 CODE_EXTENSIONS = ('.kt', '.java', '.cpp', '.c', '.h', '.hpp')
 KOTLIN_MODULE_ROOTS = ('app/', 'core/', 'feature/', 'shared/')
@@ -370,7 +376,7 @@ def classify_path_tier(entry: dict, direct_docs: set[str]) -> int:
     if path.startswith('iosApp/') and path.endswith(('.swift', '.xcstrings')):
         return 1
     if (
-        path == 'app/src/main/AndroidManifest.xml'
+        path in ANDROID_APP_MANIFESTS
         or (path.startswith('core/common/src/main/res/xml/') and path.endswith('.xml'))
         or (path.startswith(('core/data/schemas/', 'core/database/schemas/')) and path.endswith('.json'))
         or path in (
@@ -575,7 +581,7 @@ def is_wiring_hub(path: str) -> bool:
     """True for DI modules and AppScreenNavigation router that should not act as transitive bridges."""
     return (
         path.endswith('/AppModule.kt')
-        or path == 'app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt'
+        or path in ANDROID_APP_NAVIGATION
         or ('/di/' in path and path.endswith('Module.kt'))
     )
 

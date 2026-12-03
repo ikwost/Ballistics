@@ -1,12 +1,12 @@
 ---
 type: Architecture Decision
 title: 'ADR-007: Jetpack Navigation 3 Type-Safe Scene Architecture and Deep Link Contracts'
-description: Centralizes serializable Navigation3 routes, back-stack handling, and strict raw-URI deep-link resolution in `:app`.
+description: Centralizes serializable Navigation3 routes, back-stack handling, and strict raw-URI deep-link resolution in `:app:androidApp`.
 tags: [architecture, decision]
 sources:
   - id: nav3-host
-    resource: ../../app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt
-  - resource: ../../app/src/main/AndroidManifest.xml
+    resource: ../../app/androidApp/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt
+  - resource: ../../app/androidApp/src/main/AndroidManifest.xml
   - resource: ../../core/navigation/src/main/java/com/eli/ballisticspec/core/navigation/AppNavigator.kt
 status: stable
 ---
@@ -19,4 +19,4 @@ status: stable
 - **Contracts:** [OKF contract](ui-navigation.md) | [Open implementation requirements](implementation-status.md).
 - **Verification (file-existence gate only; not executed on doc edits):** `& ./scripts/agent/run_test.ps1 -Class "MainActivityViewModelTest" -q`.
 
-[^nav3-host]: [AppScreenNavigation.kt](../../app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt).
+[^nav3-host]: [AppScreenNavigation.kt](../../app/androidApp/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt).

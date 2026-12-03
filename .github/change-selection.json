@@ -1,14 +1,15 @@
 {
   "schema": 1,
-  "comparison_base": "ada394c69805c1dd5bdc13ca0efc766e3e9baac9",
-  "review": "Phase 1 Workstream 1A settings-storage slice, replayed onto master after the Android Gradle conventions merge (PR #19). Android preserves its DataStore delegate, migrations, on-disk JSON and defaults while sharing repository operations. iOS receives an Application Support path factory for the existing portable repository.",
+  "comparison_base": "3a716a9b742ec46b1ce8431502f0e9012ac0babd",
+  "review": "Phase 1 Android app relocation, replayed onto master after PR #20 merged. Move the Android application to :app:androidApp and update active CI, verification tools, and repository references with the move. Android runtime source files and resources are unchanged.",
   "groups": [
     {
       "paths": [
-        "core/data/src/main/java/com/eli/ballisticspec/data/repository/OfflineFirstUserSettingsRepository.kt",
-        "core/preferences-data/src/iosMain/kotlin/com/eli/ballisticspec/core/preferences/data/IosUserSettingsRepository.kt"
+        "app/**",
+        "settings.gradle.kts",
+        "build.gradle.kts"
       ],
-      "reason": "Reuse the existing portable settings implementation for Android repository operations and supply a caller-scoped iOS storage factory. Keep Android's file, serializer, migration, and corruption handler.",
+      "reason": "Move the Android application without changing source, resources, application ID, dependencies or test settings. Remap the lint baseline locations that refer to core modules.",
       "checks": [
         "manual-review",
         "docs",
@@ -16,36 +17,70 @@
         "contract-review"
       ],
       "application": {
-        "rationale": "Verify shared serialization, migration, persistence, app DI, Room compatibility, and both iOS library targets.",
+        "rationale": "Check both platform compilation gates, the relocated Android APK and test tasks, lint baseline matching, the DI graph, and the Room schema invariants.",
         "named_tests": [
-          "UserSettingsSerializerByteParityTest",
-          "OfflineFirstUserSettingsRepositoryTest",
-          "OfflineFirstUserSettingsPersistenceTest",
-          "AndroidAppearancePreferencesRepositoryTest",
-          "UserSettingsPortableParityTest",
-          "ProductionSettingsMigrationFirstOpenTest",
-          "ProductionSettingsMigrationSecondOpenTest",
-          "ProductionSettingsMigrationLegacyOnlyTest",
-          "ProductionSettingsMigrationLegacyUninitializedTest",
-          "ProductionSettingsMigrationLegacyUnorderedTest",
-          "TargetDatabaseMigrationTest",
           "AppModuleRuntimeGraphTest",
+          "UserSettingsSerializerByteParityTest",
+          "TargetDatabaseMigrationTest",
           "AllLanguagesStringParityTest"
         ],
         "scenarios": [
-          "Run both production delegate open cases in separate JVMs for initialized and uninitialized stores, using a fresh shared fixture directory per scenario.",
-          "Compile the Android app and test sources and both iOS library targets plus iOS simulator test sources. Check module boundaries and raw Room schema bytes."
+          "Assemble the relocated Android app and compile its debug test sources.",
+          "Run lint against the relocated baseline and run the existing iOS library compile gates.",
+          "Verify resolved production module boundaries and raw Room schema bytes."
         ]
       },
       "deadline": "local"
     },
     {
       "paths": [
-        "docs/architecture/data-layer.md",
-        "docs/migration/master-plan.md",
-        "docs/migration/phase-1-kmp-domain-and-app-split.md"
+        "scripts/agent/**"
       ],
-      "reason": "Describe the settings storage change, the existing shared codec, and the platform-specific lifetimes.",
+      "reason": "Route live app resources, previews, tests, and docs checks to the nested Gradle module. Preserve the synthetic legacy-layout fixtures and dossier compatibility.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "helpers",
+        "contract-review"
+      ],
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "scripts/okf/**"
+      ],
+      "reason": "Recognize registry-relevant Android files at either app location for current and historical candidate analysis.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "okf-tests",
+        "contract-review"
+      ],
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        ".github/workflows/android_ci.yml",
+        ".github/workflows/release_nightly.yml",
+        ".github/workflows/verify_docs.yml"
+      ],
+      "reason": "Use the relocated Android app tasks and artifact paths in CI. Evaluate the full changed-path list so large diffs still select the Android and Windows jobs.",
+      "checks": [
+        "manual-review",
+        "docs",
+        "contract-review"
+      ],
+      "deadline": "local"
+    },
+    {
+      "paths": [
+        "AGENTS.md",
+        "README.md",
+        "llms.txt",
+        ".agents/skills/**",
+        "docs/**"
+      ],
+      "reason": "Keep live module references, citations, guides, and migration progress synchronized with the relocation.",
       "checks": [
         "manual-review",
         "docs",
@@ -57,7 +92,7 @@
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Record the reviewed master base and Phase 1 settings-only candidate scope.",
+      "reason": "Record the comparison base, relocation scope, and verification.",
       "checks": [
         "manual-review"
       ],

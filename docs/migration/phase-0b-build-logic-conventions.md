@@ -13,7 +13,7 @@ sources:
   - id: libs-catalog
     resource: ../../gradle/libs.versions.toml
   - id: app-build
-    resource: ../../app/build.gradle.kts
+    resource: ../../app/androidApp/build.gradle.kts
   - id: kmp-convention
     resource: ../../build-logic/convention/src/main/kotlin/bspec/buildlogic/KmpLibraryConventionPlugin.kt
   - id: convention-build
@@ -82,7 +82,7 @@ A separate `jvm()` target could run some pure Kotlin tests independently of AGP,
 ## 6. Verification Gates
 
 - `& ./scripts/agent/verify_module_boundaries.ps1` (must pass both source and resolved variant graph checks).
-- `.\gradlew :app:compileDebugKotlin :app:compileDebugUnitTestKotlin compileKotlinIosArm64 compileKotlinIosSimulatorArm64 compileTestKotlinIosSimulatorArm64 --console=plain -q`.
+- `.\gradlew :app:androidApp:compileDebugKotlin :app:androidApp:compileDebugUnitTestKotlin compileKotlinIosArm64 compileKotlinIosSimulatorArm64 compileTestKotlinIosSimulatorArm64 --console=plain -q`.
 - Configuration cache smoke run: run the compile command twice to verify Gradle `9.9.2` configuration-cache compatibility for `build-logic/` plugins (avoid capturing `Project` references inside task `doLast` or `tasks.configureEach` closures).
 - Targeted `run_test.ps1` runs for `:core:database` (`TargetDatabaseMigrationTest`, `TargetDatabaseDriverModeTest`), `:core:domain` (`PerspectiveQuadMathTest`, `DefaultActiveSessionRepositoryTest`), and `:app` (`AppModuleRuntimeGraphTest`).
 - Run the helper suite for test routing, plus `verify_docs.ps1`, `doc-drift-audit`, and `check_change_selection.py`.
@@ -91,6 +91,6 @@ A separate `jvm()` target could run some pure Kotlin tests independently of AGP,
 [^settings-gradle]: [settings.gradle.kts](../../settings.gradle.kts).
 [^root-build]: [build.gradle.kts](../../build.gradle.kts).
 [^libs-catalog]: [gradle/libs.versions.toml](../../gradle/libs.versions.toml).
-[^app-build]: [app/build.gradle.kts](../../app/build.gradle.kts).
+[^app-build]: [app/androidApp/build.gradle.kts](../../app/androidApp/build.gradle.kts).
 [^kmp-convention]: [KmpLibraryConventionPlugin](../../build-logic/convention/src/main/kotlin/bspec/buildlogic/KmpLibraryConventionPlugin.kt).
 [^convention-build]: [Convention build](../../build-logic/convention/build.gradle.kts).

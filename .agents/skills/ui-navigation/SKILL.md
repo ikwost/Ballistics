@@ -5,15 +5,15 @@ description: Use when changing the app drawer, deep links or the app URI scheme,
 
 # ui-navigation
 
-Modules: :app, :core:navigation, :core:designsystem, :feature:*:api (route contracts)
+Modules: :app:androidApp, :core:navigation, :core:designsystem, :feature:*:api (route contracts)
 Implementation package: com.eli.ballisticspec.ui.navigation. API package names may differ; module ownership defines boundaries.
 
 Read the [OKF contract](../../../docs/architecture/ui-navigation.md) and [agent workflow](../../../docs/agent-workflows.md) before editing. The contract records current shipped behavior; open APP requirements remain in the central register.
 
 ## Entry points
 
-- Destinations, intent resolver, back stack, and `NavDisplay`: [AppScreenNavigation.kt](../../../app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt).
-- Drawer: [AppNavigationDrawer.kt](../../../app/src/main/java/com/eli/ballisticspec/ui/components/navigation/AppNavigationDrawer.kt); navigator interface: [AppNavigator.kt](../../../core/navigation/src/main/java/com/eli/ballisticspec/core/navigation/AppNavigator.kt).
+- Destinations, intent resolver, back stack, and `NavDisplay`: [AppScreenNavigation.kt](../../../app/androidApp/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt).
+- Drawer: [AppNavigationDrawer.kt](../../../app/androidApp/src/main/java/com/eli/ballisticspec/ui/components/navigation/AppNavigationDrawer.kt); navigator interface: [AppNavigator.kt](../../../core/navigation/src/main/java/com/eli/ballisticspec/core/navigation/AppNavigator.kt).
 - Canonical deep links and adb commands: intent registry in [AGENTS.md](../../../AGENTS.md).
 
 ## Action constraints

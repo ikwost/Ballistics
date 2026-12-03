@@ -376,6 +376,19 @@ class DocDriftPrefilterTests(unittest.TestCase):
         self.assertIn('AGENTS.md', gov)
         self.assertTrue(gov['AGENTS.md']['verifyDocsPartial'])
 
+    def test_relocated_android_manifest_triggers_registry_audit(self) -> None:
+        self.seed_standard_docs()
+        manifest = 'app/androidApp/src/main/AndroidManifest.xml'
+        self.write(manifest, '<manifest/>\n')
+        base = self.commit('base')
+        self.write(manifest, '<manifest><application/></manifest>\n')
+        self.commit('change app manifest')
+
+        report = evaluate_prefilter(self.repo, base, 'HEAD')
+        governance = {item['doc']: item for item in report['governanceDocs']}
+        self.assertEqual(1, report['counts']['tier1BehavioralFiles'])
+        self.assertTrue(governance['AGENTS.md']['verifyDocsPartial'])
+
     def test_streaming_patch_chunks_worktree_base_diverged_summary_and_exit2(self) -> None:
         self.seed_standard_docs()
         big_lines = '\n'.join(f'  "line_{i}": {i},' for i in range(950))

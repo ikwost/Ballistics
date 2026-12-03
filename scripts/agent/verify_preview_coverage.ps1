@@ -9,8 +9,7 @@ param(
 Write-Host "=== BallisticSpec Preview Coverage Quality Gate ===" -ForegroundColor Cyan
 
 # 1. Discover all production UI composables
-$uiFiles = Get-ChildItem -Path "core\designsystem\src\main", "core\ui\src\main", "feature\*\impl\src\main", "app\src\main" -Filter "*.kt" -Recurse |
-    Where-Object { $_.FullName -notmatch "test|androidTest|build" }
+$uiFiles = Get-ChildItem -Path "core/designsystem/src/main", "core/ui/src/main", "feature/*/impl/src/main", "app/androidApp/src/main" -Filter "*.kt" -Recurse -File
 
 $productionComposables = @()
 foreach ($file in $uiFiles) {
@@ -32,7 +31,7 @@ Write-Host "Discovered $($productionComposables.Count) visual UI composables." -
 # 2. Query android preview list for all targets
 $modules = @(":core:designsystem", ":core:ui", ":feature:ballistics:impl", ":feature:favorites:impl",
              ":feature:hitfactor:impl", ":feature:settings:impl", ":feature:shottimer:impl",
-             ":feature:sniper:impl", ":feature:target:impl", ":app")
+             ":feature:sniper:impl", ":feature:target:impl", ":app:androidApp")
 
 $androidCmd = if (Get-Command android -ErrorAction SilentlyContinue) { "android" } else {
     "C:\Program Files\Android\Android Studio\plugins\android\resources\android-cli\bin\android.exe"

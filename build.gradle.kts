@@ -12,8 +12,8 @@ plugins {
 
 subprojects {
     tasks.withType<Test>().configureEach {
-        maxHeapSize = if (project.path == ":app") "2048m" else "1024m"
-        if (project.path == ":app") {
+        maxHeapSize = if (project.path == ":app:androidApp") "2048m" else "1024m"
+        if (project.path == ":app:androidApp") {
             forkEvery = 20L
         }
         testLogging {

@@ -48,7 +48,7 @@ gradle.projectsEvaluated {
     def kmpRecords = java.util.Collections.synchronizedList([])
     def requireAppleGraphs = gradle.rootProject.findProperty('requireAppleGraphs') == 'true'
     def androidKmpConsumers = [
-        ':app': [':core:preferences-model', ':core:model', ':core:domain'],
+        ':app:androidApp': [':core:preferences-model', ':core:model', ':core:domain'],
         ':core:data': [':core:preferences-domain', ':core:preferences-data', ':core:database', ':core:network', ':core:hardware-ports'],
         ':feature:settings:impl': ':feature:settings:presentation',
         ':feature:shottimer:impl': ':feature:shottimer:domain'

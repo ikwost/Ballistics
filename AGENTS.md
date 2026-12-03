@@ -50,7 +50,7 @@ adb_commands:
   drag_coordinates: "adb shell input draganddrop %d %d %d %d %d"
   query_db: "& .\\scripts\\agent\\query_db.ps1 -Query '%s'"
   run_test: "& .\\scripts\\agent\\run_test.ps1 -Class '%s' -q"
-  run_instrumentation_test: "& .\\scripts\\agent\\run_test.ps1 -Kind instrumentation -Module :app -Class '%s' -q"
+  run_instrumentation_test: "& .\\scripts\\agent\\run_test.ps1 -Kind instrumentation -Module :app:androidApp -Class '%s' -q"
   verify_docs: "& .\\scripts\\agent\\verify_docs.ps1"
 ```
 
@@ -126,7 +126,7 @@ file_provider_spec:
       purpose: "App external-files provider root; not a temp_images subdirectory"
 ```
 
-- **URI aliases & trailing slashes:** `AppDestinations.fromIntentOrNull` (`app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt`) accepts optional trailing slashes (`app://<host>/`) and secondary host aliases: `app://shottimer` (`ShotTimer`), `app://scoring` (`HitFactor`), `app://profiles` (`Favorites`), and `app://matches` (`MatchManagement`).
+- **URI aliases & trailing slashes:** `AppDestinations.fromIntentOrNull` (`app/androidApp/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt`) accepts optional trailing slashes (`app://<host>/`) and secondary host aliases: `app://shottimer` (`ShotTimer`), `app://scoring` (`HitFactor`), `app://profiles` (`Favorites`), and `app://matches` (`MatchManagement`).
 - **Cold vs. warm fallback:** Cold-start `resolveDeepLink` falls back to `AppDestinations.TargetAnalysis` on unknown URIs, whereas warm `onNewIntent` (`singleTop`) ignores unknown URIs (`fromIntentOrNull` returns `null`). Verify `app://target` via warm intent from a non-`TargetAnalysis` route or alongside a non-default route on cold start.
 
 ---

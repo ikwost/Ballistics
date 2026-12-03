@@ -26,7 +26,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "BallisticSpec"
 include(":core:designsystem")
-include(":app")
+include(":app:androidApp")
 include(":core:navigation")
 include(":feature:target:api")
 include(":feature:target:impl")

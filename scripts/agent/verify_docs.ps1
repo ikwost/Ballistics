@@ -93,15 +93,15 @@ foreach ($skill in $manifest.Skills) {
 $settings = Read-AgentText (Join-Path $Root 'settings.gradle.kts')
 $llms = Read-AgentText (Join-Path $Root 'llms.txt')
 $modules = @(Get-AgentGradleModuleNames $settings | Sort-Object -Unique)
-$documented = @([regex]::Matches($llms, '\x60(:(?:app|shared|(?:core|feature)(?::[\w-]+)+))\x60') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+$documented = @([regex]::Matches($llms, '\x60(:(?:app(?::[\w-]+)*|shared|(?:core|feature)(?::[\w-]+)+))\x60') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
 foreach ($difference in @(Compare-Object $modules $documented)) { $errors.Add("Module registry mismatch: $($difference.InputObject)") }
 $agents = Read-AgentText (Join-Path $Root 'AGENTS.md')
 $agentsMaxBytes = if ($manifest.ContainsKey('AgentsMdMaxBytes')) { [int]$manifest.AgentsMdMaxBytes } else { 22000 }
 foreach ($problem in @(Test-AgentsMdByteBudget $agents $agentsMaxBytes)) { $errors.Add($problem) }
-$build = Read-AgentText (Join-Path $Root 'app/build.gradle.kts')
-$androidManifest = Read-AgentText (Join-Path $Root 'app/src/main/AndroidManifest.xml')
+$build = Read-AgentText (Join-Path $Root 'app/androidApp/build.gradle.kts')
+$androidManifest = Read-AgentText (Join-Path $Root 'app/androidApp/src/main/AndroidManifest.xml')
 $filePaths = Read-AgentText (Join-Path $Root 'core/common/src/main/res/xml/file_paths.xml')
-$nav = Read-AgentText (Join-Path $Root 'app/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt')
+$nav = Read-AgentText (Join-Path $Root 'app/androidApp/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt')
 foreach ($problem in @(Test-AgentAppRegistry $agents $build $androidManifest $filePaths $nav)) { $errors.Add($problem) }
 Write-Host "Docs: $($documents.Count); references: $linkCount; explicit resources: $resourceCount; referenced test files: $testCount; modules: $($modules.Count); roles: $($actualRoles.Count)"
 foreach ($problem in $errors) { Write-Host "FAIL: $problem" }

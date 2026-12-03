@@ -1385,7 +1385,7 @@
         errorLine1="    &lt;color name=&quot;purple_200&quot;>#FFBB86FC&lt;/color>"
         errorLine2="           ~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/colors.xml"
+            file="../../core/common/src/main/res/values/colors.xml"
             line="3"
             column="12"/>
     </issue>
@@ -1396,7 +1396,7 @@
         errorLine1="    &lt;color name=&quot;purple_500&quot;>#FF6200EE&lt;/color>"
         errorLine2="           ~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/colors.xml"
+            file="../../core/common/src/main/res/values/colors.xml"
             line="4"
             column="12"/>
     </issue>
@@ -1407,7 +1407,7 @@
         errorLine1="    &lt;color name=&quot;purple_700&quot;>#FF3700B3&lt;/color>"
         errorLine2="           ~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/colors.xml"
+            file="../../core/common/src/main/res/values/colors.xml"
             line="5"
             column="12"/>
     </issue>
@@ -1418,7 +1418,7 @@
         errorLine1="    &lt;color name=&quot;teal_200&quot;>#FF03DAC5&lt;/color>"
         errorLine2="           ~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/colors.xml"
+            file="../../core/common/src/main/res/values/colors.xml"
             line="6"
             column="12"/>
     </issue>
@@ -1429,7 +1429,7 @@
         errorLine1="    &lt;color name=&quot;teal_700&quot;>#FF018786&lt;/color>"
         errorLine2="           ~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/colors.xml"
+            file="../../core/common/src/main/res/values/colors.xml"
             line="7"
             column="12"/>
     </issue>
@@ -1440,7 +1440,7 @@
         errorLine1="    &lt;color name=&quot;black&quot;>#FF000000&lt;/color>"
         errorLine2="           ~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/colors.xml"
+            file="../../core/common/src/main/res/values/colors.xml"
             line="8"
             column="12"/>
     </issue>
@@ -1451,7 +1451,7 @@
         errorLine1="    &lt;color name=&quot;white&quot;>#FFFFFFFF&lt;/color>"
         errorLine2="           ~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/colors.xml"
+            file="../../core/common/src/main/res/values/colors.xml"
             line="9"
             column="12"/>
     </issue>
@@ -1462,7 +1462,7 @@
         errorLine1="    &lt;string name=&quot;undo_impact_cd&quot;>Undo last bullet impact&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="11"
             column="13"/>
     </issue>
@@ -1473,7 +1473,7 @@
         errorLine1="    &lt;string name=&quot;clear_impacts_cd&quot;>Clear all bullet impacts&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="12"
             column="13"/>
     </issue>
@@ -1484,7 +1484,7 @@
         errorLine1="    &lt;string name=&quot;reset_calibration_cd&quot;>Reset target calibration&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="13"
             column="13"/>
     </issue>
@@ -1495,7 +1495,7 @@
         errorLine1="    &lt;string name=&quot;header_ballistic_x&quot;>BALLISTIC PRO&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="32"
             column="13"/>
     </issue>
@@ -1506,7 +1506,7 @@
         errorLine1="    &lt;string name=&quot;label_angular_mil&quot;>ANGULAR MIL&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="36"
             column="13"/>
     </issue>
@@ -1517,7 +1517,7 @@
         errorLine1="    &lt;string name=&quot;scope_adjustment_prompt&quot;>Scope: Tap \&apos;2. Aim Point\&apos; to set target center &amp;amp; calculate adjustments&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="39"
             column="13"/>
     </issue>
@@ -1528,7 +1528,7 @@
         errorLine1="    &lt;string name=&quot;atz_title&quot;>DIAL ADJUSTMENTS TO ZERO (ATZ)&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="47"
             column="13"/>
     </issue>
@@ -1539,7 +1539,7 @@
         errorLine1="    &lt;string name=&quot;a2_front_sight_hint&quot;>Screw post down into base to raise impact&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="58"
             column="13"/>
     </issue>
@@ -1550,7 +1550,7 @@
         errorLine1="    &lt;string name=&quot;a2_rear_sight_hint&quot;>Turn windage knob clockwise to move impact right&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="59"
             column="13"/>
     </issue>
@@ -1561,7 +1561,7 @@
         errorLine1="    &lt;string name=&quot;label_metadata&quot;>Session Notes &amp;amp; Rifle Info&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="83"
             column="13"/>
     </issue>
@@ -1572,7 +1572,7 @@
         errorLine1="    &lt;string name=&quot;label_rifle_name&quot;>Rifle / Firearm Model&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="84"
             column="13"/>
     </issue>
@@ -1583,7 +1583,7 @@
         errorLine1="    &lt;string name=&quot;sight_height&quot;>Sight Height&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="101"
             column="13"/>
     </issue>
@@ -1594,7 +1594,7 @@
         errorLine1="    &lt;string name=&quot;enter_custom_distance&quot;>Enter custom distance&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="110"
             column="13"/>
     </issue>
@@ -1605,7 +1605,7 @@
         errorLine1="    &lt;string name=&quot;invalid_distance_error&quot;>Please enter a distance between 1 and 2000.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="111"
             column="13"/>
     </issue>
@@ -1616,7 +1616,7 @@
         errorLine1="    &lt;string name=&quot;unit_symbol_yds&quot;>yd&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="127"
             column="13"/>
     </issue>
@@ -1627,7 +1627,7 @@
         errorLine1="    &lt;string name=&quot;unit_symbol_m&quot;>m&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="128"
             column="13"/>
     </issue>
@@ -1638,7 +1638,7 @@
         errorLine1="    &lt;string name=&quot;label_reference&quot;>Reference&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="164"
             column="13"/>
     </issue>
@@ -1649,7 +1649,7 @@
         errorLine1="    &lt;string name=&quot;label_riser&quot;>Riser&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="166"
             column="13"/>
     </issue>
@@ -1660,7 +1660,7 @@
         errorLine1="    &lt;string name=&quot;label_clicks&quot;>Clicks&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="168"
             column="13"/>
     </issue>
@@ -1671,7 +1671,7 @@
         errorLine1="    &lt;string name=&quot;label_target&quot;>Target&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="169"
             column="13"/>
     </issue>
@@ -1682,7 +1682,7 @@
         errorLine1="    &lt;string name=&quot;label_zero&quot;>Zero&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="170"
             column="13"/>
     </issue>
@@ -1693,7 +1693,7 @@
         errorLine1="    &lt;string name=&quot;aim_point_set&quot;>Aim Point Set&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="175"
             column="13"/>
     </issue>
@@ -1704,7 +1704,7 @@
         errorLine1="    &lt;string name=&quot;recommended_correction&quot;>RECOMMENDED CORRECTION&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="180"
             column="13"/>
     </issue>
@@ -1715,7 +1715,7 @@
         errorLine1="    &lt;string name=&quot;add_photo_instruction&quot;>Add a target photo to calibrate scale &amp;amp; measure shot groups:&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="186"
             column="13"/>
     </issue>
@@ -1726,7 +1726,7 @@
         errorLine1="    &lt;string name=&quot;add_target_photo&quot;>Add Target Photo&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="187"
             column="13"/>
     </issue>
@@ -1737,7 +1737,7 @@
         errorLine1="    &lt;string name=&quot;gallery&quot;>Gallery&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="188"
             column="13"/>
     </issue>
@@ -1748,7 +1748,7 @@
         errorLine1="    &lt;string name=&quot;camera&quot;>Camera&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="189"
             column="13"/>
     </issue>
@@ -1759,7 +1759,7 @@
         errorLine1="    &lt;string name=&quot;target_photo_options&quot;>Target Photo Options&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="191"
             column="13"/>
     </issue>
@@ -1770,7 +1770,7 @@
         errorLine1="    &lt;string name=&quot;save_target_session&quot;>Save Target Session&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="193"
             column="13"/>
     </issue>
@@ -1781,7 +1781,7 @@
         errorLine1="    &lt;string name=&quot;btn_save_as_new_profile&quot;>Save as New Profile&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="199"
             column="13"/>
     </issue>
@@ -1792,7 +1792,7 @@
         errorLine1="    &lt;string name=&quot;session_notes_metadata&quot;>Session Notes &amp;amp; Firearm Metadata&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="218"
             column="13"/>
     </issue>
@@ -1803,7 +1803,7 @@
         errorLine1="    &lt;string name=&quot;options&quot;>Options&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="220"
             column="13"/>
     </issue>
@@ -1814,7 +1814,7 @@
         errorLine1="    &lt;string name=&quot;btn_remove&quot;>Remove&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="229"
             column="13"/>
     </issue>
@@ -1825,7 +1825,7 @@
         errorLine1="    &lt;string name=&quot;total_sight_height_label&quot;>Total Sight Height&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="232"
             column="13"/>
     </issue>
@@ -1836,7 +1836,7 @@
         errorLine1="    &lt;string name=&quot;optic_zero_distance_format&quot;>Optic Zero Distance&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="236"
             column="13"/>
     </issue>
@@ -1847,7 +1847,7 @@
         errorLine1="    &lt;string name=&quot;target_scale_unit_label&quot;>Target Measurement Scale Unit&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="238"
             column="13"/>
     </issue>
@@ -1858,7 +1858,7 @@
         errorLine1="    &lt;string name=&quot;err_value_empty&quot;>Value cannot be empty&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="243"
             column="13"/>
     </issue>
@@ -1869,7 +1869,7 @@
         errorLine1="    &lt;string name=&quot;err_riser_range&quot;>Enter height between 0 and 5 inches&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="247"
             column="13"/>
     </issue>
@@ -1880,7 +1880,7 @@
         errorLine1="    &lt;string name=&quot;err_distance_range&quot;>Enter distance between 1 and 3000&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="248"
             column="13"/>
     </issue>
@@ -1891,7 +1891,7 @@
         errorLine1="    &lt;string name=&quot;msg_scanned_mlkit&quot;>Target paper auto-cropped &amp;amp; aligned&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="255"
             column="13"/>
     </issue>
@@ -1902,7 +1902,7 @@
         errorLine1="    &lt;string name=&quot;err_min_velocity&quot;>Please enter a muzzle velocity between 50 and 2000.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="267"
             column="13"/>
     </issue>
@@ -1913,7 +1913,7 @@
         errorLine1="    &lt;string name=&quot;err_max_velocity&quot;>Please enter a muzzle velocity between 50 and 2000.&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="268"
             column="13"/>
     </issue>
@@ -1924,7 +1924,7 @@
         errorLine1="    &lt;string name=&quot;add_remove_columns_subtitle&quot;>Toggle optional columns to display in table&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="274"
             column="13"/>
     </issue>
@@ -1935,7 +1935,7 @@
         errorLine1="    &lt;string name=&quot;btn_got_it&quot;>Got It&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="276"
             column="13"/>
     </issue>
@@ -1946,7 +1946,7 @@
         errorLine1="    &lt;string name=&quot;select_elevation_unit_cd&quot;>Select Drop Unit&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="281"
             column="13"/>
     </issue>
@@ -1957,7 +1957,7 @@
         errorLine1="    &lt;string name=&quot;cd_clear_inspection&quot;>Clear Inspection&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="292"
             column="13"/>
     </issue>
@@ -1968,7 +1968,7 @@
         errorLine1="    &lt;string name=&quot;cd_undo_back&quot;>Undo / Back&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="308"
             column="13"/>
     </issue>
@@ -1979,7 +1979,7 @@
         errorLine1="    &lt;string name=&quot;cd_toggle_bottom_info&quot;>Toggle Bottom Info View&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="309"
             column="13"/>
     </issue>
@@ -1990,7 +1990,7 @@
         errorLine1="    &lt;string name=&quot;cd_zoom_in&quot;>Zoom In&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="310"
             column="13"/>
     </issue>
@@ -2001,7 +2001,7 @@
         errorLine1="    &lt;string name=&quot;cd_zoom_out&quot;>Zoom Out&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="311"
             column="13"/>
     </issue>
@@ -2012,7 +2012,7 @@
         errorLine1="    &lt;string name=&quot;cd_rotate_photo_90&quot;>Rotate Photo 90°&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="312"
             column="13"/>
     </issue>
@@ -2023,7 +2023,7 @@
         errorLine1="    &lt;string name=&quot;cd_manual_crop&quot;>Manual Crop &amp;amp; Perspective&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="313"
             column="13"/>
     </issue>
@@ -2034,7 +2034,7 @@
         errorLine1="    &lt;string name=&quot;cd_reset_zoom&quot;>Reset Zoom&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="314"
             column="13"/>
     </issue>
@@ -2045,7 +2045,7 @@
         errorLine1="    &lt;string name=&quot;cd_discard_scan&quot;>Discard Scan&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="315"
             column="13"/>
     </issue>
@@ -2056,7 +2056,7 @@
         errorLine1="    &lt;string name=&quot;cd_approve_scan&quot;>Approve Scan &amp;amp; Crop&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="316"
             column="13"/>
     </issue>
@@ -2067,7 +2067,7 @@
         errorLine1="    &lt;string name=&quot;settings_category_export&quot;>Export &amp;amp; Sharing&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="381"
             column="13"/>
     </issue>
@@ -2078,7 +2078,7 @@
         errorLine1="    &lt;string name=&quot;unit_system_imperial_desc&quot;>Inches, Yards, MOA&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="391"
             column="13"/>
     </issue>
@@ -2089,7 +2089,7 @@
         errorLine1="    &lt;string name=&quot;unit_system_metric_desc&quot;>Centimeters, Meters, MIL&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="392"
             column="13"/>
     </issue>
@@ -2100,7 +2100,7 @@
         errorLine1="    &lt;string name=&quot;customize_top_bar_dialog_subtitle&quot;>Top 3 selected shortcuts display directly on top bar; extra items move to overflow menu (⋮).&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="410"
             column="13"/>
     </issue>
@@ -2111,7 +2111,7 @@
         errorLine1="    &lt;string name=&quot;impact_marker_style_label&quot;>Impact Marker Visual Style&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="411"
             column="13"/>
     </issue>
@@ -2122,7 +2122,7 @@
         errorLine1="    &lt;string name=&quot;impact_marker_color_label&quot;>Impact Marker Primary Color&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="412"
             column="13"/>
     </issue>
@@ -2133,7 +2133,7 @@
         errorLine1="    &lt;string name=&quot;include_export_summary_label&quot;>Include Summary Card on Exported Images&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="416"
             column="13"/>
     </issue>
@@ -2144,7 +2144,7 @@
         errorLine1="    &lt;string name=&quot;include_export_summary_desc&quot;>Attach rifle &amp;amp; group summary header at the top of shared target pictures&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="417"
             column="13"/>
     </issue>
@@ -2155,7 +2155,7 @@
         errorLine1="    &lt;string name=&quot;shot_timer_par_off&quot;>Par: Off&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="519"
             column="13"/>
     </issue>
@@ -2166,7 +2166,7 @@
         errorLine1="    &lt;string name=&quot;shot_timer_env_outdoor_chip&quot;>Env: Outdoor&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="564"
             column="13"/>
     </issue>
@@ -2177,7 +2177,7 @@
         errorLine1="    &lt;string name=&quot;shot_timer_env_indoor_chip&quot;>Env: Indoor&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="565"
             column="13"/>
     </issue>
@@ -2188,7 +2188,7 @@
         errorLine1="    &lt;string name=&quot;shot_timer_env_suppressed_chip&quot;>Env: .22 LR / Supp&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="566"
             column="13"/>
     </issue>
@@ -2199,7 +2199,7 @@
         errorLine1="    &lt;string name=&quot;shot_timer_start_new_confirm_title&quot;>Start New Drill?&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="586"
             column="13"/>
     </issue>
@@ -2210,7 +2210,7 @@
         errorLine1="    &lt;string name=&quot;shot_timer_start_new_confirm_desc&quot;>Current recorded splits will be cleared. Do you want to continue?&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="587"
             column="13"/>
     </issue>
@@ -2221,7 +2221,7 @@
         errorLine1="    &lt;string name=&quot;shot_timer_badge_grace&quot;>GRACE&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="608"
             column="13"/>
     </issue>
@@ -2232,7 +2232,7 @@
         errorLine1="    &lt;string name=&quot;shot_timer_badge_overtime&quot;>OVERTIME&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="609"
             column="13"/>
     </issue>
@@ -2243,7 +2243,7 @@
         errorLine1="    &lt;string name=&quot;shot_timer_hf_major&quot;>Major Power Factor&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="616"
             column="13"/>
     </issue>
@@ -2254,7 +2254,7 @@
         errorLine1="    &lt;string name=&quot;shot_timer_hf_minor&quot;>Minor Power Factor&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="617"
             column="13"/>
     </issue>
@@ -2265,7 +2265,7 @@
         errorLine1="    &lt;string name=&quot;shot_timer_steel_challenge_capped&quot;>Steel Challenge capped at 30.00s max&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="649"
             column="13"/>
     </issue>
@@ -2276,7 +2276,7 @@
         errorLine1="    &lt;string name=&quot;hit_factor_description&quot;>IPSC &amp;amp; USPSA practical shooting scoring &amp;amp; tactical break-even calculator&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="652"
             column="13"/>
     </issue>
@@ -2287,7 +2287,7 @@
         errorLine1="    &lt;string name=&quot;zeroing_level_label&quot;>Zeroing Level&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="655"
             column="13"/>
     </issue>
@@ -2298,7 +2298,7 @@
         errorLine1="    &lt;string name=&quot;zeroing_level_simple&quot;>Standard Zero&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="656"
             column="13"/>
     </issue>
@@ -2309,7 +2309,7 @@
         errorLine1="    &lt;string name=&quot;zeroing_level_complex&quot;>Precision Zero&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="657"
             column="13"/>
     </issue>
@@ -2320,7 +2320,7 @@
         errorLine1="    &lt;string name=&quot;aerodynamic_subsonic_warning&quot;>Subsonic&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="707"
             column="13"/>
     </issue>
@@ -2331,7 +2331,7 @@
         errorLine1="    &lt;string name=&quot;mv_temp_table_subtitle&quot;>Configure multi-node temperature sensitivity for precision ballistics&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="714"
             column="13"/>
     </issue>
@@ -2342,7 +2342,7 @@
         errorLine1="    &lt;string name=&quot;mv_temp_table_enabled&quot;>Enable MV-Temp Table&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="715"
             column="13"/>
     </issue>
@@ -2353,7 +2353,7 @@
         errorLine1="    &lt;string name=&quot;unit_target_designation&quot;>Target Designation&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="747"
             column="13"/>
     </issue>
@@ -2364,7 +2364,7 @@
         errorLine1="    &lt;string name=&quot;unit_target_des_alpha&quot;>Alpha (T1, T2…)&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="748"
             column="13"/>
     </issue>
@@ -2375,7 +2375,7 @@
         errorLine1="    &lt;string name=&quot;unit_target_des_numeric&quot;>Numeric (1, 2…)&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="749"
             column="13"/>
     </issue>
@@ -2386,7 +2386,7 @@
         errorLine1="    &lt;string name=&quot;hud_callout_format_title&quot;>HUD &amp;amp; Hold Callout Format&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="750"
             column="13"/>
     </issue>
@@ -2397,7 +2397,7 @@
         errorLine1="    &lt;string name=&quot;chrono_use_last_shot&quot;>USE LAST SHOT&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="759"
             column="13"/>
     </issue>
@@ -2408,7 +2408,7 @@
         errorLine1="    &lt;string name=&quot;chrono_use_average&quot;>USE AVERAGE&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="760"
             column="13"/>
     </issue>
@@ -2419,7 +2419,7 @@
         errorLine1="    &lt;string name=&quot;edope_export_nfc&quot;>Write to E-Dope NFC&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="761"
             column="13"/>
     </issue>
@@ -2430,7 +2430,7 @@
         errorLine1="    &lt;string name=&quot;voice_announce_shot_velocity&quot;>Voice Announce Velocity&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="762"
             column="13"/>
     </issue>
@@ -2441,7 +2441,7 @@
         errorLine1="    &lt;string name=&quot;sniper_wind_environment_tab&quot;>WIND ENV&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="835"
             column="13"/>
     </issue>
@@ -2452,7 +2452,7 @@
         errorLine1="    &lt;string name=&quot;match_export_failed_format&quot;>Failed to export match: %1$s&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="935"
             column="13"/>
     </issue>
@@ -2463,7 +2463,7 @@
         errorLine1="    &lt;string name=&quot;match_import_invalid_format&quot;>Invalid QR code or match format: %1$s&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="941"
             column="13"/>
     </issue>
@@ -2474,7 +2474,7 @@
         errorLine1="    &lt;string name=&quot;match_import_success_format&quot;>Match imported: %1$s&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="944"
             column="13"/>
     </issue>
@@ -2485,7 +2485,7 @@
         errorLine1="    &lt;string name=&quot;exp_turret_specs_format&quot;>Active Pick: %1$s\n• Click Value: %2$s\n• Impact Shift: %3$s&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="../core/common/src/main/res/values/strings.xml"
+            file="../../core/common/src/main/res/values/strings.xml"
             line="1192"
             column="13"/>
     </issue>

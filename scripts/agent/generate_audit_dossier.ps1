@@ -6,7 +6,9 @@ try {
     $Output=$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Output)
     if (Test-Path -LiteralPath $Output) { throw 'Choose a new output path; existing evidence is preserved' }
     $documents=@(Get-ProjectDocuments $Root | Where-Object { $_.FullName -ne $Output })
-    $appBuild=Read-AgentText (Join-Path $Root 'app/build.gradle.kts')
+    $appBuildPath=Join-Path $Root 'app/androidApp/build.gradle.kts'
+    if (-not (Test-Path -LiteralPath $appBuildPath -PathType Leaf)) { $appBuildPath=Join-Path $Root 'app/build.gradle.kts' }
+    $appBuild=Read-AgentText $appBuildPath
     $sdk=[regex]::Match($appBuild, 'targetSdk\s*=\s*(\d+)').Groups[1].Value
     if (-not $sdk -and $appBuild -cmatch '(?m)^[ \t]*id\("bspec\.android\.application"\)') {
         $catalog=Read-AgentText (Join-Path $Root 'gradle/libs.versions.toml')
