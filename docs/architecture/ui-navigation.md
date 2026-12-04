@@ -14,6 +14,8 @@ sources:
   - resource: ../../feature/favorites/impl/src/main/java/com/eli/ballisticspec/ui/favorites/AddProfileScreen.kt
   - resource: ../../feature/favorites/api/src/main/java/com/eli/ballisticspec/feature/favorites/api/FavoritesRoute.kt
   - resource: ../../core/designsystem/src/main/java/com/eli/ballisticspec/core/designsystem/ui/theme/BallisticNightVisionColorScheme.kt
+  - resource: ../../app/iosApp/Packages/BallisticSpecIOS/Sources/BallisticSpecClients/DeepLinkParser.swift
+  - resource: ../../app/iosApp/Packages/BallisticSpecIOS/Sources/BallisticSpecAppFeature/AppFeature.swift
   - resource: ../../scripts/agent/verify_docs.ps1
 status: stable
 ---
@@ -35,6 +37,7 @@ status: stable
 - **Cross-Feature Route Handoffs (`APP-11`, `APP-12`):**
   - **Match Management -> Sniper Mode (`APP-12`):** Canonical handoff owner alongside [Match Management](../features/match-management.md). `onLoadStageIntoSniperHud` records `pendingMatchStageTargets` with a monotonic `pendingMatchStageRequestId`, routes via `navigateMatchToSniperHud`, and delivers entries in `SniperHudRoute` to `SniperUiAction.LoadMatchStageTargets`, populating `rangeCardTargets` and `activeTargetId` ([requirements register](implementation-status.md)).
   - **Shot Timer / History -> Hit Factor (`APP-11`):** [Shot Timer](../features/shot-timer.md) to [Hit Factor](../features/hit-factor.md) passes elapsed time, shot count, and an optional session ID (`null` for unsaved runs). The corrected `H04` restore verification (`2026-10-19`, `2` desktop PASS) verifies Parcel/Bundle roundtrip and fresh-owner restoration of original `B`/null-ID payloads and subsequent history `A` selection without discarded edits (OS process death, external delivery, and general per-entry scoping `APP-11`/`APP-16` remain open). Use rendered accessibility labels/descriptions for UI automation, never resource-key names.
+- **iOS Native Navigation Parity (`app/iosApp`):** `AppFeature` and `AppRootView` mirror the 8 `AppDestination` screens (plus `Settings` and `Favorites` profile editor) with sidebar/drawer selection, root/pushed navigation, and `DeepLinkParser` matching the exact 24 `app://` spellings from `AppScreenNavigation.kt`, including `APP-11` Timer -> Hit Factor and `APP-12` Match -> Sniper handoffs (`DeepLinkParser` and `AppFeatureTests` run in `ios-gate`; physical iOS OS URL-scheme delivery remains `NOT_RUN`).
 
 [^manifest-browsable]: [AndroidManifest.xml](../../app/androidApp/src/main/AndroidManifest.xml).
 [^deep-link-resolver]: [AppScreenNavigation.kt](../../app/androidApp/src/main/java/com/eli/ballisticspec/ui/navigation/AppScreenNavigation.kt).

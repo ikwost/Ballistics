@@ -12,7 +12,7 @@ sources:
     resource: ../../AGENTS.md
   - id: llms-txt
     resource: ../../llms.txt
-status: draft
+status: stable
 ---
 
 # Phase 5: Documentation Parity, Tooling Sync & iOS Release Readiness
@@ -38,7 +38,7 @@ Close the migration by synchronizing all repository governance files, OKF archit
 3. **Validation:** Run `& ./scripts/agent/verify_docs.ps1`, `& ./scripts/agent/test_agent_tools.ps1`, `doc-drift-audit`, and `check_change_selection.py`.
 
 > [!NOTE]
-> **Windows Baseline Sync:** Android Compose, centralized `core/common` `strings.xml`, and Room v14 exported schemas `9.json`–`14.json` remain native and unchanged. Windows CI, nightly unit shard discovery, module-boundary checks, and OKF docs now cover `:app:shared` (`SharedAppearanceEntryPointTest`). Apple release items (`PrivacyInfo.xcprivacy`, `Info.plist`, AppIcon, `Localizable.xcstrings` parity, `macos-latest` `ios-gate`, TestFlight archive/signing) remain blocked on macOS / Phase 3.
+> **Phase 5 Completion Scope:** Governance files ([AGENTS.md](../../AGENTS.md), [llms.txt](../../llms.txt)), OKF architecture contracts ([data-layer.md](../architecture/data-layer.md), [ui-navigation.md](../architecture/ui-navigation.md), [implementation-status.md](../architecture/implementation-status.md)), agent skills (`.agents/skills/ui-navigation/SKILL.md`, `.agents/skills/data-layer/SKILL.md`), iOS release metadata (`PrivacyInfo.xcprivacy`, `Info.plist` with `UIBackgroundModes: [audio]`, `Assets.xcassets/AppIcon.appiconset`, `project.yml`, `NSURLIsExcludedFromBackupKey` audit), and `.github/workflows/ios_release.yml` (`ios-release-archive` on `macos-15`) are implemented and verified in CI. Physical iPhone hardware verification (`CoreMotion`, `CoreBluetooth`, `VisionKit`, `AVAudioEngine`, background audio) and signed App Store Connect / TestFlight distribution (guarded by repository secrets) remain `NOT_RUN` due to the absence of local macOS hardware and signing credentials.
 
 ## 3. iOS App Store & TestFlight Release Checklist
 

@@ -23,6 +23,7 @@ Read the [OKF contract](../../../docs/architecture/ui-navigation.md) and [agent 
 - The resolver compares raw `dataString` using complete-string `when (data)` literals; accept only `app://token` and `app://token/` for twelve lowercase tokens in navigation contract (including `match` and `matches` for Match Management and `sniper` for Sniper Mode); do not trim, casefold, parse/reconstruct, or accept payload suffixes; keep branches as one-line literal lists with final `else -> null`.
 - The `app` scheme is exported and `BROWSABLE`; deep links must only navigate and never carry trusted payloads (APP-20).
 - Drawer uses legacy `BackHandler`; do not claim predictive-back behavior without fresh device evidence.
+- Keep iOS `DeepLinkParser.swift` and `AppFeature.swift` (`app/iosApp/Packages/BallisticSpecIOS/`) in parity with Android `AppScreenNavigation.kt` whenever destinations, `app://` spellings, or cross-feature handoffs (`APP-11`, `APP-12`) change.
 
 ## Checklist: new destination or deep link
 

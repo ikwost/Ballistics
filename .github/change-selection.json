@@ -1,67 +1,40 @@
 {
   "schema": 1,
-  "comparison_base": "5b3a202e918beaf8fa38c34d3357dd2d30fd4613",
-  "review": "Phase 4 Wave 3: Implement IosVisionKitDocumentScannerEngine (PerspectiveQuadMath corner normalization/convexity) and IosAvAudioShotTimerController (driving KMP ShotDetector) in :app:shared, complete all 6 live :core:hardware-ports iOS adapters (zero unimplemented stubs), add IosTargetBridge & IosShotTimerBridge, build BallisticSpecTargetFeature and BallisticSpecShotTimerFeature + AppleDocumentScannerDriver (CoreImage perspective correction) and AppleAudioShotTimerDriver (AVAudioEngine/AVAudioSession + synthesized buzzer), wire all 8 destinations into AppFeature/AppRootView/SharedGraphContainer, expand TestStore/SharedBridgeIntegrationTests/IosAppGraphContractTest, and update data-layer/MVI/migration docs.",
+  "comparison_base": "dea78a9e0197b4956a42aef00d77d6c9b35ebf0b",
+  "review": "Phase 5 (Migration Completion & iOS Release Readiness): Add UIBackgroundModes audio to app/iosApp/Info.plist, generate opaque 1024x1024 AppIcon asset catalog wired via app/iosApp/project.yml, add .github/workflows/ios_release.yml (zero-secret Release device archive + guarded TestFlight upload on macos-15), and synchronize AGENTS.md, llms.txt, OKF architecture contracts (data-layer, ui-navigation, implementation-status), agent skills, and Phase 5 / Master migration plans.",
   "groups": [
     {
       "paths": [
-        "app/shared/**"
+        "app/iosApp/**",
+        ".github/workflows/ios_release.yml"
       ],
-      "reason": "Implement IosVisionKitDocumentScannerEngine and IosAvAudioShotTimerController, complete all 6 :core:hardware-ports bindings in IosHostBootstrap, add IosTargetBridge and IosShotTimerBridge, and expand IosAppGraphContractTest.",
+      "reason": "Configure iOS Shot Timer audio background mode (Info.plist), opaque 24-bit RGB AppIcon catalog (Assets.xcassets + project.yml), and zero-secret macos-15 Release archive + guarded TestFlight release CI workflow (.github/workflows/ios_release.yml).",
       "checks": [
         "manual-review",
         "docs",
         "application-selection",
-        "contract-review"
+        "helpers"
       ],
       "application": {
-        "rationale": "Verify Kotlin/Native iOS compilation and VisionKit DocumentScannerEngine, AVAudioEngine ShotTimerController/ShotDetector DSP, Target calibration/group math, and ShotTimerSession persistence contracts.",
-        "named_tests": [
-          "SharedAppGraphContractTest",
-          "IosAppGraphContractTest"
-        ],
+        "rationale": "Verify Release device SKIE framework linking, XcodeGen generation, asset catalog compilation, UIBackgroundModes/AppIcon bundle metadata, and Windows/OKF workflow script triggers.",
         "scenarios": [
-          "Windows: :app:shared:compileKotlinIosArm64, :app:shared:compileKotlinIosSimulatorArm64, :app:shared:compileTestKotlinIosSimulatorArm64, SharedAppGraphContractTest.",
-          "macOS CI (ios-gate on macos-15): verify_module_boundaries.ps1 -RequireAppleGraphs and :app:shared:iosSimulatorArm64Test."
+          "Windows: verify_module_boundaries.ps1 -SourceOnly, verify_docs.ps1, test_agent_tools.ps1, and Python YAML/PNG header validation.",
+          "macOS CI (ios_release.yml / ios_ci.yml): :app:shared:linkReleaseFrameworkIosArm64, xcodebuild archive (Release generic/platform=iOS CODE_SIGNING_ALLOWED=NO), bundle metadata verification, and ios-gate simulator suite."
         ]
       },
       "deadline": "local"
     },
     {
       "paths": [
-        "app/iosApp/**"
+        "AGENTS.md",
+        "llms.txt",
+        "docs/**",
+        ".agents/skills/**"
       ],
-      "reason": "Implement BallisticSpecTargetFeature and BallisticSpecShotTimerFeature + AppleDocumentScannerDriver/AppleAudioShotTimerDriver, wire into Package.swift/AppFeature/AppRootView/SharedGraphContainer, and add TargetFeatureTests, ShotTimerFeatureTests, AppFeatureTests, and SharedBridgeIntegrationTests.",
+      "reason": "Synchronize governance registries, OKF architecture contracts (data-layer, ui-navigation, implementation-status), skills, and Phase 5 / Master migration plans to final KMP + Android Compose + iOS SwiftUI/TCA architecture.",
       "checks": [
         "manual-review",
         "docs",
-        "application-selection",
-        "contract-review"
-      ],
-      "application": {
-        "rationale": "Verify TCA TestStore reducers, APP-11 Timer->HitFactor handoff, ShotTimerConfig conflict/timeout fixes, and live Target/Scanner/Audio/TimerHistory SharedBridge integration on macos-15 ios-gate.",
-        "named_tests": [
-          "TargetFeatureTests",
-          "ShotTimerFeatureTests",
-          "AppFeatureTests",
-          "SharedBridgeIntegrationTests"
-        ],
-        "scenarios": [
-          "Windows: verify_module_boundaries.ps1, verify_strings.ps1, verify_ios_strings.ps1, and static Swift localization audit.",
-          "macOS CI (ios-gate on macos-15): xcodebuild build BallisticSpec and xcodebuild test BallisticSpecIOS-Package."
-        ]
-      },
-      "deadline": "local"
-    },
-    {
-      "paths": [
-        "docs/**"
-      ],
-      "reason": "Update docs/architecture/data-layer.md, docs/architecture/mvi-architecture.md, and Phase 4 / master migration plan progress for Wave 3 completion.",
-      "checks": [
-        "manual-review",
-        "docs",
-        "helpers",
         "contract-review"
       ],
       "deadline": "local"

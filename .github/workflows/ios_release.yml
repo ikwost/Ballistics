@@ -1,0 +1,198 @@
+name: iOS Release Archive
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload_testflight:
+        description: 'Export signed IPA and upload to TestFlight (requires App Store Connect secrets)'
+        type: boolean
+        default: false
+  push:
+    tags:
+      - 'ios-v*'
+  pull_request:
+    branches: [master]
+    paths:
+      - '.github/workflows/ios_release.yml'
+      - 'app/iosApp/project.yml'
+      - 'app/iosApp/Info.plist'
+      - 'app/iosApp/PrivacyInfo.xcprivacy'
+      - 'app/iosApp/Assets.xcassets/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ios-release-archive:
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.draft == false }}
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Prepare Android SDK API 37.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1 || true)"
+          fi
+          if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
+            echo "FAIL: Android sdkmanager not found under $SDK_ROOT" >&2
+            exit 1
+          fi
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          set -o pipefail
+          if [ ! -d "$SDK_ROOT/platforms/android-37.1" ]; then
+            "$SDKMANAGER" --install "platforms;android-37.1"
+          fi
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-cleanup: on-success
+
+      - name: Link Release Shared iOS device framework (SKIE)
+        shell: bash
+        run: ./gradlew :app:shared:linkReleaseFrameworkIosArm64 --console=plain
+
+      - name: Assemble Release Shared.xcframework for BallisticSpecIOS
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf app/iosApp/Packages/BallisticSpecIOS/Frameworks/Shared.xcframework
+          mkdir -p app/iosApp/Packages/BallisticSpecIOS/Frameworks
+          xcodebuild -create-xcframework \
+            -framework app/shared/build/bin/iosArm64/releaseFramework/Shared.framework \
+            -output app/iosApp/Packages/BallisticSpecIOS/Frameworks/Shared.xcframework
+
+      - name: Cache SwiftPM dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/SourcePackages
+          key: ${{ runner.os }}-spm-${{ hashFiles('app/iosApp/Packages/BallisticSpecIOS/Package.swift') }}
+          restore-keys: |
+            ${{ runner.os }}-spm-
+
+      - name: Generate and validate Localizable.xcstrings
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/agent/sync_ios_strings.py --write
+          xcrun xcstringstool compile \
+            app/iosApp/Packages/BallisticSpecIOS/Sources/BallisticSpecLocalization/Resources/Localizable.xcstrings \
+            --output-directory "$RUNNER_TEMP/xcstrings-check"
+
+      - name: Install XcodeGen and generate Xcode project
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          cd app/iosApp
+          xcodegen generate
+
+      - name: Build zero-secret Release iOS archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild archive \
+            -project app/iosApp/BallisticSpec.xcodeproj \
+            -scheme BallisticSpec \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/BallisticSpec.xcarchive" \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages" \
+            -skipMacroValidation \
+            -skipPackagePluginValidation \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Verify archived iOS bundle metadata and resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP_DIR="$RUNNER_TEMP/BallisticSpec.xcarchive/Products/Applications/BallisticSpec.app"
+          test -d "$APP_DIR"
+          test -f "$APP_DIR/PrivacyInfo.xcprivacy"
+          test -f "$APP_DIR/Assets.car"
+          PLIST="$APP_DIR/Info.plist"
+          plutil -lint "$PLIST"
+          /usr/libexec/PlistBuddy -c "Print :UIBackgroundModes:0" "$PLIST" | grep -qx "audio"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleURLTypes:0:CFBundleURLSchemes:0" "$PLIST" | grep -qx "app"
+          ICON_NAME="$(/usr/libexec/PlistBuddy -c "Print :CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName" "$PLIST" 2>/dev/null || /usr/libexec/PlistBuddy -c "Print :CFBundleIconName" "$PLIST" 2>/dev/null || true)"
+          if [ "$ICON_NAME" != "AppIcon" ]; then
+            echo "Expected AppIcon in Info.plist; got '$ICON_NAME'. Full Info.plist:" >&2
+            plutil -p "$PLIST" >&2
+            exit 1
+          fi
+          xcrun --sdk iphoneos assetutil --info "$APP_DIR/Assets.car" | grep -q '"AppIcon"'
+
+      - name: Export and upload TestFlight IPA (guarded by App Store Connect secrets)
+        if: startsWith(github.ref, 'refs/tags/ios-v') || (github.event_name == 'workflow_dispatch' && inputs.upload_testflight == true)
+        shell: bash
+        env:
+          ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_API_PRIVATE_KEY }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          UPLOAD_REQUESTED: ${{ inputs.upload_testflight }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ] || [ -z "$ASC_PRIVATE_KEY" ] || [ -z "$APPLE_TEAM_ID" ]; then
+            echo "App Store Connect secrets are not configured; signed IPA export and TestFlight upload are NOT_RUN."
+            if [ "$UPLOAD_REQUESTED" = "true" ]; then
+              echo "upload_testflight was explicitly requested without required secrets." >&2
+              exit 1
+            fi
+            exit 0
+          fi
+          ASC_KEY_FILE="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s\n' "$ASC_PRIVATE_KEY" > "$ASC_KEY_FILE"
+          trap 'rm -f "$ASC_KEY_FILE"' EXIT
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>app-store-connect</string>
+            <key>teamID</key>
+            <string>${APPLE_TEAM_ID}</string>
+            <key>signingStyle</key>
+            <string>automatic</string>
+            <key>uploadSymbols</key>
+            <true/>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -archivePath "$RUNNER_TEMP/BallisticSpec.xcarchive" \
+            -exportArchive \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/ipa" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_FILE" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          IPA_FILE="$(find "$RUNNER_TEMP/ipa" -name '*.ipa' -type f | head -n 1)"
+          test -n "$IPA_FILE"
+          xcrun altool --upload-app \
+            -f "$IPA_FILE" \
+            -t ios \
+            --apiKey "$ASC_KEY_ID" \
+            --apiIssuer "$ASC_ISSUER_ID"

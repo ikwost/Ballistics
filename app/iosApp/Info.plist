@@ -47,6 +47,10 @@
 	<string>Measure cant, incline angle, and barometric pressure for ballistic calculations.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Import saved target images from your photo library for analysis.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>
