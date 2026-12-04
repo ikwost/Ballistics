@@ -605,6 +605,217 @@ class IosAppGraphContractTest {
         }
     }
 
+    @Test
+    fun iosTargetAnalysisScannerAndShotTimerAudioContractsWorkEndToEnd() = runTest {
+        val tempRoot = NSTemporaryDirectory().trimEnd('/')
+        val suffix = Random.nextInt(100_000, 999_999)
+        val graph = IosHostBootstrap.createGraphForPaths(
+            databasePath = "$tempRoot/ios-wave3-$suffix.db",
+            userSettingsPath = "$tempRoot/ios-wave3-settings-$suffix.json",
+        )
+        val targetBridge = IosTargetBridge(graph)
+        val timerBridge = IosShotTimerBridge(graph)
+        val scanner = IosHostBootstrap.asVisionKitScannerEngine(graph)
+        val timerController = IosHostBootstrap.asAvAudioShotTimerController(graph)
+
+        try {
+            assertNotNull(scanner)
+            assertNotNull(timerController)
+
+            var croppedInputUri: String? = null
+            scanner.onCropImage = { sourceUri, _, _, _, _, _, _, _, _, _, _, _, _ ->
+                croppedInputUri = sourceUri
+                "$tempRoot/cropped-$suffix.jpg"
+            }
+
+            // Target calibration + group dispersion calculation + quad crop + session persistence
+            val cal0 = targetBridge.observeActiveCalibration().first()
+            val cal1 = targetBridge.placeCalibrationPoint(cal0, 0.2f, 0.5f, 1.0f)
+            val cal2 = targetBridge.placeCalibrationPoint(cal1, 0.4f, 0.5f, 1.0f)
+            assertTrue(cal2.hasP1 && cal2.hasP2)
+
+            val impacts = listOf(
+                IosImpactPointInput("i1", 0.50f, 0.50f),
+                IosImpactPointInput("i2", 0.56f, 0.51f),
+                IosImpactPointInput("i3", 0.53f, 0.55f),
+            )
+            val groupOutcome = assertIs<IosTargetGroupOutcome.Success>(
+                targetBridge.calculateShotGroup(
+                    impacts = impacts,
+                    calibration = cal2,
+                    hasAimPoint = true,
+                    aimX = 0.50f,
+                    aimY = 0.50f,
+                    aspectRatio = 1.0f,
+                ),
+            )
+            assertEquals(3, groupOutcome.result.shotCount)
+            assertTrue(groupOutcome.result.extremeSpreadMOA > 0f)
+
+            val defaultQuad = targetBridge.createDefaultCropQuad(800f, 600f, 800, 600)
+            assertTrue(targetBridge.isConvexQuad(defaultQuad))
+            val cropSuccess = assertIs<IosTargetImageOutcome.Success>(
+                targetBridge.cropTargetDocument(
+                    sourceUriString = "file://$tempRoot/raw.jpg",
+                    quad = defaultQuad,
+                    canvasWidth = 800f,
+                    canvasHeight = 600f,
+                    imageRotationDegrees = 0f,
+                    applyMagicColor = true,
+                ),
+            )
+            assertEquals("file://$tempRoot/raw.jpg", croppedInputUri)
+            assertTrue(cropSuccess.uriString.contains("cropped-$suffix.jpg"))
+
+            val bowtieQuad = IosTargetQuadSnapshot(0f, 0f, 100f, 100f, 100f, 0f, 0f, 100f)
+            assertFalse(targetBridge.isConvexQuad(bowtieQuad))
+            assertIs<IosTargetImageOutcome.Failure>(
+                targetBridge.cropTargetDocument(
+                    sourceUriString = "file://$tempRoot/raw.jpg",
+                    quad = bowtieQuad,
+                    canvasWidth = 800f,
+                    canvasHeight = 600f,
+                    imageRotationDegrees = 0f,
+                    applyMagicColor = false,
+                ),
+            )
+
+            val groupPayload = targetBridge.currentDefaultGroup().copy(
+                impacts = impacts,
+                result = groupOutcome.result,
+            )
+            val saveTargetOutcome = targetBridge.saveTargetSession(
+                calibration = cal2,
+                activeResult = groupOutcome.result,
+                groups = listOf(groupPayload),
+            )
+            assertTrue(saveTargetOutcome.succeeded)
+
+            // Shot Timer config normalization + AVAudio controller lifecycle + session persistence
+            val normalizedCfg = timerBridge.normalizeConfig(
+                delayModeName = com.eli.ballisticspec.core.model.StartDelayMode.INSTANT_0S.name,
+                sensitivity = Float.NaN,
+                lockoutMs = -25,
+                hasParTime = true,
+                parTimeMs = 3000L,
+                hasStageTimeLimit = true,
+                stageTimeLimitMs = 3200L,
+                timingModeName = com.eli.ballisticspec.shottimer.domain.DrillTimingMode.CUSTOM.name,
+                rangeEnvironmentName = RangeEnvironment.OUTDOOR_FAST.name,
+                operatingModeName = TimerOperatingMode.LIVE_FIRE.name,
+                drillPresetName = DrillPreset.CUSTOM.name,
+                customRifleName = null,
+                customCaliberName = null,
+            )
+            assertEquals(0.80f, normalizedCfg.sensitivityThreshold, 0.001f)
+            assertEquals(100, normalizedCfg.echoLockoutMs)
+            assertTrue(normalizedCfg.hasTimingConflict)
+            assertEquals(4000L, timerBridge.suggestedStageTimeLimitMillis(3000L))
+
+            var clockNs = 0L
+            timerController.nowNanosProvider = { clockNs }
+            timerBridge.startTimerStage(
+                delayMs = 0L,
+                sensitivity = 0.80f,
+                lockoutMs = 100,
+                hasParTime = true,
+                parTimeMs = 3000L,
+                rangeEnvironmentName = RangeEnvironment.OUTDOOR_FAST.name,
+                operatingModeName = TimerOperatingMode.LIVE_FIRE.name,
+                hasTargetShots = false,
+                targetShots = 0,
+                drillPresetName = DrillPreset.FREE_PRACTICE.name,
+                hasStageTimeLimit = false,
+                stageTimeLimitMs = 0L,
+            )
+            val recordingState = timerBridge.timerStageState().first { it is IosTimerStageSnapshot.Recording }
+            assertIs<IosTimerStageSnapshot.Recording>(recordingState)
+
+            clockNs = 500_000_000L
+            val pcm = timerController.allocatePcmBuffer(1024)
+            for (i in pcm.indices) {
+                pcm[i] = if (i % 2 == 0) 0.5f else -0.5f
+            }
+            timerController.feedPcmChunk(pcm, pcm.size, 48_000, clockNs)
+            val rmsLevel = timerBridge.liveRms().first { it.rms > 0f }
+            assertTrue(rmsLevel.rms > 0f)
+
+            timerBridge.stopTimerStage()
+            val stopped = timerBridge.timerStageState().first { it is IosTimerStageSnapshot.Stopped }
+            assertIs<IosTimerStageSnapshot.Stopped>(stopped)
+
+            val splits = listOf(
+                com.eli.ballisticspec.core.model.ShotRecord(
+                    id = "s1",
+                    sessionId = "sess-1",
+                    shotNumber = 1,
+                    splitTimeMillis = 1200L,
+                    absoluteTimeMillis = 1200L,
+                ),
+                com.eli.ballisticspec.core.model.ShotRecord(
+                    id = "s2",
+                    sessionId = "sess-1",
+                    shotNumber = 2,
+                    splitTimeMillis = 250L,
+                    absoluteTimeMillis = 1450L,
+                ),
+            )
+            val splitMetrics = timerBridge.calculateSplits(splits)
+            assertEquals(1450L, splitMetrics.totalTimeMs)
+            assertEquals(1200L, splitMetrics.firstShotMs)
+            assertEquals(250L, splitMetrics.bestSplitMs)
+
+            val report = timerBridge.formatReport(
+                drillName = DrillPreset.BILL_DRILL.displayName,
+                displayRifleName = "AR-15",
+                displayCaliberName = "5.56 NATO",
+                totalTimeMs = 1450L,
+                shotCount = 2,
+                firstShotMs = 1200L,
+                bestSplitMs = 250L,
+                avgSplitMs = 250L,
+                hasParTime = true,
+                parTimeMillis = 3000L,
+                splits = splits,
+                hasStageTimeLimit = false,
+                stageTimeLimitMillis = 0L,
+            )
+            assertTrue(report.contains("1.45s"))
+
+            val savedTimerOutcome = timerBridge.saveSession(
+                id = "sess-1",
+                title = "Bill Drill Test",
+                timestampEpochMillis = 1_700_000_000_000L,
+                totalTimeMillis = 1450L,
+                shotCount = 2,
+                firstShotMillis = 1200L,
+                averageSplitMillis = 250L,
+                bestSplitMillis = 250L,
+                worstSplitMillis = 250L,
+                hasParTime = true,
+                parTimeMillis = 3000L,
+                sensitivityThreshold = 0.80f,
+                echoLockoutMs = 100,
+                rangeEnvironmentName = RangeEnvironment.OUTDOOR_FAST.name,
+                operatingModeName = TimerOperatingMode.LIVE_FIRE.name,
+                drillPresetName = DrillPreset.BILL_DRILL.name,
+                fkProfileId = null,
+                profileName = null,
+                notes = "",
+                shots = splits,
+                hasStageTimeLimit = false,
+                stageTimeLimitMillis = 0L,
+                isDraft = false,
+            )
+            assertTrue(savedTimerOutcome.succeeded)
+            assertEquals(1, timerBridge.observeSessions().first().size)
+            assertTrue(timerBridge.deleteSession("sess-1").succeeded)
+        } finally {
+            timerController?.close()
+            graph.close()
+        }
+    }
+
     private class FakeBlePeripheralRepository : BlePeripheralRepository {
         override val connectionState: StateFlow<BleConnectionState> =
             MutableStateFlow(BleConnectionState.DISCONNECTED)

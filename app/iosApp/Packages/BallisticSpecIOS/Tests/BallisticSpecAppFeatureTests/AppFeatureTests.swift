@@ -3,6 +3,7 @@ import BallisticSpecClients
 import BallisticSpecDesignSystem
 import BallisticSpecHitFactorFeature
 import BallisticSpecMatchFeature
+import BallisticSpecShotTimerFeature
 import BallisticSpecSniperFeature
 import ComposableArchitecture
 import XCTest
@@ -276,6 +277,35 @@ final class AppFeatureTests: XCTestCase {
             $0.sniper.isCalculatingSolution = false
             $0.sniper.staleSolution = false
             $0.sniper.solution = solved
+        }
+    }
+
+    func testShotTimerDelegateRoutesToHitFactorCalculator() async {
+        let store = TestStore(
+            initialState: AppFeature.State(selectedDestination: .shotTimer)
+        ) {
+            AppFeature()
+        } withDependencies: {
+            $0.hitFactorClient = .previewValue
+        }
+
+        let payload = HitFactorHandoffPayload(
+            initialTimeSeconds: 3.45,
+            initialShotsCount: 6,
+            sessionId: "drill-123"
+        )
+        await store.send(.shotTimer(.delegate(.openHitFactor(payload))))
+        await store.receive(\.openHitFactorFromTimer) {
+            $0.selectedDestination = .hitFactor
+        }
+        await store.receive(\.hitFactor.initialize) {
+            $0.hitFactor.hasInitialized = true
+            $0.hitFactor.initialTimerSeconds = 3.45
+            $0.hitFactor.initialShotsCount = 6
+            $0.hitFactor.sessionId = "drill-123"
+            $0.hitFactor.input = HitFactorInput(powerFactor: .minor, aHits: 6, stageTimeSeconds: 3.45)
+            $0.hitFactor.rawTimeString = "3.45"
+            $0.hitFactor.evaluation = HitFactorClient.previewValue.evaluate($0.hitFactor.input)
         }
     }
 }

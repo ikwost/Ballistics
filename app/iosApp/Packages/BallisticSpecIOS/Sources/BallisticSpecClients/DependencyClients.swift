@@ -312,13 +312,117 @@ public struct TargetClient: Sendable {
         AsyncStream { $0.finish() }
     }
     public var resetActiveCalibration: @Sendable () async throws -> Void
+    public var observeCalibration: @Sendable () -> AsyncStream<TargetCalibrationSnapshot> = {
+        AsyncStream { $0.finish() }
+    }
+    public var updateCalibration: @Sendable (_ calibration: TargetCalibrationSnapshot) -> Void = { _ in }
+    public var placeCalibrationPoint: @Sendable (
+        _ calibration: TargetCalibrationSnapshot,
+        _ x: Float,
+        _ y: Float,
+        _ aspectRatio: Float
+    ) -> TargetCalibrationSnapshot = { cal, x, y, _ in
+        var updated = cal
+        let pt = NormalizedImagePoint(x: x, y: y)
+        if updated.referenceP1 == nil {
+            updated.referenceP1 = pt
+        } else {
+            updated.referenceP2 = pt
+        }
+        return updated
+    }
+    public var initialGroup: @Sendable () -> TargetShotGroupSnapshot = { TargetShotGroupSnapshot() }
+    public var nextGroup: @Sendable (_ existingCount: Int) -> TargetShotGroupSnapshot? = { count in
+        guard count < 5 else { return nil }
+        let letters = ["A", "B", "C", "D", "E"]
+        return TargetShotGroupSnapshot(name: "Group \(letters[count])")
+    }
+    public var calculateGroup: @Sendable (
+        _ impacts: [TargetImpactPoint],
+        _ calibration: TargetCalibrationSnapshot,
+        _ aimPoint: NormalizedImagePoint?,
+        _ aspectRatio: Float
+    ) async throws -> TargetShotGroupResultSnapshot
+    public var rotateTarget: @Sendable (
+        _ currentRotationDegrees: Float,
+        _ calibration: TargetCalibrationSnapshot,
+        _ groups: [TargetShotGroupSnapshot],
+        _ canvasWidth: Float,
+        _ canvasHeight: Float
+    ) -> TargetRotationResultSnapshot = { currentRot, cal, groups, _, _ in
+        TargetRotationResultSnapshot(
+            newRotationDegrees: (currentRot + 90).truncatingRemainder(dividingBy: 360),
+            calibration: cal,
+            groups: groups
+        )
+    }
+    public var importTargetImage: @Sendable (_ sourceUriString: String) async throws -> String = { $0 }
+    public var cropTargetDocument: @Sendable (
+        _ sourceUriString: String,
+        _ quad: TargetQuadCoordinates,
+        _ canvasWidth: Float,
+        _ canvasHeight: Float,
+        _ imageRotationDegrees: Float,
+        _ applyMagicColor: Bool
+    ) async throws -> String = { source, _, _, _, _, _ in source }
+    public var createDefaultCropQuad: @Sendable (
+        _ canvasWidth: Float,
+        _ canvasHeight: Float,
+        _ bitmapWidth: Int,
+        _ bitmapHeight: Int
+    ) -> TargetQuadCoordinates = { _, _, _, _ in .zero }
+    public var isConvexQuad: @Sendable (_ quad: TargetQuadCoordinates) -> Bool = { _ in true }
+    public var saveTargetSession: @Sendable (
+        _ calibration: TargetCalibrationSnapshot,
+        _ activeResult: TargetShotGroupResultSnapshot?,
+        _ groups: [TargetShotGroupSnapshot]
+    ) async throws -> Void
 }
 
 extension TargetClient: TestDependencyKey {
     public static let testValue = Self()
     public static let previewValue = Self(
         observeActiveCalibration: { AsyncStream { $0.finish() } },
-        resetActiveCalibration: {}
+        resetActiveCalibration: {},
+        observeCalibration: { AsyncStream { $0.finish() } },
+        updateCalibration: { _ in },
+        placeCalibrationPoint: { cal, x, y, _ in
+            var updated = cal
+            let pt = NormalizedImagePoint(x: x, y: y)
+            if updated.referenceP1 == nil {
+                updated.referenceP1 = pt
+            } else {
+                updated.referenceP2 = pt
+            }
+            return updated
+        },
+        initialGroup: { TargetShotGroupSnapshot() },
+        nextGroup: { count in
+            guard count < 5 else { return nil }
+            let letters = ["A", "B", "C", "D", "E"]
+            return TargetShotGroupSnapshot(name: "Group \(letters[count])")
+        },
+        calculateGroup: { impacts, cal, _, _ in
+            TargetShotGroupResultSnapshot(
+                extremeSpreadInches: 0.75,
+                extremeSpreadMOA: 0.72,
+                extremeSpreadMIL: 0.21,
+                turretIncrement: cal.turretIncrement,
+                shotCount: impacts.count
+            )
+        },
+        rotateTarget: { rot, cal, groups, _, _ in
+            TargetRotationResultSnapshot(
+                newRotationDegrees: (rot + 90).truncatingRemainder(dividingBy: 360),
+                calibration: cal,
+                groups: groups
+            )
+        },
+        importTargetImage: { $0 },
+        cropTargetDocument: { source, _, _, _, _, _ in source },
+        createDefaultCropQuad: { _, _, _, _ in .zero },
+        isConvexQuad: { _ in true },
+        saveTargetSession: { _, _, _ in }
     )
 }
 
@@ -456,12 +560,91 @@ public struct ShotTimerClient: Sendable {
     public var observeSessionCount: @Sendable () -> AsyncStream<Int> = {
         AsyncStream { $0.finish() }
     }
+    public var observeStageState: @Sendable () -> AsyncStream<ShotTimerStageStateSnapshot> = {
+        AsyncStream { $0.finish() }
+    }
+    public var observeLiveRms: @Sendable () -> AsyncStream<Float> = {
+        AsyncStream { $0.finish() }
+    }
+    public var observeSessions: @Sendable () -> AsyncStream<[ShotTimerSessionSnapshot]> = {
+        AsyncStream { $0.finish() }
+    }
+    public var observeLatestDraft: @Sendable () -> AsyncStream<ShotTimerSessionSnapshot?> = {
+        AsyncStream { $0.finish() }
+    }
+    public var startStage: @Sendable (
+        _ delayMs: Int64?,
+        _ config: ShotTimerConfigSnapshot
+    ) -> Void = { _, _ in }
+    public var stopStage: @Sendable () -> Void = {}
+    public var resetStage: @Sendable () -> Void = {}
+    public var updateSensitivity: @Sendable (_ sensitivity: Float) -> Void = { _ in }
+    public var startSensitivityMonitoring: @Sendable (_ sensitivity: Float) -> Void = { _ in }
+    public var stopSensitivityMonitoring: @Sendable () -> Void = {}
+    public var normalizeConfig: @Sendable (_ config: ShotTimerConfigSnapshot) -> ShotTimerConfigSnapshot = { $0 }
+    public var suggestedStageLimitMs: @Sendable (_ parTimeMs: Int64) -> Int64 = { $0 + 1000 }
+    public var calculateSplits: @Sendable (_ shots: [ShotTimerShotRecordSnapshot]) -> ShotTimerSplitSummary = { shots in
+        guard let first = shots.first, let last = shots.last else { return .zero }
+        let splits = shots.dropFirst().map(\.splitTimeMillis)
+        let avg = splits.isEmpty ? Int64(0) : (splits.reduce(0, +) / Int64(splits.count))
+        return ShotTimerSplitSummary(
+            totalTimeMs: last.absoluteTimeMillis,
+            firstShotMs: first.absoluteTimeMillis,
+            avgSplitMs: avg,
+            bestSplitMs: splits.min() ?? 0,
+            worstSplitMs: splits.max() ?? 0
+        )
+    }
+    public var formatReport: @Sendable (
+        _ drillName: String,
+        _ rifleName: String?,
+        _ caliberName: String?,
+        _ summary: ShotTimerSplitSummary,
+        _ parTimeMillis: Int64?,
+        _ stageTimeLimitMillis: Int64?,
+        _ shots: [ShotTimerShotRecordSnapshot]
+    ) -> String = { drillName, _, _, summary, _, _, shots in
+        "\(drillName): \(shots.count) shots in \(String(format: "%.2fs", Double(summary.totalTimeMs) / 1000.0))"
+    }
+    public var saveSession: @Sendable (_ session: ShotTimerSessionSnapshot, _ isDraft: Bool) async throws -> Void
+    public var clearDraft: @Sendable () async throws -> Void
+    public var deleteSession: @Sendable (_ sessionId: String) async throws -> Void
 }
 
 extension ShotTimerClient: TestDependencyKey {
     public static let testValue = Self()
     public static let previewValue = Self(
-        observeSessionCount: { AsyncStream { $0.finish() } }
+        observeSessionCount: { AsyncStream { $0.finish() } },
+        observeStageState: { AsyncStream { $0.finish() } },
+        observeLiveRms: { AsyncStream { $0.finish() } },
+        observeSessions: { AsyncStream { $0.finish() } },
+        observeLatestDraft: { AsyncStream { $0.finish() } },
+        startStage: { _, _ in },
+        stopStage: {},
+        resetStage: {},
+        updateSensitivity: { _ in },
+        startSensitivityMonitoring: { _ in },
+        stopSensitivityMonitoring: {},
+        normalizeConfig: { $0 },
+        suggestedStageLimitMs: { $0 + 1000 },
+        calculateSplits: { shots in
+            guard let first = shots.first, let last = shots.last else { return .zero }
+            let splits = shots.dropFirst().map(\.splitTimeMillis)
+            let avg = splits.isEmpty ? Int64(0) : (splits.reduce(0, +) / Int64(splits.count))
+            return ShotTimerSplitSummary(
+                totalTimeMs: last.absoluteTimeMillis,
+                firstShotMs: first.absoluteTimeMillis,
+                avgSplitMs: avg,
+                bestSplitMs: splits.min() ?? 0,
+                worstSplitMs: splits.max() ?? 0
+            )
+        },
+        formatReport: { drillName, _, _, summary, _, _, shots in
+            "\(drillName): \(shots.count) shots in \(String(format: "%.2fs", Double(summary.totalTimeMs) / 1000.0))"
+        },
+        saveSession: { _, _ in },
+        clearDraft: {},
+        deleteSession: { _ in }
     )
 }
 

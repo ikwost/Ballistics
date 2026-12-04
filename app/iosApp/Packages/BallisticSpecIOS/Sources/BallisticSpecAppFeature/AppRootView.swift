@@ -6,7 +6,9 @@ import BallisticSpecHitFactorFeature
 import BallisticSpecLocalization
 import BallisticSpecMatchFeature
 import BallisticSpecSettingsFeature
+import BallisticSpecShotTimerFeature
 import BallisticSpecSniperFeature
+import BallisticSpecTargetFeature
 import ComposableArchitecture
 import SwiftUI
 
@@ -44,8 +46,12 @@ public struct AppRootView: View {
         } detail: {
             NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
                 switch store.selectedDestination {
+                case .targetAnalysis:
+                    TargetView(store: store.scope(state: \.target, action: \.target))
                 case .ballisticTable:
                     BallisticsView(store: store.scope(state: \.ballistics, action: \.ballistics))
+                case .shotTimer:
+                    ShotTimerView(store: store.scope(state: \.shotTimer, action: \.shotTimer))
                 case .favorites:
                     FavoritesView(store: store.scope(state: \.favorites, action: \.favorites))
                 case .hitFactor:
@@ -56,8 +62,6 @@ public struct AppRootView: View {
                     SettingsView(store: store.scope(state: \.settings, action: \.settings))
                 case .sniperMode:
                     SniperView(store: store.scope(state: \.sniper, action: \.sniper))
-                default:
-                    DestinationShellView(store: store, locale: activeLocale)
                 }
             } destination: { pathStore in
                 switch pathStore.case {
