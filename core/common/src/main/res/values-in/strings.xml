@@ -360,7 +360,7 @@
     <string name="customize_top_bar_label">Customize Top Bar Shortcuts</string>
     <string name="customize_top_bar_desc">Pilih which action icons appear on the top app bar</string>
     <string name="customize_top_bar_dialog_title">Pilih Top Bar Action Shortcuts</string>
-    <string name="customize_top_bar_dialog_subtitle">Top 3 selected shortcuts display directly on top bar; extra items move to overflow menu (â‹®).</string>
+    <string name="customize_top_bar_dialog_subtitle">Top 3 selected shortcuts display directly on top bar; extra items move to overflow menu (⋮).</string>
     <string name="impact_marker_style_label">Impact Marker Visual Style</string>
     <string name="impact_marker_color_label">Impact Marker Primary Color</string>
     <string name="show_impact_numbers_label">Dot Text &amp; Number Labels</string>
@@ -375,7 +375,7 @@
     <string name="language_picker_sheet_subtitle">Pilih bahasa aplikasi yang Anda inginkan</string>
     <string name="language_search_hint">Cari bahasa, negara, atau kode…</string>
     <string name="language_search_empty">Tidak ada bahasa yang cocok ditemukan</string>
-    <string name="top_bar_reorder_instruction">Press &amp; hold handle (â‰¡) to drag, tap ▲â–¼ arrows, or tap items to swap order.</string>
+    <string name="top_bar_reorder_instruction">Press &amp; hold handle (≡) to drag, tap ▲▼ arrows, or tap items to swap order.</string>
     <string name="top_bar_swap_hint">Tap another item to swap position with \'%1$s\'</string>
     <string name="top_bar_badge_main">Top Bar (#%1$d)</string>
     <string name="top_bar_badge_overflow">Overflow Menu (#%1$d)</string>
@@ -589,7 +589,7 @@
     <string name="shot_timer_hf_shots_extra">Accounted: %1$d / %2$d (+%3$d extra)</string>
     <string name="shot_timer_hf_shots_total_format">Total Hits: %1$d</string>
     <string name="shot_timer_hf_reset_to_timer">Timer (%1$.2fs)</string>
-    <string name="shot_timer_hf_break_even_ca">Câ†’A Upgrade: +%1$.2fs max</string>
+    <string name="shot_timer_hf_break_even_ca">C→A Upgrade: +%1$.2fs max</string>
     <string name="shot_timer_hf_break_even_miss">Miss Make-up: +%1$.2fs max</string>
     <string name="shot_timer_hf_reset_btn">Reset Hits</string>
     <string name="shot_timer_hf_share_btn">Share Report</string>

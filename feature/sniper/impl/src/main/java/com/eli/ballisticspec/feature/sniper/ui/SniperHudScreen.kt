@@ -110,6 +110,22 @@ fun SniperHudRoute(
         }
     }
 
+    // Lifecycle-scoped hardware sensor collection to avoid battery drain when HUD is inactive/paused
+    DisposableEffect(lifecycleOwner, viewModel) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> viewModel.onAction(SniperUiAction.StartSensorStreaming)
+                Lifecycle.Event.ON_PAUSE -> viewModel.onAction(SniperUiAction.StopSensorStreaming)
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            viewModel.onAction(SniperUiAction.StopSensorStreaming)
+        }
+    }
+
     // Shot simulation TOF haptic cues
     LaunchedEffect(uiState.isSimulatingShotTof) {
         if (uiState.isSimulatingShotTof) {

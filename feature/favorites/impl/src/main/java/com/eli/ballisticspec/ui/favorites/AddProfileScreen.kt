@@ -2,7 +2,6 @@ package com.eli.ballisticspec.ui.favorites
 
 import com.eli.ballisticspec.ui.favorites.util.ProfileBulletDimensionEditor
 import com.eli.ballisticspec.ui.favorites.util.ProfileEnvironmentUnitEditor
-import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -28,7 +27,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -39,6 +37,8 @@ import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecButton
 import com.eli.ballisticspec.core.designsystem.ui.components.BallisticSpecTopAppBar
 import com.eli.ballisticspec.core.designsystem.ui.icon.BallisticIcons
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticBackground
+import com.eli.ballisticspec.core.ui.AppSnackbar
+import com.eli.ballisticspec.core.ui.LocalAppSnackbarManager
 import com.eli.ballisticspec.core.ui.components.BallisticPhotoAttachmentHeader
 import com.eli.ballisticspec.ui.favorites.components.BallisticAmmunitionBallisticsSection
 import com.eli.ballisticspec.ui.favorites.components.BallisticDistanceSection
@@ -58,7 +58,7 @@ fun AddProfileScreen(
     modifier: Modifier = Modifier,
     viewModel: AddEditProfileViewModel = metroViewModel(key = profileId ?: "new_profile")
 ) {
-    val context = LocalContext.current
+    val appSnackbarManager = LocalAppSnackbarManager.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val environmentEditor by viewModel.environmentEditorState.collectAsStateWithLifecycle()
     val dimensions by viewModel.bulletDimensionEditorState.collectAsStateWithLifecycle()
@@ -71,8 +71,7 @@ fun AddProfileScreen(
     LaunchedEffect(uiState.saveSuccess) {
         if (uiState.saveSuccess) {
             val title = uiState.profileTitle
-            val msg = context.getString(R.string.msg_profile_saved, title)
-            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+            appSnackbarManager.showMessage(AppSnackbar.Favorites.ProfileSaved(title))
             viewModel.onAction(AddEditProfileUiAction.SaveSuccessConsumed)
             onProfileSaved()
         }

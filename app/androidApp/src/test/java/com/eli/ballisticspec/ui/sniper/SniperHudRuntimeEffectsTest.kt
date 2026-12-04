@@ -17,10 +17,12 @@ import androidx.test.core.app.ApplicationProvider
 import com.eli.ballisticspec.core.designsystem.ui.theme.BallisticPreviewEnvironment
 import com.eli.ballisticspec.feature.sniper.ui.SniperHudRoute
 import com.eli.ballisticspec.feature.sniper.ui.SniperHudScreen
+import com.eli.ballisticspec.feature.sniper.ui.SniperUiAction
 import com.eli.ballisticspec.feature.sniper.ui.SniperUiState
 import com.eli.ballisticspec.feature.sniper.ui.SniperViewModel
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.verify
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -87,6 +89,23 @@ class SniperHudRuntimeEffectsTest {
         rule.runOnIdle { assertEquals(2, events.size); state.value = state.value.copy(stageTimerSecondsRemaining = 1) }
         rule.runOnIdle { state.value = state.value.copy(stageTimerSecondsRemaining = 0) }
         rule.runOnIdle { assertEquals(List(3) { HapticFeedbackConstants.LONG_PRESS }, events) }
+    }
+
+    @Test fun runtimeRouteStartsAndStopsSensorStreamingWithLifecycle() {
+        val mounted = mutableStateOf(false)
+        val vm = model(MutableStateFlow(SniperUiState()))
+        rule.setContent {
+            if (mounted.value) {
+                BallisticPreviewEnvironment(darkTheme = false) { SniperHudRoute({}, viewModel = vm) }
+            }
+        }
+        verify(exactly = 0) { vm.onAction(SniperUiAction.StartSensorStreaming) }
+
+        rule.runOnIdle { mounted.value = true }
+        rule.runOnIdle { verify(exactly = 1) { vm.onAction(SniperUiAction.StartSensorStreaming) } }
+
+        rule.runOnIdle { mounted.value = false }
+        rule.runOnIdle { verify(atLeast = 1) { vm.onAction(SniperUiAction.StopSensorStreaming) } }
     }
 
     @Test fun visualScreenDoesNotOwnWindowOrHapticEffects() {

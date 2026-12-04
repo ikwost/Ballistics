@@ -255,8 +255,8 @@ class AppSnackbarManager {
     }
 }
 
-val LocalAppSnackbarManager = staticCompositionLocalOf<AppSnackbarManager> {
-    error("LocalAppSnackbarManager not provided")
+val LocalAppSnackbarManager = staticCompositionLocalOf {
+    AppSnackbarManager()
 }
 
 /**

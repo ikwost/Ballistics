@@ -34,7 +34,8 @@ fun BallisticUnitTextField(
     externalResetKey: Any? = null,
     modifier: Modifier = Modifier,
     label: String? = null,
-    keyboardActions: KeyboardActions = KeyboardActions.Default
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    imeAction: ImeAction = ImeAction.Done
 ) {
     val initialDisplayVal = if (isMetric) canonicalValue else metricToImperial(canonicalValue)
     // The raw text displayed in the text field initialized with formatted canonical value
@@ -90,7 +91,7 @@ fun BallisticUnitTextField(
         unit = if (isMetric) metricUnitBadge else imperialUnitBadge,
         errorText = errorText,
         isNumericOnly = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = imeAction),
         keyboardActions = keyboardActions
     )
 }

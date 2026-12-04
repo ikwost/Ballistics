@@ -24,6 +24,7 @@ import io.mockk.mockk
 import io.mockk.slot
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -32,6 +33,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertSame
@@ -103,12 +105,80 @@ class SniperViewModelTest {
     fun `init loads reticles, observes profile, and calculates initial solution`() = runTest(testDispatcher) {
         advanceUntilIdle()
 
-        val state = viewModel.uiState.value
-        assertEquals(4, state.reticleDefinitions.size)
-        assertEquals("mil_dot", state.selectedReticle?.id)
-        assertEquals("308 Precision", state.activeProfile?.title)
-        assertNotNull(state.solution)
-        assertTrue(state.isBarometerAvailable)
+        val initialState = viewModel.uiState.value
+        assertEquals(4, initialState.reticleDefinitions.size)
+        assertEquals("mil_dot", initialState.selectedReticle?.id)
+        assertEquals("308 Precision", initialState.activeProfile?.title)
+        assertNotNull(initialState.solution)
+        assertFalse(initialState.isBarometerAvailable)
+
+        viewModel.onAction(SniperUiAction.StartSensorStreaming)
+        advanceUntilIdle()
+
+        assertTrue(viewModel.uiState.value.isBarometerAvailable)
+    }
+
+    @Test
+    fun `sensor streaming starts on StartSensorStreaming and stops on StopSensorStreaming`() = runTest(testDispatcher) {
+        val sensorFlow = MutableStateFlow(
+            DeviceSensorSnapshot(
+                stationPressureHpa = 1013.25f,
+                pitchInclineDegrees = 0.0f,
+                rollCantDegrees = 0.0f,
+                isBarometerAvailable = true,
+                isOrientationAvailable = true
+            )
+        )
+        every { deviceSensorRepository.observeSensors() } returns sensorFlow
+
+        val localVm = SniperViewModel(
+            observeActiveProfileUseCase = observeActiveProfileUseCase,
+            calculateSniperSolutionUseCase = calculateSniperSolutionUseCase,
+            getReticleDefinitionsUseCase = getReticleDefinitionsUseCase,
+            deviceSensorRepository = deviceSensorRepository,
+            fetchOnlineAtmosphericDataUseCase = fetchOnlineAtmosphericDataUseCase,
+            defaultDispatcher = testDispatcher
+        )
+        advanceUntilIdle()
+
+        // Must remain idle until HUD lifecycle dispatches StartSensorStreaming
+        sensorFlow.value = DeviceSensorSnapshot(
+            stationPressureHpa = 980.0f,
+            pitchInclineDegrees = 5.0f,
+            rollCantDegrees = 2.0f,
+            isBarometerAvailable = true,
+            isOrientationAvailable = true
+        )
+        advanceUntilIdle()
+        assertEquals(0.0f, localVm.uiState.value.targetInput.lookAngleDegrees, 0.01f)
+        assertFalse(localVm.uiState.value.isBarometerAvailable)
+
+        // StartSensorStreaming activates collection
+        localVm.onAction(SniperUiAction.StartSensorStreaming)
+        advanceUntilIdle()
+        assertEquals(5.0f, localVm.uiState.value.targetInput.lookAngleDegrees, 0.01f)
+        assertEquals(980.0f, localVm.uiState.value.atmosphere.stationPressureHpa, 0.01f)
+        assertTrue(localVm.uiState.value.isBarometerAvailable)
+
+        // StopSensorStreaming cancels collection and ignores subsequent sensor updates
+        localVm.onAction(SniperUiAction.StopSensorStreaming)
+        advanceUntilIdle()
+        sensorFlow.value = DeviceSensorSnapshot(
+            stationPressureHpa = 950.0f,
+            pitchInclineDegrees = 12.0f,
+            rollCantDegrees = 4.0f,
+            isBarometerAvailable = true,
+            isOrientationAvailable = true
+        )
+        advanceUntilIdle()
+        assertEquals(5.0f, localVm.uiState.value.targetInput.lookAngleDegrees, 0.01f)
+        assertEquals(980.0f, localVm.uiState.value.atmosphere.stationPressureHpa, 0.01f)
+
+        // Re-starting resumes collection
+        localVm.onAction(SniperUiAction.StartSensorStreaming)
+        advanceUntilIdle()
+        assertEquals(12.0f, localVm.uiState.value.targetInput.lookAngleDegrees, 0.01f)
+        assertEquals(950.0f, localVm.uiState.value.atmosphere.stationPressureHpa, 0.01f)
     }
 
     @Test

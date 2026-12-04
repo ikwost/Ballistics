@@ -41,6 +41,7 @@ class SniperRangeCardBoundaryTest(private val caseName: String, private val ingr
         every { ble.liveData } returns peripheral
         coEvery { calculate.invoke(profile=any(), zeroConditions=any(), currentAtmosphere=any(), targetInput=any(), windBracket=any()) } returns answer
         vm = SniperViewModel(observe, calculate, GetReticleDefinitionsUseCase(), sensor, mockk(relaxed=true), dispatcher, blePeripheralRepository=ble)
+        vm.onAction(SniperUiAction.StartSensorStreaming)
     }
     @After fun teardown() { Dispatchers.resetMain() }
     private fun entry(id: String, d: Float=400f, angle: Float=0f, heading: Float=0f) = TargetEntry(id,"card",id,d,angle,heading,windSpeedMps=7f)

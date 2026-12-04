@@ -2,6 +2,8 @@ package com.eli.ballisticspec
 
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -40,6 +42,16 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        window.enterTransition = null
+        window.exitTransition = null
+        window.reenterTransition = null
+        window.returnTransition = null
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, 0, 0)
+        } else {
+            @Suppress("DEPRECATION")
+            overridePendingTransition(0, 0)
+        }
         val appGraph = (application as AndroidAppGraphProvider).appGraph
         setContent {
             CompositionLocalProvider(
@@ -73,7 +85,13 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            DisposableEffect(isDark) {
+            DisposableEffect(isDark, isNightVision) {
+                val bgColor = when {
+                    isNightVision -> Color.BLACK
+                    isDark -> Color.parseColor("#121212")
+                    else -> Color.parseColor("#F6FBF3")
+                }
+                this@MainActivity.window.setBackgroundDrawable(ColorDrawable(bgColor))
                 enableEdgeToEdge(
                     statusBarStyle = SystemBarStyle.auto(
                         Color.TRANSPARENT,
@@ -141,6 +159,16 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, 0)
+        } else {
+            @Suppress("DEPRECATION")
+            overridePendingTransition(0, 0)
+        }
     }
 
     override fun onNewIntent(intent: Intent) {

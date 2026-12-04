@@ -75,6 +75,10 @@ class UnitConverterUtilTest {
         assertEquals("-50", UnitConverterUtil.filterDecimal("-50abc", 1, allowNegative = true))
         assertEquals("-", UnitConverterUtil.filterDecimal("-", 1, allowNegative = true))
         assertEquals("15.2", UnitConverterUtil.filterDecimal("-15.2", 1, allowNegative = false))
+        assertEquals("12.5", UnitConverterUtil.filterDecimal("12,5", 2))
+        assertEquals("-15.2", UnitConverterUtil.filterDecimal(" -15,25 ", 1, allowNegative = true))
+        assertEquals("1.23", UnitConverterUtil.filterDecimal("1,234,5", 2))
+        assertEquals("4.75", UnitConverterUtil.filterDecimal(" -4,75 ", 2, allowNegative = false))
     }
 
     @Test
