@@ -1,4 +1,5 @@
 import BallisticSpecClients
+@testable import BallisticSpecTargetFeature
 import ComposableArchitecture
 import XCTest
 
