@@ -2,6 +2,14 @@
 <resources>
 
     <style name="Theme.BallisticSpec" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">@color/surface_dark</item>
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:windowAnimationStyle">@style/BallisticSpecNoAnimation</item>
+    </style>
+
+    <style name="BallisticSpecNoAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@null</item>
+        <item name="android:activityOpenExitAnimation">@null</item>
+        <item name="android:activityCloseEnterAnimation">@null</item>
+        <item name="android:activityCloseExitAnimation">@null</item>
     </style>
 </resources>

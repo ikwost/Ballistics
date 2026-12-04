@@ -141,6 +141,8 @@ sealed interface SniperUiAction {
     data class UpdateMovingTarget(val speedMps: Float, val headingDegrees: Float) : SniperUiAction
     data class UpdateScopeMagnification(val magnification: Float) : SniperUiAction
     data class ToggleSensorLock(val locked: Boolean) : SniperUiAction
+    data object StartSensorStreaming : SniperUiAction
+    data object StopSensorStreaming : SniperUiAction
     data object FetchOnlineWeather : SniperUiAction
     data object DismissWeatherError : SniperUiAction
     data class UpdateManualPressure(val hpa: Float) : SniperUiAction

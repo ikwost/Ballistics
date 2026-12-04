@@ -10,6 +10,7 @@ import com.eli.ballisticspec.core.model.WindBracket
 import com.eli.ballisticspec.domain.util.SniperBallisticsSolver
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 
 internal fun SniperViewModel.handleEnvironmentAction(action: SniperUiAction): Boolean {
     when (action) {
@@ -82,6 +83,8 @@ internal fun SniperViewModel.handleEnvironmentAction(action: SniperUiAction): Bo
             return true
         }
         is SniperUiAction.ToggleSensorLock -> { _uiState.update { it.copy(isSensorLocked = action.locked) }; return true }
+        is SniperUiAction.StartSensorStreaming -> { startSensorStreaming(); return true }
+        is SniperUiAction.StopSensorStreaming -> { stopSensorStreaming(); return true }
         is SniperUiAction.FetchOnlineWeather -> { fetchOnlineWeather(); return true }
         is SniperUiAction.DismissWeatherError -> { _uiState.update { it.copy(weatherErrorMessage = null) }; return true }
         is SniperUiAction.UpdateManualPressure -> {
@@ -321,3 +324,86 @@ internal fun SniperViewModel.hasSameCalculationInputs(current: SniperUiState, re
             now.windSpeedMps == then.windSpeedMps
     }
 }
+
+internal fun SniperViewModel.startSensorStreaming() {
+    if (sensorCollectionJob?.isActive == true) return
+    var lastPressure = 0f
+    var lastPitch = 0f
+    var lastRoll = 0f
+    var lastAzimuth = 0f
+
+    sensorCollectionJob = viewModelScope.launch {
+        deviceSensorRepository.observeSensors().collect { sensorSnapshot ->
+            if (!_uiState.value.isSensorLocked) {
+                val newPitch = sensorSnapshot.pitchInclineDegrees
+                val newRoll = sensorSnapshot.rollCantDegrees
+                val newAzimuth = sensorSnapshot.azimuthHeadingDegrees
+                if (!newPitch.isFinite() || !newRoll.isFinite() || !newAzimuth.isFinite()) return@collect
+                val newPressure = sensorSnapshot.stationPressureHpa ?: lastPressure
+
+                val hasSignificantDelta = abs(newPitch - lastPitch) > 0.4f ||
+                    angularDeltaDegrees(newRoll, lastRoll) > 0.4f ||
+                    angularDeltaDegrees(newAzimuth, lastAzimuth) > 1.5f ||
+                    abs(newPressure - lastPressure) > 0.4f
+
+                if (hasSignificantDelta) {
+                    lastPitch = newPitch
+                    lastRoll = newRoll
+                    lastAzimuth = newAzimuth
+                    lastPressure = newPressure
+
+                    _uiState.update { current ->
+                        val press = sensorSnapshot.stationPressureHpa
+                        val updatedAtmosphere = if (press != null) {
+                            SniperBallisticsSolver.computeAtmosphere(
+                                stationPressureHpa = press,
+                                temperatureCelsius = current.atmosphere.temperatureCelsius,
+                                relativeHumidityPercent = current.atmosphere.relativeHumidityPercent
+                            )
+                        } else current.atmosphere
+
+                        val updatedTarget = current.targetInput.copy(
+                            lookAngleDegrees = newPitch,
+                            cantAngleDegrees = newRoll,
+                            azimuthHeadingDegrees = newAzimuth
+                        )
+
+                        current.copy(
+                            atmosphere = updatedAtmosphere,
+                            pressureProvenance = if (press != null) DataProvenance.PHONE_SENSOR else current.pressureProvenance,
+                            targetInput = updatedTarget,
+                            isBarometerAvailable = sensorSnapshot.isBarometerAvailable,
+                            isOrientationAvailable = sensorSnapshot.isOrientationAvailable
+                        )
+                    }
+                    if (_uiState.value.isWindDirectionLocked || _uiState.value.windReferenceMode == WindReferenceMode.COMPASS_NORTH) {
+                        updateRelativeWindAndAerodynamicJump(isMotionUpdate = true)
+                    } else {
+                        recalculateSolution(isMotionUpdate = true)
+                    }
+                }
+            } else {
+                _uiState.update { current ->
+                    if (current.isBarometerAvailable != sensorSnapshot.isBarometerAvailable ||
+                        current.isOrientationAvailable != sensorSnapshot.isOrientationAvailable
+                    ) {
+                        current.copy(
+                            isBarometerAvailable = sensorSnapshot.isBarometerAvailable,
+                            isOrientationAvailable = sensorSnapshot.isOrientationAvailable
+                        )
+                    } else {
+                        current
+                    }
+                }
+            }
+        }
+    }
+}
+
+internal fun SniperViewModel.stopSensorStreaming() {
+    sensorCollectionJob?.cancel()
+    sensorCollectionJob = null
+}
+
+private fun angularDeltaDegrees(a: Float, b: Float): Float =
+    abs(((a - b + 540f) % 360f + 360f) % 360f - 180f)

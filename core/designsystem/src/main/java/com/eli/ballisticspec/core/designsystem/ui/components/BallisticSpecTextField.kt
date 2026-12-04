@@ -52,18 +52,14 @@ class UnitSuffixVisualTransformation(private val unit: String) : VisualTransform
         }
         val prefixSpace = if (unit.startsWith(" ") || unit.startsWith("\"") || unit.startsWith("°") || unit.startsWith("'")) "" else " "
         val transformed = AnnotatedString(text.text + prefixSpace + unit)
-
-        val offsetMapping = object : OffsetMapping {
-            override fun originalToTransformed(offset: Int): Int {
-                return offset.coerceIn(0, text.length)
-            }
-
-            override fun transformedToOriginal(offset: Int): Int {
-                return offset.coerceIn(0, text.length)
-            }
-        }
-        return TransformedText(transformed, offsetMapping)
+        return TransformedText(transformed, SuffixOffsetMapping(text.length))
     }
+}
+
+private class SuffixOffsetMapping(private val textLength: Int) : OffsetMapping {
+    override fun originalToTransformed(offset: Int): Int = offset.coerceIn(0, textLength)
+
+    override fun transformedToOriginal(offset: Int): Int = offset.coerceIn(0, textLength)
 }
 
 /**

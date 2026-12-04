@@ -1,6 +1,5 @@
 package com.eli.ballisticspec.ui.target.components
 
-import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FastOutLinearInEasing
@@ -77,6 +76,8 @@ import com.eli.ballisticspec.core.model.ShotGroup
 import com.eli.ballisticspec.core.model.ShotGroupResult
 import com.eli.ballisticspec.core.model.TargetCalibration
 import com.eli.ballisticspec.core.model.TurretIncrement
+import com.eli.ballisticspec.core.ui.AppSnackbar
+import com.eli.ballisticspec.core.ui.LocalAppSnackbarManager
 import com.eli.ballisticspec.core.ui.mapper.displayName
 import java.util.Locale
 
@@ -113,6 +114,7 @@ fun TargetGroupStatsCard(
 
     val haptic = LocalHapticFeedback.current
     val context = LocalContext.current
+    val appSnackbarManager = LocalAppSnackbarManager.current
     val clipboardManager = LocalClipboardManager.current
 
     BallisticSpecCard(
@@ -307,7 +309,7 @@ fun TargetGroupStatsCard(
                                         }
                                     )
                                     clipboardManager.setText(AnnotatedString(summary))
-                                    Toast.makeText(context, context.getString(R.string.msg_adjustments_copied), Toast.LENGTH_SHORT).show()
+                                    appSnackbarManager.showMessage(AppSnackbar.Target.AdjustmentsCopied)
                                 },
                                 modifier = Modifier.weight(1f),
                                 shape = RoundedCornerShape(10.dp)

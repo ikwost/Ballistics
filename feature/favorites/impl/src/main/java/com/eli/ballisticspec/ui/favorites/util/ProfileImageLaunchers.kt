@@ -3,7 +3,6 @@ package com.eli.ballisticspec.ui.favorites.util
 import android.Manifest
 import android.content.pm.PackageManager
 import android.net.Uri
-import android.widget.Toast
 import androidx.core.net.toUri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -15,8 +14,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
-import com.eli.ballisticspec.core.common.R
+import com.eli.ballisticspec.core.ui.AppSnackbar
+import com.eli.ballisticspec.core.ui.LocalAppSnackbarManager
 import com.eli.ballisticspec.core.ui.rememberImageAcquisitionRepository
 import com.eli.ballisticspec.domain.repository.ImageAcquisitionRepository
 import com.eli.ballisticspec.ui.favorites.AddEditProfileUiAction
@@ -32,7 +31,7 @@ fun rememberProfileImageLaunchers(
     onAction: (AddEditProfileUiAction) -> Unit
 ): ProfileImageLaunchersHolder {
     val context = LocalContext.current
-    val cameraPermissionRequiredMsg = stringResource(R.string.camera_permission_required)
+    val appSnackbarManager = LocalAppSnackbarManager.current
     val scope = rememberCoroutineScope()
     val imageAcquisitionRepository = rememberImageAcquisitionRepository()
     var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
@@ -78,11 +77,7 @@ fun rememberProfileImageLaunchers(
                 cameraLauncher.launch(captureUriString.toUri())
             }
         } catch (_: Exception) {
-            Toast.makeText(
-                context,
-                cameraPermissionRequiredMsg,
-                Toast.LENGTH_SHORT
-            ).show()
+            appSnackbarManager.showMessage(AppSnackbar.Favorites.CameraPermissionRequired)
         }
     }
 
@@ -92,11 +87,7 @@ fun rememberProfileImageLaunchers(
         if (isGranted) {
             launchCamera()
         } else {
-            Toast.makeText(
-                context,
-                cameraPermissionRequiredMsg,
-                Toast.LENGTH_SHORT
-            ).show()
+            appSnackbarManager.showMessage(AppSnackbar.Favorites.CameraPermissionRequired)
         }
     }
 
@@ -122,7 +113,7 @@ fun rememberProfileImageLaunchers(
         }
     }
 
-    return remember(cameraLauncher, galleryLauncher, fallbackGalleryLauncher) {
+    return remember(cameraLauncher, galleryLauncher, fallbackGalleryLauncher, appSnackbarManager) {
         ProfileImageLaunchersHolder(
             onTakeCameraPhoto = onTakeCameraPhoto,
             onPickGalleryPhoto = onPickGalleryPhoto

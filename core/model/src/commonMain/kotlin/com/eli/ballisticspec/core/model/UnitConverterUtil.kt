@@ -111,8 +111,9 @@ object UnitConverterUtil {
     }
 
     fun filterDecimal(input: String, maxDecimals: Int, allowNegative: Boolean = false): String {
-        val hasMinus = allowNegative && input.startsWith('-')
-        val clean = input.filter { it.isDigit() || it == '.' }
+        val normalized = input.trim().replace(',', '.')
+        val hasMinus = allowNegative && normalized.startsWith('-')
+        val clean = normalized.filter { it.isDigit() || it == '.' }
         val firstDotIndex = clean.indexOf('.')
         val result = if (firstDotIndex == -1) {
             clean.take(6)

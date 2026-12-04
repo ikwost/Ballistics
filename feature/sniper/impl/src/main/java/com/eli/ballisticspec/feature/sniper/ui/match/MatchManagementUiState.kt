@@ -1,10 +1,12 @@
 package com.eli.ballisticspec.feature.sniper.ui.match
 
 import android.graphics.Bitmap
+import androidx.compose.runtime.Immutable
 import com.eli.ballisticspec.core.model.SectorWithStages
 import com.eli.ballisticspec.core.model.TargetEntry
 import com.eli.ballisticspec.core.model.WindSpeedUnit
 
+@Immutable
 data class MatchManagementUiState(
     val sectors: List<SectorWithStages> = emptyList(),
     val selectedSectorId: String? = null,

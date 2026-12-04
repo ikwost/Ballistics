@@ -147,6 +147,11 @@ sealed interface AppSnackbar {
             resId = R.string.camera_permission_required,
             visualType = SnackbarVisualType.WARNING
         ), Target
+
+        data object AdjustmentsCopied : UiSnackbar(
+            resId = R.string.msg_adjustments_copied,
+            visualType = SnackbarVisualType.SUCCESS
+        ), Target
     }
 
     // 🎯 Ballistics Feature

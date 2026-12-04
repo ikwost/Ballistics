@@ -736,6 +736,7 @@ class SniperAsyncPublicationTest {
             simulateWezHitProbabilityUseCase = simulate,
             blePeripheralRepository = ble
         )
+        localVm.onAction(SniperUiAction.StartSensorStreaming)
         runCurrent()
         advanceTimeBy(30)
         runCurrent()
