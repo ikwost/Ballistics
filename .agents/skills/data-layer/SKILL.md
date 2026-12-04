@@ -31,6 +31,7 @@ Read the [OKF contract](../../../docs/architecture/data-layer.md) and [agent wor
 - Use the Android writer's atomic transform for appearance-only updates to the full record. The independent portable v1 store uses the caller's lifetime, preserves unknown v1 fields and rejects writes to unreadable or unsupported files.
 - Never reinterpret stored yards/inches/grains/legacy velocity values as SI (APP-03).
 - `AddEditProfileViewModel` never deletes local image files on Save, replacement/removal, Discard, or Reset: URI strings do not prove exclusive ownership, and `TargetHistoryEntity` or sibling `UserProfile` records may share them; see [data layer contract](../../../docs/architecture/data-layer.md).
+- On iOS (`app/shared/src/iosMain/...` and `BallisticSpecSharedBridge`), keep `TargetDatabase` and `user_settings.json` in `Application Support` under standard OS backup, and apply `NSURLIsExcludedFromBackupKey = true` to scratch photo/camera caches (`IosImageAdapters.kt`) and perspective scans (`AppleScannerAndAudioDrivers.swift`).
 - Inspect devices with `query_db.ps1` (consistent backup or `-Snapshot`), never a copied live database file.
 
 ## Checklist: database version bump
