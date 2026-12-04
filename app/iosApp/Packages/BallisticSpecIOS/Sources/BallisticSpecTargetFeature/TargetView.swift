@@ -224,7 +224,7 @@ public struct TargetView: View {
                         store.send(.modeSelected(mode))
                     }
                     .buttonStyle(.borderedProminent)
-                    .tint(store.mode == mode ? theme.primary.swiftUIColor : theme.surfaceVariant.swiftUIColor)
+                    .tint(store.mode == mode ? theme.primary.swiftUIColor : theme.surfaceContainer.swiftUIColor)
                 }
             }
         }
@@ -354,23 +354,7 @@ public struct TargetView: View {
             }
 
             if let coachKey = res.stringing.coachLocalizationKey {
-                let isMetric = store.calibration.scaleUnit == .centimeters
-                let hVal = isMetric ? res.horizontalSpreadInches * 2.54 : res.horizontalSpreadInches
-                let vVal = isMetric ? res.verticalSpreadInches * 2.54 : res.verticalSpreadInches
-                let suffix = store.calibration.scaleUnit.symbol
-                let hStr = "\(formatDouble(Double(hVal))) \(suffix)"
-                let vStr = "\(formatDouble(Double(vVal))) \(suffix)"
-                let coachText: String
-                switch res.stringing {
-                case .verticalStringing:
-                    coachText = BallisticLocalization.format(key: coachKey, locale: locale, arguments: [vStr as NSString, hStr as NSString])
-                case .horizontalStringing:
-                    coachText = BallisticLocalization.format(key: coachKey, locale: locale, arguments: [hStr as NSString, vStr as NSString])
-                case .uniform:
-                    coachText = BallisticLocalization.resolve(key: coachKey, locale: locale)
-                case .none:
-                    coachText = ""
-                }
+                let coachText = coachMessage(for: res, coachKey: coachKey)
                 if !coachText.isEmpty {
                     Text(coachText)
                         .font(.caption)
@@ -478,6 +462,25 @@ public struct TargetView: View {
 
     private func formatDouble(_ v: Double) -> String {
         String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), v)
+    }
+
+    private func coachMessage(for res: TargetShotGroupResultSnapshot, coachKey: String) -> String {
+        let isMetric = store.calibration.scaleUnit == .centimeters
+        let hVal = isMetric ? res.horizontalSpreadInches * 2.54 : res.horizontalSpreadInches
+        let vVal = isMetric ? res.verticalSpreadInches * 2.54 : res.verticalSpreadInches
+        let suffix = store.calibration.scaleUnit.symbol
+        let hStr = "\(formatDouble(Double(hVal))) \(suffix)"
+        let vStr = "\(formatDouble(Double(vVal))) \(suffix)"
+        switch res.stringing {
+        case .verticalStringing:
+            return BallisticLocalization.format(key: coachKey, locale: locale, arguments: [vStr as NSString, hStr as NSString])
+        case .horizontalStringing:
+            return BallisticLocalization.format(key: coachKey, locale: locale, arguments: [hStr as NSString, vStr as NSString])
+        case .uniform:
+            return BallisticLocalization.resolve(key: coachKey, locale: locale)
+        case .none:
+            return ""
+        }
     }
 }
 

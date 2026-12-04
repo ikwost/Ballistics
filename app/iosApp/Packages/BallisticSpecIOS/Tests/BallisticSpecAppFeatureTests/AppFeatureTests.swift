@@ -285,6 +285,8 @@ final class AppFeatureTests: XCTestCase {
             initialState: AppFeature.State(selectedDestination: .shotTimer)
         ) {
             AppFeature()
+        } withDependencies: {
+            $0.hitFactorClient = .previewValue
         }
 
         let payload = HitFactorHandoffPayload(
