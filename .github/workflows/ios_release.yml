@@ -135,7 +135,13 @@ jobs:
           plutil -lint "$PLIST"
           /usr/libexec/PlistBuddy -c "Print :UIBackgroundModes:0" "$PLIST" | grep -qx "audio"
           /usr/libexec/PlistBuddy -c "Print :CFBundleURLTypes:0:CFBundleURLSchemes:0" "$PLIST" | grep -qx "app"
-          /usr/libexec/PlistBuddy -c "Print :CFBundleIconName" "$PLIST" | grep -qx "AppIcon"
+          ICON_NAME="$(/usr/libexec/PlistBuddy -c "Print :CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName" "$PLIST" 2>/dev/null || /usr/libexec/PlistBuddy -c "Print :CFBundleIconName" "$PLIST" 2>/dev/null || true)"
+          if [ "$ICON_NAME" != "AppIcon" ]; then
+            echo "Expected AppIcon in Info.plist; got '$ICON_NAME'. Full Info.plist:" >&2
+            plutil -p "$PLIST" >&2
+            exit 1
+          fi
+          xcrun --sdk iphoneos assetutil --info "$APP_DIR/Assets.car" | grep -q '"AppIcon"'
 
       - name: Export and upload TestFlight IPA (guarded by App Store Connect secrets)
         if: startsWith(github.ref, 'refs/tags/ios-v') || (github.event_name == 'workflow_dispatch' && inputs.upload_testflight == true)
