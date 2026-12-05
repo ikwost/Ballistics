@@ -23,45 +23,30 @@ on:
       - 'feature/*/domain/**'
       - 'feature/settings/presentation/**'
       - 'build-logic/**'
+      - 'core/common/src/main/res/values*/strings.xml'
       - 'gradle/libs.versions.toml'
+      - 'gradle/wrapper/**'
+      - 'gradlew'
+      - 'gradle/gradle-daemon-jvm.properties'
       - 'gradle.properties'
       - 'settings.gradle.kts'
       - 'build.gradle.kts'
+      - 'scripts/agent/common.ps1'
       - 'scripts/agent/verify_module_boundaries.ps1'
       - 'scripts/agent/module_boundaries.init.gradle'
       - 'scripts/agent/sync_ios_strings.py'
-      - 'scripts/agent/verify_ios_strings.ps1'
       - '.github/workflows/ios_ci.yml'
   push:
     branches: [master]
     paths:
-      - 'app/iosApp/**'
-      - 'app/shared/**'
-      - 'core/model/**'
-      - 'core/units/**'
-      - 'core/ballistics-math/**'
-      - 'core/domain/**'
-      - 'core/database/**'
-      - 'core/network/**'
-      - 'core/hardware-ports/**'
-      - 'core/localization/**'
-      - 'core/preferences-*/**'
-      - 'feature/*/domain/**'
-      - 'feature/settings/presentation/**'
-      - 'build-logic/**'
       - 'gradle/libs.versions.toml'
-      - 'gradle.properties'
-      - 'settings.gradle.kts'
-      - 'build.gradle.kts'
-      - 'scripts/agent/verify_module_boundaries.ps1'
-      - 'scripts/agent/module_boundaries.init.gradle'
-      - 'scripts/agent/sync_ios_strings.py'
-      - 'scripts/agent/verify_ios_strings.ps1'
+      - 'gradle/wrapper/gradle-wrapper.properties'
+      - 'app/iosApp/Packages/BallisticSpecIOS/Package.swift'
       - '.github/workflows/ios_ci.yml'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   ios-gate:
@@ -102,6 +87,39 @@ jobs:
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
           cache-cleanup: on-success
+
+      - name: Resolve Kotlin version for konan cache
+        id: kotlin
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import pathlib, re, sys
+          in_versions = False
+          ver = ""
+          for raw in pathlib.Path("gradle/libs.versions.toml").read_text(encoding="utf-8").splitlines():
+              line = raw.strip()
+              if not line or line.startswith("#"):
+                  continue
+              if line.startswith("["):
+                  in_versions = (line == "[versions]" or line.startswith("[versions]"))
+                  continue
+              if in_versions:
+                  m = re.match(r'^kotlin\s*=\s*(?:"([^"]+)"|\'([^\']+)\')(?:\s*#.*)?$', line)
+                  if m:
+                      ver = m.group(1) or m.group(2)
+                      break
+          if not ver or not re.fullmatch(r"[0-9A-Za-z._+-]+", ver):
+              print(f"FAIL: could not resolve valid kotlin version from libs.versions.toml (got {ver!r})", file=sys.stderr)
+              sys.exit(1)
+          print(f"version={ver}")
+          PY
+
+      - name: Cache Kotlin/Native konan distribution
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.konan
+          key: ${{ runner.os }}-konan-${{ steps.kotlin.outputs.version }}-iosSimulatorArm64
 
       - name: Verify module boundaries (including Apple graphs)
         shell: pwsh
@@ -145,7 +163,7 @@ jobs:
         run: |
           set -euo pipefail
           if ! command -v xcodegen >/dev/null 2>&1; then
-            brew install xcodegen
+            HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 brew install xcodegen
           fi
           cd app/iosApp
           xcodegen generate

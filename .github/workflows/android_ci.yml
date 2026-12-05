@@ -13,7 +13,7 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   android-gate:
@@ -43,7 +43,7 @@ jobs:
             echo "Skipping heavy Android CI on draft PR; runs automatically when marked ready for review."
             exit 0
           fi
-          PATTERN='^(app/|core/|feature/|shared/|packages/|build-logic/|build\.gradle\.kts$|settings\.gradle\.kts$|gradle\.properties$|gradle/|gradlew$|scripts/agent/(common|run_test|verify_ci_host_reports|verify_module_boundaries)\.ps1$|scripts/agent/(module_boundaries|test_reports)\.init\.gradle$|\.github/workflows/android_ci\.yml$)'
+          PATTERN='^(app/(androidApp|shared)/|core/|feature/|shared/|packages/|build-logic/|build\.gradle\.kts$|settings\.gradle\.kts$|gradle\.properties$|gradle/|gradlew$|scripts/agent/(common|run_test|verify_ci_host_reports|verify_module_boundaries)\.ps1$|scripts/agent/(module_boundaries|test_reports)\.init\.gradle$|\.github/workflows/android_ci\.yml$)'
           if [ "$EVENT_NAME" = "pull_request" ]; then
             DIFF_BASE="HEAD^1"
           elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
