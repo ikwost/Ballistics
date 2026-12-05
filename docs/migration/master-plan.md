@@ -84,7 +84,7 @@ Every PR across Phases P0a–P5 must preserve these repository invariants:
 2. **Module Boundaries:** Production `:feature:*:impl` modules never import `com.eli.ballisticspec.data.*` or depend on `:core:data`, `:core:database`, `:core:network`, or `:core:preferences-data` ([verify_module_boundaries.ps1](../../scripts/agent/verify_module_boundaries.ps1)).
 3. **Numeric & Unit Parity:** Canonical storage units (`yards`, `inches`, `grains`, legacy velocity tags) and `Locale.US` numeric formatting rules in `:core:units` remain intact ([unit-system.md](../architecture/unit-system.md)).
 4. **Truthful Verification Reporting:** On Windows/Linux hosts, report iOS `.klib` cross-compilation results separately from `NOT_RUN` framework linking, Xcode builds, and simulator/device runtime. Never extrapolate Android host test passes to iOS runtime.
-5. **Repository Delivery Flow:** Dedicated branch off `origin/master`, `& ./scripts/agent/verify_docs.ps1`, `doc-drift-audit` Stage A/B ([SKILL.md](../../.agents/skills/doc-drift-audit/SKILL.md)), updated `.github/change-selection.json` validated with `check_change_selection.py`, commit, push, and PR against `master`.
+5. **Repository Delivery Flow:** Dedicated branch off `origin/master`, `& ./scripts/agent/verify_local.ps1` / `verify_docs.ps1`, and commit locally; before user-requested push/PR against `master`, run `doc-drift-audit` Stage A/B ([SKILL.md](../../.agents/skills/doc-drift-audit/SKILL.md)) and update `.github/change-selection.json` validated with `check_change_selection.py`.
 
 ## 7. Cross-Phase Risk Register
 

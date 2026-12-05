@@ -17,7 +17,9 @@ try {
     $node=Get-Command node -ErrorAction SilentlyContinue
     if (-not $node) { throw 'Node required for hermetic actual-HTML exercise regression; no dependencies are installed' }
     Push-Location $root
-    try { & $node.Source (Join-Path $PSScriptRoot 'test_html_exercise.cjs') } finally { Pop-Location }
+    $prevEa = $ErrorActionPreference
+    try { $ErrorActionPreference = 'Continue'; & $node.Source (Join-Path $PSScriptRoot 'test_html_exercise.cjs') }
+    finally { $ErrorActionPreference = $prevEa; Pop-Location }
     Assert-AgentCheck ($LASTEXITCODE -eq 0) 'Actual illustrative HTML exercise regressions pass'
     & (Join-Path $PSScriptRoot 'test_document_targets.ps1')
     Assert-AgentCheck ($LASTEXITCODE -eq 0) 'Independent local-link resolver regressions pass'
@@ -423,27 +425,154 @@ try {
     $git=Get-Command git -ErrorAction SilentlyContinue
     $gitExe=if ($git) { $git.Source } elseif ($env:OS -eq 'Windows_NT') { 'C:/Program Files/Git/cmd/git.exe' } else { '' }
     if (-not $gitExe -or -not (Test-Path $gitExe)) { throw 'Git required for isolated hook tests' }
-    $repo=Join-Path $scratch 'repo'; $null=New-Item -ItemType Directory -Path $repo
-    & $gitExe -C $repo init -q
-    if ($LASTEXITCODE -ne 0) { throw 'Fixture git init failed' }
-    $null=& (Join-Path $PSScriptRoot 'setup_hooks.ps1') -Root $repo 6>$null
-    Assert-AgentCheck ($LASTEXITCODE -eq 0 -and (Test-Path (Join-Path $repo '.git/hooks/pre-commit'))) 'Hook installs in normal repo'
-    $custom=Join-Path $repo 'custom-hooks'; $null=New-Item -ItemType Directory -Path $custom
-    & $gitExe -C $repo config core.hooksPath custom-hooks
-    $null=& (Join-Path $PSScriptRoot 'setup_hooks.ps1') -Root $repo 6>$null
-    $hook=Join-Path $custom 'pre-commit'
-    Assert-AgentCheck ($LASTEXITCODE -eq 0 -and (Test-Path $hook)) 'Hook honors configured path'
-    Write-AgentText $hook 'existing-user-hook'
-    $null=& (Join-Path $PSScriptRoot 'setup_hooks.ps1') -Root $repo 6>$null
-    Assert-AgentCheck ($LASTEXITCODE -ne 0 -and (Read-AgentText $hook) -ceq 'existing-user-hook') 'User hook is never overwritten'
-    $gitfile=Join-Path $scratch 'gitfile'; $null=New-Item -ItemType Directory -Path $gitfile
-    Write-AgentText (Join-Path $gitfile '.git') ('gitdir: '+(Join-Path $repo '.git').Replace('\','/')+"`n")
-    & $gitExe -C $repo config --unset core.hooksPath
-    $null=& (Join-Path $PSScriptRoot 'setup_hooks.ps1') -Root $gitfile 6>$null
-    Assert-AgentCheck ($LASTEXITCODE -eq 0) 'Git-file checkout resolves existing common hook'
-    if ($env:OS -ne 'Windows_NT') {
-        & test -x (Join-Path $repo '.git/hooks/pre-commit')
-        Assert-AgentCheck ($LASTEXITCODE -eq 0) 'Unix hook is executable'
+    Invoke-WithScrubbedGitEnv -Action {
+        $prevEa = $ErrorActionPreference
+        $repo=Join-Path $scratch 'repo'; $null=New-Item -ItemType Directory -Path $repo
+        try {
+            $ErrorActionPreference = 'Continue'
+            & $gitExe -C $repo init -q 2>$null
+            if ($LASTEXITCODE -ne 0) { throw 'Fixture git init failed' }
+        } finally { $ErrorActionPreference = $prevEa }
+        $null=& (Join-Path $PSScriptRoot 'setup_hooks.ps1') -Root $repo 6>$null
+        Assert-AgentCheck ($LASTEXITCODE -eq 0 -and (Test-Path (Join-Path $repo '.git/hooks/pre-commit')) -and (Test-Path (Join-Path $repo '.git/hooks/pre-push'))) 'Both pre-commit and pre-push hooks install in normal repo'
+        $null=& (Join-Path $PSScriptRoot 'setup_hooks.ps1') -Root $repo 6>$null
+        Assert-AgentCheck ($LASTEXITCODE -eq 0) 'Hook installation is idempotent'
+
+        $custom=Join-Path $repo 'custom-hooks'; $null=New-Item -ItemType Directory -Path $custom
+        try { $ErrorActionPreference = 'Continue'; & $gitExe -C $repo config core.hooksPath custom-hooks 2>$null } finally { $ErrorActionPreference = $prevEa }
+        $null=& (Join-Path $PSScriptRoot 'setup_hooks.ps1') -Root $repo 6>$null
+        $hook=Join-Path $custom 'pre-commit'
+        $ppHook=Join-Path $custom 'pre-push'
+        Assert-AgentCheck ($LASTEXITCODE -eq 0 -and (Test-Path $hook) -and (Test-Path $ppHook)) 'Hooks honor configured path'
+
+        # Verify legacy v2 pre-commit + stock Git LFS v3.7.1 pre-push upgrade cleanly
+        Write-AgentText $hook ("#!/bin/sh`n# BallisticSpec documentation gate v2`nif command -v pwsh >/dev/null 2>&1; then`n    exec pwsh -NoProfile -File ./scripts/agent/verify_docs.ps1`nelif command -v powershell.exe >/dev/null 2>&1; then`n    exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/agent/verify_docs.ps1`nelse`n    echo `"PowerShell is required for the documentation hook.`" >&2`n    exit 1`nfi`n")
+        Write-AgentText $ppHook ("#!/bin/sh`ncommand -v git-lfs >/dev/null 2>&1 || { printf >&2 `"\n%s\n\n`" `"msg`"; exit 2; }`ngit lfs pre-push `"`$@`"`n")
+        $null=& (Join-Path $PSScriptRoot 'setup_hooks.ps1') -Root $repo 6>$null
+        Assert-AgentCheck ($LASTEXITCODE -eq 0 -and (Read-AgentText $hook).Contains('verify_local.ps1') -and (Read-AgentText $ppHook).Contains('verify_local.ps1')) 'Legacy pre-commit and stock Git LFS pre-push upgrade cleanly'
+
+        # Atomic preservation: custom pre-commit prevents overwriting pre-push too
+        Write-AgentText $hook 'existing-user-hook'
+        Write-AgentText $ppHook ("#!/bin/sh`ngit lfs pre-push `"`$@`"`n")
+        $null=& (Join-Path $PSScriptRoot 'setup_hooks.ps1') -Root $repo 6>$null
+        Assert-AgentCheck ($LASTEXITCODE -ne 0 -and (Read-AgentText $hook) -ceq 'existing-user-hook' -and (Read-AgentText $ppHook).Contains('git lfs pre-push')) 'User hook is never overwritten and partial upgrades are atomic'
+
+        $gitfile=Join-Path $scratch 'gitfile'; $null=New-Item -ItemType Directory -Path $gitfile
+        Write-AgentText (Join-Path $gitfile '.git') ('gitdir: '+(Join-Path $repo '.git').Replace('\','/')+"`n")
+        try { $ErrorActionPreference = 'Continue'; & $gitExe -C $repo config --unset core.hooksPath 2>$null } finally { $ErrorActionPreference = $prevEa }
+        $null=& (Join-Path $PSScriptRoot 'setup_hooks.ps1') -Root $gitfile 6>$null
+        Assert-AgentCheck ($LASTEXITCODE -eq 0) 'Git-file checkout resolves existing common hook'
+        if ($env:OS -ne 'Windows_NT') {
+            & test -x (Join-Path $repo '.git/hooks/pre-commit')
+            Assert-AgentCheck ($LASTEXITCODE -eq 0) 'Unix pre-commit hook is executable'
+            & test -x (Join-Path $repo '.git/hooks/pre-push')
+            Assert-AgentCheck ($LASTEXITCODE -eq 0) 'Unix pre-push hook is executable'
+        }
+
+        # Smoke test pre-push shell logic if POSIX sh is available
+        $shCmd = Get-Command sh -ErrorAction SilentlyContinue
+        if (-not $shCmd -and $env:OS -eq 'Windows_NT' -and (Test-Path 'C:/Program Files/Git/bin/sh.exe')) {
+            $shCmd = Get-Item 'C:/Program Files/Git/bin/sh.exe'
+        }
+        if ($shCmd) {
+            $ppBare = Join-Path $scratch 'pp-bare.git'
+            $ppRepo = Join-Path $scratch 'pp-smoke'
+            $null = New-Item -ItemType Directory -Path (Join-Path $ppRepo 'scripts/agent') -Force
+            Write-AgentText (Join-Path $ppRepo 'scripts/agent/verify_docs.ps1') "exit 0`n"
+            Write-AgentText (Join-Path $ppRepo 'scripts/agent/verify_local.ps1') "Set-Content -LiteralPath (Join-Path `$PSScriptRoot '../../vl-args.txt') -Value (`$args -join ' '); exit 0`n"
+            try {
+                $ErrorActionPreference = 'Continue'
+                & $gitExe init --bare -q $ppBare 2>$null
+                & $gitExe -C $ppRepo init -q 2>$null
+                & $gitExe -C $ppRepo config user.email test@example.invalid 2>$null
+                & $gitExe -C $ppRepo config user.name Test 2>$null
+                & $gitExe -C $ppRepo remote add origin $ppBare 2>$null
+                & $gitExe -C $ppRepo add scripts/agent/verify_docs.ps1 scripts/agent/verify_local.ps1 2>$null
+                & $gitExe -C $ppRepo commit -q -m init 2>$null
+                $headSha = (& $gitExe -C $ppRepo rev-parse HEAD 2>$null | Out-String).Trim()
+            } finally { $ErrorActionPreference = $prevEa }
+            $null = & (Join-Path $PSScriptRoot 'setup_hooks.ps1') -Root $ppRepo 6>$null
+            $ppScript = Join-Path $ppRepo '.git/hooks/pre-push'
+            $shExe = if ($shCmd.Source) { $shCmd.Source } else { $shCmd.FullName }
+            $prevTerm = [System.Environment]::GetEnvironmentVariable('GIT_TERMINAL_PROMPT', 'Process')
+            $prevGcm = [System.Environment]::GetEnvironmentVariable('GCM_INTERACTIVE', 'Process')
+            $vlArgsFile = Join-Path $ppRepo 'vl-args.txt'
+            Push-Location $ppRepo
+            try {
+                [System.Environment]::SetEnvironmentVariable('GIT_TERMINAL_PROMPT', '0', 'Process')
+                [System.Environment]::SetEnvironmentVariable('GCM_INTERACTIVE', 'never', 'Process')
+                $ErrorActionPreference = 'Continue'
+                $z40 = '0000000000000000000000000000000000000000'
+
+                "refs/heads/master $headSha refs/heads/master $z40" | & $shExe $ppScript origin $ppBare 2>$null
+                Assert-AgentCheck ($LASTEXITCODE -ne 0) 'pre-push shell hook blocks direct push to master'
+
+                Remove-Item -LiteralPath $vlArgsFile -ErrorAction SilentlyContinue
+                "refs/tags/v1.0 $headSha refs/tags/v1.0 $z40" | & $shExe $ppScript origin $ppBare 2>$null
+                Assert-AgentCheck ($LASTEXITCODE -eq 0 -and -not (Test-Path $vlArgsFile)) 'pre-push shell hook skips verify_local cleanly on pure tag push'
+
+                Remove-Item -LiteralPath $vlArgsFile -ErrorAction SilentlyContinue
+                "(delete) $z40 refs/heads/feat/old $headSha" | & $shExe $ppScript origin $ppBare 2>$null
+                Assert-AgentCheck ($LASTEXITCODE -eq 0 -and -not (Test-Path $vlArgsFile)) 'pre-push shell hook skips verify_local on branch delete'
+
+                "refs/heads/feat/x 1111111111111111111111111111111111111111 refs/heads/feat/x $z40" | & $shExe $ppScript origin $ppBare 2>$null
+                Assert-AgentCheck ($LASTEXITCODE -ne 0) 'pre-push shell hook rejects pushing non-HEAD commit'
+
+                Remove-Item -LiteralPath $vlArgsFile -ErrorAction SilentlyContinue
+                "refs/heads/wip/x $headSha refs/heads/wip/x $z40" | & $shExe $ppScript origin $ppBare 2>$null
+                $wipArgs = if (Test-Path $vlArgsFile) { (Read-AgentText $vlArgsFile).Trim() } else { '' }
+                Assert-AgentCheck ($LASTEXITCODE -eq 0 -and $wipArgs.Contains('-SkipChangeSelection') -and $wipArgs.Contains('-RemoteName origin')) 'pre-push shell hook passes -SkipChangeSelection on wip/* branch'
+
+                Remove-Item -LiteralPath $vlArgsFile -ErrorAction SilentlyContinue
+                "refs/heads/feat/x $headSha refs/heads/feat/x $z40" | & $shExe $ppScript origin $ppBare 2>$null
+                $featArgs = if (Test-Path $vlArgsFile) { (Read-AgentText $vlArgsFile).Trim() } else { '' }
+                Assert-AgentCheck ($LASTEXITCODE -eq 0 -and -not $featArgs.Contains('-SkipChangeSelection') -and $featArgs.Contains('-RemoteName origin')) 'pre-push shell hook runs full prepush on normal feature branch'
+            } finally {
+                [System.Environment]::SetEnvironmentVariable('GIT_TERMINAL_PROMPT', $prevTerm, 'Process')
+                [System.Environment]::SetEnvironmentVariable('GCM_INTERACTIVE', $prevGcm, 'Process')
+                $ErrorActionPreference = $prevEa
+                Pop-Location
+            }
+        }
+
+        # Hermetic verify_local.ps1 -Plan routing tests in isolated scratch repo
+        $vlRepo = Join-Path $scratch 'vl-plan'
+        $null = New-Item -ItemType Directory -Path (Join-Path $vlRepo 'scripts/agent'), (Join-Path $vlRepo 'docs'), (Join-Path $vlRepo 'gradle/wrapper'), (Join-Path $vlRepo 'feature/sniper/impl/src/main/java'), (Join-Path $vlRepo 'feature/sniper/impl/src/test/java'), (Join-Path $vlRepo 'core/model/src/commonMain/kotlin'), (Join-Path $vlRepo 'app/androidApp/src/main/java'), (Join-Path $vlRepo 'app/androidApp/src/androidTest/java'), (Join-Path $vlRepo 'app/iosApp') -Force
+        Write-AgentText (Join-Path $vlRepo 'settings.gradle.kts') "include(`":app:androidApp`", `":feature:sniper:impl`", `":core:model`")`n"
+        Write-AgentText (Join-Path $vlRepo 'feature/sniper/impl/build.gradle.kts') "plugins { id(`"bspec.android.library`") }`n"
+        Write-AgentText (Join-Path $vlRepo 'core/model/build.gradle.kts') "plugins { id(`"bspec.kmp.library`") }`n"
+        Write-AgentText (Join-Path $vlRepo 'app/androidApp/build.gradle.kts') "plugins { id(`"bspec.android.application`") }`n"
+        Write-AgentText (Join-Path $vlRepo 'README.md') "base`n"
+        try {
+            $ErrorActionPreference = 'Continue'
+            & $gitExe -C $vlRepo init -q 2>$null
+            & $gitExe -C $vlRepo config user.email test@example.invalid 2>$null
+            & $gitExe -C $vlRepo config user.name Test 2>$null
+            & $gitExe -C $vlRepo add -A 2>$null
+            & $gitExe -C $vlRepo commit -q -m base 2>$null
+            & $gitExe -C $vlRepo branch -f origin-base HEAD 2>$null
+            # 1) Fast mode docs + html + strings
+            Write-AgentText (Join-Path $vlRepo 'docs/a.md') "doc`n"
+            Write-AgentText (Join-Path $vlRepo 'app/iosApp/Foo.swift') "struct Foo {}`n"
+            & $gitExe -C $vlRepo add docs/a.md app/iosApp/Foo.swift 2>$null
+            $fastJson = (& (Join-Path $PSScriptRoot 'verify_local.ps1') -Mode fast -Root $vlRepo -Plan | Out-String) | ConvertFrom-Json
+            Assert-AgentCheck ($fastJson.Checks.VerifyDocs -and $fastJson.Checks.VerifyIosStatic -and -not $fastJson.Checks.VerifyStrings) 'verify_local -Mode fast routes docs and swift without false string runs'
+            # 2) Prepush Gradle wrapper escalation & --tests adjacency
+            Write-AgentText (Join-Path $vlRepo 'gradle/wrapper/gradle-wrapper.properties') "distributionUrl=x`n"
+            & $gitExe -C $vlRepo reset -q 2>$null
+            & $gitExe -C $vlRepo add gradle/wrapper/gradle-wrapper.properties 2>$null
+            & $gitExe -C $vlRepo commit -q -m gradle 2>$null
+            $escJson = (& (Join-Path $PSScriptRoot 'verify_local.ps1') -Mode prepush -BaseRef origin-base -Root $vlRepo -Plan | Out-String) | ConvertFrom-Json
+            $gArgs = @($escJson.GradleArgs)
+            $dataIdx = [array]::IndexOf($gArgs, ':core:data:testDebugUnitTest')
+            $appIdx = [array]::IndexOf($gArgs, ':app:androidApp:testDebugUnitTest')
+            Assert-AgentCheck ($dataIdx -ge 0 -and $gArgs[$dataIdx + 1] -eq '--tests' -and $appIdx -ge 0 -and $gArgs[$appIdx + 1] -eq '--tests') 'Escalated prepush keeps --tests contiguous right after test tasks'
+            # 3) HTML docs trigger test_agent_tools
+            Write-AgentText (Join-Path $vlRepo 'docs/interactive-guide.html') "<html></html>`n"
+            & $gitExe -C $vlRepo add docs/interactive-guide.html 2>$null
+            $htmlJson = (& (Join-Path $PSScriptRoot 'verify_local.ps1') -Mode prepush -BaseRef origin-base -Root $vlRepo -Plan | Out-String) | ConvertFrom-Json
+            Assert-AgentCheck ($htmlJson.Checks.HelperTests -eq $true) 'Prepush routes docs/*.html to test_agent_tools.ps1'
+        } finally { $ErrorActionPreference = $prevEa }
     }
     $dossier=Join-Path $scratch 'dossier.md'
     $null=& (Join-Path $PSScriptRoot 'generate_audit_dossier.ps1') -Output $dossier 6>$null
@@ -489,19 +618,34 @@ try {
     Assert-AgentCheck (((@(Test-AgentNativeDefinition 'doc-drift-auditor' ($validNative -replace 'model: inherit', 'model: gemini-4-hydrogen-high')) -join ' ') -match 'invalid model')) 'Unsupported raw model id is rejected'
     Assert-AgentCheck (((@(Test-AgentNativeDefinition 'doc-drift-auditor' ($validNative -replace "tools:\n  - read_file\n  - send_message", 'tools: read_file')) -join ' ') -match 'YAML list')) 'Scalar tools syntax is rejected'
     Assert-AgentCheck (((@(Test-AgentNativeDefinition 'doc-drift-auditor' ($validNative -replace '  - send_message', '  - edit_file')) -join ' ') -match 'disallowed tool')) 'Write tool in native agent tools list is rejected'
-    $pyRel = if ($env:OS -eq 'Windows_NT') { '.venv-docs/Scripts/python.exe' } else { '.venv-docs/bin/python' }
-    $pyExe = Join-Path $root $pyRel
-    if (-not (Test-Path -LiteralPath $pyExe -PathType Leaf)) {
-        $pyCmd = Get-Command python -ErrorAction SilentlyContinue
-        if (-not $pyCmd) { $pyCmd = Get-Command python3 -ErrorAction SilentlyContinue }
-        if ($pyCmd) { $pyExe = $pyCmd.Source }
+    # verify_strings.ps1 BOM, Vietnamese -cmatch non-FP, and deleted-placeholder checks
+    $strRoot = Join-Path $scratch 'res-checks'
+    $null = New-Item -ItemType Directory -Path (Join-Path $strRoot 'values'), (Join-Path $strRoot 'values-vi'), (Join-Path $strRoot 'values-he'), (Join-Path $strRoot 'values-iw'), (Join-Path $strRoot 'values-id'), (Join-Path $strRoot 'values-in'), (Join-Path $strRoot 'values-no'), (Join-Path $strRoot 'values-nb'), (Join-Path $strRoot 'values-fil'), (Join-Path $strRoot 'values-tl') -Force
+    Write-AgentText (Join-Path $strRoot 'values/strings.xml') "<resources><string name=`"greet`">Hello %1`$s</string></resources>`n"
+    foreach ($d in @('values-he','values-iw','values-id','values-in','values-no','values-nb','values-fil','values-tl')) {
+        Write-AgentText (Join-Path $strRoot "$d/strings.xml") "<resources><string name=`"greet`">Hi %1`$s</string></resources>`n"
     }
-    if (-not $pyExe -or -not (Test-Path -LiteralPath $pyExe -PathType Leaf)) { throw 'Python required for sync_ios_strings hermetic unit tests' }
+    Write-AgentText (Join-Path $strRoot 'values-vi/strings.xml') "<resources><string name=`"greet`">M\u00E3\u2026 %1`$s</string></resources>`n".Replace('\u00E3', [string][char]0x00E3).Replace('\u2026', [string][char]0x2026)
+    $null = & (Join-Path $PSScriptRoot 'verify_strings.ps1') -ResourceRoot $strRoot 6>$null
+    Assert-AgentCheck ($LASTEXITCODE -eq 0) 'verify_strings accepts valid Vietnamese accented words without mojibake false positive'
+    Write-AgentText (Join-Path $strRoot 'values-vi/strings.xml') "<resources><string name=`"greet`">Dropped placeholder</string></resources>`n"
+    $null = & (Join-Path $PSScriptRoot 'verify_strings.ps1') -ResourceRoot $strRoot 6>$null
+    Assert-AgentCheck ($LASTEXITCODE -ne 0) 'verify_strings catches translation that drops required placeholder'
+    $bomBytes = [byte[]]@(239, 187, 191) + [System.Text.UTF8Encoding]::new($false).GetBytes("<resources><string name=`"greet`">Hi %1`$s</string></resources>`n")
+    [System.IO.File]::WriteAllBytes((Join-Path $strRoot 'values-vi/strings.xml'), $bomBytes)
+    $null = & (Join-Path $PSScriptRoot 'verify_strings.ps1') -ResourceRoot $strRoot 6>$null
+    Assert-AgentCheck ($LASTEXITCODE -ne 0) 'verify_strings catches UTF-8 BOM in strings.xml'
+
+    $pyExe = Resolve-AgentPython -Root $root -MinVersion ([version]'3.10')
+    if (-not $pyExe -or -not (Test-Path -LiteralPath $pyExe -PathType Leaf)) { throw 'Python required for sync_ios_strings and verify_ios_static hermetic unit tests' }
     $ErrorActionPreference = 'Continue'
     & $pyExe -B (Join-Path $PSScriptRoot 'test_sync_ios_strings.py') *> $null
     $pyCode = $LASTEXITCODE
+    & $pyExe -B -m unittest (Join-Path $PSScriptRoot 'test_verify_ios_static.py') *> $null
+    $visPyCode = $LASTEXITCODE
     $ErrorActionPreference = 'Stop'
     Assert-AgentCheck ($pyCode -eq 0) 'Android-to-iOS String Catalog generator unit suite passes'
+    Assert-AgentCheck ($visPyCode -eq 0) 'Windows iOS static verifier unit suite passes'
 } catch { $failures.Add("Unexpected fixture error: $_") }
 finally {
     # Remove only the uniquely created fixture tree, after containment validation.

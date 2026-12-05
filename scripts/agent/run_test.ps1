@@ -6,10 +6,21 @@ param(
     [ValidateSet('unit','instrumentation','apple')][string]$Kind='unit',
     [string]$InitScript, [switch]$NoConfigurationCache,
     [string]$Device, [string]$EvidenceDirectory, [string[]]$ExpectedCase = @(),
-    [switch]$Plan, [switch]$q
+    [switch]$Plan, [switch]$q, [switch]$SummaryOnly
 )
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
+function Write-SummaryFailureDiagnostics([string[]]$Lines) {
+    if (-not $Lines -or $Lines.Count -eq 0) { return }
+    $matched = @($Lines | Where-Object { $_ -match '(?i)\b(?:FAIL|FAILURE|ERROR|Exception|AssertionError)\b|^e:\s|^\*\s+What went wrong:' } | Select-Object -First 40)
+    if ($matched.Count -gt 0) {
+        Write-Host '--- Diagnostic summary ---'
+        $matched | ForEach-Object { Write-Host $_ }
+    }
+    Write-Host '--- Log tail ---'
+    $Lines | Select-Object -Last 25 | ForEach-Object { Write-Host $_ }
+}
+$output = @()
 try {
     $root=Get-AgentRoot
     if ($PSCmdlet.ParameterSetName -eq 'BatchPlan') {
@@ -39,6 +50,7 @@ try {
         # A unique XML destination prevents another Test invocation from replacing this report.
         $arguments += @('--init-script',(Join-Path $PSScriptRoot 'test_reports.init.gradle'),
             "-PagentTestTask=$($spec.Task)", "-PagentTestXmlDirectory=$junit")
+        if ($arguments -notcontains '--no-configuration-cache') { $arguments += '--no-configuration-cache' }
         $reportPath = $junit
     }
     $launch=Get-AgentGradleInvocation $root $arguments
@@ -64,10 +76,14 @@ try {
     }
     Write-AgentText (Join-Path $attempt 'gradle.log') ($output -join [Environment]::NewLine)
     Write-AgentText (Join-Path $attempt 'exit.txt') ([string]$code)
-    $output | Write-Host
+    if (-not $SummaryOnly) { $output | Write-Host }
     Write-Host "Evidence: $attempt"
     if ($null -eq $code) { throw 'Gradle did not return an exit code' }
-    if ($code -ne 0) { Write-Host "FAIL: $TestClass ($Kind)"; exit $code }
+    if ($code -ne 0) {
+        if ($SummaryOnly) { Write-SummaryFailureDiagnostics $output }
+        Write-Host "FAIL: $TestClass ($Kind)"
+        exit $code
+    }
     $taskPattern = '(?m)^> Task ' + [regex]::Escape($spec.Task) + '\s*$'
     if (($output -join [Environment]::NewLine) -notmatch $taskPattern) { throw "Fresh Gradle task execution not observed: $($spec.Task)" }
     if ($ExpectedCase.Count -eq 0 -and -not $spec.MethodPattern) {
@@ -248,4 +264,8 @@ try {
     Write-AgentText (Join-Path $attempt 'executed-cases.txt') ($report.Executed -join [Environment]::NewLine)
     Write-Host "PASS: $TestClass ($Kind, $($spec.Module), $($report.Executed.Count) executed cases)"
     exit 0
-} catch { Write-Host "FAIL: $_"; exit 1 }
+} catch {
+    if ($SummaryOnly) { Write-SummaryFailureDiagnostics $output }
+    Write-Host "FAIL: $_"
+    exit 1
+}

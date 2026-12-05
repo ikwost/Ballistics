@@ -42,7 +42,7 @@ function Test-TextHygiene([string]$Path, $DecodedBody = $null) {
     try { $body = ([System.Text.UTF8Encoding]::new($false, $true)).GetString($bytes, $offset, $bytes.Length - $offset) } catch { 'Invalid UTF-8'; return }
     if ($DecodedBody -is [ref]) { $DecodedBody.Value = $body }
     if ($body -match '[\x00-\x08\x0B\x0C\x0E-\x1F]') { 'Unexpected control character' }
-    if ($body -match '\u00C3[\u0080-\u00FF]|\u00C2[\u0080-\u00FF]|\u00E2\u20AC|\u00E2\u201D|\uFFFD') { 'Possible mojibake' }
+    if ($body -cmatch '\u00C3[\u0080-\u00FF]|\u00C2[\u0080-\u00FF]|\u00E2\u20AC|\u00E2\u201D|\uFFFD') { 'Possible mojibake' }
     if ([IO.Path]::GetExtension($Path) -ine '.md') { return }
     $fence = ''; $length = 0
     foreach ($line in ($body -split '\r?\n')) {
@@ -183,7 +183,7 @@ function Get-FormatSignature([string]$Text) {
 }
 function Get-ResourceMap([string]$Path) {
     [xml]$xml = Read-AgentText $Path
-    $map = @{}
+    $map = [System.Collections.Generic.Dictionary[string,string]]::new([System.StringComparer]::Ordinal)
     foreach ($node in $xml.resources.string) {
         $key = $node.GetAttribute('name')
         if ($map.ContainsKey($key)) { throw "Duplicate string: $key in $Path" }
@@ -390,18 +390,140 @@ function Get-AgentTestFileIndex([string]$Root) {
 }
 function Test-AgentKmpLibraryConvention([string]$Build) {
     $declarations = [regex]::Replace($Build, '(?s)/\*.*?\*/', '')
+    $declarations = [regex]::Replace($declarations, '(?m)//.*$', '')
     return $declarations -cmatch '(?m)^[ \t]*(?:plugins[ \t]*\{[ \t]*)?id\s*\(\s*"bspec\.kmp\.library"\s*\)'
 }
 function Get-AgentAndroidUnitTestTaskName([string]$Module, [string]$Build) {
-    $convention = Test-AgentKmpLibraryConvention $Build
-    if (-not $convention -and $Build -notmatch 'libs\.plugins\.kotlin\.multiplatform|org\.jetbrains\.kotlin\.multiplatform') {
+    $stripped = [regex]::Replace($Build, '(?s)/\*.*?\*/', '')
+    $stripped = [regex]::Replace($stripped, '(?m)//.*$', '')
+    $convention = Test-AgentKmpLibraryConvention $stripped
+    if (-not $convention -and $stripped -notmatch 'libs\.plugins\.kotlin\.multiplatform|org\.jetbrains\.kotlin\.multiplatform') {
         return 'testDebugUnitTest'
     }
-    if ((-not $convention -and $Build -notmatch 'libs\.plugins\.android\.kotlin\.multiplatform\.library|com\.android\.kotlin\.multiplatform\.library') -or
-        $Build -notmatch '\bwithHostTest\s*[\{\(]') {
+    if ((-not $convention -and $stripped -notmatch 'libs\.plugins\.android\.kotlin\.multiplatform\.library|com\.android\.kotlin\.multiplatform\.library') -or
+        $stripped -notmatch '\bwithHostTest\s*[\{\(]') {
         throw "Android host tests are not enabled: $Module"
     }
     return 'testAndroidHostTest'
+}
+function Invoke-WithScrubbedGitEnv([scriptblock]$Action, [switch]$KeepIndexFile) {
+    $exactVars = @(
+        'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_CONFIG', 'GIT_CONFIG_PARAMETERS',
+        'GIT_CONFIG_COUNT', 'GIT_OBJECT_DIRECTORY', 'GIT_DIR', 'GIT_WORK_TREE',
+        'GIT_IMPLICIT_WORK_TREE', 'GIT_GRAFT_FILE', 'GIT_NO_REPLACE_OBJECTS',
+        'GIT_REPLACE_REF_BASE', 'GIT_PREFIX', 'GIT_SHALLOW_FILE', 'GIT_COMMON_DIR'
+    )
+    if (-not $KeepIndexFile) { $exactVars += 'GIT_INDEX_FILE' }
+    $saved = [System.Collections.Generic.Dictionary[string,object]]::new([System.StringComparer]::Ordinal)
+    foreach ($k in $exactVars) {
+        $v = [System.Environment]::GetEnvironmentVariable($k, 'Process')
+        if ($null -ne $v) { $saved[$k] = $v; [System.Environment]::SetEnvironmentVariable($k, $null, 'Process') }
+    }
+    foreach ($entry in [System.Environment]::GetEnvironmentVariables('Process').GetEnumerator()) {
+        $k = [string]$entry.Key
+        if ($k -cmatch '^GIT_CONFIG_(?:KEY|VALUE)_\d+$' -and -not $saved.ContainsKey($k)) {
+            $saved[$k] = [string]$entry.Value
+            [System.Environment]::SetEnvironmentVariable($k, $null, 'Process')
+        }
+    }
+    try { & $Action }
+    finally {
+        foreach ($kv in $saved.GetEnumerator()) {
+            [System.Environment]::SetEnvironmentVariable($kv.Key, $kv.Value, 'Process')
+        }
+    }
+}
+function Test-PythonInterpreterVersion([string]$Exe, [version]$MinVersion) {
+    if (-not $Exe -or -not (Test-Path -LiteralPath $Exe -PathType Leaf)) { return $false }
+    if ($env:OS -eq 'Windows_NT') {
+        if ($Exe -match '[\\/]WindowsApps[\\/]') { return $false }
+        try { if ((Get-Item -LiteralPath $Exe -ErrorAction Stop).Length -eq 0) { return $false } }
+        catch { return $false }
+    }
+    $prev = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        $global:LASTEXITCODE = $null
+        $verText = (& $Exe -c "import sys; print('{}.{}'.format(sys.version_info[0], sys.version_info[1]))" 2>$null | Out-String).Trim()
+        if ($LASTEXITCODE -ne 0 -or -not $verText) { return $false }
+        $parsed = $null
+        if (-not [version]::TryParse($verText, [ref]$parsed)) { return $false }
+        return ($parsed -ge $MinVersion)
+    } catch {
+        return $false
+    } finally {
+        $ErrorActionPreference = $prev
+    }
+}
+function Resolve-AgentPython([string]$Root, [string]$Python = '', [version]$MinVersion = ([version]'3.10')) {
+    if ($Python) {
+        if (Test-Path -LiteralPath $Python -PathType Leaf) { return $Python }
+        return $null
+    }
+    $rel = if ($env:OS -eq 'Windows_NT') { '.venv-docs/Scripts/python.exe' } else { '.venv-docs/bin/python' }
+    $localVenv = Join-Path $Root $rel
+    if (Test-PythonInterpreterVersion $localVenv $MinVersion) { return $localVenv }
+    $gitCmd = Get-Command git -ErrorAction SilentlyContinue
+    if (-not $gitCmd -and $env:OS -eq 'Windows_NT') {
+        $gitCmd = Get-Item -LiteralPath 'C:/Program Files/Git/cmd/git.exe' -ErrorAction SilentlyContinue
+    }
+    if ($gitCmd) {
+        $gitExe = if ($gitCmd.Source) { $gitCmd.Source } else { $gitCmd.FullName }
+        $prev = $ErrorActionPreference
+        try {
+            $ErrorActionPreference = 'Continue'
+            $commonDir = (& $gitExe -C $Root rev-parse --git-common-dir 2>$null | Out-String).Trim()
+            if ($LASTEXITCODE -eq 0 -and $commonDir) {
+                $commonAbs = if ([System.IO.Path]::IsPathRooted($commonDir)) { $commonDir } else { Join-Path $Root $commonDir }
+                $commonParent = Split-Path ([System.IO.Path]::GetFullPath($commonAbs)) -Parent
+                if ($commonParent) {
+                    $worktreeVenv = Join-Path $commonParent $rel
+                    if ($worktreeVenv -ne $localVenv -and (Test-PythonInterpreterVersion $worktreeVenv $MinVersion)) {
+                        return $worktreeVenv
+                    }
+                }
+            }
+        } catch {} finally { $ErrorActionPreference = $prev }
+    }
+    $names = if ($env:OS -eq 'Windows_NT') { @('python','python3') } else { @('python3','python') }
+    foreach ($name in $names) {
+        foreach ($cmd in @(Get-Command $name -CommandType Application -All -ErrorAction SilentlyContinue)) {
+            $src = if ($cmd.Source) { $cmd.Source } else { $cmd.Path }
+            if (Test-PythonInterpreterVersion $src $MinVersion) { return $src }
+        }
+    }
+    if ($env:OS -eq 'Windows_NT') {
+        $pyLauncher = Get-Command py -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($pyLauncher) {
+            $prev = $ErrorActionPreference
+            try {
+                $ErrorActionPreference = 'Continue'
+                $resolvedExe = (& $pyLauncher.Source -3 -c "import sys; print(sys.executable)" 2>$null | Out-String).Trim()
+                if ($LASTEXITCODE -eq 0 -and (Test-PythonInterpreterVersion $resolvedExe $MinVersion)) {
+                    return $resolvedExe
+                }
+            } catch {} finally { $ErrorActionPreference = $prev }
+        }
+    }
+    return $null
+}
+function Get-AgentMetroTaskInfo([string]$ModuleDir) {
+    $buildPath = Join-Path $ModuleDir 'build.gradle.kts'
+    if (-not (Test-Path -LiteralPath $buildPath -PathType Leaf)) { return $null }
+    $stripped = [regex]::Replace((Read-AgentText $buildPath), '(?s)/\*.*?\*/', '')
+    $stripped = [regex]::Replace($stripped, '(?m)//.*$', '')
+    if ($stripped -notmatch 'bspec\.metro|dev\.zacsweers\.metro|bspec\.android\.feature\.impl') { return $null }
+    $isKmp = Test-Path -LiteralPath (Join-Path $ModuleDir 'src/commonMain') -PathType Container
+    if ($isKmp) {
+        return [pscustomobject]@{
+            IsKmp = $true
+            Tasks = @('checkAndroidMainMetroHiddenDependencies', 'checkAndroidHostTestMetroHiddenDependencies')
+        }
+    }
+    return [pscustomobject]@{
+        IsKmp = $false
+        Tasks = @('checkDebugMetroHiddenDependencies', 'checkDebugUnitTestMetroHiddenDependencies')
+    }
 }
 function Get-AgentTestPlan([string]$Root, [string]$Module, [string]$TestClass, [string]$Kind,
     [string]$InitScript = '', [bool]$NoConfigurationCache = $false, [hashtable]$TestFileIndex = $null,

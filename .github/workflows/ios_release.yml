@@ -15,6 +15,7 @@ on:
       - 'ios-v*'
   pull_request:
     branches: [master]
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - '.github/workflows/ios_release.yml'
       - 'app/iosApp/project.yml'
@@ -64,7 +65,42 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
-          cache-cleanup: on-success
+          cache-read-only: true
+
+      - name: Resolve Kotlin version for konan cache
+        id: kotlin
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import pathlib, re, sys
+          in_versions = False
+          ver = ""
+          for raw in pathlib.Path("gradle/libs.versions.toml").read_text(encoding="utf-8").splitlines():
+              line = raw.strip()
+              if not line or line.startswith("#"):
+                  continue
+              if line.startswith("["):
+                  in_versions = (line == "[versions]" or line.startswith("[versions]"))
+                  continue
+              if in_versions:
+                  m = re.match(r'^kotlin\s*=\s*(?:"([^"]+)"|\'([^\']+)\')(?:\s*#.*)?$', line)
+                  if m:
+                      ver = m.group(1) or m.group(2)
+                      break
+          if not ver or not re.fullmatch(r"[0-9A-Za-z._+-]+", ver):
+              print(f"FAIL: could not resolve valid kotlin version from libs.versions.toml (got {ver!r})", file=sys.stderr)
+              sys.exit(1)
+          print(f"version={ver}")
+          PY
+
+      - name: Restore Kotlin/Native konan distribution
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.konan
+          key: ${{ runner.os }}-konan-${{ steps.kotlin.outputs.version }}-iosArm64
+          restore-keys: |
+            ${{ runner.os }}-konan-${{ steps.kotlin.outputs.version }}-
 
       - name: Link Release Shared iOS device framework (SKIE)
         shell: bash
@@ -80,8 +116,8 @@ jobs:
             -framework app/shared/build/bin/iosArm64/releaseFramework/Shared.framework \
             -output app/iosApp/Packages/BallisticSpecIOS/Frameworks/Shared.xcframework
 
-      - name: Cache SwiftPM dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Restore SwiftPM dependencies
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/SourcePackages
           key: ${{ runner.os }}-spm-${{ hashFiles('app/iosApp/Packages/BallisticSpecIOS/Package.swift') }}
@@ -102,7 +138,7 @@ jobs:
         run: |
           set -euo pipefail
           if ! command -v xcodegen >/dev/null 2>&1; then
-            brew install xcodegen
+            HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 brew install xcodegen
           fi
           cd app/iosApp
           xcodegen generate
@@ -144,7 +180,7 @@ jobs:
           xcrun --sdk iphoneos assetutil --info "$APP_DIR/Assets.car" | grep -q '"AppIcon"'
 
       - name: Export and upload TestFlight IPA (guarded by App Store Connect secrets)
-        if: startsWith(github.ref, 'refs/tags/ios-v') || (github.event_name == 'workflow_dispatch' && inputs.upload_testflight == true)
+        if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/ios-v')) || (github.event_name == 'workflow_dispatch' && inputs.upload_testflight == true)
         shell: bash
         env:
           ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}

@@ -1,93 +1,58 @@
 {
   "schema": 1,
-  "comparison_base": "35c3b7d31920fe936c2524c62cdf0adf913e913c",
-  "review": "Add Stitch CLI project configuration, fix KMP decimal comma filtering in UnitConverterUtil, eliminate Android locale-recreation black flashes and live mojibake across values-hi/id/in (+ add NoMojibakeStringTest), scope Sniper HUD sensor collection to SniperHudRoute lifecycle (+ @Immutable MatchManagementUiState), replace remaining Toast.makeText calls with AppSnackbarManager (+ safe default LocalAppSnackbarManager and TextField hygiene), and audit logic/UI/KMP/localization/docs with zero regressions.",
+  "comparison_base": "c91ff79b193dd65bd62ff2a4e4b2d178afc64d3e",
+  "review": "Move to local-first commit and on-demand push workflow, upgrade two-tier pre-commit/pre-push hooks with Git LFS chaining, add Windows-native verify_local.ps1 and verify_ios_static.py gates, optimize verify_strings.ps1/run_test.ps1/common.ps1, and eliminate private-repo GitHub Actions quota waste.",
   "groups": [
     {
       "paths": [
-        ".stitch.json"
+        "AGENTS.md",
+        "GEMINI.md",
+        "CLAUDE.md",
+        ".github/copilot-instructions.md",
+        "docs/agent-workflows.md",
+        "docs/migration/master-plan.md",
+        ".agents/subagents/doc-maintainer.md",
+        ".agents/skills/doc-drift-audit/SKILL.md"
       ],
-      "reason": "Connect repository to the Google Stitch CLI project identifier.",
+      "reason": "Document local-first commit with on-demand push/PR delivery policy, two-tier verification hooks, Windows iOS static verifier, and updated CI schedules/triggers.",
       "checks": [
-        "manual-review"
+        "manual-review",
+        "docs",
+        "contract-review"
       ],
       "deadline": "local"
     },
     {
       "paths": [
-        "core/model/**",
-        "core/domain/src/test/**"
+        ".github/workflows/*.yml",
+        ".github/dependabot.yml"
       ],
-      "reason": "Normalize trimmed European decimal commas in shared KMP UnitConverterUtil.filterDecimal and cover comma/negative/trimming behavior in UnitConverterUtilTest.",
+      "reason": "Gate private-repo GitHub Actions quota with konan/SwiftPM/Gradle cache optimization, ready_for_review triggers, draft/path narrowing, Windows/Linux iOS static verification, and monthly grouped Dependabot updates.",
       "checks": [
         "manual-review",
         "docs",
-        "application-selection",
         "contract-review"
       ],
-      "application": {
-        "rationale": "Verify shared KMP input filtering preserves existing dot/integer/sign semantics while normalizing commas across Android and iOS targets.",
-        "scenarios": [
-          ":core:domain:UnitConverterUtilTest (13 cases PASS)",
-          ":core:model:compileKotlinIosArm64, :core:model:compileKotlinIosSimulatorArm64, :app:shared:compileKotlinIosSimulatorArm64 (PASS)"
-        ]
-      },
       "deadline": "local"
     },
     {
       "paths": [
-        "core/common/src/main/res/**",
-        "app/androidApp/**"
+        "scripts/agent/*"
       ],
-      "reason": "Eliminate Android locale-recreation flash via theme/night window_background, MainActivity transition suppression, and dynamic window background sync; fix 12 mojibake strings across values-hi/id/in and add NoMojibakeStringTest + SniperHudRuntimeEffectsTest lifecycle assertions.",
+      "reason": "Add verify_local.ps1, verify_ios_static.py, and test_verify_ios_static.py; upgrade setup_hooks.ps1 dual hooks with 9-template LFS upgrade; centralize 15-var GIT_* scrubbing and cross-platform Resolve-AgentPython in common.ps1; harden verify_strings.ps1, verify_okf.ps1, verify_ios_strings.ps1, run_test.ps1, and test_agent_tools.ps1.",
       "checks": [
         "manual-review",
         "docs",
-        "strings",
-        "application-selection",
+        "helpers",
         "contract-review"
       ],
-      "application": {
-        "rationale": "Verify string parity across all 75 Android and 71 Apple locales, mojibake freedom, theme/locale/DI wiring, and instrumentation/Robolectric Compose UI behavior.",
-        "scenarios": [
-          "verify_strings.ps1 (PASS: 75 files, 1248 keys) & verify_ios_strings.ps1 (PASS: 75->71 locales, 1248 keys)",
-          ":app:androidApp JVM/DI/Robolectric tests: NoMojibakeStringTest, AllLanguagesStringParityTest, AppLanguageManagerTest, MainActivityViewModelTest, AndroidAppMetroGraphTest, AppModuleRuntimeGraphTest, BallisticUnitTextFieldBoundaryTest, SniperHudRuntimeEffectsTest, MatchManagementContentTest, AddProfileContentTest, TargetReportLocalizationTest, TargetPhysicalDirectionRtlTest, TargetTurretPickerLocalizationTest (all PASS)",
-          "Emulator instrumentation (Pixel 10 Pro XL AVD API 37): TargetGroupStatsCardTest (7/7 PASS); SniperModernHudTest (7/7 PASS on clean rerun after initial transient process crash)"
-        ]
-      },
-      "deadline": "local"
-    },
-    {
-      "paths": [
-        "core/ui/**",
-        "core/designsystem/**",
-        "feature/sniper/**",
-        "feature/favorites/**",
-        "feature/target/**"
-      ],
-      "reason": "Scope Sniper hardware sensor streaming to SniperHudRoute lifecycle (eliminating off-screen battery drain), mark MatchManagementUiState @Immutable, replace last 4 Toast.makeText calls with AppSnackbarManager (with non-crashing LocalAppSnackbarManager default), extract SuffixOffsetMapping, and append optional imeAction parameter on BallisticUnitTextField.",
-      "checks": [
-        "manual-review",
-        "docs",
-        "application-selection",
-        "contract-review"
-      ],
-      "application": {
-        "rationale": "Verify SniperViewModel sensor lifecycle hysteresis, Favorites profile validation, Target adjustments snackbar dispatch, module boundaries, static Compose previews, and zero remaining production Toast.makeText calls.",
-        "scenarios": [
-          ":feature:sniper:impl: SniperViewModelTest (40), SniperAsyncPublicationTest (26), SniperLocalizationFlowTest (4), SniperRangeCardBoundaryTest (157), MatchManagementViewModelTest (4) (all PASS)",
-          ":feature:favorites:impl: AddEditProfileViewModelTest (81 PASS)",
-          "verify_module_boundaries.ps1 -SourceOnly (PASS: 196 files) & Toast.makeText production scan (0 matches)",
-          "Compose previews rendered & visually inspected for BallisticSpecTextFieldLightPreview, BallisticSpecTextFieldDarkPreview, BallisticUnitTextField_DraftRejection_Preview"
-        ]
-      },
       "deadline": "local"
     },
     {
       "paths": [
         ".github/change-selection.json"
       ],
-      "reason": "Record the origin/master comparison base and verification scope for this PR.",
+      "reason": "Record the origin/master comparison base and disjoint verification groups for this branch.",
       "checks": [
         "manual-review"
       ],

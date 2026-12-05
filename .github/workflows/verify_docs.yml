@@ -8,11 +8,12 @@ on:
     branches: [master]
   pull_request:
     branches: [master]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   verify-linux:
@@ -31,13 +32,27 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           COMPARISON_BASE: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
-          if [ "$EVENT_NAME" != "pull_request" ]; then
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             echo "run_windows=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          changed_paths=$(git diff --no-renames --name-only "$COMPARISON_BASE" HEAD)
-          if grep -Eq '^(scripts/okf/|scripts/agent/|\.github/workflows/)' <<< "$changed_paths"; then
+          base_ref=""
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            base_ref="$COMPARISON_BASE"
+          elif [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000000000000000000000000000" ]; then
+            base_ref="$BEFORE_SHA"
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            base_ref="HEAD~1"
+          fi
+          if [ -z "$base_ref" ] || ! git cat-file -e "${base_ref}^{commit}" 2>/dev/null; then
+            echo "run_windows=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed_paths=$(git -c core.quotepath=false diff --no-renames --name-only "$base_ref" HEAD)
+          if grep -Eq '^(scripts/okf/|scripts/agent/|\.github/workflows/verify_docs\.yml$)' <<< "$changed_paths"; then
             echo "run_windows=true" >> "$GITHUB_OUTPUT"
           else
             echo "run_windows=false" >> "$GITHUB_OUTPUT"
@@ -69,6 +84,10 @@ jobs:
       - name: Verify Android-to-iOS String Catalog parity
         shell: pwsh
         run: ./scripts/agent/verify_ios_strings.ps1
+
+      - name: Verify iOS static contracts
+        shell: bash
+        run: python -B scripts/agent/verify_ios_static.py
 
       - name: Verify production module source boundaries
         shell: pwsh
@@ -131,7 +150,7 @@ jobs:
 
   verify-windows-tooling:
     needs: [verify-linux]
-    if: needs.verify-linux.outputs.run_windows == 'true'
+    if: needs.verify-linux.outputs.run_windows == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
@@ -165,9 +184,19 @@ jobs:
         shell: pwsh
         run: ./scripts/agent/test_agent_tools.ps1
 
+      - name: Verify localized argument signatures
+        shell: pwsh
+        run: ./scripts/agent/verify_strings.ps1
+
       - name: Verify Android-to-iOS String Catalog parity
         shell: pwsh
         run: ./scripts/agent/verify_ios_strings.ps1
+
+      - name: Verify iOS static contracts
+        shell: pwsh
+        run: |
+          python -B scripts/agent/verify_ios_static.py
+          exit $LASTEXITCODE
 
   docs-gate:
     needs: [verify-linux, verify-windows-tooling]
@@ -181,6 +210,7 @@ jobs:
           LINUX_RESULT: ${{ needs.verify-linux.result }}
           WINDOWS_RESULT: ${{ needs.verify-windows-tooling.result }}
         run: |
+          set -euo pipefail
           echo "verify-linux: $LINUX_RESULT"
           echo "verify-windows-tooling: $WINDOWS_RESULT"
           if [ "$LINUX_RESULT" != "success" ]; then
